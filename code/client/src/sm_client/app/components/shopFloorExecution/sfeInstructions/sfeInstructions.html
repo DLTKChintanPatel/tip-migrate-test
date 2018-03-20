@@ -62,3 +62,39 @@
         </div>
     </div>
 </div>
+
+<!-- PopUp Modal -->
+<div class="modal" id="instructionPopup" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:100%;height:100%;padding:0;">
+        <div class="modal-content" style="height: 100%">
+            <div class="modal-body"style="height: 100%">
+                <div style="height:650px"> 
+                    <!--image-->
+                    <div id="sfeImageDiv" style='height:500px; overflow: hidden; width:100%'>
+                        <div  class="row">
+                            <div  id='sfeInstructionImageDiv' style='display:inline-block;width:100%' > 
+                                <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- notes-->
+                    <div class='row'>
+                        <div class="col-xs-12  col-sm-12 col-md-12">
+                            <div class="row">
+                                <div class="col-sm-12" id="resultInstructionsContainer">
+                                    <textarea id="instructionsMemo" style="height: 150px" ng-bind="vm.memoText" ng-click="vm.toggleImage()" class="form-control textarea-smaller" rows="3"
+                                        readonly></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -4,34 +4,37 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import SFEQueryPopupController from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
+import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import { openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location);
-
+        this.hideSideBar();
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.sfeListService = sfeListService;
-
-        this.sfeListGridContainer = this.domain.current.gridContainer;
 
         this.sfeListGenericName = this.enums.SFE_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         super.disableSubMenu(this.parentScope);
 
-        this.sfeListGridData = this.domain.current.gridData;
-
         this.sfeListgridCanEdit = false;
 
         this.loadFunction = this.executeQuery;
+        this.domain.listQuery = {
+            "loadFunction": this.executeQuery,
+            "refreshFunction": this.refreshData,
+            "context": this
+        }
 
         let self = this;
         $scope.$on('tip:logout', (event) => {
             $log.info("sfeList tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -47,27 +50,28 @@ class SfeListController extends ShopFloorExecutionController {
         // }
         // params.conditions = JSON.stringify(q);
 
+        //this.sfeGridConfig = this.listGetGridConfig(this, this.domain.getQueryType());
+
         if (this.vari) {
-            this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "WOQuery");
-            this.domain.infoTI.gridConfig = this.listGetGridConfig(this, "TIQuery");
+            this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
+            this.domain.infoTI.gridConfig = this.listGetGridConfig(this, "SFE_TI");
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "WOQuery");
-                self.domain.infoTI.gridConfig = self.listGetGridConfig(self, "TIQuery");
+                self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "SFE_WO");
+                self.domain.infoTI.gridConfig = self.listGetGridConfig(self, "SFE_TI");
             });
         }
 
-        // this.executeQuery(params);
         super.subMenuDisableAll(this.parentScope);
     }
 
     listGetGridConfig(self, queryType) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        if ( queryType === 'TIQuery' ) {
-            gridConfig['columns'] = this.sfeListService.getListGridColumnsTI(this.vari[0]);
+        if (queryType === 'SFE_TI') {
+            gridConfig['columns'] = self.sfeListService.getListGridColumnsTI(self.vari[0]);
         } else {
-            gridConfig['columns'] = this.sfeListService.getListGridColumnsWO(this.vari[0]);
+            gridConfig['columns'] = self.sfeListService.getListGridColumnsWO(self.vari[0]);
         }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -86,47 +90,52 @@ class SfeListController extends ShopFloorExecutionController {
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(self.domain.current.gridContainer);
+            let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
+            $log.info("gridContainer: " + gridContainer);
+            var dataGrid = getGridInstance(gridContainer);
 
-            if(this.domain.current.gridData.length > 0){
+            if (self.domain.current.gridData.length > 0) {
 
-                let filter =  dataGrid.getCombinedFilter();
+                let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource().sort();
 
                 var lastSelectedRow = self.domain.current.recordIndex;
                 var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
+                if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
-                    self.ncRowData = e.component.getSelectedRowsData(0)[0];
-                    self.domain.setSelectedListRow(self.ncRowData);
-                    if (self.ncRowData) {
-                        // super.setHeaderInfo(self.ncRowData, self.parentScope);
+                    self.sfeRowData = e.component.getSelectedRowsData(0)[0];
+                    self.domain.setSelectedListRow(self.sfeRowData);
+                    if (self.sfeRowData) {
+                        super.setHeaderInfo(self.sfeRowData, self.parentScope);
                     }
-                } else if ( lastSelectedRow ){
-                    this.changeSelectedRow();
-                    super.setHeaderInfo(lastSelectedRow, self.parentScope);
+                } else if ( lastSelectedRow >= 0 ) {
+                    e.component.selectRowsByIndexes(lastSelectedRow);
+                    self.sfeRowData = e.component.getSelectedRowsData(0)[0];
+                    self.domain.setSelectedListRow(self.sfeRowData);
+                    if (self.sfeRowData) {
+                        super.setHeaderInfo(self.sfeRowData, self.parentScope);
+                    }
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.setCurrentGridResults(self.mapSource.store()._array);
 
-                let self_ = this;
-                if (filter || sortOptions){
-                    self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.setCurrentGridResults(items);
-                        if(!self_.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.firstLoad = false;
-                        }
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.setCurrentGridResults(items);
+                            if (!self.firstLoad) {
+                                self.domain.current.recordIndex = 0;
+                                // self.setRecord((self.domain.getCurrentGridResults()[self.domain.current.recordIndex]), self.parentScope);
+                                self.changeSelectedRow();
+                            }
+                            else {
+                                self.firstLoad = false;
+                            }
                         });
                 }
             }
@@ -140,30 +149,30 @@ class SfeListController extends ShopFloorExecutionController {
 
             if (e.key) {
                 var rowData = e.key;
-                this.domain.selectedWorkOrderData = rowData
-            //     this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-            //     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
-            //     self.domain.setSelectedListRow(rowData);
-            //     self.changeSelectedRow();
+                self.domain.selectedWorkOrderData = rowData
+                self.domain.current.recordIndex = this.domain.current.gridResults.indexOf(e.data);
+                //     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
+                //     self.domain.setSelectedListRow(rowData);
+                //     self.changeSelectedRow();
                 super.setHeaderInfo(rowData, self.parentScope);
-            //     self.domain.setNcType({});
+                //     self.domain.setNcType({});
 
-            //     let request = {
-            //         loginId: self.userData.loginId,
-            //         businessUnit: self.userData.businessUnit,
-            //         ncsn: rowData.ncsn,
-            //         ncnumber: rowData.ncNumber,
-            //         securityGroups: self.userData.securityGroups,
-            //         siteCode: self.userData.restrictSupplierSite,
-            //         supplierNumber: self.userData.restrictSupplier,
-            //         isNcViewOnly: rowData.isNcViewOnly
-            //     }
-            //     this.dataService.getNcRecord(request)
-            //     .then(data => {
-            //         if (!data.message || data.messageType === 'INFO') {
-            //             self.domain.setNcData(data.data);
-            //             self.navigateToIdentificationTab(rowData);
-            //         }});
+                //     let request = {
+                //         loginId: self.userData.loginId,
+                //         businessUnit: self.userData.businessUnit,
+                //         ncsn: rowData.ncsn,
+                //         ncnumber: rowData.ncNumber,
+                //         securityGroups: self.userData.securityGroups,
+                //         siteCode: self.userData.restrictSupplierSite,
+                //         supplierNumber: self.userData.restrictSupplier,
+                //         isNcViewOnly: rowData.isNcViewOnly
+                //     }
+                //     this.dataService.getNcRecord(request)
+                //     .then(data => {
+                //         if (!data.message || data.messageType === 'INFO') {
+                //             self.domain.setNcData(data.data);
+                //             self.navigateToIdentificationTab(rowData);
+                //         }});
             }
 
         }
@@ -176,7 +185,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeListGridContainer, self.sfeListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, self, self.sfeListGridContainer, self.sfeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-            if ( !self.internalUserOrAdmin ) {
+            if (!self.internalUserOrAdmin) {
                 let mr = {
                     location: "before",
                     widget: "dxButton",
@@ -195,8 +204,18 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 if (e.data.partIsOnHold == 'T') {
-                   $log.info('partIsOnHold', e);
-                   e.rowElement.css('background', 'red');
+                    $log.info('partIsOnHold', e);
+                    e.rowElement.css('background', 'red');
+                }
+
+            }
+        }
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                if (e.data.partIsOnHold == 'T') {
+                    $log.info('partIsOnHold', e);
+                    e.rowElement.css('background', 'red');
                 }
 
             }
@@ -204,32 +223,35 @@ class SfeListController extends ShopFloorExecutionController {
         return gridConfig;
     }
 
-    openQueryPopup(){
+    openQueryPopup() {
         openSFEQueryPopup(this);
     }
 
     executeQuery(params) {
         this.domain.current.lastQuery = params;
         this.domain.current.recordIndex = 0;
+        let queryType = this.domain.getQueryType();
+        $log.info("executeQuery: " + queryType);
+        // this.sfeGridConfig = this.listGetGridConfig(this, queryType);
         var self = this;
         this.dataService[this.domain.current.query](params).then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    // self.$state.go('error', { data: data.data.message });
-                } else {
-                    self.domain.current.gridData = data.data.list;
-                    self.mapSource = new DevExpress.data.DataSource({
-                        store: self.domain.current.gridData,
-                        paginate: false
-                    });
-                    self.domain.current.recordIndex = 0;
-                }
-            });
+            $log.info('Received: ', data);
+            if (data.data.message) {
+                // self.$state.go('error', { data: data.data.message });
+            } else {
+                self.domain.current.gridData = data.data.list;
+                self.mapSource = new DevExpress.data.DataSource({
+                    store: self.domain.current.gridData,
+                    paginate: false
+                });
+                self.domain.current.recordIndex = 0;
+            }
+        });
     }
 
     refreshData() {
-        if ( this.domain.lastQuery ) {
-            this.executeQuery(this.domain.lastQuery);
+        if (this.domain.current.lastQuery) {
+            this.executeQuery(this.domain.current.lastQuery);
         }
     }
 
@@ -242,9 +264,11 @@ class SfeListController extends ShopFloorExecutionController {
         this.navigateToIdentification(params);
     }
 
-    changeSelectedRow(){
-        let dataGrid = getGridInstance(this.sfeListGridContainer);
-        dataGrid.selectRows(this.domain.selectedListRow, false);
+    changeSelectedRow() {
+        let dataGrid;
+        
+        dataGrid = getGridInstance(this.domain.current.gridController);
+        dataGrid.selectRows(this.domain.getSelectedListRow(), false);
     }
 
 }

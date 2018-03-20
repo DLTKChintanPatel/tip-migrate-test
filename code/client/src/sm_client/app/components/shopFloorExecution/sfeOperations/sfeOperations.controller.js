@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeOperationsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeOperations', dataService, shopfloorexecutiondomain, sfeOperationsService, $state, $stateParams, $q, $scope, $timeout, $location);
-
+        
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.sfeOperationsService = sfeOperationsService;
@@ -48,7 +48,8 @@ class SfeListController extends ShopFloorExecutionController {
         }
 
         this.loadOperaionsList();
-        super.enableSerialNumbers(this.parentScope)
+        super.enableSerialNumbers(this.parentScope);
+        this.hideSideBar();
     }
 
     loadOperaionsList(){
@@ -64,7 +65,7 @@ class SfeListController extends ShopFloorExecutionController {
                 else{
     
                     this.workOrderOperationsList = angular.copy(data.workOrderOperationsList)
-                    this.sfeOperationsGridData = data.workOrderOperationsList
+                    this.sfeOperationsGridData = data.workOrderOperationsList;
                 }
             })
         }

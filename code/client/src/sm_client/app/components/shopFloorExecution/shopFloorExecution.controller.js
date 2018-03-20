@@ -4,7 +4,11 @@ import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-
+// import ItemMasterControlFormController from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller'
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller'
+import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller'
 
 class ShopFloorExecutionController extends ComponentController{
     constructor(name, dataService, shopfloorexecutiondomain,shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout){
@@ -32,10 +36,10 @@ class ShopFloorExecutionController extends ComponentController{
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.getPwadmin();
         this.completionsVisible = false
-        this.viewTimeGridContainer = 'viewTimeGridContainer';
-        this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
-        this.serialNumbersGridContainer = "serialNumbersGridContainer"
-        this.viewTimeGridContainer = 'viewTimeGridContainer';
+        this.viewTimeGridContainer = "viewTimeGridContainer";
+        this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
+        this.serialNumbersGridContainer = "serialNumbersGridContainer";
+        this.shopDataCollectionGridContainer = "shopDataCollectionGridContainer";
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData =[]
         this.viewTimeGridData = []
@@ -77,6 +81,8 @@ class ShopFloorExecutionController extends ComponentController{
 
         if ( ! this.domain.QEChoice ) {
             this.getQEChoice();
+        } else {
+            this.openQEMRU();
         }
         this.QEValue = "";
 
@@ -85,6 +91,8 @@ class ShopFloorExecutionController extends ComponentController{
         this.isNcNumberDisabled = true
         // this.disableSubMenu();
 
+        this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
+        this.sfeOperationQuickGridData = [];
 
     }
 
@@ -133,37 +141,71 @@ class ShopFloorExecutionController extends ComponentController{
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
-        let idx = lodash.indexOf(this.mruValues, this.QEValue);
-        if ( idx >= 0 ) {
-            this.mruValues.splice(idx,1);
-    }
-        this.mruValues.unshift(this.QEValue);
+        this.QEValue = this.QEValue.trim();
+
+        if ( this.QEValue ) {
+            // add item to the MRU list
+            this.addToArray(this.mruValues, this.QEValue, 10);
+
+            // TODO what do we do when querying?
+            let params = {};
+            let tempCondition = {};
+            let crit = [ tempCondition ];
+            let op = "2";
         switch ( this.domain.QEChoice ) {
             case "SN":
-                this.allowQEFind = false;
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = "178";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
                 break;
             case "PN":
-                if ( this.allowQEPartFind ) {
-                    this.allowQEFind = true;
-                } else {
-                    this.allowQEFind = false;
-                }
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = "166";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
                 break;
             case "LO":
-                this.allowQEFind = true;
+                    params.queryType = "SFE_TI";
+                    tempCondition.columnValue = "195";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("SFE_TI");
                 break;
             case "NO":
-                this.allowQEFind = true;
+                    params.queryType = "SFE_TI";
+                    tempCondition.columnValue = "198";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("SFE_TI");
                 break;
             case "WO":
-                this.allowQEFind = true;
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = "165";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
                 break;
             default:
-                this.allowQEFind = false;
+                    return;
                 break;
         }
-
-        // TODO what do we do when querying?
+            let q = {
+                "conditions": crit
+    }
+            //Add other modules with Active status here &&
+            params.conditions = JSON.stringify(q);
+            this.domain.listQuery.loadFunction.call(this.domain.listQuery.context, params);
+            angular.element('#sfe_list').trigger('click');
+        } else {
+            if ( this.domain.current.lastQuery ) {
+                // sfeList.refreshData
+                this.domain.listQuery.refreshFunction.call(this.domain.listQuery.context);
+                angular.element('#sfe_list').trigger('click');
+            }
+        }
     }
 
     setQEValue(item) {
@@ -188,29 +230,86 @@ class ShopFloorExecutionController extends ComponentController{
         $log.info("openQEMRU");
         switch ( this.domain.QEChoice ) {
             case "SN":
-                this.mruValues = this.domain.mruMap.get("SN");
+                this.mruValues = this.dataService.getMRUList("serialNumberMRU");
                 break;
             case "PN":
-                this.mruValues = this.domain.mruMap.get("PN");
+                this.mruValues = this.dataService.getMRUList("partNumberMRU");
                 break;
             case "LO":
-                this.mruValues = this.domain.mruMap.get("LO");
+                this.mruValues = this.dataService.getMRUList("operationMRU");
                 break;
             case "NO":
-                this.mruValues = this.domain.mruMap.get("NO");
+                this.mruValues = this.dataService.getMRUList("operationMRU");
                 break;
             case "WO":
-                this.mruValues = this.domain.mruMap.get("WO");
+                this.mruValues = this.dataService.getMRUList("workOrderMRU");
                 break;
             default:
+                // should never get here.
                 this.mruValues = [];
                 break;
         }
     }
 
+    selectWorkOrderFind(selectedRow) {
+        $log.info("selectWorkOrderFind");
+        if ( selectedRow  ) {
+            this.QEValue = selectedRow.workOrder;
+            this.addToArray(this.mruValues, this.QEValue, 10);
+        }
+        angular.element('#WorkOrderFind').modal('hide');
+    }
+
+    clearQEValue() {
+        this.QEValue = "";
+    }
+
+    selectOperationFind(selectedRow) {
+        $log.info("selectOperationFind");
+        if ( selectedRow  ) {
+            this.QEValue = selectedRow.operationCode;
+            this.addToArray(this.mruValues, this.QEValue, 10);
+        }
+        angular.element('#OperationFind').modal('hide');
+    }
+
+    partNumberFindFormGridClickOK(selectedRows) {
+        $log.info("partNumberFindFormGridClickOK");
+        if ( selectedRows && selectedRows.length > 0 ) {
+            this.QEValue = selectedRows[0].partNumber;
+            this.addToArray(this.mruValues, this.QEValue, 10);
+        }
+        angular.element('#partNumberQuery').modal('hide');
+    }
+
     openQEFind() {
         $log.info("openQEFind");
         // TODO
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                //
+                break;
+            case "PN":
+                angular.element('#partNumberQuery').modal('show');
+                openPartNumberFindForm(this);
+                break;
+            case "LO":
+                angular.element('#OperationFind').modal('show');
+                openOperationFindForm(this, ["APPLIES_TO_ROUTING","APPLIES_TO_IP"]);
+                break;
+            case "NO":
+                angular.element('#OperationFind').modal('show');
+                openOperationFindForm(this, ["APPLIES_TO_ROUTING","APPLIES_TO_IP"]);
+                break;
+            case "WO":
+                angular.element('#WorkOrderFind').modal('show');
+                openWorkOrderFindForm(this);
+                break;
+            default:
+                // should never get here.
+                break;
+    }
+
     }
 
     changeQEChoice() {
@@ -219,7 +318,7 @@ class ShopFloorExecutionController extends ComponentController{
         //
         this.updateQEFindPerm();
         //
-        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+        this.openQEMRU();
 
         // TODO save choice
     }
@@ -247,7 +346,7 @@ class ShopFloorExecutionController extends ComponentController{
                 break;
             default:
                 this.allowQEFind = false;
-                break;   
+                break;
         }
     }
 
@@ -258,7 +357,7 @@ class ShopFloorExecutionController extends ComponentController{
         //
         this.updateQEFindPerm();
         //
-        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+        this.openQEMRU();
     }
 
     //get SFE PwAdmin Data
@@ -319,12 +418,6 @@ class ShopFloorExecutionController extends ComponentController{
         .then(data => {
             thisScope.woNotes = data.data.text;
         });
-    }
-
-    clearHeader() {
-        this.headerWorkOrder = '';
-        this.headerOrderQuantity = '';
-        this.headerPartNumber = '';
     }
 
     enableCompletion(thisScope){
@@ -540,6 +633,28 @@ class ShopFloorExecutionController extends ComponentController{
         }
     }
 
+    // Allow user to click & view current Part Hold details
+    viewItemMasterControl() {
+        checkItemMasterControl(this, this.partNumber, null);
+    }
+
+    // Perform check to see if user is allowed to continue processing
+    //  The enum will need to change and be passed in from caller, there are 2 that apply
+    //  to SFE - BEGINSFEOPERATION & COMPLETESFEOPERATION
+    checkItemMasterControl() {
+        let deferred = checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
+
+        deferred.then( function (result) {
+                // $log.info("checkItemMasterControl");
+                // if (result) {
+                //     $log.info("checkItemMasterControl = True");
+                // } else {
+                //     $log.info("checkItemMasterControl = False");
+                // }
+                return result;
+            });
+    }
+
     getSerialNumbersGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSerialNumbersGridColumns(this.vari[0]);
@@ -629,7 +744,7 @@ class ShopFloorExecutionController extends ComponentController{
     getViewTimeData(){
         if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
             let params = {
-                workOrder: this.domain.selectedWorkOrderData.workOrder, 
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
             }
             this.dataService.getSfeClock(params)
@@ -645,7 +760,7 @@ class ShopFloorExecutionController extends ComponentController{
                         }
                         this.viewTimeGridConfig = this.getViewTimeGridConfig();
                     }
-                });    
+                });
         }
         else{
             angular.element("#viewClockedTime").modal("show")
@@ -674,7 +789,7 @@ class ShopFloorExecutionController extends ComponentController{
             } else if ( lastSelectedRow ){
                 this.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(lastSelectedRow);
-            } 
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -686,7 +801,7 @@ class ShopFloorExecutionController extends ComponentController{
                 self.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(rowData);
             }
-            
+
         }
         gridConfig['paging'] = {
             pageSize: 5
@@ -794,7 +909,7 @@ class ShopFloorExecutionController extends ComponentController{
                         this.clockOnActive = false;
                     }
 
-                    
+
                 }
             })
         }
@@ -817,6 +932,158 @@ class ShopFloorExecutionController extends ComponentController{
         this.ctOperationCode = data.operationCode;
     }
 
+    shopData(){
+
+        this.shopDataCollectionGridConfig = this.getShopDataCollectionGridConfigs();
+        angular.element("#shopDataModal").modal("show")
+}
+
+    fullScreenModal(){
+        this.scope.$broadcast('sfeFullScreenModal');
+    }
+
+    getShopDataCollectionGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['height'] = 300;
+        return gridConfig;
+    }
+
+    getShopDataCollectionGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.TOOL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillDesc',
+                caption: lang.DESCRIPTION
+            },
+        ];
+        return columns;
+    }
+
+    sideBar(){
+
+        $('body').addClass("page-sidebar-closed");
+        $('#sideBarMenu').addClass("page-sidebar-menu-closed");
+
+        if(document.getElementById("operationQuickView").style.width == "0px"){
+            document.getElementById("operationQuickView").style.width = "250px";
+            document.getElementById("shopFloorUi").style.marginLeft = "250px";
+        }
+        else{
+            this.hideSideBar();
+        }
+
+    }
+
+    hideSideBar(){
+        document.getElementById("operationQuickView").style.width = "0px";
+        document.getElementById("shopFloorUi").style.marginLeft = "0px";
+    }
+
+    OperationQuickGetGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getOperationQuickGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] = {
+            mode: 'row'
+        }
+        gridConfig['export'] = {
+            enabled: true
+        }
+        gridConfig['paging'] = {
+            pageSize: 10
+        }
+        gridConfig['height'] = 500
+        gridConfig['bindingOptions'] = {
+            dataSource: 'vm.results',
+        }
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);
+        }
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+        }
+        // gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
+        // gridConfig['onToolbarPreparing'] = (e) => {
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        // }
+        return gridConfig;
+    }
+
+    getOperationQuickGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationStatus',
+                caption: lang.OPERATION_STATUS,
+                cellTemplate: function (container, options) {
+
+                    if((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)){
+                        container.addClass('tip-purple-background');
+                    }
+                    else if((options.data.openNcCount + options.data.closedNcCount) > 0 ){
+                        container.addClass('tip-red-background');
+                    }
+                    else if(options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-light-blue-background');
+                    }
+                    else if(options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-green-background');
+                    }
+                    else if(options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-yellow-background');
+                    }
+                    else if(options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )){
+                        container.addClass('tip-orange-background');
+                    }
+                    container[0].innerText = options.data.operationStatus? options.data.operationStatus : "";
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER,
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderDesc',
+                caption: lang.STEP_ORDER_DESC,
+                visible: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE,
+                visible: false
+            },
+
+
+        ];
+       return columns;
+   }
 }
 
 export default ShopFloorExecutionController;
