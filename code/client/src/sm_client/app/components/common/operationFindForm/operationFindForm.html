@@ -1,0 +1,103 @@
+<!-- Operation Find Form -->
+<div class="modal" id="OperationFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">
+                    <span>{{vm.lang.FIND_OPERATION}}</span>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findOperationQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findOperationQuery')">
+                        <a id="ffoQueryTab" ng-attr-title="{{vm.lang.QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.lang.QUERY}}</span>
+                        </a>
+                    </li>
+                    <li id="findOperationQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findOperationQueryResult')">
+                        <a id="ffoResultTab" ng-attr-title="{{vm.lang.LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.lang.LIST}}</span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="findOperationQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()">Clear</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">Cancel</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findOperation()" ng-attr-title="{{vm.lang.QUERY}}">Query</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.OPERATION_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.operationCode" list="ocList" />
+                                <datalist id="ocList">
+                                    <option ng-repeat="ocData in vm.ocMRU" value="{{ocData}}">
+                                </datalist>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DESCRIPTION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.operationDesc" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.OPERATION_METHOD}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <select ng-model="vm.findForm.launchExternalType" class="form-control" ng-options="temp.id as temp.name for temp in vm.methodTypes"></select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12">
+                                <div class="col-sm-3">
+                                    <input type="checkbox" ng-model="vm.findForm.reworkStep" ng-true-value="'T'" ng-false-value="'F'" />
+                                    <label>{{vm.lang.REWORK_STEP}}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="checkbox" ng-model="vm.findForm.opControlInspection" ng-true-value="'T'" ng-false-value="'F'" />
+                                    <label>{{vm.lang.INSPECTION}}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="checkbox" ng-model="vm.findForm.opControlManufacturing" ng-true-value="'T'" ng-false-value="'F'" />
+                                    <label>{{vm.lang.MANUFACTURING}}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <input type="checkbox" ng-model="vm.findForm.opControlOsp" ng-true-value="'T'" ng-false-value="'F'" />
+                                    <label>{{vm.lang.OSP}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="findOperationQueryResult" class="tabcontent white-bk">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-8 col-sm-4">
+                        <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.operationGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}">
+                            <div class="fixed-length" style="width: 60px;">Cancel</div>
+                        </button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.clickOperationOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}">
+                            <div class="fixed-length" style="width: 30px;">OK</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.operationListGridContainer" gridconfig="vm.operationListGridConfig" results="vm.operationListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

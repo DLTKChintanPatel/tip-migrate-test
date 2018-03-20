@@ -229,12 +229,16 @@ class NcTaskPlanController extends NonconformanceController {
             }
             gridConfig['onRowUpdated'] = (e) =>{
                 $log.info('onRowUpdated', e);
-                this.saveTaskPlans(true);
+                let dataGrid = getGridInstance(this.ncTaskPlanGridContainer); 
+                dataGrid.saveEditData().then(data=> {
+                    this.saveTaskPlans(true);
+                })
                 // this.isRowUpdated = true;  
             }
             gridConfig['onRowUpdating'] = (e) =>{
                 $log.info('onRowUpdating', e);
-                e.cancel = true;
+                let d = $.Deferred();
+                e.cancel = d.promise();
                 let dueDateUpdated = false;
                 if(!e.oldData.dateActionDue && !e.newData.dateActionDue){
                     dueDateUpdated = true
@@ -251,16 +255,17 @@ class NcTaskPlanController extends NonconformanceController {
                                 e.component.cancelEditData();
                                 this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
                                 angular.element('#warningMess').modal('show');
+                                d.reject();
                             }
                         }else{
-                            e.cancel = false;
+                            d.resolve();
                             e.key.assignTo = e.newData.assignTo;
                         }
 
                     })
                 }
                 else{
-                    e.cancel = false;
+                    d.resolve();
                 }
 
                 
@@ -516,26 +521,27 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     saveAndNavBack() {
-        this.saveTaskPlans().then(data => {
-            // this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
-            if(this.validFail == false){
-                if(this.ncRecord.ncStatus == 'CLS'){
-                    let params ={
-                        ncsn: this.ncRecord.ncsn,
-                        ncNumber: this.ncRecord.ncnumber
+        let dataGrid = getGridInstance(this.ncTaskPlanGridContainer);
+        dataGrid.saveEditData().then(data=> {
+            this.saveTaskPlans().then(data => {
+                if(this.validFail == false){
+                    if(this.ncRecord.ncStatus == 'CLS'){
+                        let params ={
+                            ncsn: this.ncRecord.ncsn,
+                            ncNumber: this.ncRecord.ncnumber
+                        }
+                        this.ncTaskPlanService.getNcData(params).then(data =>{
+                            this.domain.setNcData(data);
+                            this.$state.go('app.nonconformance.ncclosure');
+                        })
+    
                     }
-                    this.ncTaskPlanService.getNcData(params).then(data =>{
-                        this.domain.setNcData(data);
-                        this.$state.go('app.nonconformance.ncclosure');
-                    })
-
+                    else{
+                        this.$state.go(this.fromState);
+                    }
                 }
-                else{
-                    this.$state.go(this.fromState);
-                }
-            }
+            })
         })
-
     }
 
     cancelAndNavBack() {
@@ -618,7 +624,9 @@ class NcTaskPlanController extends NonconformanceController {
                 return;
             }
             if(this.ncTaskPlanGridData[i].dateExtended && this.ncTaskPlanGridData[i].dateActionDue){
-                if(this.ncTaskPlanGridData[i].dateExtended < this.ncTaskPlanGridData[i].dateActionDue){
+                let dateExtended = this.frmtDateToDate(angular.copy(this.ncTaskPlanGridData[i].dateExtended));
+                let dateActionDue = this.frmtDateToDate(angular.copy(this.ncTaskPlanGridData[i].dateActionDue));
+                if(dateExtended < dateActionDue){
                     this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                     angular.element('#warningMess').modal('show');
                     this.validFail = true
@@ -832,8 +840,12 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     getSelectedRow() {
-        let rows = gridGetSelectedRowsDataAll(this.ncTaskPlanGridContainer);
-        return rows[0];
+        if(getGridInstance(this.ncTaskPlanGridContainer)){
+            let rows = gridGetSelectedRowsDataAll(this.ncTaskPlanGridContainer);
+            return rows[0];
+        }else{
+            return null;
+        }
     }
 
         initDragging($gridElement, self) {
