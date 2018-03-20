@@ -8,13 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -25,10 +24,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.CriteriaQuery;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,8 +44,14 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    @Autowired
+    private ProjectAccess projectAccess;
+
+    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
+
+        String busUnit = businessUnitList.get( 0 );
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
@@ -109,6 +111,10 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
+        }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
             sb.append( "\n" );
@@ -124,6 +130,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -199,8 +209,11 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFETraceableItemDTO> getTraceableItemList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFETraceableItemDTO> response = new ArrayList<>();
+
+        String busUnit = businessUnitList.get( 0 );
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
@@ -257,6 +270,10 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
+        }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
             sb.append( "\n" );
@@ -272,6 +289,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
