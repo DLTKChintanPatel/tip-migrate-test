@@ -912,24 +912,24 @@ class ShopFloorExecutionController extends ComponentController{
 
     clockOnClickOk(){
         console.log("Clock On")
-        if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.selectedWorkOrderData){
-            if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
-                this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC
-                angular.element("#clockOnModal").modal("hide")
-                angular.element("#openNcWarningModal").modal("show")
-            }
-            else if(this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
-                this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG
-                angular.element("#clockOnModal").modal("hide")
-                angular.element("#openNcWarningModal").modal("show")
-            }
-            // else if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(this.domain.selectedWorkOrderData, this.domain.originalOerationGridData)){
+        // if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.selectedWorkOrderData){
+        //     if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
+        //         this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC
+        //         angular.element("#clockOnModal").modal("hide")
+        //         angular.element("#openNcWarningModal").modal("show")
+        //     }
+        //     else if(this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
+        //         this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG
+        //         angular.element("#clockOnModal").modal("hide")
+        //         angular.element("#openNcWarningModal").modal("show")
+        //     }
+        //     // else if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(this.domain.selectedWorkOrderData, this.domain.originalOerationGridData)){
 
-            // }
-            else{
+        //     // }
+        //     else{
                 this.clockOnOrClockOff(true);
-            }
-        }
+        //     }
+        // }
 
     }
 

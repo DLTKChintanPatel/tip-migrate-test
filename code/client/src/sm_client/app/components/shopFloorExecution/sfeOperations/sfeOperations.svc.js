@@ -90,7 +90,7 @@ class sfeOperationsService {
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'workOrderQty',
                 caption: lang.TOTAL_QTY
             },
             {            
