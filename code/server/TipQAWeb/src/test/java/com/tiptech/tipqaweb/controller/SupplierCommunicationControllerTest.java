@@ -17,48 +17,49 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class SupplierCommunicationControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testGetLetterSetupList = "testGetLetterSetupList";
     private final String testSaveLetterSetup = "testSaveLetterSetup";
     private final String testDeleteLetterSetup = "testDeleteLetterSetup";
     private final String testGetLetterSetupDetails = "testGetLetterSetupDetails";
     private final String testCheckForDuplicateLetterType = "testCheckForDuplicateLetterType";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public SupplierCommunicationControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
 
     /**
-     * Test of getLetterSetupList method, of class SupplierCommunicationController.
+     * Test of getLetterSetupList method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetLetterSetupList_NullRequest() {
         try {
             //Arrange
             BaseRequestDTO request = null;
-        SupplierCommunicationController instance = new SupplierCommunicationController();
-        SupplierCommunicationResponseDTO expResult = null;
+            SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationResponseDTO expResult = null;
 
             //Act
             SupplierCommunicationResponseDTO result = instance.getLetterSetupList(request);
@@ -72,15 +73,16 @@ public class SupplierCommunicationControllerTest {
     }
 
     /**
-     * Test of getLetterSetupList method, of class SupplierCommunicationController.
+     * Test of getLetterSetupList method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetLetterSetupList_EmptyRequest() {
         try {
             //Arrange
             BaseRequestDTO request = new BaseRequestDTO();
-        SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationController instance = new SupplierCommunicationController();
 
             //Act
             SupplierCommunicationResponseDTO result = instance.getLetterSetupList(request);
@@ -97,14 +99,14 @@ public class SupplierCommunicationControllerTest {
     /**
      * Test of saveLetterSetup method, of class SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveLetterSetup_NullRequest() {
         try {
             //Arrange
             SupplierCommunicationSaveRequestDTO request = null;
-        SupplierCommunicationController instance = new SupplierCommunicationController();
-        SupplierCommunicationSaveResponseDTO expResult = null;
+            SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationSaveResponseDTO expResult = null;
 
             //Act
             SupplierCommunicationSaveResponseDTO result = instance.saveLetterSetup(request);
@@ -120,13 +122,13 @@ public class SupplierCommunicationControllerTest {
     /**
      * Test of saveLetterSetup method, of class SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveLetterSetup_EmptyRequest() {
         try {
             //Arrange
             SupplierCommunicationSaveRequestDTO request = new SupplierCommunicationSaveRequestDTO();
-        SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationController instance = new SupplierCommunicationController();
 
             //Act
             SupplierCommunicationSaveResponseDTO result = instance.saveLetterSetup(request);
@@ -141,16 +143,17 @@ public class SupplierCommunicationControllerTest {
     }
 
     /**
-     * Test of deleteLetterSetup method, of class SupplierCommunicationController.
+     * Test of deleteLetterSetup method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteLetterSetup_NullRequest() {
         try {
             //Arrange
             SupplierCommunicationSaveRequestDTO request = null;
-        SupplierCommunicationController instance = new SupplierCommunicationController();
-        SupplierCommunicationSaveResponseDTO expResult = null;
+            SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationSaveResponseDTO expResult = null;
 
             //Act
             SupplierCommunicationSaveResponseDTO result = instance.deleteLetterSetup(request);
@@ -164,15 +167,16 @@ public class SupplierCommunicationControllerTest {
     }
 
     /**
-     * Test of deleteLetterSetup method, of class SupplierCommunicationController.
+     * Test of deleteLetterSetup method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteLetterSetup_EmptyRequest() {
         try {
             //Arrange
             SupplierCommunicationSaveRequestDTO request = new SupplierCommunicationSaveRequestDTO();
-        SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationController instance = new SupplierCommunicationController();
 
             //Act
             SupplierCommunicationSaveResponseDTO result = instance.deleteLetterSetup(request);
@@ -187,16 +191,17 @@ public class SupplierCommunicationControllerTest {
     }
 
     /**
-     * Test of getLetterSetupDetails method, of class SupplierCommunicationController.
+     * Test of getLetterSetupDetails method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetLetterSetupDetails_NullRequest() {
         try {
             //Arrange
             SupplierCommunicationDetailRequestDTO request = null;
-        SupplierCommunicationController instance = new SupplierCommunicationController();
-        SupplierCommunicationDetailResponseDTO expResult = null;
+            SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationDetailResponseDTO expResult = null;
 
             //Act
             SupplierCommunicationDetailResponseDTO result = instance.getLetterSetupDetails(request);
@@ -210,15 +215,16 @@ public class SupplierCommunicationControllerTest {
     }
 
     /**
-     * Test of getLetterSetupDetails method, of class SupplierCommunicationController.
+     * Test of getLetterSetupDetails method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetLetterSetupDetails_EmptyRequest() {
         try {
             //Arrange
             SupplierCommunicationDetailRequestDTO request = new SupplierCommunicationDetailRequestDTO();
-        SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationController instance = new SupplierCommunicationController();
 
             //Act
             SupplierCommunicationDetailResponseDTO result = instance.getLetterSetupDetails(request);
@@ -233,16 +239,17 @@ public class SupplierCommunicationControllerTest {
     }
 
     /**
-     * Test of checkForDuplicateLetterType method, of class SupplierCommunicationController.
+     * Test of checkForDuplicateLetterType method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCheckForDuplicateLetterType_NullRequest() {
         try {
             //Arrange
             SupplierCommunicationDuplicateCheckRequestDTO request = null;
-        SupplierCommunicationController instance = new SupplierCommunicationController();
-        SupplierCommunicationSaveResponseDTO expResult = null;
+            SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationSaveResponseDTO expResult = null;
 
             //Act
             SupplierCommunicationSaveResponseDTO result = instance.checkForDuplicateLetterType(request);
@@ -254,17 +261,18 @@ public class SupplierCommunicationControllerTest {
             fail(testCheckForDuplicateLetterType + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
-     * Test of checkForDuplicateLetterType method, of class SupplierCommunicationController.
+     * Test of checkForDuplicateLetterType method, of class
+     * SupplierCommunicationController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCheckForDuplicateLetterType_EmptyRequest() {
         try {
             //Arrange
             SupplierCommunicationDuplicateCheckRequestDTO request = new SupplierCommunicationDuplicateCheckRequestDTO();
-        SupplierCommunicationController instance = new SupplierCommunicationController();
+            SupplierCommunicationController instance = new SupplierCommunicationController();
 
             //Act
             SupplierCommunicationSaveResponseDTO result = instance.checkForDuplicateLetterType(request);
@@ -277,5 +285,5 @@ public class SupplierCommunicationControllerTest {
             fail(testCheckForDuplicateLetterType + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

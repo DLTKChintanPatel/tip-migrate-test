@@ -106,9 +106,9 @@ public class CaTaskPlanDAO extends BaseDAO{
                 "SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
                 "FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
                 "WHERE \n" +
-                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT = :businessUnits \n");
+                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits) \n");
                 if(templateName!=null){
-                  sql.append("AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME =:templateName");  
+                  sql.append(" AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME =:templateName ");  
                 }
 
         Session session = sessionFactory.getCurrentSession();

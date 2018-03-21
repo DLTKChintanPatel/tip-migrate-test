@@ -1312,7 +1312,14 @@ public class CorrectiveActionService {
                 }
                 if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                }else{
+                    Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
+                    if(escNotifyWFL != null){
+                        Date dateToday = dateUtils.getCurrentDBDate();
+                        correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, req.getBusinessUnit()));
+                    }
                 }
+                
                 break;
             case "WCL":
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());

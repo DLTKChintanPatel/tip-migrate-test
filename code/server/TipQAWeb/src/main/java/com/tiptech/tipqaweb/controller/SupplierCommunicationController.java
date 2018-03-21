@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -25,73 +24,89 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "SupplierCommunicationController")
 public class SupplierCommunicationController {
-    final static Logger logger = LogManager.getLogger(SupplierCommunicationController.class);    
-    
+
+    final static Logger logger = LogManager.getLogger(SupplierCommunicationController.class);
+
     @Autowired
     SupplierCommunicationService supplierCommunicationService;
-    
+
     @RequestMapping(value = "/supplierCommunication/getLetterSetupList", method = RequestMethod.PUT)
-    public SupplierCommunicationResponseDTO getLetterSetupList(@RequestBody BaseRequestDTO request){
+    public SupplierCommunicationResponseDTO getLetterSetupList(@RequestBody BaseRequestDTO request) {
+        SupplierCommunicationResponseDTO response = null;
         try {
-            return supplierCommunicationService.getLetterSetupList(request);
+            if (request != null && request.validate()) {
+                return supplierCommunicationService.getLetterSetupList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            SupplierCommunicationResponseDTO response = new SupplierCommunicationResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new SupplierCommunicationResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
-    } 
-    
+        return response;
+    }
+
     @RequestMapping(value = "/supplierCommunication/saveLetterSetup", method = RequestMethod.PUT)
-    public SupplierCommunicationSaveResponseDTO saveLetterSetup(@RequestBody SupplierCommunicationSaveRequestDTO request){
+    public SupplierCommunicationSaveResponseDTO saveLetterSetup(@RequestBody SupplierCommunicationSaveRequestDTO request) {
+        SupplierCommunicationSaveResponseDTO response = null;
         try {
-            return supplierCommunicationService.saveLetterSetup(request);
+            if (request != null && request.validate()) {
+                return supplierCommunicationService.saveLetterSetup(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            SupplierCommunicationSaveResponseDTO response = new SupplierCommunicationSaveResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new SupplierCommunicationSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
-    } 
-    
+        return response;
+    }
+
     @RequestMapping(value = "/supplierCommunication/deleteLetterSetup", method = RequestMethod.PUT)
-    public SupplierCommunicationSaveResponseDTO deleteLetterSetup(@RequestBody SupplierCommunicationSaveRequestDTO request){
+    public SupplierCommunicationSaveResponseDTO deleteLetterSetup(@RequestBody SupplierCommunicationSaveRequestDTO request) {
+        SupplierCommunicationSaveResponseDTO response = null;
         try {
-            return supplierCommunicationService.deleteLetterSetup(request);
+            if (request != null && request.validate()) {
+                return supplierCommunicationService.deleteLetterSetup(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            SupplierCommunicationSaveResponseDTO response = new SupplierCommunicationSaveResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new SupplierCommunicationSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
-    } 
-    
+        return response;
+    }
+
     @RequestMapping(value = "/supplierCommunication/getLetterSetupDetails", method = RequestMethod.PUT)
-    public SupplierCommunicationDetailResponseDTO getLetterSetupDetails(@RequestBody SupplierCommunicationDetailRequestDTO request){
+    public SupplierCommunicationDetailResponseDTO getLetterSetupDetails(@RequestBody SupplierCommunicationDetailRequestDTO request) {
+        SupplierCommunicationDetailResponseDTO response = null;
         try {
-            return supplierCommunicationService.getLetterSetupDetails(request);
+            if (request != null && request.validate()) {
+                return supplierCommunicationService.getLetterSetupDetails(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            SupplierCommunicationDetailResponseDTO response = new SupplierCommunicationDetailResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new SupplierCommunicationDetailResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
-    } 
-    
+        return response;
+    }
+
     @RequestMapping(value = "/supplierCommunication/checkForDuplicateLetterType", method = RequestMethod.PUT)
-    public SupplierCommunicationSaveResponseDTO checkForDuplicateLetterType(@RequestBody SupplierCommunicationDuplicateCheckRequestDTO request){
+    public SupplierCommunicationSaveResponseDTO checkForDuplicateLetterType(@RequestBody SupplierCommunicationDuplicateCheckRequestDTO request) {
+        SupplierCommunicationSaveResponseDTO response = null;
         try {
-            return supplierCommunicationService.checkForDuplicateLetterType(request);
+            if (request != null && request.validate()) {
+                return supplierCommunicationService.checkForDuplicateLetterType(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            SupplierCommunicationSaveResponseDTO response = new SupplierCommunicationSaveResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new SupplierCommunicationSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
-    } 
+        return response;
+    }
 }

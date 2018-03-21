@@ -92,16 +92,12 @@ public class GridLayoutController {
         GridConfigDeleteResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                //GridConfigDeleteResponseDTO response = gridLayoutService.deleteGridConfig(req);
                 response = gridLayoutService.deleteGridConfig(req);
-                return response;
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            //GridConfigDeleteResponseDTO response = new GridConfigDeleteResponseDTO();
             response = new GridConfigDeleteResponseDTO();
             response.setMessage(e.getMessage());
-            //return response;
         }
         return response;
     }
