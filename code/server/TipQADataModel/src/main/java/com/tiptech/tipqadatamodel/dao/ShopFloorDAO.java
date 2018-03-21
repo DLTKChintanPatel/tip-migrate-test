@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransForToolsDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -660,6 +662,62 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "stepSn", stepSn );
         query.executeUpdate();
 
+    }
+    
+    public List<GWorkOrderOperationSteps> getToolList ( String operationCode,  long stepOrder, long subStepOrder ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
+        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        Object temp = cr.list();
+        List<GWorkOrderOperationSteps> shopToolList = (List<GWorkOrderOperationSteps>) temp;
+        return shopToolList;
+    }
+    
+    public List<SnTransForToolsDTO> getSnTransforTools ( List<String> buList, ShopRecordToolsRequestDTO req ) {
+        List<SnTransForToolsDTO> response = new ArrayList<>();
+
+        StringBuilder sb = new StringBuilder( 4092 );
+
+        sb.append( "SELECT SN_TRANS_HIST.SNSN, \n" );
+        sb.append("FROM SN_TRANS_HIST SN_TRANS_HIST \n");
+        sb.append("LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS \n");
+        sb.append("  ON (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER) \n");  
+        sb.append("  AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:bulist)) \n");
+        sb.append("WHERE (SN_TRANS_HIST.operation = :operation) \n");
+        sb.append("AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) \n");
+        sb.append("AND (SN_TRANS_HIST.STEP_ORDER_SUB = :stepOrderSub) \n");
+        sb.append("AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) \n");
+        sb.append("AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) \n");
+        sb.append("AND (SN_TRANS_HIST.R_STATUS = 'A') \n");
+        
+        sb.append("ORDER BY SN_TRANS_HIST.SERIALNUM, \n");
+        sb.append("SN_TRANS_HIST.PART_NUMBER, \n");
+        sb.append("SN_TRANS_HIST.OPDATETIME ");
+
+        logger.debug( sb.toString() );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "bulist", buList );
+        query.setParameter( "stepOrder", req.getStepOrder() );
+        query.setParameter( "operation", req.getOperationCode() );
+        query.setParameter( "stepOrderSub", req.getStepOrderSub() );
+        query.setParameter( "workOrder", req.getWorkOrder() );
+        query.setParameter( "businessUnit", req.getBusinessUnit() );
+
+        List<Object[]> qlist = query.list();
+
+        for ( Object item[] : qlist ) {
+            SnTransForToolsDTO dto = new SnTransForToolsDTO();
+            dto.setSnsn((item[0].toString()));
+            response.add(dto);
+        }
+
+        return response;
     }
 
 }

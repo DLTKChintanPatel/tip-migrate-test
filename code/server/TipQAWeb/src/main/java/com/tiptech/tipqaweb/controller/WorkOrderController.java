@@ -100,7 +100,7 @@ public class WorkOrderController {
      public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request){
          WorkOrderOperationsListResponseDTO response = null;
          try{
-             if (request != null && request.validate()) {
+             if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
              response = workOrderService.getWorkOrderOperationsList(request);
              }
          }catch(Throwable th){
