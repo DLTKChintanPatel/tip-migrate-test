@@ -327,6 +327,7 @@ class ShopFloorExecutionController extends ComponentController {
                 // should never get here.
                 break;
         
+        }
     }
 
     changeQEChoice() {
