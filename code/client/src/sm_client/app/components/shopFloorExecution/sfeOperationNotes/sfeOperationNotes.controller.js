@@ -52,9 +52,8 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
 
     getOperationNotesData(){
 
-         //****** Currently Hard Coded *******//
          let request = {
-            stepSn: 61498,
+            stepSn: this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
             businessUnit: this.userData.businessUnit
         }
 
@@ -74,9 +73,8 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
     
     saveOperationData(){
 
-        //****** Currently Hard Coded *******//
         let request = {
-            stepSn: 61498,
+            stepSn: this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
             text: this.operationNotes.text,
             businessUnit: this.userData.businessUnit
         }

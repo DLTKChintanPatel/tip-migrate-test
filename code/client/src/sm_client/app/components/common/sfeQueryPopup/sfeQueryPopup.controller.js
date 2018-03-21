@@ -15,34 +15,29 @@ class SFEQueryPopupController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
-        let newc = {
-            "id": "",
-            "name": this.vari[0].COLUMN_ELEMENT,
-            "group": "",
-            "opGroup": ""
-        };
-
         this.colsrcTI = {};
         this.columnsTI = [];
-        this.columnsTI.push(newc);
         this.colsrcTI.columns = this.columnsTI;
         this.opsTI = new Map(); // group name, then array of operations for that group
         this.opsrcTI = {};
         this.valsrcTI = {};
+        this.savedQueriesTI = [];
 
         this.colsrcWO = {};
         this.columnsWO = [];
-        this.columnsWO.push(newc);
         this.colsrcWO.columns = this.columnsWO;
         this.opsWO = new Map(); // group name, then array of operations for that group
         this.opsrcWO = {};
         this.valsrcWO = {};
+        this.savedQueriesWO = [];
 
         this.queryView = [];
         this.bindCounter = 0;
         this.counter = 1;
 
         this.queryType = "SFE_WO";
+
+        this.setLocalType();
 
         this.colsrc = this.colsrcWO;
         this.ops = this.opsWO; // group name, then array of operations for that group
@@ -53,22 +48,25 @@ class SFEQueryPopupController extends ComponentController {
         this.lang = this.vari[0];
         this.getSetup();
 
+
         qpc = this;
     }
 
     setLocalType() {
-        if ( this.queryType == "SFE_WO" ) {
+        if (this.queryType == "SFE_WO") {
             this.colsrc = this.colsrcWO;
             this.ops = this.opsWO; // group name, then array of operations for that group
             this.opsrc = this.opsrcWO;
             this.valsrc = this.valsrcWO;
             this.columns = this.columnsWO;
+            this.savedQueries = this.savedQueriesWO;
         } else {
             this.colsrc = this.colsrcTI;
             this.ops = this.opsTI; // group name, then array of operations for that group
             this.opsrc = this.opsrcTI;
             this.valsrc = this.valsrcTI;
             this.columns = this.columnsTI;
+            this.savedQueries = this.savedQueriesTI;
         }
     }
 
@@ -178,26 +176,14 @@ class SFEQueryPopupController extends ComponentController {
                     let name = "op" + key;
                     self.opsrcTI[name] = val;
                 });
-                if (this.internalUser) {
-                    self.getUserSavedQueries(self);
-                } else {
-                    self.getBlankQuery();
-                }
-                // run the default
-                // if ( parentScope.autoLoad ) {
-                //     if ( parentScope.useDefault ) {
-                //         this.waitForDefaultQuery(this.$timeout, 1);
-                //     } else {
-                //         this.applyQuery();
-                //     }
-                // }
+                self.getUserSavedQueries(self);
             }
         });
     }
 
     getUserSavedQueries(self, eid) {
         self.dataService.getSFSavedQueries().then(data => {
-            $log.info('querySetup Received: ', data);
+            $log.info('getUserSavedQueries Received: ', data);
             if (data.message) {
                 self.$state.go('error', { data: data.message });
             } else {
@@ -224,7 +210,6 @@ class SFEQueryPopupController extends ComponentController {
                             if (self.queryType === "SFE_WO") {
                                 self.currentQuery = self.defaultQueryWO;
                                 self.currentQueryId = newq.id;
-                                self.isDefault = true;
                                 self.selectQueryId = newq.id;
                             }
                         }
@@ -251,31 +236,31 @@ class SFEQueryPopupController extends ComponentController {
                             if (self.queryType === "SFE_TI") {
                                 self.currentQuery = self.defaultQueryTI;
                                 self.currentQueryId = newq.id;
-                                self.isDefault = true;
                                 self.selectQueryId = newq.id;
                             }
                         }
                         if (newq.isMachine) {
-                            this.machineQuery = newq;
-                            this.machineQueryId = newq.id;
+                            self.machineQuery = newq;
+                            self.machineQueryId = newq.id;
                             // this.runQuery(this.machineQuery);
                         }
                     }
                 }
-                if (self.queryType === 'SFE_TI' && this.machineQuery) {
-                    this.currentQuery = this.machineQuery;
-                    self.currentQueryId = this.machineQueryId;
+                self.setLocalType();
+
+                if (self.queryType === 'SFE_TI' && self.machineQuery) {
+                    self.currentQuery = self.machineQuery;
+                    self.currentQueryId = self.machineQueryId;
                 }
-                if (eid) {
-                    this.selectQueryId = eid;
-                    this.currentQuery = this.getSavedQueryById(eid);
-                    this.currentQueryId = eid;
-                    this.isDefault = this.currentQuery.isDefault;
-                    this.runQuery(this.currentQuery);
+                if ( eid || eid === 0 ) {
+                    self.selectQueryId = eid;
+                    self.currentQuery = self.getSavedQueryById(eid);
+                    self.currentQueryId = eid;
+                    //self.runQuery(self.currentQuery);
                 }
 
-                if (this.currentQuery) {
-                    this.prepareUIFields();
+                if (self.currentQuery) {
+                    self.prepareUIFields();
                 }
 
             }
@@ -283,16 +268,138 @@ class SFEQueryPopupController extends ComponentController {
 
     }
 
+    onChangeOfSavedQueryDropdown() {
+        $log.info("onChangeOfSavedQueryDropdown");
+        //this.defaultUiFields();
+        this.clearFilters();
+        $log.info("selectQueryId: " + this.selectQueryId);
+        this.currentQuery = this.getSavedQueryById(this.selectQueryId);
+        if ( this.currentQuery ) {
+            this.currentQueryId = this.currentQuery.id;
+            this.prepareUIFields();
+        }
+        // this.triggerDependencyChangesForQuantityViewUiFields();
+        //let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
+        //this.runQuery(this.currentQuery);
+    }
+
+    openSaveQueryModal() {
+        let isValid = false;
+        try {
+            isValid = this.validateQueryBuilderRequiredFields();
+        } catch (e) {
+            console.log('some error while validating query builder');
+        }
+        if (!isValid) {
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        if (this.currentQuery) {
+            this.newQueryName = this.currentQuery.name;
+        }
+        this.markDefault = this.currentQuery.isDefault;
+        this.markMachine = this.currentQuery.isMachine;
+        angular.element('#SaveQueryModal').modal('show');
+    }
+
+    openDeleteQueryModal() {
+        if ( this.currentQueryId || this.currentQueryId === 0 ) {
+            angular.element('#DeleteQueryModal').modal('show');
+        }
+    }
+
+    saveQuery() {
+        let crit = this.captureConditions();
+
+        let qdef = this.markDefault ? "T" : "F";
+        let mdef = this.markMachine ? "T" : "F";
+
+        let equery;
+        if (mdef !== "T") {
+            equery = this.getSavedQueryByName(this.newQueryName);
+        }
+
+        let q = {
+            "conditions": crit
+        }
+
+        let qId = 0;
+        if (equery) {
+            qId = equery.id;
+        }
+
+        var params = {
+            "id": qId,
+            "name": this.newQueryName,
+            "queryType": this.queryType,
+            "qDefault": qdef,
+            "conditions": JSON.stringify(q)
+        }
+
+        var self = this;
+
+        if (mdef === 'T') {
+            params = {
+                "name": this.newQueryName,
+                "conditions": JSON.stringify(q)
+            };
+            this.dataService.saveSFMachineQuery(params).then(data => {
+                $log.info('Received: ', data);
+                self.querySaveComplete = data.data.success;
+                self.getUserSavedQueries(this, 0);
+            });
+        } else {
+            this.dataService.saveSFUserQuery(params).then(data => {
+                $log.info('Received: ', data);
+                self.querySaveComplete = true;
+                var savedId = data.data.id;
+                $log.info("savedId: " + savedId)
+                self.getUserSavedQueries(this, savedId);
+            });
+        }
+    }
+     
+    deleteQuery() {
+        let self = this;
+        let selectQuery = this.getSavedQueryById(this.currentQuery.id);
+        if ( selectQuery.isMachine ) {
+            this.dataService.deleteSFMachineQuery().then(data => {
+                if ( data.data.success ) {
+                    console.log('query deleted successfully');
+                    self.newQueryName = "";
+                }
+                self.getUserSavedQueries(self);
+            });
+        } else {
+            let params = {
+                id: this.currentQuery.id,
+                queryType: this.queryType
+            }
+            this.dataService.deleteUserQuery(params).then(data => {
+                console.log('query deleted successfully');
+                self.newQueryName = "";
+                self.getUserSavedQueries(self);
+            });
+        }
+    }
+
+    getSavedQueryByName(name) {
+        return this.savedQueries.find(function (q) {
+            return q.name === name;
+        });
+    }
+
     getSavedQueryById(eid) {
-        let woQ =  this.savedQueriesWO.find(function (q) {
-            return q.id === id;
+        let woQ = this.savedQueriesWO.find(function (q) {
+            return q.id === eid;
         });
 
-        let tiQ = this.savedQueriesWO.find(function (q) {
-            return q.id === id;
+        let tiQ = this.savedQueriesTI.find(function (q) {
+            return q.id === eid;
         });
 
-        if ( woQ ) {
+        if (woQ) {
             return woQ;
         } else {
             return tiQ;
@@ -314,7 +421,10 @@ class SFEQueryPopupController extends ComponentController {
         $log.info("changeQueryType: " + this.queryType);
         parentScope.domain.setQueryType(this.queryType);
         this.clearFilters();
-        if (this.queryType === "SFE_WO") {
+        this.setLocalType();
+        this.currentQueryId = null;
+        this.currentQuery = null;
+       if (this.queryType === "SFE_WO") {
             this.colsrc = this.colsrcWO;
             this.ops = this.opsWO; // group name, then array of operations for that group
             this.opsrc = this.opsrcWO;
@@ -330,7 +440,7 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     getColumnById(cid) {
-        return this.columns.find(function(o){return o.id == cid});
+        return this.columns.find(function (o) { return o.id == cid });
     }
 
     onColumnChange(bindValue, id) {
@@ -350,28 +460,28 @@ class SFEQueryPopupController extends ComponentController {
     getOpById(oid) {
         var iter = this.ops.values();
         var arr;
-        while ( arr = iter.next().value ) {
-            var op = arr.find(function(o){return o.id === oid;});
-            if ( op ) {
+        while (arr = iter.next().value) {
+            var op = arr.find(function (o) { return o.id === oid; });
+            if (op) {
                 return op;
             }
         }
     }
 
-    onOperationChange(bindValue,id) {
+    onOperationChange(bindValue, id) {
         let menu = this.lookUpUIElementById[id];
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onOperationChange.oid = " + oid);
-        if ( oid ) {
+        if (oid) {
             let op = this.getOpById(oid);
-            var element = this.lookUpUIElementById[id+1];
-            if ( op.valAllowed == "F" ) {
+            var element = this.lookUpUIElementById[id + 1];
+            if (op.valAllowed == "F") {
                 element.isReadOnly = true;
                 element.bindValue = "";
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
-                switch ( op.valType ) {
+                switch (op.valType) {
                     case "date":
                         element.elementType = "QBinputDate";
                         break;
@@ -397,7 +507,7 @@ class SFEQueryPopupController extends ComponentController {
                         break;
                 }
             }
-            
+
         }
     }
 
@@ -462,7 +572,7 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     prepareUIFields() {
-        
+
         let column = {
             // id: this.counter++,
             elementType: "dropdownOper",
@@ -476,31 +586,31 @@ class SFEQueryPopupController extends ComponentController {
             // bindValue: "column" + this.bindCounter,
             ngChangeEventName: "onColumnChange"
         },
-        operation = {
-            // id: this.counter++,
-            elementType: "dropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            //dropdownselection: "ops",
-            // bindValue: "operation" + this.bindCounter,
-            ngChangeEventName: "onOperationChange",
-        },
-        criteria = {
-            // id: this.counter++,
-            //elementType: "QBinput",
-            displayLabelID: "CRITERIA",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
-            // bindValue: "criteria" + this.bindCounter,
-            ngClickEventName: "deleteCondition"
-        };
+            operation = {
+                // id: this.counter++,
+                elementType: "dropdownOper",
+                displayLabelID: "BLANK",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "opsrc",
+                width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+                //dropdownselection: "ops",
+                // bindValue: "operation" + this.bindCounter,
+                ngChangeEventName: "onOperationChange",
+            },
+            criteria = {
+                // id: this.counter++,
+                //elementType: "QBinput",
+                displayLabelID: "CRITERIA",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+                // bindValue: "criteria" + this.bindCounter,
+                ngClickEventName: "deleteCondition"
+            };
 
         this.queryView = [];
         this.counter = 1;
@@ -511,7 +621,7 @@ class SFEQueryPopupController extends ComponentController {
         if (this.currentQuery && this.currentQuery.conditions) {
             this.currentQuery.conditions.forEach(function (item, index) {
                 self.bindCounter++;
-    
+
                 $log.info("columnValue: " + item.columnValue);
                 let columnField = angular.copy(column);
                 columnField.id = self.counter++;
@@ -524,7 +634,7 @@ class SFEQueryPopupController extends ComponentController {
                 let field = self.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
                 $log.info("prepareUIFields opGroup: " + opGroup);
-    
+
                 let operationField = angular.copy(operation);
                 operationField.id = self.counter++;
                 operationField.dropdownselection = opGroup;
@@ -536,13 +646,13 @@ class SFEQueryPopupController extends ComponentController {
 
                 let op = self.getOpById(item.operationValue);
                 $log.info("prepareUIFields op: " + op);
-    
-               
+
+
                 let criteriaField = angular.copy(criteria);
                 criteriaField.id = self.counter++;
                 criteriaField.bindValue = "criteria" + self.bindCounter;
                 criteriaField.dataSource = self.valsrc;
-                switch ( op.valType ) {
+                switch (op.valType) {
                     case "date":
                         criteriaField.elementType = "QBinputDate";
                         break;
@@ -573,7 +683,7 @@ class SFEQueryPopupController extends ComponentController {
                         criteriaField.elementType = "QBinput";
                         break;
                 }
-                switch ( op.valType ) {
+                switch (op.valType) {
                     case "listtext":
                         criteriaField.defaultValue = item.criteriaValue.join(',');
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
@@ -591,7 +701,7 @@ class SFEQueryPopupController extends ComponentController {
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
                         break;
                     default:
-                        if ( op.valAllowed == "T") {
+                        if (op.valAllowed == "T") {
                             criteriaField.defaultValue = item.criteriaValue[0];
                         } else {
                             criteriaField.defaultValue = "";
@@ -600,12 +710,12 @@ class SFEQueryPopupController extends ComponentController {
                         break;
                 }
                 criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
-                if ( item.criteriaValue ) $log.info("criteriaField.length: " + item.criteriaValue.length);
-                
+                if (item.criteriaValue) $log.info("criteriaField.length: " + item.criteriaValue.length);
+
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);
                 self.queryView.push(criteriaField);
-                
+
             });
         }
         //this.assignUILayoutDataSources(this.queryView);
@@ -626,14 +736,14 @@ class SFEQueryPopupController extends ComponentController {
                 break;
             }
         }
-        
+
         if (index !== -1) {
-            for (var j = index-2; j <= index; j++) {
+            for (var j = index - 2; j <= index; j++) {
                 if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }
             }
-            this.queryView.splice(index-2, 3);
+            this.queryView.splice(index - 2, 3);
         }
     }
 
@@ -686,11 +796,11 @@ class SFEQueryPopupController extends ComponentController {
         $log.info("sreg: " + sreg);
 
         let self = this;
-        
+
         let tempCondition = {};
         this.queryView.forEach(function (element, index) {
             let key = null;
-            switch ( index%3 ) {
+            switch (index % 3) {
                 case 0:
                     key = "columnValue";
                     if (element.dataSource && element.dataSource[element.bindValue]) {
@@ -706,16 +816,16 @@ class SFEQueryPopupController extends ComponentController {
                 case 2:
                     key = "criteriaValue";
                     let op = self.getOpById(tempCondition.operationValue);
-                    if ( op.valAllowed == "T" ) {
-                        switch ( op.valType ) {
+                    if (op.valAllowed == "T") {
+                        switch (op.valType) {
                             case "listtext":
                                 var result = [];
                                 let str = element.dataSource[element.bindValue];
                                 $log.info("str: " + str);
                                 let temp = str.split(sreg);
-                                temp.forEach(function(s){
+                                temp.forEach(function (s) {
                                     $log.info("s: " + s);
-                                    if ( s.trim() ) {
+                                    if (s.trim()) {
                                         result.push(s.trim());
                                     }
                                 });
@@ -742,7 +852,7 @@ class SFEQueryPopupController extends ComponentController {
                                 break;
                         }
                     }
-                    
+
                     conditions.push(tempCondition);
                     tempCondition = {};
                     break;
@@ -751,8 +861,8 @@ class SFEQueryPopupController extends ComponentController {
             }
         });
 
-       $log.info("captureConditions: " + JSON.stringify(conditions) );
-       return  conditions;
+        $log.info("captureConditions: " + JSON.stringify(conditions));
+        return conditions;
     }
 
     validateQueryBuilderRequiredFields() {

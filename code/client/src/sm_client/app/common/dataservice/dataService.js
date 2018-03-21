@@ -2384,8 +2384,24 @@ class DataService {
         return this.doPut('sfquery/getSavedQueries');
     }
 
+    getSfeClock(params) {
+        return this.doPut('sf/getClockedTime',params);
+    }
+
     getItemMasterHold(params) {
         return this.doPut('/getItemMasterOnHold', params);
+    }
+
+    saveSFUserQuery(params) {
+        return this.doPut('sfquery/saveUserQuery', params);
+    }
+
+    saveSFMachineQuery(params) {
+        return this.doPut('sfquery/saveMachineQuery', params);
+    }
+
+    deleteSFMachineQuery() {
+        return this.doPut('sfquery/deleteMachineQuery');
     }
 
     // Find Forms

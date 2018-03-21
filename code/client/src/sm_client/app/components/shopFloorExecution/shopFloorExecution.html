@@ -78,7 +78,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keyup="$event.keyCode == 13 && vm.qeQueryBegin()" />
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" />
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}">
                         </datalist>
@@ -168,7 +168,7 @@
     </ul>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="col-md-1 col-sm-1">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="" ng-hide=""><i class="glyphicon glyphicon-time noMargin"></i> </button>
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOerationGridData.length < 1" ng-hide=""><i class="glyphicon glyphicon-time noMargin"></i> </button>
         </div>
         <div class="col-md-2 col-sm-3">
             <i class="tasks"></i>
