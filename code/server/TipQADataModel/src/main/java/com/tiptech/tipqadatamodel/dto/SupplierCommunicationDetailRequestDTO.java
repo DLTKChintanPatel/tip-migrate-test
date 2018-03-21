@@ -6,6 +6,8 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  * author: mwi
  */
@@ -82,6 +84,17 @@ public class SupplierCommunicationDetailRequestDTO {
 
     public void setCloseMtsn(long closeMtsn) {
         this.closeMtsn = closeMtsn;
+    }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getSrVendorLetterPk() == 0 || isNull(this.getSrVendorLetterPk())) {
+            String message = "Supplier Communication Detail request expects a value for the following : \nReceived the values :\nGet Sr Vendor Letter Pk : " + getSrVendorLetterPk();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
     }
     
 }
