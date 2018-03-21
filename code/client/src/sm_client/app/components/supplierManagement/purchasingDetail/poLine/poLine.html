@@ -143,6 +143,12 @@
                     <label for="planningStatus" style="float:right">{{vm.vari[0].PLANNING_STATUS}}</label>
                 </div>
                 <div class="col-sm-7">
+                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate()" id="planningStatus" ng-model="vm.poLineService.currentPOLine.planningStatus">
+                </div>
+                <div class="col-sm-5">
+                    <label for="inspectionRequired" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
+                </div>
+                <div class="col-sm-7">
                     <label>
                         <input type="checkbox" ng-disabled="!vm.poLineService.userCanEdit" id="inspectionRequired" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newInspRequired">
                     </label>

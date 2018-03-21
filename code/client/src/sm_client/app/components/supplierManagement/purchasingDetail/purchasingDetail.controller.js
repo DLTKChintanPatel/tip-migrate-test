@@ -201,11 +201,10 @@ class PurchasingDetailController extends SupplierManagementController{
             params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
             $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
             this.pdService.updatePD(params);
-            //need some logic to hide reactivated from the inactive list in the other grid view...starting here
             if(params.rStatusNeedsUpdate)
             {
                 params.rStatusNeedsUpdate = false;
-                this.poLineService.currentPoActiveStatus = activeStatusToggle;                    
+                this.poLineService.currentPoActiveStatus = activeStatusToggle;
             }
 
         }   
