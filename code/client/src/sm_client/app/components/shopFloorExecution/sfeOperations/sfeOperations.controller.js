@@ -61,6 +61,7 @@ class SfeListController extends ShopFloorExecutionController {
             let params ={
                 workOrder: this.domain.selectedWorkOrderData.workOrder,
                 routeRev: this.domain.selectedWorkOrderData.routeRev,
+                businessUnit: this.userData.businessUnit,
             }
             this.sfeOperationsService.getOperationsList(params).then(data =>{
                 if(data.message){
@@ -110,6 +111,7 @@ class SfeListController extends ShopFloorExecutionController {
                     this.domain.currentOperationInfo.operation = {}
                     this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
                     this.domain.clearOperationDependentData();
+                this.domain.setCurrentOperationInfo(selectedRow);
                 }
                 else if(selectedRow.operationCode){
                     this.performValidationForSelectedRow(selectedRow)
@@ -175,6 +177,7 @@ class SfeListController extends ShopFloorExecutionController {
                 this.domain.currentOperationInfo.woOperationStepRecord = e.data
             }
             else if(e.data.operationCode){
+                this.domain.setCurrentOperationInfo(e.data);
                 this.performValidationForSelectedRow(e.data)
             }
             

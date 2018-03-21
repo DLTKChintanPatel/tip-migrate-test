@@ -2393,7 +2393,7 @@ class DataService {
         return this.doPut( 'sf/findOperationList', params );
     }
 
-    getShopRecordToolsData(){
+    getShopRecordToolsData(params){
         return this.doPut( 'sf/shopRecordTools', params );
     }
 

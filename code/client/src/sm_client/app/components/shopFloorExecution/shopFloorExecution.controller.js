@@ -38,10 +38,11 @@ class ShopFloorExecutionController extends ComponentController{
         this.viewTimeGridContainer = "viewTimeGridContainer";
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
         this.serialNumbersGridContainer = "serialNumbersGridContainer";
-        this.shopDataCollectionGridContainer = "shopDataCollectionGridContainer";
+        this.shopToolsGridContainer = "shopToolsGridContainer";
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData =[]
         this.viewTimeGridData = []
+        this.shopToolsGridData =[];
         this.laborType = "REG"
         if (!this.vari){
             this.initLanguage($timeout);
@@ -1047,18 +1048,52 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     shopData(){
-
-        this.shopDataCollectionGridConfig = this.getShopDataCollectionGridConfigs();
-        angular.element("#shopDataModal").modal("show")
-}
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
+            let params = {
+                operationCode: this.domain.currentOperationInfo.operationCode,
+                stepOrder: this.domain.currentOperationInfo.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.stepOrderSub,
+                partNumber: this.domain.selectedWorkOrderData.partNumber,
+                workOrder: this.domain.selectedWorkOrderData.workOrder, 
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getShopRecordToolsData(params)
+                .then(data => {
+                    $log.info('get shopTools Data: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message
+                        angular.element("#warningModalParent").modal("show")
+                    } else {
+                        angular.element("#shopDataModal").modal("show")
+                        if(data.data.sfetoolUsageDTO){
+                            this.shopToolsGridData = data.data.sfetoolUsageDTO;
+                        }else{
+                            this.shopToolsGridData =[];
+                        }
+                        this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                    }
+                });    
+        }
+        else{
+            angular.element("#shopDataModal").modal("show")
+            this.shopToolsGridData =[];
+            this.shopToolsGridConfig = this.getShopToolsGridConfig();
+        }
+    }
 
     fullScreenModal(){
         this.scope.$broadcast('sfeFullScreenModal');
     }
 
-    getShopDataCollectionGridConfigs() {
+    getShopToolsGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);   
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 300;
@@ -1069,12 +1104,12 @@ class ShopFloorExecutionController extends ComponentController{
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'skillLevel',
+                dataField: 'toolNum',
                 caption: lang.TOOL_NUMBER
             },
             {
                 alignment: 'center',
-                dataField: 'skillDesc',
+                dataField: 'toolNumDesc',
                 caption: lang.DESCRIPTION
             },
         ];
