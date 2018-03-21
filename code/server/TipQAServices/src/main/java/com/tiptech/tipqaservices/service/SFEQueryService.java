@@ -4,15 +4,11 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SFEQueryDAO;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
-import com.tiptech.tipqaservices.dto.SFQueryDeleteMachineRequestDTO;
-import com.tiptech.tipqaservices.dto.SFQueryDeleteMachineResponseDTO;
-import com.tiptech.tipqaservices.dto.SFQueryDeleteUserRequestDTO;
-import com.tiptech.tipqaservices.dto.SFQueryDeleteUserResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
-import com.tiptech.tipqaservices.dto.SFQuerySaveMachineResponseDTO;
-import com.tiptech.tipqaservices.dto.SFQuerySaveUserRequestDTO;
-import com.tiptech.tipqaservices.dto.SFQuerySaveUserResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQueryMachineResponseDTO;
+import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
+import com.tiptech.tipqaservices.dto.QuerySaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +18,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -51,12 +46,19 @@ public class SFEQueryService {
     @Autowired
     private UserInfo userInfo;
     
-    public SFQuerySaveUserResponseDTO saveUserQuery ( SFQuerySaveUserRequestDTO req ) {
-        return new SFQuerySaveUserResponseDTO();
-    }
-    
-    public SFQueryDeleteUserResponseDTO deleteUserQuery ( SFQueryDeleteUserRequestDTO req ) {
-        return new SFQueryDeleteUserResponseDTO();
+    public QuerySaveResponseDTO saveUserQuery ( QuerySaveRequestDTO req ) {
+        QuerySaveResponseDTO response = new QuerySaveResponseDTO();
+        
+        if ( "T".equals( req.getqDefault() ) ) {
+            int cnt = queryDAO.clearDefaultQuery(userInfo.getLoginId(), "SFE_WO" );
+            cnt += queryDAO.clearDefaultQuery(userInfo.getLoginId(), "SFE_TI" );
+            logger.debug("saveUserQuery cleared: " + Integer.toString( cnt ) );
+        }
+        
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
+        response.setId(sq.getId());
+        
+        return response;
     }
     
     public SFQuerySetupResponseDTO getSetup ( String remoteHost ) throws Exception {
@@ -68,13 +70,13 @@ public class SFEQueryService {
         return response;
     }
     
-    public SFQuerySaveMachineResponseDTO saveMachineQuery ( String remoteHost, SFQuerySaveMachineRequestDTO req ) throws Exception {
-        SFQuerySaveMachineResponseDTO response = new SFQuerySaveMachineResponseDTO();
-        if ( StringUtils.isEmpty( req.getName() )) {
-            
-        }
+    public SFQueryMachineResponseDTO saveMachineQuery ( String remoteHost, SFQuerySaveMachineRequestDTO req ) throws Exception {
+        SFQueryMachineResponseDTO response = new SFQueryMachineResponseDTO();
         String name = req.getName();
         if ( !name.endsWith( "(M)") ) {
+            if ( name.length() > 50 ) {
+                name = name.substring( 0, 50 );
+            }
             name = name + " (M)";
         }
         
@@ -84,8 +86,17 @@ public class SFEQueryService {
         return response;
     }
     
-    public SFQueryDeleteMachineResponseDTO deleteMachineQuery ( String remoteHost, SFQueryDeleteMachineRequestDTO req ) {
-        return new SFQueryDeleteMachineResponseDTO();
+    public SFQueryMachineResponseDTO deleteMachineQuery ( String remoteHost ) {
+        
+        SFQueryMachineResponseDTO response = new SFQueryMachineResponseDTO();
+        
+        String busUnit = userInfo.getBusinessUnit();
+        
+        boolean success = sfeQueryDAO.deleteMachineQuery( remoteHost, busUnit);
+        response.setSuccess( success );
+        
+        return response;
+        
     }
     
     public SFQueryGetSavedResponseDTO getSavedQueries ( String remoteHost ) {
@@ -97,7 +108,6 @@ public class SFEQueryService {
         for ( QSavedQuery rec : wolist ) {
             QSavedQueryDTO dto = new QSavedQueryDTO();
             BeanUtils.copyProperties( rec, dto );
-            dto.setqMachine( "F" );
             woDtoList.add( dto );
         }
         
