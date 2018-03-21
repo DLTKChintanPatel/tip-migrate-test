@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
@@ -103,6 +105,20 @@ public class WorkOrderController {
              response = workOrderService.getWorkOrderOperationsList(request);
          }catch(Throwable th){
              response = new WorkOrderOperationsListResponseDTO();
+             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             logger.error(th.getMessage(), th);
+             response.setMessage("Exception Occured: " + th.getMessage()); 
+         }
+         return response;
+     }
+     
+    @RequestMapping(value = "/getGSerialAssignRecords", method = RequestMethod.PUT)
+     public GetGSerialAssignRecordsResponseDTO getWorkOrderOperationsList(@RequestBody GetGSerialAssignRecordsRequestDTO request){
+         GetGSerialAssignRecordsResponseDTO response = null;
+         try{
+             response = workOrderService.getGSerialAssignRecords(request);
+         }catch(Throwable th){
+             response = new GetGSerialAssignRecordsResponseDTO();
              response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
              logger.error(th.getMessage(), th);
              response.setMessage("Exception Occured: " + th.getMessage()); 
