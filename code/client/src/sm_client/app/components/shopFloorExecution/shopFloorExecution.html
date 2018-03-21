@@ -1,3 +1,21 @@
+<div id="operationQuickView" style="margin-left:-10px;height:100%;width: 0;position: fixed;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+    <div class="col-sm-12" style="top:15%; padding-right: 0px; padding-left: 0px">
+        <tipgrid 
+            gridcontainer="vm.sfeOperationQuickGridContainer" 
+            gridconfig="vm.sfeOperationQuickGridConfig" 
+            results="vm.sfeOperationQuickGridData" 
+            gridcanedit="vm.sfeOperationQuickgridCanEdit"
+            stategenericname="vm.sfeOperationQuickGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeOperationQuickGridContainer]"
+            lang="vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+        </tipgrid> 
+    </div>
+</div>
+<div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
 <div class="header-contents row white-bk" style="margin: 0px;">
     <div class="col-sm-12">
         <div class="row">
@@ -60,7 +78,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keyup="$event.keyCode == 13 && vm.qeQueryBegin()" />
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" />
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}">
                         </datalist>
@@ -149,6 +167,9 @@
         </li>
     </ul>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+        <div class="col-md-1 col-sm-1">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOerationGridData.length < 1" ng-hide=""><i class="glyphicon glyphicon-time noMargin"></i> </button>
+        </div>
         <div class="col-md-2 col-sm-3">
             <i class="tasks"></i>
             <button class="btn btn-xs btn-default" ng-disabled="false" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -156,22 +177,23 @@
             <button class="btn btn-xs btn-default" ng-disabled="false" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-xs btn-default" ng-disabled="false" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
-        <div class="col-md-4 col-sm-5">
+        <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         </div>
-        <div class=" col-md-offset-3 col-md-3 col-sm-4 ">
+        <div class=" col-md-offset-2 col-md-3 col-sm-4 ">
             <!-- enable -->
-            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary " ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button> 
             <!-- disabled -->
-            <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLICK_ON}}" ng-click="vm.openCLockOnModal()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.openClockOnModal()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary" ng-click="" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
+            <button class="btn btn-md btn-sm btn-default" ng-click="vm.fullScreenModal()" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-list-alt"></span> </button>
         </div>
     </div>
     <ui-view></ui-view>
+</div>
 </div>
 
 <tipitemmastercontrolform lang='vm.vari[0]' pagescope='vm'></tipitemmastercontrolform>
@@ -189,6 +211,21 @@
         </div>
     </div>
 </div>
+
+<!-- Warning Open NC Modal -->
+<div class="modal" id="openNcWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <span>{{ vm.warningMessage  }}</span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.openNcWarningModalClickNo()">{{vm.vari[0].NO}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.openNcWarningModalClickYes()">{{vm.vari[0].YES}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 <!-- Skill Level Warning Modal -->
 <div class="modal" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -340,29 +377,31 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        {{vm.vari[0].LABOR_TYPE}}:
+                    <div class="col-sm-3">
+                        <label>
+                            {{vm.vari[0].LABOR_TYPE}}:
+                        </label>
                     </div>
-                    <div class="col-sm-2">
-                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" value="SET">{{vm.vari[0].SETUP}}
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
                     </div>
-                    <div class="col-sm-2">
-                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" value="REG"> {{vm.vari[0].REGULAR}}
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
                     </div>
-                    <div class="col-sm-2">
-                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" value="REW">{{vm.vari[0].REWORK}}
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-12 has-feedback">
+                    <div class="col-sm-5 has-feedback">
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" ng-model="vm.ncNumber" class="form-control" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.clockOnOrClockOff(true)">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.clockOnClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -405,6 +444,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clocked on Warning Modal -->
+<div class="modal" id="clockedOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span> {{ vm.warningMessage }} </span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clockOnOrClockOff(false)">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>

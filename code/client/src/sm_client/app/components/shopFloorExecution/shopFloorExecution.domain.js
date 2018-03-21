@@ -7,9 +7,10 @@ class ShopFloorExecutionDomain {
         SFE.set(this,{});
         this.isOperationAccesible = true
         this.currentOperationInfo = {};
-		this.selectedWorkOrderData = {};
-        this.selectedClockedListRow = null;
-        this.clockedGridResults = [];
+        this.selectedWorkOrderData = {};
+        this.originalOerationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
+        // this.selectedClockedListRow = null;
+        // this.clockedGridResults = [];
 
         this.infoTI = {
             "queryType" : 'SFE_TI',
@@ -36,8 +37,6 @@ class ShopFloorExecutionDomain {
         this.current = this.infoWO;
         this.sfePwAdmin = {};
         this.sfeList = null;
-        this.operationList = null;
-        this.operationRowData = null;
         this.sfeInstructionData = null;
 		this.sfeOperationNotesData = null;
 
@@ -45,8 +44,11 @@ class ShopFloorExecutionDomain {
     }
 
     clearDomain(){
-        this.operationList = null;
-        this.operationRowData = null;
+        this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
+    }
+
+    clearOperationDependentData(){
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
     }
@@ -96,21 +98,21 @@ class ShopFloorExecutionDomain {
         return this.sfeInstructionData;
     }
 
-    getSelectedClockedListRow(){
-        return this.selectedClockedListRow;
-    }
+    // getSelectedClockedListRow(){
+    //     return this.selectedClockedListRow;
+    // }
     
-    setSelectedClockedListRow(selectedClockedListRow){
-        this.selectedClockedListRow = selectedClockedListRow;
-    }
+    // setSelectedClockedListRow(selectedClockedListRow){
+    //     this.selectedClockedListRow = selectedClockedListRow;
+    // }
 
-    setClockedGridResults(results){
-        this.clockedGridResults = results;
-    }
+    // setClockedGridResults(results){
+    //     this.clockedGridResults = results;
+    // }
 
-    getClockedGridResults(){
-        return this.clockedGridResults;
-    }
+    // getClockedGridResults(){
+    //     return this.clockedGridResults;
+    // }
 
     setSfeOperationNotesData(data){
         this.sfeOperationNotesData = data;
