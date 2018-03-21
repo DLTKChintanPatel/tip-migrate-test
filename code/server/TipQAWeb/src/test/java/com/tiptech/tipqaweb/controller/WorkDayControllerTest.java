@@ -12,29 +12,29 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class WorkDayControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testGetNextDateInRange = "testGetNextDateInRange";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public WorkDayControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -42,18 +42,18 @@ public class WorkDayControllerTest {
     /**
      * Test of getNextDateInRange method, of class WorkDayController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetNextDateInRange_NullRequest() {
         try {
             //Arrange
             DateRequestDTO request = null;
-        WorkDayController instance = new WorkDayController();
-        DateResponseDTO expResult = null;
+            WorkDayController instance = new WorkDayController();
+            DateResponseDTO expResult = null;
 
             //Act
             DateResponseDTO result = instance.getNextDateInRange(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetNextDateInRange + emptyRequest + testPassed);
@@ -61,17 +61,17 @@ public class WorkDayControllerTest {
             fail(testGetNextDateInRange + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getNextDateInRange method, of class WorkDayController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetNextDateInRange_EmptyRequest() {
         try {
             //Arrange
             DateRequestDTO request = new DateRequestDTO();
-        WorkDayController instance = new WorkDayController();
+            WorkDayController instance = new WorkDayController();
 
             //Act
             DateResponseDTO result = instance.getNextDateInRange(request);
@@ -84,5 +84,5 @@ public class WorkDayControllerTest {
             fail(testGetNextDateInRange + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

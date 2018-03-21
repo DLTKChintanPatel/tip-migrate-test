@@ -14,30 +14,30 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class WOStatusControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
-    
+    private final String expValue = "expects a value for the following";
+
     private final String testGetWOStatus = "testGetWOStatus";
     private final String testGetWOHasRepairOrder = "testGetWOHasRepairOrder";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public WOStatusControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -45,19 +45,18 @@ public class WOStatusControllerTest {
     /**
      * Test of getWOStatus method, of class WOStatusController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetWOStatus_NullRequest() {
         try {
             //Arrange
             WOStatusRequestDTO request = null;
-        WOStatusController instance = new WOStatusController();
-        WOStatusResponseDTO expResult = null;
+            WOStatusController instance = new WOStatusController();
+            WOStatusResponseDTO expResult = null;
 
             //Act
             WOStatusResponseDTO result = instance.getWOStatus(request);
-            resultValue = result.getMessage();
-
+            
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetWOStatus + emptyRequest + testPassed);
@@ -69,14 +68,14 @@ public class WOStatusControllerTest {
     /**
      * Test of getWOStatus method, of class WOStatusController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetWOStatus_EmptyRequest() {
         try {
             //Arrange
             WOStatusRequestDTO request = new WOStatusRequestDTO();
-        WOStatusController instance = new WOStatusController();
-        
+            WOStatusController instance = new WOStatusController();
+
             //Act
             WOStatusResponseDTO result = instance.getWOStatus(request);
             resultValue = result.getMessage();
@@ -88,18 +87,18 @@ public class WOStatusControllerTest {
             fail(testGetWOStatus + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getWOHasRepairOrder method, of class WOStatusController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetWOHasRepairOrder_NullRequest() {
         try {
             //Arrange
             WorkOrderHasRepairRequestDTO request = null;
-        WOStatusController instance = new WOStatusController();
-        WorkOrderHasRepairResponseDTO expResult = null;
+            WOStatusController instance = new WOStatusController();
+            WorkOrderHasRepairResponseDTO expResult = null;
 
             //Act
             WorkOrderHasRepairResponseDTO result = instance.getWOHasRepairOrder(request);
@@ -111,17 +110,17 @@ public class WOStatusControllerTest {
             fail(testGetWOHasRepairOrder + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getWOHasRepairOrder method, of class WOStatusController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetWOHasRepairOrder_EmptyRequest() {
         try {
             //Arrange
             WorkOrderHasRepairRequestDTO request = new WorkOrderHasRepairRequestDTO();
-        WOStatusController instance = new WOStatusController();
+            WOStatusController instance = new WOStatusController();
 
             //Act
             WorkOrderHasRepairResponseDTO result = instance.getWOHasRepairOrder(request);
@@ -134,5 +133,5 @@ public class WOStatusControllerTest {
             fail(testGetWOHasRepairOrder + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

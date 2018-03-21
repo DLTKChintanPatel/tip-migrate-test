@@ -20,29 +20,29 @@ import org.springframework.mock.web.MockHttpServletRequest;
  */
 @Ignore
 public class WorkOrderControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testGetWorkOrderSerials_WorkOrderSerialsRequestDTO_HttpServletRequest = "testGetWorkOrderSerials_WorkOrderSerialsRequestDTO_HttpServletRequest";
     private final String testGetWorkOrderSerials_WorkOrderSerialsAndStatusRequestDTO_HttpServletRequest = "testGetWorkOrderSerials_WorkOrderSerialsAndStatusRequestDTO_HttpServletRequest";
     private final String testGetWorkOrderOperationsList = "testGetWorkOrderOperationsList";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public WorkOrderControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -56,13 +56,13 @@ public class WorkOrderControllerTest {
         try {
             //Arrange
             WorkOrderSerialsRequestDTO woSerialsReqDTO = null;
-        HttpServletRequest request = null;
-        WorkOrderController instance = new WorkOrderController();
-        WorkOrderSerialsResponseDTO expResult = null;
+            HttpServletRequest request = null;
+            WorkOrderController instance = new WorkOrderController();
+            WorkOrderSerialsResponseDTO expResult = null;
 
             //Act
             WorkOrderSerialsResponseDTO result = instance.getWorkOrderSerials(woSerialsReqDTO, request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetWorkOrderSerials_WorkOrderSerialsRequestDTO_HttpServletRequest + emptyRequest + testPassed);
@@ -82,7 +82,7 @@ public class WorkOrderControllerTest {
             WorkOrderSerialsRequestDTO woSerialsReqDTO = new WorkOrderSerialsRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
-        WorkOrderController instance = new WorkOrderController();
+            WorkOrderController instance = new WorkOrderController();
 
             //Act
             WorkOrderSerialsResponseDTO result = instance.getWorkOrderSerials(woSerialsReqDTO, request);
@@ -107,12 +107,12 @@ public class WorkOrderControllerTest {
             WorkOrderSerialsAndStatusRequestDTO workOrderSerialsAndStatusRequestDTO = null;
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
-        WorkOrderController instance = new WorkOrderController();
-        WorkOrderSerialsAndStatusResponseDTO expResult = null;
+            WorkOrderController instance = new WorkOrderController();
+            WorkOrderSerialsAndStatusResponseDTO expResult = null;
 
             //Act
             WorkOrderSerialsAndStatusResponseDTO result = instance.getWorkOrderSerials(workOrderSerialsAndStatusRequestDTO, request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetWorkOrderSerials_WorkOrderSerialsAndStatusRequestDTO_HttpServletRequest + emptyRequest + testPassed);
@@ -132,7 +132,7 @@ public class WorkOrderControllerTest {
             WorkOrderSerialsAndStatusRequestDTO workOrderSerialsAndStatusRequestDTO = new WorkOrderSerialsAndStatusRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
-        WorkOrderController instance = new WorkOrderController();
+            WorkOrderController instance = new WorkOrderController();
 
             //Act
             WorkOrderSerialsAndStatusResponseDTO result = instance.getWorkOrderSerials(workOrderSerialsAndStatusRequestDTO, request);
@@ -155,12 +155,12 @@ public class WorkOrderControllerTest {
         try {
             //Arrange
             WorkOrderOperationRequestDTO request = null;
-        WorkOrderController instance = new WorkOrderController();
-        WorkOrderOperationsListResponseDTO expResult = null;
+            WorkOrderController instance = new WorkOrderController();
+            WorkOrderOperationsListResponseDTO expResult = null;
 
             //Act
             WorkOrderOperationsListResponseDTO result = instance.getWorkOrderOperationsList(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetWorkOrderOperationsList + emptyRequest + testPassed);
@@ -168,7 +168,7 @@ public class WorkOrderControllerTest {
             fail(testGetWorkOrderOperationsList + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getWorkOrderOperationsList method, of class WorkOrderController.
      */
@@ -178,7 +178,7 @@ public class WorkOrderControllerTest {
         try {
             //Arrange
             WorkOrderOperationRequestDTO request = new WorkOrderOperationRequestDTO();
-        WorkOrderController instance = new WorkOrderController();
+            WorkOrderController instance = new WorkOrderController();
 
             //Act
             WorkOrderOperationsListResponseDTO result = instance.getWorkOrderOperationsList(request);
@@ -191,5 +191,5 @@ public class WorkOrderControllerTest {
             fail(testGetWorkOrderOperationsList + emptyRequest + testFailed + e);
         }
     }
-    
+
 }
