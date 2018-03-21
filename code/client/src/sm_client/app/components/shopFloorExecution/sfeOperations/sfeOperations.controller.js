@@ -109,6 +109,7 @@ class SfeListController extends ShopFloorExecutionController {
                     this.domain.currentOperationInfo.isOperationReadOnly = false
                     this.domain.currentOperationInfo.operation = {}
                     this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                    this.domain.clearOperationDependentData();
                 }
                 else if(selectedRow.operationCode){
                     this.performValidationForSelectedRow(selectedRow)

@@ -37,8 +37,6 @@ class ShopFloorExecutionDomain {
         this.current = this.infoWO;
         this.sfePwAdmin = {};
         this.sfeList = null;
-        this.operationList = null;
-        this.operationRowData = null;
         this.sfeInstructionData = null;
 		this.sfeOperationNotesData = null;
 
@@ -46,8 +44,11 @@ class ShopFloorExecutionDomain {
     }
 
     clearDomain(){
-        this.operationList = null;
-        this.operationRowData = null;
+        this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
+    }
+
+    clearOperationDependentData(){
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
     }

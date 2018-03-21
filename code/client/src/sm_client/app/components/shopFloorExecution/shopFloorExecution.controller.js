@@ -1082,6 +1082,7 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     sideBar(){
+        this.sfeOperationQuickGridData = this.domain.originalOerationGridData;
 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");

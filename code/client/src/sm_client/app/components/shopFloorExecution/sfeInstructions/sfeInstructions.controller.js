@@ -50,7 +50,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             handle: 'img',
         });
 
-        this.setHeader();
+        this.setInstructionHeader();
 
         if(this.domain.getSfeInstructionData()){
             this.instructionData = this.domain.getSfeInstructionData();
@@ -63,13 +63,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     getSpecificInstructions(){
 
-        //****** Currently Hard Coded *******//
         let request = {
-            operationCode: "PICK",
-            partNumber: "UWA13357-001",
-            workOrder: "2.13.18",
-            stepOrder: 20,
-            subStepOrder: 1,
+            operationCode: this.domain.currentOperationInfo.operation.operationCode,
+            partNumber: this.domain.selectedWorkOrderData.partNumber,
+            workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             businessUnit: this.userData.businessUnit
         }
 
@@ -113,17 +112,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
     }
 
-    setHeader(){
+    setInstructionHeader(){
 
-        //****** Currently Hard Coded *******//
-
-        this.operationCode = "Build 2";
-        this.stepCode = "0030";
-        this.subStepCode = "1";
-        this.mfgComplete = "0";
-        this.acceptedQty = "0";
-        this.ncrQty = "0";
-        this.scrapQty = "0";
+        this.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        this.stepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        this.subStepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+        this.mfgComplete = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
+        this.acceptedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted;
+        this.ncrQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
+        this.scrapQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap;
     }
 
     firstSpec(){
