@@ -113,6 +113,7 @@ class SfeListController extends ShopFloorExecutionController {
                 }
                 else if(selectedRow.operationCode){
                     this.performValidationForSelectedRow(selectedRow)
+                    this.domain.clearOperationDependentData();
                 }
             }
             // if(this.domain.getSfeList().length > 0){
