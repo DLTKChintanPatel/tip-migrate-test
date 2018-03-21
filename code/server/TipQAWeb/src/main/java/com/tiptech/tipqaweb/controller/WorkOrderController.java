@@ -100,12 +100,14 @@ public class WorkOrderController {
      public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request){
          WorkOrderOperationsListResponseDTO response = null;
          try{
+             if (request != null && request.validate()) {
              response = workOrderService.getWorkOrderOperationsList(request);
+             }
          }catch(Throwable th){
              response = new WorkOrderOperationsListResponseDTO();
              response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
              logger.error(th.getMessage(), th);
-             response.setMessage("Exception Occured: " + th.getMessage()); 
+             response.setMessage(th.getMessage()); 
          }
          return response;
      }
