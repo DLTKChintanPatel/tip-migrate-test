@@ -2363,6 +2363,14 @@ class DataService {
         return this.doPut('sf/getInstructionData',params);
     }
 
+    saveClockOnClockOffData(params){
+        return this.doPut('sf/saveClockOnClockOffRecord',params);
+    }
+
+    getSfeClock(params) {
+        return this.doPut('sf/getClockedTime',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
@@ -2402,7 +2410,15 @@ class DataService {
     }
 
     getShopRecordToolsData(){
-        return this.doPut( 'sf/shopRecordTools', params );       
+        return this.doPut( 'sf/shopRecordTools', params );
+    }
+
+    saveSFSessionVars(params){
+        return this.doPut('sf/setSessionVars', params);
+    }
+
+    getSFSessionVars(params){
+        return this.doPut('sf/getSessionVars', params);
     }
 
     static factory($q, $http, restService) {

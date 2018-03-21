@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" style="margin-bottom: 50px">
-    <div class="white-bk">
+    <div class="white-bk" id="panelTest">
         <!-- status and image nav -->
         <div class='row'> 
             <div style='display:inline-block' style="margin-left:15px">
@@ -38,8 +38,8 @@
             <!--image-->
             <div id="sfeImageDiv" style='height:500px; overflow: hidden; width:100%'>
                 <div  class="row">
-                    <div  id='sfeInstructionImageDiv' style='display:inline-block;width:100%' > 
-                        <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;" />
+                    <div   id='sfeInstructionImageDiv' style='display:inline-block;width:100%' > 
+                        <img  ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;" />
                     </div>
                 </div>
             </div>
@@ -64,34 +64,40 @@
 </div>
 
 <!-- PopUp Modal -->
-<div class="modal" id="instructionPopup" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="width:100%;height:100%;padding:0;">
-        <div class="modal-content" style="height: 100%">
-            <div class="modal-body"style="height: 100%">
-                <div style="height:650px"> 
-                    <!--image-->
-                    <div id="sfeImageDiv" style='height:500px; overflow: hidden; width:100%'>
-                        <div  class="row">
-                            <div  id='sfeInstructionImageDiv' style='display:inline-block;width:100%' > 
-                                <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;" />
-                            </div>
+<div class="modal modal-fullscreen" style="position: fixed;top: 0;right: 0;bottom: 0;left: 0;overflow: hidden;" id="instructionPopup" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="  position: fixed;margin: 0;height: calc(100% - 40px);width: 100%;padding: 0;">
+        <div class="modal-content" style="height:inherit; margin-top:-110px">
+                <div class="modal-header">
+                    <div style='display:inline-block; margin-right:10px' class="btn; pull-right">
+                        <button class="btn" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1"><i class="fa fa-search-minus noMargin"></i></button> 
+                        <button class="btn" style='margin-right:10px' title="" ng-click="vm.zoomIn()"><i class="fa fa-search-plus noMargin"></i></button>
+                        <button class="btn" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
+                        <button class="btn" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-click="vm.nextSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> 
+                        <button class="btn" title="image" ng-click="vm.modalShowImage()" ng-disabled="!vm.instructionImage"><i class="glyphicon glyphicon-picture"></i></button> 
+                        <button class="btn" style='margin-right:10px' title="text" ng-click="vm.modalShowText()" ng-disabled=""><i class="glyphicon glyphicon-file noMargin"></i></button> 
+                        <button class="btn" class="close" data-dismiss="modal">&times;</button>            
+                    </div>
+                </div>
+            <div class="modal-body;" style="height:inherit">
+                
+                <!--image-->
+                <div id="sfeModalImage"style='overflow: hidden; width:100%;height:inherit'>
+                <div id="sfeImageDiv" style='overflow: hidden; width:100%;height:inherit'>
+                    <div  class="row">
+                        <div  id='sfeModalInstructionImageDiv' style='display:inline-block;width:100%' > 
+                            <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;" />
                         </div>
                     </div>
-                    <!-- notes-->
-                    <div class='row'>
-                        <div class="col-xs-12  col-sm-12 col-md-12">
-                            <div class="row">
-                                <div class="col-sm-12" id="resultInstructionsContainer">
-                                    <textarea id="instructionsMemo" style="height: 150px" ng-bind="vm.memoText" ng-click="vm.toggleImage()" class="form-control textarea-smaller" rows="3"
-                                        readonly></textarea>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
-                                </div>
-                            </div>
-                        </div>
+                </div>
+                </div>
+                <!-- notes-->
+                <div id="sfeMemotext" class='row' style='width:100%;height:inherit; padding-left: 25px'>
+                    <div id="resultInstructionsContainer" style=" width:100%;height:inherit">
+                        <textarea id="instructionsMemo"  style="width:100%;height:inherit" ng-bind="vm.memoText" class="form-control textarea"
+                            readonly></textarea> 
+                        <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
                     </div>
                 </div>
             </div>
