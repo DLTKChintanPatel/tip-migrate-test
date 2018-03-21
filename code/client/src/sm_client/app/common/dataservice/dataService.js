@@ -2384,6 +2384,10 @@ class DataService {
         return this.doPut('sf/getClockedTime',params);
     }
 
+    getSfeClockState() {
+        return this.doPut('sf/getClockState');
+    }
+
     getItemMasterHold(params) {
         return this.doPut('/getItemMasterOnHold', params);
     }

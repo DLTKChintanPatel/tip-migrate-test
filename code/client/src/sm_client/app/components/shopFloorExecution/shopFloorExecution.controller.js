@@ -43,6 +43,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
+        this.getClockState();
         this.getPwadmin();
         this.completionsVisible = false
         this.viewTimeGridContainer = "viewTimeGridContainer";
@@ -158,6 +159,12 @@ class ShopFloorExecutionController extends ComponentController {
         this.headerPartNumber = '';
     }
 
+    getClockState() {
+        this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data.data.clock);
+        });
+    }
+
     qeQueryBegin() {
         $log.info("qeQueryBegin");
         this.QEValue = this.QEValue.trim();
@@ -171,41 +178,57 @@ class ShopFloorExecutionController extends ComponentController {
             let tempCondition = {};
             let crit = [tempCondition];
             let op = "2";
+            let curType = this.domain.getQueryType();
             switch (this.domain.QEChoice) {
                 case "SN":
                     params.queryType = "SFE_WO";
                     tempCondition.columnValue = "178";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [this.QEValue];
-                    this.domain.setQueryType("SFE_WO");
+                    if ( curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
                     break;
                 case "PN":
                     params.queryType = "SFE_WO";
                     tempCondition.columnValue = "166";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [this.QEValue];
-                    this.domain.setQueryType("SFE_WO");
+                    if ( curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
                     break;
                 case "LO":
                     params.queryType = "SFE_TI";
                     tempCondition.columnValue = "195";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [this.QEValue];
-                    this.domain.setQueryType("SFE_TI");
+                    if ( curType !== "SFE_TI") {
+                        this.domain.setQueryType("SFE_TI");
+                        this.saveSessionVars();
+                    }
                     break;
                 case "NO":
                     params.queryType = "SFE_TI";
                     tempCondition.columnValue = "198";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [this.QEValue];
-                    this.domain.setQueryType("SFE_TI");
+                    if ( curType !== "SFE_TI") {
+                        this.domain.setQueryType("SFE_TI");
+                        this.saveSessionVars();
+                    }
                     break;
                 case "WO":
                     params.queryType = "SFE_WO";
                     tempCondition.columnValue = "165";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [this.QEValue];
-                    this.domain.setQueryType("SFE_WO");
+                    if ( curType !== "SFE_WO") {
+                        this.domain.setQueryType("SFE_WO");
+                        this.saveSessionVars();
+                    }
                     break;
                 default:
                     return;
@@ -327,7 +350,7 @@ class ShopFloorExecutionController extends ComponentController {
             default:
                 // should never get here.
                 break;
-        
+
         }
     }
 
@@ -344,16 +367,20 @@ class ShopFloorExecutionController extends ComponentController {
 
     saveSessionVars() {
         let QEChoice = this.domain.QEChoice;
-        let userPref = {QEChoice: QEChoice};
+        let queryType = this.domain.getQueryType();
+        let userPref = { 
+            "QEChoice": QEChoice,
+            "queryType": queryType
+         };
         let userPreference = angular.toJson(userPref);  //Angular toJson strips out any $$ properties.
 
         let params = {
-            loginId : this.userData.loginId,
+            loginId: this.userData.loginId,
             lData: userPreference
         }
         $log.info("SessionVars save obj:", params);
-        this.dataService.saveSFSessionVars(params).then(result =>{
-            if(result.message){
+        this.dataService.saveSFSessionVars(params).then(result => {
+            if (result.message) {
                 this.warningMessage = result.message;
                 angular.element('#warningMess').modal('show');
             }
@@ -375,9 +402,12 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.data.message) {
                     this.warningMessage = data.data.message
                     angular.element("#warningModalParent").modal("show");
-                } else if(data.data.ldata){
+                } else if (data.data.ldata) {
                     let userPref = JSON.parse(data.data.ldata);
                     this.domain.QEChoice = userPref.QEChoice;
+                    if ( userPref.queryType ) {
+                        this.domain.setQueryType(userPref.queryType);
+                    }
                 }
 
                 this.updateQEFindPerm();
@@ -658,7 +688,7 @@ class ShopFloorExecutionController extends ComponentController {
     openSerialNumbersModal() {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
-            workOrder: this.domain.selectedWorkOrderData.workOrder,
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
             }
             this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data => {
@@ -694,15 +724,15 @@ class ShopFloorExecutionController extends ComponentController {
     checkItemMasterControl() {
         let deferred = checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
 
-        deferred.then( function (result) {
-                // $log.info("checkItemMasterControl");
-                // if (result) {
-                //     $log.info("checkItemMasterControl = True");
-                // } else {
-                //     $log.info("checkItemMasterControl = False");
-                // }
-                return result;
-            });
+        deferred.then(function (result) {
+            // $log.info("checkItemMasterControl");
+            // if (result) {
+            //     $log.info("checkItemMasterControl = True");
+            // } else {
+            //     $log.info("checkItemMasterControl = False");
+            // }
+            return result;
+        });
     }
 
     getSerialNumbersGridConfigs() {
@@ -808,7 +838,7 @@ class ShopFloorExecutionController extends ComponentController {
                         if (data.data.sfeClockList) {
                             this.viewTimeGridData = data.data.sfeClockList;
                         }
-                        else{
+                        else {
                             this.viewTimeGridData = []
                         }
                         this.viewTimeGridConfig = this.getViewTimeGridConfig();
@@ -831,7 +861,7 @@ class ShopFloorExecutionController extends ComponentController {
             var dataGrid = getGridInstance(self.viewClockedTimeContainer);
             // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0) {
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.timeClockedRowData = e.component.getSelectedRowsData(0)[0];
                 // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
@@ -918,26 +948,26 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-    openClockOnModal(){
+    openClockOnModal() {
         this.laborType = "REG";
         this.isNcNumberDisabled = true
         this.laborTypeDisable = false
-        if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.reworkStep == "T"){
+        if (this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.reworkStep == "T") {
             this.laborType = "REW";
             this.laborTypeDisable = true
         }
         angular.element("#clockOnModal").modal("show")
     }
 
-    clockOnClickOk(){
+    clockOnClickOk() {
         console.log("Clock On")
-        if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.selectedWorkOrderData){
-            if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
+        if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.selectedWorkOrderData) {
+            if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)) {
                 this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC
                 angular.element("#clockOnModal").modal("hide")
                 angular.element("#openNcWarningModal").modal("show")
             }
-            else if(this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
+            else if (this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)) {
                 this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG
                 angular.element("#clockOnModal").modal("hide")
                 angular.element("#openNcWarningModal").modal("show")
@@ -945,26 +975,26 @@ class ShopFloorExecutionController extends ComponentController {
             // else if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(this.domain.selectedWorkOrderData, this.domain.originalOerationGridData)){
 
             // }
-            else{
+            else {
                 this.clockOnOrClockOff(true);
             }
         }
 
     }
 
-    openNcWarningModalClickYes(){
+    openNcWarningModalClickYes() {
         angular.element("#openNcWarningModal").modal("hide")
-        if(this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC || this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG){
+        if (this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC || this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG) {
             this.clockOnOrClockOff(true);
             this.domain.currentOperationInfo.isOperationEditable = true
             this.domain.currentOperationInfo.isOperationReadOnly = false
         }
-        else if(this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace("%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode)){
+        else if (this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace("%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode)) {
             this.clockOnOrClockOff(false);
         }
     }
 
-    openNcWarningModalClickNo(){
+    openNcWarningModalClickNo() {
         angular.element("#openNcWarningModal").modal("hide")
         this.domain.currentOperationInfo.isOperationEditable = false
         this.domain.currentOperationInfo.isOperationReadOnly = false
@@ -972,11 +1002,11 @@ class ShopFloorExecutionController extends ComponentController {
         // }
     }
 
-    priorStepOrdersIncomplete(row, gridData){
-        if(row && gridData && gridData.length > 1){
+    priorStepOrdersIncomplete(row, gridData) {
+        if (row && gridData && gridData.length > 1) {
             let selectedRowIndex = gridData.indexOf(row)
-            for(let i=0;i<selectedRowIndex;i++){
-                if(gridData[i].operationStatus != "C"){
+            for (let i = 0; i < selectedRowIndex; i++) {
+                if (gridData[i].operationStatus != "C") {
                     break
                 }
             }
@@ -985,23 +1015,23 @@ class ShopFloorExecutionController extends ComponentController {
         return false
     }
 
-    clockOff(){
+    clockOff() {
         let warningMesssage = this.vari[0].CLOCK_OFF_WARNING_MSG
         this.warningMessage = warningMesssage.replace("%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
         angular.element("#openNcWarningModal").modal("show")
     }
-    
 
-    clockOnOrClockOff(clockOn){
-        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationCode){
-            let sfeClock ={
+
+    clockOnOrClockOff(clockOn) {
+        if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationCode) {
+            let sfeClock = {
                 clockSn: 0,
                 loginid: this.userData.loginId,
                 workOrder: this.domain.selectedWorkOrderData.workOrder,
                 operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 transactType: clockOn == true ? "I" : "O",
                 stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub:0,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
                 workCenter: this.domain.currentOperationInfo.woOperationStepRecord.workCenter,
                 clockInOutTime: null,
                 businessUnit: this.userData.businessUnit,
@@ -1009,16 +1039,16 @@ class ShopFloorExecutionController extends ComponentController {
                 rejectDocument: this.ncNumber,
                 deptNum: this.domain.currentOperationInfo.woOperationStepRecord.deptCode
             }
-            let gWorkOrderStep ={
+            let gWorkOrderStep = {
                 workOrder: this.domain.selectedWorkOrderData.workOrder,
-                operationStatus:  this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
+                operationStatus: this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
                 whoModifiedStep: this.userData.loginId,
-                stepOrder:  this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub:0,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
                 businessUnit: this.userData.businessUnit,
-                routeRev: this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev:0
+                routeRev: this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0
             }
-            let params ={
+            let params = {
                 sfeClock: sfeClock,
                 gWorkOrderStep: gWorkOrderStep
             }
@@ -1058,14 +1088,14 @@ class ShopFloorExecutionController extends ComponentController {
         dataGrid.selectRows(this.domain.selectedClockedListRow, false);
     }
 
-    setViewTimeHeader(data){
+    setViewTimeHeader(data) {
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
         this.ctOperationCode = data.operationCode;
     }
 
-    shopData(){
+    shopData() {
 
         this.shopDataCollectionGridConfig = this.getShopDataCollectionGridConfigs();
         angular.element("#shopDataModal").modal("show")
@@ -1105,7 +1135,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
-        
+
 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
@@ -1229,10 +1259,10 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-   clockOffWarning(){
-    this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
-    angular.element('#clockedOnModal').modal('show');
-   }
+    clockOffWarning() {
+        this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
+        angular.element('#clockedOnModal').modal('show');
+    }
 }
 
 export default ShopFloorExecutionController;
