@@ -17,49 +17,50 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class SupplierCategoryControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testGetSupplierCategoryList_SrCategoryListRequestDTO = "testGetSupplierCategoryList_SrCategoryListRequestDTO";
     private final String testGetSupplierCategoryList_SrCategoryRequestDTO = "testGetSupplierCategoryList_SrCategoryRequestDTO";
     private final String testGetSupplierCategory = "testGetSupplierCategory";
     private final String testCheckForDuplicateSrCategory = "testCheckForDuplicateSrCategory";
     private final String testUpdateSupplierCategory = "testUpdateSupplierCategory";
     private final String testDeleteSupplierCategory = "testDeleteSupplierCategory";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public SupplierCategoryControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
 
     /**
-     * Test of getSupplierCategoryList method, of class SupplierCategoryController.
+     * Test of getSupplierCategoryList method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierCategoryList_SrCategoryListRequestDTO_NullRequest() {
         try {
             //Arrange
             SrCategoryListRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
-        SrCategoryListResponseDTO expResult = null;
+            SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryListResponseDTO expResult = null;
 
             //Act
             SrCategoryListResponseDTO result = instance.getSupplierCategoryList(request);
@@ -73,16 +74,17 @@ public class SupplierCategoryControllerTest {
     }
 
     /**
-     * Test of getSupplierCategoryList method, of class SupplierCategoryController.
+     * Test of getSupplierCategoryList method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierCategoryList_SrCategoryListRequestDTO_EmptyRequest() {
         try {
             //Arrange
             SrCategoryListRequestDTO request = new SrCategoryListRequestDTO();
-        SupplierCategoryController instance = new SupplierCategoryController();
-        SrCategoryListResponseDTO expResult = null;
+            SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryListResponseDTO expResult = null;
 
             //Act
             SrCategoryListResponseDTO result = instance.getSupplierCategoryList(request);
@@ -97,16 +99,17 @@ public class SupplierCategoryControllerTest {
     }
 
     /**
-     * Test of getSupplierCategoryList method, of class SupplierCategoryController.
+     * Test of getSupplierCategoryList method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierCategoryList_SrCategoryRequestDTO_NullRequest() {
         try {
             //Arrange
             SrCategoryRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
-        SrCategoryResponseDTO expResult = null;
+            SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryResponseDTO expResult = null;
 
             //Act
             SrCategoryResponseDTO result = instance.getSupplierCategoryList(request);
@@ -120,15 +123,16 @@ public class SupplierCategoryControllerTest {
     }
 
     /**
-     * Test of getSupplierCategoryList method, of class SupplierCategoryController.
+     * Test of getSupplierCategoryList method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierCategoryList_SrCategoryRequestDTO_EmptyRequest() {
         try {
             //Arrange
-            SrCategoryRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryRequestDTO request = new SrCategoryRequestDTO();
+            SupplierCategoryController instance = new SupplierCategoryController();
 
             //Act
             SrCategoryResponseDTO result = instance.getSupplierCategoryList(request);
@@ -145,14 +149,14 @@ public class SupplierCategoryControllerTest {
     /**
      * Test of getSupplierCategory method, of class SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierCategory_NullRequest() {
         try {
             //Arrange
             SrCategoryRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
-        SrCategoryResponseDTO expResult = null;
+            SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryResponseDTO expResult = null;
 
             //Act
             SrCategoryResponseDTO result = instance.getSupplierCategory(request);
@@ -165,17 +169,16 @@ public class SupplierCategoryControllerTest {
         }
     }
 
-    
     /**
      * Test of getSupplierCategory method, of class SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierCategory_EmptyRequest() {
         try {
             //Arrange
             SrCategoryRequestDTO request = new SrCategoryRequestDTO();
-SupplierCategoryController instance = new SupplierCategoryController();
+            SupplierCategoryController instance = new SupplierCategoryController();
 
             //Act
             SrCategoryResponseDTO result = instance.getSupplierCategory(request);
@@ -190,17 +193,18 @@ SupplierCategoryController instance = new SupplierCategoryController();
     }
 
     /**
-     * Test of checkForDuplicateSrCategory method, of class SupplierCategoryController.
+     * Test of checkForDuplicateSrCategory method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCheckForDuplicateSrCategory_NullRequest() {
         try {
             //Arrange
             SrCategoryRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
-        DuplicateSrCategoryResponseDTO expResult = null;
-        
+            SupplierCategoryController instance = new SupplierCategoryController();
+            DuplicateSrCategoryResponseDTO expResult = null;
+
             //Act
             DuplicateSrCategoryResponseDTO result = instance.checkForDuplicateSrCategory(request);
 
@@ -213,15 +217,16 @@ SupplierCategoryController instance = new SupplierCategoryController();
     }
 
     /**
-     * Test of checkForDuplicateSrCategory method, of class SupplierCategoryController.
+     * Test of checkForDuplicateSrCategory method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCheckForDuplicateSrCategory_EmptyRequest() {
         try {
             //Arrange
             SrCategoryRequestDTO request = new SrCategoryRequestDTO();
-        SupplierCategoryController instance = new SupplierCategoryController();
+            SupplierCategoryController instance = new SupplierCategoryController();
 
             //Act
             DuplicateSrCategoryResponseDTO result = instance.checkForDuplicateSrCategory(request);
@@ -236,16 +241,17 @@ SupplierCategoryController instance = new SupplierCategoryController();
     }
 
     /**
-     * Test of updateSupplierCategory method, of class SupplierCategoryController.
+     * Test of updateSupplierCategory method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testUpdateSupplierCategory_NullRequest() {
         try {
             //Arrange
             SrCategoryUpdateRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
-        SrCategoryUpdateResponseDTO expResult = null;
+            SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryUpdateResponseDTO expResult = null;
 
             //Act
             SrCategoryUpdateResponseDTO result = instance.updateSupplierCategory(request);
@@ -259,15 +265,16 @@ SupplierCategoryController instance = new SupplierCategoryController();
     }
 
     /**
-     * Test of updateSupplierCategory method, of class SupplierCategoryController.
+     * Test of updateSupplierCategory method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testUpdateSupplierCategory_EmptyRequest() {
         try {
             //Arrange
             SrCategoryUpdateRequestDTO request = new SrCategoryUpdateRequestDTO();
-        SupplierCategoryController instance = new SupplierCategoryController();
+            SupplierCategoryController instance = new SupplierCategoryController();
 
             //Act
             SrCategoryUpdateResponseDTO result = instance.updateSupplierCategory(request);
@@ -282,16 +289,17 @@ SupplierCategoryController instance = new SupplierCategoryController();
     }
 
     /**
-     * Test of deleteSupplierCategory method, of class SupplierCategoryController.
+     * Test of deleteSupplierCategory method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteSupplierCategory_NullRequest() {
         try {
             //Arrange
             SrCategoryUpdateRequestDTO request = null;
-        SupplierCategoryController instance = new SupplierCategoryController();
-        SrCategoryUpdateResponseDTO expResult = null;
+            SupplierCategoryController instance = new SupplierCategoryController();
+            SrCategoryUpdateResponseDTO expResult = null;
 
             //Act
             SrCategoryUpdateResponseDTO result = instance.deleteSupplierCategory(request);
@@ -303,17 +311,18 @@ SupplierCategoryController instance = new SupplierCategoryController();
             fail(testDeleteSupplierCategory + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
-     * Test of deleteSupplierCategory method, of class SupplierCategoryController.
+     * Test of deleteSupplierCategory method, of class
+     * SupplierCategoryController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteSupplierCategory_EmptyRequest() {
         try {
             //Arrange
             SrCategoryUpdateRequestDTO request = new SrCategoryUpdateRequestDTO();
-        SupplierCategoryController instance = new SupplierCategoryController();
+            SupplierCategoryController instance = new SupplierCategoryController();
 
             //Act
             SrCategoryUpdateResponseDTO result = instance.deleteSupplierCategory(request);
@@ -326,5 +335,5 @@ SupplierCategoryController instance = new SupplierCategoryController();
             fail(testDeleteSupplierCategory + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

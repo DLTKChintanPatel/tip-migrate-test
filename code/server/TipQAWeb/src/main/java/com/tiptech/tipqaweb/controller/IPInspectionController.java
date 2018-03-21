@@ -102,7 +102,6 @@ public class IPInspectionController {
                 response = inspectionService.getMemoTextlist(req);
             }
         } catch (Throwable th) {
-            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             response = new IPInstructionsListResponseDTO();
             response.setMessage(th.getMessage());
@@ -184,7 +183,6 @@ public class IPInspectionController {
                 response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
             }
         } catch (Exception th) {
-            System.out.println(aRequest.toString());
             logger.error(th.getMessage(), th);
             //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
             response = new RecordLockingResponseDTO();
@@ -202,10 +200,9 @@ public class IPInspectionController {
                 resp = inspectionService.insertCommonCriteria(req);
             }
         } catch (Throwable th) {
-            System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             resp = new InsertCommonCriteriaResponseDTO();
-            resp.setMessage("Service failed due to unexpected exception.");
+            resp.setMessage(th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return resp;
