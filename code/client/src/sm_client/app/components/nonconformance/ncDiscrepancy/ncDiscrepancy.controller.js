@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
 
@@ -47,6 +48,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
+        this.internalUser = this.userData.restrictSupplier? false:true;
         if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
             this.domain.setNcData(this.dataService.getNcData());
             this.domain.setSiStateData(this.siState);
@@ -1174,6 +1176,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     angular.element('#warningMess').modal('show');
                 }
                 else{
+                    if(data.isCreateApprovalGroup){
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        openPersonApprovalGroupModal(this,"NC_APPROVALS");
+                    }else{
                     let reqParams = {
                             ncnumber:data.ncRecord.ncnumber,
                             loginId:this.userData.loginId,
@@ -1205,6 +1211,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                     }
                                 }
                             })
+                    }
                 }
             });
     }
@@ -2087,6 +2094,46 @@ class ncDiscrepancyController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow){
         angular.element('#partNumberQuery').modal('hide');
         this.ncLineItem.dispPn = selectedRow[0].partNumber;
+    }
+
+    /**Used when WD status is disabled and while processing from WPD to WA */
+    createNCApprovalGroup(newWhoResp){
+        if(newWhoResp){
+            let params = {
+
+                    ncsn: this.ncRecord.ncsn,
+                    ncType: this.ncType.typeCode,
+                    enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+                    locateCode: this.ncRecord.ncLocation,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                    groupId: newWhoResp,
+                    isInternalUser: this.internalUser,
+                    isCreateApprovalGroup: true,
+
+            }
+            this.createApproval(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        angular.element('#findAssigneeModel').modal('hide');
+                        this.ncIdentificationData.ncRecord = data.ncRecord;
+                        this.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncRecord, this.parentScope);
+                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    }
+            });
+        }
+    }
+
+    createApproval(params){
+        return this.dataService.processToNextNcStatus(params).then(result => result.data);
     }
 }
 

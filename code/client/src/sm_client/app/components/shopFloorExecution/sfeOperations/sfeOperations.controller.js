@@ -115,6 +115,7 @@ class SfeListController extends ShopFloorExecutionController {
                 }
                 else if(selectedRow.operationCode){
                     this.performValidationForSelectedRow(selectedRow)
+                    this.domain.clearOperationDependentData();
                 }
             }
             // if(this.domain.getSfeList().length > 0){
@@ -254,51 +255,57 @@ class SfeListController extends ShopFloorExecutionController {
                     super.deactiveClockOn(this.parentScope)
                     if((this.domain.currentOperationInfo.hasBeenOverridden && this.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && this.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode) ||data.hasSkills){
                         if(selectedRow.operationStatus != "C"){
-                            if((data.operationRecord && data.operationRecord.preventIfPriorIncomplete == "F") || !this.priorStepOrdersIncomplete(selectedRow)){
-                                if(selectedRow.openNcCount && selectedRow.openNcCount > 0){
-                                    if(data.operationRecord.warnOfOpenNc == "T"){
-                                        // messsage in the other tasks probably
-                                        this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
-                                        this.domain.currentOperationInfo.isOperationEditable = false
-                                        this.domain.currentOperationInfo.isOperationReadOnly = true
-                                        this.domain.currentOperationInfo.operation = data.operationRecord
-                                        this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                                    }
-                                    else if(data.operationRecord.allowProWOpennc == "F"){
-                                        // messsage in the other tasks probably
-                                        this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
-                                        this.domain.currentOperationInfo.isOperationEditable = false
-                                        this.domain.currentOperationInfo.isOperationReadOnly = true
-                                        this.domain.currentOperationInfo.operation = data.operationRecord
-                                        this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                                    }
-                                    else{
-                                        //process
-                                        this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
-                                        this.domain.currentOperationInfo.isOperationEditable = true
-                                        this.domain.currentOperationInfo.isOperationReadOnly = false
-                                        this.domain.currentOperationInfo.operation = data.operationRecord
-                                        this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                                    }
-                                }
-                                else{
-                                    //process
-                                    this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
-                                    this.domain.currentOperationInfo.isOperationEditable = true
-                                    this.domain.currentOperationInfo.isOperationReadOnly = false
-                                    this.domain.currentOperationInfo.operation = data.operationRecord
-                                    this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                                }
+                            //process
+                            this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
+                            this.domain.currentOperationInfo.isOperationEditable = true
+                            this.domain.currentOperationInfo.isOperationReadOnly = false
+                            this.domain.currentOperationInfo.operation = data.operationRecord
+                            this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                            // if((data.operationRecord && data.operationRecord.preventIfPriorIncomplete == "F") || !this.priorStepOrdersIncomplete(selectedRow)){
+                            //     if(selectedRow.openNcCount && selectedRow.openNcCount > 0){
+                            //         if(data.operationRecord.warnOfOpenNc == "T"){
+                            //             // messsage in the other tasks probably
+                            //             this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
+                            //             this.domain.currentOperationInfo.isOperationEditable = false
+                            //             this.domain.currentOperationInfo.isOperationReadOnly = true
+                            //             this.domain.currentOperationInfo.operation = data.operationRecord
+                            //             this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                            //         }
+                            //         else if(data.operationRecord.allowProWOpennc == "F"){
+                            //             // messsage in the other tasks probably
+                            //             this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
+                            //             this.domain.currentOperationInfo.isOperationEditable = false
+                            //             this.domain.currentOperationInfo.isOperationReadOnly = true
+                            //             this.domain.currentOperationInfo.operation = data.operationRecord
+                            //             this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                            //         }
+                            //         else{
+                            //             //process
+                            //             this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
+                            //             this.domain.currentOperationInfo.isOperationEditable = true
+                            //             this.domain.currentOperationInfo.isOperationReadOnly = false
+                            //             this.domain.currentOperationInfo.operation = data.operationRecord
+                            //             this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                            //         }
+                            //     }
+                            //     else{
+                            //         //process
+                            //         this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
+                            //         this.domain.currentOperationInfo.isOperationEditable = true
+                            //         this.domain.currentOperationInfo.isOperationReadOnly = false
+                            //         this.domain.currentOperationInfo.operation = data.operationRecord
+                            //         this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                            //     }
     
-                            }
-                            else if(data.operationRecord && data.operationRecord.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(selectedRow)){
-                                $log.info('prior records incomplete')
-                                // this.disableSubMenu();
-                                this.domain.currentOperationInfo.isOperationEditable = false
-                                this.domain.currentOperationInfo.isOperationReadOnly = true
-                                this.domain.currentOperationInfo.operation = data.operationRecord
-                                this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                            }
+                            // }
+                            // else if(data.operationRecord && data.operationRecord.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(selectedRow)){
+                            //     $log.info('prior records incomplete')
+                            //     // this.disableSubMenu();
+                            //     this.domain.currentOperationInfo.isOperationEditable = false
+                            //     this.domain.currentOperationInfo.isOperationReadOnly = true
+                            //     this.domain.currentOperationInfo.operation = data.operationRecord
+                            //     this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
+                            // }
                         }
                         else{
                             this.disableSubMenu();

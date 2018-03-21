@@ -215,20 +215,18 @@ class NcListController extends NonconformanceController {
         gridConfig['stateStoring'] = initGridStateStoring(self, self.ncListGridContainer, self.ncListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, self, self.ncListGridContainer, self.ncListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-            if ( !self.internalUserOrAdmin ) {
-                let mr = {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].REFRESH,
-                        icon: "refresh",
-                        onClick: function (e) {
-                            self.refreshData();
-                        }
+            let mr = {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: self.vari[0].REFRESH,
+                    icon: "refresh",
+                    onClick: function (e) {
+                        self.refreshData();
                     }
-                };
-                e.toolbarOptions.items.push(mr);
-            }  
+                }
+            };
+            e.toolbarOptions.items.push(mr);
         }
         return gridConfig;
     }

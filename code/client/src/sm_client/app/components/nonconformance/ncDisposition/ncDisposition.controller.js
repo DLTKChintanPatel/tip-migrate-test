@@ -408,7 +408,7 @@ class ncDispositionController extends NonconformanceController {
              {
                 id: "dispDescription",
                 elementType: "attachmentbarWithTextarea",
-                displayLabelID: "NC_DESC",
+                displayLabelID: "INSTRUCTION",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,

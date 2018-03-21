@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import SFEQueryPopupController from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
-import { openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
+import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -23,6 +23,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.sfeListgridCanEdit = false;
 
         this.loadFunction = this.executeQuery;
+
         this.domain.listQuery = {
             "loadFunction": this.executeQuery,
             "refreshFunction": this.refreshData,
@@ -44,14 +45,6 @@ class SfeListController extends ShopFloorExecutionController {
             }
         });
 
-        // let params = { "queryType": this.queryType };
-        // let q = {
-        //     "conditions" : []
-        // }
-        // params.conditions = JSON.stringify(q);
-
-        //this.sfeGridConfig = this.listGetGridConfig(this, this.domain.getQueryType());
-
         if (this.vari) {
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
             this.domain.infoTI.gridConfig = this.listGetGridConfig(this, "SFE_TI");
@@ -64,6 +57,14 @@ class SfeListController extends ShopFloorExecutionController {
         }
 
         super.subMenuDisableAll(this.parentScope);
+
+        this.runDefault = false;
+        
+        $scope.$on('QUERYPOP_READY', function(event, val) {
+            $log.info("QUERYPOP_READY: " + val);
+            //TODO 
+            defaultSFEQueryPopup(self, self.runDefault);
+        });
     }
 
     listGetGridConfig(self, queryType) {
@@ -224,7 +225,7 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     openQueryPopup() {
-        openSFEQueryPopup(this);
+        openSFEQueryPopup();
     }
 
     executeQuery(params) {
