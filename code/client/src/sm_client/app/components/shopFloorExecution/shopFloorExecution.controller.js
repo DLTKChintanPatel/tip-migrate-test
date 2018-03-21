@@ -103,6 +103,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
         this.sfeOperationQuickGridData = [];
+        this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
 
         $(document).delegate('#qeInput', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
@@ -1102,6 +1103,10 @@ class ShopFloorExecutionController extends ComponentController {
     sideBar() {
         this.sfeOperationQuickGridData = this.domain.originalOerationGridData;
 
+        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
+        
+
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
 
@@ -1120,14 +1125,16 @@ class ShopFloorExecutionController extends ComponentController {
         document.getElementById("shopFloorUi").style.marginLeft = "0px";
     }
 
+
+
     OperationQuickGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getOperationQuickGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = {
-            mode: 'row'
-        }
+        // gridConfig['editing'] = {
+        //     mode: 'row'
+        // }
         gridConfig['export'] = {
             enabled: true
         }
@@ -1141,18 +1148,22 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
         }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        }
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
-        }
+        // gridConfig['onSelectionChanged'] = (e) => {
+        //     $log.info('onSelectionChanged', e);
+        // }
+        gridConfig['editing'] = false;
+        gridConfig['onSelectionChanged'] = false;
+        gridConfig['onRowClick'] = false;
+        //gridConfig['selection'] = false;
+        // gridConfig['onRowClick'] = (e) => {
+        //     $log.info('onRowClick', e);
+        // }
+        // gridConfig['onRowRemoving'] = (e) => {
+        //     $log.info('onRowRemoving', e);
+        // }
+        // gridConfig['onInitNewRow'] = (e) => {
+        //     $log.info('onInitNewRow', e);
+        // }
         // gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => {
         //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
