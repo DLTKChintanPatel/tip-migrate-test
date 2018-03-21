@@ -23,7 +23,8 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
         AuthenticationException arg2) throws IOException, ServletException {
         System.out.println("RestAuthenticationEntryPoint");
         if(!request.getMethod().equals("GET")){ 
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+            arg2.printStackTrace();
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "TIPQA Unauthorized");
         }else{
             response.sendRedirect("home.html"); 
         }

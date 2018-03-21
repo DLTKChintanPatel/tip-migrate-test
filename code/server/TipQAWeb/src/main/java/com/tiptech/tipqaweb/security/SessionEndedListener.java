@@ -39,7 +39,7 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
             userLoginRequestDTO.setBusinessUnit(user.getBusinessUnit());
             
             try {
-                userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
             } catch (Exception e) {
                 System.out.println(userLoginRequestDTO.toString());
                 logger.error(e.getMessage(), e);
