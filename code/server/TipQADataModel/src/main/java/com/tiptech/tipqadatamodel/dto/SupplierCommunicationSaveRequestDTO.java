@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -13,13 +12,13 @@ import com.tiptech.tipqadatamodel.domain.SupplierCommunicationMemo;
 /**
  * author: mwi
  */
-
 public class SupplierCommunicationSaveRequestDTO {
+
     private SrVendorLetter letterSetup;
     private String businessUnit;
     private String loginId;
     private String databaseType;
-    private SupplierCommunicationMemo memoText; 
+    private SupplierCommunicationMemo memoText;
     private SrVendorLetterQm letterSetupQm;
 
     public SrVendorLetter getLetterSetup() {
@@ -69,5 +68,18 @@ public class SupplierCommunicationSaveRequestDTO {
     public void setDatabaseType(String databaseType) {
         this.databaseType = databaseType;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getDatabaseType() == null || this.getLetterSetupQm() == null || this.getLetterSetup() == null) {
+            String message = "Supplier Communication Save request expects a value for the following : \nReceived the values :\nDatabase Type : " + getDatabaseType()
+                    + ":\nLetter Setup Qm : " + getLetterSetupQm()
+                    + ":\nLetter Setup : " + getLetterSetup();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

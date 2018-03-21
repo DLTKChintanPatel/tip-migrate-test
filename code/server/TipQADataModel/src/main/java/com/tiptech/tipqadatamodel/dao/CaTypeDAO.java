@@ -44,6 +44,7 @@ public class CaTypeDAO {
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("type", caTypesToCreate));
         ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("appliesToPs", "T"));
         ca.addOrder(Order.asc("typeOrder"));
         List<CaType> CaTypesForCa = ca.list();   
         return CaTypesForCa;

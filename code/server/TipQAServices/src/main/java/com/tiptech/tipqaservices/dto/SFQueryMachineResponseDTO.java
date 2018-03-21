@@ -11,6 +11,19 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  *
  * @author Paul
  */
-public class SFQueryDeleteMachineResponseDTO extends BaseDTO {
+public class SFQueryMachineResponseDTO extends BaseDTO {
+
+    private boolean success;
+
+    public SFQueryMachineResponseDTO () {
+    }
+
+    public boolean isSuccess () {
+        return success;
+    }
+
+    public void setSuccess ( boolean success ) {
+        this.success = success;
+    }
 
 }
