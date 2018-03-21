@@ -954,6 +954,7 @@ class CaIdentificationController extends CorrectiveActionController {
     drawRedBorders() {
         let caType = this.caIdentificationData.caTypes;
         this.lookUpUIElementById["caSummary"].drawRedBorder = this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary ? true : false;
+        this.lookUpUIElementById["caLocation"].drawRedBorder = this.lookUpUIElementById["caLocation"].isRequired && !this.caRecord.caLocation ? true : false;
         this.lookUpUIElementById["caPo"].drawRedBorder = this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo ? true : false;
         this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn) ? true : false;
         this.lookUpUIElementById["releaseNum"].drawRedBorder = (this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)) ? true : false;
@@ -974,7 +975,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["caPo"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
             this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
             this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
-        }
+            this.lookUpUIElementById["caLocation"].isRequired = (caType.locationValidate === 'V' && caType.lockLocationFld !== 'T')? true : false;
+        } 
             this.lookUpUIElementById["caSupplier"].isRequired = true;
             this.lookUpUIElementById["siteCode"].isRequired = false;
             if(this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
