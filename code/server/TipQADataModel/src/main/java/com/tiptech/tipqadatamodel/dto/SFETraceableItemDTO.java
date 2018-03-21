@@ -64,6 +64,7 @@ public class SFETraceableItemDTO {
     private String traceCode;
     private String partIsOnHold;
     private String partDesc;
+    private Long routeRev;
     private Long workOrderNoteMtsn;
     private Long templateRoutingSeqIdUsed;
 
@@ -396,6 +397,14 @@ public class SFETraceableItemDTO {
 
     public void setTemplateRoutingSeqIdUsed ( Long templateRoutingSeqIdUsed ) {
         this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
+    }
+
+    public Long getRouteRev () {
+        return routeRev;
+    }
+
+    public void setRouteRev ( Long routeRev ) {
+        this.routeRev = routeRev;
     }
 
 }

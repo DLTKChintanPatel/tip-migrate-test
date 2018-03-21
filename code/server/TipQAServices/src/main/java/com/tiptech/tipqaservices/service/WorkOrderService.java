@@ -6,16 +6,21 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -32,7 +37,10 @@ public class WorkOrderService {
     private SnProcDAO snProcDAO;
     
     @Autowired
-    private WorkOrderDAO workOrderDAO;    
+    private WorkOrderDAO workOrderDAO;  
+    
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;   
@@ -67,7 +75,22 @@ public class WorkOrderService {
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request){
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        response = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList);
+        response = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev());
+        return response;
+        
+    }
+    
+    public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request){
+        GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
+        boolean serializedWorkOrder = true;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GSerialAssign> gSerialAssignList = new ArrayList<>();
+        gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), businessUnitList);
+        if(gSerialAssignList.isEmpty()){
+            serializedWorkOrder = false;
+        }
+        response.setSerializedWorkOrder(serializedWorkOrder);
+        response.setgSerialAssignList(gSerialAssignList);
         return response;
         
     }

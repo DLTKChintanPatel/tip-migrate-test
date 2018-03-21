@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     
     private String workOrder;
+    private long routeRev;
 
     public String getWorkOrder() {
         return workOrder;
@@ -22,6 +23,15 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+
+    public long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
+    }
+    
     
     @Override
     public boolean validate() throws Exception {

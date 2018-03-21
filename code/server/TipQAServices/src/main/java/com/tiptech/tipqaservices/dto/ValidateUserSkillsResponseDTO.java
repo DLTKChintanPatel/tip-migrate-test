@@ -16,9 +16,18 @@ import java.util.List;
  */
 public class ValidateUserSkillsResponseDTO extends BaseDTO{
     private boolean hasSkills;
+    private boolean clockOn;
     private GOperation operationRecord;
     private List<UserSkillLevelAccessInfo> userRequiredSkillLevelAccessInfo;
 
+    public boolean isClockOn() {
+        return clockOn;
+    }
+
+    public void setClockOn(boolean clockOn) {
+        this.clockOn = clockOn;
+    }
+    
     public boolean isHasSkills() {
         return hasSkills;
     }

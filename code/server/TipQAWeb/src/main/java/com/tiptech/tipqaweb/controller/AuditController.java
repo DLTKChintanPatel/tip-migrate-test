@@ -657,8 +657,8 @@ public class AuditController {
             response = processCodeService.getProcessCodeList();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = null;
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new ProcessCodeListDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
         return response;
@@ -671,8 +671,8 @@ public class AuditController {
             response = partGroupService.getPartGroupList();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = null;
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new GetPartGroupResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
         return response;

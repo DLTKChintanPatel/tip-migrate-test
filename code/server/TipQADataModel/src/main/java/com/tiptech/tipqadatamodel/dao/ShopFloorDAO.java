@@ -8,13 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -25,10 +24,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.CriteriaQuery;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,8 +44,14 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    @Autowired
+    private ProjectAccess projectAccess;
+
+    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
+
+        String busUnit = businessUnitList.get( 0 );
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
@@ -109,6 +111,10 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
+        }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
             sb.append( "\n" );
@@ -124,6 +130,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -199,8 +209,11 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFETraceableItemDTO> getTraceableItemList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFETraceableItemDTO> response = new ArrayList<>();
+
+        String busUnit = businessUnitList.get( 0 );
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
@@ -242,7 +255,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
         sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
@@ -256,6 +271,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "AND SN_TRANS_CURR.BUSINESS_UNIT in (:buList) \n" );
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
         }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
@@ -272,6 +291,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -346,6 +369,12 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartDesc( (String) item[38] );
             if ( item[39] != null ) {
                 dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[39] ).longValue() );
+            }
+            if ( item[40] != null ) {
+                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[40] ).longValue() );
+            }
+            if ( item[41] != null ) {
+                dto.setRouteRev(( (BigDecimal) item[41] ).longValue() );
             }
 
             response.add( dto );

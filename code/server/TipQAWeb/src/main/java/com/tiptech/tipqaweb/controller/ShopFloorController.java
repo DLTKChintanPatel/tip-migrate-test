@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
@@ -121,10 +122,10 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
-    public BaseDTO getViewTimeList(@RequestBody SfeClock req){
+    public BaseDTO getViewTimeList(@RequestBody SaveDataClockOnClockOffRequestDTO req){
         BaseDTO response = null;
         try {
-            response = shopFloorService.saveSfeClockOnClockOffRecord(req);
+            response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);

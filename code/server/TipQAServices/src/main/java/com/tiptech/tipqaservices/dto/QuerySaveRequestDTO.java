@@ -70,15 +70,15 @@ public class QuerySaveRequestDTO {
         this.conditions = conditions;
     }
     
-    public boolean validate() throws Exception {
-        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getId() == 0 || isNull(this.getId())) {
-            String message = " request expects a value for the following : \nReceived the values :\nLogin ID : " + getId();
-            throw new IllegalArgumentException(message);
-        } 
-        result = true;
-        
-        return result;
-    }
+//    public boolean validate() throws Exception {
+//        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+//        if (this.getId() == 0 || isNull(this.getId())) {
+//            String message = " request expects a value for the following : \nReceived the values :\nLogin ID : " + getId();
+//            throw new IllegalArgumentException(message);
+//        } 
+//        result = true;
+//        
+//        return result;
+//    }
     
 }

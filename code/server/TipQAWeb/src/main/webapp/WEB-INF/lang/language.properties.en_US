@@ -1475,6 +1475,7 @@ MARK_AS_DEFAULT = Mark as default
 DEFAULT_QUERY = Default Query
 USER_DEFAULT_Q = User Default Query
 MACH_DEFAULT_Q = Machine Query
+MARK_AS_MACHINE = Mark as machine
 QUERY_BY_WO = Query by Work Order
 QUERY_BY_TI = Query by Traceable Item
 PART_NUMBER_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_PART_NUMBER_STATUS, G_VENDOR, G_VENDOR_SITES WHERE pnsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_PART_NUMBER_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
@@ -1593,6 +1594,7 @@ SHIPMENT_NUMBER = Shipment Number
 ALT_PART_NUMBER = Alternate Part Number
 PART_FAMILY = Part Family
 ROUTE_CODE = Route Code
+ACTIVE_STATUS = Active Status
 
 INSPECTION_REQUIRED = Inspection Required
 RECORD_STATUS = Record Status
@@ -1754,6 +1756,7 @@ SUPPLIER_NOT_FOUND_TO_SEND_REPORT = Can not find any supplier based on your inpu
 COLUMN_ELEMENT = Query Element
 OP_ELEMENT = Qualifier
 VALUE_ELEMENT = Value
+ADD_ELEMENT = Add Element
 
 #Shop Floor
 SHOP_FLOOR = Shop Floor
@@ -1829,6 +1832,8 @@ STANDARD = Standard
 OTHER = Other
 SIMPLE_PF_INSPECT = Simple Pass/Fail Inspection
 NORMAL_MANUFACTURING = Normal Manufacturing
+CLOCKED_ON_WARNING =  You are currently Clocked On to Operation
+WISH_TO_CLOCK_OFF = Do you wish to Clock Off?
 
 #SFE Work Order Status
 
@@ -1889,6 +1894,13 @@ TIME_LABOR_COLLECTION = Time(Labor) Collection
 BEGIN_CHARGING_TIME_TO_THIS_OPERATION = Begin charging time (labor) to this  operation
 SETUP = Setup
 REGULAR = Regular
+REWORK = Rework
+PART_ON_HOLD = Part On Hold
+OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
+USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
+WARN_MSG_WHEN_OPEN_NC = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order that may require review. Do you wish to Continue?
+ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers
+CLOCK_OFF_WARNING_MSG = You are currently Clocked On to Operation (%1%). Do you wish to Clock Off?
 REWORK = Rework
 APPLIES_TO_IP = Applies to IP
 APPLIES_TO_SN = Applies to SN

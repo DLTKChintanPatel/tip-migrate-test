@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -578,7 +580,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     
-    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList){
+    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev){
         
         String sql = "  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n" +
             "         G_OPERATION_HIST.OPERATION_DESC,\n" +
@@ -715,7 +717,7 @@ public class WorkOrderDAO extends BaseDAO {
             "                      FROM G_WORK_ORDER_OPERATION_STEPS\n" +
             "                     WHERE     WORK_ORDER = :workOrder " +
             "                           AND BUSINESS_UNIT = :businessUnit \n" +
-            "                           AND ROUTE_REV <= 1\n" +
+            "                           AND ROUTE_REV <= :routeRev \n" +
             "                  GROUP BY GROUP_ID)\n" +
             "         AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder)\n" +
             "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit)\n" +
@@ -727,6 +729,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
         List<Object[]> queryResult = query.list();
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<WorkOrderOperationsResponseDTO> resultList = new ArrayList<>();
@@ -736,6 +739,39 @@ public class WorkOrderDAO extends BaseDAO {
         }
         response.setWorkOrderOperationsList(resultList);
         return response;
+    
+    }
+    
+    
+    public boolean updateWorkOrderOperationStepRecord(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
+        boolean success = false;
+        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS\n" +
+                    "   SET OPERATION_STATUS = :operationStatus, WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate \n" +
+                    " WHERE     (WORK_ORDER = :workOrder)\n" +
+                    "       AND (STEP_ORDER = :stepOrder)\n" +
+                    "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
+                    "       AND (BUSINESS_UNIT = :businessUnit)\n" +
+                    "       AND (R_STATUS = 'A')\n" +
+                    "       AND STEP_SN IN\n" +
+                    "               (SELECT MAX (STEP_SN)\n" +
+                    "                  FROM G_WORK_ORDER_OPERATION_STEPS\n" +
+                    "                 WHERE     WORK_ORDER = :workOrder\n" +
+                    "                       AND STEP_ORDER = :stepOrder\n" +
+                    "                       AND STEP_ORDER_SUB = :stepOrderSub\n" +
+                    "                       AND BUSINESS_UNIT = :businessUnit\n" +
+                    "                       AND ROUTE_REV <= :routeRev)";
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("operationStatus", request.getOperationStatus());
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameter("workOrder", request.getWorkOrder());
+        query.setParameter("stepOrder", request.getStepOrder());
+        query.setParameter("stepOrderSub", request.getStepOrderSub());
+        query.setParameter("routeRev", request.getRouteRev());
+        query.setParameter("modifiedBy", request.getWhoModifiedStep());
+        query.setParameter("currentDate", dateUtils.getCurrentDBDate());
+        success = query.executeUpdate() > 0;
+        return success;
     
     }
 }

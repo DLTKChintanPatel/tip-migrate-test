@@ -165,7 +165,18 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/drillDown", method = RequestMethod.PUT)
     public @ResponseBody DashboardDrillDownDTO drillDownChart(@RequestBody DashboardQueryDTO request) {
-        return dashboardService.getDrillDownData(request.getgDashboardConfigWebPk());
+        DashboardDrillDownDTO response = null;
+        try {
+            if (request != null) {
+            return dashboardService.getDrillDownData(request.getgDashboardConfigWebPk());
+            }
+        } catch (Exception e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardDrillDownDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 
     /*
@@ -233,13 +244,11 @@ public class DashboardController {
         SupplierDashboardReponseDTO response = null;
         try{
             if (request != null && request.validate()) {
-                //SupplierDashboardReponseDTO 
                 response = dashboardService.getDashboardSummary(request);
                 return response;
             }
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
-            //SupplierDashboardReponseDTO 
             response = new SupplierDashboardReponseDTO();
             response.setMessage(e.getMessage());
         }

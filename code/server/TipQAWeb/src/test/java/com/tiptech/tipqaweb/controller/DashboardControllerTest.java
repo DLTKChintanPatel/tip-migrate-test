@@ -21,7 +21,7 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class DashboardControllerTest {
-    
+
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -46,20 +46,20 @@ public class DashboardControllerTest {
     private final String testGetFieldsForQueryType = "testGetFieldsForQueryType";
     private final String testGetFieldsOperators = "testGetFieldsOperators";
     private final String testGetSupplierRatingSummary = "testGetSupplierRatingSummary";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
-    
+
     public DashboardControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -308,32 +308,62 @@ public class DashboardControllerTest {
      */
     @Ignore
     @Test
-    public void testLoadChartData() {
-        System.out.println("loadChartData");
-        DashboardQueryDTO request = null;
+    public void testLoadChartData_NullRequest() {
+        try {
+            //Arrange
+            DashboardQueryDTO request = null;
         DashboardController instance = new DashboardController();
         List<Map<String, Object>> expResult = null;
-        List<Map<String, Object>> result = instance.loadChartData(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+
+            //Act
+            List<Map<String, Object>> result = instance.loadChartData(request);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testLoadChartData + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testLoadChartData + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of loadChartData method, of class DashboardController.
+     */
+    @Ignore
+    @Test
+    public void testLoadChartData_EmptyRequest() {
+        try {
+            //Arrange
+            DashboardQueryDTO request = new DashboardQueryDTO();
+        DashboardController instance = new DashboardController();
+            
+            //Act
+            List<Map<String, Object>> result = instance.loadChartData(request);
+            //resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testLoadChartData + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testLoadChartData + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of drillDownChart method, of class DashboardController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDrillDownChart_NullRequest() {
         try {
             //Arrange
             DashboardQueryDTO request = null;
-        DashboardController instance = new DashboardController();
-        DashboardDrillDownDTO expResult = null;
-            
+            DashboardController instance = new DashboardController();
+            DashboardDrillDownDTO expResult = null;
+
             //Act
             DashboardDrillDownDTO result = instance.drillDownChart(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDrillDownChart + emptyRequest + testPassed);
@@ -345,20 +375,19 @@ public class DashboardControllerTest {
     /**
      * Test of drillDownChart method, of class DashboardController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDrillDownChart_EmptyRequest() {
         try {
             //Arrange
             DashboardQueryDTO request = new DashboardQueryDTO();
-        DashboardController instance = new DashboardController();
-            
+            DashboardController instance = new DashboardController();
+
             //Act
             DashboardDrillDownDTO result = instance.drillDownChart(request);
-            resultValue = result.getMessage();
-            
+
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertNotNull(result);
             System.out.println(testDrillDownChart + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testDrillDownChart + emptyRequest + testFailed + e);
@@ -374,12 +403,12 @@ public class DashboardControllerTest {
         try {
             //Arrange
             DashboardQueryDTO request = null;
-        DashboardController instance = new DashboardController();
-        DashboardResponseDTO expResult = null;
-            
+            DashboardController instance = new DashboardController();
+            DashboardResponseDTO expResult = null;
+
             //Act
             DashboardResponseDTO result = instance.getQueryTypes(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetQueryTypes + emptyRequest + testPassed);
@@ -397,13 +426,12 @@ public class DashboardControllerTest {
         try {
             //Arrange
             DashboardQueryDTO request = new DashboardQueryDTO();
-        DashboardController instance = new DashboardController();
-            
+            DashboardController instance = new DashboardController();
+
             //Act
             DashboardResponseDTO result = instance.getQueryTypes(request);
-            
+
             //resultValue = result.getMessage();
-            
             //Assert
             assertNotNull(result);
             //assertTrue(resultValue.contains(expValue));
@@ -422,12 +450,12 @@ public class DashboardControllerTest {
         try {
             //Arrange
             DashboardQueryDTO request = null;
-        DashboardController instance = new DashboardController();
-        List<QFieldDTO> expResult = null;
-            
+            DashboardController instance = new DashboardController();
+            List<QFieldDTO> expResult = null;
+
             //Act
             List<QFieldDTO> result = instance.getFieldsForQueryType(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetFieldsForQueryType + emptyRequest + testPassed);
@@ -445,13 +473,12 @@ public class DashboardControllerTest {
         try {
             //Arrange
             DashboardQueryDTO request = new DashboardQueryDTO();
-        DashboardController instance = new DashboardController();
-            
+            DashboardController instance = new DashboardController();
+
             //Act
             List<QFieldDTO> result = instance.getFieldsForQueryType(request);
-            
-            //resultValue = result.getMessage();
 
+            //resultValue = result.getMessage();
             //Assert
             //assertTrue(resultValue.contains(expValue));
             System.out.println(testGetFieldsForQueryType + emptyRequest + testPassed);
@@ -469,10 +496,10 @@ public class DashboardControllerTest {
         try {
             //Arrange
             DashboardController instance = new DashboardController();
-            
+
             //Act
             DashboardResponseDTO result = instance.getFieldsOperators();
-            
+
             //Assert
             assertNotNull(result);
             System.out.println(testGetFieldsOperators + emptyRequest + testPassed);
@@ -526,5 +553,5 @@ public class DashboardControllerTest {
             fail(testGetSupplierRatingSummary + emptyRequest + testFailed + e);
         }
     }
-    
+
 }
