@@ -100,7 +100,7 @@ public class WOStatusRequestDTO extends BaseDTO{
             if ((businessUnit == null) || (orderNum == null)) {
                 StringBuffer message;
                 message = new StringBuffer(500)
-                        .append("Work Order status functionality expects a value for Business Unit and WO number.")
+                        .append("Work Order status functionality expects a value for the following :")
                         .append("\nReceived the values :")
                         .append("\nBusiness Unit : ").append(businessUnit)
                         .append("\nWO Number : ").append(orderNum);

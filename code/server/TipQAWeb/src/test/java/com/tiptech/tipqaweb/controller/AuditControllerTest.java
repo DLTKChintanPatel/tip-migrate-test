@@ -2070,7 +2070,7 @@ public class AuditControllerTest {
     /**
      * Test of getProcessCodeList method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetProcessCodeList() {
         try {
@@ -2093,7 +2093,7 @@ public class AuditControllerTest {
     /**
      * Test of getPartGroupList method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetPartGroupList() {
         try {

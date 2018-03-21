@@ -15,6 +15,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +40,7 @@ public class SFEQueryDAO {
         boolean isSuccess = false;
 
         QSavedMachine sm = new QSavedMachine();
-        
+
         sm.setOwnerId( machineName );
         sm.setBusinessUnit( businessUnit );
         sm.setName( name );
@@ -68,9 +69,34 @@ public class SFEQueryDAO {
         return isSuccess;
     }
 
-    public boolean deleteMachineQuery ( String machineName, String login, String businessUnit, String conditions ) {
+    public boolean deleteMachineQuery ( String machineName, String businessUnit ) {
         //
-        return false;
+        String sql = "DELETE FROM Q_SAVED_MACHINE WHERE OWNER_ID = :ownerId AND BUSINESS_UNIT = :busUnit";
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            NativeQuery query = session.createNativeQuery( sql );
+            query.setParameter( "ownerId", machineName );
+            query.setParameter( "busUnit", businessUnit );
+
+            query.executeUpdate();
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
     }
 
     public QSavedQueryDTO getMachineQuery ( String machineName, String businessUnit ) {

@@ -73,7 +73,7 @@ public class QueryController {
     public QuerySaveResponseDTO saveUserQuery(@RequestBody QuerySaveRequestDTO req) {
         QuerySaveResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if (req != null) {
                 response = queryService.saveUserQuery(req);
             }
         } catch (Exception e){

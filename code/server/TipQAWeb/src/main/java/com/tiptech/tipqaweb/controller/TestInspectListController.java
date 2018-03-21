@@ -21,15 +21,18 @@ public class TestInspectListController {
 
     @Autowired
     TestInspectListService testInspectListService;
-    
+
     @RequestMapping(value = "/testinspect/gettestinspectlist", method = RequestMethod.PUT)
-    public TestInspectListResponseDTO testInspectList(@RequestBody TestInspectListRequestDTO req){
-        TestInspectListResponseDTO response = new TestInspectListResponseDTO();
+    public TestInspectListResponseDTO testInspectList(@RequestBody TestInspectListRequestDTO req) {
+        TestInspectListResponseDTO response = null;
         try {
-            response = testInspectListService.getTestInspectListRecords(req);
+            if (req != null && req.validate()) {
+                response = testInspectListService.getTestInspectListRecords(req);
+            }
         } catch (Throwable e) {
+            response = new TestInspectListResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
