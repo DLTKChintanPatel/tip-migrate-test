@@ -1833,6 +1833,7 @@ SIMPLE_PF_INSPECT = Simple Pass/Fail Inspection
 NORMAL_MANUFACTURING = Normal Manufacturing
 CLOCKED_ON_WARNING =  You are currently Clocked On to Operation  
 WISH_TO_CLOCK_OFF = Do you wish to Clock Off?
+Allocated_SN_FROM_WO = Allocate Serial Numbers from Work Order
 
 #SFE Work Order Status
 
