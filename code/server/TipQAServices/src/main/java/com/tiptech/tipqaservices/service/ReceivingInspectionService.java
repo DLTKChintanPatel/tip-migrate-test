@@ -63,28 +63,3 @@ public class ReceivingInspectionService {
         return receivingInspectionDTOList;
     }
 }
-
-//@Service
-//@Scope("singleton")
-//public class ReceivingInspectionService {
-//  
-//    @Autowired
-//    private InspectionDAO receivingInspectionDAO;
-//    
-//    public List<ReceivingInspectionDTO> getReceivingInspectionRecords(Map userMap, RecordStatus recordStatus) throws Exception {
-//        AcIdsBum acIdsBum = (AcIdsBum)userMap.get("acIdsBum");
-//        String restrictedSupplier = acIdsBum.getRestrictSupplier();
-//        GBusinessUnit gBusinessUnit = (GBusinessUnit)userMap.get("gBusinessUnit");
-//        AcIdSupplierRel acIdSupplierRel = (AcIdSupplierRel) userMap.get("acIdSupplierRel");
-//        
-//        List<RiRecord> receivingInspections = receivingInspectionDAO.getReceivingInspections(restrictedSupplier, acIdSupplierRel.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), acIdSupplierRel.getSiteCode(), recordStatus);
-//        
-//        List<ReceivingInspectionDTO> dtoList = new ArrayList(receivingInspections.size());
-//        for (RiRecord riRecord: receivingInspections) {
-//            ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
-//            BeanUtils.copyProperties(receivingInspectionDTO, riRecord);
-//            dtoList.add(receivingInspectionDTO);
-//        }
-//        return dtoList;
-//    }
-//}
