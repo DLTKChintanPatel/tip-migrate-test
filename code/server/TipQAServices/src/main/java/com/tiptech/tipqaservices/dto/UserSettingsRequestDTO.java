@@ -26,7 +26,7 @@ public class UserSettingsRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getLoginId() == null || this.getlData() == null) {
+        if (this.getLoginId() == null) {
             String message = " request expects a value for the following : \nReceived the values :\nLogin ID : " + getLoginId()
                     + ":\nlData : " + getlData();
             throw new IllegalArgumentException(message);
