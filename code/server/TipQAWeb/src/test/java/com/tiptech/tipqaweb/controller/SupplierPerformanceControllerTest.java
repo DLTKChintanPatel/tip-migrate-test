@@ -25,13 +25,13 @@ import org.springframework.http.ResponseEntity;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class SupplierPerformanceControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testCalculateSupplierRating = "testCalculateSupplierRating";
     private final String testCalculateSupplierRatingExecutor = "testCalculateSupplierRatingExecutor";
     private final String testCalculateSupplierRatingScheduled = "testCalculateSupplierRatingScheduled";
@@ -45,40 +45,41 @@ public class SupplierPerformanceControllerTest {
     private final String testViewResultByCalcType = "testViewResultByCalcType";
     private final String testDownloadReport = "testDownloadReport";
     private final String testSendReport = "testSendReport";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public SupplierPerformanceControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
 
     /**
-     * Test of calculateSupplierRating method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRating method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRating_NullRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierPerformanceResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceResponseDTO expResult = null;
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRating(req);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testCalculateSupplierRating + emptyRequest + testPassed);
@@ -88,15 +89,16 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRating method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRating method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRating_EmptyRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = new SupplierPerformanceRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRating(req);
@@ -111,16 +113,17 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRatingExecutor method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRatingExecutor method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRatingExecutor_NullRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierPerformanceResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceResponseDTO expResult = null;
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRatingExecutor(req);
@@ -134,15 +137,16 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRatingExecutor method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRatingExecutor method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRatingExecutor_EmptyRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = new SupplierPerformanceRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRatingExecutor(req);
@@ -157,16 +161,17 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRatingScheduled method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRatingScheduled method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRatingScheduled_NullRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierPerformanceResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceResponseDTO expResult = null;
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRatingScheduled(req);
@@ -180,15 +185,16 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRatingScheduled method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRatingScheduled method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRatingScheduled_EmptyRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = new SupplierPerformanceRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRatingScheduled(req);
@@ -203,16 +209,17 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRatingCron method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRatingCron method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRatingCron_NullRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierPerformanceResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceResponseDTO expResult = null;
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRatingCron(req);
@@ -226,15 +233,16 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of calculateSupplierRatingCron method, of class SupplierPerformanceController.
+     * Test of calculateSupplierRatingCron method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCalculateSupplierRatingCron_EmptyRequest() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = new SupplierPerformanceRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierPerformanceResponseDTO result = instance.calculateSupplierRatingCron(req);
@@ -251,18 +259,17 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of validateSupplier method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidateSupplier_NullRequest() {
         try {
             //Arrange
             SupplierNameRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierNameResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierNameResponseDTO expResult = null;
 
             //Act
             SupplierNameResponseDTO result = instance.validateSupplier(req);
-            
 
             //Assert
             assertEquals(expResult, result);
@@ -275,13 +282,13 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of validateSupplier method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidateSupplier_EmptyRequest() {
         try {
             //Arrange
             SupplierNameRequestDTO req = new SupplierNameRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierNameResponseDTO result = instance.validateSupplier(req);
@@ -296,16 +303,17 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of validatePartNumber method, of class SupplierPerformanceController.
+     * Test of validatePartNumber method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidatePartNumber_NullRequest() {
         try {
             //Arrange
             ValidatePNReqestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        BaseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            BaseDTO expResult = null;
 
             //Act
             BaseDTO result = instance.validatePartNumber(req);
@@ -319,15 +327,16 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of validatePartNumber method, of class SupplierPerformanceController.
+     * Test of validatePartNumber method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidatePartNumber_EmptyRequest() {
         try {
             //Arrange
             ValidatePNReqestDTO req = new ValidatePNReqestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             BaseDTO result = instance.validatePartNumber(req);
@@ -344,14 +353,14 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of validateCommodity method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidateCommodity_NullRequest() {
         try {
             //Arrange
             ValidateCommodityRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        BaseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            BaseDTO expResult = null;
 
             //Act
             BaseDTO result = instance.validateCommodity(req);
@@ -367,13 +376,13 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of validateCommodity method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidateCommodity_EmptyRequest() {
         try {
             //Arrange
             ValidateCommodityRequestDTO req = new ValidateCommodityRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             BaseDTO result = instance.validateCommodity(req);
@@ -390,14 +399,14 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of getCurrentRating method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetCurrentRating_NullRequest() {
         try {
             //Arrange
             BaseSupplierRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierRatingDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierRatingDTO expResult = null;
 
             //Act
             SupplierRatingDTO result = instance.getCurrentRating(req);
@@ -413,13 +422,13 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of getCurrentRating method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetCurrentRating_EmptyRequest() {
         try {
             //Arrange
             BaseSupplierRequestDTO req = new BaseSupplierRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierRatingDTO result = instance.getCurrentRating(req);
@@ -436,18 +445,17 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of getRatingHistory method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetRatingHistory_NullRequest() {
         try {
             //Arrange
             SupplierRatingHistoryRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierRatingListDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierRatingListDTO expResult = null;
 
             //Act
             SupplierRatingListDTO result = instance.getRatingHistory(req);
-            resultValue = result.getMessage();
 
             //Assert
             assertEquals(expResult, result);
@@ -460,13 +468,13 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of getRatingHistory method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetRatingHistory_EmptyRequest() {
         try {
             //Arrange
             SupplierRatingHistoryRequestDTO req = new SupplierRatingHistoryRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierRatingListDTO result = instance.getRatingHistory(req);
@@ -483,14 +491,14 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of viewResult method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testViewResult_NullRequest() {
         try {
             //Arrange
             SupplierMonthlyResultRequestDTO request = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierMonthlyResultResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierMonthlyResultResponseDTO expResult = null;
 
             //Act
             SupplierMonthlyResultResponseDTO result = instance.viewResult(request);
@@ -506,14 +514,14 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of viewResult method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testViewResult_EmptyRequest() {
         try {
             //Arrange
             SupplierMonthlyResultRequestDTO request = new SupplierMonthlyResultRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-            
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+
             //Act
             SupplierMonthlyResultResponseDTO result = instance.viewResult(request);
             resultValue = result.getMessage();
@@ -527,16 +535,17 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of viewResultByCalcType method, of class SupplierPerformanceController.
+     * Test of viewResultByCalcType method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testViewResultByCalcType_NullRequest() {
         try {
             //Arrange
             SupplierMonthlyResultRequestDTO request = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        SupplierMonthlyResultResponseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierMonthlyResultResponseDTO expResult = null;
 
             //Act
             SupplierMonthlyResultResponseDTO result = instance.viewResultByCalcType(request);
@@ -550,15 +559,16 @@ public class SupplierPerformanceControllerTest {
     }
 
     /**
-     * Test of viewResultByCalcType method, of class SupplierPerformanceController.
+     * Test of viewResultByCalcType method, of class
+     * SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testViewResultByCalcType_EmptyRequest() {
         try {
             //Arrange
             SupplierMonthlyResultRequestDTO request = new SupplierMonthlyResultRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             SupplierMonthlyResultResponseDTO result = instance.viewResultByCalcType(request);
@@ -575,37 +585,37 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of downloadReport method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDownloadReport_NullRequest() {
         try {
             //Arrange
             SupplierLetterDistributionRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        ResponseEntity expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            ResponseEntity expResult = null;
 
             //Act
             ResponseEntity result = instance.downloadReport(req);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDownloadReport + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDownloadReport+ emptyRequest + testFailed + e);
+            fail(testDownloadReport + emptyRequest + testFailed + e);
         }
     }
 
     /**
      * Test of downloadReport method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDownloadReport_EmptyRequest() {
         try {
             //Arrange
             SupplierLetterDistributionRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        ResponseEntity expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            ResponseEntity expResult = null;
 
             //Act
             ResponseEntity result = instance.downloadReport(req);
@@ -621,14 +631,14 @@ public class SupplierPerformanceControllerTest {
     /**
      * Test of sendReport method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSendReport_NullRequest() {
         try {
             //Arrange
             SupplierLetterDistributionRequestDTO req = null;
-        SupplierPerformanceController instance = new SupplierPerformanceController();
-        BaseDTO expResult = null;
+            SupplierPerformanceController instance = new SupplierPerformanceController();
+            BaseDTO expResult = null;
 
             //Act
             BaseDTO result = instance.sendReport(req);
@@ -640,17 +650,17 @@ public class SupplierPerformanceControllerTest {
             fail(testSendReport + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of sendReport method, of class SupplierPerformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSendReport_EmptyRequest() {
         try {
             //Arrange
             SupplierLetterDistributionRequestDTO req = new SupplierLetterDistributionRequestDTO();
-        SupplierPerformanceController instance = new SupplierPerformanceController();
+            SupplierPerformanceController instance = new SupplierPerformanceController();
 
             //Act
             BaseDTO result = instance.sendReport(req);
@@ -663,5 +673,5 @@ public class SupplierPerformanceControllerTest {
             fail(testSendReport + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

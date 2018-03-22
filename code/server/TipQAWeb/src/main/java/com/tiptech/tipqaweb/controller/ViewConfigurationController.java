@@ -14,22 +14,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "ViewConfigurationController")
 public class ViewConfigurationController {
-    
+
     final static Logger logger = LogManager.getLogger(ViewConfigurationController.class);
-    
+
     @Autowired
     VeiwConfigurationService viewConfigurationService;
-    
+
     @RequestMapping(value = "/viewTracableConfiguration", method = RequestMethod.PUT)
-    public ViewConfigurationResponseDTO viewTracableConfiguration(@RequestBody ViewConfigurationRequestDTO request){
-        try{
-            ViewConfigurationResponseDTO response = viewConfigurationService.viewConfiguration(request);
-            return response;
+    public ViewConfigurationResponseDTO viewTracableConfiguration(@RequestBody ViewConfigurationRequestDTO request) {
+        ViewConfigurationResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = viewConfigurationService.viewConfiguration(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            ViewConfigurationResponseDTO response = new ViewConfigurationResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new ViewConfigurationResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 }
