@@ -12,8 +12,10 @@ class SFEQueryPopupController extends ComponentController {
         super('SFEQueryPopupController', dataService, $state, $q, $scope);
         this.name = 'sfeQueryPopup';
         this.dataService = dataService
+        this.myScope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        qpc = this;
 
         this.colsrcTI = {};
         this.columnsTI = [];
@@ -46,10 +48,9 @@ class SFEQueryPopupController extends ComponentController {
         this.columns = this.columnsWO;
 
         this.lang = this.vari[0];
-        this.getSetup();
-
-
-        qpc = this;
+        this.initialSetup = true;
+        $scope.$emit("QUERYPOP_READY", status);
+        // this.getSetup();
     }
 
     setLocalType() {
@@ -70,10 +71,10 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    getSetup() {
-        $log.info("getSetup: " + "SFE_WO");
-        var self = this;
-        this.dataService.getSFQuerySetup().then(data => {
+    getSetup(self) {
+        $log.info("getSetup: " + self.queryType);
+        // var self = this;
+        self.dataService.getSFQuerySetup().then(data => {
             $log.info('querySetup Received: ', data);
             if (data.data.message) {
                 self.$state.go('error', { data: data.data.message });
@@ -95,7 +96,7 @@ class SFEQueryPopupController extends ComponentController {
                 for (let item2 of self.setupWO.operations) {
                     let newo = {
                         "id": item2.id,
-                        "name": item2.displayKey,
+                        "name": self.lang[item2.displayKey],
                         "opGroup": item2.qOpGroupName,
                         "valAllowed": item2.valueAllowed,
                         "valType": item2.valueType
@@ -187,6 +188,9 @@ class SFEQueryPopupController extends ComponentController {
             if (data.message) {
                 self.$state.go('error', { data: data.message });
             } else {
+                let haveDefaultWO = false;
+                let haveDefaultTI = false;
+                let haveMachine = false;
                 self.savedQueriesWO = [];
                 self.savedQueriesTI = [];
 
@@ -212,6 +216,7 @@ class SFEQueryPopupController extends ComponentController {
                                 self.currentQueryId = newq.id;
                                 self.selectQueryId = newq.id;
                             }
+                            haveDefaultWO = true;
                         }
                     }
                 }
@@ -238,11 +243,13 @@ class SFEQueryPopupController extends ComponentController {
                                 self.currentQueryId = newq.id;
                                 self.selectQueryId = newq.id;
                             }
+                            haveDefaultTI = true;
                         }
                         if (newq.isMachine) {
                             self.machineQuery = newq;
                             self.machineQueryId = newq.id;
                             // this.runQuery(this.machineQuery);
+                            haveMachine = true;
                         }
                     }
                 }
@@ -263,6 +270,11 @@ class SFEQueryPopupController extends ComponentController {
                     self.prepareUIFields();
                 }
 
+                if ( self.initialSetup ) {
+                    self.initialSetup = false;
+                    let status = [(haveDefaultWO ? 'T' : 'F'), (haveDefaultTI ? 'T' : 'F'), (haveMachine ? 'T' : 'F')]
+                    self.myScope.$emit("QUERYPOP_READY", status);
+                }
             }
         });
 
@@ -420,23 +432,11 @@ class SFEQueryPopupController extends ComponentController {
     changeQueryType() {
         $log.info("changeQueryType: " + this.queryType);
         parentScope.domain.setQueryType(this.queryType);
+        parentScope.saveSessionVars();
         this.clearFilters();
         this.setLocalType();
         this.currentQueryId = null;
         this.currentQuery = null;
-       if (this.queryType === "SFE_WO") {
-            this.colsrc = this.colsrcWO;
-            this.ops = this.opsWO; // group name, then array of operations for that group
-            this.opsrc = this.opsrcWO;
-            this.valsrc = this.valsrcWO;
-            this.columns = this.columnsWO;
-        } else {
-            this.colsrc = this.colsrcTI;
-            this.ops = this.opsTI; // group name, then array of operations for that group
-            this.opsrc = this.opsrcTI;
-            this.valsrc = this.valsrcTI;
-            this.columns = this.columnsTI;
-        }
     }
 
     getColumnById(cid) {
@@ -998,14 +998,27 @@ class SFEQueryPopupController extends ComponentController {
         return isValid;
     }
 
+    runDefault(arg) {
+        $log.info("sfeQueryPopup.controller runDefault");
+        $log.info("queryType: " + parentScope.domain.getQueryType() );
+    }
+
 }
 
-export function openSFEQueryPopup(pageScope) {
-    $log.info("openSFEQueryPopup");
+export function defaultSFEQueryPopup(pageScope, doRun) {
+    $log.info("defaultSFEQueryPopup");
     parentScope = pageScope;
-    angular.element("#queryPopupModal").modal("show");
+    qpc.lang = parentScope.vari[0];
     qpc.queryType = parentScope.domain.getQueryType();
     qpc.setLocalType();
+    qpc.getSetup(qpc);
+    qpc.runDefault(doRun);
+}
+
+export function openSFEQueryPopup() {
+    $log.info("openSFEQueryPopup");
+    angular.element("#queryPopupModal").modal("show");
+    
 }
 
 export default SFEQueryPopupController;

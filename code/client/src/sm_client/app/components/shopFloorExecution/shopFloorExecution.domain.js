@@ -122,6 +122,14 @@ class ShopFloorExecutionDomain {
         return this.sfeOperationNotesData;
     }
 
+    setCurrentOperationInfo(data){
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo(){
+        return this.currentOperationInfo;
+    }
+
     static factory () {
         return new ShopFloorExecutionDomain();
     }

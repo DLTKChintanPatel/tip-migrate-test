@@ -2371,6 +2371,10 @@ class DataService {
         return this.doPut('sf/getClockedTime',params);
     }
 
+    getGSerialAssignRecords(){
+        return this.doPut('getGSerialAssignRecords',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
@@ -2382,6 +2386,10 @@ class DataService {
 
     getSfeClock(params) {
         return this.doPut('sf/getClockedTime',params);
+    }
+
+    getSfeClockState() {
+        return this.doPut('sf/getClockState');
     }
 
     getItemMasterHold(params) {
@@ -2409,7 +2417,7 @@ class DataService {
         return this.doPut( 'sf/findOperationList', params );
     }
 
-    getShopRecordToolsData(){
+    getShopRecordToolsData(params){
         return this.doPut( 'sf/shopRecordTools', params );
     }
 
