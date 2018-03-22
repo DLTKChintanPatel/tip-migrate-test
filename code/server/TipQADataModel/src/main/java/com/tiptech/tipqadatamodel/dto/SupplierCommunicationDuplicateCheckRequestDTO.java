@@ -26,4 +26,16 @@ public class SupplierCommunicationDuplicateCheckRequestDTO {
         this.configName = configName;
     }
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getConfigName() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nConfig Name : " + getConfigName();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }

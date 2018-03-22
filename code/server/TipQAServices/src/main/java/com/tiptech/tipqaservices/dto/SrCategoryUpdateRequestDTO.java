@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
@@ -14,9 +13,8 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.List;
 
-
 public class SrCategoryUpdateRequestDTO {
-    
+
     //common
     private String businessUnit;
     private String loginId;
@@ -54,7 +52,7 @@ public class SrCategoryUpdateRequestDTO {
     private BigDecimal caLatePoints;
     private BigDecimal caLateFlwPnts;   //late action point
     private String includeLateTasks;
-    
+
     //Receiving
     private String winOrScaleDel;
     private String recPurchaseTypes;
@@ -64,7 +62,7 @@ public class SrCategoryUpdateRequestDTO {
     private String useRecDatePromised;
     private String useRecDateMRP;
     private String nullDateOntime;  //Receiving
-    private List<SrDelScale> recDeliveryScale; 
+    private List<SrDelScale> recDeliveryScale;
     private Long riWeightLots;  //Receiving Quality
     private Long riWeightPieces;    //Receiving Quality
     private Long riDelivPieces;     //Receiving Delivery
@@ -75,7 +73,7 @@ public class SrCategoryUpdateRequestDTO {
     private String useNcScales;
     private Long ncWeightPieces;
     private Long ncWeightLots;
-    
+
     //Blended Rating
     private BigDecimal receivingDeliveryWeight;
     private BigDecimal poLineDeliveryWeight;
@@ -91,22 +89,22 @@ public class SrCategoryUpdateRequestDTO {
     private BigDecimal finalNcRatingWeightOverall;
     private BigDecimal RCa;     //finalCaRatingWeightOverall
     private BigDecimal dpmoWeightOverall;
-    
+
     //Validation
     private String pnValidate;
     private String capabilityValidate;
     private String vendorTypeValidate;
-    private String commodityValidate;   
+    private String commodityValidate;
     private String partStatusEffectiveFrom;
     private String partStatusEffectiveTo;
-    
+
     //Report
     private String ratingAlertUser;
     private String alertUseRate;
-    private BigDecimal alertRatingPercnt;   
+    private BigDecimal alertRatingPercnt;
     private Long gblDlvrPrfmTrgt;
     private Long gblQltyPrfmTrgt;
-    
+
     //PO
     private String poRateMethod;
     private String poPurchaseTypes;
@@ -119,19 +117,18 @@ public class SrCategoryUpdateRequestDTO {
     private Long poDelivPieces;
     private Long poDelivLots;
     private List<SrPoScale> poDelScale;
-    
+
     //Qualitative
-    private List<SrQicWeights> qicWeights;  
-    
+    private List<SrQicWeights> qicWeights;
+
     //Comments
     private Long commentsMtsn;
     private String commentsText;
     private Long attachmentGrp;
-    
+
     //Supplier Master Address Tab
     private String defaultInternalContact1;
     private String defaultInternalContact2;
-    
 
     public boolean isUpdatePnCert() {
         return updatePnCert;
@@ -876,5 +873,17 @@ public class SrCategoryUpdateRequestDTO {
     public void setDefaultInternalContact2(String defaultInternalContact2) {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
-        
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSrCategory() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSr Category : " + getSrCategory();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

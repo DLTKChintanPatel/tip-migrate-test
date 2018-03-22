@@ -5,14 +5,17 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -140,6 +143,15 @@ public class GSerialAssignDAO {
             
         response.setAssignedSerialNumberList(assignedSerialNumberList);
         return response;
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("workOrder", workOrder));
+        List<GSerialAssign> records = (List<GSerialAssign>) ca.list();
+        return records;
     }
     
 }

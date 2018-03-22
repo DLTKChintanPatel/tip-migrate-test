@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import java.util.List;
-import static org.hamcrest.CoreMatchers.any;
 
 /**
  *

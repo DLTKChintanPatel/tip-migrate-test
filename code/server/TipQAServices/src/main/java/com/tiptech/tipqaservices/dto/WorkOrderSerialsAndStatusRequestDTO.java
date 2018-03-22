@@ -44,4 +44,16 @@ public class WorkOrderSerialsAndStatusRequestDTO {
         this.masterBusinessUnit = masterBusinessUnit;
     }
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getWorkOrder() == null) {
+            String message = "Work Order Serial and Status request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nWork Order : " + getWorkOrder();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }

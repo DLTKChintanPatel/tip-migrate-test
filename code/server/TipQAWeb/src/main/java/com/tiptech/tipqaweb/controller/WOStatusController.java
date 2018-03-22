@@ -31,13 +31,13 @@ public class WOStatusController {
     public WOStatusResponseDTO getWOStatus(@RequestBody WOStatusRequestDTO request) {
         WOStatusResponseDTO response = null;
         try {
-            if (request.validate()) {
+            if (request != null && request.validate()) {
                 response = woStatusService.getWOStatus(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new WOStatusResponseDTO();
-            response.setMessage("Error Encountered : \n" + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -52,11 +52,13 @@ public class WOStatusController {
     public WorkOrderHasRepairResponseDTO getWOHasRepairOrder(@RequestBody WorkOrderHasRepairRequestDTO request) {
         WorkOrderHasRepairResponseDTO response = null;
         try {
+            if (request != null && request.validate()) {
             response = workOrderService.getWOHasRepairOrder(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new WorkOrderHasRepairResponseDTO();
-            response.setMessage("Error Encountered : \n" + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -24,27 +23,31 @@ import org.springframework.web.bind.annotation.RestController;
 public class WorkDayController {
 
     final static Logger logger = LogManager.getLogger(WorkDayController.class);
-    
-    @Autowired 
+
+    @Autowired
     NextDateInRange nextDateInRange;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
-     public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request){
-        DateResponseDTO response = new DateResponseDTO();
+    public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {
+        DateResponseDTO response = null;
         try {
-            Date nextDate = nextDateInRange.getNextDateInRange(request.getIndexDate(), request.getOffset(), request.getBusinessUnit());
-            if (request.getIndexDate().compareTo(nextDate) == 0) {
-                nextDate = dateUtils.addDay(request.getIndexDate(), request.getOffset());
+            if (request != null && request.validate()) {
+                response = new DateResponseDTO();
+                Date nextDate = nextDateInRange.getNextDateInRange(request.getIndexDate(), request.getOffset(), request.getBusinessUnit());
+                if (request.getIndexDate().compareTo(nextDate) == 0) {
+                    nextDate = dateUtils.addDay(request.getIndexDate(), request.getOffset());
+                }
+                response.setNextDateInRange(nextDate);
             }
-            response.setNextDateInRange(nextDate);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Error Encountered : \n" + e.getMessage());
+            response = new DateResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-         return response;
-     }
+        return response;
+    }
 }
