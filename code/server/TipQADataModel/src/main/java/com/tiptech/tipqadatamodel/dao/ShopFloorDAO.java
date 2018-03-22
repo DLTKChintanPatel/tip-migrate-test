@@ -100,7 +100,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
         sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -108,8 +109,10 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( join );
             sb.append( "\n" );
         }
-        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
-        sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
+        // WR-I-35480-0034.11 - Need both A & I records 
+        sb.append( "WHERE G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );        
+//        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
+//        sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
@@ -205,7 +208,8 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[44] != null ) {
                 dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[44] ).longValue() );
             }
-
+            dto.setRStatus( (String) item[45] );
+            
             response.add( dto );
         }
         return response;

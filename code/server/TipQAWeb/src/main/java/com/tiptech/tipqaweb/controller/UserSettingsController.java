@@ -27,70 +27,84 @@ import org.springframework.web.bind.annotation.ResponseBody;
  */
 @Controller(value = "UserSettingsController")
 public class UserSettingsController {
+
     final static Logger logger = LogManager.getLogger(GUserSettings.class);
-    
+
     @Autowired
     private UserSettingsService userSettingsService;
-    
+
     @RequestMapping(value = "/web/getUserPreferences", method = RequestMethod.PUT)
-    public @ResponseBody UserSettingsResponseDTO getUserPreferences(@RequestBody UserSettingsRequestDTO req){
-        
-        try {    
-            return userSettingsService.getUserPreferences(req);
-        } catch (Exception e) {
-            UserSettingsResponseDTO response = new UserSettingsResponseDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
-        }        
-    }
-    
-    @RequestMapping(value = "/web/setUserPreferences", method = RequestMethod.PUT)
-    public @ResponseBody UserSettingsResponseDTO setUserPreferences(@RequestBody UserSettingsRequestDTO req){
-        UserSettingsResponseDTO response = new UserSettingsResponseDTO();
-        try {    
-            boolean result = userSettingsService.setUserPreferences(req);
-            if (result == false) {
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("The UserPreference Update was not successfull");
+    public @ResponseBody
+    UserSettingsResponseDTO getUserPreferences(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return userSettingsService.getUserPreferences(req);
             }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            response = new UserSettingsResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/web/setUserPreferences", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO setUserPreferences(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = userSettingsService.setUserPreferences(req);
+                if (result == false) {
+                    response = new UserSettingsResponseDTO();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage("The UserPreference Update was not successfull");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserSettingsResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
 
     @RequestMapping(value = "sf/getSessionVars", method = RequestMethod.PUT)
-    public @ResponseBody UserSettingsResponseDTO getSessionVars(@RequestBody UserSettingsRequestDTO req){        
+    public @ResponseBody
+    UserSettingsResponseDTO getSessionVars(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
         try {
-            return userSettingsService.getSfeSessionVars(req);
-        } catch (Exception e) {
-            UserSettingsResponseDTO response = new UserSettingsResponseDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
-        }        
-    }
-    
-    @RequestMapping(value = "sf/setSessionVars", method = RequestMethod.PUT)
-    public @ResponseBody UserSettingsResponseDTO setSessionVars(@RequestBody UserSettingsRequestDTO req){
-        UserSettingsResponseDTO response = new UserSettingsResponseDTO();
-        try {    
-            boolean result = userSettingsService.setSfeSessionVars(req);
-            if (result == false) {
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("The UserPreference Update was not successfull");
+            if (req != null && req.validate()) {
+                response = userSettingsService.getSfeSessionVars(req);
             }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            response = new UserSettingsResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "sf/setSessionVars", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO setSessionVars(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = userSettingsService.setSfeSessionVars(req);
+                if (result == false) {
+                    response = new UserSettingsResponseDTO();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage("The UserPreference Update was not successfull");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserSettingsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

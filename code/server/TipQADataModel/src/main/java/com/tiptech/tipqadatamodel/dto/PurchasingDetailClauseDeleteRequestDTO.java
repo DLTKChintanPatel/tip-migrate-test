@@ -5,18 +5,21 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author pkk
  */
 public class PurchasingDetailClauseDeleteRequestDTO extends BaseDTO {
+
     private String rStatus;
     private String businessUnit;
     private String masterBusinessUnit;
     private String loginId;
     private long riPoLineItemClausePk;
 
-     public String getrStatus() {
+    public String getrStatus() {
         return rStatus;
     }
 
@@ -27,7 +30,7 @@ public class PurchasingDetailClauseDeleteRequestDTO extends BaseDTO {
     public String getBusinessUnit() {
         return businessUnit;
     }
-    
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
@@ -55,5 +58,15 @@ public class PurchasingDetailClauseDeleteRequestDTO extends BaseDTO {
     public void setRiPoLineItemClausePk(long riPoLineItemClausePk) {
         this.riPoLineItemClausePk = riPoLineItemClausePk;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getRiPoLineItemClausePk() == 0 || isNull(this.getRiPoLineItemClausePk())) {
+            String message = "Purchasing Detail Clause Delete request expects a value for the following : \nReceived the values :\nRI PO Line Item Clause PK : " + getRiPoLineItemClausePk();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

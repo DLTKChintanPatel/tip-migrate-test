@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS
  * @author mob
  */
 public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
+
     private Boolean ratingBySupplier;
     private Boolean ratingByPartNumber;
     private Boolean ratingByCommodityCode;
@@ -23,22 +24,28 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
     private SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE processType;
     private String ratingMonth;
     private String ratingYear;
-    private String ratingEndMonth;  /* cron */
-    private String ratingEndYear;  /* cron */
-    private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE monthType;  /* cron */
-    private String siteCode;  /* cron */
-    private String srCategorySupplier;  /* cron */
-    private String srCategoryPartNumber;  /* cron */
-    private String srCategoryCommodity;  /* cron */
+    private String ratingEndMonth;
+    /* cron */
+    private String ratingEndYear;
+    /* cron */
+    private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE monthType;
+    /* cron */
+    private String siteCode;
+    /* cron */
+    private String srCategorySupplier;
+    /* cron */
+    private String srCategoryPartNumber;
+    /* cron */
+    private String srCategoryCommodity;
+    /* cron */
     private Boolean debugMode;
     private String businessUnit;
     private String agentType;
     private boolean doNotCalculateRating;
-  
+
     public SupplierPerformanceRequestDTO() {
     }
 
-    
     public SupplierPerformanceRequestDTO(String agentType, String businessUnit, String supplier, String partNumber, String commodityCode, String ratingMonth, String ratingYear, Boolean debugMode, String siteCode) {
         this.agentType = agentType;
         this.businessUnit = businessUnit;
@@ -191,19 +198,18 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         return debugMode;
     }
 
-    
     public void setDebugMode(Boolean debugMode) {
         this.debugMode = debugMode;
     }
 
-        public String getBusinessUnit() {
+    public String getBusinessUnit() {
         return businessUnit;
     }
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
     public String getAgentType() {
         return agentType;
     }
@@ -225,5 +231,17 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
         return "SupplierPerformanceRequestDTO{" + "supplier=" + supplier + ", partNumber=" + partNumber + ", commodityCode=" + commodityCode + ", ratingMonth=" + ratingMonth + ", ratingYear=" + ratingYear + ", ratingEndMonth=" + ratingEndMonth + ", ratingEndYear=" + ratingEndYear + ", monthType=" + monthType + ", siteCode=" + siteCode + '}';
     }
 
- 
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getAgentType() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nAgent Type : " + getAgentType();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

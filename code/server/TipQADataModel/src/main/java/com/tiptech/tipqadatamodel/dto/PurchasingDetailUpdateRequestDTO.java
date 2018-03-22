@@ -13,6 +13,7 @@ import java.util.List;
  * @author pkk
  */
 public class PurchasingDetailUpdateRequestDTO {
+
     private PurchasingDetailUpdatePo purchasingDetailRecord;
     private String rStatus;
     private String masterBusinessUnit;
@@ -41,7 +42,7 @@ public class PurchasingDetailUpdateRequestDTO {
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
     }
-   
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -120,6 +121,17 @@ public class PurchasingDetailUpdateRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Purchasing Detail Update request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 
 }
