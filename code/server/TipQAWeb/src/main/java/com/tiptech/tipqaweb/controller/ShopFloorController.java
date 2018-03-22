@@ -128,7 +128,7 @@ public class ShopFloorController {
     public SFEClockDTO getClockState() {
         SFEClockDTO response = null;
         try {
-            //response = shopFloorService.getClockState();
+            response = shopFloorService.getClockState();
         } catch (Exception e) {
             response = new SFEClockDTO();
             logger.error( e.getMessage(), e );

@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransForToolsDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEClockDTO;
 //import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
@@ -299,16 +300,16 @@ public class ShopFloorService {
         return response;
     }
 
-//    public SFEClockDTO getClockState () {
-//
-//        SFEClockDTO response = new SFEClockDTO();
-//
-//        SfeClock res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );
-//
-//        response.setClock( res );
-//
-//        return response;
-//    }
+    public SFEClockDTO getClockState () {
+
+        SFEClockDTO response = new SFEClockDTO();
+
+        SfeClock res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );
+
+        response.setClock( res );
+
+        return response;
+    }
 
     public sfePwAdminResponseDTO getPwAdmin ( pwAdminRequestDTO req ) throws Exception {
 
