@@ -1154,6 +1154,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['editing'] = false;
         gridConfig['onSelectionChanged'] = false;
         gridConfig['onRowClick'] = false;
+        
         //gridConfig['selection'] = false;
         // gridConfig['onRowClick'] = (e) => {
         //     $log.info('onRowClick', e);
@@ -1229,10 +1230,7 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-   clockOffWarning(){
-    this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
-    angular.element('#clockedOnModal').modal('show');
-   }
+
 }
 
 export default ShopFloorExecutionController;
