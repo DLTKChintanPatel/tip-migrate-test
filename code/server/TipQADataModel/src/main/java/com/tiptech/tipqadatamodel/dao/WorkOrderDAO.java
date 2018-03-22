@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import static jdk.internal.dynalink.support.Guards.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -742,27 +744,49 @@ public class WorkOrderDAO extends BaseDAO {
     
     }
     
-    
-    public boolean updateWorkOrderOperationStepRecord(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
+    private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
+            String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
+            switch(updateField){
+                case "OPERATION_STATUS":
+                    sql = sql + "  OPERATION_STATUS = :operationStatus \n";
+                    break;
+                case "QTY_MFG":
+                    sql = sql + "  QTY_MFG = :mfgQty \n";
+                    break;
+                case "QTY_AND_STATUS":
+                    sql = sql + "  QTY_MFG = :mfgQty, OPERATION_STATUS = :operationStatus \n";
+                    break;
+                default:
+                    break;
+            }
+                
+                sql = sql + " WHERE     (WORK_ORDER = :workOrder)\n" +
+                "       AND (STEP_ORDER = :stepOrder)\n" +
+                "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
+                "       AND (BUSINESS_UNIT = :businessUnit)\n" +
+                "       AND (R_STATUS = 'A')\n" +
+                "       AND STEP_SN IN\n" +
+                "               (SELECT MAX (STEP_SN)\n" +
+                "                  FROM G_WORK_ORDER_OPERATION_STEPS\n" +
+                "                 WHERE     WORK_ORDER = :workOrder\n" +
+                "                       AND STEP_ORDER = :stepOrder\n" +
+                "                       AND STEP_ORDER_SUB = :stepOrderSub\n" +
+                "                       AND BUSINESS_UNIT = :businessUnit\n" +
+                "                       AND ROUTE_REV <= :routeRev)";
+                
         boolean success = false;
-        String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS\n" +
-                    "   SET OPERATION_STATUS = :operationStatus, WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate \n" +
-                    " WHERE     (WORK_ORDER = :workOrder)\n" +
-                    "       AND (STEP_ORDER = :stepOrder)\n" +
-                    "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
-                    "       AND (BUSINESS_UNIT = :businessUnit)\n" +
-                    "       AND (R_STATUS = 'A')\n" +
-                    "       AND STEP_SN IN\n" +
-                    "               (SELECT MAX (STEP_SN)\n" +
-                    "                  FROM G_WORK_ORDER_OPERATION_STEPS\n" +
-                    "                 WHERE     WORK_ORDER = :workOrder\n" +
-                    "                       AND STEP_ORDER = :stepOrder\n" +
-                    "                       AND STEP_ORDER_SUB = :stepOrderSub\n" +
-                    "                       AND BUSINESS_UNIT = :businessUnit\n" +
-                    "                       AND ROUTE_REV <= :routeRev)";
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
-        query.setParameter("operationStatus", request.getOperationStatus());
+        if(updateField.equals("OPERATION_STATUS")){
+            query.setParameter("operationStatus", request.getOperationStatus());
+        }
+        else if(updateField.equals("QTY_MFG")){
+            query.setParameter("mfgQty", request.getMfgQty());
+        }
+        else if(updateField.equals("QTY_AND_STATUS")){
+            query.setParameter("mfgQty", request.getMfgQty());
+            query.setParameter("operationStatus", request.getOperationStatus());
+        }
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.setParameter("workOrder", request.getWorkOrder());
         query.setParameter("stepOrder", request.getStepOrder());
@@ -772,6 +796,19 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("currentDate", dateUtils.getCurrentDBDate());
         success = query.executeUpdate() > 0;
         return success;
-    
     }
+      
+    public boolean startOperationStep(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
+        boolean success = false;
+        success = updateGWorkOrderOperationStep("OPERATION_STATUS", request);
+        return success;
+    }
+    
+    public boolean updateMfgQtyForNonSerializedCompletion(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
+        boolean  success = false;
+        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request);
+        return success;
+    }
+    
+
 }

@@ -19,6 +19,7 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
     private long stepOrderSub;
     private String businessUnit;
     private long routeRev;
+    private Long mfgQty;
 
     public String getWorkOrder() {
         return workOrder;
@@ -74,6 +75,14 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
 
     public void setRouteRev(long routeRev) {
         this.routeRev = routeRev;
+    }
+
+    public Long getMfgQty() {
+        return mfgQty;
+    }
+
+    public void setMfgQty(Long mfgQty) {
+        this.mfgQty = mfgQty;
     }
     
     

@@ -1907,6 +1907,9 @@ APPLIES_TO_SN = Applies to SN
 APPLIES_TO_SPC = Applies to SPC
 APPLIES_TO_NC = Applies to NC Identification
 USE_AS_HIST_FOR_IPSN = Use as Device History Record for IP and SN
+QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO = The Quantity to complete cannot be blank or zero
+COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY = The partial quantity (%completionQty%) cannot be greater than the remaining Work Order Operation Quantity (%highestQtyAllowed%).
+
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control

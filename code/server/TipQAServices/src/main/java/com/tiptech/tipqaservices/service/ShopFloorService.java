@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -268,7 +270,7 @@ public class ShopFloorService {
         if(request.getSfeClock().getTransactType().equals("I") && request.getgWorkOrderStep().getOperationStatus().equals("W")){
             if(isSuccessClock){
                 request.getgWorkOrderStep().setOperationStatus("S");
-                isSuccessWoSteps = workOrderDAO.updateWorkOrderOperationStepRecord(request.getgWorkOrderStep());
+                isSuccessWoSteps = workOrderDAO.startOperationStep(request.getgWorkOrderStep());
             }
             if(!isSuccessClock && !isSuccessWoSteps){
                 response.setMessage("SAVE_FAILED");
@@ -283,6 +285,9 @@ public class ShopFloorService {
         }
         return response;
     }
+    
+    
+    
 
     public sfePwAdminResponseDTO getPwAdmin ( pwAdminRequestDTO req ) throws Exception {
 
@@ -572,6 +577,27 @@ public class ShopFloorService {
         response = getOperationNotes( ret );
 
         return response;
+    }
+    
+    public BaseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException{
+    
+//        if(){//serialized
+//        
+//        }
+//        else{//non-serialized
+                nonSNWoCompletionUpdate(request);
+//        }
+        return null;
+    }
+    
+    private BaseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException{
+        BaseDTO response = new BaseDTO();
+        boolean success = workOrderDAO.updateMfgQtyForNonSerializedCompletion(request.getWorkOrderOperationStep());
+        if(!success){
+            response.setMessage("NOT_SAVED");
+        }
+        return response;
+    
     }
 
 }

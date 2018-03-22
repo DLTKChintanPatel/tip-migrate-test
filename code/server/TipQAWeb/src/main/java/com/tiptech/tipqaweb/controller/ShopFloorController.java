@@ -25,6 +25,7 @@ import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -230,6 +231,20 @@ public class ShopFloorController {
         }
 
 
+        return response;
+    }
+    
+    @RequestMapping( value = "sf/woOperationStepCompletionQtyUpdate", method = RequestMethod.PUT )
+    public BaseDTO updateWoOperationStepBasedOnCompletionQty ( @RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req ) {
+        BaseDTO response = new BaseDTO();
+        try {
+            response = shopFloorService.updateWoOperationStepBasedOnCompletionQty( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new BaseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 }
