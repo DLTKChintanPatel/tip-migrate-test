@@ -961,14 +961,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testGetZNextId() {
-        System.out.println("getZNextId");
-        ZNextIdRequestDTO req = null;
+        try {
+            //Arrange
+            ZNextIdRequestDTO req = null;
         SupplierMasterController instance = new SupplierMasterController();
         ZNextIdResultDTO expResult = null;
-        ZNextIdResultDTO result = instance.getZNextId(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+
+            //Act
+            //resultValue = result.getMessage();
+
+            //Assert
+            //assertEquals(expResult, result);
+            System.out.println(testGetZNextId + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetZNextId + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getZNextId method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testGetZNextId_EmptyRequest() {
+        try {
+            //Arrange
+            ZNextIdRequestDTO req = new ZNextIdRequestDTO();
+        SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            ZNextIdResultDTO result = instance.getZNextId(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetZNextId + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetZNextId + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -977,14 +1007,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testSaveUserSavedQuery() {
-        System.out.println("saveUserSavedQuery");
-        UserSavedQueryDTO req = null;
+        try {
+            //Arrange
+            UserSavedQueryDTO req = null;
         SupplierMasterController instance = new SupplierMasterController();
         UserSavedQueryResponseDTO expResult = null;
-        UserSavedQueryResponseDTO result = instance.saveUserSavedQuery(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+
+            //Act
+            UserSavedQueryResponseDTO result = instance.saveUserSavedQuery(req);
+            
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveUserSavedQuery + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveUserSavedQuery + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveUserSavedQuery method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testSaveUserSavedQuery_EmptyRequest() {
+        try {
+            //Arrange
+            UserSavedQueryDTO req = new UserSavedQueryDTO();
+        SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            UserSavedQueryResponseDTO result = instance.saveUserSavedQuery(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveUserSavedQuery + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveUserSavedQuery + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -993,14 +1053,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testGetUserSavedQueries() {
-        System.out.println("getUserSavedQueries");
-        UserSavedQueriesRequestDTO req = null;
-        SupplierMasterController instance = new SupplierMasterController();
-        UserSavedQueriesResponseDTO expResult = null;
-        UserSavedQueriesResponseDTO result = instance.getUserSavedQueries(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            UserSavedQueriesRequestDTO req = null;
+            SupplierMasterController instance = new SupplierMasterController();
+            UserSavedQueriesResponseDTO expResult = null;
+
+            //Act
+            UserSavedQueriesResponseDTO result = instance.getUserSavedQueries(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetUserSavedQueries + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetUserSavedQueries + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getUserSavedQueries method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testGetUserSavedQueries_EmptyRequest() {
+        try {
+            //Arrange
+            UserSavedQueriesRequestDTO req = new UserSavedQueriesRequestDTO();
+            SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            UserSavedQueriesResponseDTO result = instance.getUserSavedQueries(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetUserSavedQueries + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetUserSavedQueries + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -1009,14 +1099,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testDeleteUserSavedQuery() {
-        System.out.println("deleteUserSavedQuery");
-        UserSavedQueryDTO req = null;
-        SupplierMasterController instance = new SupplierMasterController();
-        BaseDTO expResult = null;
-        BaseDTO result = instance.deleteUserSavedQuery(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            UserSavedQueryDTO req = null;
+            SupplierMasterController instance = new SupplierMasterController();
+            BaseDTO expResult = null;
+
+            //Act
+            BaseDTO result = instance.deleteUserSavedQuery(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteUserSavedQuery + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteUserSavedQuery + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteUserSavedQuery method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteUserSavedQuery_EmptyRequest() {
+        try {
+            //Arrange
+            UserSavedQueryDTO req = new UserSavedQueryDTO();
+            SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            BaseDTO result = instance.deleteUserSavedQuery(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteUserSavedQuery + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteUserSavedQuery + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -1025,14 +1145,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testAddGDmVendorRel() {
-        System.out.println("addGDmVendorRel");
-        DmDocumentSaveRequestDTO req = null;
-        SupplierMasterController instance = new SupplierMasterController();
-        DMRepositoryResultDTO expResult = null;
-        DMRepositoryResultDTO result = instance.addGDmVendorRel(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            DmDocumentSaveRequestDTO req = null;
+            SupplierMasterController instance = new SupplierMasterController();
+            DMRepositoryResultDTO expResult = null;
+
+            //Act
+            DMRepositoryResultDTO result = instance.addGDmVendorRel(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAddGDmVendorRel + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAddGDmVendorRel + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of addGDmVendorRel method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testAddGDmVendorRel_EmptyRequest() {
+        try {
+            //Arrange
+            DmDocumentSaveRequestDTO req = new DmDocumentSaveRequestDTO();
+            SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            DMRepositoryResultDTO result = instance.addGDmVendorRel(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAddGDmVendorRel + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAddGDmVendorRel + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -1041,14 +1191,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testDeleteGDmVendorRel() {
-        System.out.println("deleteGDmVendorRel");
-        DmDocumentSaveRequestDTO req = null;
-        SupplierMasterController instance = new SupplierMasterController();
-        GDmVendorRelResultDTO expResult = null;
-        GDmVendorRelResultDTO result = instance.deleteGDmVendorRel(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            DmDocumentSaveRequestDTO req = null;
+            SupplierMasterController instance = new SupplierMasterController();
+            GDmVendorRelResultDTO expResult = null;
+
+            //Act
+            GDmVendorRelResultDTO result = instance.deleteGDmVendorRel(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteGDmVendorRel + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteGDmVendorRel + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteGDmVendorRel method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteGDmVendorRel_EmptyRequest() {
+        try {
+            //Arrange
+            DmDocumentSaveRequestDTO req = new DmDocumentSaveRequestDTO();
+            SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            GDmVendorRelResultDTO result = instance.deleteGDmVendorRel(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteGDmVendorRel + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteGDmVendorRel + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -1057,14 +1237,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testGetGVendor() {
-        System.out.println("getGVendor");
-        GVendorRequestDTO req = null;
-        SupplierMasterController instance = new SupplierMasterController();
-        GVendorResultDTO expResult = null;
-        GVendorResultDTO result = instance.getGVendor(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            GVendorRequestDTO req = null;
+            SupplierMasterController instance = new SupplierMasterController();
+            GVendorResultDTO expResult = null;
+
+            //Act
+            GVendorResultDTO result = instance.getGVendor(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetGVendor + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetGVendor + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getGVendor method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testGetGVendor_EmptyRequest() {
+        try {
+            //Arrange
+            GVendorRequestDTO req = new GVendorRequestDTO();
+            SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            GVendorResultDTO result = instance.getGVendor(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetGVendor + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetGVendor + emptyRequest + testFailed + e);
+        }
     }
 
     /**
@@ -1073,14 +1283,44 @@ public class SupplierMasterControllerTest {
     @Ignore
     @Test
     public void testValidatePartAndMfgPart() {
-        System.out.println("validatePartAndMfgPart");
-        PartValidateRequestDTO req = null;
-        SupplierMasterController instance = new SupplierMasterController();
-        ResultAndMessage expResult = null;
-        ResultAndMessage result = instance.validatePartAndMfgPart(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            PartValidateRequestDTO req = null;
+            SupplierMasterController instance = new SupplierMasterController();
+            ResultAndMessage expResult = null;
+
+            //Act
+            ResultAndMessage result = instance.validatePartAndMfgPart(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testValidatePartAndMfgPart + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testValidatePartAndMfgPart + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of validatePartAndMfgPart method, of class SupplierMasterController.
+     */
+    @Ignore
+    @Test
+    public void testValidatePartAndMfgPart_EmptyRequest() {
+        try {
+            //Arrange
+            PartValidateRequestDTO req = new PartValidateRequestDTO();
+            SupplierMasterController instance = new SupplierMasterController();
+
+            //Act
+            ResultAndMessage result = instance.validatePartAndMfgPart(req);
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testValidatePartAndMfgPart + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testValidatePartAndMfgPart + emptyRequest + testFailed + e);
+        }
     }
 
 }

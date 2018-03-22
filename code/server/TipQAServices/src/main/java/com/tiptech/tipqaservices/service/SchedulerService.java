@@ -38,7 +38,7 @@ import org.springframework.stereotype.Service;
  *
  * @author prashant
  */
-@Service
+@Service(value = "SchedulerService")
 @Scope("singleton")
 @EnableScheduling
 public class SchedulerService {
