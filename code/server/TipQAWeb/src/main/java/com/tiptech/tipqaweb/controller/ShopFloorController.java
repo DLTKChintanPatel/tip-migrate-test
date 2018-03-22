@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ShopRecordToolsResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
@@ -246,4 +248,23 @@ public class ShopFloorController {
 
         return response;
     }
+    
+    @RequestMapping( value = "sf/shopRecordTools", method = RequestMethod.PUT )
+    public ShopRecordToolsResponseDTO getShopRecordTools ( @RequestBody ShopRecordToolsRequestDTO req ) {
+        ShopRecordToolsResponseDTO response = new ShopRecordToolsResponseDTO();
+        try {
+            if (req != null) {
+                response = shopFloorService.getShopRecordTools( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new ShopRecordToolsResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+
+        return response;
+    }
+    
 }

@@ -821,9 +821,9 @@ public class NonconformanceController {
         BaseDTO response = null;
         try {
               //njp: removed validation since it was not valid for this service
-//            if (request != null && request.validate()) {
+            if (request != null) {
                 response = nonconformanceService.validateAssignToData(request);
-//            }
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
