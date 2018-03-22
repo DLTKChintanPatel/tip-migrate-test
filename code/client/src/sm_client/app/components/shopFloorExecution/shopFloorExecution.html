@@ -168,7 +168,7 @@
     </ul>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="col-md-1 col-sm-1">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOerationGridData.length < 1" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOerationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
         </div>
         <div class="col-md-2 col-sm-3">
             <i class="tasks"></i>
@@ -451,7 +451,7 @@
 
 
 <!-- Serial Number Completion Modal -->
-<div class="modal" id="completionModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -475,10 +475,10 @@
                         <select style="width:100%" id="" size="15" multiple></select>
                     </div>
                     <div class="col-sm-1">
-                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <span class="fa fa-angle-left "></span></button>
-                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <span class="fas fa-angle-double-left "></span></button>
-                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <span class="fas fa-angle-right noMargin"></span></button>
-                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <span class="fas fa-angle-double-right noMargin"></span></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <i class="fa fa-angle-left "></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <i class="fa fa-angle-double-left "></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <i class="fa fa-angle-right "></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled=""> <i class="fa fa-angle-double-right "></i></button>
                     </div>
                     <div class="col-sm-5">
                         <select style="width:100%" id="" size="15" multiple></select>
@@ -494,7 +494,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
-        </div>
+            </div>
         </div>
     </div>
 </div>

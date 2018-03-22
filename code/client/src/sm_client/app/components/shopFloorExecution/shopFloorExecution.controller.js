@@ -1170,7 +1170,6 @@ class ShopFloorExecutionController extends ComponentController {
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
-        
 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
@@ -1294,6 +1293,8 @@ class ShopFloorExecutionController extends ComponentController {
         ];
         return columns;
     }
+
+
 
 
 }
