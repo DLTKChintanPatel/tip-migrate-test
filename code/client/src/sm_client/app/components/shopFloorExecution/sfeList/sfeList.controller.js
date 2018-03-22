@@ -58,12 +58,20 @@ class SfeListController extends ShopFloorExecutionController {
 
         super.subMenuDisableAll(this.parentScope);
 
-        this.runDefault = false;
-        
         $scope.$on('QUERYPOP_READY', function(event, val) {
             $log.info("QUERYPOP_READY: " + val);
+            let runDefault = 'F';
             //TODO 
-            defaultSFEQueryPopup(self, self.runDefault);
+            let clock = self.domain.clockState;
+            if ( clock && clock.transactType === "O" ) {
+                runDefault = 'T'
+            }
+            defaultSFEQueryPopup(self, runDefault);
+        });
+
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.current.gridData,
+            paginate: false
         });
     }
 

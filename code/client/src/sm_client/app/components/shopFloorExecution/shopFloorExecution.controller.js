@@ -161,8 +161,15 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getClockState() {
+        var self = this;
         this.dataService.getSfeClockState().then(data => {
-            $log.info('getClockState: ', data.data.clock);
+            $log.info('getClockState: ', data);
+            if(data.data.message){
+                self.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                self.domain.clockState = data.data.clock;
+            }
         });
     }
 
