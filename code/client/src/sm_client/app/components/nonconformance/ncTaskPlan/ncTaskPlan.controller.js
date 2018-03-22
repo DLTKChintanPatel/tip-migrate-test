@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll} from '../../grid/grid.controller';
 
 class NcTaskPlanController extends NonconformanceController {
-    constructor(ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
+    constructor(ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter) {
         super('ncTaskPlan', dataService, nonconformancedomain,ncTaskPlanService, $state, $stateParams, $q, $scope, $location);
 
         this.fromState = $stateParams.fromState;
@@ -14,6 +14,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.ncTaskCodesGridContainer = 'ncTaskCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
         this.canCompleteReopen = true;
         this.userData = this.dataService.getUser().getUserData();
@@ -180,7 +181,7 @@ class NcTaskPlanController extends NonconformanceController {
                                 valueExpr: 'letter',
                                 displayExpr: 'letter'
                             }
-		    }
+		                }
                     }
                 });
 		    }
@@ -196,7 +197,7 @@ class NcTaskPlanController extends NonconformanceController {
                 this.updateViews();
                 if(this.ncPwadmin.allowTaskPlanSequence == "T"){
                     this.initDragging(e.element, this);
-            }
+                }
             }
             gridConfig['onRowClick'] = (e) => {
                 $log.info('onRowClick', e);
@@ -785,9 +786,12 @@ class NcTaskPlanController extends NonconformanceController {
 
     resequence(){
         this.saveTaskPlans().then(data =>{
-            for(var i=0; i< this.ncTaskPlanGridData.length; i++){
-                this.ncTaskPlanGridData[i].taskSequence = i+1
+            let unSortedList = angular.copy(this.ncTaskPlanGridData);
+            let sortedList = this.filter('orderBy')(unSortedList, 'taskSequence');
+            for(var i=0; i< sortedList.length; i++){
+                sortedList[i].taskSequence = i+1;
             }
+            this.ncTaskPlanGridData = angular.copy(sortedList);
             this.saveTaskPlans();
         })
     }
