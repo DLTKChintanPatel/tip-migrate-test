@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.dto;
 
 public class ViewConfigurationRequestDTO {
+
     private String businessUnit;
     private String partNumber;
     private String serialNumber;
@@ -64,6 +65,17 @@ public class ViewConfigurationRequestDTO {
 
     public void setIsSerialised(Boolean isSerialised) {
         this.isSerialised = isSerialised;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "View Configuration request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 
 }

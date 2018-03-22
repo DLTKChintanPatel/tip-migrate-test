@@ -2,7 +2,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
@@ -19,15 +18,11 @@ import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
-import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
@@ -43,20 +38,15 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
-import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
-import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
@@ -109,12 +99,9 @@ import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1312,7 +1299,14 @@ public class CorrectiveActionService {
                 }
                 if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                }else{
+                    Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
+                    if(escNotifyWFL != null){
+                        Date dateToday = dateUtils.getCurrentDBDate();
+                        correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, req.getBusinessUnit()));
+                    }
                 }
+                
                 break;
             case "WCL":
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());

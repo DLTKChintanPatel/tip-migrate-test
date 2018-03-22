@@ -13,6 +13,7 @@ import java.util.List;
  * @author mob
  */
 public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO implements Cloneable {
+
     private List<String> supplier;
     private String siteCode;
     private String supplierName;
@@ -145,12 +146,26 @@ public class SupplierMonthlyResultRequestDTO extends BaseRequestDTO implements C
     public Object clone() throws CloneNotSupportedException {
         SupplierMonthlyResultRequestDTO mc = (SupplierMonthlyResultRequestDTO) super.clone();
         List<String> supList;
-        if ( this.supplier != null && this.supplier.size() > 0 ) {
-            supList = this.supplier.subList(0, 1);     
+        if (this.supplier != null && this.supplier.size() > 0) {
+            supList = this.supplier.subList(0, 1);
         } else {
             supList = new ArrayList();
         }
         mc.setSupplier(supList);
         return mc;
     }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplier() == null) {
+            String message = "Supplier Monthly Result request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier : " + getSupplier();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

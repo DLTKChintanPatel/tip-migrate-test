@@ -8,9 +8,11 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
@@ -38,18 +40,27 @@ import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ShopRecordToolsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransForToolsDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEClockDTO;
+//import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -91,7 +102,7 @@ public class ShopFloorService {
 
     @Autowired
     private WOStatusDAO woStatusDAO;
-    
+
     @Autowired
     private SecurityDAO securityDAO;
 
@@ -109,7 +120,7 @@ public class ShopFloorService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
+
     @Autowired
     private UserService userService;
 
@@ -121,6 +132,12 @@ public class ShopFloorService {
 
     @Autowired
     private AttachmentsService attachmentsService;
+    
+    @Autowired
+    private ToolDAO toolDAO;
+    
+    @Autowired
+    private SFEToolUsageDAO sfeToolUsageDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -251,7 +268,7 @@ public class ShopFloorService {
             response.setMessage( "INVALID_LOGIN_PASS" );
         }
 
-        return response; 
+        return response;
     }
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
@@ -261,8 +278,8 @@ public class ShopFloorService {
         response.setSfeClockList( sfeClockList );
         return response;
     }
-    
-    public BaseDTO saveDataWhenClockOnClockOffRecord(SaveDataClockOnClockOffRequestDTO request) throws Exception{
+
+    public BaseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
         BaseDTO response = new BaseDTO();
         boolean isSuccessClock = false;
         boolean isSuccessWoSteps = false;
@@ -272,14 +289,13 @@ public class ShopFloorService {
                 request.getgWorkOrderStep().setOperationStatus("S");
                 isSuccessWoSteps = workOrderDAO.startOperationStep(request.getgWorkOrderStep());
             }
-            if(!isSuccessClock && !isSuccessWoSteps){
-                response.setMessage("SAVE_FAILED");
-            }
-            else{
-                GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(request.getgWorkOrderStep().getWorkOrder(), request.getgWorkOrderStep().getBusinessUnit());
-                if(!isNull(record) && record.getWorkOrderStatus().equals("REL")){
-                    record.setWorkOrderStatus("WIP");
-                    woStatusDAO.updateWorkOrderStatusRecord(record);
+            if ( !isSuccessClock && !isSuccessWoSteps ) {
+                response.setMessage( "SAVE_FAILED" );
+            } else {
+                GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getgWorkOrderStep().getWorkOrder(), request.getgWorkOrderStep().getBusinessUnit() );
+                if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
+                    record.setWorkOrderStatus( "WIP" );
+                    woStatusDAO.updateWorkOrderStatusRecord( record );
                 }
             }
         }
@@ -288,6 +304,17 @@ public class ShopFloorService {
     
     
     
+
+    public SFEClockDTO getClockState () {
+
+        SFEClockDTO response = new SFEClockDTO();
+
+        SfeClock res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );
+
+        response.setClock( res );
+
+        return response;
+    }
 
     public sfePwAdminResponseDTO getPwAdmin ( pwAdminRequestDTO req ) throws Exception {
 
@@ -598,6 +625,49 @@ public class ShopFloorService {
         }
         return response;
     
+    }
+     
+    public ShopRecordToolsResponseDTO getShopRecordTools ( ShopRecordToolsRequestDTO req ) throws Exception {
+        
+        List<String> buList = new ArrayList<>();
+        buList.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add( userInfo.getMasterBusinessUnit() );
+        }
+        //getsnsn from snTransHist
+        List<SnTransForToolsDTO> snTransHistList = shopFloorDAO.getSnTransforTools(buList , req);
+        ShopRecordToolsResponseDTO response = new ShopRecordToolsResponseDTO();
+        List<SFEToolUsageDTO> sfetoolUsage = new ArrayList<>();
+        for(SnTransForToolsDTO snTrans: snTransHistList){
+            SFEToolUsageRequestDTO toolUsage = new SFEToolUsageRequestDTO();
+            toolUsage.setSnsn(snTrans.getSnsn());
+            toolUsage.setBusinessUnit(req.getBusinessUnit());
+            
+            //get Tools and Description from gtMaster
+            SFEToolUsageResponseDTO toolDetail = getSFEToolUsage(toolUsage);
+            sfetoolUsage.addAll(toolDetail.getSfeToolUsage());
+            response.setSfetoolUsageDTO(sfetoolUsage);
+        }  
+       //Return unique list
+        //TODO Create method to remove duplicate from list
+        return response;
+    }
+
+
+    public SFEToolUsageResponseDTO getSFEToolUsage(SFEToolUsageRequestDTO request) throws Exception{
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, SFEToolUsageRequestDTO.class));
+        }
+        SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
+        String businessUnit = request.getBusinessUnit();
+        Long snsn = Long.parseLong(request.getSnsn());
+        //DAO expects null, not empty strings.
+        if ("".equals(businessUnit)) businessUnit = null;
+        response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsage(businessUnit, snsn));
+        if (response.getSfeToolUsage() == null){
+            response.setMessage("Improperly formed request");
+        }
+        return response;
     }
 
 }

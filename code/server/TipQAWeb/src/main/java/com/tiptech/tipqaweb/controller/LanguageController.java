@@ -65,13 +65,12 @@ public class LanguageController {
     public UpdateLanguagePreferanceResponseDTO updateLanguage(@RequestBody UpdateLanguagePreferanceRequestDTO req) {
         UpdateLanguagePreferanceResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                boolean result = langService.setLanguagePreference(req);
-                if (result == true) {
-                    response = new UpdateLanguagePreferanceResponseDTO();
-                    response.setMessageUpdate("The Language Update was successfull");
-                    response.setIsSuccess("true");
-                }
+
+            boolean result = langService.setLanguagePreference(req);
+            if (result == true) {
+                response = new UpdateLanguagePreferanceResponseDTO();
+                response.setMessageUpdate("The Language Update was successfull");
+                response.setIsSuccess("true");
             }
         } catch (Exception e) {
             //System.out.println(req.toString());
@@ -83,7 +82,8 @@ public class LanguageController {
     }
 
     @RequestMapping(value = "/getLanguagePreferance", method = RequestMethod.PUT)
-    public LanguageResponseDTO getLanguagePreferance(@RequestBody GetLanguagePreferanceRequestDTO req) {
+    public LanguageResponseDTO getLanguagePreferance(@RequestBody GetLanguagePreferanceRequestDTO req
+    ) {
         LanguageResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -101,7 +101,8 @@ public class LanguageController {
     }
 
     @RequestMapping(value = "/setAvailableLanguages", method = RequestMethod.PUT)
-    public UpdateLanguagePreferanceResponseDTO setAvailableLanguages(@RequestBody UpdateLanguagePreferanceRequestDTO req) {
+    public UpdateLanguagePreferanceResponseDTO setAvailableLanguages(@RequestBody UpdateLanguagePreferanceRequestDTO req
+    ) {
         UpdateLanguagePreferanceResponseDTO response = null;
         try {
             if (req != null && req.validate()) {

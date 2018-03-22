@@ -13,21 +13,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "ToolController")
 public class ToolController {
+
     final static Logger logger = LogManager.getLogger(ToolController.class);
-    
+
     @Autowired
     ValidationService validationService;
-    
+
     @RequestMapping(value = "/tools/validateToolNumberEntered", method = RequestMethod.PUT)
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(@RequestBody ToolNumberEnteredValidateRequestDTO requestDTO) throws Exception {
         ToolNumberEnteredValidateResponseDTO responseDTO = null;
         try {
-            responseDTO = validationService.validateToolNumberEntered(requestDTO);
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = validationService.validateToolNumberEntered(requestDTO);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new ToolNumberEnteredValidateResponseDTO();
-            responseDTO.setMessage("Service failed due to unexpected exception.");
+            responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
-    }    
+    }
 }

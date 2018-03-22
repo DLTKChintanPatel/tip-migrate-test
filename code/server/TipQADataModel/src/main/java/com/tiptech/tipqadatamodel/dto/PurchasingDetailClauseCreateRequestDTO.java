@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author pkk
@@ -84,5 +86,20 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
         this.shipmentNum = shipmentNum;
     }
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getPoNumber() == null || isNull(this.getPoLine()) || isNull(this.getClauseCode()) || this.getMasterBusinessUnit() == null || isNull(this.getShipmentNum())) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nPO Number : " + getPoNumber()
+                    + ":\nPO Line : " + getPoLine()
+                    + ":\nClause Code : " + getClauseCode()
+                    + ":\nMaster Business Unit : " + getMasterBusinessUnit()
+                    + ":\nShipment Number : " + getShipmentNum();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

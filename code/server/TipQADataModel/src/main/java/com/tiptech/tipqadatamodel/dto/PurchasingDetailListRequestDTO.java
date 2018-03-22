@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -16,11 +15,11 @@ import java.util.List;
 /**
  * author: mwi
  */
-
 public class PurchasingDetailListRequestDTO {
+
     private String poNumber;
     private Long poLine;
-    private String partNumber;     
+    private String partNumber;
     private String altPartNumber;
     private String mfgPartNumber;
     private String supplierPartNumber;
@@ -31,18 +30,18 @@ public class PurchasingDetailListRequestDTO {
     private String commodityCode;
     private String partGroup;
     private String routeCode;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateScheduled;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateOriginallyPromised;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateProcessed;
     private String poLineStatus;
     private String inspRequired;
-    private String planningStatus; 
+    private String planningStatus;
     private String purchaseType;
     private String contractHeader;
     private Long contractLineItem;
@@ -54,8 +53,8 @@ public class PurchasingDetailListRequestDTO {
     private String loginId;
     private Long releaseNumber;
     private Long shipmentNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateMrpNeeded;
 
     public String getPoNumber() {
@@ -304,8 +303,16 @@ public class PurchasingDetailListRequestDTO {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
-    }    
-     
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Purchasing Detail List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }
-
-

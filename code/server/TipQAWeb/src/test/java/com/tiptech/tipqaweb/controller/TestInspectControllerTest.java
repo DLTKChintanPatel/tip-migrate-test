@@ -28,13 +28,13 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class TestInspectControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testGetSetup = "testGetSetup";
     private final String testGetSerialReworkOrScrap = "testGetSerialReworkOrScrap";
     private final String testGetSerialScrap = "testGetSerialScrap";
@@ -44,21 +44,21 @@ public class TestInspectControllerTest {
     private final String testGetSupplierFromReceiver = "testGetSupplierFromReceiver";
     private final String testGetSupplierSiteCodes = "testGetSupplierSiteCodes";
     private final String testSaveTestInspect = "testSaveTestInspect";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public TestInspectControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -66,18 +66,18 @@ public class TestInspectControllerTest {
     /**
      * Test of getSetup method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSetup_NullRequest() {
         try {
             //Arrange
             TestInspectCreateSetupRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        TestInspectCreateSetupResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            TestInspectCreateSetupResponseDTO expResult = null;
 
             //Act
             TestInspectCreateSetupResponseDTO result = instance.getSetup(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetSetup + emptyRequest + testPassed);
@@ -89,13 +89,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getSetup method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSetup_EmptyRequest() {
         try {
             //Arrange
             TestInspectCreateSetupRequestDTO request = new TestInspectCreateSetupRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             TestInspectCreateSetupResponseDTO result = instance.getSetup(request);
@@ -112,18 +112,18 @@ public class TestInspectControllerTest {
     /**
      * Test of getSerialReworkOrScrap method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSerialReworkOrScrap_NullRequest() {
         try {
             //Arrange
             SerialReworkScrapRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        SerialReworkScrapResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            SerialReworkScrapResponseDTO expResult = null;
 
             //Act
             SerialReworkScrapResponseDTO result = instance.getSerialReworkOrScrap(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetSerialReworkOrScrap + emptyRequest + testPassed);
@@ -135,13 +135,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getSerialReworkOrScrap method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSerialReworkOrScrap_EmptyRequest() {
         try {
             //Arrange
             SerialReworkScrapRequestDTO request = new SerialReworkScrapRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             SerialReworkScrapResponseDTO result = instance.getSerialReworkOrScrap(request);
@@ -158,18 +158,18 @@ public class TestInspectControllerTest {
     /**
      * Test of getSerialScrap method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSerialScrap() {
         try {
             //Arrange
             SerialScrapRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        SerialScrapResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            SerialScrapResponseDTO expResult = null;
 
             //Act
             SerialScrapResponseDTO result = instance.getSerialScrap(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetSerialScrap + emptyRequest + testPassed);
@@ -181,13 +181,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getSerialScrap method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSerialScrap_EmptyRequest() {
         try {
             //Arrange
             SerialScrapRequestDTO request = new SerialScrapRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             SerialScrapResponseDTO result = instance.getSerialScrap(request);
@@ -204,18 +204,18 @@ public class TestInspectControllerTest {
     /**
      * Test of getSerialRework method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSerialRework_NullRequest() {
         try {
             //Arrange
             SerialReworkRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        SerialReworkResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            SerialReworkResponseDTO expResult = null;
 
             //Act
             SerialReworkResponseDTO result = instance.getSerialRework(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetSerialRework + emptyRequest + testPassed);
@@ -227,13 +227,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getSerialRework method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSerialRework_EmptyRequest() {
         try {
             //Arrange
             SerialReworkRequestDTO request = new SerialReworkRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             SerialReworkResponseDTO result = instance.getSerialRework(request);
@@ -250,14 +250,14 @@ public class TestInspectControllerTest {
     /**
      * Test of getComponentRefDesFromBOM method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetComponentRefDesFromBOM_NullRequest() {
         try {
             //Arrange
             ComponentRefDesFromBOMRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        ComponentRefDesFromBOMResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            ComponentRefDesFromBOMResponseDTO expResult = null;
 
             //Act
             ComponentRefDesFromBOMResponseDTO result = instance.getComponentRefDesFromBOM(request);
@@ -273,13 +273,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getComponentRefDesFromBOM method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetComponentRefDesFromBOM_EmptyRequest() {
         try {
             //Arrange
             ComponentRefDesFromBOMRequestDTO request = new ComponentRefDesFromBOMRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             ComponentRefDesFromBOMResponseDTO result = instance.getComponentRefDesFromBOM(request);
@@ -296,14 +296,14 @@ public class TestInspectControllerTest {
     /**
      * Test of getComponentPartFromBOM method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetComponentPartFromBOM_NullRequest() {
         try {
             //Arrange
             ComponentPartFromBOMRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        ComponentPartFromBOMResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            ComponentPartFromBOMResponseDTO expResult = null;
 
             //Act
             ComponentPartFromBOMResponseDTO result = instance.getComponentPartFromBOM(request);
@@ -319,13 +319,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getComponentPartFromBOM method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetComponentPartFromBOM_EmptyRequest() {
         try {
             //Arrange
             ComponentPartFromBOMRequestDTO request = new ComponentPartFromBOMRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             ComponentPartFromBOMResponseDTO result = instance.getComponentPartFromBOM(request);
@@ -342,18 +342,18 @@ public class TestInspectControllerTest {
     /**
      * Test of getSupplierFromReceiver method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierFromReceiver_NullRequest() {
         try {
             //Arrange
             SupplierFromReceiverRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        SupplierFromReceiverResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            SupplierFromReceiverResponseDTO expResult = null;
 
             //Act
             SupplierFromReceiverResponseDTO result = instance.getSupplierFromReceiver(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testGetSupplierFromReceiver + emptyRequest + testPassed);
@@ -365,13 +365,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getSupplierFromReceiver method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
-    public void testGetSupplierFromReceiver_EmptyReciever() {
+    public void testGetSupplierFromReceiver_EmptyRequest() {
         try {
             //Arrange
-            SupplierFromReceiverRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
+            SupplierFromReceiverRequestDTO request = new SupplierFromReceiverRequestDTO();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             SupplierFromReceiverResponseDTO result = instance.getSupplierFromReceiver(request);
@@ -388,18 +388,17 @@ public class TestInspectControllerTest {
     /**
      * Test of getSupplierSiteCodes method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierSiteCodes_NullRequest() {
         try {
             //Arrange
             SupplierSiteCodesRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        SupplierSiteCodesResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            SupplierSiteCodesResponseDTO expResult = null;
 
             //Act
             SupplierSiteCodesResponseDTO result = instance.getSupplierSiteCodes(request);
-            resultValue = result.getMessage();
 
             //Assert
             assertEquals(expResult, result);
@@ -412,13 +411,13 @@ public class TestInspectControllerTest {
     /**
      * Test of getSupplierSiteCodes method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetSupplierSiteCodes_EmptyRequest() {
         try {
             //Arrange
             SupplierSiteCodesRequestDTO request = new SupplierSiteCodesRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             SupplierSiteCodesResponseDTO result = instance.getSupplierSiteCodes(request);
@@ -435,14 +434,14 @@ public class TestInspectControllerTest {
     /**
      * Test of saveTestInspect method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveTestInspect_NullRequest() {
         try {
             //Arrange
             TestInspectSaveRequestDTO request = null;
-        TestInspectController instance = new TestInspectController();
-        TestInspectSaveResponseDTO expResult = null;
+            TestInspectController instance = new TestInspectController();
+            TestInspectSaveResponseDTO expResult = null;
 
             //Act
             TestInspectSaveResponseDTO result = instance.saveTestInspect(request);
@@ -454,17 +453,17 @@ public class TestInspectControllerTest {
             fail(testSaveTestInspect + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of saveTestInspect method, of class TestInspectController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveTestInspect_EmptyRequest() {
         try {
             //Arrange
             TestInspectSaveRequestDTO request = new TestInspectSaveRequestDTO();
-        TestInspectController instance = new TestInspectController();
+            TestInspectController instance = new TestInspectController();
 
             //Act
             TestInspectSaveResponseDTO result = instance.saveTestInspect(request);
@@ -477,5 +476,5 @@ public class TestInspectControllerTest {
             fail(testSaveTestInspect + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

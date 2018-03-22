@@ -22,8 +22,9 @@ public class RestAuthenticationAccessDeniedHandler implements AccessDeniedHandle
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response,
             AccessDeniedException arg2) throws IOException, ServletException {
+        arg2.printStackTrace();
         System.out.println("Access denied" + request.toString() + " " +arg2.getMessage());
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "TIPQA Unauthorized");
  
     }
 }
