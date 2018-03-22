@@ -39,7 +39,7 @@ class SFEQueryPopupController extends ComponentController {
 
         this.queryType = "SFE_WO";
 
-        this.setLocalType();
+        this.setLocalType("SFE_WO");
 
         this.colsrc = this.colsrcWO;
         this.ops = this.opsWO; // group name, then array of operations for that group
@@ -52,7 +52,22 @@ class SFEQueryPopupController extends ComponentController {
         this.getSetup(this);
     }
 
-    setLocalType() {
+    setLocalType(qType) {
+        if ( qType && this.queryType !== qType ) {
+            this.queryType = qType;
+            if ( qType === "SFE_WO" ) {
+                this.currentQuery = this.defaultQueryWO;
+                this.currentQueryId = this.defaultQueryWOId;
+            } else {
+                if ( this.defaultQueryTI ) {
+                    this.currentQuery = this.defaultQueryTI;
+                    this.currentQueryId = this.defaultQueryTIId
+                } else {
+                    this.currentQuery  = this.machineQuery;
+                    this.currentQueryId = this.machineQueryId;
+                }
+            }
+        }
         if (this.queryType == "SFE_WO") {
             this.colsrc = this.colsrcWO;
             this.ops = this.opsWO; // group name, then array of operations for that group
@@ -190,6 +205,14 @@ class SFEQueryPopupController extends ComponentController {
                 let haveDefaultWO = false;
                 let haveDefaultTI = false;
                 let haveMachine = false;
+
+                self.defaultQueryWO = null;
+                self.defaultQueryWOId = null;
+                self.defaultQueryTI = null;
+                self.defaultQueryTIId = null;
+                self.machineQuery = null;
+                self.machineQueryId = null;
+
                 self.savedQueriesWO = [];
                 self.savedQueriesTI = [];
 
@@ -251,7 +274,7 @@ class SFEQueryPopupController extends ComponentController {
                         }
                     }
                 }
-                self.setLocalType();
+                self.setLocalType(self.queryType);
 
                 if (eid || eid === 0) {
                     self.selectQueryId = eid;
@@ -426,6 +449,13 @@ class SFEQueryPopupController extends ComponentController {
         $log.info("changeQueryType: " + this.queryType);
         parentScope.domain.setQueryType(this.queryType);
         parentScope.saveSessionVars();
+        this.clearFilters();
+        this.setLocalType();
+        this.currentQueryId = null;
+        this.currentQuery = null;
+    }
+
+    switchQueryType(qType) {
         this.clearFilters();
         this.setLocalType();
         this.currentQueryId = null;
@@ -1025,8 +1055,7 @@ class SFEQueryPopupController extends ComponentController {
 export function defaultSFEQueryPopup(pageScope, doRun) {
     $log.info("defaultSFEQueryPopup");
     parentScope = pageScope;
-    qpc.queryType = parentScope.domain.getQueryType();
-    qpc.setLocalType();
+    qpc.setLocalType(parentScope.domain.getQueryType());
     qpc.runDefault(doRun);
 }
 

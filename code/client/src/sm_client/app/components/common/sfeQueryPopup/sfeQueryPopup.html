@@ -9,16 +9,18 @@
                 <div class="query-builder-action-controls">
                     <div class="row">
                         <div class="col-sm-12">
-                            <button type="button" class="btn btn-md" ng-click="vm.openSaveQueryModal();">
-                                <i class="fa fa-save"></i>
-                            </button>
-                            <button type="button" class="btn btn-md" ng-click="vm.openDeleteQueryModal();" >
-                                <i class="fa fa-trash-o"></i>
-                            </button>
-                            <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
-                            <span ng-if="vm.currentQuery.isDefault"> {{ vm.lang.USER_DEFAULT_Q }} </span>
-                            <span ng-if="vm.currentQuery.isMachine"> {{ vm.lang.MACH_DEFAULT_Q }} </span>
-                            <div>
+                            <div class="col-sm-5">
+                                <button type="button" class="btn btn-md" ng-click="vm.openSaveQueryModal();">
+                                    <i class="fa fa-save"></i>
+                                </button>
+                                <button type="button" class="btn btn-md" ng-click="vm.openDeleteQueryModal();">
+                                    <i class="fa fa-trash-o"></i>
+                                </button>
+                                <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
+                                <span ng-if="vm.currentQuery.isDefault"> {{ vm.lang.USER_DEFAULT_Q }} </span>
+                                <span ng-if="vm.currentQuery.isMachine"> {{ vm.lang.MACH_DEFAULT_Q }} </span>
+                            </div>
+                            <div class="col-sm-2">
                                 <label>
                                     <input type="radio" ng-model="vm.queryType" value="SFE_WO" ng-change="vm.changeQueryType()"> {{ vm.lang.QUERY_BY_WO }}
                                 </label>
@@ -27,11 +29,12 @@
                                     <input type="radio" ng-model="vm.queryType" value="SFE_TI" ng-change="vm.changeQueryType()"> {{ vm.lang.QUERY_BY_TI }}
                                 </label>
                             </div>
-                            <button class="btn btn-primary btn-md" type="button" ng-click="vm.addCondition()" ng-attr-title="{{vm.lang.ADD_ELEMENT}}">{{vm.lang.ADD_ELEMENT }}</button>
-                            <button type="button" class="btn btn-primary btn-md" ng-click="vm.cancelQuery()" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR_FILTERS}}</button>
-                            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.APPLY}}</button>
-
+                            <div class="col-sm-5">
+                                <button class="btn btn-primary btn-md" type="button" ng-click="vm.addCondition()" ng-attr-title="{{vm.lang.ADD_ELEMENT}}">{{vm.lang.ADD_ELEMENT }}</button>
+                                <button type="button" class="btn btn-primary btn-md" ng-click="vm.cancelQuery()" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR_FILTERS}}</button>
+                                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.APPLY}}</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -64,7 +67,8 @@
                     <label for="defaultQueryInQueryBuilder2" class="mark-as-default-label"> {{ vm.lang.MARK_AS_DEFAULT }} </label>
                 </div>
                 <div ng-if="vm.queryType === 'SFE_TI'">
-                    <input ng-disabled="vm.currentQuery.isMachine" type="checkbox" class="mark-as-default-checkbox" ng-model="vm.markMachine" id="machineQueryInQueryBuilder2" />
+                    <input ng-disabled="vm.currentQuery.isMachine" type="checkbox" class="mark-as-default-checkbox" ng-model="vm.markMachine"
+                        id="machineQueryInQueryBuilder2" />
                     <label for="machineQueryInQueryBuilder2" class="mark-as-default-label"> {{ vm.lang.MARK_AS_MACHINE }} </label>
                 </div>
             </div>
@@ -102,7 +106,9 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">Ok</div>
+                </button>
             </div>
         </div>
     </div>

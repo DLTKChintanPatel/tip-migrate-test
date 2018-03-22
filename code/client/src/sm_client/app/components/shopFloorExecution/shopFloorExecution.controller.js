@@ -15,29 +15,7 @@ class ShopFloorExecutionController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.domain = shopfloorexecutiondomain;
         this.Scope = $scope.vm;
-        this.QEBase = [
-            {
-                "key": "WO",
-                "display": "WORK_ORDER"
-            },
-            {
-                "key": "SN",
-                "display": "SERIAL_NUMBER"
-            },
-            {
-                "key": "PN",
-                "display": "PART_NUMBER"
-            },
-            {
-                "key": "LO",
-                "display": "LAST_OP_CODE"
-            },
-            {
-                "key": "NO",
-                "display": "NEXT_OP_CODE"
-            }
-        ];
-
+        
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
@@ -273,10 +251,10 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.domain.QEChoices = [];
         }
-        for (let i = 0; i < this.QEBase.length; i++) {
+        for (let i = 0; i < this.enums.QEBase.length; i++) {
             let entry = {};
-            entry.id = this.QEBase[i].key;
-            entry.name = lang[this.QEBase[i].display];
+            entry.id = this.enums.QEBase[i].key;
+            entry.name = lang[this.enums.QEBase[i].display];
             this.domain.QEChoices.push(entry);
         }
     }
