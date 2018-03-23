@@ -109,12 +109,9 @@ import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1231,7 +1228,7 @@ public class CorrectiveActionService {
                 }
                 correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
-                if(StringHelper.isNullorEmpty(caTypeObj.getWcaAssignmnt())){
+                if(!StringHelper.isNullorEmpty(caTypeObj.getWcaAssignmnt())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true); 
                 }
                 break;
@@ -1262,7 +1259,7 @@ public class CorrectiveActionService {
                             if (loginIdsToNotify != null) {
                                 Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                                 while(loginIdsToNotifyIter.hasNext()) {
-                                    createEmail(loginIdsToNotifyIter.next(), correctObj, req.getBusinessUnit());
+                                    createEmail(loginIdsToNotifyIter.next(), StringHelper.isNullorEmpty(req.getLoginId())? userInfo.getLoginId() : req.getLoginId() ,correctObj, req.getBusinessUnit());
                                 }
                             }
                         }
@@ -1318,7 +1315,7 @@ public class CorrectiveActionService {
                 String assignedTo = null;
                 if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
                     assignedTo = correctObj.getCaInspector();
-                }else if(StringHelper.isNullorEmpty(caTypeObj.getFlwAssignmnt())){
+                }else if(!StringHelper.isNullorEmpty(caTypeObj.getFlwAssignmnt())){
                     assignedTo = caTypeObj.getFlwAssignmnt();
                 }else{
                     //keep assigned to same user, just update the escalation dates
@@ -1348,7 +1345,7 @@ public class CorrectiveActionService {
                 correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
                 if("T".equals(caTypeObj.getAutoAssignAuthorWcl())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getAutoAssignAuthorWcl(), true); 
-                }else if(StringHelper.isNullorEmpty(caTypeObj.getWaitClsAssignmnt())){
+                }else if(!StringHelper.isNullorEmpty(caTypeObj.getWaitClsAssignmnt())){
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true); 
                 }
                 updateCaRecordObjFields(correctObj, req.getNextState());
@@ -1483,13 +1480,11 @@ public class CorrectiveActionService {
     }
     
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo, boolean isProcessing) throws SQLException, Exception{
-        
         correctObj.setCaWhoResp(assignedTo);
-        correctObj.setLastEscLoginid("");
-        
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
         if("T".equals(caTypeObj.getResetEscIfReassign()) || isProcessing){
+            correctObj.setLastEscLoginid("");
             //List all state in which escalation is required when processing or reassignment
             if("NEW".equals(correctObj.getCaStatus())){
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
@@ -1525,15 +1520,15 @@ public class CorrectiveActionService {
         if (loginIdsToNotify != null) {
             Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
             while(loginIdsToNotifyIter.hasNext()) {
-                createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
+                createEmail(loginIdsToNotifyIter.next(), userInfo.getLoginId() , correctObj, businessUnit);
             }
         }
     }
     
-    private void createEmail(String loginId, Correct correctObj, String businessUnit) throws Exception{
+    private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit) throws Exception{
 
-        emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-            loginId, businessUnit, null, null, 
+        emailService.createEmailRecord(correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(), 
+            currentLoginId, businessUnit, null, null, 
             null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
             correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
             false,"", "", "");
