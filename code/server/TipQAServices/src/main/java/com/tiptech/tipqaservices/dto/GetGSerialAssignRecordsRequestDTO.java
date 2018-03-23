@@ -12,6 +12,42 @@ package com.tiptech.tipqaservices.dto;
 public class GetGSerialAssignRecordsRequestDTO {
     private String workOrder;
     private String businessUnit;
+    private String operation;
+    private Long stepOrder;
+    private Long subStepOrder;
+    private String controlMfg;
+
+    public String getOperation() {
+        return operation;
+    }
+
+    public void setOperation(String operation) {
+        this.operation = operation;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Long subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public String getControlMfg() {
+        return controlMfg;
+    }
+
+    public void setControlMfg(String controlMfg) {
+        this.controlMfg = controlMfg;
+    }
 
     public String getWorkOrder() {
         return workOrder;
