@@ -22,6 +22,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.casn = $stateParams.casn
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        this.continueWithoutSaving = false;
         this.parentScope = $scope.$parent.$parent.vm;
         $scope.$on('tip:logout', (event) => {
             $log.info("caIdent tip:logout");
@@ -61,6 +62,18 @@ class CaIdentificationController extends CorrectiveActionController {
         });
        
         this.activate();
+
+        // $scope.$on('$stateChangeStart', 
+        // function(event, toState, toParams, fromState, fromParams, options){ 
+        //     event.preventDefault(); 
+        //     if(!self.isFromCaUIConfig && !self.caRecord.casn){
+        //         self.warningMessage = self.vari[0].SAVE_CA_FIRST
+        //         angular.element('#warningMess').modal('show');
+        //         return;
+        //     }
+        //     // transitionTo() promise will be rejected with 
+        //     // a 'transition prevented' error
+        // })
 
     }
     
@@ -1003,7 +1016,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord.caType
+        let caType = (this.caRecord && this.caRecord.caType)? this.caRecord.caType: (this.domain.getCaType()? this.domain.getCaType().type : null);
         let params = {
             loginId : this.userData.loginId,
             screenName : 'caIdentification',
@@ -1228,17 +1241,35 @@ class CaIdentificationController extends CorrectiveActionController {
         super.setHeaderInfo(this.caRecord, this.parentScope);
     }
 
-    cleanup(eventType) {  
+    changeState(){
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if(this.goingToStateWithoutSaving){
+            this.$state.go(this.goingToStateWithoutSaving, {});
+        }
+    }
+
+    cleanup(eventType, event) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch(eventType) {
             case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a CA
+                    if(!this.isFromCaUIConfig && !this.caRecord.casn && !this.continueWithoutSaving){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }     
+                }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();            
                 if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
-
-                        super.unlockCa(this.caRecord.casn);
+                    super.unlockCa(this.caRecord.casn);
                 }
                 doLogout = false;
                 break;
