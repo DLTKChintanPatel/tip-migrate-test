@@ -69,7 +69,7 @@ class SfeListController extends ShopFloorExecutionController {
                 }
                 else{
                     this.workOrderOperationsList = angular.copy(data.workOrderOperationsList)
-                    this.domain.originalOerationGridData = this.workOrderOperationsList
+                    this.domain.originalOperationGridData = this.workOrderOperationsList
                     this.sfeOperationsGridData = data.workOrderOperationsList
                 }
             })
