@@ -145,7 +145,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getClockState() {
         var self = this;
-        this.dataService.getSfeClockState().then(data => {
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
             $log.info('getClockState: ', data);
             if(data.data.message){
                 self.warningMessage = data.data.message;
@@ -384,8 +384,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             loginId: this.userData.loginId
         }
-        this.dataService.getSFSessionVars(params)
-            .then(data => {
+        this.sfSessionVarsPromise = this.dataService.getSFSessionVars(params).then(data => {
                 $log.info('get SFSessionVars: ', data.data);
 
                 this.domain.QEChoice = 'WO';
@@ -395,7 +394,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element("#warningModalParent").modal("show");
                 } else if(data.data.ldata){
                     let userPref = JSON.parse(data.data.ldata);
-                    if (userPref && userPref.length > 0) {
+                    if (userPref && typeof userPref === 'object') {
                         if (userPref.QEChoice) {
                             this.domain.QEChoice = userPref.QEChoice;
                         }

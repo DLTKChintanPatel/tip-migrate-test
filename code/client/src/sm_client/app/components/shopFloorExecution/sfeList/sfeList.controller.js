@@ -62,11 +62,17 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("QUERYPOP_READY: " + val);
             let runDefault = 'F';
             //TODO 
-            let clock = self.domain.clockState;
-            if (clock && clock.transactType === "O") {
-                runDefault = 'T'
-            }
-            defaultSFEQueryPopup(self, runDefault);
+            self.sfSessionVarsPromise.then(data => {
+                self.clockStatePromise.then(data => {
+                    $log.info("QUERYPOP_READY: inside thens");
+                    let clock = self.domain.clockState;
+                    if (clock && clock.transactType === "O") {
+                        runDefault = 'T'
+                    }
+                    defaultSFEQueryPopup(self, runDefault);
+                });
+            });
+            
         });
 
         this.mapSource = new DevExpress.data.DataSource({

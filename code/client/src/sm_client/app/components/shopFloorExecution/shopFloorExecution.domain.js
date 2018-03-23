@@ -74,6 +74,7 @@ class ShopFloorExecutionDomain {
     }
 
     setQueryType(qt) {
+        $log.info("setQueryType(): from " + this.current.queryType + " to " + qt);
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }

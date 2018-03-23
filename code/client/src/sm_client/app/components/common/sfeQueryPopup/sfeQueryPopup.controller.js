@@ -37,8 +37,6 @@ class SFEQueryPopupController extends ComponentController {
         this.bindCounter = 0;
         this.counter = 1;
 
-        this.queryType = "SFE_WO";
-
         this.setLocalType("SFE_WO");
 
         this.colsrc = this.colsrcWO;
@@ -55,6 +53,9 @@ class SFEQueryPopupController extends ComponentController {
     setLocalType(qType) {
         if ( qType && this.queryType !== qType ) {
             this.queryType = qType;
+            this.currentQuery = null;
+            this.currentQueryId = null;
+            this.selectQueryId = null;
             if ( qType === "SFE_WO" ) {
                 this.currentQuery = this.defaultQueryWO;
                 this.currentQueryId = this.defaultQueryWOId;
@@ -67,21 +68,43 @@ class SFEQueryPopupController extends ComponentController {
                     this.currentQueryId = this.machineQueryId;
                 }
             }
-        }
-        if (this.queryType == "SFE_WO") {
-            this.colsrc = this.colsrcWO;
-            this.ops = this.opsWO; // group name, then array of operations for that group
-            this.opsrc = this.opsrcWO;
-            this.valsrc = this.valsrcWO;
-            this.columns = this.columnsWO;
-            this.savedQueries = this.savedQueriesWO;
+            if (this.queryType == "SFE_WO") {
+                this.colsrc = this.colsrcWO;
+                this.ops = this.opsWO; // group name, then array of operations for that group
+                this.opsrc = this.opsrcWO;
+                this.valsrc = this.valsrcWO;
+                this.columns = this.columnsWO;
+                this.savedQueries = this.savedQueriesWO;
+            } else {
+                this.colsrc = this.colsrcTI;
+                this.ops = this.opsTI; // group name, then array of operations for that group
+                this.opsrc = this.opsrcTI;
+                this.valsrc = this.valsrcTI;
+                this.columns = this.columnsTI;
+                this.savedQueries = this.savedQueriesTI;
+            }
+            if ( this.currentQuery ) {
+                this.prepareUIFields();
+                this.selectQueryId = this.currentQueryId;
+            } else {
+                this.clearFilters();
+            }
         } else {
-            this.colsrc = this.colsrcTI;
-            this.ops = this.opsTI; // group name, then array of operations for that group
-            this.opsrc = this.opsrcTI;
-            this.valsrc = this.valsrcTI;
-            this.columns = this.columnsTI;
-            this.savedQueries = this.savedQueriesTI;
+            if (this.queryType == "SFE_WO") {
+                this.colsrc = this.colsrcWO;
+                this.ops = this.opsWO; // group name, then array of operations for that group
+                this.opsrc = this.opsrcWO;
+                this.valsrc = this.valsrcWO;
+                this.columns = this.columnsWO;
+                this.savedQueries = this.savedQueriesWO;
+            } else {
+                this.colsrc = this.colsrcTI;
+                this.ops = this.opsTI; // group name, then array of operations for that group
+                this.opsrc = this.opsrcTI;
+                this.valsrc = this.valsrcTI;
+                this.columns = this.columnsTI;
+                this.savedQueries = this.savedQueriesTI;
+            }
         }
     }
 
@@ -449,17 +472,11 @@ class SFEQueryPopupController extends ComponentController {
         $log.info("changeQueryType: " + this.queryType);
         parentScope.domain.setQueryType(this.queryType);
         parentScope.saveSessionVars();
-        this.clearFilters();
-        this.setLocalType();
         this.currentQueryId = null;
         this.currentQuery = null;
-    }
-
-    switchQueryType(qType) {
+        this.selectQueryId = null;
+        this.setLocalType(this.queryType);
         this.clearFilters();
-        this.setLocalType();
-        this.currentQueryId = null;
-        this.currentQuery = null;
     }
 
     getColumnById(cid) {
@@ -778,6 +795,7 @@ class SFEQueryPopupController extends ComponentController {
         } catch (e) {
             // do nothing. this catch block is added so that the app doesnt break.
         }
+        this.addCondition();
     }
 
     applyQuery() {
