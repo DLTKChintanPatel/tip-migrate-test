@@ -723,7 +723,7 @@ class SmAddressController extends SupplierMasterController {
 
     toggleReport(){
         $log.info("toggle xD");
-        if(this.smRecord.isOnlySiteCode && (this.smRecord.useForReports == "F")){
+        if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
             this.smRecord.useForReports = 'T';
         }
     }
