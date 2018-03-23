@@ -58,6 +58,7 @@ public class SfeClockDAO extends BaseDAO {
             zNextIdSfeClock = getNext( "SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN" );
             sfeClockRecord.setClockSn( zNextIdSfeClock.getNextId() );
         }
+
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         sfeClockRecord.setClockInOutTime( dateUtils.getCurrentDBDate() );
@@ -88,7 +89,8 @@ public class SfeClockDAO extends BaseDAO {
         sb.append( "AND BUSINESS_UNIT = :busUnit \n" );
         sb.append( "AND CLOCK_IN_OUT_TIME = (SELECT MAX(CLOCK_IN_OUT_TIME) FROM SFE_CLOCK WHERE LOGINID = :loginId AND BUSINESS_UNIT = :busUnit) \n" );
         
-        Session session = sessionFactory.openSession();
+        // Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( SfeClock.class );
         query.setParameter( "busUnit", businessUnit );
@@ -111,7 +113,8 @@ public class SfeClockDAO extends BaseDAO {
                 + "       AND (BUSINESS_UNIT = :businessUnit)\n"
                 + "       AND (LOGINID = :loginId)\n"
                 + "       AND (TRANSACT_TYPE = 'I')" );
-        Session session = sessionFactory.openSession();
+        // Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "workOrder", workOrder );
         query.setParameter( "operationCode", operationCode );
