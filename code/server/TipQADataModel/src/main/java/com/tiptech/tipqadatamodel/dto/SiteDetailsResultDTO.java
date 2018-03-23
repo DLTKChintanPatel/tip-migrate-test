@@ -63,6 +63,7 @@ public class SiteDetailsResultDTO {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
+     private boolean isOnlySiteCode;
      
      
     public SiteDetailsResultDTO() {
@@ -511,6 +512,14 @@ public class SiteDetailsResultDTO {
 
     public void setDefaultInternalContact2(String defaultInternalContact2) {
         this.defaultInternalContact2 = defaultInternalContact2;
+    }
+
+    public boolean getIsOnlySiteCode() {
+        return isOnlySiteCode;
+    }
+
+    public void setIsOnlySiteCode(boolean isOnlySiteCode) {
+        this.isOnlySiteCode = isOnlySiteCode;
     }
     
 }

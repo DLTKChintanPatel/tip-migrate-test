@@ -1313,6 +1313,7 @@ IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
 NEW = New
 INVALID_INTERNAL_CONTACT = Please enter valid Internal Contact
+USE_FOR_REPORTS = Use for reports
 
 #smCurrentRating.html
 MANAGE_BY_SITE_ERR = Manage By Site Code requires a Site.

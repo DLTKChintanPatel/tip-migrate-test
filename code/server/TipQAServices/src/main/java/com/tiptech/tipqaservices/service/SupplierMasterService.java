@@ -385,9 +385,16 @@ public class SupplierMasterService {
     }
 
     public SiteDetailsResultDTO getSiteDetails(SiteDetailsRequestDTO req) {
-
+        
         SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode());
-
+        List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList(req.getSupplierNumber(), req.getBusinessUnit(),"A", null);
+        if(tempList.size() == 1)
+        {
+            temp.setIsOnlySiteCode(true);
+        }
+        if(isSiteDetailsAddressEmpty(tempList)){
+            
+        }
         return temp;
     }
 
@@ -525,7 +532,7 @@ public class SupplierMasterService {
 
         boolean isSuccess = false;
         boolean canSave = false;
-
+//        boolean updateAllUseReports = false;
         GVendorSites smRecord = null;
         GVendorSites originalSmRecord = new GVendorSites();
 
@@ -543,10 +550,40 @@ public class SupplierMasterService {
 
         if ("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())) {
             String[] excludedProperties = {"GVendorSitesPk"};
-            BeanUtils.copyProperties(request, smRecord, excludedProperties);
-            if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {
+            BeanUtils.copyProperties(request, smRecord, excludedProperties);             
+            if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {//if it is updating
                 canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
-            }
+               if(smRecord != null && "T".equalsIgnoreCase(request.getIsReportsUpdating())){//if the reports flag is being set to "T"               
+                    if("T".equalsIgnoreCase(request.getUseForReports())){
+                    //if there are multiple sites and the current one has an address and has the reports flag "T".
+                        List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
+                        for(GVendorSites site : list){//set all site (useForReports) to F because there can be only one king (T)
+                            if("T".equalsIgnoreCase(site.getUseForReports())){
+                               site.setUseForReports("F");
+                               gVendorSitesDAO.updateSmRecord(site);
+                            }
+                        }
+                    }
+//                    if("T".equalsIgnoreCase(request.getIsOnlySite())){//if there is only one site code
+//                        if(isSiteDetailsAddressEmpty(request)){//if all the addresses are null or empty. do not set for reports.
+//                        smRecord.setUseForReports("F");
+//                        }
+//                    }else 
+//                        if(!isSiteDetailsAddressEmpty(request) && "T".equalsIgnoreCase(request.getUseForReports())){
+//                    //if there are multiple sites and the current one has an address and has the reports flag "T".
+//                        List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
+//                        for(GVendorSites site : list){//set all site (useForReports) to F because there can be only one king (T)
+//                            if("T".equalsIgnoreCase(site.getUseForReports())){
+//                               site.setUseForReports("F");
+//                               gVendorSitesDAO.updateSmRecord(site);
+//                            }
+//                        }
+//                    }
+//                    else{//multiple addresses, yet this one has empty addresses. setUseForReports is "F" regardless
+//                        smRecord.setUseForReports("F");
+//                    }
+                }   
+            }        
             // Insert/update record into G_VENDOR_SITES table.
             if (canSave) {
                 isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
@@ -560,6 +597,15 @@ public class SupplierMasterService {
         }
         response.setIsSuccess(isSuccess);
         return response;
+    }
+
+    private boolean isSiteDetailsAddressEmpty(GVendorSites site){
+        if(isNullorEmpty(site.getAdd1()) && isNullorEmpty(site.getAdd2())
+        && isNullorEmpty(site.getAdd3()) && isNullorEmpty(site.getAdd4())
+        && isNullorEmpty(site.getAdd5()) && isNullorEmpty(site.getAdd6()){
+        return true;
+        }
+        return false;
     }
 
     public VendorSurveyResponseDTO getSurveyRecord(VendorSurveyRequestDTO req) {

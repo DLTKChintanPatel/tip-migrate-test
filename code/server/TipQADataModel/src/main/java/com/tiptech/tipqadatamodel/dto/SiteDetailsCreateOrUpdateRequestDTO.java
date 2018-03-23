@@ -68,6 +68,8 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      
      private String isSmCreating;
      private String isSmUpdating;
+     private String isReportsUpdating;
+     private String isOnlySite;
      
     public SiteDetailsCreateOrUpdateRequestDTO() {
     }
@@ -524,8 +526,6 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
     
-    
-
     public String getRStatus() {
         return RStatus;
     }
@@ -534,6 +534,20 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
         this.RStatus = RStatus;
     }
 
-    
+    public String getIsReportsUpdating() {
+        return isReportsUpdating;
+    }
+
+    public void setIsReportsUpdating(String isReportsUpdating) {
+        this.isReportsUpdating = isReportsUpdating;
+    }
+
+    public String getIsOnlySite() {
+        return isOnlySite;
+    }
+
+    public void setIsOnlySite(String isOnlySite) {
+        this.isOnlySite = isOnlySite;
+    }
     
 }
