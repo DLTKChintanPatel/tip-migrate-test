@@ -5,7 +5,7 @@ import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import java.util.List;
 
 public class TestInspectValidationRequestDTO {
-    
+
     private List<String> selectedSerials;
     private List<TestInspectComponentsDTO> components;
     private String workOrder;
@@ -93,19 +93,19 @@ public class TestInspectValidationRequestDTO {
         this.retestInsp = retestInsp;
     }
 
-    public String getPartNumber(){
+    public String getPartNumber() {
         return partNumber;
     }
 
-    public void setPartNumber(String partNumber){
+    public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-    
-    public Boolean isIsPass(){
+
+    public Boolean isIsPass() {
         return isPass;
     }
 
-    public void setIsPass(Boolean isPass){
+    public void setIsPass(Boolean isPass) {
         this.isPass = isPass;
     }
 
@@ -125,12 +125,23 @@ public class TestInspectValidationRequestDTO {
         this.toolNums = toolNum;
     }
 
-    public OperationCustomPopupDTO getOperationCustomPopupDTO(){
+    public OperationCustomPopupDTO getOperationCustomPopupDTO() {
         return operationCustomPopupDTO;
     }
 
-    public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO){
+    public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO) {
         this.operationCustomPopupDTO = operationCustomPopupDTO;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Test Inspect Validation request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 
 }

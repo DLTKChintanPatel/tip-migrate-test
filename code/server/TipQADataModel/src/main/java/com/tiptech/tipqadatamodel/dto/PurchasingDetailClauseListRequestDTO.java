@@ -13,6 +13,7 @@ import static java.util.Objects.isNull;
  * @author pkk
  */
 public class PurchasingDetailClauseListRequestDTO extends BaseDTO {
+
     private String rStatus;
     private String businessUnit;
     private String masterBusinessUnit;
@@ -48,5 +49,16 @@ public class PurchasingDetailClauseListRequestDTO extends BaseDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Purchasing Detail Clause List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

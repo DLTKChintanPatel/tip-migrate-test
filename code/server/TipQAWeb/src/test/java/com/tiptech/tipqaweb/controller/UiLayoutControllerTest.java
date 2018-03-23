@@ -16,28 +16,28 @@ import org.junit.Ignore;
  */
 @Ignore
 public class UiLayoutControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testLoadLayout = "testLoadLayout";
     private final String testSaveLayout = "testSaveLayout";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public UiLayoutControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -51,12 +51,12 @@ public class UiLayoutControllerTest {
         try {
             //Arrange
             LoadLayoutRequestDTO request = null;
-        UiLayoutController instance = new UiLayoutController();
-        LoadLayoutResponseDTO expResult = null;
+            UiLayoutController instance = new UiLayoutController();
+            LoadLayoutResponseDTO expResult = null;
 
             //Act
             LoadLayoutResponseDTO result = instance.loadLayout(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testLoadLayout + emptyRequest + testPassed);
@@ -64,8 +64,7 @@ public class UiLayoutControllerTest {
             fail(testLoadLayout + emptyRequest + testFailed + e);
         }
     }
-    
-    
+
     /**
      * Test of loadLayout method, of class UiLayoutController.
      */
@@ -75,7 +74,7 @@ public class UiLayoutControllerTest {
         try {
             //Arrange
             LoadLayoutRequestDTO request = new LoadLayoutRequestDTO();
-        UiLayoutController instance = new UiLayoutController();
+            UiLayoutController instance = new UiLayoutController();
 
             //Act
             LoadLayoutResponseDTO result = instance.loadLayout(request);
@@ -98,12 +97,12 @@ public class UiLayoutControllerTest {
         try {
             //Arrange
             SaveLayoutRequestDTO request = null;
-        UiLayoutController instance = new UiLayoutController();
-        SaveLayoutResponseDTO expResult = null;
+            UiLayoutController instance = new UiLayoutController();
+            SaveLayoutResponseDTO expResult = null;
 
             //Act
             SaveLayoutResponseDTO result = instance.saveLayout(request);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testSaveLayout + emptyRequest + testPassed);
@@ -111,7 +110,7 @@ public class UiLayoutControllerTest {
             fail(testSaveLayout + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of saveLayout method, of class UiLayoutController.
      */
@@ -121,7 +120,7 @@ public class UiLayoutControllerTest {
         try {
             //Arrange
             SaveLayoutRequestDTO request = new SaveLayoutRequestDTO();
-        UiLayoutController instance = new UiLayoutController();
+            UiLayoutController instance = new UiLayoutController();
 
             //Act
             SaveLayoutResponseDTO result = instance.saveLayout(request);
@@ -134,5 +133,5 @@ public class UiLayoutControllerTest {
             fail(testSaveLayout + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

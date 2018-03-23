@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 public class SerialScrapRequestDTO extends BaseDTO{
     
@@ -32,5 +33,18 @@ public class SerialScrapRequestDTO extends BaseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getPartNumber() == null) {
+            String message = "Serial Scrap request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nPart Number : " + getPartNumber();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

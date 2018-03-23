@@ -6,6 +6,8 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import static java.util.Objects.isNull;
+
 
 public class GridConfigDeleteRequestDTO {
     
@@ -21,7 +23,7 @@ public class GridConfigDeleteRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getgUserSettingsPk() == 1) {
+        if (this.getgUserSettingsPk() == 0 || isNull(this.getgUserSettingsPk())) {
             String message = "Config Delete request expects a value for the following : \nReceived the values :\nUser Settings : " + getgUserSettingsPk();
             throw new IllegalArgumentException(message);
         } 

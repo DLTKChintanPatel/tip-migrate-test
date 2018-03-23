@@ -11,11 +11,11 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  *
  * @author Paul
  */
-public class SFQuerySaveMachineResponseDTO extends BaseDTO {
+public class SFQueryMachineResponseDTO extends BaseDTO {
 
     private boolean success;
 
-    public SFQuerySaveMachineResponseDTO () {
+    public SFQueryMachineResponseDTO () {
     }
 
     public boolean isSuccess () {

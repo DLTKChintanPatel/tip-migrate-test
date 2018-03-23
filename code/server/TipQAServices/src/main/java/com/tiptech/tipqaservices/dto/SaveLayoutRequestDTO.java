@@ -10,6 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Dhaivat
  */
 public class SaveLayoutRequestDTO {
+
     private String loginId;
     private String screenName;
     private String typeCode;
@@ -55,5 +56,18 @@ public class SaveLayoutRequestDTO {
     public void setLayoutObject(String layoutObject) {
         this.layoutObject = layoutObject;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getScreenName() == null || this.getTypeCode() == null) {
+            String message = "Save Layout request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nScreen Name : " + getScreenName()
+                    + ":\nType Code : " + getTypeCode();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.GetGridLayoutRequestDTO;
@@ -85,7 +80,7 @@ public class GridLayoutControllerTest {
             //Arrange
             GetGridLayoutRequestDTO req = new GetGridLayoutRequestDTO();
             GridLayoutController instance = new GridLayoutController();
-            
+
             //Act
             GridLayoutDTO result = instance.getGridLayout(req);
             resultValue = result.getMessage();
@@ -216,7 +211,7 @@ public class GridLayoutControllerTest {
     /**
      * Test of deleteGridConfig method, of class GridLayoutController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteGridConfig_EmptyRequest() {
         try {

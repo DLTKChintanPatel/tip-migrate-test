@@ -5,12 +5,26 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
  * @author Paul
  */
-public class SFQueryDeleteMachineResponseDTO extends BaseDTO {
+public class SFEClockDTO extends BaseDTO {
+
+    private SfeClock clock;
+
+    public SFEClockDTO () {
+    }
+
+    public SfeClock getClock () {
+        return clock;
+    }
+
+    public void setClock ( SfeClock clock ) {
+        this.clock = clock;
+    }
 
 }

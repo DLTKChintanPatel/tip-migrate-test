@@ -33,12 +33,11 @@ public class CountdownTimerController {
     public @ResponseBody CountDownTimerResponseDTO getCountdownInfo(@RequestBody CountdownRequestDTO req){
         CountDownTimerResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            
                 response = countDownService.getCountdownInfo(req);
-            }
+            
         } catch (Exception e) {
             response = new CountDownTimerResponseDTO();
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

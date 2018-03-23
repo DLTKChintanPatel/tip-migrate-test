@@ -2090,10 +2090,9 @@ public class NonconformanceControllerTest {
 
             //Act
             BaseDTO result = instance.validateAssignToDataForNc(request);
-            resultValue = result.getMessage();
-
+            
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertNotNull(result);
             System.out.println(testValidateAssignToDataForNc + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testValidateAssignToDataForNc + emptyRequest + testFailed + e);

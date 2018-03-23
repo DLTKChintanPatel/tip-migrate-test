@@ -31,46 +31,45 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository( value = "SfeClockDAO" )
 @Transactional
-public class SfeClockDAO extends BaseDAO{
-    
+public class SfeClockDAO extends BaseDAO {
+
     final static Logger logger = LogManager.getLogger( SfeClockDAO.class );
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-    
-    public List<SfeClock> getSfeClock(String loginid, String workOrder, String businessUnit, String allTimeCharges) {
+
+    public List<SfeClock> getSfeClock ( String loginid, String workOrder, String businessUnit, String allTimeCharges ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SfeClock.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if("F".equals(allTimeCharges)){
-            cr.add(Restrictions.eq("loginid", loginid));
+        Criteria cr = session.createCriteria( SfeClock.class );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        if ( "F".equals( allTimeCharges ) ) {
+            cr.add( Restrictions.eq( "loginid", loginid ) );
         }
-        cr.addOrder(Order.asc("clockInOutTime"));
-        List<SfeClock>  sfeClockList = cr.list();
+        cr.addOrder( Order.asc( "clockInOutTime" ) );
+        List<SfeClock> sfeClockList = cr.list();
         return sfeClockList;
     }
-    
-    public Boolean saveSfeClockRecord(SfeClock sfeClockRecord) throws SQLException {
+
+    public Boolean saveSfeClockRecord ( SfeClock sfeClockRecord ) throws SQLException {
         Transaction tx = null;
         ZNextId zNextIdSfeClock = null;
-        if(sfeClockRecord.getClockSn() == 0){
-            zNextIdSfeClock = getNext("SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN");
-            sfeClockRecord.setClockSn(zNextIdSfeClock.getNextId());
+        if ( sfeClockRecord.getClockSn() == 0 ) {
+            zNextIdSfeClock = getNext( "SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN" );
+            sfeClockRecord.setClockSn( zNextIdSfeClock.getNextId() );
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        sfeClockRecord.setClockInOutTime(dateUtils.getCurrentDBDate());
+        sfeClockRecord.setClockInOutTime( dateUtils.getCurrentDBDate() );
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.save(sfeClockRecord);
+            tx.setTimeout( 1000 );
+            session.save( sfeClockRecord );
             tx.commit();
             session.close();
             isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
+        } catch ( Exception e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
             session.close();
@@ -79,53 +78,71 @@ public class SfeClockDAO extends BaseDAO{
         }
         return isSuccess;
     }
-    
-    public boolean getClockOnOrOffStateForOperation(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String loginid){
-        boolean clockOn = false;
+
+    //TODO this will eventually have to deal with multiple logged on/off work orders
+    public SfeClock getClockState ( String loginid, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 1048 );
-        sb.append("SELECT COUNT (*) AS CLOCKED_ON_COUNT\n" +
-                    "  FROM SFE_CLOCK\n" +
-                    " WHERE     (WORK_ORDER = :workOrder)\n" +
-                    "       AND (OPERATION_CODE = :operationCode)\n" +
-                
-                    "       AND (STEP_ORDER = :stepOrder)\n" +
-                    "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
-                    "       AND (BUSINESS_UNIT = :businessUnit)\n" +
-                    "       AND (LOGINID = :loginId)\n" +
-                    "       AND (TRANSACT_TYPE = 'I')");
+        sb.append( "SELECT * \n" );
+        sb.append( "FROM SFE_CLOCK \n" );
+        sb.append( "WHERE LOGINID = :loginId \n" );
+        sb.append( "AND BUSINESS_UNIT = :busUnit \n" );
+        sb.append( "AND CLOCK_IN_OUT_TIME = (SELECT MAX(CLOCK_IN_OUT_TIME) FROM SFE_CLOCK WHERE LOGINID = :loginId AND BUSINESS_UNIT = :busUnit) \n" );
+        
         Session session = sessionFactory.openSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter("workOrder", workOrder);
-        query.setParameter("operationCode", operationCode);
-        query.setParameter("stepOrder", new Long(stepOrder));
-        query.setParameter("stepOrderSub", new Long(stepOrderSub));
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("loginId", loginid);
-        long clockOnCount = ((BigDecimal)query.uniqueResult()).longValue();
+        query.addEntity( SfeClock.class );
+        query.setParameter( "busUnit", businessUnit );
+        query.setParameter( "loginId", loginid );
         
+        SfeClock result = (SfeClock) query.uniqueResult();
+        
+        return result;
+    }
+
+    public boolean getClockOnOrOffStateForOperation ( String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String loginid ) {
+        boolean clockOn = false;
+        StringBuilder sb = new StringBuilder( 1048 );
+        sb.append( "SELECT COUNT (*) AS CLOCKED_ON_COUNT\n"
+                + "  FROM SFE_CLOCK\n"
+                + " WHERE     (WORK_ORDER = :workOrder)\n"
+                + "       AND (OPERATION_CODE = :operationCode)\n"
+                + "       AND (STEP_ORDER = :stepOrder)\n"
+                + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
+                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
+                + "       AND (LOGINID = :loginId)\n"
+                + "       AND (TRANSACT_TYPE = 'I')" );
+        Session session = sessionFactory.openSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "workOrder", workOrder );
+        query.setParameter( "operationCode", operationCode );
+        query.setParameter( "stepOrder", new Long( stepOrder ) );
+        query.setParameter( "stepOrderSub", new Long( stepOrderSub ) );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "loginId", loginid );
+        long clockOnCount = ( (BigDecimal) query.uniqueResult() ).longValue();
+
         StringBuilder sb2 = new StringBuilder( 1048 );
-        sb2.append("SELECT COUNT (*) AS CLOCKED_OFF_COUNT\n" +
-                    "  FROM SFE_CLOCK\n" +
-                    " WHERE     (WORK_ORDER = :workOrder)\n" +
-                    "       AND (OPERATION_CODE = :operationCode)\n" +
-                    "       AND (STEP_ORDER = :stepOrder)\n" +
-                    "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
-                    "       AND (BUSINESS_UNIT = :businessUnit)\n" +
-                    "       AND (LOGINID = :loginId)\n" +
-                    "       AND (TRANSACT_TYPE = 'O')");
+        sb2.append( "SELECT COUNT (*) AS CLOCKED_OFF_COUNT\n"
+                + "  FROM SFE_CLOCK\n"
+                + " WHERE     (WORK_ORDER = :workOrder)\n"
+                + "       AND (OPERATION_CODE = :operationCode)\n"
+                + "       AND (STEP_ORDER = :stepOrder)\n"
+                + "       AND (STEP_ORDER_SUB = :stepOrderSub)\n"
+                + "       AND (BUSINESS_UNIT = :businessUnit)\n"
+                + "       AND (LOGINID = :loginId)\n"
+                + "       AND (TRANSACT_TYPE = 'O')" );
         NativeQuery query2 = session.createNativeQuery( sb2.toString() );
-        query2.setParameter("workOrder", workOrder);
-        query2.setParameter("operationCode", operationCode);
-        query2.setParameter("stepOrder", new Long(stepOrder));
-        query2.setParameter("stepOrderSub", new Long(stepOrderSub));
-        query2.setParameter("businessUnit", businessUnit);
-        query2.setParameter("loginId", loginid);
-        long clockOffCount = ((BigDecimal)query2.uniqueResult()).longValue();
-        if(!isNull(clockOnCount) && !isNull(clockOffCount)){
+        query2.setParameter( "workOrder", workOrder );
+        query2.setParameter( "operationCode", operationCode );
+        query2.setParameter( "stepOrder", new Long( stepOrder ) );
+        query2.setParameter( "stepOrderSub", new Long( stepOrderSub ) );
+        query2.setParameter( "businessUnit", businessUnit );
+        query2.setParameter( "loginId", loginid );
+        long clockOffCount = ( (BigDecimal) query2.uniqueResult() ).longValue();
+        if ( !isNull( clockOnCount ) && !isNull( clockOffCount ) ) {
             clockOn = clockOnCount > clockOffCount;
         }
         return clockOn;
     }
-    
-    
+
 }

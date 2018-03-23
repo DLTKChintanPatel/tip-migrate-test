@@ -604,7 +604,7 @@ public class DeviceApprovalDAO {
     }
 
     public List<GWorkOrderOperationSteps> getWorkOrderOperationSteps (SnUpperLevel snUpperLevel,
-            boolean useAltOpDeviceApproval, boolean useDeviceHistoryOnly) {
+        boolean useAltOpDeviceApproval, boolean useDeviceHistoryOnly) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         SQLQuery queryWO = null;

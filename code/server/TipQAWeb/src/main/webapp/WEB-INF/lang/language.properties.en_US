@@ -1757,6 +1757,7 @@ SUPPLIER_NOT_FOUND_TO_SEND_REPORT = Can not find any supplier based on your inpu
 COLUMN_ELEMENT = Query Element
 OP_ELEMENT = Qualifier
 VALUE_ELEMENT = Value
+ADD_ELEMENT = Add Element
 
 #Shop Floor
 SHOP_FLOOR = Shop Floor
@@ -1832,8 +1833,9 @@ STANDARD = Standard
 OTHER = Other
 SIMPLE_PF_INSPECT = Simple Pass/Fail Inspection
 NORMAL_MANUFACTURING = Normal Manufacturing
-CLOCKED_ON_WARNING =  You are currently Clocked On to Operation  
+CLOCKED_ON_WARNING =  You are currently Clocked On to Operation
 WISH_TO_CLOCK_OFF = Do you wish to Clock Off?
+Allocated_SN_FROM_WO = Allocate Serial Numbers from Work Order
 
 #SFE Work Order Status
 
@@ -1897,7 +1899,7 @@ REGULAR = Regular
 REWORK = Rework
 PART_ON_HOLD = Part On Hold
 OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
-USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details? 
+USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
 WARN_MSG_WHEN_OPEN_NC = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order that may require review. Do you wish to Continue?
 ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers
 CLOCK_OFF_WARNING_MSG = You are currently Clocked On to Operation (%1%). Do you wish to Clock Off?
@@ -1907,6 +1909,9 @@ APPLIES_TO_SN = Applies to SN
 APPLIES_TO_SPC = Applies to SPC
 APPLIES_TO_NC = Applies to NC Identification
 USE_AS_HIST_FOR_IPSN = Use as Device History Record for IP and SN
+QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO = The Quantity to complete cannot be blank or zero
+COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY = The partial quantity (%completionQty%) cannot be greater than the remaining Work Order Operation Quantity (%highestQtyAllowed%).
+
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control

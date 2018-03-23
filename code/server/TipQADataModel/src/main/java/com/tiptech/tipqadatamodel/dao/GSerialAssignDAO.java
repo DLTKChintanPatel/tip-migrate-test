@@ -5,14 +5,17 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -140,6 +143,45 @@ public class GSerialAssignDAO {
             
         response.setAssignedSerialNumberList(assignedSerialNumberList);
         return response;
+    }
+    
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("workOrder", workOrder));
+        List<GSerialAssign> records = (List<GSerialAssign>) ca.list();
+        return records;
+    }
+    
+    public List<String> getGSerailUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT SERIALNUM " +
+                    " FROM G_SERIAL_ASSIGN " +
+                    " WHERE     (WORK_ORDER = :workOrder) " +
+                    " AND (BUSINESS_UNIT = :businessUnit) " +
+                    " AND SERIALNUM NOT IN " +
+                    " (SELECT SERIALNUM " +
+                    " FROM SN_TRANS_HIST " +
+                    " WHERE     (SN_TRANS_HIST.OPERATION = :operation) " +
+                    " AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) " +
+                    " AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder) " +
+                    " AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) " +
+                    " AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) " +
+                    " AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg)) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operation", operation);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("subStepOrder", subStepOrder);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("controlMfg", controlMfg);
+        List<String> queryResult = query.list();
+        return queryResult;               
     }
     
 }
