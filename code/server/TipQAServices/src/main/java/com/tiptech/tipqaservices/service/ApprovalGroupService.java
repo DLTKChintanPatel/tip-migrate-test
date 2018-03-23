@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import java.sql.SQLException;

@@ -25,37 +25,42 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "UiLayoutController")
 public class UiLayoutController {
+
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.UiLayoutController.class);
-    
+
     @Autowired
     UiLayoutService uiLayoutService;
-    
+
     @RequestMapping(value = "/uiLayout/loadLayout", method = RequestMethod.PUT)
     public LoadLayoutResponseDTO loadLayout(@RequestBody LoadLayoutRequestDTO request) {
-        LoadLayoutResponseDTO response  = null;
+        LoadLayoutResponseDTO response = null;
         try {
-            response = uiLayoutService.loadUILayout(request);
+            if (request != null && request.validate()) {
+                response = uiLayoutService.loadUILayout(request);
 //            if(response.getLayoutObject() == null){
 //                response.setMessage("No layout found in database."); 
 //            }
-        } catch (Exception e) {   
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoadLayoutResponseDTO();
-            response.setMessage("Error Encountered : \n" + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/uiLayout/saveLayout", method = RequestMethod.PUT)
     public SaveLayoutResponseDTO saveLayout(@RequestBody SaveLayoutRequestDTO request) {
-        SaveLayoutResponseDTO response  = null;
+        SaveLayoutResponseDTO response = null;
         try {
-            response = uiLayoutService.saveUILayout(request);
-        } catch (Exception e) {   
+            if (request != null && request.validate()) {
+                response = uiLayoutService.saveUILayout(request);
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveLayoutResponseDTO();
-            response.setMessage("Error Encountered : \n" + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

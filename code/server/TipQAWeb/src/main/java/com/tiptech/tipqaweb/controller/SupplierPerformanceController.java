@@ -16,21 +16,17 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
-import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.SupplierMonthlyResultService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceCronService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
 import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
-import static com.tiptech.tipqaweb.controller.SupplierCommunicationController.logger;
-import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +48,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "SupplierPerformanceController")
 public class SupplierPerformanceController {
+
     final static Logger logger = LogManager.getLogger(SupplierPerformanceController.class);
 
     @Autowired
@@ -65,233 +62,249 @@ public class SupplierPerformanceController {
 
     @Autowired
     SupplierMonthlyResultService supplierMonthlyResultService;
-    
+
     @Autowired
     SupplierPerformanceReportService supplierPerformanceReportService;
 
     @Autowired
     SupplierRatingAgentService supplierRatingAgentService;
 
-    /** SupplierRIDelivery,
-     * SupplierRIQuality,
-     * SupplierPODelivery,
-     * SpCaRate,
-     * SpNcRate,
-     * SpQualitative
-     * SpBlendRate,
-     * SpBlendMonthMatrix
+    /**
+     * SupplierRIDelivery, SupplierRIQuality, SupplierPODelivery, SpCaRate,
+     * SpNcRate, SpQualitative SpBlendRate, SpBlendMonthMatrix
      * SpBlendMonthSummary
+     *
      * @param req SupplierPerformanceRequestDTO
      * @return SupplierPerformanceResponseDTO
      */
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRating", method = RequestMethod.PUT)
-    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req){
-        SupplierPerformanceResponseDTO response;
+    public @ResponseBody
+    SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req) {
+        SupplierPerformanceResponseDTO response = null;
         try {
-            response = supplierPerformanceService.calculateSupplierRating(req);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Performance Results");
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierPerformanceService.calculateSupplierRating(req);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Supplier Performance Results");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierPerformanceResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-        @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingExecutor", method = RequestMethod.PUT)
-    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingExecutor(@RequestBody SupplierPerformanceRequestDTO req){
-        SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
+    @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingExecutor", method = RequestMethod.PUT)
+    public @ResponseBody
+    SupplierPerformanceResponseDTO calculateSupplierRatingExecutor(@RequestBody SupplierPerformanceRequestDTO req) {
+        SupplierPerformanceResponseDTO response = null;
         try {
-
-            supplierRatingAgentService.startCron(req);
-            //response = supplierPerformanceCronService.calculateSupplierRating(req);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Performance Results");
-            return response;
+            if (req != null && req.validate()) {
+                supplierRatingAgentService.startCron(req);
+                //response = supplierPerformanceCronService.calculateSupplierRating(req);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Supplier Performance Results");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierPerformanceResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-        @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingScheduled", method = RequestMethod.PUT)
-    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingScheduled(@RequestBody SupplierPerformanceRequestDTO req){
-        SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
+    @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingScheduled", method = RequestMethod.PUT)
+    public @ResponseBody
+    SupplierPerformanceResponseDTO calculateSupplierRatingScheduled(@RequestBody SupplierPerformanceRequestDTO req) {
+        SupplierPerformanceResponseDTO response = null;
         try {
-
-            supplierRatingAgentService.startScheduled(req);
-            //response = supplierPerformanceCronService.calculateSupplierRating(req);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Performance Results");
-            return response;
+            if (req != null && req.validate()) {
+                supplierRatingAgentService.startScheduled(req);
+                //response = supplierPerformanceCronService.calculateSupplierRating(req);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Supplier Performance Results");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierPerformanceResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-
-
-    
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingCron", method = RequestMethod.PUT)
-    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingCron(@RequestBody SupplierPerformanceRequestDTO req){
-        SupplierPerformanceResponseDTO response;
+    public @ResponseBody
+    SupplierPerformanceResponseDTO calculateSupplierRatingCron(@RequestBody SupplierPerformanceRequestDTO req) {
+        SupplierPerformanceResponseDTO response = null;
         try {
-            response = supplierPerformanceCronService.calculateSupplierRating(req);
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("Supplier Performance Results");
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierPerformanceCronService.calculateSupplierRating(req);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Supplier Performance Results");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierPerformanceResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierPerformance/validateSupplier", method = RequestMethod.PUT)
-    public @ResponseBody SupplierNameResponseDTO validateSupplier(@RequestBody SupplierNameRequestDTO req){
-        SupplierNameResponseDTO response;
+    public @ResponseBody
+    SupplierNameResponseDTO validateSupplier(@RequestBody SupplierNameRequestDTO req) {
+        SupplierNameResponseDTO response = null;
         try {
-            response = supplierPerformanceService.validateSupplier(req);
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierPerformanceService.validateSupplier(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierNameResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierPerformance/validatePartNumber", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req){
-        BaseDTO response;
+    public @ResponseBody
+    BaseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req) {
+        BaseDTO response = null;
         try {
-            response = supplierPerformanceService.validatePartNumber(req);
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierPerformanceService.validatePartNumber(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierPerformance/validateCommodity", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO validateCommodity(@RequestBody ValidateCommodityRequestDTO req){
-        BaseDTO response;
+    public @ResponseBody
+    BaseDTO validateCommodity(@RequestBody ValidateCommodityRequestDTO req) {
+        BaseDTO response = null;
         try {
-            response = supplierPerformanceService.validateCommodity(req);
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierPerformanceService.validateCommodity(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierPerformance/getCurrentRatings", method = RequestMethod.PUT)
-    public @ResponseBody SupplierRatingDTO getCurrentRating(@RequestBody BaseSupplierRequestDTO req){
-        SupplierRatingDTO response;
+    public @ResponseBody
+    SupplierRatingDTO getCurrentRating(@RequestBody BaseSupplierRequestDTO req) {
+        SupplierRatingDTO response = null;
         try {
-            response = supplierRatingService.getCurrentRating(req);
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierRatingService.getCurrentRating(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierRatingDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierPerformance/getRatingHistory", method = RequestMethod.PUT)
-    public @ResponseBody SupplierRatingListDTO getRatingHistory(@RequestBody SupplierRatingHistoryRequestDTO req){
-        SupplierRatingListDTO response;
+    public @ResponseBody
+    SupplierRatingListDTO getRatingHistory(@RequestBody SupplierRatingHistoryRequestDTO req) {
+        SupplierRatingListDTO response = null;
         try {
-            response = supplierRatingService.getRatingHistory(req);
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierRatingService.getRatingHistory(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierRatingListDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierPerformance/getMonthlyResults", method = RequestMethod.PUT)
-    public @ResponseBody SupplierMonthlyResultResponseDTO viewResult(@RequestBody SupplierMonthlyResultRequestDTO request){
-        SupplierMonthlyResultResponseDTO response;
+    public @ResponseBody
+    SupplierMonthlyResultResponseDTO viewResult(@RequestBody SupplierMonthlyResultRequestDTO request) {
+        SupplierMonthlyResultResponseDTO response = null;
         try {
-            response = supplierMonthlyResultService.getMonthlyResults(request);
-            return response;
+            if (request != null && request.validate()) {
+                response = supplierMonthlyResultService.getMonthlyResults(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierMonthlyResultResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierPerformance/getMonthlyResultsByCalcType", method = RequestMethod.PUT)
-    public @ResponseBody SupplierMonthlyResultResponseDTO viewResultByCalcType(@RequestBody SupplierMonthlyResultRequestDTO request){
-        SupplierMonthlyResultResponseDTO response;
+    public @ResponseBody
+    SupplierMonthlyResultResponseDTO viewResultByCalcType(@RequestBody SupplierMonthlyResultRequestDTO request) {
+        SupplierMonthlyResultResponseDTO response = null;
         try {
-            response = supplierMonthlyResultService.getMonthlyResultsByCalcType(request);
-            return response;
+            if (request != null && request.validate()) {
+                response = supplierMonthlyResultService.getMonthlyResultsByCalcType(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierMonthlyResultResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-  
-    @RequestMapping(value = "/SupplierPerformance/getLetterDistribution", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+
+    @RequestMapping(value = "/SupplierPerformance/getLetterDistribution", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute SupplierLetterDistributionRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
         try {
 
-            ReportResponseDTO attachment = supplierPerformanceReportService.getLetterDistribution(req, false);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-            return response;
+            if (req != null && req.validate()) {
+                ReportResponseDTO attachment = supplierPerformanceReportService.getLetterDistribution(req, false);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
-            return response;
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierPerformance/sendReport", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO sendReport(@RequestBody SupplierLetterDistributionRequestDTO req) {
-        BaseDTO response = new BaseDTO();
+    public @ResponseBody
+    BaseDTO sendReport(@RequestBody SupplierLetterDistributionRequestDTO req) {
+        BaseDTO response = null;
         try {
-            response = supplierPerformanceReportService.prepareLetterToSend(req);
-            return response;
+            if (req != null && req.validate()) {
+                response = supplierPerformanceReportService.prepareLetterToSend(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
 }

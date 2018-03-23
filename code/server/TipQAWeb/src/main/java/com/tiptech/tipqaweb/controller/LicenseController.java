@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.RestController;
  * Update License object in data model to indicate if that module is licensed
  */
 
-@RestController
+@RestController(value = "LicenseController")
 public class LicenseController {
 
     final static Logger logger = LogManager.getLogger(LicenseController.class);

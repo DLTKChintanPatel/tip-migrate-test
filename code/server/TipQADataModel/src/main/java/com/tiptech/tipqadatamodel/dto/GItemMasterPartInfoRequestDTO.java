@@ -35,5 +35,18 @@ public class GItemMasterPartInfoRequestDTO {
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
     }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getPartNumber() == null || this.getMasterBusinessUnit() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nMaster Business Unit : " + getMasterBusinessUnit()
+                    + ":\nPart Number : " + getPartNumber();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
         
 }

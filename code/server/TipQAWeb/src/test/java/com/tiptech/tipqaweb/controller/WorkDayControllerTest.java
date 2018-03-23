@@ -44,7 +44,7 @@ public class WorkDayControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNextDateInRange_NullRequest() {
+    public void testGetNextDateInRange() {
         try {
             //Arrange
             DateRequestDTO request = null;

@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ShopRecordToolsResponseDTO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
+//import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
@@ -56,6 +58,7 @@ import com.tiptech.tipqaservices.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.sql.SQLException;
@@ -280,11 +283,11 @@ public class ShopFloorService {
         BaseDTO response = new BaseDTO();
         boolean isSuccessClock = false;
         boolean isSuccessWoSteps = false;
-        isSuccessClock = sfeClockDAO.saveSfeClockRecord( request.getSfeClock() );
-        if ( request.getSfeClock().getTransactType().equals( "I" ) && request.getgWorkOrderStep().getOperationStatus().equals( "W" ) ) {
-            if ( isSuccessClock ) {
-                request.getgWorkOrderStep().setOperationStatus( "S" );
-                isSuccessWoSteps = workOrderDAO.updateWorkOrderOperationStepRecord( request.getgWorkOrderStep() );
+        isSuccessClock = sfeClockDAO.saveSfeClockRecord(request.getSfeClock());
+        if(request.getSfeClock().getTransactType().equals("I") && request.getgWorkOrderStep().getOperationStatus().equals("W")){
+            if(isSuccessClock){
+                request.getgWorkOrderStep().setOperationStatus("S");
+                isSuccessWoSteps = workOrderDAO.startOperationStep(request.getgWorkOrderStep());
             }
             if ( !isSuccessClock && !isSuccessWoSteps ) {
                 response.setMessage( "SAVE_FAILED" );
@@ -298,6 +301,9 @@ public class ShopFloorService {
         }
         return response;
     }
+    
+    
+    
 
     public SFEClockDTO getClockState () {
 
@@ -598,6 +604,27 @@ public class ShopFloorService {
         response = getOperationNotes( ret );
 
         return response;
+    }
+    
+    public BaseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException{
+    
+//        if(){//serialized
+//        
+//        }
+//        else{//non-serialized
+                nonSNWoCompletionUpdate(request);
+//        }
+        return null;
+    }
+    
+    private BaseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException{
+        BaseDTO response = new BaseDTO();
+        boolean success = workOrderDAO.updateMfgQtyForNonSerializedCompletion(request.getWorkOrderOperationStep());
+        if(!success){
+            response.setMessage("NOT_SAVED");
+        }
+        return response;
+    
     }
      
     public ShopRecordToolsResponseDTO getShopRecordTools ( ShopRecordToolsRequestDTO req ) throws Exception {

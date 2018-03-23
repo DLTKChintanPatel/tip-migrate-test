@@ -2,7 +2,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class SupplierSiteCodesRequestDTO extends BaseDTO{
+public class SupplierSiteCodesRequestDTO extends BaseDTO {
 
     private String supplier;
     private String businessUnit;
@@ -30,6 +30,18 @@ public class SupplierSiteCodesRequestDTO extends BaseDTO{
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplier() == null) {
+            String message = "Supplier Site Codes request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier : " + getSupplier();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 
 }

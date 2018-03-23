@@ -12,29 +12,29 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class ToolControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
-    
+
     private final String testValidateToolNumberEntered = "testValidateToolNumberEntered";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public ToolControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -42,18 +42,18 @@ public class ToolControllerTest {
     /**
      * Test of validateToolNumberEntered method, of class ToolController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidateToolNumberEntered_NullRequest() throws Exception {
         try {
             //Arrange
             ToolNumberEnteredValidateRequestDTO requestDTO = null;
-        ToolController instance = new ToolController();
-        ToolNumberEnteredValidateResponseDTO expResult = null;
+            ToolController instance = new ToolController();
+            ToolNumberEnteredValidateResponseDTO expResult = null;
 
             //Act
             ToolNumberEnteredValidateResponseDTO result = instance.validateToolNumberEntered(requestDTO);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testValidateToolNumberEntered + emptyRequest + testPassed);
@@ -61,17 +61,17 @@ public class ToolControllerTest {
             fail(testValidateToolNumberEntered + emptyRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of validateToolNumberEntered method, of class ToolController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testValidateToolNumberEntered_EmptyRequest() throws Exception {
         try {
             //Arrange
             ToolNumberEnteredValidateRequestDTO requestDTO = new ToolNumberEnteredValidateRequestDTO();
-        ToolController instance = new ToolController();
+            ToolController instance = new ToolController();
 
             //Act
             ToolNumberEnteredValidateResponseDTO result = instance.validateToolNumberEntered(requestDTO);

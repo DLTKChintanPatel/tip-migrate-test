@@ -720,14 +720,18 @@ public class SupplierMasterController {
     @RequestMapping(value = "/sm/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
     DmDocumentListResultDTO getDmDocumentList(@RequestBody DmDocumentRequestDTO req) {
-        DmDocumentListResultDTO response = new DmDocumentListResultDTO();
+        DmDocumentListResultDTO response = null;
         List<DmDocumentResultDTO> resultList = null;
         try {
-            resultList = supplierMasterService.getDmDocumentList(req);
-            response.setResultList(resultList);
+            if (req != null && req.validate()) {
+                response = new DmDocumentListResultDTO();
+                resultList = supplierMasterService.getDmDocumentList(req);
+                response.setResultList(resultList);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response = new DmDocumentListResultDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -736,33 +740,33 @@ public class SupplierMasterController {
     @RequestMapping(value = "/sm/downloadDMDocument", method = RequestMethod.PUT)
     //public ResponseEntity<byte[]> downloadDMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
     public ResponseEntity<byte[]> downloadDMDocument(@RequestParam DMDocumentDownloadRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
         try {
+            if (req != null && req.validate()) {
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit());
 
-            AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit());
+                byte[] contents = attachment.getAttachment();
 
-            byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                //MediaType.
+                //headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+                headers.setContentType(MediaType.MULTIPART_FORM_DATA); //lgh: need a good way to detect type based on file extension or stream
+                String filename = attachment.getFilename();
 
-            HttpHeaders headers = new HttpHeaders();
-            //MediaType.
-            //headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
-            headers.setContentType(MediaType.MULTIPART_FORM_DATA); //lgh: need a good way to detect type based on file extension or stream
-            String filename = attachment.getFilename();
-
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-
-            return response;
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
         } catch (Exception e) {
             System.out.println(" dmsm : " + req.getDmsn() + ", docRev : " + req.getDocRev() + ", fileName : " + req.getFileName() + ", businessUnit : " + req.getBusinessUnit());
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
-            return response;
         }
+        return response;
     }
 
     @RequestMapping(value = "/sm/getMaxDmRepository", method = RequestMethod.PUT)
@@ -770,10 +774,13 @@ public class SupplierMasterController {
     DMRepositoryResultDTO getMaxDmRepository(@RequestBody DMRepositoryRequestDTO req) {
         DMRepositoryResultDTO result = null;
         try {
-            result = supplierMasterService.getMaxDmRepository(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.getMaxDmRepository(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new DMRepositoryResultDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -783,10 +790,13 @@ public class SupplierMasterController {
     DMRepositoryResultDTO getDmRepository(@RequestBody DMRepositoryRequestDTO req) {
         DMRepositoryResultDTO result = null;
         try {
-            result = supplierMasterService.getDmRepository(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.getDmRepository(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new DMRepositoryResultDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -796,10 +806,13 @@ public class SupplierMasterController {
     DmDocumentResultDTO getMaxDmDocument(@RequestBody DmDocumentRequestDTO req) {
         DmDocumentResultDTO result = null;
         try {
-            result = supplierMasterService.getMaxDmDocument(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.getMaxDmDocument(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new DmDocumentResultDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -809,11 +822,13 @@ public class SupplierMasterController {
     DmDocumentResultDTO getDmDocument(@RequestBody DmDocumentRequestDTO req) {
         DmDocumentResultDTO result = null;
         try {
-            result = supplierMasterService.getDmDocument(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.getDmDocument(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             result = new DmDocumentResultDTO();
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result.setMessage(e.getMessage());
             result.setSuccess(Boolean.FALSE);
         }
         return result;
@@ -824,10 +839,13 @@ public class SupplierMasterController {
     DmDocumentResultDTO isDmsnUnique(@RequestBody DmDocumentRequestDTO req) {
         DmDocumentResultDTO result = null;
         try {
-            result = supplierMasterService.isDmsnUnique(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.isDmsnUnique(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new DmDocumentResultDTO();
+            result.setMessage(e.getMessage());
             result.setSuccess(Boolean.FALSE);
         }
         return result;
@@ -838,10 +856,13 @@ public class SupplierMasterController {
     DMRepositoryResultDTO addDmDocument(@RequestBody DmDocumentSaveRequestDTO req) {
         DMRepositoryResultDTO result = null;
         try {
-            result = supplierMasterService.addDmDocument(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.addDmDocument(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new DMRepositoryResultDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -851,10 +872,13 @@ public class SupplierMasterController {
     ZNextIdResultDTO getZNextId(@RequestBody ZNextIdRequestDTO req) {
         ZNextIdResultDTO result = null;
         try {
-            result = supplierMasterService.getZNextId(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.getZNextId(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new ZNextIdResultDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -864,12 +888,13 @@ public class SupplierMasterController {
     UserSavedQueryResponseDTO saveUserSavedQuery(@RequestBody UserSavedQueryDTO req) {
         UserSavedQueryResponseDTO response = null;
         try {
-            response = supplierMasterService.createOrUpdateUserSavedQuery(req);
+            if (req != null && req.validate()) {
+                response = supplierMasterService.createOrUpdateUserSavedQuery(req);
+            }
         } catch (Exception e) {
             response = new UserSavedQueryResponseDTO();
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -877,16 +902,18 @@ public class SupplierMasterController {
     @RequestMapping(value = "/sm/getUserSavedQueries", method = RequestMethod.PUT)
     public @ResponseBody
     UserSavedQueriesResponseDTO getUserSavedQueries(@RequestBody UserSavedQueriesRequestDTO req) {
-        UserSavedQueriesResponseDTO response = new UserSavedQueriesResponseDTO();
+        UserSavedQueriesResponseDTO response = null;
 
         try {
-            List<UserSavedQueryDTO> savedQueries = supplierMasterService.getUserSavedQueries(req.getLoginId());
-            response.setSavedQueries(savedQueries);
+            if (req != null && req.validate()) {
+                response = new UserSavedQueriesResponseDTO();
+                List<UserSavedQueryDTO> savedQueries = supplierMasterService.getUserSavedQueries(req.getLoginId());
+                response.setSavedQueries(savedQueries);
+            }
         } catch (Exception e) {
             response = new UserSavedQueriesResponseDTO();
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -894,12 +921,15 @@ public class SupplierMasterController {
     @RequestMapping(value = "/sm/deleteUserSavedQuery", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO deleteUserSavedQuery(@RequestBody UserSavedQueryDTO req) {
-        BaseDTO result = new BaseDTO();
+        BaseDTO result = null;
         try {
-            supplierMasterService.deleteUserSavedQuery(req);
+            if (req != null && req.validate()) {
+                supplierMasterService.deleteUserSavedQuery(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new BaseDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -909,10 +939,13 @@ public class SupplierMasterController {
     DMRepositoryResultDTO addGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req) {
         DMRepositoryResultDTO result = null;
         try {
-            result = supplierMasterService.addGDmVendorRel(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.addGDmVendorRel(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new DMRepositoryResultDTO();
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -920,13 +953,17 @@ public class SupplierMasterController {
     @RequestMapping(value = "/sm/deleteGDmVendorRel", method = RequestMethod.PUT)
     public @ResponseBody
     GDmVendorRelResultDTO deleteGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req) {
-        GDmVendorRelResultDTO result = new GDmVendorRelResultDTO();
+        GDmVendorRelResultDTO result = null;
         try {
-            boolean success = supplierMasterService.deleteGDmVendorRel(req);
-            result.setSuccess(success);
+            if (req != null && req.validate()) {
+                boolean success = supplierMasterService.deleteGDmVendorRel(req);
+                result = new GDmVendorRelResultDTO();
+                result.setSuccess(success);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result = new GDmVendorRelResultDTO();
+            result.setMessage(e.getMessage());
             result.setSuccess(Boolean.FALSE);
         }
         return result;
@@ -937,11 +974,13 @@ public class SupplierMasterController {
     GVendorResultDTO getGVendor(@RequestBody GVendorRequestDTO req) {
         GVendorResultDTO result = null;
         try {
-            result = supplierMasterService.getGVendor(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.getGVendor(req);
+            }
         } catch (Exception e) {
             result = new GVendorResultDTO();
             logger.error(e.getMessage(), e);
-            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result.setMessage(e.getMessage());
         }
         return result;
     }
@@ -951,11 +990,13 @@ public class SupplierMasterController {
     ResultAndMessage validatePartAndMfgPart(@RequestBody PartValidateRequestDTO req) {
         ResultAndMessage response = null;
         try {
-            response = validationService.validatePartAndMfgPart(req.getPartNumber(), req.getMfgPartNumber(), req.getBusinessUnit());
+            if (req != null && req.validate()) {
+                response = validationService.validatePartAndMfgPart(req.getPartNumber(), req.getMfgPartNumber(), req.getBusinessUnit());
+            }
         } catch (Exception e) {
             response = new ResultAndMessage();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
