@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
@@ -31,7 +32,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.isNcViewOnly = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
-
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         if (!this.directLoad) {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncRecord = this.ncIdentificationData.ncRecord;
@@ -677,28 +678,33 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         angular.element('#warningMess').modal('show');
                     }
                     else {
-                        let reqParams = {
-                            ncnumber: data.ncRecord.ncnumber,
-                            loginId: this.userData.loginId,
-                            businessUnit: this.userData.businessUnit,
-                            ncsn: data.ncRecord.ncsn,
-                            siteCode: data.ncRecord.siteCode,
-                            supplierNumber: data.ncRecord.ncSupplier,
-                            securityGroups: this.userData.securityGroups
+                        if(data.isCreateApprovalGroup){
+                            this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal(this,"NC_APPROVALS");
+                        }else{
+                            let reqParams = {
+                                ncnumber: data.ncRecord.ncnumber,
+                                loginId: this.userData.loginId,
+                                businessUnit: this.userData.businessUnit,
+                                ncsn: data.ncRecord.ncsn,
+                                siteCode: data.ncRecord.siteCode,
+                                supplierNumber: data.ncRecord.ncSupplier,
+                                securityGroups: this.userData.securityGroups
+                            }
+                            this.ncCaCoService.getNcRecord(reqParams).
+                                then(ncData => {
+                                    if (ncData.message) {
+    
+                                    } else {
+                                        this.domain.setNcData(ncData);
+                                        this.ncRecord = ncData.ncRecord;
+                                        super.setHeaderInfo(this.ncRecord, this.parentScope);
+                                        // this.eraseRedBorders();
+                                        // Based on NC status change the state
+                                        this.changeState();
+                                    }
+                                })
                         }
-                        this.ncCaCoService.getNcRecord(reqParams).
-                            then(ncData => {
-                                if (ncData.message) {
-
-                                } else {
-                                    this.domain.setNcData(ncData);
-                                    this.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo(this.ncRecord, this.parentScope);
-                                    // this.eraseRedBorders();
-                                    // Based on NC status change the state
-                                    this.changeState();
-                                }
-                            })
                     }
                 });
         }
@@ -1009,7 +1015,47 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             return doLogout;
         }
+
+    /**Used when WD status is disabled and while processing from WCA to WA */
+    createNCApprovalGroup(newWhoResp){
+        if(newWhoResp){
+            let params = {
+
+                    ncsn: this.ncRecord.ncsn,
+                    ncType: this.ncType.typeCode,
+                    enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+                    locateCode: this.ncRecord.ncLocation,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                    groupId: newWhoResp,
+                    isInternalUser: this.internalUser,
+                    isCreateApprovalGroup: true,
+
+            }
+            this.createApproval(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        angular.element('#findAssigneeModel').modal('hide');
+                        this.ncRecord = data.ncRecord;
+                        this.ncIdentificationData.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncRecord, this.parentScope);
+                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    }
+            });
+        }
     }
+
+    createApproval(params){
+        return this.dataService.processToNextNcStatus(params).then(result => result.data);
+    }
+}
 
 
 

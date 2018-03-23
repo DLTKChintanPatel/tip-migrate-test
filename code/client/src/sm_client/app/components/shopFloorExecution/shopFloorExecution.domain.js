@@ -74,6 +74,7 @@ class ShopFloorExecutionDomain {
     }
 
     setQueryType(qt) {
+        $log.info("setQueryType(): from " + this.current.queryType + " to " + qt);
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }
@@ -120,6 +121,14 @@ class ShopFloorExecutionDomain {
 
     getSfeOperationNotesData(){
         return this.sfeOperationNotesData;
+    }
+
+    setCurrentOperationInfo(data){
+        this.currentOperationInfo = data;
+    }
+
+    getCurrentOperationInfo(){
+        return this.currentOperationInfo;
     }
 
     static factory () {
