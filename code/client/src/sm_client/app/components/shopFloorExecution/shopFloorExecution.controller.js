@@ -1294,8 +1294,20 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-
-
+    completions(){
+        let params = {
+            workOrder: this.domain.currentOperationInfo.workOrder,
+            businessUnit: this.userData.businessUnit,
+            operation: this.domain.currentOperationInfo.operationCode,
+            stepOrder: this.domain.currentOperationInfo.stepOrder,
+            subStepOrder: this.domain.currentOperationInfo.stepOrderSub,
+            controlMfg: this.domain.currentOperationInfo.opControlManufacturing
+        }
+        this.dataService.getGSerialAssignRecords(params).then(result =>{
+            
+        });
+    
+    }
 
 }
 

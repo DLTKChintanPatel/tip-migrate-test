@@ -2371,7 +2371,7 @@ class DataService {
         return this.doPut('sf/getClockedTime',params);
     }
 
-    getGSerialAssignRecords(){
+    getGSerialAssignRecords(params){
         return this.doPut('getGSerialAssignRecords',params);
     }
 
