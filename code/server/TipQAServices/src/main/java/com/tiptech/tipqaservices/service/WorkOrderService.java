@@ -89,8 +89,10 @@ public class WorkOrderService {
         if(gSerialAssignList.isEmpty()){
             serializedWorkOrder = false;
         }
+        List<String> gSerialUnassigned = gSerialAssignDAO.getGSerailUnassigned(request.getWorkOrder(), request.getBusinessUnit(),request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
         response.setSerializedWorkOrder(serializedWorkOrder);
         response.setgSerialAssignList(gSerialAssignList);
+        response.setgSerialUnassigned(gSerialUnassigned);
         return response;
         
     }

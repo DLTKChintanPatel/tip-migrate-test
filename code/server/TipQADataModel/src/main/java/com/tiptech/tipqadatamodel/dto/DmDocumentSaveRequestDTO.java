@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Blob;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -149,5 +150,18 @@ public class DmDocumentSaveRequestDTO {
         this.deptNumber = deptNumber;
     }
      
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null || isNull(this.getDmsn()) || this.getDmsn() == 0) {
+            String message = "DM Document Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSite Code : " + getSiteCode()
+                    + ":\nSupplier : " + getSupplier()
+                    + ":\nDMSN : " + getDmsn();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }
