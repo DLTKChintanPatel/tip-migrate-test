@@ -1231,6 +1231,9 @@ public class CorrectiveActionService {
                 }
                 correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
+                if(StringHelper.isNullorEmpty(caTypeObj.getWcaAssignmnt())){
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true); 
+                }
                 break;
             case "WA":
                 BaseDTO baseObj = new BaseDTO();
@@ -1249,9 +1252,9 @@ public class CorrectiveActionService {
                     for(int i=0; i<approvalGroups.size(); i++){
                         //Reassign to fist approval group in list
                         if(i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())){
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId());
+                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId(), true);
                         }else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())){
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
                         }else if("T".equals(caTypeObj.getActivateParallelEmails())){
                             //Send parallel emails to all approval rows id enabled 
                             List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1283,17 +1286,19 @@ public class CorrectiveActionService {
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
                         caAppr.setAsmntOrder(new Long(0));
                         correctiveActionDAO.saveCaAppr(caAppr);
-                        
+                        String assignedTo = null;
                         if("T".equals(caTypeObj.getAutoAssignAuthorWa())){
-                            reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                            assignedTo = correctObj.getCaInspector();
                         }else{
                             //If auto assign is off, reassign to selected login id, else assign to author
                             if(req.getIsCreateApprovalGroup()){
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getGroupId());
+                                assignedTo = req.getGroupId();
                             }else{
-                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                                //Most likely ths will not happen. Assigning CA to author for edge cases rather than setting null
+                                assignedTo = correctObj.getCaInspector();
                             }
                         }
+                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
                     }
                 }else{
                     response.setMessage(baseObj.getMessage());
@@ -1310,15 +1315,16 @@ public class CorrectiveActionService {
                     Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
                     correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
                 }
+                String assignedTo = null;
                 if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                    assignedTo = correctObj.getCaInspector();
+                }else if(StringHelper.isNullorEmpty(caTypeObj.getFlwAssignmnt())){
+                    assignedTo = caTypeObj.getFlwAssignmnt();
                 }else{
-                    Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
-                    if(escNotifyWFL != null){
-                        Date dateToday = dateUtils.getCurrentDBDate();
-                        correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, req.getBusinessUnit()));
-                    }
+                    //keep assigned to same user, just update the escalation dates
+                    assignedTo = correctObj.getCaWhoResp();
                 }
+                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
                 
                 break;
             case "WCL":
@@ -1340,6 +1346,11 @@ public class CorrectiveActionService {
                     response.setCalineCls(calineCls);
                 }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
+                if("T".equals(caTypeObj.getAutoAssignAuthorWcl())){
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getAutoAssignAuthorWcl(), true); 
+                }else if(StringHelper.isNullorEmpty(caTypeObj.getWaitClsAssignmnt())){
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true); 
+                }
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "CLS":
@@ -1408,7 +1419,7 @@ public class CorrectiveActionService {
     CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
         for(CaAppr apprList : approvalGroups){
             if(apprList.getDatetimeAppr() == null){
-                reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp());
+                reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp(), false);
                 break;
             }
         }
@@ -1422,10 +1433,10 @@ public class CorrectiveActionService {
         if( req.getNewCaWhoResp() == null || req.getNewCaWhoResp().length() == 0 ) {
             GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
             SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), req.getBusinessUnit());
-            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srSetup.getDefaultInternalContact1());
+            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srSetup.getDefaultInternalContact1(), false);
         }
         else{
-            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, req.getNewCaWhoResp());
+            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, req.getNewCaWhoResp(), false);
         }
         
         updateCa(caRecord, req.getReassignComntText());
@@ -1471,20 +1482,21 @@ public class CorrectiveActionService {
         return fetched;
     }
     
-    private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo) throws SQLException, Exception{
+    private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo, boolean isProcessing) throws SQLException, Exception{
         
         correctObj.setCaWhoResp(assignedTo);
         correctObj.setLastEscLoginid("");
         
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
-        if("T".equals(caTypeObj.getResetEscIfReassign())){
+        EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
+        if("T".equals(caTypeObj.getResetEscIfReassign()) || isProcessing){
+            //List all state in which escalation is required when processing or reassignment
             if("NEW".equals(correctObj.getCaStatus())){
                 Integer escNotifyNEW = caTypeObj.getEscNotifyNew();
                 if(escNotifyNEW != null){
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyNEW, businessUnit));
                 }
-                createEmail(userInfo.getLoginId(), correctObj, businessUnit); //ASSIGN
             }
             if("WA".equals(correctObj.getCaStatus())){           
                 Integer escNotifyWa = caTypeObj.getEscNotifyWa();
@@ -1492,28 +1504,13 @@ public class CorrectiveActionService {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWa, businessUnit));
                 }               
-                
-                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, assignedTo);
-                if (loginIdsToNotify != null) {
-                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
-                    while(loginIdsToNotifyIter.hasNext()) {
-                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
-                    }
-                }
+                emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
             }
             if("WFL".equals(correctObj.getCaStatus())){
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
                 if(escNotifyWFL != null){
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWFL, businessUnit));
-                }
-                //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
-                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.ASSIGN, buList, assignedTo);
-                if (loginIdsToNotify != null) {
-                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
-                    while(loginIdsToNotifyIter.hasNext()) {
-                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
-                    }
                 }
             }
             if("WCL".equals(correctObj.getCaStatus())){
@@ -1522,17 +1519,15 @@ public class CorrectiveActionService {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWCL, businessUnit));
                 }
-                //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
-                Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.ASSIGN, buList, assignedTo);
-                if (loginIdsToNotify != null) {
-                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
-                    while(loginIdsToNotifyIter.hasNext()) {
-                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
-                    }
-                }
             }
         }
-        
+        Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, emailType, buList, assignedTo);
+        if (loginIdsToNotify != null) {
+            Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+            while(loginIdsToNotifyIter.hasNext()) {
+                createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
+            }
+        }
     }
     
     private void createEmail(String loginId, Correct correctObj, String businessUnit) throws Exception{
