@@ -64,6 +64,7 @@ public class SiteDetailsResultDTO {
      private String defaultInternalContact1;
      private String defaultInternalContact2;
      private boolean isOnlySiteCode;
+     private boolean listHasAddress;
      
      
     public SiteDetailsResultDTO() {
@@ -520,6 +521,14 @@ public class SiteDetailsResultDTO {
 
     public void setIsOnlySiteCode(boolean isOnlySiteCode) {
         this.isOnlySiteCode = isOnlySiteCode;
+    }
+
+    public boolean isListHasAddress() {
+        return listHasAddress;
+    }
+
+    public void setListHasAddress(boolean listHasAddress) {
+        this.listHasAddress = listHasAddress;
     }
     
 }
