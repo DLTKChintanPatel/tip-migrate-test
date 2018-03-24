@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
@@ -60,6 +62,7 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -82,6 +85,9 @@ public class UserService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     @Autowired
     private GSetupDAO gSetupDAO;
@@ -181,6 +187,17 @@ public class UserService {
             }
         }
         
+        GSetup gSetup = gSetupDAO.getGSetup();
+        if ( gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0 ) {
+            Date dateNeeded = dateUtils.addDay( acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays() );
+            Date today = dateUtils.getCurrentDBDate();
+            if ( dateNeeded.before( today ) ) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Expired login id");
+                return userLoginResponseDTO;
+            }
+        }
+        
         if (StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();    
         }
@@ -193,7 +210,7 @@ public class UserService {
             return userLoginResponseDTO;
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup();
+        
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
         Set<String> supplierList = new HashSet<>();
@@ -279,6 +296,7 @@ public class UserService {
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
         userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
+        userLoginResponseDTO.setChgPwNextLogin( acIds.getChgPwNextLogin() );
         long currentSession = getAndIncrementSession();
         userLoginResponseDTO.setLoginSessionID(currentSession);
         String client = userLoginRequestDTO.getRemoteHost();
@@ -460,7 +478,7 @@ public class UserService {
         }).collect(Collectors.toList());
         // setAllQueriesJSON(allQueriesJSON);
         
-        userLoginResponseDTO.setsQMDashboardQueries(response);
+        userLoginResponseDTO.setSQMDashboardQueries(response);
                 
         return userLoginResponseDTO;
     }
@@ -797,11 +815,24 @@ public class UserService {
                     strPwErrorMessage = "PASSWORD_SAME_AS_ALIAS";
                 }
             }
+            if (strPwErrorMessage == null && gSetup.getPasswdMinAge() > 0 ) {
+                Date dateNeeded = dateUtils.addDay( acIds.getPasswordChgDate(), gSetup.getPasswdMinAge() );
+                try {
+                    Date today = dateUtils.getCurrentDBDate();
+                    if ( dateNeeded.after( today ) ) {
+                        strPwErrorMessage = "PASSWORD_MINIMUM_TIME";
+                    }
+                } catch ( SQLException e ) {
+                    strPwErrorMessage = "PASSWORD_DATABASE_FAILURE";
+                }
+            }
 
             if (strPwErrorMessage == null && gSetup.getPasswdNumToRemember() > 0) {
-                final List<Object> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
-                for (Object temp : oldPwdList) {
-                    if (temp.equals(hashedPassword)) {
+                final List<AcIdsPwAndSaltDTO> oldPwdList = userDAO.getOldPasswords(loginId, gSetup.getPasswdNumToRemember());
+                for (AcIdsPwAndSaltDTO old : oldPwdList) {
+                    // hash the new password with the old salt, compare to old hashedpw
+                    String newPwOldSaltHash = getHash(old.getPasswdSalt(), newpassword);
+                    if (newPwOldSaltHash.equals(old.getPasswd())) {
                         strPwErrorMessage = "PASSWORD_ONE_OF_THE_OLD_PASSWORD";
                         break;
                     }
@@ -839,14 +870,14 @@ public class UserService {
             }
         }
         if (strPwErrorMessage == null) {
-                final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt);
-                if (result) {
-                    userChangePasswordResponseDTO.setIsSuccess(true);
-                    userChangePasswordResponseDTO.setMessage("SUCCESS");
-                }
-            } else {
-                userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
+            final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt);
+            if (result) {
+                userChangePasswordResponseDTO.setIsSuccess(true);
+                userChangePasswordResponseDTO.setMessage("SUCCESS");
             }
+        } else {
+            userChangePasswordResponseDTO.setMessage(strPwErrorMessage);
+        }
         return userChangePasswordResponseDTO;
 
     }

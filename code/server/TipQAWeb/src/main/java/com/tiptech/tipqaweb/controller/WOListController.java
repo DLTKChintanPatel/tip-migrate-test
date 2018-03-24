@@ -34,12 +34,13 @@ public class WOListController {
     public SFSWorkListQueryResponseDTO worklistquery(@RequestBody SFSWorkListQueryRequestDTO request) {
         SFSWorkListQueryResponseDTO response  = null;
         try {
+            if (request != null) {
             response = woListService.getWoList(request);
-            
+            }
         } catch (Exception e) {   
             logger.error(e.getMessage(), e);
             response = new SFSWorkListQueryResponseDTO();
-            response.setMessage("Error Encountered : \n" + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         

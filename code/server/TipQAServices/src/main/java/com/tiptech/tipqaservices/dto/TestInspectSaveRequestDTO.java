@@ -5,7 +5,7 @@ import com.tiptech.tipqadatamodel.dto.SnDefectPopupDTO;
 import java.math.BigDecimal;
 import java.util.List;
 
-public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
+public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
 
     private String loginId;
     private Long ncsn;
@@ -24,7 +24,7 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     private Long failureParent;
     private String snPopupType;
     private Long customPopupRevision;
-    
+
     public String getLoginId() {
         return loginId;
     }
@@ -151,7 +151,7 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
 
     public void setCustomPopupRevision(Long customPopupRevision) {
         this.customPopupRevision = customPopupRevision;
-    } 
+    }
 
     public String getItemMasterPartRev() {
         return itemMasterPartRev;
@@ -160,5 +160,16 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO{
     public void setItemMasterPartRev(String itemMasterPartRev) {
         this.itemMasterPartRev = itemMasterPartRev;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Test Inspection Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

@@ -75,6 +75,7 @@ public class SFEWorkOrderDTO {
     private Long workOrderNoteMtsn;
     private Long templateRoutingSeqIdUsed;
     private Long woPriority;
+    private String rStatus;
 
     public SFEWorkOrderDTO () {
     }
@@ -455,4 +456,12 @@ public class SFEWorkOrderDTO {
         this.woPriority = woPriority;
     }
 
+    public String getRStatus() {
+        return this.rStatus;
+    }
+
+    public void setRStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+    
 }

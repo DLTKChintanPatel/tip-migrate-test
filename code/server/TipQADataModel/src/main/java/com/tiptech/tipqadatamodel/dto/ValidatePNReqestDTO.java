@@ -20,5 +20,17 @@ public class ValidatePNReqestDTO extends BaseRequestDTO {
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getPartNumber() == null) {
+            String message = "Validate PN request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nPart Number : " + getPartNumber();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

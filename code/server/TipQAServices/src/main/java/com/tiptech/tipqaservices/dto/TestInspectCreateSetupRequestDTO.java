@@ -102,4 +102,18 @@ public class TestInspectCreateSetupRequestDTO extends BaseDTO{
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }    
+    
+    @Override
+		public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getWorkOrder() == null || this.getOperationCode() == null) {
+            String message = "Test Inspect Create Setup request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nWork Order : " + getWorkOrder()
+                    + ":\nOperation Code : " + getOperationCode();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 }

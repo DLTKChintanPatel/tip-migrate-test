@@ -115,16 +115,16 @@ public class WorkOrderController {
      }
      
     @RequestMapping(value = "/getGSerialAssignRecords", method = RequestMethod.PUT)
-     public GetGSerialAssignRecordsResponseDTO getWorkOrderOperationsList(@RequestBody GetGSerialAssignRecordsRequestDTO request){
-         GetGSerialAssignRecordsResponseDTO response = null;
-         try{
-             response = workOrderService.getGSerialAssignRecords(request);
-         }catch(Throwable th){
-             response = new GetGSerialAssignRecordsResponseDTO();
-             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             logger.error(th.getMessage(), th);
-             response.setMessage("Exception Occured: " + th.getMessage()); 
-         }
-         return response;
-     }
+    public GetGSerialAssignRecordsResponseDTO getWorkOrderOperationsList(@RequestBody GetGSerialAssignRecordsRequestDTO request){
+        GetGSerialAssignRecordsResponseDTO response = null;
+        try{
+            response = workOrderService.getGSerialAssignRecords(request);
+        }catch(Throwable th){
+            response = new GetGSerialAssignRecordsResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            response.setMessage("Exception Occured: " + th.getMessage()); 
+        }
+        return response;
+    }
 }

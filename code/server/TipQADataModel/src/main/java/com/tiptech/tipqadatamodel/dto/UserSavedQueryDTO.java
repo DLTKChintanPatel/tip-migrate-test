@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 public class UserSavedQueryDTO {
+
     private String loginId;
     private String queryName;
     private String queryDetails;
@@ -45,5 +46,16 @@ public class UserSavedQueryDTO {
     public void setQueryDetails(String queryDetails) {
         this.queryDetails = queryDetails;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getLoginId() == null || this.getQueryName() == null) {
+            String message = "User Saved Query request expects a value for the following : \nReceived the values :\nLogin ID : " + getLoginId()
+                    + ":\nQuery Name : " + getQueryName();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

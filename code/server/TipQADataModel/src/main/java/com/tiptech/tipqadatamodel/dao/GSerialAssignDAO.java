@@ -154,4 +154,34 @@ public class GSerialAssignDAO {
         return records;
     }
     
+    public List<String> getGSerailUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT SERIALNUM " +
+                    " FROM G_SERIAL_ASSIGN " +
+                    " WHERE     (WORK_ORDER = :workOrder) " +
+                    " AND (BUSINESS_UNIT = :businessUnit) " +
+                    " AND SERIALNUM NOT IN " +
+                    " (SELECT SERIALNUM " +
+                    " FROM SN_TRANS_HIST " +
+                    " WHERE     (SN_TRANS_HIST.OPERATION = :operation) " +
+                    " AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder) " +
+                    " AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder) " +
+                    " AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) " +
+                    " AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) " +
+                    " AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg)) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operation", operation);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("subStepOrder", subStepOrder);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("controlMfg", controlMfg);
+        List<String> queryResult = query.list();
+        return queryResult;               
+    }
+    
 }

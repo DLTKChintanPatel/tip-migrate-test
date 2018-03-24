@@ -16,6 +16,15 @@ import java.util.List;
 public class GetGSerialAssignRecordsResponseDTO extends BaseDTO{
     private List<GSerialAssign> gSerialAssignList;
     private boolean serializedWorkOrder;
+    private List<String> gSerialUnassigned;
+
+    public List<String> getgSerialUnassigned() {
+        return gSerialUnassigned;
+    }
+
+    public void setgSerialUnassigned(List<String> gSerialUnassigned) {
+        this.gSerialUnassigned = gSerialUnassigned;
+    }
 
     public List<GSerialAssign> getgSerialAssignList() {
         return gSerialAssignList;
@@ -32,6 +41,7 @@ public class GetGSerialAssignRecordsResponseDTO extends BaseDTO{
     public void setSerializedWorkOrder(boolean serializedWorkOrder) {
         this.serializedWorkOrder = serializedWorkOrder;
     }
+    
     
     
     

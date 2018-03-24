@@ -54,170 +54,217 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "SupplierManagementController")
 public class SupplierManagementController {
+
     final static Logger logger = LogManager.getLogger(SupplierManagementController.class);
 
     @Autowired
     PurchasingDetailService purchasingDetailService;
-    
+
     @Autowired
     BidCalculatorService bidCalculatorService;
-    
+
     @Autowired
     ItemMasterService itemMasterService;
-    
+
     @Autowired
     AttachmentsService attachmentService;
-    
+
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailList", method = RequestMethod.PUT)
-    public @ResponseBody List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req){
+    public @ResponseBody
+    List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req) {
+        List<PurchasingDetailListResponseDTO> response = null;
         try {
-            return purchasingDetailService.getPurchasingDetailList(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPurchasingDetailList(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<PurchasingDetailListResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new PurchasingDetailListResponseDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.get(0).setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetail", method = RequestMethod.PUT)
-    public @ResponseBody PurchasingDetailResponseDTO getPurchasingDetail(@RequestBody PurchasingDetailRequestDTO req){
+    public @ResponseBody
+    PurchasingDetailResponseDTO getPurchasingDetail(@RequestBody PurchasingDetailRequestDTO req) {
+        PurchasingDetailResponseDTO response = null;
         try {
-            return purchasingDetailService.getPurchasingDetail(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPurchasingDetail(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new PurchasingDetailResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailClauseCodeList", method = RequestMethod.PUT)
-    public @ResponseBody List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClause(@RequestBody PurchasingDetailClauseListRequestDTO req){
+    public @ResponseBody
+    List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClause(@RequestBody PurchasingDetailClauseListRequestDTO req) {
+        List<PurchasingDetailClauseListResponseDTO> response = null;
         try {
-            return purchasingDetailService.getPurchasingDetailClauseCodeList(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getPurchasingDetailClauseCodeList(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<PurchasingDetailClauseListResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new PurchasingDetailClauseListResponseDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.get(0).setMessage(e.getMessage());
         }
+        return response;
     }
+
     @RequestMapping(value = "/SupplierManagement/createPurchasingDetailClause", method = RequestMethod.PUT)
-    public @ResponseBody PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(@RequestBody PurchasingDetailClauseCreateRequestDTO req){
+    public @ResponseBody
+    PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(@RequestBody PurchasingDetailClauseCreateRequestDTO req) {
+        PurchasingDetailClauseCreateResponseDTO response = null;
         try {
-            return purchasingDetailService.createPurchasingDetailClause(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.createPurchasingDetailClause(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            PurchasingDetailClauseCreateResponseDTO response = new PurchasingDetailClauseCreateResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new PurchasingDetailClauseCreateResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/deletePurchasingDetailClause", method = RequestMethod.PUT)
-    public @ResponseBody PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(@RequestBody PurchasingDetailClauseDeleteRequestDTO req){
+    public @ResponseBody
+    PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(@RequestBody PurchasingDetailClauseDeleteRequestDTO req) {
+        PurchasingDetailClauseDeleteResponseDTO response = null;
         try {
-            return purchasingDetailService.deletePurchasingDetailClause(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.deletePurchasingDetailClause(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            PurchasingDetailClauseDeleteResponseDTO response = new PurchasingDetailClauseDeleteResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            
-            return response;
+            response = new PurchasingDetailClauseDeleteResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/SupplierManagement/getSupplierData", method = RequestMethod.PUT)
-    public @ResponseBody BidCalculatorResponseDTO getSupplierData(@RequestBody BidCalculatorRequestDTO req){
+    public @ResponseBody
+    BidCalculatorResponseDTO getSupplierData(@RequestBody BidCalculatorRequestDTO req) {
+        BidCalculatorResponseDTO response = null;
         try {
-            return bidCalculatorService.getSupplierData(req);
+            if (req != null && req.validate()) {
+                return bidCalculatorService.getSupplierData(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            BidCalculatorResponseDTO response = new BidCalculatorResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new BidCalculatorResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/getPartInfo", method = RequestMethod.PUT)
-    public @ResponseBody GItemMasterPartInfoResponseDTO getPartInfo(@RequestBody GItemMasterPartInfoRequestDTO req){
+    public @ResponseBody
+    GItemMasterPartInfoResponseDTO getPartInfo(@RequestBody GItemMasterPartInfoRequestDTO req) {
+        GItemMasterPartInfoResponseDTO response = null;
         try {
-            return itemMasterService.getPartInfo(req);
+            if (req != null && req.validate()) {
+                return itemMasterService.getPartInfo(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            GItemMasterPartInfoResponseDTO response = new GItemMasterPartInfoResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new GItemMasterPartInfoResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/purchasingDetailUpdate", method = RequestMethod.PUT)
-    public @ResponseBody PurchasingDetailUpdateResponseDTO purchasingDetailUpdate(@RequestBody PurchasingDetailUpdateRequestDTO req){
+    public @ResponseBody
+    PurchasingDetailUpdateResponseDTO purchasingDetailUpdate(@RequestBody PurchasingDetailUpdateRequestDTO req) {
+        PurchasingDetailUpdateResponseDTO response = null;
         try {
-            return purchasingDetailService.processPurchasingDetailUpdate(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.processPurchasingDetailUpdate(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            PurchasingDetailUpdateResponseDTO response = new PurchasingDetailUpdateResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new PurchasingDetailUpdateResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
+
     @RequestMapping(value = "/SupplierManagement/purchasingDetailMassUpdate", method = RequestMethod.PUT)
-    public @ResponseBody PurchasingDetailMassUpdateResponseDTO purchasingDetailMassUpdate(@RequestBody PurchasingDetailMassUpdateRequestDTO req){
+    public @ResponseBody
+    PurchasingDetailMassUpdateResponseDTO purchasingDetailMassUpdate(@RequestBody PurchasingDetailMassUpdateRequestDTO req) {
+        PurchasingDetailMassUpdateResponseDTO response = null;
         try {
-            return purchasingDetailService.processPurchasingDetailMassUpdate(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.processPurchasingDetailMassUpdate(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            PurchasingDetailMassUpdateResponseDTO response = new PurchasingDetailMassUpdateResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new PurchasingDetailMassUpdateResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/getRouteCodeList", method = RequestMethod.PUT)
-    public @ResponseBody List<GRouteCodeResponseDTO> getRouteCodeList(@RequestBody BaseRequestDTO req){
+    public @ResponseBody
+    List<GRouteCodeResponseDTO> getRouteCodeList(@RequestBody BaseRequestDTO req) {
+        List<GRouteCodeResponseDTO> response = null;
         try {
-            return purchasingDetailService.getRouteCodeList(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getRouteCodeList(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<GRouteCodeResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new GRouteCodeResponseDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.get(0).setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/SupplierManagement/getRatingHistoryList", method = RequestMethod.PUT)
-    public @ResponseBody List<GRouteCodeResponseDTO> getRatingHistoryList(@RequestBody BaseRequestDTO req){
+    public @ResponseBody
+    List<GRouteCodeResponseDTO> getRatingHistoryList(@RequestBody BaseRequestDTO req) {
+        List<GRouteCodeResponseDTO> response = null;
         try {
-            return purchasingDetailService.getRouteCodeList(req);
+            if (req != null && req.validate()) {
+                return purchasingDetailService.getRouteCodeList(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<GRouteCodeResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new GRouteCodeResponseDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception.");
-            return response;
+            response.get(0).setMessage(e.getMessage());
+
         }
-    }      
-    
-    @RequestMapping(value = "/sqm/downloadUserGuide", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+        return response;
+    }
+
+    @RequestMapping(value = "/sqm/downloadUserGuide", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport() {
         try {
 
             ReportResponseDTO attachment = attachmentService.getUserGuide();
-            
+
             byte[] contents = attachment.getAttachment();
-            
+
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
+
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

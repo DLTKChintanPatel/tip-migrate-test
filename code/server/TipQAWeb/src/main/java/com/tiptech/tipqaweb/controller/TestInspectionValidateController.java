@@ -13,22 +13,25 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@RestController(value = "TestInspectionValidateController")
 public class TestInspectionValidateController {
 
     final static Logger logger = LogManager.getLogger(TestInspectionValidateController.class);
-    
+
     @Autowired
     TestInspectValidateService testInspectValidateService;
-    
+
     @RequestMapping(value = "testInspectValidate/validateTestInspect", method = RequestMethod.PUT)
-    public TestInspectValidationResponseDTO testInspectList(@RequestBody TestInspectValidationRequestDTO request){
-        TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
+    public TestInspectValidationResponseDTO testInspectList(@RequestBody TestInspectValidationRequestDTO request) {
+        TestInspectValidationResponseDTO response = null;
         try {
-            response = testInspectValidateService.validateTestInspect(request);
+            if (request != null && request.validate()) {
+                response = testInspectValidateService.validateTestInspect(request);
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new TestInspectValidationResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

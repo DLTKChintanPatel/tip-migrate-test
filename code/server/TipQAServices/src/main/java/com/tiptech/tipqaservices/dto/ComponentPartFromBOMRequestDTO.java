@@ -2,7 +2,7 @@
 package com.tiptech.tipqaservices.dto;
 
 public class ComponentPartFromBOMRequestDTO {
-    
+
     private String serialnum;
     private String partNumber;
     private String partRev;
@@ -47,5 +47,18 @@ public class ComponentPartFromBOMRequestDTO {
 
     public void setRefDesignator(String refDesignator) {
         this.refDesignator = refDesignator;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getPartNumber() == null || this.getRefDesignator() == null) {
+            String message = "Component Part From BOM request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nPart Number : " + getPartNumber()
+                    + ":\nRef Designator : " + getRefDesignator();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }
