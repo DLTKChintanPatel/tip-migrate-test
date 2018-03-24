@@ -4,7 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Anand
  */
-public class ShopRecordToolsRequestDTO {
+public class SFEToolUsageRequestDTO {
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
@@ -35,7 +35,7 @@ public class ShopRecordToolsRequestDTO {
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -59,5 +59,6 @@ public class ShopRecordToolsRequestDTO {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
+    
     
 }
