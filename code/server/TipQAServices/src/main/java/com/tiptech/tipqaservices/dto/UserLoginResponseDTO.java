@@ -1,5 +1,7 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import java.util.List;
@@ -9,6 +11,8 @@ import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
@@ -28,7 +32,10 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Boolean isSupplier;
     private String lastName;
     private String firstName;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date lastPasswordChangeDate;
+    private String chgPwNextLogin;
     private Map securityGroupMap; //deprecated
     private Map menuAccessMap;
     private Map allowDenyMap;
@@ -50,10 +57,10 @@ public class UserLoginResponseDTO extends BaseDTO {
         return SQMDashboardQueries;
     }
 
-    public void setsQMDashboardQueries(List<SQMDashboardQueryDTO> SQMDashboardQueries) {
+    public void setSQMDashboardQueries ( List<SQMDashboardQueryDTO> SQMDashboardQueries ) {
         this.SQMDashboardQueries = SQMDashboardQueries;
     }
-    
+
     public UserLoginResponseDTO() {
         isAuthenticated = false;
         overageDelayInSeconds = 0;
@@ -253,8 +260,15 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setLastPasswordChangeDate(Date lastPasswordChangeDate) {
         this.lastPasswordChangeDate = lastPasswordChangeDate;
     }
-       
 
+    public String getChgPwNextLogin () {
+        return chgPwNextLogin;
+    }
+
+    public void setChgPwNextLogin ( String chgPwNextLogin ) {
+        this.chgPwNextLogin = chgPwNextLogin;
+    }
+       
     public int getOverageDelayInSeconds() {
         return overageDelayInSeconds;
     }
