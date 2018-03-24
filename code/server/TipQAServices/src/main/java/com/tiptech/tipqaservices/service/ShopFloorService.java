@@ -748,35 +748,7 @@ public class ShopFloorService {
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         snProcDAO.saveSnTransHist(snTransHistRecord);
     }
-     
-    public ShopRecordToolsResponseDTO getShopRecordTools ( ShopRecordToolsRequestDTO req ) throws Exception {
-        
-        List<String> buList = new ArrayList<>();
-        buList.add( userInfo.getBusinessUnit() );
-        if ( userInfo.getMasterBusinessUnit() != null ) {
-            buList.add( userInfo.getMasterBusinessUnit() );
-        }
-        //getsnsn from snTransHist
-        List<SnTransForToolsDTO> snTransHistList = shopFloorDAO.getSnTransforTools(buList , req);
-        ShopRecordToolsResponseDTO response = new ShopRecordToolsResponseDTO();
-        List<SFEToolUsageDTO> sfetoolUsage = new ArrayList<>();
-        for(SnTransForToolsDTO snTrans: snTransHistList){
-            SFEToolUsageRequestDTO toolUsage = new SFEToolUsageRequestDTO();
-            toolUsage.setSnsn(snTrans.getSnsn());
-            toolUsage.setBusinessUnit(req.getBusinessUnit());
-            
-            //get Tools and Description from gtMaster
-            SFEToolUsageResponseDTO toolDetail = getSFEToolUsage(toolUsage);
-            sfetoolUsage.addAll(toolDetail.getSfeToolUsage());
-            response.setSfetoolUsageDTO(sfetoolUsage);
-        }  
-       //Return unique list
-        //TODO Create method to remove duplicate from list
-        return response;
-    }
-
-
-
+    
     public SFEToolUsageResponseDTO getSFEToolUsage(SFEToolUsageRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, SFEToolUsageRequestDTO.class));
