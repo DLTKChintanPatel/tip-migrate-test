@@ -28,6 +28,10 @@ class SmAddressController extends SupplierMasterController {
         this.initUISortingOptions();
         this.loadSMAddressData();
 
+        this.updateReports = false;
+        this.originalReportsValue = false;
+
+
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
@@ -111,7 +115,7 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
-    assingViewDataSources(criticalView, adminDrawerView) {
+    assignViewDataSources(criticalView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
@@ -199,6 +203,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add1",
+                ngBlurEventName: "toggleReport",
             },
             {
                 id: "fax",
@@ -232,6 +237,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add2",
+                ngBlurEventName: "toggleReport",
             },
             {
                 id: "contact1",
@@ -265,6 +271,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add3",
+                ngBlurEventName: "toggleReport",
             },
             {
                 id: "contact1Phone",
@@ -298,6 +305,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add4",
+                ngBlurEventName: "toggleReport",
             },
             {
                 id: "contact1Email",
@@ -331,6 +339,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add5",
+                ngBlurEventName: "toggleReport",
             },
             {
                 id: "qualityContact",
@@ -364,6 +373,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add6",
+                ngBlurEventName: "toggleReport",
             },
             {
                 id: "contact2Phone",
@@ -420,10 +430,20 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "province",
             },
-            
-            
+            {
+                id: "useForReports",
+                elementType: "checkbox",
+                displayLabelID: "USE_FOR_REPORTS",
+                isVisible: true,
+                isReadOnly: (this.smRecord.useForReports == "T" || this.smRecord.isOnlySiteCode),
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "smRecord",
+                bindValue: "useForReports",
+            },            
                
         ];
+        this.viewlooker = this.criticalView;
     }
 
     loadSMAddressData() {   
@@ -449,6 +469,11 @@ class SmAddressController extends SupplierMasterController {
         if(this.validateRequiredField()){
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
+            if(this.useForReports != this.originalReportsValue){
+                smRecordParams.isReportsUpdating = "T";
+            }else{
+                smRecordParams.isReportsUpdating = "F";
+            }
             this.smAddressService.saveSmAddress(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -463,7 +488,10 @@ class SmAddressController extends SupplierMasterController {
                     } else {
                         this.formatDate();
                         this.eraseRedBorders();
-                        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+                        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+                        if(data.smRecord.useForReports == "T"){
+                            this.loadUILayout();
+                        }
                     }
                     //this.domain.siteCodes = null;
                     //super.getSupplierSites();
@@ -566,7 +594,7 @@ class SmAddressController extends SupplierMasterController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+            this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
@@ -574,7 +602,7 @@ class SmAddressController extends SupplierMasterController {
                 if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
                     this.setScreenViewOnly();
                 } 
-            } */
+            } */            
             this.drawAsterisks();
             this.applyMenuItemAccess();
             if ( this.isSmAddressViewOnly ) {
@@ -693,7 +721,12 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
-
+    toggleReport(){
+        $log.info("toggle xD");
+        if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
+            this.smRecord.useForReports = 'T';
+        }
+    }
     clearFields(){
         this.emptySiteInfo();
         this.setDefaultValues();
@@ -715,7 +748,9 @@ class SmAddressController extends SupplierMasterController {
                 this.smRecord = data.data; 
                 this.smRecord.isSmUpdating = "T";
                 this.smRecord.isSmCreating = "F";
-                this.loadUILayout();    
+                this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
+                this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
+                this.loadUILayout();
         });
     }
 

@@ -2375,6 +2375,10 @@ class DataService {
         return this.doPut('getGSerialAssignRecords',params);
     }
 
+    updateCompletionQuantities(){
+        return this.doPut('sf/woOperationStepCompletionQtyUpdate',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
