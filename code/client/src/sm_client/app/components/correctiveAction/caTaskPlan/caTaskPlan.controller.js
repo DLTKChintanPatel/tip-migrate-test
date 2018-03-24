@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll} from '../../grid/grid.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
-    constructor(caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout , $filter) {
         super('caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.fromState = $stateParams.fromState;
         this.state = $state
@@ -14,6 +14,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caCodesGridContainer = 'caCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridCanEdit = true;
         this.canCompleteReopen = true;
@@ -99,13 +100,12 @@ class CaTaskPlanController extends CorrectiveActionController {
             gridConfig['selection'] = {
                 mode: "multiple"
             }
-            // gridConfig['scrolling'] = {
-            //     mode: 'virtual',
-            //     showScrollbar: 'always'
-            // }
-            // gridConfig['height'] = 500;
+            gridConfig['scrolling'] = {
+                mode: 'infinite'
+            }
+            gridConfig['height'] = 400;
             gridConfig['paging'] = {
-                pageSize: 5
+                pageSize: 8
             }
             gridConfig['customizeColumns'] = (columns) => {
 			$.each(columns, function(index, col) {
@@ -219,7 +219,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                     d.resolve();
                 }
             }
-
             gridConfig['hoverStateEnabled'] = true;
             return gridConfig;   
         }
@@ -650,6 +649,16 @@ class CaTaskPlanController extends CorrectiveActionController {
                 pageSize: 5
             }
             return gridConfig;
+        }
+
+        resequence(){
+            let unSortedList = angular.copy(this.caTaskPlanGridData);
+            let sortedList = this.filter('orderBy')(unSortedList, 'taskSequence');
+            for(var i=0; i< sortedList.length; i++){
+                sortedList[i].taskSequence = i+1;
+            }
+            this.caTaskPlanGridData = angular.copy(sortedList);
+            this.saveTaskPlans();
         }
 
         cleanup(eventType) {  

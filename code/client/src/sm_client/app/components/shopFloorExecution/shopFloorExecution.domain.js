@@ -8,7 +8,7 @@ class ShopFloorExecutionDomain {
         this.isOperationAccesible = true
         this.currentOperationInfo = {};
         this.selectedWorkOrderData = {};
-        this.originalOerationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
+        this.originalOperationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
 
@@ -22,7 +22,7 @@ class ShopFloorExecutionDomain {
             "gridContainer": 'gridContainerTI',
             "gridResults": {}
         }
-    
+
         this.infoWO = {
             "queryType" : 'SFE_WO',
             "query" : 'getSFEWorkOrderList',
@@ -63,19 +63,20 @@ class ShopFloorExecutionDomain {
         return this.current.gridResults;
     }
 
-    getSelectedListRow(){
-        return this.current.selectedListRow;
-    }
+    // getSelectedListRow(){
+    //     return this.current.selectedListRow;
+    // }
 
-    setSelectedListRow(selectedListRow){
-        this.current.selectedListRow = selectedListRow;
-    }
+    // setSelectedListRow(selectedListRow){
+    //     this.current.selectedListRow = selectedListRow;
+    // }
 
     getQueryType() {
         return this.current.queryType;
     }
 
     setQueryType(qt) {
+        $log.info("setQueryType(): from " + this.current.queryType + " to " + qt);
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }
@@ -119,7 +120,7 @@ class ShopFloorExecutionDomain {
     // getSelectedClockedListRow(){
     //     return this.selectedClockedListRow;
     // }
-    
+
     // setSelectedClockedListRow(selectedClockedListRow){
     //     this.selectedClockedListRow = selectedClockedListRow;
     // }
@@ -140,13 +141,13 @@ class ShopFloorExecutionDomain {
         return this.sfeOperationNotesData;
     }
 
-    setCurrentOperationInfo(data){
-        this.currentOperationInfo = data;
-    }
+    // setCurrentOperationInfo(data){
+    //     this.currentOperationInfo = data;
+    // }
 
-    getCurrentOperationInfo(){
-        return this.currentOperationInfo;
-    }
+    // getCurrentOperationInfo(){
+    //     return this.currentOperationInfo;
+    // }
 
     static factory () {
         return new ShopFloorExecutionDomain();

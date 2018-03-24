@@ -165,7 +165,7 @@ class SupplierQueryController extends SupplierMasterController {
         super.setHeaderInfo(smRecord);
         this.navigateToFirstAvailable(smRecord);
     }
-
+ 
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
