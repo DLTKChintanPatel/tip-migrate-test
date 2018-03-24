@@ -20,6 +20,10 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
     private String businessUnit;
     private long routeRev;
     private Long mfgQty;
+    private String partNumber;
+    private String partRevision;
+    private Long dateCodeQuantity;
+    
 
     public String getWorkOrder() {
         return workOrder;
@@ -83,6 +87,30 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
 
     public void setMfgQty(Long mfgQty) {
         this.mfgQty = mfgQty;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public Long getDateCodeQuantity() {
+        return dateCodeQuantity;
+    }
+
+    public void setDateCodeQuantity(Long dateCodeQuantity) {
+        this.dateCodeQuantity = dateCodeQuantity;
     }
     
     

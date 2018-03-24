@@ -731,6 +731,7 @@ SUBSCRIBED_DEPT = Subscribed Department
 WORK_SUPERVISOR = Work Supervisor
 MFG_PART_NUMBER = Manufacturer Part Number
 DATE_CLOSED = Date Closed
+WARN_ON_NAVIGATION = You have not saved your data yet. Do you still want to continue without saving? 
 
 #caIdentification.html
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
@@ -1319,6 +1320,7 @@ IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
 NEW = New
 INVALID_INTERNAL_CONTACT = Please enter valid Internal Contact
+USE_FOR_REPORTS = Use for reports
 
 #smCurrentRating.html
 MANAGE_BY_SITE_ERR = Manage By Site Code requires a Site.

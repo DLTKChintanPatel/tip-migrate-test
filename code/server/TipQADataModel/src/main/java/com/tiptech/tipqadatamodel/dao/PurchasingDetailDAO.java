@@ -504,47 +504,55 @@ public class PurchasingDetailDAO extends BaseDAO {
     } */
 
     public PurchasingDetailClauseCreateResponseDTO createClause(String businessUnit, String poNum, long poLine, String clause, String origBU, long shipmentNumber) {
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        
-        RiPoLineItemClause newClause = new RiPoLineItemClause();
-        
-        newClause.setBusinessUnit(businessUnit);
-        newClause.setPoNumber(poNum);
-        newClause.setPoLine(poLine);
-        newClause.setClauseCode(clause);
-        newClause.setOrigBusinessUnit(origBU);
-        newClause.setShipmentNum(shipmentNumber);
-        
-        session.save(newClause);
-        
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
-        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
-        sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
-        sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
-        sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
-        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
-        sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
-        sql.append("order by RC.CLAUSE_CODE");
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("poNumber", poNum);
-        query.setParameter("poLine", poLine);
-        query.setParameter("CLAUSE", clause);
-        query.setParameter("mbu", origBU);
-        
-        List<Object[]> dtos = query.list();
-        
         PurchasingDetailClauseCreateResponseDTO response = null;
-        if (dtos.size() > 0) {
-            response = new PurchasingDetailClauseCreateResponseDTO(dtos.get(0));
+        
+        try { 
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
+
+            RiPoLineItemClause newClause = new RiPoLineItemClause();
+
+            newClause.setBusinessUnit(businessUnit);
+            newClause.setPoNumber(poNum);
+            newClause.setPoLine(poLine);
+            newClause.setClauseCode(clause);
+            newClause.setOrigBusinessUnit(origBU);
+            newClause.setShipmentNum(shipmentNumber);
+
+            session.save(newClause);
+
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
+            sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
+            sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
+            sql.append("where RC.CLAUSE_CODE = :CLAUSE ");
+            sql.append("and RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+            sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
+            sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+            sql.append("order by RC.CLAUSE_CODE");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("poNumber", poNum);
+            query.setParameter("poLine", poLine);
+            query.setParameter("CLAUSE", clause);
+            query.setParameter("mbu", origBU);
+
+            List<Object[]> dtos = query.list();
+            
+            if (dtos.size() > 0) {
+                response = new PurchasingDetailClauseCreateResponseDTO(dtos.get(0));
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e;            
         }
-        
-        tx.commit();
-        session.close();
-        
         return response;
     }
 
@@ -621,10 +629,10 @@ public class PurchasingDetailDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         GHostPurchaseUpdates purchaseUpdates = new GHostPurchaseUpdates();
-
-        long pkValue = checkPurchasingOutbound(request.getPoNumber(), request.getPoLine(), request.getBusinessUnit());
         
         try {
+            long pkValue = checkPurchasingOutbound(request.getPoNumber(), request.getPoLine(), request.getBusinessUnit());
+
             purchaseUpdates.setBusinessUnit(request.getBusinessUnit());
             if (!StringHelper.isNullorEmpty(request.getHostOrganization())) {
                 purchaseUpdates.setHostOrganization(request.getHostOrganization());
