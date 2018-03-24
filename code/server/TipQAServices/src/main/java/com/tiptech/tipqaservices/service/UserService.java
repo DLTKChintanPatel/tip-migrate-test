@@ -188,7 +188,7 @@ public class UserService {
         }
         
         GSetup gSetup = gSetupDAO.getGSetup();
-        if ( gSetup.getPasswdInactiveNumDays() > 0 ) {
+        if ( gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0 ) {
             Date dateNeeded = dateUtils.addDay( acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays() );
             Date today = dateUtils.getCurrentDBDate();
             if ( dateNeeded.before( today ) ) {
