@@ -21,13 +21,14 @@ class WoListController extends ComponentController {
         super.activate();
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
-        // this.frcPasswordChange = this.dataService.getUser().getUserData().lastPasswordChangeDate;
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
-        let frcPasswordChg = 0;
-        // frcPasswordChg = this.userData.setupObj.frcPasswordChg;
-        // this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
+        let frcPasswordChg = this.userData.setupObj.frcPasswordChg;
+        if ( frcPasswordChg > 0 ) {
+            // this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
+        }
+        
 
         console.log("LoggedIn UserId",this.userData.loginId);
         let hasLangObj = this.userData.hasLangObj;

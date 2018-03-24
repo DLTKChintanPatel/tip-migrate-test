@@ -651,37 +651,39 @@ class AppController extends ComponentController {
 
          }
 
-         this.changePSW = () => {
-             console.log("changePSW");
-             let userInfo = {
-                 loginId : this.userObj.loginId,//this.loginId,
-                 password : this.password,
-                 newpassword: this.newpassword,
-                 confirmpassword : this.confirmpassword
-             }
-             console.log(userInfo);
+        this.changePSW = () => {
+            console.log("changePSW");
+            let userInfo = {
+                loginId : this.userData.loginId,//this.loginId,
+                password : this.password,
+                newpassword: this.newpassword,
+                confirmpassword : this.confirmpassword
+            }
+            console.log(userInfo);
 
-             this.dataService.changePassword(userInfo).then(result =>{
-                 let message = result.data.message;
-                 console.log(message);
-                 if(message == "SUCCESS"){
-                     this.frcPasswordChange = false;
-                     angular.element('#changePassword').modal('hide');
-                     angular.element('#successUpdate').modal('show');
-                     this.loginId ="";
-                     this.password = "";
-                     this.newpassword="";
-                     this.confirmpassword="";
-                 }
-                 else{
-                     let messageMap = this.vari[0];
-                     if(message){
-                         this.error =  messageMap[message];
-                     }
-                 }
-             });
+            this.dataService.changePassword(userInfo).then(result =>{
+                let message = result.data.message;
+                console.log(message);
+                if(message == "SUCCESS"){
+                    self.frcPasswordChange = false;
+                    angular.element('#changePassword').modal('hide');
+                    angular.element('#successUpdate').modal('show');
+                    self.loginId ="";
+                    self.password = "";
+                    self.newpassword="";
+                    self.confirmpassword="";
+                }
+                else{
+                    let messageMap = self.vari[0];
+                    if(message){
+                    self.error =  messageMap[message];
+                    }
+                    angular.element('#changePassword').modal('hide');
+                    angular.element('#pwChangeFailed').modal('show');
+                }
+            });
 
-         }
+        }
 
         this.openSelectSerials = () =>{
                 // this.openSelectSerialNumbers();

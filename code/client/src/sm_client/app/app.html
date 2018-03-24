@@ -169,6 +169,9 @@
                                 <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</a>
                             </li>
                             <li>
+                                <a href="#" data-toggle="modal" ng-click="vm.cleanData()">Change Password</a>
+                            </li>
+                            <li>
                                 <a href="#"  ng-click="vm.openAboutModal()">About</a>
                             </li>
                             <li>
@@ -450,6 +453,39 @@
         </div>
     </div>
 </div>
+
+<!-- Change password Modal -->
+<div class="modal fade" id="changePassword" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:300px;width:400px;">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_PASSWORD}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-sm-5" align="right"><label for="loginId">{{vm.vari[0].USERNAME}}</label></div>
+                        <div class="col-sm-7"><input type="text" id="loginId" ng-model="vm.loginId" /></div>
+                        <div class="col-sm-5" align="right"><label for="passWord">{{vm.vari[0].OLD_PASSWORD}}</label></div>
+                        <div class="col-sm-7"><input type="password" id="passWord" ng-model="vm.password" /></div>
+                        <div class="col-sm-5" align="right"><label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label></div>
+                        <div class="col-sm-7"><input type="password" id="newPassword" ng-model="vm.newpassword" /></div>
+                        <div class="col-sm-5" align="right"><label for="confirmPassword">{{vm.vari[0].CONFIRM_PASSWORD}}</label></div>
+                        <div class="col-sm-7"><input type="password" id="confirmPassword" ng-model="vm.confirmpassword" /></div>
+                        
+                    </div>
+                    <div style="margin-top:10px" align="center">
+                        <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
+                        <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelPSW()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Session timeout / logout message and redirect to home.html -->
 <div class="modal fade" id="loggedoutMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
@@ -527,6 +563,23 @@
     </div>
 </div>
 
+<!-- Password Change Success -->
+<div class="modal fade" id="successUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vm.vari[0].PW_CHANGE_SUCCESS}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" >
+                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!--User Preference Modal-->
 <div class="modal" id="userPref" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top:165px;">
@@ -553,7 +606,22 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].CHNAGING_BU_FAILED}}
+                {{vm.vari[0].CHANGING_BU_FAILED}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- pw fail -->
+<div class="modal" id="pwChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].PW_CHANGE_FAILED}}<br/>
+                {{vm.error}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
@@ -564,14 +632,14 @@
 
 <!-- General warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-                </div>
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
+</div>
