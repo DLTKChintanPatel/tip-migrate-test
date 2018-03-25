@@ -1,7 +1,5 @@
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import java.util.List;
 
 /**
@@ -19,7 +17,6 @@ public class SFEToolUsageResponseDTO extends BaseDTO{
     public void setSfeToolUsage(List<SFEToolUsageDTO> sfeToolUsage) {
         this.sfeToolUsage = sfeToolUsage;
     }
-    
     
     
 }
