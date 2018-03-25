@@ -766,10 +766,12 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.warningMessage = this.vari[0][message];
                         }
                         angular.element('#warningMess').modal('show');
-                        this.caRecord.caSupplier = "";
-                        this.caRecord.siteCode = "";
-                        this.lookUpUIElementById["caSupplier"].isReadOnly = false;
-                        this.lookUpUIElementById["siteCode"].isReadOnly =  false; 
+                        if(!this.userData.restrictSupplier){
+                            this.caRecord.caSupplier = "";
+                            this.caRecord.siteCode = "";
+                            this.lookUpUIElementById["caSupplier"].isReadOnly = false;
+                            this.lookUpUIElementById["siteCode"].isReadOnly =  false; 
+                        }
                     } else {
                         this.caRecord.caPn = data.partNumber;
                         this.caRecord.mfgPartNumber = data.mfgPartNumber;
