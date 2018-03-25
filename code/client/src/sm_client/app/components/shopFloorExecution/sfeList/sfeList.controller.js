@@ -61,7 +61,7 @@ class SfeListController extends ShopFloorExecutionController {
         $scope.$on('QUERYPOP_READY', function (event, val) {
             $log.info("QUERYPOP_READY: " + val);
             let runDefault = 'F';
-            //TODO 
+            //TODO
             self.sfSessionVarsPromise.then(data => {
                 self.clockStatePromise.then(data => {
                     $log.info("QUERYPOP_READY: inside thens");
@@ -122,17 +122,11 @@ class SfeListController extends ShopFloorExecutionController {
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    self.domain.setSelectedListRow(self.sfeRowData);
-                    if (self.sfeRowData) {
-                        super.setHeaderInfo(self.sfeRowData, self.parentScope);
-                    }
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope);
                 } else if (lastSelectedRow >= 0) {
                     e.component.selectRowsByIndexes(lastSelectedRow);
                     self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    self.domain.setSelectedListRow(self.sfeRowData);
-                    if (self.sfeRowData) {
-                        super.setHeaderInfo(self.sfeRowData, self.parentScope);
-                    }
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope);
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -157,28 +151,49 @@ class SfeListController extends ShopFloorExecutionController {
                 }
             }
         }
+
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            var rowData = e.key;
-            self.domain.selectedWorkOrderData = rowData
-            self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
-            super.setHeaderInfo(rowData, self.parentScope);
+            // if (e.key) {
+            //     var rowData = e.key;
+            //     super.setSelectedWorkOrderData(rowData, self.parentScope);
+            // }
+            // self.domain.selectedWorkOrderData = rowData;
+            // self.domain.currentOperationInfo = {};
+            // self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
+            // super.setHeaderInfo(rowData, self.parentScope);
         }
+
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            $log.info('sfeList.onRowClick', e);
 
             if (e.key) {
-                var rowData = e.key;
-                self.domain.selectedWorkOrderData = rowData
-                self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
-                super.setHeaderInfo(rowData, self.parentScope);
-                self.navigateToInstructionTab(rowData);
-            }
+                let rowData = e.key;
 
+                super.setSelectedWorkOrderData(rowData, self.parentScope);
+                self.navigateToInstructionTab(rowData);
+
+                // super.setSelectedWorkOrderData(rowData, self.parentScope).then(result =>{
+                //     self.navigateToInstructionTab(rowData);
+                // });
+
+                // var deferred = super.setSelectedWorkOrderData(rowData, self.parentScope);
+                // deferred.done( function (result) {
+                //     self.navigateToInstructionTab(rowData);
+                // });
+
+                // self.domain.selectedWorkOrderData = rowData;
+                // self.domain.currentOperationInfo = {};
+                // self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
+                // super.setHeaderInfo(rowData, self.parentScope);
+            }
+            $log.info("sfeList.onRowClick exit");
         }
+
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
         }
+
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
         }
@@ -233,7 +248,7 @@ class SfeListController extends ShopFloorExecutionController {
         let queryType = this.domain.getQueryType();
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);
-        var self = this;
+        let self = this;
         this.dataService[this.domain.current.query](params).then(data => {
             $log.info('Received: ', data);
             if (data.data.message) {
@@ -272,7 +287,7 @@ class SfeListController extends ShopFloorExecutionController {
         let dataGrid;
 
         dataGrid = getGridInstance(this.domain.current.gridController);
-        dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+        dataGrid.selectRows(this.domain.selectedWorkOrderData, false);
     }
 
 }

@@ -6,9 +6,9 @@ class sfeOperationsService {
         this.dataService = dataService;
     }
 
-    getOperationsList(request){
-        return this.dataService.getOperationsList(request).then(result => result.data);
-    }
+    // getOperationsList(request){
+    //     return this.dataService.getOperationsList(request).then(result => result.data);
+    // }
 
     validateUserSkillLevelForOperation(request){
         return this.dataService.validateUserSkillLevelForOperation(request).then(result => result.data);
@@ -16,7 +16,7 @@ class sfeOperationsService {
 
     getListGridColumns(lang){
          let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'operationStatus',
                 caption: lang.OPERATION_STATUS,
@@ -43,21 +43,21 @@ class sfeOperationsService {
                     container[0].innerText = options.data.operationStatus? options.data.operationStatus : "";
                 },
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'stepOrder',
                 caption: lang.STEP_ORDER
-            },  
+            },
             {
                 alignment: 'center',
                 dataField: 'stepOrderDesc',
                 caption: lang.STEP_ORDER_DESC
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'altOperation',
@@ -68,32 +68,32 @@ class sfeOperationsService {
                 dataField: 'stepOrderSub',
                 caption: lang.SUB_STEP_ORDER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'qtyMfg',
                 caption: lang.MFG_COMPLETION_QTY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'qtyAccepted',
                 caption: lang.ACCEPTED_QTY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'qtyScrap',
                 caption: lang.SCRAPPED_QTY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'qtyNcr',
                 caption: lang.NCR_QTY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'workOrderQty',
                 caption: lang.TOTAL_QTY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'opControlInspection',
                 caption: lang.INSPECTION,
@@ -103,7 +103,7 @@ class sfeOperationsService {
                     return cellvalue;
                 },
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'opControlManufacturing',
                 caption: lang.MANUFACTURING,
@@ -113,7 +113,7 @@ class sfeOperationsService {
                     return cellvalue;
                 },
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'opControlOsp',
                 caption: lang.OSP,
@@ -123,7 +123,7 @@ class sfeOperationsService {
                     return cellvalue;
                 },
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'reworkStep',
                 caption: lang.REWORK_STEP,
@@ -133,32 +133,32 @@ class sfeOperationsService {
                     return cellvalue;
                 }
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'reworkType',
                 caption: lang.REWORK_TYPE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'operationHours',
                 caption: lang.OPERATION_HOURS
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'altOperation',
                 caption: lang.ALTERNATE_OPERATION
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
@@ -167,7 +167,7 @@ class sfeOperationsService {
         return columns;
     }
 
-    
+
     static factory(dataService) {
         return new sfeOperationsService(dataService);
     }

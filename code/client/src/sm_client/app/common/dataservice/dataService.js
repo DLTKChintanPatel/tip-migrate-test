@@ -1026,10 +1026,9 @@ class DataService {
         };
         return this.doPut('appendToNonconformance', params, true);
     }
-    validateToolNumber(toolNum, skillsToEmpList, gageValidate) {
+    validateToolNumber(toolNum, gageValidate) {
         const params = {
             toolNum: toolNum,
-            skillsToEmpList: skillsToEmpList,
             gageValidate: gageValidate,
             businessUnit: this.getUser().getUserData()['businessUnit'],
             masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
@@ -1039,11 +1038,11 @@ class DataService {
     validateTestInspect(params){
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
-    ipSaveTool(params) {
-        return this.doPut('IPInspection/saveTool', params, true);
+    sfeSaveTool(params) {
+        return this.doPut('sf/saveTool', params, true);
     }
-    ipDeleteTool(params) {
-        return this.doPut('IPInspection/deleteTool', params, true);
+    sfeDeleteTool(params) {
+        return this.doPut('sf/deleteTool', params, true);
     }
     getSerialReworkOrScrap(params) {
 	return this.doPut('testInspect/serialRework', params, false);
@@ -2322,8 +2321,12 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
-   getSFEPwAdmin(params){
+    getSFEPwAdmin(params){
         return this.doPut('sf/pwAdmin', params);
+    }
+
+    getSnSetup(){
+        return this.doPut('sf/snSetup');
     }
 
     // SFE services
