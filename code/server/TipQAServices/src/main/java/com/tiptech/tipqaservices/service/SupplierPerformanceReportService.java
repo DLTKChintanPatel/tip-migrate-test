@@ -111,9 +111,11 @@ public class SupplierPerformanceReportService {
         
         Map parameters = new HashMap();
         byte dearr[] = reportDto.getCompanyLogo();
-        InputStream companyLogoStream = new ByteArrayInputStream(dearr);
-        BufferedImage image = ImageIO.read(companyLogoStream);
-        parameters.put("companyLogo", image);
+        if(dearr != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
         parameters.put("companyDetails", reportDto.getCompanyDetails());
         parameters.put("supplierDetails", reportDto.getSupplierDetails());
         parameters.put("attentionTo", reportDto.getAttentionTo());

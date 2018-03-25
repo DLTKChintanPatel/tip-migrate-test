@@ -142,9 +142,11 @@ public class CorrectiveActionReportService {
         
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
-        InputStream companyLogoStream = new ByteArrayInputStream(dearr);
-        BufferedImage image = ImageIO.read(companyLogoStream);
-        parameters.put("companyLogo", image);
+        if(dearr != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
         parameters.put("reportHeader", "Corrective Action Process Report");
         parameters.put("caNumber", caRecord.getCanumber());
         parameters.put("revision", caRecord.getCaRev());

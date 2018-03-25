@@ -138,9 +138,11 @@ public class NonconformanceReportService {
         
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
-        InputStream companyLogoStream = new ByteArrayInputStream(dearr);
-        BufferedImage image = ImageIO.read(companyLogoStream);
-        parameters.put("companyLogo", image);
+        if(dearr != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
         parameters.put("reportHeader", "Nonconformance Process Report");
         parameters.put("ncNumber", ncRecord.getNcnumber());
         parameters.put("revision", String.valueOf(ncRecord.getRevision()));
