@@ -1,5 +1,7 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import java.util.List;
@@ -9,6 +11,8 @@ import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
@@ -28,7 +32,11 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Boolean isSupplier;
     private String lastName;
     private String firstName;
-    private Date lastPasswordChangeDate;
+    private String forcePasswordChange;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date lastPasswordChangeDate;
+//    private String chgPwNextLogin;
     private Map securityGroupMap; //deprecated
     private Map menuAccessMap;
     private Map allowDenyMap;
@@ -45,18 +53,20 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Map supplierSiteCodeMap;
     private List<SQMDashboardQueryDTO> SQMDashboardQueries;
     private Map<String, Set<String>> approvalGroups;
+    private boolean showDashboard;
+    
+    public UserLoginResponseDTO() {
+        isAuthenticated = false;
+        overageDelayInSeconds = 0;
+        showDashboard = true;
+    }
 
     public List<SQMDashboardQueryDTO> getSQMDashboardQueries() {
         return SQMDashboardQueries;
     }
 
-    public void setsQMDashboardQueries(List<SQMDashboardQueryDTO> SQMDashboardQueries) {
+    public void setSQMDashboardQueries ( List<SQMDashboardQueryDTO> SQMDashboardQueries ) {
         this.SQMDashboardQueries = SQMDashboardQueries;
-    }
-    
-    public UserLoginResponseDTO() {
-        isAuthenticated = false;
-        overageDelayInSeconds = 0;
     }
 
     public Set<String> getSuppliers() {
@@ -246,15 +256,14 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.defaultBU = defaultBU;
     }
 
-    public Date getLastPasswordChangeDate() {
-        return lastPasswordChangeDate;
+    public String getForcePasswordChange () {
+        return forcePasswordChange;
     }
 
-    public void setLastPasswordChangeDate(Date lastPasswordChangeDate) {
-        this.lastPasswordChangeDate = lastPasswordChangeDate;
+    public void setForcePasswordChange ( String forcePasswordChange ) {
+        this.forcePasswordChange = forcePasswordChange;
     }
        
-
     public int getOverageDelayInSeconds() {
         return overageDelayInSeconds;
     }
@@ -334,4 +343,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setApprovalGroups(Map<String, Set<String>> approvalGroups) {
         this.approvalGroups = approvalGroups;
     }
+
+    public boolean isShowDashboard () {
+        return showDashboard;
+    }
+
+    public void setShowDashboard ( boolean showDashboard ) {
+        this.showDashboard = showDashboard;
+    }    
+    
 }

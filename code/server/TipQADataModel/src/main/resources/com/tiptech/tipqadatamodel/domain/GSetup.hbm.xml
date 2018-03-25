@@ -2,251 +2,251 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.GSetup" optimistic-lock="version" table="G_SETUP">
-    <comment>Global Module Setup Table.</comment>
-    <id name="GSetupPk" type="long">
-      <column name="G_SETUP_PK" precision="10" scale="0"/>
-      <generator class="native">
-          <param name="sequence">G_SETUP_SEQ</param>
-      </generator>
-    </id>
-    <property name="gsetupSn" type="long">
-      <column name="GSETUP_SN" not-null="true" precision="10" scale="0" unique="true">
-        <comment>Revision: An alpha character denoting the number of times the Global Product Parameters have been revised from one or more statuses and reprocessed in the
-                system.</comment>
-      </column>
-    </property>
-    <property name="menuHeading" type="string">
-      <column length="3" name="MENU_HEADING">
-        <comment>Internal Parameter to determine which Menu heading should be used when openning modules.</comment>
-      </column>
-    </property>
-    <property name="companyId" type="string">
-      <column length="8" name="COMPANY_ID">
-        <comment>Company Code developed and used by the Software Vendor.</comment>
-      </column>
-    </property>
-    <property name="companyName" type="string">
-      <column length="50" name="COMPANY_NAME">
-        <comment>Actual Company name of the Customer that owns the software.</comment>
-      </column>
-    </property>
-    <property name="companyAdd1" type="string">
-      <column length="35" name="COMPANY_ADD1">
-        <comment>Company Address, Line 1</comment>
-      </column>
-    </property>
-    <property name="companyAdd2" type="string">
-      <column length="35" name="COMPANY_ADD2">
-        <comment>Company Address, Line 2</comment>
-      </column>
-    </property>
-    <property name="companyAdd3" type="string">
-      <column length="35" name="COMPANY_ADD3">
-        <comment>Company Address, Line 3</comment>
-      </column>
-    </property>
-    <property name="location" type="string">
-      <column length="40" name="LOCATION">
-        <comment>Location Code: An alpha numeric user-defined field for the purpose of providing visibility as to where material is located, transferred and/or stored.
-                (This is not a required field within the system.)</comment>
-      </column>
-    </property>
-    <property name="revisionDate" type="timestamp">
-      <column length="7" name="REVISION_DATE">
-        <comment>Date Revised: The date the revision was posted to the system.</comment>
-      </column>
-    </property>
-    <property name="revisedBy" type="string">
-      <column length="8" name="REVISED_BY">
-        <comment>Revised By: The Login ID of the person who made the revision.</comment>
-      </column>
-    </property>
-    <property name="dbType" type="string">
-      <column length="10" name="DB_TYPE">
-        <comment>Database Type (Unmodifiable): Determined and input at time of initial system installation. (supported Data base types include Oracle, Informix, and MS SQL
-                Server).</comment>
-      </column>
-    </property>
-    <property name="dbUpdateRev" type="string">
-      <column length="8" name="DB_UPDATE_REV">
-        <comment>Database Update Revision: The latest version of the software including the patch designation.</comment>
-      </column>
-    </property>
-    <property name="serialNum" type="string">
-      <column length="30" name="SERIAL_NUM">
-        <comment>Registration Number: A unique number assigned to a specific customer by TIP Technologies when the product is purchased.</comment>
-      </column>
-    </property>
-    <property name="numUsers" type="java.lang.Long">
-      <column name="NUM_USERS" precision="10" scale="0">
-        <comment>Number of Users: The number of concurrent user licenses purchased by the Customer.</comment>
-      </column>
-    </property>
-    <property name="usePasswds" type="string">
-      <column length="1" name="USE_PASSWDS" not-null="true">
-        <comment>Use Passwords: This field can be true or false. This indicator establishes if Passwords are to be used in the system.WARNING: If true, it is imperative
-                that the user establish Passwords for at least some of the key users, including himself or herself before exiting the Access Control Module. In fact, as soon as
-                passwords are established the user should try and log in to one of the modules to see if the password functions properly before closing out of the Access Control
-                Module. If the passwords work properly it is OK to proceed with business as usual. However, if the password functionality does not work as expected, recheck the
-                password, retest the login to a different module. If still not correct, change the Use Passwords to False and contact your TIPQA(TM) Support person.</comment>
-      </column>
-    </property>
-    <property name="allwUsrChng" type="string">
-      <column length="1" name="ALLW_USR_CHNG" not-null="true">
-        <comment>Allow change of currently logged in user: When true, this will allow one person to utilize the PC of another person already logged onto TIPQA(TM) and log
-                on as themselves for the appropriate modules. Note, if this is true, the parameter to allow single login, multiple modules cannot be used.</comment>
-      </column>
-    </property>
-    <property name="frcPasswordChg" type="java.lang.Long">
-      <column name="FRC_PASSWORD_CHG" precision="10" scale="0">
-        <comment>Force Password Change Every ___ Days: This parameter is provided to support mandatory changing or expiration of passwords within TIPQA(TM). Based on the
-                number recorded here and if the Use Passwords parameter is turned on, the TIPQA(TM) will require a each user to change their password after the established number
-                of days has passed</comment>
-      </column>
-    </property>
-    <property name="allwSingleLogin" type="string">
-      <column length="1" name="ALLW_SINGLE_LOGIN">
-        <comment>Allow Single Login for Multiple Modules: When this field is true, it activates the functionality to allow a single user to login to multiple modules
-                without being required to input their user ID and password for each module. If this parameter is true, it overrides the parameter that allows change of currently
-                logged in users.</comment>
-      </column>
-    </property>
-    <property name="maxRecordCount" type="long">
-      <column name="MAX_RECORD_COUNT" not-null="true" precision="10" scale="0">
-        <comment>Max Record Count: The maximum number of records that a user can access in a single query.</comment>
-      </column>
-    </property>
-    <property name="usePwTimeout" type="string">
-      <column length="1" name="USE_PW_TIMEOUT" not-null="true">
-        <comment>Use Device History Password Timeout: When checked (true), this parameter activates the functionality to require revalidation of user passwords after a
-                designated time has lapsed between one Device History Record transaction and another Device History Record transaction.</comment>
-      </column>
-    </property>
-    <property name="dfltPwValidTime" type="int">
-      <column name="DFLT_PW_VALID_TIME" not-null="true" precision="5" scale="0">
-        <comment>Default Password Revalidation Time: The amount of time in seconds that can elapse between Device History Record transactions for all persons using the
-                system that do not have a Password Revalidation Time established for their Login ID.</comment>
-      </column>
-    </property>
-    <property name="lockLoginCount" type="long">
-      <column name="LOCK_LOGIN_COUNT" not-null="true" precision="10" scale="0">
-        <comment>Lock Login Count. This field indicates the number of attemps a user has to log in. If, after these attempts, user has failed to properly type his Login ID
-                and/or Password, this will prevent that user from gaining access to the system.</comment>
-      </column>
-    </property>
-    <property name="denyOverMaxCnt" type="string">
-      <column length="1" name="DENY_OVER_MAX_CNT" not-null="true">
-        <comment>Lock users out if max Number of Users is exceededWhen checked (true), this will prevent users from logging on if the licensed number of users are already
-                logged on the TIPQA(TM) system.</comment>
-      </column>
-    </property>
-    <property name="loginCursorLoc" type="string">
-      <column length="1" name="LOGIN_CURSOR_LOC" not-null="true">
-        <comment>At initial Login, this field will indcate where the system places cursor. The values are:'U' : Cursor on the Login ID Field. Each user will have to type
-                in Login ID and their password'P' : Cursor on the Password field. Each user will only have to type in their password.</comment>
-      </column>
-    </property>
-    <property name="adminLoginId" type="string">
-      <column length="8" name="ADMIN_LOGIN_ID">
-        <comment>Administrator Login ID: This field indicates the Administrator who should receive email notification if a user is locked out of the system.</comment>
-      </column>
-    </property>
-    <property name="restrictAccess" type="string">
-      <column length="1" name="RESTRICT_ACCESS" not-null="true">
-        <comment>Restrict Access to Entire SystemWhen checked (true) and a valid Login ID is selected into RESTRICT_ACCESS_ID this parameter restricts all other users from
-                logging on until this parameter is unchecked.</comment>
-      </column>
-    </property>
-    <property name="restrictAccessId" type="string">
-      <column length="8" name="RESTRICT_ACCESS_ID">
-        <comment>Restrict Access to Entire SystemWhen the RESTRICT_ACCESS field checked (true) and a valid Login ID is selected into this parameter restricts all other
-                users from logging on until this parameter is unchecked.</comment>
-      </column>
-    </property>
-    <property name="maxAttachmentSize" type="java.lang.Long">
-      <column name="MAX_ATTACHMENT_SIZE" precision="10" scale="0">
-        <comment>Maximum size, in megabytes, allowed for an attachment to be inserted into the database.</comment>
-      </column>
-    </property>
-    <property name="commentsMtsn" type="java.lang.Long">
-      <column name="COMMENTS_MTSN" precision="10" scale="0">
-        <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
-      </column>
-    </property>
-    <property name="attachmentGrp" type="long">
-      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
-        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
-      </column>
-    </property>
-    <property name="passwdMinLength" type="java.lang.Byte">
-      <column name="PASSWD_MIN_LENGTH" precision="2" scale="0">
-        <comment>Password Minimum Length. Minimum length of a login id's password.</comment>
-      </column>
-    </property>
-    <property name="passwdAllowAlpha" type="string">
-      <column length="1" name="PASSWD_ALLOW_ALPHA">
-        <comment>Password Allow Alpha. When checked True (T) this parameter forces the user to use alpha, numeric, and special characters when creating a
-                password.</comment>
-      </column>
-    </property>
-    <property name="passwdDiffAlias" type="string">
-      <column length="1" name="PASSWD_DIFF_ALIAS">
-        <comment>Password Different than Alias. When checked True (T) this parameter forces the user's password to be different than the login alias and login
-                id.</comment>
-      </column>
-    </property>
-    <property name="passwdNumToRemember" type="java.lang.Byte">
-      <column name="PASSWD_NUM_TO_REMEMBER" precision="2" scale="0">
-        <comment>Number of passwords to remember. This parameter set the number of previous user passwords the system will remember. The old passwords cannot be reused
-                when the user creates a new password.</comment>
-      </column>
-    </property>
-    <property name="passwdMinAge" type="java.lang.Boolean">
-      <column name="PASSWD_MIN_AGE" precision="1" scale="0">
-        <comment>Password Minimum Age. This parameter specifies the number of days after user enters a new password before the password can be changed. In other words it
-                indicates a number of days the system prevents the user from entering a new password from creation of the last one.</comment>
-      </column>
-    </property>
-    <property name="passwdInactiveNumDays" type="java.lang.Short">
-      <column name="PASSWD_INACTIVE_NUM_DAYS" precision="3" scale="0">
-        <comment>Password Inactive Number of Days. This parameter indicates the number of days a password must stay unused before the system inactives the
-                password.</comment>
-      </column>
-    </property>
-    <property name="inactiveUserLogout" type="string">
-      <column length="1" name="INACTIVE_USER_LOGOUT" not-null="true">
-        <comment>Inactive User Logout. When set (T)rue enables Auto Logout of inactive users.</comment>
-      </column>
-    </property>
-    <property name="inactiveUserTime" type="short">
-      <column name="INACTIVE_USER_TIME" not-null="true" precision="3" scale="0">
-        <comment>Inactive User Time: The amount of time a user must be inactive (1-999 minutes) in order for the system to automatically logout the user.</comment>
-      </column>
-    </property>
-    <property name="inactiveUserNotify" type="string">
-      <column length="8" name="INACTIVE_USER_NOTIFY">
-        <comment>Inactive user notification. TIPQA Loginid of the Administrator to notify when someone is logged out automatically.</comment>
-      </column>
-    </property>
-    <property name="organizationName" type="string">
-      <column length="50" name="ORGANIZATION_NAME">
-        <comment>Organization Name: Used to identify the name of the Organization and printed on the AS9102 Report.</comment>
-      </column>
-    </property>
-    <property name="activateExportControl" type="string">
-      <column length="1" name="ACTIVATE_EXPORT_CONTROL" not-null="true">
-        <comment>T or F flag to indicate whether Export Control is turned on.</comment>
-      </column>
-    </property>
-    <property name="maxLoginComputers" type="java.lang.Short">
-      <column name="MAX_LOGIN_COMPUTERS" precision="3" scale="0"/>
-    </property>
-    <property name="overrideSsoForTi" type="string">
-      <column length="1" name="OVERRIDE_SSO_FOR_TI" not-null="true"/>
-    </property>
-    <property name="clientEnabledModules" type="java.lang.Long">
-      <column name="CLIENT_ENABLED_MODULES" precision="10" scale="0"/>
-    </property>
-  </class>
+    <class name="com.tiptech.tipqadatamodel.domain.GSetup" optimistic-lock="version" table="G_SETUP">
+        <comment>Global Module Setup Table.</comment>
+        <id name="GSetupPk" type="long">
+            <column name="G_SETUP_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_SETUP_SEQ</param>
+            </generator>
+        </id>
+        <property name="gsetupSn" type="long">
+            <column name="GSETUP_SN" not-null="true" precision="10" scale="0" unique="true">
+                <comment>Revision: An alpha character denoting the number of times the Global Product Parameters have been revised from one or more statuses and reprocessed in the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="menuHeading" type="string">
+            <column length="3" name="MENU_HEADING">
+                <comment>Internal Parameter to determine which Menu heading should be used when openning modules.</comment>
+            </column>
+        </property>
+        <property name="companyId" type="string">
+            <column length="8" name="COMPANY_ID">
+                <comment>Company Code developed and used by the Software Vendor.</comment>
+            </column>
+        </property>
+        <property name="companyName" type="string">
+            <column length="50" name="COMPANY_NAME">
+                <comment>Actual Company name of the Customer that owns the software.</comment>
+            </column>
+        </property>
+        <property name="companyAdd1" type="string">
+            <column length="35" name="COMPANY_ADD1">
+                <comment>Company Address, Line 1</comment>
+            </column>
+        </property>
+        <property name="companyAdd2" type="string">
+            <column length="35" name="COMPANY_ADD2">
+                <comment>Company Address, Line 2</comment>
+            </column>
+        </property>
+        <property name="companyAdd3" type="string">
+            <column length="35" name="COMPANY_ADD3">
+                <comment>Company Address, Line 3</comment>
+            </column>
+        </property>
+        <property name="location" type="string">
+            <column length="40" name="LOCATION">
+                <comment>Location Code: An alpha numeric user-defined field for the purpose of providing visibility as to where material is located, transferred and/or stored.
+                    (This is not a required field within the system.)</comment>
+            </column>
+        </property>
+        <property name="revisionDate" type="timestamp">
+            <column length="7" name="REVISION_DATE">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dbType" type="string">
+            <column length="10" name="DB_TYPE">
+                <comment>Database Type (Unmodifiable): Determined and input at time of initial system installation. (supported Data base types include Oracle, Informix, and MS SQL
+                    Server).</comment>
+            </column>
+        </property>
+        <property name="dbUpdateRev" type="string">
+            <column length="8" name="DB_UPDATE_REV">
+                <comment>Database Update Revision: The latest version of the software including the patch designation.</comment>
+            </column>
+        </property>
+        <property name="serialNum" type="string">
+            <column length="30" name="SERIAL_NUM">
+                <comment>Registration Number: A unique number assigned to a specific customer by TIP Technologies when the product is purchased.</comment>
+            </column>
+        </property>
+        <property name="numUsers" type="java.lang.Long">
+            <column name="NUM_USERS" precision="10" scale="0">
+                <comment>Number of Users: The number of concurrent user licenses purchased by the Customer.</comment>
+            </column>
+        </property>
+        <property name="usePasswds" type="string">
+            <column length="1" name="USE_PASSWDS" not-null="true">
+                <comment>Use Passwords: This field can be true or false. This indicator establishes if Passwords are to be used in the system.WARNING: If true, it is imperative
+                    that the user establish Passwords for at least some of the key users, including himself or herself before exiting the Access Control Module. In fact, as soon as
+                    passwords are established the user should try and log in to one of the modules to see if the password functions properly before closing out of the Access Control
+                    Module. If the passwords work properly it is OK to proceed with business as usual. However, if the password functionality does not work as expected, recheck the
+                    password, retest the login to a different module. If still not correct, change the Use Passwords to False and contact your TIPQA(TM) Support person.</comment>
+            </column>
+        </property>
+        <property name="allwUsrChng" type="string">
+            <column length="1" name="ALLW_USR_CHNG" not-null="true">
+                <comment>Allow change of currently logged in user: When true, this will allow one person to utilize the PC of another person already logged onto TIPQA(TM) and log
+                    on as themselves for the appropriate modules. Note, if this is true, the parameter to allow single login, multiple modules cannot be used.</comment>
+            </column>
+        </property>
+        <property name="frcPasswordChg" type="java.lang.Long">
+            <column name="FRC_PASSWORD_CHG" precision="10" scale="0">
+                <comment>Force Password Change Every ___ Days: This parameter is provided to support mandatory changing or expiration of passwords within TIPQA(TM). Based on the
+                    number recorded here and if the Use Passwords parameter is turned on, the TIPQA(TM) will require a each user to change their password after the established number
+                    of days has passed</comment>
+            </column>
+        </property>
+        <property name="allwSingleLogin" type="string">
+            <column length="1" name="ALLW_SINGLE_LOGIN">
+                <comment>Allow Single Login for Multiple Modules: When this field is true, it activates the functionality to allow a single user to login to multiple modules
+                    without being required to input their user ID and password for each module. If this parameter is true, it overrides the parameter that allows change of currently
+                    logged in users.</comment>
+            </column>
+        </property>
+        <property name="maxRecordCount" type="long">
+            <column name="MAX_RECORD_COUNT" not-null="true" precision="10" scale="0">
+                <comment>Max Record Count: The maximum number of records that a user can access in a single query.</comment>
+            </column>
+        </property>
+        <property name="usePwTimeout" type="string">
+            <column length="1" name="USE_PW_TIMEOUT" not-null="true">
+                <comment>Use Device History Password Timeout: When checked (true), this parameter activates the functionality to require revalidation of user passwords after a
+                    designated time has lapsed between one Device History Record transaction and another Device History Record transaction.</comment>
+            </column>
+        </property>
+        <property name="dfltPwValidTime" type="int">
+            <column name="DFLT_PW_VALID_TIME" not-null="true" precision="5" scale="0">
+                <comment>Default Password Revalidation Time: The amount of time in seconds that can elapse between Device History Record transactions for all persons using the
+                    system that do not have a Password Revalidation Time established for their Login ID.</comment>
+            </column>
+        </property>
+        <property name="lockLoginCount" type="long">
+            <column name="LOCK_LOGIN_COUNT" not-null="true" precision="10" scale="0">
+                <comment>Lock Login Count. This field indicates the number of attemps a user has to log in. If, after these attempts, user has failed to properly type his Login ID
+                    and/or Password, this will prevent that user from gaining access to the system.</comment>
+            </column>
+        </property>
+        <property name="denyOverMaxCnt" type="string">
+            <column length="1" name="DENY_OVER_MAX_CNT" not-null="true">
+                <comment>Lock users out if max Number of Users is exceededWhen checked (true), this will prevent users from logging on if the licensed number of users are already
+                    logged on the TIPQA(TM) system.</comment>
+            </column>
+        </property>
+        <property name="loginCursorLoc" type="string">
+            <column length="1" name="LOGIN_CURSOR_LOC" not-null="true">
+                <comment>At initial Login, this field will indcate where the system places cursor. The values are:'U' : Cursor on the Login ID Field. Each user will have to type
+                    in Login ID and their password'P' : Cursor on the Password field. Each user will only have to type in their password.</comment>
+            </column>
+        </property>
+        <property name="adminLoginId" type="string">
+            <column length="8" name="ADMIN_LOGIN_ID">
+                <comment>Administrator Login ID: This field indicates the Administrator who should receive email notification if a user is locked out of the system.</comment>
+            </column>
+        </property>
+        <property name="restrictAccess" type="string">
+            <column length="1" name="RESTRICT_ACCESS" not-null="true">
+                <comment>Restrict Access to Entire SystemWhen checked (true) and a valid Login ID is selected into RESTRICT_ACCESS_ID this parameter restricts all other users from
+                    logging on until this parameter is unchecked.</comment>
+            </column>
+        </property>
+        <property name="restrictAccessId" type="string">
+            <column length="8" name="RESTRICT_ACCESS_ID">
+                <comment>Restrict Access to Entire SystemWhen the RESTRICT_ACCESS field checked (true) and a valid Login ID is selected into this parameter restricts all other
+                    users from logging on until this parameter is unchecked.</comment>
+            </column>
+        </property>
+        <property name="maxAttachmentSize" type="java.lang.Long">
+            <column name="MAX_ATTACHMENT_SIZE" precision="10" scale="0">
+                <comment>Maximum size, in megabytes, allowed for an attachment to be inserted into the database.</comment>
+            </column>
+        </property>
+        <property name="commentsMtsn" type="java.lang.Long">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+            </column>
+        </property>
+        <property name="attachmentGrp" type="long">
+            <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
+        <property name="passwdMinLength" type="java.lang.Byte">
+            <column name="PASSWD_MIN_LENGTH" precision="2" scale="0">
+                <comment>Password Minimum Length. Minimum length of a login id's password.</comment>
+            </column>
+        </property>
+        <property name="passwdAllowAlpha" type="string">
+            <column length="1" name="PASSWD_ALLOW_ALPHA">
+                <comment>Password Allow Alpha. When checked True (T) this parameter forces the user to use alpha, numeric, and special characters when creating a
+                    password.</comment>
+            </column>
+        </property>
+        <property name="passwdDiffAlias" type="string">
+            <column length="1" name="PASSWD_DIFF_ALIAS">
+                <comment>Password Different than Alias. When checked True (T) this parameter forces the user's password to be different than the login alias and login
+                    id.</comment>
+            </column>
+        </property>
+        <property name="passwdNumToRemember" type="java.lang.Byte">
+            <column name="PASSWD_NUM_TO_REMEMBER" precision="2" scale="0">
+                <comment>Number of passwords to remember. This parameter set the number of previous user passwords the system will remember. The old passwords cannot be reused
+                    when the user creates a new password.</comment>
+            </column>
+        </property>
+        <property name="passwdMinAge" type="java.lang.Byte">
+            <column name="PASSWD_MIN_AGE" precision="1" scale="0">
+                <comment>Password Minimum Age. This parameter specifies the number of days after user enters a new password before the password can be changed. In other words it
+                    indicates a number of days the system prevents the user from entering a new password from creation of the last one.</comment>
+            </column>
+        </property>
+        <property name="passwdInactiveNumDays" type="java.lang.Short">
+            <column name="PASSWD_INACTIVE_NUM_DAYS" precision="3" scale="0">
+                <comment>Password Inactive Number of Days. This parameter indicates the number of days a password must stay unused before the system inactives the
+                    password.</comment>
+            </column>
+        </property>
+        <property name="inactiveUserLogout" type="string">
+            <column length="1" name="INACTIVE_USER_LOGOUT" not-null="true">
+                <comment>Inactive User Logout. When set (T)rue enables Auto Logout of inactive users.</comment>
+            </column>
+        </property>
+        <property name="inactiveUserTime" type="short">
+            <column name="INACTIVE_USER_TIME" not-null="true" precision="3" scale="0">
+                <comment>Inactive User Time: The amount of time a user must be inactive (1-999 minutes) in order for the system to automatically logout the user.</comment>
+            </column>
+        </property>
+        <property name="inactiveUserNotify" type="string">
+            <column length="8" name="INACTIVE_USER_NOTIFY">
+                <comment>Inactive user notification. TIPQA Loginid of the Administrator to notify when someone is logged out automatically.</comment>
+            </column>
+        </property>
+        <property name="organizationName" type="string">
+            <column length="50" name="ORGANIZATION_NAME">
+                <comment>Organization Name: Used to identify the name of the Organization and printed on the AS9102 Report.</comment>
+            </column>
+        </property>
+        <property name="activateExportControl" type="string">
+            <column length="1" name="ACTIVATE_EXPORT_CONTROL" not-null="true">
+                <comment>T or F flag to indicate whether Export Control is turned on.</comment>
+            </column>
+        </property>
+        <property name="maxLoginComputers" type="java.lang.Short">
+            <column name="MAX_LOGIN_COMPUTERS" precision="3" scale="0"/>
+        </property>
+        <property name="overrideSsoForTi" type="string">
+            <column length="1" name="OVERRIDE_SSO_FOR_TI" not-null="true"/>
+        </property>
+        <property name="clientEnabledModules" type="java.lang.Long">
+            <column name="CLIENT_ENABLED_MODULES" precision="10" scale="0"/>
+        </property>
+    </class>
 </hibernate-mapping>
