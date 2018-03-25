@@ -1041,8 +1041,8 @@ class DataService {
     sfeSaveTool(params) {
         return this.doPut('sf/saveTool', params, true);
     }
-    ipDeleteTool(params) {
-        return this.doPut('IPInspection/deleteTool', params, true);
+    sfeDeleteTool(params) {
+        return this.doPut('sf/deleteTool', params, true);
     }
     getSerialReworkOrScrap(params) {
 	return this.doPut('testInspect/serialRework', params, false);

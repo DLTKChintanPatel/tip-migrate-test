@@ -1377,6 +1377,37 @@ class ShopFloorExecutionController extends ComponentController {
         return this.dataService.sfeSaveTool(sfeToolUsageRec).then(result => result.data);  
     }
 
+    deleteTool() {
+        self =this;
+        var dataGrid = getGridInstance(self.shopToolsGridContainer);
+        var rows = dataGrid.getSelectedRowKeys();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
+        }
+    }
+
+    deleteToolData(toolNum, shopToolsGridData) {
+        let index = -1;
+        for(let i = 0; (i < shopToolsGridData.length) && (index == -1); i++ ){
+            if (shopToolsGridData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        
+        if (index > -1) {
+            let params = {
+                toolNum:shopToolsGridData[index].toolNum,
+                operation: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                businessUnit: this.userData.businessUnit 
+            }
+            this.dataService.sfeDeleteTool(params).then(result => result.data);   //Delete from database.        
+            shopToolsGridData.splice(index,1);  //Delete tool from tool storage array.
+        }
+    }
+
     clickHideWarning() {
         $log.info('clickHideWarning');
         angular.element('#warningMess').modal('hide');
