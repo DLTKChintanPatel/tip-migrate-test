@@ -32,10 +32,11 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Boolean isSupplier;
     private String lastName;
     private String firstName;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date lastPasswordChangeDate;
-    private String chgPwNextLogin;
+    private String forcePasswordChange;
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    private Date lastPasswordChangeDate;
+//    private String chgPwNextLogin;
     private Map securityGroupMap; //deprecated
     private Map menuAccessMap;
     private Map allowDenyMap;
@@ -52,6 +53,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Map supplierSiteCodeMap;
     private List<SQMDashboardQueryDTO> SQMDashboardQueries;
     private Map<String, Set<String>> approvalGroups;
+    private boolean showDashboard;
+    
+    public UserLoginResponseDTO() {
+        isAuthenticated = false;
+        overageDelayInSeconds = 0;
+        showDashboard = true;
+    }
 
     public List<SQMDashboardQueryDTO> getSQMDashboardQueries() {
         return SQMDashboardQueries;
@@ -59,11 +67,6 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setSQMDashboardQueries ( List<SQMDashboardQueryDTO> SQMDashboardQueries ) {
         this.SQMDashboardQueries = SQMDashboardQueries;
-    }
-
-    public UserLoginResponseDTO() {
-        isAuthenticated = false;
-        overageDelayInSeconds = 0;
     }
 
     public Set<String> getSuppliers() {
@@ -253,20 +256,12 @@ public class UserLoginResponseDTO extends BaseDTO {
         this.defaultBU = defaultBU;
     }
 
-    public Date getLastPasswordChangeDate() {
-        return lastPasswordChangeDate;
+    public String getForcePasswordChange () {
+        return forcePasswordChange;
     }
 
-    public void setLastPasswordChangeDate(Date lastPasswordChangeDate) {
-        this.lastPasswordChangeDate = lastPasswordChangeDate;
-    }
-
-    public String getChgPwNextLogin () {
-        return chgPwNextLogin;
-    }
-
-    public void setChgPwNextLogin ( String chgPwNextLogin ) {
-        this.chgPwNextLogin = chgPwNextLogin;
+    public void setForcePasswordChange ( String forcePasswordChange ) {
+        this.forcePasswordChange = forcePasswordChange;
     }
        
     public int getOverageDelayInSeconds() {
@@ -348,4 +343,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setApprovalGroups(Map<String, Set<String>> approvalGroups) {
         this.approvalGroups = approvalGroups;
     }
+
+    public boolean isShowDashboard () {
+        return showDashboard;
+    }
+
+    public void setShowDashboard ( boolean showDashboard ) {
+        this.showDashboard = showDashboard;
+    }    
+    
 }

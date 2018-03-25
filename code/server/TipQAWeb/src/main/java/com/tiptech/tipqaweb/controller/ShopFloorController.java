@@ -8,8 +8,6 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
@@ -115,18 +113,18 @@ public class ShopFloorController {
     }
     
 	
-    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
-    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
-        SFEClockResponseDTO response = null;
-        try {
-            response = shopFloorService.getViewTime(req);
-        } catch (Exception e) {
-            response = new SFEClockResponseDTO();
-            logger.error( e.getMessage(), e );
-            response.setMessage( "Service failed due to unexpected exception." );
-        }
-        return response;
-    }
+//    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
+//    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+//        SFEClockResponseDTO response = null;
+//        try {
+//            response = shopFloorService.getViewTime(req);
+//        } catch (Exception e) {
+//            response = new SFEClockResponseDTO();
+//            logger.error( e.getMessage(), e );
+//            response.setMessage( "Service failed due to unexpected exception." );
+//        }
+//        return response;
+//    }
     
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
