@@ -23,13 +23,11 @@ class WoListController extends ComponentController {
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
-        let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
-        let frcPasswordChg = this.userData.setupObj.frcPasswordChg;
-        if ( frcPasswordChg > 0 ) {
-            // this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
+        let forcePasswordChange = this.userData.forcePasswordChange;
+        if ( forcePasswordChange === 'T' ) {
+            this.openForcePassword();
         }
-        
-
+    
         console.log("LoggedIn UserId",this.userData.loginId);
         let hasLangObj = this.userData.hasLangObj;
         if(!hasLangObj){
@@ -128,6 +126,44 @@ class WoListController extends ComponentController {
          
     }
 
+    openForcePassword() {
+        this.loginId = this.userData.loginId;
+        this.password = "";
+        this.newpassword = "";
+        this.confirmpassword = "";
+        angular.element('#forceChangeFailed').modal('hide');
+        angular.element('#forcePassword').modal('show');
+    }
+
+    forceChangePSW() {
+        let params = {
+            loginId : this.userData.loginId,//this.loginId,
+            password : this.password,
+            newpassword: this.newpassword,
+            confirmpassword : this.confirmpassword
+        }
+        let self = this;
+        this.dataService.changePassword(params).then(result =>{
+            let message = result.data.message;
+            console.log(message);
+            if(message == "SUCCESS") {
+                self.frcPasswordChange = false;
+                angular.element('#forcePassword').modal('hide');
+                angular.element('#successUpdate').modal('show');
+                self.loginId ="";
+                self.password = "";
+                self.newpassword="";
+                self.confirmpassword="";
+            } else {
+                let messageMap = self.vari[0];
+                if(message){
+                    self.error =  messageMap[message];
+                }
+                angular.element('#forcePassword').modal('hide');
+                angular.element('#forceChangeFailed').modal('show');
+            }
+        });
+    }
 
     loadSupplierPerformanceDashboard() {
         let params = {

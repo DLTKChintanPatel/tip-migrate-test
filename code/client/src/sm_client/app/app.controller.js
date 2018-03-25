@@ -516,12 +516,12 @@ class AppController extends ComponentController {
             let ShowDashboard = this.ShowDashboard;
             let ClockOffCompletingSFEOP = this.ClockOffCompletingSFEOP;
 
-            let userPref = {ShowDashboard: ShowDashboard, ClockOffCompletingSFEOP: ClockOffCompletingSFEOP};
+            let userPref = {"ShowDashboard": ShowDashboard, "ClockOffCompletingSFEOP": ClockOffCompletingSFEOP};
             let userPreference = angular.toJson(userPref);  //Angular toJson strips out any $$ properties.
 
             let params = {
-                loginId : this.userData.loginId,
-                lData: userPreference
+                "loginId" : this.userData.loginId,
+                "lData": userPreference
             }
             $log.info("User Preference save obj:", params);
             this.dataService.saveUserPref(params).then(result =>{
@@ -637,6 +637,7 @@ class AppController extends ComponentController {
 
                 angular.element('#successUpdate').modal('hide');
                 angular.element('#changePassword').modal('hide');
+                this.loginId = this.userData.loginId;
                 angular.element('#changePassword').modal('show');
          }
 
