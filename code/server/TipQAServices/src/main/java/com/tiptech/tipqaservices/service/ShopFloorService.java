@@ -773,5 +773,11 @@ public class ShopFloorService {
         resp.setSfeToolUsageDTO(req);  //return new values to caller. 
         return resp;
     }
+    
+    public void deleteTool(SFEToolUsageDTO req) throws Exception{
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        BeanUtils.copyProperties(req, gtMasterUsage);
+        sfeToolUsageDAO.deleteTool(gtMasterUsage);
+    }
 
 }

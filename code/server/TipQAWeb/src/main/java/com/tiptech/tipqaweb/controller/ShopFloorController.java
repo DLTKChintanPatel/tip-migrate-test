@@ -309,7 +309,23 @@ public class ShopFloorController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new SFEToolUsageSaveResponseDTO();
-            resp.setMessage(th.getMessage());
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/deleteTool", method = RequestMethod.PUT)
+    public BaseDTO sfeDeleteTool(@RequestBody SFEToolUsageDTO req) {
+        BaseDTO resp = null;
+        try {
+            if (req.validate()) {
+                shopFloorService.deleteTool(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new BaseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return resp;

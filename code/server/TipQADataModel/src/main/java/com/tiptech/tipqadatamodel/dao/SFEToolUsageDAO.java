@@ -99,4 +99,23 @@ public class SFEToolUsageDAO extends BaseDAO{
         return (GtMasterUsage) cr.uniqueResult();          
     }
     
+    public void deleteTool(GtMasterUsage gtMasterUsage) throws Exception {
+        if (gtMasterUsage != null) {         
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            try {
+                tx.setTimeout(1000);
+                session.delete(gtMasterUsage);
+                tx.commit();
+            } catch (IllegalArgumentException iae) {
+                tx.rollback();
+                session.close();
+                Exception exception = new Exception(iae);
+                throw exception;
+            }finally{
+                session.close();
+            }
+        }        
+    }
+    
 }
