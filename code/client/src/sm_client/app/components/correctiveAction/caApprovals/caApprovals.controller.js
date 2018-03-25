@@ -110,7 +110,7 @@ allowAccess() {
       For accessType == "E" default permissions will apply*/
     if(this.userData.restrictSupplier){
         if( !this.userData.menuAccessMap.PStsApprovals336){
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WA;
             this.$state.go('error', { data: this.warningMessage });
         } else if( this.userData.menuAccessMap.PStsApprovals336.accessType == "E"){
             this.viewOnly = false;
