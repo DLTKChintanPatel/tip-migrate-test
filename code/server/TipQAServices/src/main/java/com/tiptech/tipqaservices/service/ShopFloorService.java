@@ -36,11 +36,8 @@ import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ShopRecordToolsResponseDTO;
@@ -279,13 +276,13 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
-        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
-        SFEClockResponseDTO response = new SFEClockResponseDTO();
-        response.setSfeClockList( sfeClockList );
-        return response;
-    }
+//    public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
+//        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+//        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
+//        SFEClockResponseDTO response = new SFEClockResponseDTO();
+//        response.setSfeClockList( sfeClockList );
+//        return response;
+//    }
 
     public BaseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
         BaseDTO response = new BaseDTO();

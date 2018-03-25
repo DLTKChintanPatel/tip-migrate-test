@@ -1,8 +1,10 @@
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
@@ -52,10 +54,12 @@ import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.UserPref;
 import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.sql.Clob;
@@ -91,6 +95,9 @@ public class UserService {
     
     @Autowired
     private GSetupDAO gSetupDAO;
+    
+    @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
     
     @Autowired
     private QueryDAO queryDAO;
@@ -258,6 +265,7 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             //In Supplier Management user would be supplier/internal user
+            //TODO given the position within an if with a reverse condition, this will never be executed
             if (!applicationId.equals(EnumTypes.APPLICATION_ID.SQM) && ((defaultAcIdSupplierRel == null)
                     || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(defaultAcIdSupplierRel.getSupplierNumber())))) {
                 userLoginResponseDTO.setLoginId(loginId);
@@ -295,8 +303,18 @@ public class UserService {
         userLoginResponseDTO.setIsAuthenticated(true);
         userLoginResponseDTO.setLastName(acIds.getLastname());
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
-        userLoginResponseDTO.setLastPasswordChangeDate(acIds.getPasswordChgDate());
-        userLoginResponseDTO.setChgPwNextLogin( acIds.getChgPwNextLogin() );
+        userLoginResponseDTO.setForcePasswordChange( acIds.getChgPwNextLogin() );
+        // only check if we don't already have to change pw
+        if ( !"T".equals( userLoginResponseDTO.getForcePasswordChange() ) &&
+                            gSetup.getFrcPasswordChg() != null && 
+                            gSetup.getFrcPasswordChg() > 0 ) {
+            Date chgDate = acIds.getPasswordChgDate();
+            Date today = dateUtils.getCurrentDBDate();
+            Date target = dateUtils.addDay( chgDate, gSetup.getFrcPasswordChg().intValue() );
+            if ( target.before( today ) ) {
+                userLoginResponseDTO.setForcePasswordChange( "T" );
+            }
+        }
         long currentSession = getAndIncrementSession();
         userLoginResponseDTO.setLoginSessionID(currentSession);
         String client = userLoginRequestDTO.getRemoteHost();
@@ -479,7 +497,20 @@ public class UserService {
         // setAllQueriesJSON(allQueriesJSON);
         
         userLoginResponseDTO.setSQMDashboardQueries(response);
-                
+        
+        // get show dashboard pref
+        GUserSettings gUserSettings = gUserSettingsDAO.getGUserSettings(loginId, "4", "GLOBAL_SETTING", "USER_PREFERENCES");
+        if(gUserSettings != null) {
+            Clob lData = gUserSettings.getLData();
+            String s = lData.getSubString(1, (int) lData.length());
+            StringReader sr = new StringReader(s);
+            ObjectMapper objectMapper = new ObjectMapper();
+            UserPref userPref = objectMapper.readValue(sr, UserPref.class);
+            if ( userPref != null ) {
+                userLoginResponseDTO.setShowDashboard( userPref.isShowDashboard() );
+            }
+        }
+                 
         return userLoginResponseDTO;
     }
     
