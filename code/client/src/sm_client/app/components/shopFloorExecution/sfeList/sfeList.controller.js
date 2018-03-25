@@ -169,25 +169,9 @@ class SfeListController extends ShopFloorExecutionController {
 
             if (e.key) {
                 let rowData = e.key;
-
                 super.setSelectedWorkOrderData(rowData, self.parentScope);
                 self.navigateToInstructionTab(rowData);
-
-                // super.setSelectedWorkOrderData(rowData, self.parentScope).then(result =>{
-                //     self.navigateToInstructionTab(rowData);
-                // });
-
-                // var deferred = super.setSelectedWorkOrderData(rowData, self.parentScope);
-                // deferred.done( function (result) {
-                //     self.navigateToInstructionTab(rowData);
-                // });
-
-                // self.domain.selectedWorkOrderData = rowData;
-                // self.domain.currentOperationInfo = {};
-                // self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
-                // super.setHeaderInfo(rowData, self.parentScope);
             }
-            $log.info("sfeList.onRowClick exit");
         }
 
         gridConfig['onRowRemoving'] = (e) => {

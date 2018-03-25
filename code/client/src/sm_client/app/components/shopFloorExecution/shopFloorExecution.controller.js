@@ -121,24 +121,27 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableSubMenu(thisScope) {
-        thisScope.completionDisabled = true
-        thisScope.shopDataDisabled = true
-        thisScope.clockOnActive = false
-        thisScope.clockOnDisable = true
+        $log.info("disableSubMenu");
+        let self = thisScope;
+        self.disableCompletion(self);
+        self.disableShopData(self);
+        self.deactiveClockOn(self);
+        self.disableClockOn(self);
     }
 
     subMenuDisableAll(thisScope) {
-        thisScope.completionDisabled = true
-        thisScope.shopDataDisabled = true
-        thisScope.clockOnActive = false
-        thisScope.clockOnDisable = true
-        thisScope.viewTimeDisabled = true
-        thisScope.serialNumbersDisabled = true
-        thisScope.fullScreenDisable = true
+        $log.info("subMenuDisableAll");
+        let self = thisScope;
+        self.disableSubMenu(self);
+        self.disableViewTime(self);
+        self.disableSerialNumbers(self);
+
+        thisScope.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
     }
 
     viewTimeEnable(thisScope) {
-        thisScope.viewTimeDisabled = false
+        let self = thisScope;
+        self.enableViewTime(self);
 
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
@@ -477,28 +480,6 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.current.recordIndex = self.domain.current.gridData.indexOf(rowData);
         self.setHeaderInfo(rowData, self);
         self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
-
-        // var deferred = self.loadWoOperationsList(self, self.domain.selectedWorkOrderData);
-        // deferred.done( function (result) {
-        //     return result;
-        // });
-
-
-        // self.loadWoOperationsList(self, self.domain.selectedWorkOrderData).then(data =>{
-        //     $log.info("setSelectedWorkOrderData exit 1");
-        //     result = data;
-        // });
-
-        // $log.info("setSelectedWorkOrderData exit 2");
-        // return result;
-
-        // var deferred = self.loadWoOperationsList(self, self.domain.selectedWorkOrderData);
-        // deferred.done( function (result) {
-        //     return result;
-        // });
-
-//        self.setLowestWoOpSelected(self, this.domain.originalOperationGridData);
-//        this.scope.$broadcast('LOAD_OPERATIONS');
     }
 
 	 //get SnSetup Data
@@ -540,7 +521,6 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
             thisScope.woIsActive = (rowData.rstatus == "A");
         }
-        $log.info("setHeaderInfo exit");
     }
 
     loadWoOperationsList(selectedWorkOrderData, thisScope){
@@ -557,17 +537,12 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.originalOperationGridData = {};
                     self.warningMessage = data.message;
                     self.openWarningModel();
-                    $log.info("loadWoOperationsList exit 1");
                 }
                 else{
                     self.domain.originalOperationGridData = data.data.workOrderOperationsList;
                     self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
-                    // self.setLowestWoOpSelected(self, self.domain.originalOperationGridData);
-                    $log.info("loadWoOperationsList exit 2");
                 }
             })
-        } else {
-            $log.info("loadWoOperationsList exit 3");
         }
     }
 
@@ -588,12 +563,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
 
             self.setCurrentOperation(rowToBeSelected, self);
-
-            // let dataGrid = getGridInstance(this.sfeOperationsGridContainer);
-            // dataGrid.selectRows(rowToBeSelected, false);
-            // this.enableDisableSubmenuElementsBasedOnSelectedRow(rowToBeSelected);
         }
-        $log.info("setLowestWoOpSelected exit");
     }
 
     setCurrentOperation(woOperation, parentScope) {
@@ -1575,28 +1545,31 @@ class ShopFloorExecutionController extends ComponentController {
         });
 
     }
-   clockOffWarning(){
+
+    clockOffWarning(){
         this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
         angular.element('#clockedOnModal').modal('show');
-   }
-   // Non Serilized Completion
-   nonSerializedCompletionModalOpen(){
-       angular.element("#nonSerializedCompletionModal").modal("show")
-       let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-       let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty: 0;
-       this.completionQty = workOrderQty - workOrderQty
-   }
-   nonSerializedCompleteClickOk(){
-       if(this.validateCompletionQty(this.completionQty)){
+    }
+
+    // Non Serilized Completion
+    nonSerializedCompletionModalOpen(){
+        angular.element("#nonSerializedCompletionModal").modal("show")
+        let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
+        let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty: 0;
+        this.completionQty = workOrderQty - workOrderQty
+    }
+
+    nonSerializedCompleteClickOk(){
+        if(this.validateCompletionQty(this.completionQty)){
             angular.element("#nonSerializedCompletionModal").modal("hide")
             this.updateCompletionQuantities()
-       }
-       else{
+        }
+        else{
 
        }
-   }
+    }
 
-   updateCompletionQuantities(){
+    updateCompletionQuantities(){
        let workOrderOperationStep ={
           workOrder : this.domain.selectedWorkOrderData.workOrder,
           operationStatus: this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.mfgQty + this.completionQty) ? "C":"S",
@@ -1659,9 +1632,6 @@ class ShopFloorExecutionController extends ComponentController {
        return {}
 
    }
-
-
-
 
 }
 

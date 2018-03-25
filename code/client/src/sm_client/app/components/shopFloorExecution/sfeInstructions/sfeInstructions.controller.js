@@ -56,14 +56,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             handle: 'img',
         });
 
-        // this.setInstructionHeader();
-
         if(this.domain.getSfeInstructionData()){
             this.instructionData = this.domain.getSfeInstructionData();
             this.setSpecificInstructions();
-        }else{
+        } else {
             this.getSpecificInstructions();
-            // this.setInstructionHeader();
         }
 
     }
@@ -95,7 +92,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 });
 
         }
-        $log.info("getSpecificInstructions exit");
     }
 
     setSpecificInstructions(){
@@ -164,7 +160,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
            this.currentIndex--;
            this.setSpecificInstructions();
         }
-
     }
 
     nextSpec(){
@@ -172,7 +167,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
            this.currentIndex++;
            this.setSpecificInstructions();
         }
-
     }
 
     lastSpec(){
@@ -184,6 +178,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.zoom++;
         $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
     }
+
     zoomOut(){
         if(this.zoom > 0){
             this.zoom--;
