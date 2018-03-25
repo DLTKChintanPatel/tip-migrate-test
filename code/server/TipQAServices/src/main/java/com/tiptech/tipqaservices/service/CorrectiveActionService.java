@@ -651,8 +651,24 @@ public class CorrectiveActionService {
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
-        
-        if (response == null) {
+        boolean hasAccessToPo = false;
+        if(userInfo.isSupplierLogin()){
+            Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
+            Set<String> supplierList = siteCodesBySupplierNum.keySet();
+            if(!StringHelper.isNullorEmpty(response.getSupplier()) && supplierList.contains(response.getSupplier())){
+                if(!userInfo.isActivateSupplierBySiteCode()){
+                    hasAccessToPo = true;
+                }else{
+                    Set<String> siteCodes = siteCodesBySupplierNum.get(response.getSupplier());
+                    if(!StringHelper.isNullorEmpty(response.getSiteCode()) && siteCodes.contains(response.getSiteCode())){
+                        hasAccessToPo = true;
+                    }
+                }
+            }
+        }else{
+            hasAccessToPo = true;
+        }
+        if (response == null || !hasAccessToPo) {
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
