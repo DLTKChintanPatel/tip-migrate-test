@@ -111,10 +111,19 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
             this.zoom = 1;
             $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+        } else {
+            this.instructionImage = null;
+            this.memoText = null;
         }
-        if(this.instructionImage == null){
-            angular.element("#sfeImageDiv").hide();
-            angular.element("#instructionsMemo").css('height','600px');
+
+        if(this.instructionImage == null) {
+            if(angular.element("#sfeImageDiv").is(":visible")) {
+                this.toggleImage();
+            }
+        } else {
+            if(angular.element("#sfeImageDiv").is(":hidden")) {
+                this.toggleImage();
+            }
         }
     }
 
@@ -126,6 +135,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }else{
                 angular.element("#instructionsMemo").css('height','600px');
             }
+        } else {
+            angular.element("#sfeImageDiv").hide();
+            angular.element("#instructionsMemo").css('height','600px');
         }
     }
 

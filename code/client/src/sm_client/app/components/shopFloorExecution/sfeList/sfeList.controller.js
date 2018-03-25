@@ -62,7 +62,7 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("QUERYPOP_READY: " + val);
             let runDefault = 'F';
             //TODO
-            self.sfSessionVarsPromise.then(data => {
+            self.parentScope.sfSessionVarsPromise.then(data => {
                 self.clockStatePromise.then(data => {
                     $log.info("QUERYPOP_READY: inside thens");
                     let clock = self.domain.clockState;
@@ -72,7 +72,7 @@ class SfeListController extends ShopFloorExecutionController {
                     defaultSFEQueryPopup(self, runDefault);
                 });
             });
-            
+
         });
 
         this.mapSource = new DevExpress.data.DataSource({

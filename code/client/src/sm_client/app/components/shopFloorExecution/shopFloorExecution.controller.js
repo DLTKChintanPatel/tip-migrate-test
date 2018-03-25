@@ -15,7 +15,7 @@ class ShopFloorExecutionController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.domain = shopfloorexecutiondomain;
         this.Scope = $scope.vm;
-        
+
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
@@ -33,7 +33,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.serialNumbersGridData = []
         this.viewTimeGridData = []
         this.shopToolsGridData =[];
-        this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog 
+        this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog
         this.laborType = "REG"
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -583,7 +583,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             // WR-I-35480-0034.09 - if all rows are completed, select last row
-            if (!rowToBeSelected) {
+            if (Object.keys(rowToBeSelected).length == 0) {
                 rowToBeSelected  = operationsList[operationsList.length - 1];
             }
 
@@ -1315,7 +1315,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     validateToolNumber(toolNum, toolUsage, gageValidate) {
-        var deferred = this.$q.defer();        
+        var deferred = this.$q.defer();
         let validation = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum);
@@ -1324,10 +1324,10 @@ class ShopFloorExecutionController extends ComponentController {
         if (dupExits){
             validation.validated = false;
             validation.message = "The Tool " + toolNum + ", has already been entered.";
-            validation.askToContinue = false; 
+            validation.askToContinue = false;
             validation.toolNumDesc = "";
             deferred.resolve(validation);
-        } else {        
+        } else {
             this.doToolValidation(toolNum, gageValidate).then(result => {
                 deferred.resolve(result);
             });
@@ -1336,7 +1336,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     doToolValidation(toolNum, gageValidate){
-        //call server to validate tool and skill. 
+        //call server to validate tool and skill.
         return this.dataService.validateToolNumber(toolNum, gageValidate).then(result =>{
             return {validated: result.data.validated, message: result.data.message, askToContinue: result.data.askToContinue, toolNumDesc: result.data.toolNumDesc};
         });
@@ -1351,13 +1351,13 @@ class ShopFloorExecutionController extends ComponentController {
                 loginid: this.userData.loginId,
                 dateUsed: 0,
                 businessUnit: this.userData.businessUnit,
-                partNumber: this.domain.selectedWorkOrderData.partNumber, 
+                partNumber: this.domain.selectedWorkOrderData.partNumber,
                 workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
                 operation: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                gtMasterUsagePk: 0                     
-            }; 
+                gtMasterUsagePk: 0
+            };
             $log.info('New Tool entered. ', newTool);
             //Save to database
             return this.saveTool(newTool).then(result => {
@@ -1370,11 +1370,11 @@ class ShopFloorExecutionController extends ComponentController {
             $('#txtToolNumber').focus();
             this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
             this.toolNumEntry.toolNumDesc = "";
-        });   
+        });
     }
-    
+
     saveTool(sfeToolUsageRec){
-        return this.dataService.sfeSaveTool(sfeToolUsageRec).then(result => result.data);  
+        return this.dataService.sfeSaveTool(sfeToolUsageRec).then(result => result.data);
     }
 
     deleteTool() {
@@ -1394,16 +1394,16 @@ class ShopFloorExecutionController extends ComponentController {
                 index = i;
             }
         }
-        
+
         if (index > -1) {
             let params = {
                 toolNum:shopToolsGridData[index].toolNum,
                 operation: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                businessUnit: this.userData.businessUnit 
+                businessUnit: this.userData.businessUnit
             }
-            this.dataService.sfeDeleteTool(params).then(result => result.data);   //Delete from database.        
+            this.dataService.sfeDeleteTool(params).then(result => result.data);   //Delete from database.
             shopToolsGridData.splice(index,1);  //Delete tool from tool storage array.
         }
     }
@@ -1427,7 +1427,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     doFocus() {
-        if (this.focusId) { //set focus for validation.        
+        if (this.focusId) { //set focus for validation.
             $('#' + this.focusId).focus();
             this.focusId = "";
         }
@@ -1571,9 +1571,9 @@ class ShopFloorExecutionController extends ComponentController {
             controlMfg: this.domain.currentOperationInfo.opControlManufacturing
         }
         this.dataService.getGSerialAssignRecords(params).then(result =>{
-            
+
         });
-    
+
     }
    clockOffWarning(){
         this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
@@ -1617,13 +1617,13 @@ class ShopFloorExecutionController extends ComponentController {
        }
        this.dataService.updateCompletionQuantities(params).then(data =>{
            if(data.data.message == "NOT_SAVED"){
-               
+
            }
            else if(data.data.message){
 
            }
            else{
-               
+
                 this.scope.$broadcast('LOAD_OPERATIONS');
            }
        })
@@ -1652,12 +1652,12 @@ class ShopFloorExecutionController extends ComponentController {
                     if((i+1) < this.domain.originalOperationGridData.length){
                         return this.domain.originalOperationGridData[i+1]
                     }
-                    
+
                 }
             }
        }
        return {}
-        
+
    }
 
 
