@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 //import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
@@ -63,7 +64,9 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
+import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -152,6 +155,9 @@ public class ShopFloorService {
     
     @Autowired
     private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
+    
+    @Autowired
+    private ToolUsageService toolUsageService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -760,13 +766,10 @@ public class ShopFloorService {
     
     public SFEToolUsageSaveResponseDTO saveTool(SFEToolUsageDTO req) throws Exception{
         SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
-        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        RecordToolUsageRequestDTO recordToolUsageRequestDTO = new RecordToolUsageRequestDTO();
         
-        BeanUtils.copyProperties(req, gtMasterUsage);        
-        gtMasterUsage.setModule("SN");
-        gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
-        gtMasterUsage = sfeToolUsageDAO.saveTool(gtMasterUsage);        
-        BeanUtils.copyProperties(gtMasterUsage, req);   //merge back modified values.     
+        BeanUtils.copyProperties(req, recordToolUsageRequestDTO);
+        updateToolUsageSN(recordToolUsageRequestDTO); // update GT_Master and GtPreventMaintenance
         resp.setSfeToolUsageDTO(req);  //return new values to caller. 
         return resp;
     }
@@ -776,6 +779,16 @@ public class ShopFloorService {
         List<GtMasterUsage> gtMasterUsageData = sfeToolUsageDAO.getGtMasterUsageData(req);
         BeanUtils.copyProperties(req, gtMasterUsage);
         sfeToolUsageDAO.deleteTool(gtMasterUsageData);
+    }
+    
+    public void updateToolUsageSN(RecordToolUsageRequestDTO req) throws Exception {
+        if (isNull(req)) {
+            throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
+        }
+        
+        req.setModule("SN");
+        req.setDateUsed(dateUtils.getCurrentDBDate());
+        toolUsageService.update(ToolUpdateType.Tool, req);            
     }
 
 }
