@@ -16,6 +16,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.Scope = $scope.vm;
 
+        this.serialNumbers = null;
+        
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
@@ -1540,15 +1542,29 @@ class ShopFloorExecutionController extends ComponentController {
             subStepOrder: this.domain.currentOperationInfo.stepOrderSub,
             controlMfg: this.domain.currentOperationInfo.opControlManufacturing
         }
-        this.dataService.getGSerialAssignRecords(params).then(result =>{
-
+        this.dataService.getGSerialAssignRecords(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningModalParent").modal("show")
+            } else {
+                if(data.data.serializedWorkOrder == true){
+                    this.serialNumbers = data.data.gSerialUnassigned;
+                    angular.element("#serialCompletionModal").modal("show");
+                }
+            }
         });
-
     }
 
-    clockOffWarning(){
-        this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
-        angular.element('#clockedOnModal').modal('show');
+    snCompletionRight(){
+        var selectedOpts = $('#unassignedSerial option:selected');
+        $('#assignedSerial').append($(selectedOpts).clone());
+        $(selectedOpts).remove();
+    }
+
+    snCompletionRightAll(){
+        var selectedOpts = $('#unassignedSerial option');
+        $('#assignedSerial').append($(selectedOpts).clone());
+        $(selectedOpts).remove();
     }
 
     // Non Serilized Completion
@@ -1633,6 +1649,48 @@ class ShopFloorExecutionController extends ComponentController {
 
    }
 
+
+    snCompletionLeft(){
+        var selectedOpts = $('#assignedSerial option:selected');
+        $('#unassignedSerial').append($(selectedOpts).clone());
+        $(selectedOpts).remove();
+    }
+
+    snCompletionLeftAll(){
+        var selectedOpts = $('#assignedSerial option');
+        $('#unassignedSerial').append($(selectedOpts).clone());
+        $(selectedOpts).remove();
+    }
+
+    allocateSerialNumbers(){
+        var selectedOpts = $('#assignedSerial option');
+    }
+
+    inputSerial(){
+        
+        var found = false;
+        var selectedOpts = $('#assignedSerial option');
+        for(var i = 0 ;i < selectedOpts.length ;i++){
+            if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
+                var found = true;
+                $('#unassignedSerial').append($(selectedOpts[i]).clone());
+                $(selectedOpts[i]).remove();
+                $('#inputAssignedSerial').val("");
+            }
+        }
+        if(found == false){
+            selectedOpts = $('#unassignedSerial option');
+            console.log($('#inputAssignedSerial').val());
+            for(var i = 0 ;i < selectedOpts.length ;i++){
+                if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
+                    var found = true;
+                    $('#assignedSerial').append($(selectedOpts[i]).clone());
+                    $(selectedOpts[i]).remove();
+                    $('#inputAssignedSerial').val("");
+                }
+            }
+        }
+    }
 }
 
 export default ShopFloorExecutionController;
