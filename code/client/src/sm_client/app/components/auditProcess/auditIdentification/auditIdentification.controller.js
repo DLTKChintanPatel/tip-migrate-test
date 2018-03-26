@@ -1108,7 +1108,11 @@ class AuditIdentificationController extends AuditProcessController {
             //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).then(data =>{
                 if(data.message){
-                    this.warningMessage = data.message
+                    if (data.message.indexOf("exception") >= 0) {
+                        this.warningMessage = data.message;
+                    } else {
+                        this.warningMessage = this.vari[0][data.message];
+                    }
                     angular.element('#warningMess').modal('show');
                 }
                 else{
@@ -1268,9 +1272,13 @@ class AuditIdentificationController extends AuditProcessController {
                     
                     this.auditIdentificationService.saveAmAuditToCommodity(params).then(data => {
                         if(data.message){
-                            this.warningMessage = data.message
+                            if (data.message.indexOf("exception") >= 0) {
+                                this.warningMessage = data.message;
+                            } else {
+                                this.warningMessage = this.vari[0][data.message];
+                            }
                             angular.element('#warningMess').modal('show');
-                        } else {
+                        }else {
                             this.commodityCodeListData = data.amAuditToCommList
                         }
                     })
@@ -1360,7 +1368,11 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.auditIdentificationService.saveAmAuditToPartNumber(params).then(data =>{
                         if(data.message){
-                            this.warningMessage = data.message
+                            if (data.message.indexOf("exception") >= 0) {
+                                this.warningMessage = data.message;
+                            } else {
+                                this.warningMessage = this.vari[0][data.message];
+                            }
                             angular.element('#warningMess').modal('show');
                         }
                         else{
@@ -1466,7 +1478,11 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.auditIdentificationService.savePartGroupList(params).then(data =>{
                         if(data.message){
-                            this.warningMessage = data.message
+                            if (data.message.indexOf("exception") >= 0) {
+                                this.warningMessage = data.message;
+                            } else {
+                                this.warningMessage = this.vari[0][data.message];
+                            }
                             angular.element('#warningMess').modal('show');
                         }
                         else{
@@ -1564,7 +1580,11 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.auditIdentificationService.saveProcessCodeList(params).then(data =>{
                         if(data.message){
-                            this.warningMessage = data.message
+                            if (data.message.indexOf("exception") >= 0) {
+                                this.warningMessage = data.message;
+                            } else {
+                                this.warningMessage = this.vari[0][data.message];
+                            }
                             angular.element('#warningMess').modal('show');
                         }
                         else{
