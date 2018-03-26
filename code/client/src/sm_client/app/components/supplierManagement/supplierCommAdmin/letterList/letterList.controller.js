@@ -76,7 +76,8 @@ class LetterListController extends SupplierCommAdminController{
 
     loadData(){
         var params = {
-            "businessUnit" : this.userData.businessUnit
+            "businessUnit" : this.userData.businessUnit,
+            "allowQueryLbu" : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
         }
         this.letterListService.letterSetupData = this.letterListService.getLetterSetupListData(params)
         .then(data => {
