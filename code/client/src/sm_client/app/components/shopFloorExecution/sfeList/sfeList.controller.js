@@ -83,8 +83,6 @@ class SfeListController extends ShopFloorExecutionController {
 
         });
 
-
-
         $scope.$on('SFE_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
             });

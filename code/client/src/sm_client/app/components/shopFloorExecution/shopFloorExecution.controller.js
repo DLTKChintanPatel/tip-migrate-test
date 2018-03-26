@@ -1823,8 +1823,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.current.recordIndex = 0;
             $log.info("recordIndex: " + this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData);
+            $log.info("rowData: " + rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
@@ -1833,8 +1834,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.current.recordIndex--;
             $log.info("recordIndex: " + this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData);
+            $log.info("rowData: " + rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
@@ -1843,8 +1845,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.current.recordIndex++;
             $log.info("recordIndex: " + this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData);
+            $log.info("rowData: " + rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
@@ -1853,8 +1856,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.current.recordIndex = this.domain.current.gridData.length -1;
             $log.info("recordIndex: " + this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData);
+            $log.info("rowData: " + rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 }
