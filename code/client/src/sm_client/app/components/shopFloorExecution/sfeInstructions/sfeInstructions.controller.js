@@ -59,6 +59,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if(this.domain.getSfeInstructionData()){
             this.instructionData = this.domain.getSfeInstructionData();
             this.setSpecificInstructions();
+            this.setInstructionHeader();
         } else {
             this.getSpecificInstructions();
         }

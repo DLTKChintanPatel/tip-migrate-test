@@ -123,117 +123,16 @@ class SfeListController extends ShopFloorExecutionController {
         return gridConfig;
     }
 
-    // performValidationForSelectedRow(selectedRow){
-    performValidationForSelectedRow(selectedRow){
-        let params ={
-            operationCode: selectedRow.operationCode,
-            businessUnit: this.userData.businessUnit,
-            masterBusinessUnit: this.userData.masterBusinessUnit,
-            loginid: this.userData.loginId,
-            workOrder: this.domain.selectedWorkOrderData.workOrder,
-            stepOrder: selectedRow.stepOrder? selectedRow.stepOrder.toString():"",
-            stepOrderSub: selectedRow.stepOrderSub? selectedRow.stepOrderSub.toString():"",
-        }
-        this.sfeOperationsService.validateUserSkillLevelForOperation(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                this.openWarningModel()
-            }
-            else{
-                if(!data.clockOn){
-                    super.deactiveClockOn(this.parentScope)
-                    if((this.domain.currentOperationInfo.hasBeenOverridden && this.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && this.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode) ||data.hasSkills){
-                        if(selectedRow.operationStatus != "C"){
-                            //process
-                            this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
-                            this.domain.currentOperationInfo.isOperationEditable = true
-                            this.domain.currentOperationInfo.isOperationReadOnly = false
-                            this.domain.currentOperationInfo.operation = data.operationRecord
-                            this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                        }
-                        else{
-                            this.disableSubMenu();
-                            this.domain.currentOperationInfo.isOperationEditable = false
-                            this.domain.currentOperationInfo.isOperationReadOnly = true
-                            this.domain.currentOperationInfo.operation = data.operationRecord
-                            this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                            //Do nothing : No Message provided in Requirments or Wireframe
-                        }
-                    }
-                    else{
-                        this.domain.currentOperationInfo.hasBeenOverridden = false
-                        this.warningMessage = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION //Override functionality here will be chnaged in different task
-                        this.domain.currentOperationInfo.isOperationEditable = false
-                        this.domain.currentOperationInfo.isOperationReadOnly = false
-                        this.domain.currentOperationInfo.operation = data.operationRecord
-                        this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                        super.openSkillLevelModal(data, this.parentScope);
-                        this.disableSubMenu();
-                    }
-                }
-                else{
-                    //Clocked ON
-                    this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow)
-                    super.activeClockOn(this.parentScope)
-                    this.domain.currentOperationInfo.isOperationEditable = true
-                    this.domain.currentOperationInfo.isOperationReadOnly = false
-                    this.domain.currentOperationInfo.operation = data.operationRecord
-                    this.domain.currentOperationInfo.woOperationStepRecord = selectedRow
-                }
-            }
-        })
-    }
-
-    // navigateToIdentificationTab(rowData) {
-    //     let params = { ncDTO: rowData, fromState: this.fromState };
-    //     $log.info('navigateToOperations', params);
-    //     this.navigateToIdentification(params);
-    // }
-
     changeSelectedRow(selectedRow) {
         $log.info("changeSelectedRow enter");
     	if (this.sfeOperationsGridData) {
             let dataGrid = getGridInstance(this.sfeOperationsGridContainer);
             dataGrid.selectRows(selectedRow, false);
-            this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow);
-
-    	    if(selectedRow && selectedRow.operationCode ){
-    	        if(!super.woIsEditable(this.parentScope) || (selectedRow.operationCode && selectedRow.altOperation != "N")) {
-    	            super.disableCompletion(this.parentScope);
-    	            super.disableShopData(this.parentScope);
-    	            super.disableClockOn(this.parentScope);
-    	            super.disableViewTime(this.parentScope);
-    	            this.domain.clearOperationDependentData();
-    	        }
-    	        else if(selectedRow.operationCode){
-    	            this.performValidationForSelectedRow(selectedRow)
-    	            this.domain.clearOperationDependentData();
-    	        }
-    	    }
     	}
     }
 
     openWarningModel(){
         angular.element("#sfeOperationListWarnModel").modal("show")
-    }
-
-    enableDisableSubmenuElementsBasedOnSelectedRow(row){
-        if(!angular.equals(row, {})){
-            if(row.altOperation == "N" && row.operationStatus != "C"){
-                super.enableCompletion(this.parentScope);
-                super.enableShopData(this.parentScope);
-                super.enableClockOn(this.parentScope);
-                super.enableViewTime(this.parentScope)
-
-            }
-            else if(row.altOperation != "N"){
-                super.disableCompletion(this.parentScope);
-                super.disableShopData(this.parentScope);
-                super.disableClockOn(this.parentScope)
-                super.disableViewTime(this.parentScope)
-                // super.enableClickOn(this.parentScope)
-            }
-        }
     }
 
     priorStepOrdersIncomplete(row){
@@ -247,10 +146,6 @@ class SfeListController extends ShopFloorExecutionController {
             return true
         }
         return false
-    }
-
-    disableSubMenu(){
-        super.disableSubMenu(this.parentScope);
     }
 
     warningClickOk(){
