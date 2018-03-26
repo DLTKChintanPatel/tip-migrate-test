@@ -507,7 +507,7 @@ public class UserService {
             ObjectMapper objectMapper = new ObjectMapper();
             UserPref userPref = objectMapper.readValue(sr, UserPref.class);
             if ( userPref != null ) {
-                userLoginResponseDTO.setShowDashboard( userPref.isShowDashboard() );
+                userLoginResponseDTO.setShowDashboard( userPref.showDashboard );
             }
         }
                  

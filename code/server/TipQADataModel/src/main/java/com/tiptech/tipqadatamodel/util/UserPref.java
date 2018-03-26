@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
@@ -14,26 +15,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties( ignoreUnknown = true )
 public class UserPref {
 
-    private boolean ShowDashboard;
-    private boolean ClockOffCompletingSFEOP;
+    @JsonProperty( "ShowDashboard" )
+    public boolean showDashboard;
+    @JsonProperty( "ClockOffCompletingSFEOP" )
+    public boolean clockOffCompletingSFEOP;
 
     public UserPref () {
-    }
-
-    public boolean isShowDashboard () {
-        return ShowDashboard;
-    }
-
-    public void setShowDashboard ( boolean ShowDashboard ) {
-        this.ShowDashboard = ShowDashboard;
-    }
-
-    public boolean isClockOffCompletingSFEOP () {
-        return ClockOffCompletingSFEOP;
-    }
-
-    public void setClockOffCompletingSFEOP ( boolean ClockOffCompletingSFEOP ) {
-        this.ClockOffCompletingSFEOP = ClockOffCompletingSFEOP;
     }
 
 }
