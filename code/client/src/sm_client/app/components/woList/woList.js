@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import WoListService from './woList.svc';
 import Grid from '../grid/grid';
-import domain from './wolist.domain';
+import WoListDomain from './woList.domain';
 
 let woListModule = angular.module('woList', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
@@ -25,6 +25,6 @@ let woListModule = angular.module('woList', [
     })
     .directive('wolist', woListComponent)
     .factory('WoListService', WoListService.factory)
-    .factory('domain', domain.factory);
+    .factory('WoListDomain', WoListDomain.factory);
 
 export default woListModule;

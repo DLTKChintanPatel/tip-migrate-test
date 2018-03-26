@@ -1,6 +1,7 @@
 import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
+import './transfer/transfer';
 import './woList/woList';
 import './auditprocess/auditprocess'
 import './auditscheduling/auditscheduling'
@@ -25,6 +26,7 @@ export default angular.module('app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'woList',
+    'transfer',
     "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',

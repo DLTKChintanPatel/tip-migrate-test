@@ -6,16 +6,16 @@ import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
-const REST = new WeakMap();
+//const REST = new WeakMap();
 
 class WoListController extends ComponentController {
-    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
+    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, WoListDomain, $sessionStorage,$timeout,$element){
         super('woList', dataService, $state, $q, $scope);
         this.woListService = WoListService;
-        this.domain = domain;
+        this.domain = WoListDomain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
-        REST.set(this, dataService);
+        //REST.set(this, dataService);
         this.vari;
 
         super.activate();
@@ -23,48 +23,10 @@ class WoListController extends ComponentController {
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
-        let forcePasswordChange = this.userData.forcePasswordChange;
-        if ( forcePasswordChange === 'T' ) {
-            this.openForcePassword();
-        }
     
-        console.log("LoggedIn UserId",this.userData.loginId);
-        let hasLangObj = this.userData.hasLangObj;
-        if(!hasLangObj){
-            let loginIdObj ={loginId:this.userData.loginId};
-            REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
-                console.log("PREFERED LANGUAGE",result.data);
-                    // console.log("LDATA",JSON.parse(resultLang.data.ldata));
-                    // let tempLData = JSON.parse(result.data.ldata);
-                    let tempLData = null;
-                    let langObj = {}
-                    let mruObj = {}
-                    if(tempLData == null){
-                        mruObj = {
-                            workorder: [],
-                        }
-                        langObj = {
-                        language: 'en_US'
-                        }
-                        tempLData = {workorder: [],language: 'en_US'}
-                    }else{
-                        langObj = {
-                            language: tempLData.language
-                        }
-                    }
-                    REST.get(this).getLanguage(langObj).then(resultLang => {
-                        this.language = resultLang.data;
-                        REST.get(this).setLanguage(this.language);
-                        console.log("usersvc",this.language);
-                        this.userData.hasLangObj = true;
-                        this.setLanguage();
-                    });
-                    console.log("tempLData",tempLData);
-                    REST.get(this).setMRUToDataService(tempLData);
-            });
-        }else{
-            this.setLanguage();
-        }
+        $log.info("LoggedIn UserId",this.userData.loginId);
+        
+        this.setLanguage();
 
         var self = this;
 
@@ -124,45 +86,6 @@ class WoListController extends ComponentController {
             this.loadSupplierPerformanceDashboard();            
         }
          
-    }
-
-    openForcePassword() {
-        this.loginId = this.userData.loginId;
-        this.password = "";
-        this.newpassword = "";
-        this.confirmpassword = "";
-        angular.element('#forceChangeFailed').modal('hide');
-        angular.element('#forcePassword').modal('show');
-    }
-
-    forceChangePSW() {
-        let params = {
-            loginId : this.userData.loginId,//this.loginId,
-            password : this.password,
-            newpassword: this.newpassword,
-            confirmpassword : this.confirmpassword
-        }
-        let self = this;
-        this.dataService.changePassword(params).then(result =>{
-            let message = result.data.message;
-            console.log(message);
-            if(message == "SUCCESS") {
-                self.frcPasswordChange = false;
-                angular.element('#forcePassword').modal('hide');
-                angular.element('#successUpdate').modal('show');
-                self.loginId ="";
-                self.password = "";
-                self.newpassword="";
-                self.confirmpassword="";
-            } else {
-                let messageMap = self.vari[0];
-                if(message){
-                    self.error =  messageMap[message];
-                }
-                angular.element('#forcePassword').modal('hide');
-                angular.element('#forceChangeFailed').modal('show');
-            }
-        });
     }
 
     loadSupplierPerformanceDashboard() {
