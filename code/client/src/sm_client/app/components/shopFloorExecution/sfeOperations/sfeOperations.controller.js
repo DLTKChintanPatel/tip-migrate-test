@@ -16,6 +16,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.parentScope = $scope.$parent.$parent.vm;
         super.viewTimeEnable(this.parentScope);
         this.sfeOperationsGridData = [];
+        // this.fromBroadcast= false
         // if(this.internalUserOrAdmin){
         //     this.qyeryButton = true;
         // }else{
@@ -47,6 +48,10 @@ class SfeListController extends ShopFloorExecutionController {
             });
         }
 
+        $scope.$on('LOAD_OPERATIONS', function (event, arg) {
+            self.loadOperationsList();
+        });
+
         this.loadOperationsList();
         super.enableSerialNumbers(this.parentScope);
         this.hideSideBar();
@@ -58,7 +63,7 @@ class SfeListController extends ShopFloorExecutionController {
             this.sfeOperationsGridData = this.workOrderOperationsList;
         }
 
-       this.domain.originalOerationGridData = this.workOrderOperationsList
+        this.domain.originalOperationGridData = this.workOrderOperationsList
     }
 
     listGetGridConfig(self) {
