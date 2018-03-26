@@ -5,18 +5,18 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 class SfeInstructionsController extends ShopFloorExecutionController {
     constructor(sfeInstructionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeInstructions', dataService, shopfloorexecutiondomain, sfeInstructionsService, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+
         this.instructionService = sfeInstructionsService;
 
         this.instructionImage = null;
         this.memoText = null;
-        
+
         this.zoom = 1;
 
         this.currentIndex = 0;
 
         this.instructionData = null;
-        
+
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "SN",
@@ -29,8 +29,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             viewingDoc: false
         };
 
-        this.activate();
         var self = this;
+        $scope.$on('OPERATION_CHANGED',function(event,arg){
+            $log.info("specificInstructions OPERATION_CHANGED");
+            self.getSpecificInstructions();
+        });
+
+        this.activate();
         $scope.$on('sfeFullScreenModal', function(event,arg){
             $( "#sfeModalInstructionImageDiv" ).draggable({
                 handle: 'img',
@@ -42,6 +47,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             angular.element("#instructionPopup").modal("show");
 
         });
+
     }
 
     activate(){
@@ -50,54 +56,70 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             handle: 'img',
         });
 
-        this.setInstructionHeader();
-
         if(this.domain.getSfeInstructionData()){
             this.instructionData = this.domain.getSfeInstructionData();
             this.setSpecificInstructions();
-        }else{
+        } else {
             this.getSpecificInstructions();
         }
-        
+
     }
 
     getSpecificInstructions(){
+        $log.info("getSpecificInstructions enter");
+        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
+            let request = {
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                partNumber: this.domain.selectedWorkOrderData.partNumber,
+                workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                businessUnit: this.userData.businessUnit
+            }
 
-        let request = {
-            operationCode: this.domain.currentOperationInfo.operation.operationCode,
-            partNumber: this.domain.selectedWorkOrderData.partNumber,
-            workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-            stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            businessUnit: this.userData.businessUnit
+            this.instructionService.getSFEInstructionData(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data.message });
+                    }
+                    else{
+                        this.instructionData = data;
+                        this.domain.setSfeInstructionData(data);
+                        this.setSpecificInstructions();
+                        this.setInstructionHeader();
+                    }
+                });
+
         }
-
-        this.instructionService.getSFEInstructionData(request)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    self.$state.go('error', { data: data.message });
-                } 
-                else{
-                    this.instructionData = data;
-                    this.domain.setSfeInstructionData(data);
-                    this.setSpecificInstructions();
-                }
-            });
     }
 
     setSpecificInstructions(){
         if(this.instructionData.instructionData.length > 0){
-            this.instructionImage = this.instructionData.instructionData[this.currentIndex].attatchment.attachment;
-            this.memoText = this.instructionData.instructionData[this.currentIndex].memoText;
-            this.instructionAttachSettings.attachmentGrp = this.instructionData.instructionData[this.currentIndex].attachmentGrp;
-            this.instructionAttachSettings.businessUnit = this.instructionData.instructionData[this.currentIndex].attachmentGrpBusinessUnit;
+            let thisInstruction = this.instructionData.instructionData[this.currentIndex];
+            if (thisInstruction.attatchment) {
+                this.instructionImage = thisInstruction.attatchment.attachment;
+            } else {
+                this.instructionImage = null;
+            }
+            this.memoText = thisInstruction.memoText;
+            this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
+            this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
             this.zoom = 1;
             $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+        } else {
+            this.instructionImage = null;
+            this.memoText = null;
         }
-        if(this.instructionImage == null){
-            angular.element("#sfeImageDiv").hide();
-            angular.element("#instructionsMemo").css('height','600px');
+
+        if(this.instructionImage == null) {
+            if(angular.element("#sfeImageDiv").is(":visible")) {
+                this.toggleImage();
+            }
+        } else {
+            if(angular.element("#sfeImageDiv").is(":hidden")) {
+                this.toggleImage();
+            }
         }
     }
 
@@ -109,18 +131,22 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }else{
                 angular.element("#instructionsMemo").css('height','600px');
             }
+        } else {
+            angular.element("#sfeImageDiv").hide();
+            angular.element("#instructionsMemo").css('height','600px');
         }
     }
 
     setInstructionHeader(){
-
-        this.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-        this.stepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
-        this.subStepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
-        this.mfgComplete = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
-        this.acceptedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted;
-        this.ncrQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
-        this.scrapQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap;
+        if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
+            this.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            this.stepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+            this.subStepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+            this.mfgComplete = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
+            this.acceptedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted;
+            this.ncrQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
+            this.scrapQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap;
+        }
     }
 
     firstSpec(){
@@ -132,17 +158,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if(this.currentIndex > 0)
         {
            this.currentIndex--;
-           this.setSpecificInstructions(); 
+           this.setSpecificInstructions();
         }
-        
     }
 
     nextSpec(){
         if(this.currentIndex < this.instructionData.instructionData.length-1){
            this.currentIndex++;
-           this.setSpecificInstructions(); 
+           this.setSpecificInstructions();
         }
-        
     }
 
     lastSpec(){
@@ -154,12 +178,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.zoom++;
         $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
     }
+
     zoomOut(){
         if(this.zoom > 0){
             this.zoom--;
             $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
         }
-        
+
     }
 
     modalShowImage(){
@@ -171,7 +196,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         angular.element("#sfeModalImage").hide();
         angular.element("#sfeMemotext").show();
     }
-    
+
 
 }
 

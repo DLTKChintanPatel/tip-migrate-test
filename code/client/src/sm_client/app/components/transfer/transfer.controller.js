@@ -1,0 +1,204 @@
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../components.controller';
+import controller from '../../app.controller';
+import lodash from 'lodash';
+import moment from 'moment';
+
+const REST = new WeakMap();
+
+class TransferController extends ComponentController {
+    constructor (dataService, TransferService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
+        super('transfer', dataService, $state, $q, $scope);
+        this.dataService = dataService;
+        this.transferService = TransferService;
+        this.domain = domain;
+        this.$timeout = $timeout;
+        REST.set(this, dataService);
+        this.vari;
+
+        super.activate();
+        //$('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
+        this.userData = this.dataService.getUser().getUserData();
+
+        let hasLangObj = this.userData.hasLangObj;
+        if(!hasLangObj){
+            let loginIdObj ={loginId:this.userData.loginId};
+            REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
+                console.log("PREFERED LANGUAGE",result.data);
+                    // console.log("LDATA",JSON.parse(resultLang.data.ldata));
+                    // let tempLData = JSON.parse(result.data.ldata);
+                    let tempLData = null;
+                    let langObj = {}
+                    let mruObj = {}
+                    if(tempLData == null){
+                        mruObj = {
+                            workorder: [],
+                        }
+                        langObj = {
+                        language: 'en_US'
+                        }
+                        tempLData = {workorder: [],language: 'en_US'}
+                    }else{
+                        langObj = {
+                            language: tempLData.language
+                        }
+                    }
+                    REST.get(this).getLanguage(langObj).then(resultLang => {
+                        this.language = resultLang.data;
+                        REST.get(this).setLanguage(this.language);
+                        console.log("usersvc",this.language);
+                        this.userData.hasLangObj = true;
+                        this.setLanguage();
+                    });
+                    console.log("tempLData",tempLData);
+                    REST.get(this).setMRUToDataService(tempLData);
+            });
+        } else {
+            this.setLanguage();
+        }
+
+        var self = this;
+
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("transfer tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+
+        this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
+        this.scope = $scope;
+
+        this.forcePasswordChange = this.userData.forcePasswordChange;
+        $log.info("forcePasswordChange: " + this.forcePasswordChange);
+        if ( this.forcePasswordChange === 'T' ) {
+            this.openForcePassword();
+        } else {
+            this.doTransfer();
+        }
+    }
+
+    doTransfer() {
+        $log.info("doTransfer");
+
+        angular.element('#successForce').modal('hide');
+
+        if ( this.userData.showDashboard ) {
+            this.$state.go('app.wolist');
+            return;
+        }
+        if ( (this.userData.menuAccessMap.PSfrmAMAudit384 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.AMfrmAMAudit384 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+            this.$state.go('app.auditprocess.auditlist');
+            return;
+        }
+        if ( (this.userData.menuAccessMap.PSfrmCaProcess1 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.CAfrmCaProcess1 || (!vm.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+            this.$state.go('app.correctiveaction.calist');
+            return;
+        }
+        if ( (this.userData.menuAccessMap.PSfrmNcProcess65 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.NCfrmNcProcess65 || (!this.userData.isWebAdmin && this.userData.restrictSupplier)) ) {
+            this.$state.go('app.nonconformance.nclist');
+            return;
+        }
+        if ( this.userData.menuAccessMap.PSfrmRIInspect2 || !this.userData.restrictSupplier ) {
+            this.$state.go('app.sourceinspection.sourcelist');
+            return;
+        }
+        if ( this.userData.menuAccessMap.SRfrmSupplier3 ) {
+            this.$state.go('app.suppliermaster.supplierquery');
+            return;
+        }
+        if ( this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+            this.$state.go('app.suppliermanagement.letterdistribution');
+            return;
+        }
+        if ( (this.userData.menuAccessMap.PSfrmCalcRating3 || !this.userData.restrictSupplier) && (this.userData.menuAccessMap.SRfrmCalcRating3) ) {
+            this.$state.go('app.processmonthlyresults.receivingdelivery');
+            return;
+        }
+        if ( this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
+            this.$state.go('app.suppliermanagement.purchasingdetail.gridview');
+            return;
+        }
+        if ( this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
+            this.$state.go('app.suppliermanagement.supplierrecovery');
+            return;
+        }
+        if ( this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
+            this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+            return;
+        }
+        if ( this.userData.menuAccessMap.SFEfrmSfeProcess822 ) {
+            this.$state.go('app.shopfloorexecution.sfelist');
+            return;
+        }
+        this.$state.go('app.wolist');
+    }
+
+    openForcePassword() {
+        this.loginId = this.userData.loginId;
+        this.password = "";
+        this.newpassword = "";
+        this.confirmpassword = "";
+        angular.element('#forceChangeFailed').modal('hide');
+        angular.element('#forcePassword').modal('show');
+    }
+
+    donePassword() {
+        angular.element('#successForce').modal('hide');
+        angular.element('#forcePassword').modal('hide');
+        angular.element('#forceChangeFailed').modal('hide');
+        this.$timeout(() => { this.doTransfer();}, 200);
+        //
+        // this.doTransfer();
+    }
+
+    forceChangePSW() {
+        let params = {
+            loginId : this.userData.loginId,//this.loginId,
+            password : this.password,
+            newpassword: this.newpassword,
+            confirmpassword : this.confirmpassword
+        }
+        let self = this;
+        this.dataService.changePassword(params).then(result =>{
+            let message = result.data.message;
+            console.log(message);
+            if(message == "SUCCESS") {
+                self.frcPasswordChange = false;
+                angular.element('#forcePassword').modal('hide');
+                angular.element('#successForce').modal('show');
+                angular.element('#forcePassword').modal('hide');
+                self.loginId ="";
+                self.password = "";
+                self.newpassword="";
+                self.confirmpassword="";
+            } else {
+                let messageMap = self.vari[0];
+                if(message){
+                    self.error =  messageMap[message];
+                }
+                angular.element('#forcePassword').modal('hide');
+                angular.element('#forceChangeFailed').modal('show');
+            }
+        });
+    }
+ 
+    setLanguage() {
+        this.vari = this.dataService.returnLanguage();
+    }
+
+}
+export default TransferController;

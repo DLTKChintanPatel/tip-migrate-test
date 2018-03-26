@@ -208,7 +208,9 @@ License: You must have a valid license purchased only from themeforest(the above
 						function success(result) {
 						  console.log('Response ',result);
 						  if(result.messageType == 'INFO'){
-							  window.location.replace("index.spa.html#!/app/wolist");
+								console.log('forcePasswordChange: ' + result.forcePasswordChange);
+								console.log('showDashboard: ' + result.showDashboard);
+								window.location.replace("index.spa.html#!/app/transfer");
 						  }else{
 								$("#login_error").show();
 								$("#login_error").html("Error: "+result.message);

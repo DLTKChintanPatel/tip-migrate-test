@@ -17,6 +17,19 @@ class ErrorController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 		// console.log(this.vari);
+		$scope.$on('tip:logout', (event) => {
+            $log.info("errorState tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
 	}
 }
 

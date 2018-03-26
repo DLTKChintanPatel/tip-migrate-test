@@ -105,16 +105,28 @@ activate() {
     }
 }
 
-allowAccess(){
-    if(this.userData.menuAccessMap.CAtsApprovals336){
-        if(this.userData.menuAccessMap.CAtsApprovals336.accessType == 'E'){
+allowAccess() {
+    /*Based on menu item access set following flag
+      For accessType == "E" default permissions will apply*/
+    if(this.userData.restrictSupplier){
+        if( !this.userData.menuAccessMap.PStsApprovals336){
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WA;
+            this.$state.go('error', { data: this.warningMessage });
+        } else if( this.userData.menuAccessMap.PStsApprovals336.accessType == "E"){
+            this.viewOnly = false;
+        }
+    }
+    else if(!this.userData.restrictSupplier){
+        if( !this.userData.menuAccessMap.CAtsApprovals336){
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WA;
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.menuAccessMap.CAtsApprovals336.accessType == "E"){
             this.viewOnly = false;
         }
     }
     if((this.caRecord.caStatus != "WA") || (this.caIdentificationData.recordAlreadyLocked)){
         this.viewOnly = true;
     }
- 
 }
 
 getApprovalsGridConfig(vari){

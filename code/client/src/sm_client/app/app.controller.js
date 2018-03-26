@@ -516,12 +516,12 @@ class AppController extends ComponentController {
             let ShowDashboard = this.ShowDashboard;
             let ClockOffCompletingSFEOP = this.ClockOffCompletingSFEOP;
 
-            let userPref = {ShowDashboard: ShowDashboard, ClockOffCompletingSFEOP: ClockOffCompletingSFEOP};
+            let userPref = {"ShowDashboard": ShowDashboard, "ClockOffCompletingSFEOP": ClockOffCompletingSFEOP};
             let userPreference = angular.toJson(userPref);  //Angular toJson strips out any $$ properties.
 
             let params = {
-                loginId : this.userData.loginId,
-                lData: userPreference
+                "loginId" : this.userData.loginId,
+                "lData": userPreference
             }
             $log.info("User Preference save obj:", params);
             this.dataService.saveUserPref(params).then(result =>{
@@ -637,6 +637,7 @@ class AppController extends ComponentController {
 
                 angular.element('#successUpdate').modal('hide');
                 angular.element('#changePassword').modal('hide');
+                this.loginId = this.userData.loginId;
                 angular.element('#changePassword').modal('show');
          }
 
@@ -651,37 +652,39 @@ class AppController extends ComponentController {
 
          }
 
-         this.changePSW = () => {
-             console.log("changePSW");
-             let userInfo = {
-                 loginId : this.userObj.loginId,//this.loginId,
-                 password : this.password,
-                 newpassword: this.newpassword,
-                 confirmpassword : this.confirmpassword
-             }
-             console.log(userInfo);
+        this.changePSW = () => {
+            console.log("changePSW");
+            let userInfo = {
+                loginId : this.userData.loginId,//this.loginId,
+                password : this.password,
+                newpassword: this.newpassword,
+                confirmpassword : this.confirmpassword
+            }
+            console.log(userInfo);
 
-             this.dataService.changePassword(userInfo).then(result =>{
-                 let message = result.data.message;
-                 console.log(message);
-                 if(message == "SUCCESS"){
-                     this.frcPasswordChange = false;
-                     angular.element('#changePassword').modal('hide');
-                     angular.element('#successUpdate').modal('show');
-                     this.loginId ="";
-                     this.password = "";
-                     this.newpassword="";
-                     this.confirmpassword="";
-                 }
-                 else{
-                     let messageMap = this.vari[0];
-                     if(message){
-                         this.error =  messageMap[message];
-                     }
-                 }
-             });
+            this.dataService.changePassword(userInfo).then(result =>{
+                let message = result.data.message;
+                console.log(message);
+                if(message == "SUCCESS"){
+                    self.frcPasswordChange = false;
+                    angular.element('#changePassword').modal('hide');
+                    angular.element('#successUpdate').modal('show');
+                    self.loginId ="";
+                    self.password = "";
+                    self.newpassword="";
+                    self.confirmpassword="";
+                }
+                else{
+                    let messageMap = self.vari[0];
+                    if(message){
+                    self.error =  messageMap[message];
+                    }
+                    angular.element('#changePassword').modal('hide');
+                    angular.element('#pwChangeFailed').modal('show');
+                }
+            });
 
-         }
+        }
 
         this.openSelectSerials = () =>{
                 // this.openSelectSerialNumbers();
@@ -790,8 +793,30 @@ class AppController extends ComponentController {
         // }
         this.logout = () =>{
             $log.info("app.controller logout");
-            this.$scope.$parent.$broadcast("tip:logout", "logout");
-            console.log("app.controller logout invoked");
+            if ( this.userData.menuAccessMap.SFEfrmSfeProcess822 ) {
+                // check if we are clocked in
+                this.dataService.getSfeClockState().then(data => {
+                    $log.info('getClockState: ', data);
+                    if(data.data.message){
+                        self.warningMessage = data.data.message;
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        self.clock = data.data.clock;
+                        if ( self.clock.transactType === 'I' ) {
+                            self.warnClock = self.vari[0].CLOCKED_ON_WARNING + " " + self.clock.operationCode;
+                            self.warnClock = self.warnClock + ", " + self.clock.stepOrder + ", " + self.clock.stepOrderSub;
+                            self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF
+                            angular.element('#warnClock').modal('show');
+                        } else {
+                            self.$scope.$parent.$broadcast("tip:logout", "logout");
+                            console.log("app.controller logout invoked");
+                        }
+                    }
+                });
+            } else {
+                this.$scope.$parent.$broadcast("tip:logout", "logout");
+                console.log("app.controller logout invoked");
+            }
         }
 
         this.goHome = () =>{  //Called from session timeout logout modal dialog.
@@ -866,6 +891,46 @@ class AppController extends ComponentController {
         document.body.appendChild(form);
 
         return form;
+    }
+
+    clockOffNo() {
+        angular.element('#warnClock').modal('hide');
+        this.$scope.$parent.$broadcast("tip:logout", "logout");
+        console.log("app.controller logout invoked");
+    }
+
+    clockOffYes() {
+        angular.element('#warnClock').modal('hide');
+        let sfeClock = {
+            clockSn: 0,
+            loginid: this.userData.loginId,
+            workOrder: this.clock.workOrder,
+            operationCode: this.clock.operationCode,
+            transactType: "O",
+            stepOrder: this.clock.stepOrder,
+            stepOrderSub: this.clock.stepOrderSub,
+            workCenter: this.clock.workCenter,
+            clockInOutTime: null,
+            businessUnit: this.clock.businessUnit,
+            laborType: this.clock.laborType,
+            rejectDocument: this.clock.rejectDocument,
+            deptNum: this.clock.deptNum
+        };
+        let gWorkOrderStep = {};
+        let params ={
+            "sfeClock": sfeClock,
+            "gWorkOrderStep": gWorkOrderStep
+        }
+        this.dataService.saveClockOnClockOffData(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningMess").modal("show")
+            }
+            else {
+                this.$scope.$parent.$broadcast("tip:logout", "logout");
+                console.log("app.controller logout invoked");
+            }
+        });
     }
 
 }

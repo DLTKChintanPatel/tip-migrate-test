@@ -8,7 +8,7 @@ import AppComponent from './app.component';
 import lodash from 'lodash';
 import $log from 'hlog';
 import Grid from './components/grid/grid';
-import domain from './components/woList/wolist.domain';
+import domain from './components/transfer/transfer.domain';
 import 'angularjs-dropdown-multiselect';
 
 let appModule = angular.module('app', [

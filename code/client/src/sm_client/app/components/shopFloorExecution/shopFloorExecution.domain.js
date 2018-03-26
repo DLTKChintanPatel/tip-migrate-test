@@ -8,7 +8,7 @@ class ShopFloorExecutionDomain {
         this.isOperationAccesible = true
         this.currentOperationInfo = {};
         this.selectedWorkOrderData = {};
-        this.originalOerationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
+        this.originalOperationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
 
@@ -22,7 +22,7 @@ class ShopFloorExecutionDomain {
             "gridContainer": 'gridContainerTI',
             "gridResults": {}
         }
-    
+
         this.infoWO = {
             "queryType" : 'SFE_WO',
             "query" : 'getSFEWorkOrderList',
@@ -36,6 +36,8 @@ class ShopFloorExecutionDomain {
 
         this.current = this.infoWO;
         this.sfePwAdmin = {};
+        this.snSetup = {};
+        this.gSkillsToEmp
         this.sfeList = null;
         this.sfeInstructionData = null;
 		this.sfeOperationNotesData = null;
@@ -61,13 +63,13 @@ class ShopFloorExecutionDomain {
         return this.current.gridResults;
     }
 
-    getSelectedListRow(){
-        return this.current.selectedListRow;
-    }
+    // getSelectedListRow(){
+    //     return this.current.selectedListRow;
+    // }
 
-    setSelectedListRow(selectedListRow){
-        this.current.selectedListRow = selectedListRow;
-    }
+    // setSelectedListRow(selectedListRow){
+    //     this.current.selectedListRow = selectedListRow;
+    // }
 
     getQueryType() {
         return this.current.queryType;
@@ -91,6 +93,22 @@ class ShopFloorExecutionDomain {
         return this.sfePwAdmin;
     }
 
+    setSnSetup(snSetup){
+        this.snSetup = snSetup;
+    }
+
+    getSnSetup(){
+        return this.snSetup;
+    }
+
+    setGSkillsToEmp(gSkillsToEmp){
+        this.gSkillsToEmp = gSkillsToEmp;
+    }
+
+    getGSkillsToEmp(){
+        return this.gSkillsToEmp;
+    }
+
     setSfeInstructionData(data){
         this.sfeInstructionData = data;
     }
@@ -102,7 +120,7 @@ class ShopFloorExecutionDomain {
     // getSelectedClockedListRow(){
     //     return this.selectedClockedListRow;
     // }
-    
+
     // setSelectedClockedListRow(selectedClockedListRow){
     //     this.selectedClockedListRow = selectedClockedListRow;
     // }
@@ -123,13 +141,13 @@ class ShopFloorExecutionDomain {
         return this.sfeOperationNotesData;
     }
 
-    setCurrentOperationInfo(data){
-        this.currentOperationInfo = data;
-    }
+    // setCurrentOperationInfo(data){
+    //     this.currentOperationInfo = data;
+    // }
 
-    getCurrentOperationInfo(){
-        return this.currentOperationInfo;
-    }
+    // getCurrentOperationInfo(){
+    //     return this.currentOperationInfo;
+    // }
 
     static factory () {
         return new ShopFloorExecutionDomain();
