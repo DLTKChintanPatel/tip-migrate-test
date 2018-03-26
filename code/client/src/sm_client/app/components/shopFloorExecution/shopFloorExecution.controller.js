@@ -480,7 +480,7 @@ class ShopFloorExecutionController extends ComponentController {
         let result = false;
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
-        self.domain.current.recordIndex = self.domain.current.gridData.indexOf(rowData);
+        self.domain.current.recordIndex = self.domain.current.gridResults.indexOf(rowData);
         self.setHeaderInfo(rowData, self);
         self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
     }
@@ -536,9 +536,10 @@ class ShopFloorExecutionController extends ComponentController {
                 businessUnit: this.userData.businessUnit,
             }
             self.dataService.getOperationsList(params).then(data =>{
-                if(data.message){
-                    self.domain.originalOperationGridData = {};
-                    self.warningMessage = data.message;
+                $log.info("loadWoOperationsList: " + data.data.workOrderOperationsList.length);
+                self.domain.originalOperationGridData = [];
+                if (data.data.message){
+                    self.warningMessage = data.data.message;
                     self.openWarningModel();
                 }
                 else{
@@ -569,9 +570,8 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    setCurrentOperation(selectedRow, parentScope) {
+    setCurrentOperation(selectedRow, self) {
         $log.info("setCurrentOperation enter");
-        let self = parentScope;
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
         self.domain.currentOperationInfo.operation = {};
@@ -1804,38 +1804,42 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     firstRecord() {
-        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex > 0 ) {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
             this.domain.current.recordIndex = 0;
-            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData);
             this.setSelectedWorkOrderData(rowData, this);
-            this.myscope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
     prevRecord() {
-        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex > 0 ) {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
             this.domain.current.recordIndex--;
-            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData);
             this.setSelectedWorkOrderData(rowData, this);
-            this.myscope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
     nextRecord() {
-        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridData.length -1) ) {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
             this.domain.current.recordIndex++;
-            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData);
             this.setSelectedWorkOrderData(rowData, this);
-            this.myscope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
     lastRecord() {
-        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridData.length - 1) ) {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
             this.domain.current.recordIndex = this.domain.current.gridData.length -1;
-            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData);
             this.setSelectedWorkOrderData(rowData, this);
-            this.myscope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 }

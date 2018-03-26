@@ -20,7 +20,7 @@ class ShopFloorExecutionDomain {
             "gridConfig" : {},
             "gridData" : [],
             "gridContainer": 'gridContainerTI',
-            "gridResults": {}
+            "gridResults": []
         }
 
         this.infoWO = {
@@ -31,7 +31,7 @@ class ShopFloorExecutionDomain {
             "gridConfig" : {},
             "gridData" : [],
             "gridContainer": 'gridContainerWO',
-            "gridResults": {}
+            "gridResults": []
         }
 
         this.current = this.infoWO;

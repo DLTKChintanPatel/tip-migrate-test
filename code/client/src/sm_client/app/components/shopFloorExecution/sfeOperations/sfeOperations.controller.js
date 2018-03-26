@@ -58,7 +58,7 @@ class SfeListController extends ShopFloorExecutionController {
             this.sfeOperationsGridData = this.workOrderOperationsList;
         }
 
-       this.domain.originalOerationGridData = this.workOrderOperationsList
+        this.domain.originalOperationGridData = this.workOrderOperationsList
     }
 
     listGetGridConfig(self) {
