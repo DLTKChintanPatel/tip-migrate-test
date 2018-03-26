@@ -535,7 +535,7 @@ class ShopFloorExecutionController extends ComponentController {
                 businessUnit: this.userData.businessUnit,
             }
             self.dataService.getOperationsList(params).then(data =>{
-                if(data.message){
+                if(data.data.message){
                     self.domain.originalOperationGridData = {};
                     self.warningMessage = data.message;
                     self.openWarningModel();
@@ -543,6 +543,7 @@ class ShopFloorExecutionController extends ComponentController {
                 else{
                     self.domain.originalOperationGridData = data.data.workOrderOperationsList;
                     self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
+                    this.scope.$broadcast('LOAD_OPERATIONS');
                 }
             })
         }
@@ -571,8 +572,10 @@ class ShopFloorExecutionController extends ComponentController {
     setCurrentOperation(woOperation, parentScope) {
         $log.info("setCurrentOperation enter");
         let self = parentScope;
+        self.domain.currentOperationInfo = {}
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
+        self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = woOperation;
         self.scope.$broadcast('OPERATION_CHANGED');
@@ -751,6 +754,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentOperationInfo.overrideComments = this.overrideComments
             this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp
             this.drawRedBorder = false
+            this.enableCompletion(this);
+            this.enableShopData(this);
+            this.enableClockOn(this);
             angular.element("#supervisorOverride").modal("hide");
         }
         else {
@@ -769,7 +775,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
         else if(this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO){
             angular.element("#nonSerializedCompletionModal").modal("show");
-    }
+        }
+        else if(this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1){
+            angular.element("#nonSerializedCompletionModal").modal("show");
+        }
     }
 
     openSerialNumbersModal() {
@@ -1535,12 +1544,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     completions(){
         let params = {
-            workOrder: this.domain.currentOperationInfo.workOrder,
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
             businessUnit: this.userData.businessUnit,
-            operation: this.domain.currentOperationInfo.operationCode,
-            stepOrder: this.domain.currentOperationInfo.stepOrder,
-            subStepOrder: this.domain.currentOperationInfo.stepOrderSub,
-            controlMfg: this.domain.currentOperationInfo.opControlManufacturing
+            operation: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            controlMfg: this.domain.currentOperationInfo.woOperationStepRecord.opControlManufacturing
         }
         this.dataService.getGSerialAssignRecords(params).then(data =>{
             if (data.data.message) {
@@ -1550,6 +1559,9 @@ class ShopFloorExecutionController extends ComponentController {
                 if(data.data.serializedWorkOrder == true){
                     this.serialNumbers = data.data.gSerialUnassigned;
                     angular.element("#serialCompletionModal").modal("show");
+                }
+                else{
+                    this.nonSerializedCompletionModalOpen();
                 }
             }
         });
@@ -1572,7 +1584,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#nonSerializedCompletionModal").modal("show")
         let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
         let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty: 0;
-        this.completionQty = workOrderQty - workOrderQty
+        this.completionQty = workOrderQty - mfgQty
     }
 
     nonSerializedCompleteClickOk(){
@@ -1588,13 +1600,13 @@ class ShopFloorExecutionController extends ComponentController {
     updateCompletionQuantities(){
        let workOrderOperationStep ={
           workOrder : this.domain.selectedWorkOrderData.workOrder,
-          operationStatus: this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.mfgQty + this.completionQty) ? "C":"S",
+          operationStatus: this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty) ? "C":"S",
           whoModifiedStep: this.userData.loginId,
           stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
           stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
           businessUnit: this.userData.businessUnit,
           routeRev: this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
-          mfgQty: this.domain.currentOperationInfo.woOperationStepRecord.mfgQty + this.completionQty,
+          mfgQty: this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty,
           partNumber: this.domain.selectedWorkOrderData.partNumber,
           partRevision: this.domain.selectedWorkOrderData.partRevision,
           dateCodeQuantity: this.completionQty
@@ -1612,22 +1624,22 @@ class ShopFloorExecutionController extends ComponentController {
 
            }
            else{
-
-                this.scope.$broadcast('LOAD_OPERATIONS');
+                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
            }
        })
    }
 
-   validateCompletionQtyForEmptyOrZero(completionQty){
-        if(!completionQty || completionQty == 0){
+   validateCompletionQty(completionQty){
+        if(!completionQty || completionQty <= 0){
             angular.element("#nonSerializedCompletionModal").modal("hide")
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO
             angular.element("#warningModalParent").modal("show")
             return false
         }
-        else if(completionQty > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty- this.domain.currentOperationInfo.woOperationStepRecord.mfgQty)){
+        else if(completionQty > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty- this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)){
             angular.element("#nonSerializedCompletionModal").modal("hide")
-            this.warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY
+            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%completionQty%", completionQty)
+            this.warningMessage = warningMessage.replace("%highestQtyAllowed%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty- this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)
             angular.element("#warningModalParent").modal("show")
             return false
         }
