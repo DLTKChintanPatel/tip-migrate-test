@@ -14,6 +14,7 @@ class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = shopfloorexecutiondomain;
+        this.myscope = $scope;
         this.Scope = $scope.vm;
 
         this.serialNumbers = null;
@@ -1689,6 +1690,50 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#inputAssignedSerial').val("");
                 }
             }
+        }
+    }
+
+    allowPrev() {
+        return (this.domain.current.recordIndex > 0); 
+    }
+
+    allowNext() {
+        return ( this.domain.current.gridResults && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) );
+    }
+
+    firstRecord() {
+        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex > 0 ) {
+            this.domain.current.recordIndex = 0;
+            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            this.setSelectedWorkOrderData(rowData, this);
+            this.myscope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    prevRecord() {
+        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex > 0 ) {
+            this.domain.current.recordIndex--;
+            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            this.setSelectedWorkOrderData(rowData, this);
+            this.myscope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    nextRecord() {
+        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridData.length -1) ) {
+            this.domain.current.recordIndex++;
+            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            this.setSelectedWorkOrderData(rowData, this);
+            this.myscope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    lastRecord() {
+        if ( this.domain.current.gridData && this.domain.current.gridData.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridData.length - 1) ) {
+            this.domain.current.recordIndex = this.domain.current.gridData.length -1;
+            let rowData = this.domain.current.gridData[this.domain.current.recordIndex];
+            this.setSelectedWorkOrderData(rowData, this);
+            this.myscope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 }
