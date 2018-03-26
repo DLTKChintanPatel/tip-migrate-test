@@ -1163,7 +1163,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }
-            })
+            });
         }
 
     }
