@@ -12,8 +12,9 @@ package com.tiptech.tipqadatamodel.dto;
 public class BaseRequestDTO extends BaseDTO {
 
     private String businessUnit;
-    private String rStatus;
-
+    private String rStatus;    
+    private String allowQueryLbu;
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -30,6 +31,14 @@ public class BaseRequestDTO extends BaseDTO {
         this.rStatus = rStatus;
     }
 
+    public String getAllowQueryLbu() {
+        return allowQueryLbu;
+    }
+
+    public void setAllowQueryLbu(String allowQueryLbu) {
+        this.allowQueryLbu = allowQueryLbu;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
