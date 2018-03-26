@@ -99,13 +99,29 @@ public class SFEToolUsageDAO extends BaseDAO{
         return (GtMasterUsage) cr.uniqueResult();          
     }
     
-    public void deleteTool(GtMasterUsage gtMasterUsage) throws Exception {
-        if (gtMasterUsage != null) {         
+    public List<GtMasterUsage> getGtMasterUsageData(SFEToolUsageDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtMasterUsage.class);
+        cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+        cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
+        cr.add(Restrictions.eq("operation", req.getOperation()));
+        List<GtMasterUsage> gtMasterUsages = (List<GtMasterUsage>) cr.list();
+        return gtMasterUsages;
+    }
+    
+    public void deleteTool(List<GtMasterUsage> gtMasterUsages) throws Exception {
+        if (gtMasterUsages != null) {         
             Session session = sessionFactory.openSession();
             Transaction tx = session.beginTransaction();
             try {
                 tx.setTimeout(1000);
-                session.delete(gtMasterUsage);
+                if (gtMasterUsages.size() > 0) {
+                    for(int i=0; i<gtMasterUsages.size(); i++) {
+                        session.delete(gtMasterUsages.get(i));
+                    }
+                }                
                 tx.commit();
             } catch (IllegalArgumentException iae) {
                 tx.rollback();

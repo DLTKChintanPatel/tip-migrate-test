@@ -5,9 +5,9 @@
  */
 
 package com.tiptech.tipqaservices.service;
-
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqaservices.service.ConfigurationService;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,6 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-
 @Service(value = "BusinessUnitService")
 @Scope("singleton")
 public class BusinessUnitService {
@@ -23,19 +22,19 @@ public class BusinessUnitService {
     @Autowired
     private BusinessUnitDAO businessUnitDao;
     
+    
     @Autowired
     private UserInfo userInfo;
     
      /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     public List<String> getBusinessUnitList(String childBusinessUnit){
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
-        String parentBusinessUnit = gBusinessUnit.getParentBu();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(childBusinessUnit);
-        businessUnitList.add(parentBusinessUnit);
+        businessUnitList.add(gBusinessUnit.getParentBu());
         return businessUnitList;
     }
-    
+ 
     public List<GBusinessUnit> getBusinessUnitFullList(String childBusinessUnit) {
         List<GBusinessUnit> buList;
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
@@ -43,18 +42,37 @@ public class BusinessUnitService {
         if ( StringUtils.isEmpty(parentBusinessUnit) ) {
             buList = new ArrayList<>();
         } else {
-            buList = getBusinessUnitFullList(parentBusinessUnit);
+            buList = getBusinessUnitFullList(parentBusinessUnit);            
         }
         buList.add(gBusinessUnit);
         return buList;
     }
-    
+
     public List<String> getBusinessUnitStringList(List<GBusinessUnit> buList) {
         List<String> stringList = new ArrayList();
         for ( GBusinessUnit current : buList ) {
             stringList.add(current.getBusinessUnit());
         }
         return stringList;
+    }
+    /* If current BU is MBU then return MBU as well as all CBU. If current BU is CBU then return CBU and its MBU*/
+    public List<String> getChildrenOrParentBusinessUnits(String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        List<String> businessUnitList = new ArrayList<>();
+        if (gBusinessUnit.getParentBu() != null) {
+            if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
+                List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+                for (GBusinessUnit bu : childBusinessUnits) {
+                    businessUnitList.add(bu.getBusinessUnit());
+                }
+            } else {
+                businessUnitList.add(gBusinessUnit.getBusinessUnit());
+                businessUnitList.add(gBusinessUnit.getParentBu());
+            }
+        } else {
+            businessUnitList.add(gBusinessUnit.getBusinessUnit());
+        }
+        return businessUnitList;
     }
     
     public List<String> getAmListOfCBUAndMBU(){

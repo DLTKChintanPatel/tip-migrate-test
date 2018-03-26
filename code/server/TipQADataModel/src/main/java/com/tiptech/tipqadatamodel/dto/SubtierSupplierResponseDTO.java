@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.List;
@@ -14,7 +15,7 @@ import static java.util.Objects.isNull;
  *
  * @author rs
  */
-public class SubtierSupplierResponseDTO {
+public class SubtierSupplierResponseDTO extends BaseDTO {
     
     List<String> subtierSuppliers;
     

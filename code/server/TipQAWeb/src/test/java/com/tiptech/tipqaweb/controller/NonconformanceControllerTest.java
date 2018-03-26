@@ -2560,6 +2560,8 @@ public class NonconformanceControllerTest {
             //Act
             ncPwAdminResponseDTO result = instance.getPwAdmin(req);
             resultValue = result.getMessage();
+            
+            System.out.println("SearchtestGetPwAdmin_EmptyRequestthis: " + resultValue);
 
             //Assert
             assertTrue(resultValue.contains(expValue));
