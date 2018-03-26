@@ -40,7 +40,7 @@ public class PartValidateRequestDTO {
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getPartNumber() == null) {
-            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+            String message = "Part Validate request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nPart Number : " + getPartNumber();
             throw new IllegalArgumentException(message);
         } 

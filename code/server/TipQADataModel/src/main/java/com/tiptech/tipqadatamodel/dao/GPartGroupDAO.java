@@ -50,5 +50,15 @@ public class GPartGroupDAO {
         List<GPartGroup> partGroup = cr.list();   
         return partGroup;
     }
+    
+    public GPartGroup getPartGroup(String partGroup, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GPartGroup.class);
+        cr.add(Restrictions.eq("partGroup", partGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GPartGroup commCodes = (GPartGroup) cr.uniqueResult();   
+        return commCodes;
+    }
 }
 

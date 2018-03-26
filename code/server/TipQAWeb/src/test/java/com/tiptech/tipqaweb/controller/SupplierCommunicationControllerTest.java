@@ -22,7 +22,7 @@ public class SupplierCommunicationControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
+    private final String expValue = "expects a value for";
 
     private final String testGetLetterSetupList = "testGetLetterSetupList";
     private final String testSaveLetterSetup = "testSaveLetterSetup";

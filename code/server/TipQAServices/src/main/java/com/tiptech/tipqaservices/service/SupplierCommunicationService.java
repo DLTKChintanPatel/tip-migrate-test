@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierCommunicationSaveResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,7 +47,12 @@ public class SupplierCommunicationService {
     
     public SupplierCommunicationResponseDTO getLetterSetupList(BaseRequestDTO request){
         SupplierCommunicationResponseDTO response = new SupplierCommunicationResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        if(request.getAllowQueryLbu() != null && request.getAllowQueryLbu().compareTo("T") == 0){
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         List<SrVendorLetter> letterSetupList = supplierCommunicationDao.getLetterSetupList(businessUnitList);
         response.setLetterSetupList(letterSetupList);
         return response;

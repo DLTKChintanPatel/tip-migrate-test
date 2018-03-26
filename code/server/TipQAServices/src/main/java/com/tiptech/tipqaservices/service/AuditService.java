@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -16,6 +17,8 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -39,10 +42,13 @@ import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -125,6 +131,7 @@ import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateFieldsResponseDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -250,6 +257,18 @@ public class AuditService {
     @Autowired
     private AttachmentsService attachmentsService;
     
+    @Autowired
+    private ContractDAO contractDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
+    
+    @Autowired
+    private ProgramDAO programDAO;
+    
+    @Autowired
+    private ItemDAO itemDAO;
+    
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
@@ -368,36 +387,42 @@ public class AuditService {
             }
             if(StringHelper.isNullorEmpty(request.getMessage())){
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
-                
-                if(amRecordPk != 0){
-                    amRecord.setAmRecordPk(amRecordPk);
-                }
-                amRecord.setDateModified(dateUtils.getCurrentDBDate());
-                amRecord.setWhoModified(userInfo.getLoginId());
-                if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
-                    amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
-                }
-                if(request.isIsAuditCreating()){
-                    this.initializeAuditRecord(req, amRecord);
-                    auditDAO.updateAmRecord(amRecord, true);
-                    if(!isNull(amRecord.getAmsn()) && (amRecord.getAmsn() != 0)){
-                        saveAttachedCodesList(req, amRecord);
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+                AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+                ValidateFieldsResponseDTO validationResp = this.isValidated(amRecord, amType, businessUnits);
+                if(validationResp.isValid()){
+                    if(amRecordPk != 0){
+                        amRecord.setAmRecordPk(amRecordPk);
                     }
+                    amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                    amRecord.setWhoModified(userInfo.getLoginId());
+                    if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
+                        amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
+                    }
+                    if(request.isIsAuditCreating()){
+                        this.initializeAuditRecord(req, amRecord);
+                        auditDAO.updateAmRecord(amRecord, true);
+                        if(!isNull(amRecord.getAmsn()) && (amRecord.getAmsn() != 0)){
+                            saveAttachedCodesList(req, amRecord);
+                        }
+                    }
+                    else if(request.isIsAuditUpdating()){
+                        auditDAO.updateAmRecord(amRecord, false);
+                    }
+                    req.setAmRecord(amRecord);
+                    AuditIdentificationRequestDTO identificationRequestDTO = new AuditIdentificationRequestDTO();
+                    identificationRequestDTO.setAmSn(amRecord.getAmsn());
+                    identificationRequestDTO.setAuditTypeCode(amRecord.getAuditType());
+                    identificationRequestDTO.setAuditTypeRev(amRecord.getAuditTypeRev());
+                    identificationRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                    identificationRequestDTO.setLockRecord(true);
+                    identificationRequestDTO.setLoginId(userInfo.getLoginId());
+                    AuditIdentificationResponseDTO identificationData = getAuditIdentification(identificationRequestDTO);
+                    request.setAuditIdentificationData(identificationData);
+                    request.getAuditIdentificationData().getAmRecord().setIsAuditViewOnly(req.getAmRecord().isIsAuditViewOnly());
+                }else{
+                    req.setMessage(validationResp.getMessage());
                 }
-                else if(request.isIsAuditUpdating()){
-                    auditDAO.updateAmRecord(amRecord, false);
-                }
-                req.setAmRecord(amRecord);
-                AuditIdentificationRequestDTO identificationRequestDTO = new AuditIdentificationRequestDTO();
-                identificationRequestDTO.setAmSn(amRecord.getAmsn());
-                identificationRequestDTO.setAuditTypeCode(amRecord.getAuditType());
-                identificationRequestDTO.setAuditTypeRev(amRecord.getAuditTypeRev());
-                identificationRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
-                identificationRequestDTO.setLockRecord(true);
-                identificationRequestDTO.setLoginId(userInfo.getLoginId());
-                AuditIdentificationResponseDTO identificationData = getAuditIdentification(identificationRequestDTO);
-                request.setAuditIdentificationData(identificationData);
-                request.getAuditIdentificationData().getAmRecord().setIsAuditViewOnly(req.getAmRecord().isIsAuditViewOnly());
             }
         }else{
             req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
@@ -405,6 +430,37 @@ public class AuditService {
         } 
         
         return req;
+    }
+    
+    private ValidateFieldsResponseDTO isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits){
+        boolean isValid = true;
+        //validate project  
+        ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
+        if(amType.getProjectValidate().equals("V") && isValid){
+            GContract project = contractDAO.getContract(amRecord.getProject(), businessUnits);
+            if(project == null){
+                isValid = false;
+                response.setMessage("INVALID_PROJECT");
+            }
+        }
+        //validate customer
+        if(amType.getCustomerValidate().equals("V") && isValid){
+            GCustomer customer = customerDAO.getCustomerRecord(amRecord.getCustomerNumber(), businessUnits);
+            if(customer == null){
+                isValid = false;
+                response.setMessage("INVALID_CUSTOMER");
+            }
+        }
+        //validate program code
+        if(amType.getProgramValidate().equals("V") && isValid){
+            GProgramCode program = programDAO.getProgram(amRecord.getProgramCode(), businessUnits);
+            if(program == null){
+                isValid = false;
+                response.setMessage("INVALID_PROGRAM_CODE");
+            }
+        }
+        response.setValid(isValid);
+        return response;
     }
     
     private void initializeAuditRecord(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord){
@@ -1479,6 +1535,20 @@ public class AuditService {
     public AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToComm(AmAuditToCommSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToCommSaveOrDeleteRequestDTO response = new AmAuditToCommSaveOrDeleteRequestDTO();
         List<AmAuditToComm> amAuditToCommList = request.getAmAuditToCommList();
+        /**commodity validation starts*/
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+        for(AmAuditToComm amAuditToComm : amAuditToCommList){
+            if(amType.getCommodityValidate().equals("V")){
+                GCommCode commodityCode = gCommCodeDAO.getCommodityCode(amAuditToComm.getCommRefNum(), businessUnits);
+                if(commodityCode == null){
+                    response.setMessage("COMMODITY_CODE_NOT_FOUND");
+                    return response;
+                }
+            } 
+        }
+        /**commodity validation ends*/
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<Object[]> objectList = auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToComm> amAuditToCommListFromDb = loadAmAuditToComm(objectList);
@@ -1570,6 +1640,21 @@ public class AuditService {
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<Object[]> objectList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToPn> amAuditToPnListFromDb = loadAmAuditToPartNumber(objectList);
+        
+        /**Part number validation starts*/
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+        for(AmAuditToPn amAuditToPnRecord : amAuditToPnList){
+            if(amType.getPnValidate().equals("V")){
+                GItemMaster gItem = itemDAO.getItemMaster(amAuditToPnRecord.getPartNumber(), businessUnits);
+                if(gItem == null){
+                    response.setMessage("ENTERED_PART_NOT_FOUND");
+                    return response;
+                }
+            } 
+        }
+        /**Part number validation ends*/
         for(AmAuditToPn amAuditToPnRecord : amAuditToPnList){
             AmAuditToPn fectchedAmAuditToPn = null;
             AmAuditToPn amAuditToPnUpdate = null;
@@ -1641,7 +1726,20 @@ public class AuditService {
     public AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
         List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
-
+        /**Part group validation starts*/
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+        for(AmAuditToPgrp amAuditToPgrp : amAuditToPgrpList){
+            if(amType.getPartgroupValidate().equals("V")){
+                GPartGroup partGroup = gPartGroupDAO.getPartGroup(amAuditToPgrp.getPartGroup(), businessUnits);
+                if(partGroup == null){
+                    response.setMessage("PART_GROUP_NOT_FOUND");
+                    return response;
+                }
+            } 
+        }
+        /**Part number validation ends*/
         List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToPgrp> AmAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectList);
         for(AmAuditToPgrp amAuditToPgrpRecord : amAuditToPgrpList){
@@ -1715,7 +1813,20 @@ public class AuditService {
     public AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
         List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
-
+        /**process code validation starts*/
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), userInfo.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+        for(AmAuditToProc amAuditToProc : amAuditToProcList){
+            if(amType.getProcessValidate().equals("V")){
+                GProcessCodes processCode = gprocessCodesDAO.getProcessCodeForAM(amAuditToProc.getProcessCode(), businessUnits);
+                if(processCode == null){
+                    response.setMessage("PROCESS_CODE_NOT_FOUND");
+                    return response;
+                }
+            } 
+        }
+        /**Part number validation ends*/
         List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToProc> AmAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
         for(AmAuditToProc amAuditToProcRecord : amAuditToProcList){

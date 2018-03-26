@@ -38,7 +38,7 @@ import org.junit.Ignore;
 public class LookupControllerTest {
 
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
+    private final String expValue = "expects a value for";
 
     private final String testFindPartNumbers = "testFindPartNumbers";
     private final String testFindSupplierList = "testFindSupplierList";
@@ -131,7 +131,7 @@ public class LookupControllerTest {
 
             //Act
             FindSupplierResponseDTO result = instance.findSupplierList(req);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testFindSupplierList + emptyRequest + testPassed);

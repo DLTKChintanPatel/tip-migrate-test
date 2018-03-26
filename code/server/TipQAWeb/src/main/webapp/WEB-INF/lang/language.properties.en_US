@@ -135,6 +135,13 @@ SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
 RECORD_REASSIGNED = Record has been reassigned to
 NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
 SET_AUDIT_PARAMETERS = Set Audit Parameters
+INVALID_PROJECT = Entered project is invalid
+INVALID_CUSTOMER = Entered customer number is invalid
+INVALID_PROGRAM_CODE = Entered program code is invalid
+COMMODITY_CODE_NOT_FOUND = Entered commodity code is invalid
+ENTERED_PART_NOT_FOUND = Entered part number is invalid
+PART_GROUP_NOT_FOUND = Entered part group is invalid
+PROCESS_CODE_NOT_FOUND = Entered process code is invalid
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -1844,6 +1851,7 @@ NORMAL_MANUFACTURING = Normal Manufacturing
 CLOCKED_ON_WARNING =  You are currently Clocked On to Operation
 WISH_TO_CLOCK_OFF = Do you wish to Clock Off?
 Allocated_SN_FROM_WO = Allocate Serial Numbers from Work Order
+
 
 #SFE Work Order Status
 

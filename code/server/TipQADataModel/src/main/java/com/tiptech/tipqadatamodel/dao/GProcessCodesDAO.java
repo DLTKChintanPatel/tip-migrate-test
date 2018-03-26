@@ -77,6 +77,16 @@ public class GProcessCodesDAO {
       return processCodes;
     }
     
+    public GProcessCodes getProcessCodeForAM (String processCode, List<String> businessUnitList){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(GProcessCodes.class);
+      cr.add(Restrictions.in("businessUnit", businessUnitList));
+      cr.add(Restrictions.eq("processCode", processCode));
+      cr.add(Restrictions.eq("appliesToAm", "T"));
+      GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();   
+      return gProcessCode;
+    }
+    
     
     public boolean isProcessCodeInList(String amsn, String processCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();

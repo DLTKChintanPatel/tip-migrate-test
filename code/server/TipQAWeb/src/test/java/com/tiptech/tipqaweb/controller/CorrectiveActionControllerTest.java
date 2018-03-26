@@ -60,7 +60,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
 public class CorrectiveActionControllerTest {
 
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
+    private final String expValue = "expects a value for";
     private final String expHTTPCode = "500";
 
     private final String testQueryCAList = "testQueryCAList";
