@@ -9,6 +9,10 @@ class ShopFloorExecutionService {
         this.dataService = dataService;
     }
 
+    validateUserSkillLevelForOperation(request){
+        return this.dataService.validateUserSkillLevelForOperation(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);
