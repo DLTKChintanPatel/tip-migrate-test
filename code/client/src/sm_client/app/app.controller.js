@@ -802,11 +802,16 @@ class AppController extends ComponentController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         self.clock = data.data.clock;
-                        if ( self.clock.transactType === 'I' ) {
-                            self.warnClock = self.vari[0].CLOCKED_ON_WARNING + " " + self.clock.operationCode;
-                            self.warnClock = self.warnClock + ", " + self.clock.stepOrder + ", " + self.clock.stepOrderSub;
-                            self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF
-                            angular.element('#warnClock').modal('show');
+                        if ( self.clock ) {
+                            if ( self.clock.transactType === 'I' ) {
+                                self.warnClock = self.vari[0].CLOCKED_ON_WARNING + " " + self.clock.operationCode;
+                                self.warnClock = self.warnClock + ", " + self.clock.stepOrder + ", " + self.clock.stepOrderSub;
+                                self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF
+                                angular.element('#warnClock').modal('show');
+                            } else {
+                                self.$scope.$parent.$broadcast("tip:logout", "logout");
+                                console.log("app.controller logout invoked");
+                            }
                         } else {
                             self.$scope.$parent.$broadcast("tip:logout", "logout");
                             console.log("app.controller logout invoked");
