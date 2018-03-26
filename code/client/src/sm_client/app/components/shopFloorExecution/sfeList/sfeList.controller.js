@@ -134,11 +134,11 @@ class SfeListController extends ShopFloorExecutionController {
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes(0);
                     self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope);
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false);
                 } else if (lastSelectedRow >= 0) {
                     e.component.selectRowsByIndexes(lastSelectedRow);
                     self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope);
+                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false);
                 }
 
                 self.domain.current.mapSource.filter(filter ? filter : null);
@@ -181,8 +181,12 @@ class SfeListController extends ShopFloorExecutionController {
 
             if (e.key) {
                 let rowData = e.key;
-                super.setSelectedWorkOrderData(rowData, self.parentScope);
-                self.navigateToInstructionTab(rowData);
+                let promise1 = super.setSelectedWorkOrderData(rowData, self.parentScope, true);
+                promise1.then(result => {
+                    if (result != true) {
+                        self.navigateToInstructionTab(rowData);
+                    }
+                });
             }
         }
 

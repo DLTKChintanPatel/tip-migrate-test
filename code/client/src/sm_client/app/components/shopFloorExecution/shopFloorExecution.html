@@ -58,29 +58,20 @@
         </div>
         <div class="row">
             <div ng-if="vm.partIsOnHold">
-                <div class="col-sm-3" style="background-color:red">
+                <div class="col-sm-4" style="background-color:red">
                     <label>{{vm.vari[0].PART_NUMBER}} :</label>
                     <span>{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
                 </div>
             </div>
             <div ng-if="!vm.partIsOnHold">
-                <div class="col-sm-3">
+                <div class="col-sm-4">
                     <label>{{vm.vari[0].PART_NUMBER}} :</label>
                     <span>{{vm.partNumber}}</span>
                 </div>
             </div>
-
-            <div class="col-sm-3">
-                <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
-                    <i class="glyphicon glyphicon-search noMargin"></i>
-                </button>
-                <!-- Remove: Added button for testing only -->
-                <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
-                    <i class="glyphicon glyphicon-search noMargin"></i>
-                </button>
+            <div class="col-sm-2">
                 <span>
             </div>
-
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -30px">
