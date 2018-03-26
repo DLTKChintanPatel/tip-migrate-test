@@ -92,9 +92,33 @@ class GridViewController extends PurchasingDetailController{
         }
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseGridGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseGridGenericName, this.gridConfigList, this.vari[0]);
-        
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.gridContainer, this.purchaseGridGenericName, this.gridConfigList, this.vari[0]);
+            let mr = {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: self.vari[0].REFRESH,
+                    icon: "refresh",
+                    onClick: function (e) {
+                        self.refreshData();
+                    }
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+        }
         return gridConfig;   
+    }
+
+    refreshData(){
+        $log.info('refresh Data')
+        if ( !this.gridViewService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
+            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+            this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData().suppliers);
+        }
+        else{
+            this.gridViewService.getPurchaseData();
+        }
     }
 
     toggleSelection(){
