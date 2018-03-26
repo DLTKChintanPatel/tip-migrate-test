@@ -759,8 +759,25 @@ public class ShopFloorService {
         SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
         response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsage(request));
         
-        //TODO Create method to remove duplicate from
-         
+        //Remove duplicate from List
+        List<SFEToolUsageDTO> toolList = new ArrayList<>();
+        boolean unique = true;
+        for(SFEToolUsageDTO tool: response.getSfeToolUsage()){
+            if(toolList.size() < 1){
+                toolList.add(tool);
+            }
+            for(int i=0; i< toolList.size(); i++){
+                if(!tool.getToolNum().equals(toolList.get(i).getToolNum())){
+                    unique = true;
+                }else{
+                    unique = false;
+                }
+            }
+            if(unique){
+                toolList.add(tool);    
+            }
+        }
+        response.setSfeToolUsage(toolList);
         return response;
     }
     
