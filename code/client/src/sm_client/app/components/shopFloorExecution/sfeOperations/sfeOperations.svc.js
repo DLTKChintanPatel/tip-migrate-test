@@ -10,9 +10,9 @@ class sfeOperationsService {
     //     return this.dataService.getOperationsList(request).then(result => result.data);
     // }
 
-    validateUserSkillLevelForOperation(request){
-        return this.dataService.validateUserSkillLevelForOperation(request).then(result => result.data);
-    }
+    // validateUserSkillLevelForOperation(request){
+    //     return this.dataService.validateUserSkillLevelForOperation(request).then(result => result.data);
+    // }
 
     getListGridColumns(lang){
          let columns = [
