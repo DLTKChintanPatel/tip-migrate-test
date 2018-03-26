@@ -223,7 +223,7 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     openQueryPopup() {
-        openSFEQueryPopup();
+        openSFEQueryPopup(this);
     }
 
     executeQuery(params) {
