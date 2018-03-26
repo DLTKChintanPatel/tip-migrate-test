@@ -79,6 +79,10 @@ class SfeListController extends ShopFloorExecutionController {
             store: this.domain.current.gridData,
             paginate: false
         });
+
+        $scope.$on('SFE_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+            });
     }
 
     listGetGridConfig(self, queryType) {
@@ -160,8 +164,8 @@ class SfeListController extends ShopFloorExecutionController {
             // }
             // self.domain.selectedWorkOrderData = rowData;
             // self.domain.currentOperationInfo = {};
-            // self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
-            // super.setHeaderInfo(rowData, self.parentScope);
+            //self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
+            //super.setHeaderInfo(rowData, self.parentScope);
         }
 
         gridConfig['onRowClick'] = (e) => {
@@ -223,7 +227,7 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     openQueryPopup() {
-        openSFEQueryPopup();
+        openSFEQueryPopup(this);
     }
 
     executeQuery(params) {
