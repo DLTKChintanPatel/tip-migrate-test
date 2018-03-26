@@ -343,7 +343,7 @@ class SFEQueryPopupController extends ComponentController {
         }
         if (!isValid) {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
-            angular.element('#warningMess').modal('show');
+            angular.element('#qpWarningMess').modal('show');
             return;
         }
         if (this.currentQuery) {
@@ -1034,7 +1034,7 @@ class SFEQueryPopupController extends ComponentController {
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
-            angular.element('#warningMess').modal('show');
+            angular.element('#qpWarningMess').modal('show');
         }
         return isValid;
     }
@@ -1077,8 +1077,9 @@ export function defaultSFEQueryPopup(pageScope, doRun) {
     qpc.runDefault(doRun);
 }
 
-export function openSFEQueryPopup() {
+export function openSFEQueryPopup(pageScope) {
     $log.info("openSFEQueryPopup");
+    parentScope = pageScope;
     angular.element("#queryPopupModal").modal("show");
 }
 
