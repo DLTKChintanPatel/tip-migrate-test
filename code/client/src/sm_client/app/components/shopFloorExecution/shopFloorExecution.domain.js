@@ -22,7 +22,7 @@ class ShopFloorExecutionDomain {
             "gridContainer": 'gridContainerTI',
             "gridResults": []
         }
-
+    
         this.infoWO = {
             "queryType" : 'SFE_WO',
             "query" : 'getSFEWorkOrderList',
@@ -34,10 +34,10 @@ class ShopFloorExecutionDomain {
             "gridResults": []
         }
 
-        this.current = this.infoWO;
-        this.sfePwAdmin = {};
         this.snSetup = {};
         this.gSkillsToEmp
+        this.current = this.infoWO;
+        this.sfePwAdmin = {};
         this.sfeList = null;
         this.sfeInstructionData = null;
 		this.sfeOperationNotesData = null;
@@ -63,20 +63,19 @@ class ShopFloorExecutionDomain {
         return this.current.gridResults;
     }
 
-    // getSelectedListRow(){
-    //     return this.current.selectedListRow;
-    // }
+    getSelectedListRow(){
+        return this.current.selectedListRow;
+    }
 
-    // setSelectedListRow(selectedListRow){
-    //     this.current.selectedListRow = selectedListRow;
-    // }
+    setSelectedListRow(selectedListRow){
+        this.current.selectedListRow = selectedListRow;
+    }
 
     getQueryType() {
         return this.current.queryType;
     }
 
     setQueryType(qt) {
-        $log.info("setQueryType(): from " + this.current.queryType + " to " + qt);
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }
@@ -93,22 +92,6 @@ class ShopFloorExecutionDomain {
         return this.sfePwAdmin;
     }
 
-    setSnSetup(snSetup){
-        this.snSetup = snSetup;
-    }
-
-    getSnSetup(){
-        return this.snSetup;
-    }
-
-    setGSkillsToEmp(gSkillsToEmp){
-        this.gSkillsToEmp = gSkillsToEmp;
-    }
-
-    getGSkillsToEmp(){
-        return this.gSkillsToEmp;
-    }
-
     setSfeInstructionData(data){
         this.sfeInstructionData = data;
     }
@@ -120,7 +103,7 @@ class ShopFloorExecutionDomain {
     // getSelectedClockedListRow(){
     //     return this.selectedClockedListRow;
     // }
-
+    
     // setSelectedClockedListRow(selectedClockedListRow){
     //     this.selectedClockedListRow = selectedClockedListRow;
     // }
@@ -140,14 +123,6 @@ class ShopFloorExecutionDomain {
     getSfeOperationNotesData(){
         return this.sfeOperationNotesData;
     }
-
-    // setCurrentOperationInfo(data){
-    //     this.currentOperationInfo = data;
-    // }
-
-    // getCurrentOperationInfo(){
-    //     return this.currentOperationInfo;
-    // }
 
     static factory () {
         return new ShopFloorExecutionDomain();

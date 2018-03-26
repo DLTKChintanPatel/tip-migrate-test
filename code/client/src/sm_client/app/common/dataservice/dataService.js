@@ -2378,7 +2378,7 @@ class DataService {
         return this.doPut('getGSerialAssignRecords',params);
     }
 
-    updateCompletionQuantities(){
+    updateCompletionQuantities(params){
         return this.doPut('sf/woOperationStepCompletionQtyUpdate',params);
     }
 

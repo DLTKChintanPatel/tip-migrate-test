@@ -38,7 +38,7 @@ class PartGroupFindFormController{
         }
         this.dataService.findPartGroupList(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message;
+                parentScope.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             }
             else{
