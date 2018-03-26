@@ -1350,9 +1350,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     deleteTool() {
-        self =this;
-        var dataGrid = getGridInstance(self.shopToolsGridContainer);
-        var rows = dataGrid.getSelectedRowKeys();
+        self = this;
+        let dataGrid = getGridInstance(self.shopToolsGridContainer);
+        let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
             this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
