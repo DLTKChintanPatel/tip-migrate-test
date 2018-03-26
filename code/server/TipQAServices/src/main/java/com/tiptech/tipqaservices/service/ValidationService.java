@@ -177,6 +177,9 @@ public class ValidationService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
         if(isNull(aValidationType)){
@@ -476,6 +479,10 @@ public class ValidationService {
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(ToolNumberEnteredValidateRequestDTO req) throws SQLException {
         if(isNull(req)){
             throw new IllegalArgumentException(objToString(req, ToolNumberEnteredValidateRequestDTO.class));
+        }
+        if(isNull(req.getSkillsToEmpList())){
+             List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList( userInfo.getLoginId(), userInfo.getBusinessUnit());
+             req.setSkillsToEmpList(gSkillsToEmpList);
         }
         ToolNumberEnteredValidateResponseDTO response = new ToolNumberEnteredValidateResponseDTO();
         response.setValidated(false);

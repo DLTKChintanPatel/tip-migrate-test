@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -21,8 +22,10 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -36,18 +39,16 @@ import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ShopRecordToolsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransForToolsDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
@@ -56,8 +57,6 @@ import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
-import com.tiptech.tipqaservices.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
@@ -79,6 +78,7 @@ import org.apache.commons.lang3.time.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -145,7 +145,13 @@ public class ShopFloorService {
     private ToolDAO toolDAO;
     
     @Autowired
+    private SnSetupDAO snSetUpDAO;
+    
+    @Autowired
     private SFEToolUsageDAO sfeToolUsageDAO;
+    
+    @Autowired
+    private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -166,7 +172,7 @@ public class ShopFloorService {
                 pass.add( rec );
             }
         }
-
+        
         // TODO handle project control here??
         // Done, send the result
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
@@ -193,12 +199,11 @@ public class ShopFloorService {
                 pass.add( rec );
             }
         }
-
+        
         // TODO handle project control here??
         // Done, send the result
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
         response.setList( pass );
-
         return response;
     }
 
@@ -279,13 +284,13 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
-        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
-        SFEClockResponseDTO response = new SFEClockResponseDTO();
-        response.setSfeClockList( sfeClockList );
-        return response;
-    }
+//    public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
+//        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+//        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
+//        SFEClockResponseDTO response = new SFEClockResponseDTO();
+//        response.setSfeClockList( sfeClockList );
+//        return response;
+//    }
 
     public BaseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
         BaseDTO response = new BaseDTO();
@@ -329,6 +334,14 @@ public class ShopFloorService {
         SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class );
         sfePwAdminResponseDTO response = new sfePwAdminResponseDTO();
         response.setSfePwAdmin( sfePwadmin );
+        return response;
+    }
+    
+    public snSetupResponseDTO getSnSetup () throws Exception {
+
+        SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        snSetupResponseDTO response = new snSetupResponseDTO();
+        response.setSnSetup(snSetup);
         return response;
     }
 
@@ -732,48 +745,37 @@ public class ShopFloorService {
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         snProcDAO.saveSnTransHist(snTransHistRecord);
     }
-     
-    public ShopRecordToolsResponseDTO getShopRecordTools ( ShopRecordToolsRequestDTO req ) throws Exception {
-        
-        List<String> buList = new ArrayList<>();
-        buList.add( userInfo.getBusinessUnit() );
-        if ( userInfo.getMasterBusinessUnit() != null ) {
-            buList.add( userInfo.getMasterBusinessUnit() );
-        }
-        //getsnsn from snTransHist
-        List<SnTransForToolsDTO> snTransHistList = shopFloorDAO.getSnTransforTools(buList , req);
-        ShopRecordToolsResponseDTO response = new ShopRecordToolsResponseDTO();
-        List<SFEToolUsageDTO> sfetoolUsage = new ArrayList<>();
-        for(SnTransForToolsDTO snTrans: snTransHistList){
-            SFEToolUsageRequestDTO toolUsage = new SFEToolUsageRequestDTO();
-            toolUsage.setSnsn(snTrans.getSnsn());
-            toolUsage.setBusinessUnit(req.getBusinessUnit());
-            
-            //get Tools and Description from gtMaster
-            SFEToolUsageResponseDTO toolDetail = getSFEToolUsage(toolUsage);
-            sfetoolUsage.addAll(toolDetail.getSfeToolUsage());
-            response.setSfetoolUsageDTO(sfetoolUsage);
-        }  
-       //Return unique list
-        //TODO Create method to remove duplicate from list
-        return response;
-    }
-
-
+    
     public SFEToolUsageResponseDTO getSFEToolUsage(SFEToolUsageRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, SFEToolUsageRequestDTO.class));
         }
         SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
-        String businessUnit = request.getBusinessUnit();
-        Long snsn = Long.parseLong(request.getSnsn());
-        //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
-        response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsage(businessUnit, snsn));
-        if (response.getSfeToolUsage() == null){
-            response.setMessage("Improperly formed request");
-        }
+        response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsage(request));
+        
+        //TODO Create method to remove duplicate from
+         
         return response;
+    }
+    
+    public SFEToolUsageSaveResponseDTO saveTool(SFEToolUsageDTO req) throws Exception{
+        SFEToolUsageSaveResponseDTO resp = new SFEToolUsageSaveResponseDTO();
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        
+        BeanUtils.copyProperties(req, gtMasterUsage);        
+        gtMasterUsage.setModule("SN");
+        gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        gtMasterUsage = sfeToolUsageDAO.saveTool(gtMasterUsage);        
+        BeanUtils.copyProperties(gtMasterUsage, req);   //merge back modified values.     
+        resp.setSfeToolUsageDTO(req);  //return new values to caller. 
+        return resp;
+    }
+    
+    public void deleteTool(SFEToolUsageDTO req) throws Exception{
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        List<GtMasterUsage> gtMasterUsageData = sfeToolUsageDAO.getGtMasterUsageData(req);
+        BeanUtils.copyProperties(req, gtMasterUsage);
+        sfeToolUsageDAO.deleteTool(gtMasterUsageData);
     }
 
 }

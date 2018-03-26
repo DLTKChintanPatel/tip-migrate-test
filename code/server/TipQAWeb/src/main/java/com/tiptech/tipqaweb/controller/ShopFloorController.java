@@ -8,16 +8,18 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ShopRecordToolsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ShopRecordToolsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
@@ -111,18 +113,18 @@ public class ShopFloorController {
     }
     
 	
-    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
-    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
-        SFEClockResponseDTO response = null;
-        try {
-            response = shopFloorService.getViewTime(req);
-        } catch (Exception e) {
-            response = new SFEClockResponseDTO();
-            logger.error( e.getMessage(), e );
-            response.setMessage( "Service failed due to unexpected exception." );
-        }
-        return response;
-    }
+//    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
+//    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+//        SFEClockResponseDTO response = null;
+//        try {
+//            response = shopFloorService.getViewTime(req);
+//        } catch (Exception e) {
+//            response = new SFEClockResponseDTO();
+//            logger.error( e.getMessage(), e );
+//            response.setMessage( "Service failed due to unexpected exception." );
+//        }
+//        return response;
+//    }
     
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
@@ -159,6 +161,19 @@ public class ShopFloorController {
             response = shopFloorService.getPwAdmin( req );
         } catch ( Exception e ) {
             response = new sfePwAdminResponseDTO();
+            logger.error( e.getMessage(), e );
+            response.setMessage( "Service failed due to unexpected exception." );
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/snSetup", method = RequestMethod.PUT)
+    public snSetupResponseDTO getSnSetup(){
+        snSetupResponseDTO response = null;
+        try {
+            response = shopFloorService.getSnSetup();
+        } catch ( Exception e ) {
+            response = new snSetupResponseDTO();
             logger.error( e.getMessage(), e );
             response.setMessage( "Service failed due to unexpected exception." );
         }
@@ -265,21 +280,53 @@ public class ShopFloorController {
     }
     
     @RequestMapping( value = "sf/shopRecordTools", method = RequestMethod.PUT )
-    public ShopRecordToolsResponseDTO getShopRecordTools ( @RequestBody ShopRecordToolsRequestDTO req ) {
-        ShopRecordToolsResponseDTO response = new ShopRecordToolsResponseDTO();
+    public SFEToolUsageResponseDTO getShopRecordTools ( @RequestBody SFEToolUsageRequestDTO req ) {
+        SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
         try {
             if (req != null) {
-                response = shopFloorService.getShopRecordTools( req );
+                response = shopFloorService.getSFEToolUsage( req );
             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
-            response = new ShopRecordToolsResponseDTO();
+            response = new SFEToolUsageResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
 
 
         return response;
+    }
+    
+    @RequestMapping(value = "sf/saveTool", method = RequestMethod.PUT)
+    public SFEToolUsageSaveResponseDTO ipSaveTool(@RequestBody SFEToolUsageDTO req) {
+        SFEToolUsageSaveResponseDTO resp = null;
+        try {
+            if (req != null && req.validate()) {
+                resp = shopFloorService.saveTool(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new SFEToolUsageSaveResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/deleteTool", method = RequestMethod.PUT)
+    public BaseDTO sfeDeleteTool(@RequestBody SFEToolUsageDTO req) {
+        BaseDTO resp = null;
+        try {
+            if (req.validate()) {
+                shopFloorService.deleteTool(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new BaseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
     }
     
 }

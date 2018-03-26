@@ -51,7 +51,7 @@ public class GSetup  implements java.io.Serializable {
      private String passwdAllowAlpha;
      private String passwdDiffAlias;
      private Byte passwdNumToRemember;
-     private Boolean passwdMinAge;
+     private Byte passwdMinAge;
      private Short passwdInactiveNumDays;
      private String inactiveUserLogout;
      private short inactiveUserTime;
@@ -84,7 +84,7 @@ public class GSetup  implements java.io.Serializable {
         this.activateExportControl = activateExportControl;
         this.overrideSsoForTi = overrideSsoForTi;
     }
-    public GSetup(long GSetupPk, long gsetupSn, String menuHeading, String companyId, String companyName, String companyAdd1, String companyAdd2, String companyAdd3, String location, Date revisionDate, String revisedBy, String dbType, String dbUpdateRev, String serialNum, Long numUsers, String usePasswds, String allwUsrChng, Long frcPasswordChg, String allwSingleLogin, long maxRecordCount, String usePwTimeout, int dfltPwValidTime, long lockLoginCount, String denyOverMaxCnt, String loginCursorLoc, String adminLoginId, String restrictAccess, String restrictAccessId, Long maxAttachmentSize, Long commentsMtsn, long attachmentGrp, Byte passwdMinLength, String passwdAllowAlpha, String passwdDiffAlias, Byte passwdNumToRemember, Boolean passwdMinAge, Short passwdInactiveNumDays, String inactiveUserLogout, short inactiveUserTime, String inactiveUserNotify, String organizationName, String activateExportControl, Short maxLoginComputers, String overrideSsoForTi, Long clientEnabledModules) {
+    public GSetup(long GSetupPk, long gsetupSn, String menuHeading, String companyId, String companyName, String companyAdd1, String companyAdd2, String companyAdd3, String location, Date revisionDate, String revisedBy, String dbType, String dbUpdateRev, String serialNum, Long numUsers, String usePasswds, String allwUsrChng, Long frcPasswordChg, String allwSingleLogin, long maxRecordCount, String usePwTimeout, int dfltPwValidTime, long lockLoginCount, String denyOverMaxCnt, String loginCursorLoc, String adminLoginId, String restrictAccess, String restrictAccessId, Long maxAttachmentSize, Long commentsMtsn, long attachmentGrp, Byte passwdMinLength, String passwdAllowAlpha, String passwdDiffAlias, Byte passwdNumToRemember, Byte passwdMinAge, Short passwdInactiveNumDays, String inactiveUserLogout, short inactiveUserTime, String inactiveUserNotify, String organizationName, String activateExportControl, Short maxLoginComputers, String overrideSsoForTi, Long clientEnabledModules) {
        this.GSetupPk = GSetupPk;
        this.gsetupSn = gsetupSn;
        this.menuHeading = menuHeading;
@@ -377,11 +377,11 @@ public class GSetup  implements java.io.Serializable {
     public void setPasswdNumToRemember(Byte passwdNumToRemember) {
         this.passwdNumToRemember = passwdNumToRemember;
     }
-    public Boolean getPasswdMinAge() {
+    public Byte getPasswdMinAge() {
         return this.passwdMinAge;
     }
     
-    public void setPasswdMinAge(Boolean passwdMinAge) {
+    public void setPasswdMinAge(Byte passwdMinAge) {
         this.passwdMinAge = passwdMinAge;
     }
     public Short getPasswdInactiveNumDays() {

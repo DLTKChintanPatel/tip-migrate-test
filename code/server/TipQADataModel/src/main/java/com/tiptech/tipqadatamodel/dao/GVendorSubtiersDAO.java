@@ -29,16 +29,28 @@ public class GVendorSubtiersDAO {
     private SessionFactory sessionFactory;
 
     public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK) {
+        
+        GVendorSubtiers newSubtier = null;        
+        Transaction tx = null;
+        
         Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+        try { 
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
 
-        GVendorSubtiers newSubtier = new GVendorSubtiers(GVendorSitePK, GVendorPK);
+            newSubtier = new GVendorSubtiers(GVendorSitePK, GVendorPK);
+            session.save(newSubtier);
 
-        session.save(newSubtier);
-
-        tx.commit();
-        session.close();
+            tx.commit();
+            session.close();
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+            
         return newSubtier;
     }
     

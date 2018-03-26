@@ -1,8 +1,5 @@
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import java.util.Date;
-import java.util.List;
 
 /**
  *
@@ -10,14 +7,14 @@ import java.util.List;
  */
 public class SnTransForToolsDTO {
     
-    private String snsn;
+    private Long snsn;
 
-    public String getSnsn() {
+    public Long getSnsn() {
         return snsn;
     }
 
-    public void setSnsn(String snsn) {
+    public void setSnsn(Long snsn) {
         this.snsn = snsn;
     }
-       
+
 }

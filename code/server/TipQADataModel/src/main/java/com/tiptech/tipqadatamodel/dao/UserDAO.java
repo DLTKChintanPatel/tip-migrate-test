@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -145,6 +146,7 @@ public class UserDAO extends BaseDAO {
         acIds.setPasswordSalt(passwordSalt);
         acIds.setPasswordChgDate(chgDate);
         acIds.setChgPwNextLogin("F");
+        acIds.setPasswordChged( "T" );
         acIds.setWhoModified(loginid);
         acIds.setDateModified(chgDate);
         acIds.setRevision(acIds.getRevision() + 1);
@@ -173,16 +175,27 @@ public class UserDAO extends BaseDAO {
         return ckPrng.genRandom(32, "hex");
     }
     
-    public List<Object> getOldPasswords(String loginId, int maxNumPasswords){
+    public List<AcIdsPwAndSaltDTO> getOldPasswords(String loginId, int maxNumPasswords){
+        
+        List<AcIdsPwAndSaltDTO> response = new ArrayList<>();
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT PASSWD FROM AC_IDS_AUDIT WHERE LOGINID = :loginId AND PASSWORD_CHGED='T' ORDER BY REVISION DESC");
+        sql.append("SELECT PASSWD, PASSWD_SALT FROM AC_IDS_AUDIT WHERE LOGINID = :loginId AND PASSWORD_CHGED='T' ORDER BY REVISION DESC");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         query.setMaxResults(maxNumPasswords);
-        System.out.println(query.list());
-        List<Object> response = query.list();
+        
+        List<Object[]> qlist = query.list();
+        for ( Object[] item : qlist ) {
+            AcIdsPwAndSaltDTO dto = new AcIdsPwAndSaltDTO();
+            
+            dto.setPasswd( (String) item[0] );
+            dto.setPasswdSalt( (String) item[1] );
+            
+            response.add( dto );
+        }
+        
         return response;
      }
         
