@@ -1393,7 +1393,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
     modalContinue() {
         angular.element('#warningMessYesNo').modal('hide');
-        this.modalYesEvent();
+        this.modalYesEvent(this.toolNumEntry, this.shopToolsGridData);
         this.modalYesEvent = null;
         this.doFocus();
     }
