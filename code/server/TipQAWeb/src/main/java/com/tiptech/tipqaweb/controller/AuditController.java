@@ -406,7 +406,7 @@ public class AuditController {
     public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeList(@RequestBody GetCommodityCodesRequestDTO aRequest) {
         GetCommodityCodesResponseDTO response = null;
         try {
-            if (aRequest != null && aRequest.validate()) {
+            if (aRequest != null) {
                 response = auditService.getCommodityCodeList(aRequest);
             }
         } catch (Exception e) {
@@ -571,7 +571,7 @@ public class AuditController {
     public @ResponseBody GetPartGroupResponseDTO getPartGroupListForPartGroupToCommonCritRelation(@RequestBody GetPartGroupForAMRequestDTO aRequest) {
         GetPartGroupResponseDTO response = null;
         try {
-            if (aRequest != null && aRequest.validate()) {
+            if (aRequest != null) {
                 response = auditService.getPartGroupForPartGroupToCommonInAudit(aRequest);
             }
         } catch (Exception e) {
