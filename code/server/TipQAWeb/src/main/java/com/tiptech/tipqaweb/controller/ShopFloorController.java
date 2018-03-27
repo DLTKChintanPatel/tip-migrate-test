@@ -298,7 +298,7 @@ public class ShopFloorController {
     }
     
     @RequestMapping(value = "sf/saveTool", method = RequestMethod.PUT)
-    public SFEToolUsageSaveResponseDTO ipSaveTool(@RequestBody SFEToolUsageDTO req) {
+    public SFEToolUsageSaveResponseDTO sfeSaveTool(@RequestBody SFEToolUsageDTO req) {
         SFEToolUsageSaveResponseDTO resp = null;
         try {
             if (req != null && req.validate()) {

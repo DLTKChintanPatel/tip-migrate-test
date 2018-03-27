@@ -562,8 +562,10 @@ public class NonconformanceService {
                     nonconformance.setNcPnCost(gWorkOrders.getPartStdCost());
                 }
             }
+            
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
 
-            GContract contract = contractDAO.getContract(nonconformance.getNcProject(), nonconformance.getBusinessUnit());
+            GContract contract = contractDAO.getContract(nonconformance.getNcProject(), businessUnits);
             if (nonNull(contract)) {
                 if (isNullorEmpty(nonconformance.getNcPriority()) && nonNull(contract.getPriorityRating())) {
                     nonconformance.setNcPriority(contract.getPriorityRating());
@@ -573,8 +575,6 @@ public class NonconformanceService {
                     nonconformance.setNcContract(contract.getContract());
                 }
             }
-
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
 
             List<GProgramProjectRel> records = contractDAO.getProgramProjectRel(nonconformance.getNcProject(), businessUnits);
             if (nonNull(records) && records.size() == 1) {

@@ -392,7 +392,12 @@ public class ValidationService {
             GtMaster toolRecord = toolDAO.getToolNumber(aToolNumber, aBusinessUnit);
             resultPair.isSuccessful = (!isNull(toolRecord) && aToolNumber.equals(toolRecord.getToolNum()));
             if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "Tool Number", aToolNumber);
+                if(aValidationType.Lookup == aValidationType){
+                    resultPair.message = constructFailMessage(aValidationType, "You have not entered a valid Tool Number. Do you wish to continue?", aToolNumber);
+                }else{
+                    resultPair.message = constructFailMessage(aValidationType, "Please enter a valid Tool Number before continuing", aToolNumber);
+                }
+                
             }
         }
 
@@ -408,10 +413,16 @@ public class ValidationService {
             result = ERROR;
         }
 
-        if (aValidationType.equals(ValidationType.NullAllow)) {
-            result += String.format(REQUIRED, aField);
-        } else {
-            result += String.format(NOT_FOUND, aField, aValue);
+        switch (aValidationType) {
+            case NullAllow:
+                result += String.format(REQUIRED, aField);
+                break;
+            case Lookup:
+                result += String.format(aField);
+                break;
+            default:
+                result += String.format(NOT_FOUND, aField);
+                break;
         }
 
         return result;
@@ -498,6 +509,9 @@ public class ValidationService {
             ResultAndMessage rep = validateToolNumber(req.getToolNum(), req.getBusinessUnit(), gageValidate);
             if (rep.isSuccessful == false) {
                 message.append(rep.message);
+                if("L".equals(req.getGageValidate())){
+                    response.setAskToContinue(true);
+                }
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);               
             } else {
                 //Get tool record
@@ -509,11 +523,11 @@ public class ValidationService {
                     boolean done = false;
                     if (toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if (gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("This tool is overdue for calibration.  ");
+                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. Do you wish to continue and record the Tool Usage? ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                   
                             response.setAskToContinue(true);
                         } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                            message.append("Cannot use a tool that is overdue for calibration.  ");
+                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.  ");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);                            
                             response.setAskToContinue(false);
                             done = true;

@@ -55,6 +55,14 @@ public class GCommCodeDAO {
         List<GCommCode> commCodes = cr.list();   
         return commCodes;
     }
-     
     
+    public GCommCode getCommodityCode(String commodityCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCode.class);
+        cr.add(Restrictions.eq("commRefNum", commodityCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GCommCode commCodes = (GCommCode) cr.uniqueResult();   
+        return commCodes;
+    }
 }
