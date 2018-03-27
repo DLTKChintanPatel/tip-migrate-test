@@ -1746,8 +1746,10 @@ public class SourceInspectionService {
                 req.setProject(siRecord.getWdsProject());
                 req.setStepOrder(siRecord.getStepOrder());
                 req.setStepOrderSub(siRecord.getStepOrder());
-
-                GContract contract = contractDAO.getContract(siRecord.getWdsProject(), saveInspectionRowRequestDTO.getBusinessUnit());
+                List<String> businessUnits = new ArrayList<>();
+                businessUnits.add(saveInspectionRowRequestDTO.getBusinessUnit());
+                businessUnits.add(saveInspectionRowRequestDTO.getMasterBusinessUnit());
+                GContract contract = contractDAO.getContract(siRecord.getWdsProject(), businessUnits);
                 if (!isNull(contract)) {
                     req.setContract(contract.getContract());
                 }

@@ -1,6 +1,6 @@
 package com.tiptech.tipqadatamodel.dto;
 
-public class SiteDetailsResultDTO {
+public class SiteDetailsResultDTO extends BaseDTO{
 
      private long GVendorSitesPk;
      private String VNumber;

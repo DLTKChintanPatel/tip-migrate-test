@@ -193,4 +193,25 @@ public class VendorReportSetupSaveRequestDTO {
         this.comments = comments;
     }
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if ("T".equalsIgnoreCase(this.getIsSmUpdating()) && this.getBusinessUnit() == null || this.getSupplier() == null) {
+            String message = "Vendor Report Setup Update request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier : " + getSupplier();
+            throw new IllegalArgumentException(message);
+        } else if ("T".equalsIgnoreCase(this.getIsSmCreating()) && this.getBusinessUnit() == null || this.getSupplier() == null) {
+            String message = "Vendor Report Setup Create request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier : " + getSupplier();
+            throw new IllegalArgumentException(message);
+        } else if ("F".equalsIgnoreCase(this.getIsSmCreating()) && "F".equalsIgnoreCase(this.getIsSmUpdating()) || 
+                this.getIsSmCreating() == null && this.getIsSmUpdating() == null) {
+            String message = "Vendor Report Setup/Save request expects a value for the following : \nReceived the values :\nIsSmUpdating : " + getIsSmUpdating()
+                    + ":\nIsSmCreating : " + getIsSmCreating();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+        
+        return result;
+    }
+    
 }

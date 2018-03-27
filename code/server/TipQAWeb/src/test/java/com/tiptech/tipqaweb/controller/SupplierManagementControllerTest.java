@@ -37,7 +37,7 @@ public class SupplierManagementControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
+    private final String expValue = "expects a value for";
 
     private final String testGetPurchasingDetailList = "testGetPurchasingDetailList";
     private final String testGetPurchasingDetail = "testGetPurchasingDetail";
@@ -535,6 +535,7 @@ public class SupplierManagementControllerTest {
             //Act
             List<GRouteCodeResponseDTO> result = instance.getRouteCodeList(req);
             resultValue = result.get(0).getMessage();
+            System.out.println("Search This " + resultValue);
 
             //Assert
             assertTrue(resultValue.contains(expValue));
@@ -583,6 +584,7 @@ public class SupplierManagementControllerTest {
             //Act
             List<GRouteCodeResponseDTO> result = instance.getRatingHistoryList(req);
             resultValue = result.get(0).getMessage();
+            System.out.println("Search This " + resultValue);
 
             //Assert
             assertTrue(resultValue.contains(expValue));

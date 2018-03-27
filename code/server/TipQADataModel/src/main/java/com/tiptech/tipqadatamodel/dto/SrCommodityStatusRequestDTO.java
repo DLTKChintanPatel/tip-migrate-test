@@ -51,5 +51,17 @@ public class SrCommodityStatusRequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null || this.getSiteCode() == null) {
+            String message = "SR Commodity Status request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber()
+                    + ":\nSite Code : " + getSiteCode();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
      
 }
