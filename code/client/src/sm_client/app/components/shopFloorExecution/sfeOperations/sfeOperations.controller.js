@@ -53,7 +53,6 @@ class SfeListController extends ShopFloorExecutionController {
         });
 
         this.loadOperationsList();
-        super.enableSerialNumbers(this.parentScope);
         this.hideSideBar();
     }
 
