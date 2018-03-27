@@ -204,7 +204,6 @@ class PurchasingDetailController extends SupplierManagementController{
             if(params.rStatusNeedsUpdate)
             {
                 params.rStatusNeedsUpdate = false;
-                this.poLineService.currentPoActiveStatus = activeStatusToggle;
             }
 
         }   
