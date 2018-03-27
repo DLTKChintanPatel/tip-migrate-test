@@ -47,6 +47,17 @@ public class SrQICRanksRequestDTO {
         this.businessUnit = businessUnit;
     }
     
-    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null || this.getSrCategory() == null) {
+            String message = "SR QIC Rank request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber()
+                    + ":\nSR Category : " + getSrCategory();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

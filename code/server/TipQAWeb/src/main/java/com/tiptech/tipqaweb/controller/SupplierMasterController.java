@@ -176,7 +176,7 @@ public class SupplierMasterController {
     SubtierSupplierResponseDTO getSupplierSubtiers(@RequestBody SupplierListRequestDTO req) {
         SubtierSupplierResponseDTO response = null;
         try {
-            if (req != null) { //&& req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSupplierSubtiers(req);
             }
         } catch (Exception e) {
@@ -192,7 +192,7 @@ public class SupplierMasterController {
     SubtierSupplierListResponseDTO getSupplierSubtiersList(@RequestBody SupplierListRequestDTO req) {
         SubtierSupplierListResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSupplierSubtiersList(req);
             }
         } catch (Exception e) {
@@ -208,7 +208,7 @@ public class SupplierMasterController {
     SubtierSupplierListResponseDTO addSubtierSupplier(@RequestBody SubtierSupplierAddDTO req) {
         SubtierSupplierListResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.addSubtierSupplier(req);
             }
         } catch (Exception e) {
@@ -224,7 +224,7 @@ public class SupplierMasterController {
     SubtierSupplierListResponseDTO delSubtierSupplier(@RequestBody SubtierSupplierDeleteDTO req) {
         SubtierSupplierListResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.delSubtierSupplier(req);
             }
         } catch (Exception e) {
@@ -240,7 +240,7 @@ public class SupplierMasterController {
     SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req) {
         SmCreateOrUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.createOrUpdate(req);
             }
         } catch (Exception e) {
@@ -256,7 +256,7 @@ public class SupplierMasterController {
     SupplierRecoveryList supplierRecoveryList(@RequestBody SupplierRecoveryRequestDTO req) {
         SupplierRecoveryList response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSupplierRecoveryList(req);
             }
         } catch (Exception e) {
@@ -305,7 +305,7 @@ public class SupplierMasterController {
     ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req) {
         ProcessCapabilityUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.updateSupplierProcessCapabilities(req);
             }
         } catch (Exception e) {
@@ -337,14 +337,14 @@ public class SupplierMasterController {
     SiteDetailsResultDTO getSiteDetails(@RequestBody SiteDetailsRequestDTO req) {
         SiteDetailsResultDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSiteDetails(req);
             }
         } catch (Exception e) {
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new SiteDetailsResultDTO();
-            //response.setMessage(e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -354,7 +354,7 @@ public class SupplierMasterController {
     SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(@RequestBody SiteDetailsCreateOrUpdateRequestDTO req) {
         SiteDetailsCreateOrUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.createOrUpdateSiteDetails(req);
             }
         } catch (Exception e) {
@@ -370,7 +370,7 @@ public class SupplierMasterController {
     VendorReportSetupResponseDTO getReportSetupRecord(@RequestBody VendorReportSetupRequestDTO req) {
         VendorReportSetupResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getReportSetupRecord(req);
             }
         } catch (Exception e) {
@@ -386,7 +386,7 @@ public class SupplierMasterController {
     VendorReportSetupSaveResponseDTO saveReportSetupRecord(@RequestBody VendorReportSetupSaveRequestDTO req) {
         VendorReportSetupSaveResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.createOrUpdateVendorReportSetup(req);
             }
         } catch (Exception e) {
@@ -402,7 +402,7 @@ public class SupplierMasterController {
     VendorSurveyResponseDTO getSurveyRecord(@RequestBody VendorSurveyRequestDTO req) {
         VendorSurveyResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSurveyRecord(req);
             }
         } catch (Exception e) {
@@ -418,7 +418,7 @@ public class SupplierMasterController {
     VendorSurveyCreateOrUpdateResponseDTO saveSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req) {
         VendorSurveyCreateOrUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.createOrUpdateVendorSurvey(req);
             }
         } catch (Exception e) {
@@ -435,7 +435,7 @@ public class SupplierMasterController {
     SupplierSiteCodeListDTO getSupplierSiteCodes(@RequestBody SupplierSiteCodeRequestDTO req) {
         SupplierSiteCodeListDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSupplierSiteCodes(req);
             }
         } catch (Exception e) {
@@ -451,7 +451,7 @@ public class SupplierMasterController {
     SupplierDefaultContactResponseDTO getDefaultInternalContacts(@RequestBody SupplierDefaultContactRequestDTO req) {
         SupplierDefaultContactResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getDefaultInternalContacts(req);
             }
         } catch (Exception e) {
@@ -522,7 +522,7 @@ public class SupplierMasterController {
     PartStatusListResponseDTO getPartStatusList(@RequestBody PartStatusRequestDTO req) {
         PartStatusListResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getPartStatusList(req);
             }
         } catch (Exception e) {
@@ -554,7 +554,7 @@ public class SupplierMasterController {
     PartStatusResponseDTO getPartStatusRecord(@RequestBody PartStatusRequestDTO req) {
         PartStatusResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getPartStatusRecord(req);
             }
         } catch (Exception e) {
@@ -586,7 +586,7 @@ public class SupplierMasterController {
     PartStatusMassUpdateResponseDTO processPartStatusMassUpdate(@RequestBody PartStatusMassUpdateRequestDTO req) {
         PartStatusMassUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 return supplierMasterService.processPartStatusMassUpdate(req);
             }
         } catch (Exception e) {
@@ -602,7 +602,7 @@ public class SupplierMasterController {
     EffectiveDateFlagsResponseDTO getEffectiveDateFlags(@RequestBody VendorSurveyRequestDTO req) {
         EffectiveDateFlagsResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 return supplierMasterService.getEffectiveDateFlags(req);
             }
         } catch (Exception e) {
@@ -617,11 +617,13 @@ public class SupplierMasterController {
     public @ResponseBody
     Boolean deletePartStatus(@RequestBody PartStatusSaveRequestDTO req) {
         try {
-            return supplierMasterService.deletePartStatus(req);
+            if (req != null && req.validate()) {
+                return supplierMasterService.deletePartStatus(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return false;
         }
+        return false;
     }
 
     @RequestMapping(value = "sm/commodityStatusList", method = RequestMethod.PUT)
@@ -629,7 +631,7 @@ public class SupplierMasterController {
     SrCommodityStatusListResponseDTO getCommodityStatusList(@RequestBody SrCommodityStatusRequestDTO req) {
         SrCommodityStatusListResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getCommodityStatusList(req);
             }
         } catch (Exception e) {
@@ -645,7 +647,7 @@ public class SupplierMasterController {
     SrCommodityStatusSaveResponseDTO saveCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req) {
         SrCommodityStatusSaveResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.saveSrCommodityStatus(req);
             }
         } catch (Exception e) {
@@ -661,7 +663,7 @@ public class SupplierMasterController {
     SrCommodityStatusResponseDTO getCommodityStatusRecord(@RequestBody SrCommodityStatusRequestDTO req) {
         SrCommodityStatusResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSrCommodityStatusRecord(req);
             }
         } catch (Exception e) {
@@ -677,7 +679,7 @@ public class SupplierMasterController {
     SrCommodityStatusMassUpdateResponseDTO processCommodityStatusMassUpdate(@RequestBody SrCommodityStatusMassUpdateRequestDTO req) {
         SrCommodityStatusMassUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 return supplierMasterService.processSrCommodityStatusMassUpdate(req);
             }
         } catch (Exception e) {
@@ -693,7 +695,7 @@ public class SupplierMasterController {
     SrQICRanksResponseDTO getQualitativeAnanlysisData(@RequestBody SrQICRanksRequestDTO req) {
         SrQICRanksResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getQADataFromDB(req);
             }
         } catch (Exception e) {
@@ -709,7 +711,7 @@ public class SupplierMasterController {
     SrQICRanksSaveResponseDTO updateSrQICRanks(@RequestBody SrQICRanksSaveRequestDTO req) {
         SrQICRanksSaveResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.updateSrQICRanksRecords(req);
             }
         } catch (Exception e) {
@@ -724,11 +726,13 @@ public class SupplierMasterController {
     public @ResponseBody
     Boolean deleteCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req) {
         try {
-            return supplierMasterService.deleteCommodityStatus(req);
+            if (req != null && req.validate()) {
+                return supplierMasterService.deleteCommodityStatus(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return false;
         }
+        return false;
     }
 
     @RequestMapping(value = "sm/getCommCodeList", method = RequestMethod.PUT)

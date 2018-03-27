@@ -58,4 +58,17 @@ public class ProcessCapabilityUpdateRequestDTO{
         this.processCapabilities = processCapabilities;
     }   
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplierNumber() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSite Code : " + getSiteCode()
+                    + ":\nSupplier Number : " + getSupplierNumber();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }
