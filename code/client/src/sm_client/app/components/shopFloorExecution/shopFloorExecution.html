@@ -42,7 +42,7 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
@@ -51,7 +51,7 @@
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
+                <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
             </div>
@@ -424,7 +424,7 @@
                 <h5 class="modal-title">Shop Data Collection</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-sm-5">
                         <h5 class="modal-title text-left">Tool Usage Entry</h5>
                     </div>
@@ -433,7 +433,7 @@
                         <button type="button" class="btn btn-sm" data-dismiss="modal" >Save</button>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label for="txtToolNumber">Tool Number:</label>
                         <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
@@ -552,6 +552,9 @@
 <div class="modal" id="nonSerializedCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].COMPLETION_QUANTITY}}</h5>
+            </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">

@@ -1715,7 +1715,17 @@ class ShopFloorExecutionController extends ComponentController {
           mfgQty: this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty,
           partNumber: this.domain.selectedWorkOrderData.partNumber,
           partRevision: this.domain.selectedWorkOrderData.partRevision,
-          dateCodeQuantity: this.completionQty
+          dateCodeQuantity: this.completionQty,
+          hostOrganization: this.domain.selectedWorkOrderData.hostOrganization,
+          storedUID: this.domain.selectedWorkOrderData.storedUID? this.domain.selectedWorkOrderData.storedUID:"",
+          concatenatedUID: this.domain.selectedWorkOrderData.concatenatedUid? this.domain.selectedWorkOrderData.concatenatedUid : "",
+          heatCode: this.domain.selectedWorkOrderData.heatCode? this.domain.selectedWorkOrderData.heatCode:"",
+          dateCode: this.domain.selectedWorkOrderData.dateCode? this.domain.selectedWorkOrderData.dateCode:"",
+          lotCode: this.domain.selectedWorkOrderData.lotCode? this.domain.selectedWorkOrderData.lotCode:"",
+          traceCode: this.domain.selectedWorkOrderData.traceCode? this.domain.selectedWorkOrderData.traceCode: "",
+          overrideBy: this.domain.currentOperationInfo.hasBeenOverridden? this.domain.currentOperationInfo.hasBeenOverridden:"",
+          overrideComment: this.domain.currentOperationInfo.overrideComments? this.domain.currentOperationInfo.overrideComments:"",
+          overrideAttachmentGrp: this.domain.currentOperationInfo.overrideAttachmentGrp? this.domain.currentOperationInfo.overrideAttachmentGrp:0,
        }
        let params = {
             workOrderOperationStep: workOrderOperationStep,
