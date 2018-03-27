@@ -181,7 +181,6 @@ export function checkItemMasterControl(pageScope, passedPartNumber, holdCheckEnu
 
             if (holdCheckEnum == null) {
                 angular.element("#itemMasterControlModal").modal("show");
-                isHoldError = false;
             } else if (itemMasterHoldData) {
                 result.push(true);  // something is on hold for this part
                 for (i=0; i < holdCheckEnums.length; i++) {   // are one of the Enums we are looking for on hold?

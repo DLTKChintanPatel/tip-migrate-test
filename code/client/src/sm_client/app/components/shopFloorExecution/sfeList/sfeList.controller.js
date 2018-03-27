@@ -126,8 +126,8 @@ class SfeListController extends ShopFloorExecutionController {
             var dataGrid = getGridInstance(gridContainer);
 
             if (self.domain.current.gridData.length > 0) {
-                super.enableSerialNumbers(self.parentScope);
-                super.enableViewTime(self.parentScope);
+                // super.enableSerialNumbers(self.parentScope);
+                // super.enableViewTime(self.parentScope);
 
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);

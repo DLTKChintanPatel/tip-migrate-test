@@ -129,25 +129,25 @@ class ShopFloorExecutionController extends ComponentController {
     disableSubMenu(thisScope) {
         $log.info("disableSubMenu");
         let self = thisScope;
-        self.disableCompletion(self);
-        self.disableShopData(self);
-        self.deactiveClockOn(self);
-        self.disableClockOn(self);
+        self.enableCompletion(self, false);
+        self.enableShopData(self, false);
+        self.activeClockOn(self, false);
+        self.enableClockOn(self, false);
     }
 
     subMenuDisableAll(thisScope) {
         $log.info("subMenuDisableAll");
         let self = thisScope;
         self.disableSubMenu(self);
-        self.disableViewTime(self);
-        self.disableSerialNumbers(self);
+        self.enableViewTime(self, false);
+        self.enableSerialNumbers(self, false);
 
         thisScope.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
     }
 
     viewTimeEnable(thisScope) {
         let self = thisScope;
-        self.enableViewTime(self);
+        self.enableViewTime(self, true);
 
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
@@ -601,24 +601,14 @@ class ShopFloorExecutionController extends ComponentController {
         let self = parentScope;
 
         if(!angular.equals(selectedRow, {})){
-            if(selectedRow.altOperation == "N" && selectedRow.operationStatus != "C" && self.canInitiateOp){
-                if (self.canCompleteOp) {
-                    self.enableCompletion(self);
-                } else {
-                    self.disableCompletion(self);
-                }
+            let isNotAlt = (selectedRow.altOperation == "N");
+            let isNotCls = (selectedRow.operationStatus != "C");
 
-                self.enableShopData(self);
-                self.enableClockOn(self);
-                self.enableViewTime(self);
-            }
-            else if(selectedRow.altOperation != "N"){
-                self.disableCompletion(self);
-                self.disableShopData(self);
-                self.disableClockOn(self);
-                self.disableViewTime(self);
-                // super.enableClickOn(this.parentScope)
-            }
+            self.enableCompletion(self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive);
+            self.enableClockOn(self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive);
+            self.enableShopData(self, isNotAlt && self.canInitiateOp && self.woIsActive);
+            self.enableSerialNumbers(self, isNotAlt && self.woIsActive);
+            self.enableViewTime(self, isNotAlt);
         }
     }
 
@@ -642,7 +632,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
             else{
                 if(!data.clockOn){
-                    self.deactiveClockOn(self);
+                    self.activeClockOn(self, false);
                     self.domain.currentOperationInfo.operation = data.operationRecord;
 
                     if((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode) ||data.hasSkills){
@@ -671,7 +661,7 @@ class ShopFloorExecutionController extends ComponentController {
                 else{
                     //Clocked ON
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                    self.activeClockOn(self);
+                    self.activeClockOn(self, true);
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                 }
@@ -693,53 +683,28 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    enableCompletion(thisScope) {
-        thisScope.completionDisabled = false
+    enableCompletion(thisScope, isEnabled) {
+        thisScope.completionDisabled = !isEnabled;
     }
 
-    disableCompletion(thisScope) {
-        thisScope.completionDisabled = true
+    enableShopData(thisScope, isEnabled) {
+        thisScope.shopDataDisabled = !isEnabled;
     }
 
-
-    enableShopData(thisScope) {
-        thisScope.shopDataDisabled = false
+    enableSerialNumbers(thisScope, isEnabled) {
+        thisScope.serialNumbersDisabled = !isEnabled;
     }
 
-    disableShopData(thisScope) {
-        thisScope.shopDataDisabled = true
+    activeClockOn(thisScope, isEnabled) {
+        thisScope.clockOnActive = isEnabled;
     }
 
-    enableSerialNumbers(thisScope) {
-        thisScope.serialNumbersDisabled = false
+    enableClockOn(thisScope, isEnabled) {
+        thisScope.clockOnDisable = !isEnabled;
     }
 
-    disableSerialNumbers(thisScope) {
-        thisScope.serialNumbersDisabled = true
-    }
-
-    activeClockOn(thisScope) {
-        thisScope.clockOnActive = true
-    }
-
-    deactiveClockOn(thisScope) {
-        thisScope.clockOnActive = false
-    }
-
-    enableClockOn(thisScope) {
-        thisScope.clockOnDisable = false
-    }
-
-    disableClockOn(thisScope) {
-        thisScope.clockOnDisable = true
-    }
-
-    enableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = false
-    }
-
-    disableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = true
+    enableViewTime(thisScope, isEnabled) {
+        thisScope.viewTimeDisabled = !isEnabled;
     }
 
     openSkillLevelModal(data, thisScope) {
@@ -851,9 +816,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentOperationInfo.overrideComments = this.overrideComments
             this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp
             this.drawRedBorder = false
-            this.enableCompletion(this);
-            this.enableShopData(this);
-            this.enableClockOn(this);
+            this.enableCompletion(this, true);
+            this.enableShopData(this, true);
+            this.enableClockOn(this, true);
             angular.element("#supervisorOverride").modal("hide");
         }
         else {
