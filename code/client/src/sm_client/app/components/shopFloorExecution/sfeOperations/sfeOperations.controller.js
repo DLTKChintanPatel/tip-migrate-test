@@ -40,11 +40,11 @@ class SfeListController extends ShopFloorExecutionController {
         });
 
         if (this.vari) {
-            this.sfeOperationsGridConfig = this.listGetGridConfig(this);
+            // this.sfeOperationsGridConfig = this.listGetGridConfig(this);
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.sfeOperationsGridConfig = self.listGetGridConfig(self);
+                // self.sfeOperationsGridConfig = self.listGetGridConfig(self);
             });
         }
 
@@ -56,14 +56,14 @@ class SfeListController extends ShopFloorExecutionController {
         this.hideSideBar();
     }
 
-    loadOperationsList(){
-        if (this.domain.originalOperationGridData) {
-            this.workOrderOperationsList = this.domain.originalOperationGridData;
-            this.sfeOperationsGridData = this.workOrderOperationsList;
-        }
+    // loadOperationsList(){
+    //     if (this.domain.originalOperationGridData) {
+    //         this.workOrderOperationsList = this.domain.originalOperationGridData;
+    //         this.sfeOperationsGridData = this.workOrderOperationsList;
+    //     }
 
-        this.domain.originalOperationGridData = this.workOrderOperationsList
-    }
+    //     this.domain.originalOperationGridData = this.workOrderOperationsList
+    // }
 
     // listGetGridConfig(self) {
     //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -127,13 +127,13 @@ class SfeListController extends ShopFloorExecutionController {
     //     return gridConfig;
     // }
 
-    changeSelectedRow(selectedRow) {
-        $log.info("changeSelectedRow enter");
-    	if (this.domain.originalOperationGridData) {
-            let dataGrid = getGridInstance(this.domain.opGridController);
-            dataGrid.selectRows(selectedRow, false);
-    	}
-    }
+    // changeSelectedOpRow(selectedRow) {
+    //     $log.info("changeSelectedRow enter");
+    // 	if (this.domain.originalOperationGridData) {
+    //         let dataGrid = getGridInstance(this.domain.opGridController);
+    //         dataGrid.selectRows(selectedRow, false);
+    // 	}
+    // }
 
     openWarningModel(){
         angular.element("#sfeOperationListWarnModel").modal("show")

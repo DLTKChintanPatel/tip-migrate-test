@@ -45,6 +45,7 @@ class ShopFloorExecutionDomain {
         this.opGridController = 'sfeOperationsGridContainer';
         this.opGridResults = [];
         this.sfeOperationsListGenericName = "";
+        this.opResIndex;
 
         this.QEChoices = [];
     }
@@ -68,7 +69,7 @@ class ShopFloorExecutionDomain {
     }
 
     setOpCurrentGridResults(results){
-        this.opGridResults;
+        this.opGridResults = results;
     }
 
     getOpCurrentGridResults() {
