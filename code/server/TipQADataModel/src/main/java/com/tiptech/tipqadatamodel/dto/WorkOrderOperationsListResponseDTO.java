@@ -14,6 +14,10 @@ import java.util.List;
 public class WorkOrderOperationsListResponseDTO extends BaseDTO{
     private List<WorkOrderOperationsResponseDTO> workOrderOperationsList;
 
+    public WorkOrderOperationsListResponseDTO() {
+    }
+    
+
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsList() {
         return workOrderOperationsList;
     }
