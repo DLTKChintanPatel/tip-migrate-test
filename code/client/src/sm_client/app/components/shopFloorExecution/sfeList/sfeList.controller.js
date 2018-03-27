@@ -46,7 +46,7 @@ class SfeListController extends ShopFloorExecutionController {
         });
 
         if (this.vari) {
-            let origQueryType = this.domain.getQueryType;
+            let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType("SFE_WO");
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
             this.domain.setQueryType("SFE_TI");
@@ -55,7 +55,7 @@ class SfeListController extends ShopFloorExecutionController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                let origQueryType = this.domain.getQueryType;
+                let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");
                 self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "SFE_WO");
                 this.domain.setQueryType("SFE_TI");
@@ -70,16 +70,20 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("QUERYPOP_READY: " + val);
             let runDefault = 'F';
             //TODO
-            self.parentScope.sfSessionVarsPromise.then(data => {
-                self.clockStatePromise.then(data => {
-                    $log.info("QUERYPOP_READY: inside thens");
-                    let clock = self.domain.clockState;
-                    if (clock && clock.transactType === "O") {
-                        runDefault = 'T'
-                    }
+            if ( self.domain.current.gridData.length > 0 ) {
                     defaultSFEQueryPopup(self, runDefault);
+            } else {
+                self.parentScope.sfSessionVarsPromise.then(data => {
+                    self.clockStatePromise.then(data => {
+                        $log.info("QUERYPOP_READY: inside thens");
+                        let clock = self.domain.clockState;
+                        if (clock && clock.transactType === "O") {
+                            runDefault = 'T'
+                        }
+                        defaultSFEQueryPopup(self, runDefault);
+                    });
                 });
-            });
+            }
 
         });
 
@@ -122,8 +126,8 @@ class SfeListController extends ShopFloorExecutionController {
             var dataGrid = getGridInstance(gridContainer);
 
             if (self.domain.current.gridData.length > 0) {
-                super.enableSerialNumbers(self.parentScope);
-                super.enableViewTime(self.parentScope);
+                // super.enableSerialNumbers(self.parentScope);
+                // super.enableViewTime(self.parentScope);
 
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);

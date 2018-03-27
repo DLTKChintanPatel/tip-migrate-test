@@ -35,7 +35,6 @@ class ShopFloorExecutionDomain {
         }
 
         this.snSetup = {};
-        this.gSkillsToEmp
         this.current = this.infoWO;
         this.sfePwAdmin = {};
         this.sfeList = null;
@@ -90,6 +89,14 @@ class ShopFloorExecutionDomain {
 
     getSfePwadmin(){
         return this.sfePwAdmin;
+    }
+
+    setSnSetup(snSetup){
+        this.snSetup = snSetup;
+    }
+
+    getSnSetup(){
+        return this.snSetup;
     }
 
     setSfeInstructionData(data){
