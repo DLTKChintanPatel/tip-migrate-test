@@ -70,15 +70,8 @@ class SfeListController extends ShopFloorExecutionController {
             $log.info("QUERYPOP_READY: " + val);
             let runDefault = 'F';
             //TODO
-            if ( self.domain.clockState ) {
-                if ( self.domain.current.gridData.length > 0 ) {
+            if ( self.domain.current.gridData.length > 0 ) {
                     defaultSFEQueryPopup(self, runDefault);
-                } else {
-                    if (self.domain.clockState && self.domain.clockState.transactType === "O") {
-                        runDefault = 'T'
-                    }
-                    defaultSFEQueryPopup(self, runDefault);
-                }
             } else {
                 self.parentScope.sfSessionVarsPromise.then(data => {
                     self.clockStatePromise.then(data => {
