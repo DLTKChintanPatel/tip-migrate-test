@@ -301,7 +301,7 @@ public class SupplierMasterDAO {
         return response;
     }
     
-    public SiteDetailsResultDTO getSiteDetails(String businessUnit,String VNumber, String siteCode){
+    public SiteDetailsResultDTO getSiteDetails(String businessUnit, String VNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT G_VENDOR_SITES.*  \n");

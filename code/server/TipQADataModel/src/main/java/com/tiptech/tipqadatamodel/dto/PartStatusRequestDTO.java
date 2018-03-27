@@ -10,13 +10,13 @@ package com.tiptech.tipqadatamodel.dto;
  * @author jmc
  */
 public class PartStatusRequestDTO {
- private String businessUnit;
- private String hostOrganization;
- private String supplierNumber;
- private String siteCode;
- private String partNumber;
- private String srCategory;
 
+    private String businessUnit;
+    private String hostOrganization;
+    private String supplierNumber;
+    private String siteCode;
+    private String partNumber;
+    private String srCategory;
 
     public PartStatusRequestDTO() {
     }
@@ -68,6 +68,16 @@ public class PartStatusRequestDTO {
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
     }
- 
- 
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null) {
+            String message = "Part Status request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

@@ -272,7 +272,17 @@ public class SmCreateOrUpdateRequestDTO {
         this.fromHost = fromHost;
     }
 
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getIsSmCreating()== null || this.getIsSmUpdating() == null) {
+            String message = "Supplier Master Create or Update request expects a value for the following : \nReceived the values :\nIs SM Creating : " + getIsSmCreating()
+                    + ":\nIs SM Updating : " + getIsSmUpdating();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
 
-    
+        return result;
+    }
+
     
 }
