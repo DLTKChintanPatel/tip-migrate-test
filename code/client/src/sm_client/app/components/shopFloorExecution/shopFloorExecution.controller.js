@@ -46,6 +46,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.orderQty = ""
         this.partNumber = ""
         this.partIsOnHold = false;
+        this.partHoldChecks = [this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION];
+        this.canInitiateOp = true;
+        this.canCompleteOp = true;
         this.woIsActive = true;
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
@@ -126,25 +129,25 @@ class ShopFloorExecutionController extends ComponentController {
     disableSubMenu(thisScope) {
         $log.info("disableSubMenu");
         let self = thisScope;
-        self.disableCompletion(self);
-        self.disableShopData(self);
-        self.deactiveClockOn(self);
-        self.disableClockOn(self);
+        self.enableCompletion(self, false);
+        self.enableShopData(self, false);
+        self.activeClockOn(self, false);
+        self.enableClockOn(self, false);
     }
 
     subMenuDisableAll(thisScope) {
         $log.info("subMenuDisableAll");
         let self = thisScope;
         self.disableSubMenu(self);
-        self.disableViewTime(self);
-        self.disableSerialNumbers(self);
+        self.enableViewTime(self, false);
+        self.enableSerialNumbers(self, false);
 
         thisScope.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
     }
 
     viewTimeEnable(thisScope) {
         let self = thisScope;
-        self.enableViewTime(self);
+        self.enableViewTime(self, true);
 
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
@@ -474,7 +477,8 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    setSelectedWorkOrderData(rowData, thisScope) {
+    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning) {
+        var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
         let result = false;
@@ -482,7 +486,13 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.domain.current.recordIndex = self.domain.current.gridResults.indexOf(rowData);
         self.setHeaderInfo(rowData, self);
-        self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+
+        let promise1 = self.checkItemMasterControl(self, showItemHoldWarning);
+        promise1.then(data => {
+            self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+            deferred.resolve(data);
+        });
+        return deferred.promise;
     }
 
 	 //get SnSetup Data
@@ -591,19 +601,14 @@ class ShopFloorExecutionController extends ComponentController {
         let self = parentScope;
 
         if(!angular.equals(selectedRow, {})){
-            if(selectedRow.altOperation == "N" && selectedRow.operationStatus != "C"){
-                self.enableCompletion(self);
-                self.enableShopData(self);
-                self.enableClockOn(self);
-                self.enableViewTime(self);
-            }
-            else if(selectedRow.altOperation != "N"){
-                self.disableCompletion(self);
-                self.disableShopData(self);
-                self.disableClockOn(self);
-                self.disableViewTime(self);
-                // super.enableClickOn(this.parentScope)
-            }
+            let isNotAlt = (selectedRow.altOperation == "N");
+            let isNotCls = (selectedRow.operationStatus != "C");
+
+            self.enableCompletion(self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive);
+            self.enableClockOn(self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive);
+            self.enableShopData(self, isNotAlt && self.canInitiateOp && self.woIsActive);
+            self.enableSerialNumbers(self, isNotAlt && self.woIsActive);
+            self.enableViewTime(self, isNotAlt);
         }
     }
 
@@ -627,7 +632,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
             else{
                 if(!data.clockOn){
-                    self.deactiveClockOn(self);
+                    self.activeClockOn(self, false);
                     self.domain.currentOperationInfo.operation = data.operationRecord;
 
                     if((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode) ||data.hasSkills){
@@ -656,7 +661,7 @@ class ShopFloorExecutionController extends ComponentController {
                 else{
                     //Clocked ON
                     self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
-                    self.activeClockOn(self);
+                    self.activeClockOn(self, true);
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                 }
@@ -678,53 +683,28 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    enableCompletion(thisScope) {
-        thisScope.completionDisabled = false
+    enableCompletion(thisScope, isEnabled) {
+        thisScope.completionDisabled = !isEnabled;
     }
 
-    disableCompletion(thisScope) {
-        thisScope.completionDisabled = true
+    enableShopData(thisScope, isEnabled) {
+        thisScope.shopDataDisabled = !isEnabled;
     }
 
-
-    enableShopData(thisScope) {
-        thisScope.shopDataDisabled = false
+    enableSerialNumbers(thisScope, isEnabled) {
+        thisScope.serialNumbersDisabled = !isEnabled;
     }
 
-    disableShopData(thisScope) {
-        thisScope.shopDataDisabled = true
+    activeClockOn(thisScope, isEnabled) {
+        thisScope.clockOnActive = isEnabled;
     }
 
-    enableSerialNumbers(thisScope) {
-        thisScope.serialNumbersDisabled = false
+    enableClockOn(thisScope, isEnabled) {
+        thisScope.clockOnDisable = !isEnabled;
     }
 
-    disableSerialNumbers(thisScope) {
-        thisScope.serialNumbersDisabled = true
-    }
-
-    activeClockOn(thisScope) {
-        thisScope.clockOnActive = true
-    }
-
-    deactiveClockOn(thisScope) {
-        thisScope.clockOnActive = false
-    }
-
-    enableClockOn(thisScope) {
-        thisScope.clockOnDisable = false
-    }
-
-    disableClockOn(thisScope) {
-        thisScope.clockOnDisable = true
-    }
-
-    enableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = false
-    }
-
-    disableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = true
+    enableViewTime(thisScope, isEnabled) {
+        thisScope.viewTimeDisabled = !isEnabled;
     }
 
     openSkillLevelModal(data, thisScope) {
@@ -836,9 +816,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentOperationInfo.overrideComments = this.overrideComments
             this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp
             this.drawRedBorder = false
-            this.enableCompletion(this);
-            this.enableShopData(this);
-            this.enableClockOn(this);
+            this.enableCompletion(this, true);
+            this.enableShopData(this, true);
+            this.enableClockOn(this, true);
             angular.element("#supervisorOverride").modal("hide");
         }
         else {
@@ -891,26 +871,43 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    // Allow user to click & view current Part Hold details
-    viewItemMasterControl() {
-        checkItemMasterControl(this, this.partNumber, null);
-    }
+    // // Allow user to click & view current Part Hold details
+    // viewItemMasterControl() {
+    //     checkItemMasterControl(this, this.partNumber, null, true);
+    // }
 
     // Perform check to see if user is allowed to continue processing
     //  The enum will need to change and be passed in from caller, there are 2 that apply
     //  to SFE - BEGINSFEOPERATION & COMPLETESFEOPERATION
-    checkItemMasterControl() {
-        let deferred = checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
+    checkItemMasterControl(thisScope, showItemHoldWarning) {
+        var deferred = this.$q.defer();
 
-        deferred.then( function (result) {
-                // $log.info("checkItemMasterControl");
-                // if (result) {
-                //     $log.info("checkItemMasterControl = True");
-                // } else {
-                //     $log.info("checkItemMasterControl = False");
-                // }
-                return result;
-            });
+        let self = thisScope;
+        self.canInitiateOp = true;
+        self.canCompleteOp = true;
+
+        let promise1 = checkItemMasterControl(self, self.partNumber, self.partHoldChecks, showItemHoldWarning);
+
+        promise1.then( function (result) {
+            let showedWarning = false;
+            if (!result || result.length == 0) {
+                self.partIsOnHold = false;
+            } else {
+                for (let i=0; i < result.length; i++) {
+                    if (result[i] == self.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION) {
+                        self.canInitiateOp = false;
+                        showedWarning = true;
+                    }
+                    if (result[i] == self.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION) {
+                        self.canCompleteOp = false;
+                        showedWarning = true;
+                    }
+                }
+                self.partIsOnHold = true;
+            }
+            deferred.resolve(showedWarning);
+        });
+        return deferred.promise;
     }
 
     getSerialNumbersGridConfigs() {
@@ -1635,42 +1632,19 @@ class ShopFloorExecutionController extends ComponentController {
             controlMfg: currentOp.operation.opControlManufacturing
         }
 
-        if (this.partIsOnHold) {
-            let deferred = checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
-            deferred.then( function (result) {
-                if (!result) {
-                    this.dataService.getGSerialAssignRecords(params).then(data =>{
-                        if (data.data.message) {
-                            this.warningMessage = data.data.message
-                            angular.element("#warningModalParent").modal("show")
-                        } else {
-                            if(data.data.serializedWorkOrder == true){
-                                this.serialNumbers = data.data.gSerialUnassigned;
-                                angular.element("#serialCompletionModal").modal("show");
-                            }
-			                else{
-			                    this.nonSerializedCompletionModalOpen();
-			                }
-                        }
-                    });
-                }
-            });
-        } else {
-            this.dataService.getGSerialAssignRecords(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message
-                    angular.element("#warningModalParent").modal("show")
+        this.dataService.getGSerialAssignRecords(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningModalParent").modal("show")
+            } else {
+                if(data.data.serializedWorkOrder == true){
+                    this.serialNumbers = data.data.gSerialUnassigned;
+                    angular.element("#serialCompletionModal").modal("show");
                 } else {
-                    if(data.data.serializedWorkOrder == true){
-                        this.serialNumbers = data.data.gSerialUnassigned;
-                        angular.element("#serialCompletionModal").modal("show");
-                    }
-					else{
-	                    this.nonSerializedCompletionModalOpen();
-	                }
+                    this.nonSerializedCompletionModalOpen();
                 }
-            });
-        }
+            }
+        });
     }
 
     snCompletionRight(){
@@ -1821,7 +1795,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.current.recordIndex > 0); 
+        return (this.domain.current.recordIndex > 0);
     }
 
     allowNext() {

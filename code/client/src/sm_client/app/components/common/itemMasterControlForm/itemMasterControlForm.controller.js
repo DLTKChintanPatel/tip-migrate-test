@@ -9,6 +9,7 @@ var isHoldError = false;
 class ItemMasterControlFormController extends ComponentController {
 	constructor($stateParams, $state, $q, $scope, dataService){
         super('ItemMasterControlFormController', dataService, $state, $q, $scope);
+        $log.info("ItemMasterControlFormController");
         this.name = 'itemMasterControlForm';
         this.dataService = dataService
         this.scope = $scope;
@@ -19,6 +20,7 @@ class ItemMasterControlFormController extends ComponentController {
     }
 
     clearData() {
+        $log.info("clearData");
         itemMasterHoldData = {};
         this.itemMasterHoldData = {};
         this.holdComments = '';
@@ -27,7 +29,8 @@ class ItemMasterControlFormController extends ComponentController {
     }
 
     getDisabled() {
-        if (Object.keys(itemMasterHoldData).length == 0) {
+        $log.info("getDisabled");
+        if (itemMasterHoldData == null || Object.keys(itemMasterHoldData).length == 0) {
             return true;
         } else {
             // $log.info("getDisabled");
@@ -63,12 +66,12 @@ class ItemMasterControlFormController extends ComponentController {
 
 
         if (this.itemMasterHoldData.partIsOnHold == 'T') {
-            if (isHoldError) {
-                this.warningMessage = this.lang.HOLD_OP_PART_PREVENT;
-            } else {
+            // if (isHoldError) {
+            //     this.warningMessage = this.lang.HOLD_OP_PART_PREVENT;
+            // } else {
                 let msg = this.lang.HOLD_USE_PART_WARNING;
                 this.warningMessage = msg.replace("%1%", this.itemMasterHoldData.partNumber);
-            }
+            // }
         }
     }
 
@@ -110,7 +113,7 @@ class ItemMasterControlFormController extends ComponentController {
 }
 
 function isHoldCheckError(holdCheckEnum) {
-    $log.info("checkItemMasterControl");
+    $log.info("isHoldCheckError");
 
     switch (holdCheckEnum) {
         case parentScope.enums.ITEM_MASTER_HOLD.CLOSEWORKORDER:
@@ -148,36 +151,50 @@ function isHoldCheckError(holdCheckEnum) {
     }
 }
 
-export function checkItemMasterControl(pageScope, partNumber, holdCheckEnum){
+export function checkItemMasterControl(pageScope, passedPartNumber, holdCheckEnums, showItemHoldWarning){
     $log.info("checkItemMasterControl");
     parentScope = pageScope;
+
+    let holdCheckEnum = null;
+
+    if (holdCheckEnums.length > 0) {
+        holdCheckEnum = holdCheckEnums[0];
+    }
 
     let params ={
         holdCheck: holdCheckEnum,
         loginId: pageScope.userData.loginId,
         businessUnit: pageScope.userData.businessUnit,
-        partNumber: partNumber
+        partNumber: passedPartNumber
     }
 
     return pageScope.dataService.getItemMasterHold(params).then(data =>{
-        result = false;
+        let result = [];
+
         if(data.data.message){
             // angular.element('#programQuery').modal('hide');
             pageScope.warningMessage = data.data.message;
             angular.element('#warningMessage').modal('show');
             return result;
-        }
-        else{
+        } else {
             itemMasterHoldData = data.data.gItemMasterHold;
 
-            if (itemMasterHoldData.partIsOnHold == 'T' && holdCheckEnum != null) {
-                isHoldError = isHoldCheckError(holdCheckEnum);
-                angular.element("#showControlMessage").modal("show");
-            } else {
+            if (holdCheckEnum == null) {
                 angular.element("#itemMasterControlModal").modal("show");
-                isHoldError = true;
+            } else if (itemMasterHoldData) {
+                result.push(true);  // something is on hold for this part
+                for (i=0; i < holdCheckEnums.length; i++) {   // are one of the Enums we are looking for on hold?
+                    holdCheckEnum = holdCheckEnums[i];
+                    isHoldError = isHoldCheckError(holdCheckEnum);
+                    if (isHoldError) {
+                        result.push(holdCheckEnum);
+                    }
+                }
+                if (showItemHoldWarning && result.length > 1) {
+                   angular.element("#showControlMessage").modal("show");
+                }
+
             }
-            result = isHoldError;
             return result;
         }
     });
