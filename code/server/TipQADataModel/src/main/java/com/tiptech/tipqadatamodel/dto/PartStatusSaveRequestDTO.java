@@ -169,6 +169,17 @@ public class PartStatusSaveRequestDTO {
         this.isSmUpdating = isSmUpdating;
     }
     
-    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null || this.getPartNumber() == null) {
+            String message = "Part Status Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber()
+                    + ":\nPart Number : " + getPartNumber();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

@@ -1389,7 +1389,7 @@ public class SupplierMasterControllerTest {
      * Test of processPartStatusMassUpdate method, of class
      * SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testProcessPartStatusMassUpdate_EmptyRequest() {
         try {
@@ -1481,20 +1481,20 @@ public class SupplierMasterControllerTest {
     /**
      * Test of deletePartStatus method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeletePartStatus_EmptyRequest() {
         try {
             //Arrange
             PartStatusSaveRequestDTO req = new PartStatusSaveRequestDTO();
             SupplierMasterController instance = new SupplierMasterController();
+            Boolean expResult = false;
 
             //Act
             Boolean result = instance.deletePartStatus(req);
-            //resultValue = result.getMessage();
-
+           
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertEquals(expResult, result);
             System.out.println(testDeletePartStatus + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testDeletePartStatus + emptyRequest + testFailed + e);
@@ -1527,7 +1527,7 @@ public class SupplierMasterControllerTest {
     /**
      * Test of getCommodityStatusList method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetCommodityStatusList_EmptyRequest() {
         try {
@@ -1573,7 +1573,7 @@ public class SupplierMasterControllerTest {
     /**
      * Test of saveCommodityStatus method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveCommodityStatus_EmptyRequest() {
         try {
@@ -1621,7 +1621,7 @@ public class SupplierMasterControllerTest {
      * Test of getCommodityStatusRecord method, of class
      * SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetCommodityStatusRecord_EmptyRequest() {
         try {
@@ -1669,7 +1669,7 @@ public class SupplierMasterControllerTest {
      * Test of processCommodityStatusMassUpdate method, of class
      * SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testProcessCommodityStatusMassUpdate_EmptyRequest() {
         try {
@@ -1717,7 +1717,7 @@ public class SupplierMasterControllerTest {
      * Test of getQualitativeAnanlysisData method, of class
      * SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetQualitativeAnanlysisData_EmptyRequest() {
         try {
@@ -1763,12 +1763,12 @@ public class SupplierMasterControllerTest {
     /**
      * Test of updateSrQICRanks method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testUpdateSrQICRanks_EmptyRequest() {
         try {
             //Arrange
-            SrQICRanksSaveRequestDTO req = null;
+            SrQICRanksSaveRequestDTO req = new SrQICRanksSaveRequestDTO();
             SupplierMasterController instance = new SupplierMasterController();
 
             //Act
@@ -1810,20 +1810,20 @@ public class SupplierMasterControllerTest {
     /**
      * Test of deleteCommodityStatus method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteCommodityStatus_EmptyRequest() {
         try {
             //Arrange
             SrCommodityStatusSaveRequestDTO req = new SrCommodityStatusSaveRequestDTO();
             SupplierMasterController instance = new SupplierMasterController();
+            Boolean expResult = false;
 
             //Act
             Boolean result = instance.deleteCommodityStatus(req);
-            //resultValue = result.getMessage();
-
+            
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertEquals(expResult, result);
             System.out.println(testDeleteCommodityStatus + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testDeleteCommodityStatus + emptyRequest + testFailed + e);
@@ -2090,7 +2090,7 @@ public class SupplierMasterControllerTest {
     /**
      * Test of downloadDMDocument method, of class SupplierMasterController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testDownloadDMDocument_EmptyRequest() {
         try {

@@ -586,7 +586,7 @@ public class SupplierMasterController {
     PartStatusMassUpdateResponseDTO processPartStatusMassUpdate(@RequestBody PartStatusMassUpdateRequestDTO req) {
         PartStatusMassUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 return supplierMasterService.processPartStatusMassUpdate(req);
             }
         } catch (Exception e) {
@@ -617,11 +617,13 @@ public class SupplierMasterController {
     public @ResponseBody
     Boolean deletePartStatus(@RequestBody PartStatusSaveRequestDTO req) {
         try {
-            return supplierMasterService.deletePartStatus(req);
+            if (req != null && req.validate()) {
+                return supplierMasterService.deletePartStatus(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return false;
         }
+        return false;
     }
 
     @RequestMapping(value = "sm/commodityStatusList", method = RequestMethod.PUT)
@@ -629,7 +631,7 @@ public class SupplierMasterController {
     SrCommodityStatusListResponseDTO getCommodityStatusList(@RequestBody SrCommodityStatusRequestDTO req) {
         SrCommodityStatusListResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getCommodityStatusList(req);
             }
         } catch (Exception e) {
@@ -645,7 +647,7 @@ public class SupplierMasterController {
     SrCommodityStatusSaveResponseDTO saveCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req) {
         SrCommodityStatusSaveResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.saveSrCommodityStatus(req);
             }
         } catch (Exception e) {
@@ -661,7 +663,7 @@ public class SupplierMasterController {
     SrCommodityStatusResponseDTO getCommodityStatusRecord(@RequestBody SrCommodityStatusRequestDTO req) {
         SrCommodityStatusResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getSrCommodityStatusRecord(req);
             }
         } catch (Exception e) {
@@ -677,7 +679,7 @@ public class SupplierMasterController {
     SrCommodityStatusMassUpdateResponseDTO processCommodityStatusMassUpdate(@RequestBody SrCommodityStatusMassUpdateRequestDTO req) {
         SrCommodityStatusMassUpdateResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 return supplierMasterService.processSrCommodityStatusMassUpdate(req);
             }
         } catch (Exception e) {
@@ -693,7 +695,7 @@ public class SupplierMasterController {
     SrQICRanksResponseDTO getQualitativeAnanlysisData(@RequestBody SrQICRanksRequestDTO req) {
         SrQICRanksResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.getQADataFromDB(req);
             }
         } catch (Exception e) {
@@ -709,7 +711,7 @@ public class SupplierMasterController {
     SrQICRanksSaveResponseDTO updateSrQICRanks(@RequestBody SrQICRanksSaveRequestDTO req) {
         SrQICRanksSaveResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
+            if (req != null && req.validate()) {
                 response = supplierMasterService.updateSrQICRanksRecords(req);
             }
         } catch (Exception e) {
@@ -724,11 +726,13 @@ public class SupplierMasterController {
     public @ResponseBody
     Boolean deleteCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req) {
         try {
-            return supplierMasterService.deleteCommodityStatus(req);
+            if (req != null && req.validate()) {
+                return supplierMasterService.deleteCommodityStatus(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            return false;
         }
+        return false;
     }
 
     @RequestMapping(value = "sm/getCommCodeList", method = RequestMethod.PUT)

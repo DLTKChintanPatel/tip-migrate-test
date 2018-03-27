@@ -53,5 +53,14 @@ public class SrCommodityStatusMassUpdateRequestDTO {
         this.siteCode = siteCode;
     }
     
-    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getCommodityRecords() == null) {
+            String message = "SR Commodity Status Mass Update request expects a value for the following : \nReceived the values :\nCommodity Records : " + getCommodityRecords();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 }
