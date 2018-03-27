@@ -28,7 +28,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
  */
 //@Ignore
 public class IPInspectionControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -48,6 +49,8 @@ public class IPInspectionControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
+
 
     public IPInspectionControllerTest() {
     }
@@ -65,7 +68,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspection_NullRequest() {
+    public void testIpInspection() {
         try {
             //Arrange
             InspectionListingRequestDTO req = null;
@@ -77,9 +80,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspection + emptyRequest + testPassed);
+            System.out.println(testIpInspection + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspection + emptyRequest + testFailed + e);
+            fail(testIpInspection + nullRequest + testFailed + e);
         }
     }
 
@@ -111,7 +114,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionMemoText_NullRequest() {
+    public void testIpInspectionMemoText() {
         try {
             //Arrange
             InspectionMemoRequestDTO req = null;
@@ -123,9 +126,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionMemoText + emptyRequest + testPassed);
+            System.out.println(testIpInspectionMemoText + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionMemoText + emptyRequest + testFailed + e);
+            fail(testIpInspectionMemoText + nullRequest + testFailed + e);
         }
     }
 
@@ -158,7 +161,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionInstructionsList_NullRequest() {
+    public void testIpInspectionInstructionsList() {
         try {
             //Arrange
             IPInstructionsListRequestDTO req = null;
@@ -170,9 +173,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionInstructionsList + emptyRequest + testPassed);
+            System.out.println(testIpInspectionInstructionsList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionInstructionsList + emptyRequest + testFailed + e);
+            fail(testIpInspectionInstructionsList + nullRequest + testFailed + e);
         }
     }
 
@@ -205,7 +208,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionDelete_NullRequest() {
+    public void testIpInspectionDelete() {
         try {
             //Arrange
             DeleteInspectionRowRequestDTO req = null;
@@ -217,9 +220,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionDelete + emptyRequest + testPassed);
+            System.out.println(testIpInspectionDelete + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionDelete + emptyRequest + testFailed + e);
+            fail(testIpInspectionDelete + nullRequest + testFailed + e);
         }
     }
 
@@ -252,7 +255,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionSave_NullRequest() {
+    public void testIpInspectionSave() {
         try {
             //Arrange
             SaveInspectionRowRequestDTO req = null;
@@ -264,9 +267,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionSave + emptyRequest + testPassed);
+            System.out.println(testIpInspectionSave + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionSave + emptyRequest + testFailed + e);
+            fail(testIpInspectionSave + nullRequest + testFailed + e);
         }
     }
 
@@ -298,7 +301,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionCleanup_NullRequest() {
+    public void testIpInspectionCleanup() {
         try {
             //Arrange
             SaveInspectionRowRequestDTO req = null;
@@ -312,9 +315,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionCleanup + emptyRequest + testPassed);
+            System.out.println(testIpInspectionCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionCleanup + emptyRequest + testFailed + e);
+            fail(testIpInspectionCleanup + nullRequest + testFailed + e);
         }
     }
 
@@ -348,7 +351,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnlockInspection_NullRequest() {
+    public void testUnlockInspection() {
         try {
             //Arrange
             SaveInspectionRowRequestDTO aRequest = null;
@@ -360,9 +363,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUnlockInspection + emptyRequest + testPassed);
+            System.out.println(testUnlockInspection + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUnlockInspection + emptyRequest + testFailed + e);
+            fail(testUnlockInspection + nullRequest + testFailed + e);
         }
     }
 
@@ -407,9 +410,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionInsertCommonCriteria + emptyRequest + testPassed);
+            System.out.println(testIpInspectionInsertCommonCriteria + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionInsertCommonCriteria + emptyRequest + testFailed + e);
+            fail(testIpInspectionInsertCommonCriteria + nullRequest + testFailed + e);
         }
     }
 
@@ -442,7 +445,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpSaveTool_NullRequest() {
+    public void testIpSaveTool() {
         try {
             //Arrange
             IpToolUsageDTO req = null;
@@ -454,9 +457,9 @@ public class IPInspectionControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpSaveTool + emptyRequest + testPassed);
+            System.out.println(testIpSaveTool + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpSaveTool + emptyRequest + testFailed + e);
+            fail(testIpSaveTool + nullRequest + testFailed + e);
         }
     }
 
@@ -488,7 +491,7 @@ public class IPInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpDeleteTool_NullRequest() {
+    public void testIpDeleteTool() {
         try {
             //Arrange
             IpToolUsageDTO req = null;
@@ -500,9 +503,9 @@ public class IPInspectionControllerTest {
             
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpDeleteTool + emptyRequest + testPassed);
+            System.out.println(testIpDeleteTool + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpDeleteTool + emptyRequest + testFailed + e);
+            fail(testIpDeleteTool + nullRequest + testFailed + e);
         }
     }
 

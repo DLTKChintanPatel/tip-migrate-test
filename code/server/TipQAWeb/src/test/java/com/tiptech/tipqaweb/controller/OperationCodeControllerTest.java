@@ -42,7 +42,7 @@ public class OperationCodeControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetOperationCode_NullRequest() {
+    public void testGetOperationCode() {
         try {
             //Arrange
             OperationCodeRequestDTO request = null;
@@ -54,9 +54,9 @@ public class OperationCodeControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetOperationCode + emptyRequest + testPassed);
+            System.out.println(testGetOperationCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetOperationCode + emptyRequest + testFailed + e);
+            fail(testGetOperationCode + nullRequest + testFailed + e);
         }
     }
 

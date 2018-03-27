@@ -164,7 +164,7 @@ public class DeviceApprovalService {
         }
         logger.log(Level.DEBUG, aRequest);
 
-        String businessUnit = aRequest.getBusinessUnit();
+        String businessUnit = aRequest.getBusinessUnit();        
         SnUpperLevel snUpperLevel = deviceApprovalDAO.getSnUpperLevel(aRequest, false, snSetup);
         exceptionsFound = false;
         indentLevel = 1;

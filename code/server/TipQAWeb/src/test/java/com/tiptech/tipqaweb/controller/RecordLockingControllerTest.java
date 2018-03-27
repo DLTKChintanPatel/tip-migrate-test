@@ -45,7 +45,7 @@ public class RecordLockingControllerTest {
      */
     //@Ignore
     @Test
-    public void testLockRecord_NullRequest() {
+    public void testLockRecord() {
         try {
             //Arrange
             RecordLockingRequestDTO req = null;
@@ -57,9 +57,9 @@ public class RecordLockingControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testLockRecord + emptyRequest + testPassed);
+            System.out.println(testLockRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLockRecord + emptyRequest + testFailed + e);
+            fail(testLockRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -91,7 +91,7 @@ public class RecordLockingControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnLockRecord_NullRequest() {
+    public void testUnLockRecord() {
         try {
             //Arrange
             RecordLockingRequestDTO req = null;
@@ -103,9 +103,9 @@ public class RecordLockingControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUnLockRecord + emptyRequest + testPassed);
+            System.out.println(testUnLockRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUnLockRecord + emptyRequest + testFailed + e);
+            fail(testUnLockRecord + nullRequest + testFailed + e);
         }
     }
 

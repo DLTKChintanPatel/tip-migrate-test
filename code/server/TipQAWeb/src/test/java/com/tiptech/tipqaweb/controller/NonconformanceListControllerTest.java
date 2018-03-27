@@ -50,7 +50,7 @@ public class NonconformanceListControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNonconformanceList_NullRequest() {
+    public void testGetNonconformanceList() {
         try {
             //Arrange
             NonconformanceListRequestDTO request = null;
@@ -62,9 +62,9 @@ public class NonconformanceListControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNonconformanceList + emptyRequest + testPassed);
+            System.out.println(testGetNonconformanceList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNonconformanceList + emptyRequest + testFailed + e);
+            fail(testGetNonconformanceList + nullRequest + testFailed + e);
         }
     }
 
@@ -97,7 +97,7 @@ public class NonconformanceListControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetOpenNcData_NullRequest() {
+    public void testGetOpenNcData() {
         try {
             //Arrange
             NonconformanceListRequestDTO request = null;
@@ -109,9 +109,9 @@ public class NonconformanceListControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetOpenNcData + emptyRequest + testPassed);
+            System.out.println(testGetOpenNcData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetOpenNcData + emptyRequest + testFailed + e);
+            fail(testGetOpenNcData + nullRequest + testFailed + e);
         }
     }
 
@@ -143,7 +143,7 @@ public class NonconformanceListControllerTest {
      */
     //@Ignore
     @Test
-    public void testQueryListNc_NullRequest() {
+    public void testQueryListNc() {
         try {
             //Arrange
             QueryRequestDTO request = null;
@@ -155,9 +155,9 @@ public class NonconformanceListControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testQueryListNc + emptyRequest + testPassed);
+            System.out.println(testQueryListNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testQueryListNc + emptyRequest + testFailed + e);
+            fail(testQueryListNc + nullRequest + testFailed + e);
         }
     }
 
@@ -199,9 +199,9 @@ public class NonconformanceListControllerTest {
 
             //Assert
             assertNotNull(result);
-            System.out.println(testGetListNc + emptyRequest + testPassed);
+            System.out.println(testGetListNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetListNc + emptyRequest + testFailed + e);
+            fail(testGetListNc + nullRequest + testFailed + e);
         }
     }
 

@@ -27,12 +27,9 @@ public class ItemMasterHoldController {
                 return itemMasterHoldService.getItemMasterOnHold(req);
             }
         } catch (Exception e) {
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            //ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
             response = new ItemMasterHoldResponseDTO();
             response.setMessage(e.getMessage());
-            return response;
         }
         return response;
     }    

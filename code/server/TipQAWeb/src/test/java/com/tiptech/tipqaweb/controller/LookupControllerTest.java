@@ -36,7 +36,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class LookupControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "expects a value for";
 
@@ -59,6 +60,7 @@ public class LookupControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public LookupControllerTest() {
     }
@@ -76,7 +78,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindPartNumbers_NullRequest() throws Exception {
+    public void testFindPartNumbers() throws Exception {
         try {
             //Arrange
             FindPartNumberRequestDTO req = null;
@@ -88,9 +90,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testFindPartNumbers + emptyRequest + testPassed);
+            System.out.println(testFindPartNumbers + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testFindPartNumbers + emptyRequest + testFailed + e);
+            fail(testFindPartNumbers + nullRequest + testFailed + e);
         }
     }
 
@@ -122,7 +124,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindSupplierList_NullRequest() throws Exception {
+    public void testFindSupplierList() throws Exception {
         try {
             //Arrange
             FindSupplierRequestDTO req = null;
@@ -134,9 +136,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testFindSupplierList + emptyRequest + testPassed);
+            System.out.println(testFindSupplierList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testFindSupplierList + emptyRequest + testFailed + e);
+            fail(testFindSupplierList + nullRequest + testFailed + e);
         }
     }
 
@@ -168,7 +170,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindAssigneeList_NullRequest() throws Exception {
+    public void testFindAssigneeList() throws Exception {
         try {
             //Arrange
             FindAssigneeRequestDTO req = null;
@@ -180,9 +182,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testFindAssigneeList + emptyRequest + testPassed);
+            System.out.println(testFindAssigneeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testFindAssigneeList + emptyRequest + testFailed + e);
+            fail(testFindAssigneeList + nullRequest + testFailed + e);
         }
     }
 
@@ -214,7 +216,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindContractList_NullRequest() throws Exception {
+    public void testFindContractList() throws Exception {
         try {
             //Arrange
             GetContractRequestDTO req = null;
@@ -226,9 +228,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testFindContractList + emptyRequest + testPassed);
+            System.out.println(testFindContractList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testFindContractList + emptyRequest + testFailed + e);
+            fail(testFindContractList + nullRequest + testFailed + e);
         }
     }
 
@@ -260,7 +262,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindCustomerList_NullRequest() {
+    public void testFindCustomerList() {
         try {
             //Arrange
             FindFormCustomerRequestDTO req = null;
@@ -272,9 +274,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testFindCustomerList + emptyRequest + testPassed);
+            System.out.println(testFindCustomerList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testFindCustomerList + emptyRequest + testFailed + e);
+            fail(testFindCustomerList + nullRequest + testFailed + e);
         }
     }
 
@@ -307,7 +309,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO_NullRequest() {
+    public void testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO() {
         try {
             //Arrange
             LocationCodeRequestDTO req = null;
@@ -319,9 +321,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO + emptyRequest + testPassed);
+            System.out.println(testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO + emptyRequest + testFailed + e);
+            fail(testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -355,7 +357,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetFactoryCodesListBasedOnModule_NullRequest() {
+    public void testGetFactoryCodesListBasedOnModule() {
         try {
             //Arrange
             FactoryCodeListRequestDTO req = null;
@@ -367,9 +369,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetFactoryCodesListBasedOnModule + emptyRequest + testPassed);
+            System.out.println(testGetFactoryCodesListBasedOnModule + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetFactoryCodesListBasedOnModule + emptyRequest + testFailed + e);
+            fail(testGetFactoryCodesListBasedOnModule + nullRequest + testFailed + e);
         }
     }
 
@@ -403,7 +405,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetActiveorDeactiveFracasIdentifiers_NullRequest() {
+    public void testGetActiveorDeactiveFracasIdentifiers() {
         try {
             //Arrange
             BaseRequestDTO req = null;
@@ -415,9 +417,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetActiveorDeactiveFracasIdentifiers + emptyRequest + testPassed);
+            System.out.println(testGetActiveorDeactiveFracasIdentifiers + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetActiveorDeactiveFracasIdentifiers + emptyRequest + testFailed + e);
+            fail(testGetActiveorDeactiveFracasIdentifiers + nullRequest + testFailed + e);
         }
     }
 
@@ -451,7 +453,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLocationCodesListBasedOnModule_FindFormLocationCodeRequestDTO_NullRequest() {
+    public void testGetLocationCodesListBasedOnModule_FindFormLocationCodeRequestDTO() {
         try {
             //Arrange
             FindFormLocationCodeRequestDTO req = null;
@@ -463,9 +465,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLocationCodesListBasedOnModule_FindFormLocationCodeRequestDTO + emptyRequest + testPassed);
+            System.out.println(testGetLocationCodesListBasedOnModule_FindFormLocationCodeRequestDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLocationCodesListBasedOnModule_FindFormLocationCodeRequestDTO + emptyRequest + testFailed + e);
+            fail(testGetLocationCodesListBasedOnModule_FindFormLocationCodeRequestDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -498,7 +500,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetFactoryCodesListPerModule_NullRequest() {
+    public void testGetFactoryCodesListPerModule() {
         try {
             //Arrange
             FindFormFactoryCodeRequestDTO req = null;
@@ -510,9 +512,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetFactoryCodesListPerModule + emptyRequest + testPassed);
+            System.out.println(testGetFactoryCodesListPerModule + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetFactoryCodesListPerModule + emptyRequest + testFailed + e);
+            fail(testGetFactoryCodesListPerModule + nullRequest + testFailed + e);
         }
     }
 
@@ -544,7 +546,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetProgramCodesPerModule_NullRequest() {
+    public void testGetProgramCodesPerModule() {
         try {
             //Arrange
             FindFormProgramListRequestDTO req = null;
@@ -556,9 +558,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetProgramCodesPerModule + emptyRequest + testPassed);
+            System.out.println(testGetProgramCodesPerModule + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetProgramCodesPerModule + emptyRequest + testFailed + e);
+            fail(testGetProgramCodesPerModule + nullRequest + testFailed + e);
         }
     }
 
@@ -590,7 +592,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetProjectCodesPerModule_NullRequest() {
+    public void testGetProjectCodesPerModule() {
         try {
             //Arrange
             FindFormProjectListRequestDTO req = null;
@@ -602,9 +604,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetProjectCodesPerModule + emptyRequest + testPassed);
+            System.out.println(testGetProjectCodesPerModule + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetProjectCodesPerModule + emptyRequest + testFailed + e);
+            fail(testGetProjectCodesPerModule + nullRequest + testFailed + e);
         }
     }
 
@@ -636,7 +638,7 @@ public class LookupControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPoNumberPerModule_NullRequest() {
+    public void testGetPoNumberPerModule() {
         try {
             //Arrange
             FindFormPoListRequestDTO req = null;
@@ -648,9 +650,9 @@ public class LookupControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPoNumberPerModule + emptyRequest + testPassed);
+            System.out.println(testGetPoNumberPerModule + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPoNumberPerModule + emptyRequest + testFailed + e);
+            fail(testGetPoNumberPerModule + nullRequest + testFailed + e);
         }
     }
 

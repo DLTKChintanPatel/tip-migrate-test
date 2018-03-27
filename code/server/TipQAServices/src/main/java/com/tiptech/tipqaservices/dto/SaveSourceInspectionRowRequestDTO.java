@@ -12,8 +12,8 @@ import java.util.List;
  *
  * @author Anand
  */
-public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO{
- 
+public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO {
+
     private long risn;
     private boolean isCompleting;
     private boolean isSaving;
@@ -23,8 +23,8 @@ public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO{
     private BigDecimal qtyRejected;
     private BigDecimal qtyMrb;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModified;
     //private long revision;
     private String hostOrderNumber;
@@ -152,9 +152,9 @@ public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO{
     public void setInspBy(String inspBy) {
         this.inspBy = inspBy;
     }
-    
-   @Override
-    public String toString(){
+
+    @Override
+    public String toString() {
         StringBuilder strBu = new StringBuilder(100)
                 .append("Class : ")
                 .append(getClass().getCanonicalName())
@@ -186,9 +186,20 @@ public class SaveSourceInspectionRowRequestDTO extends UserLoginResponseDTO{
                 .append(this.serialNumbers.size())
                 .append("/n inspBy : ")
                 .append(this.inspBy);
-        
-            return strBu.toString(); 
+
+        return strBu.toString();
     }
 
-    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Save Source Inspection Row request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

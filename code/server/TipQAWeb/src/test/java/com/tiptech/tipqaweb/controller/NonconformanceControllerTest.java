@@ -146,7 +146,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateNonconformanceFromLinked_NullRequest() {
+    public void testCreateNonconformanceFromLinked() {
         try {
             //Arrange
             NonconformanceLinkedCreateRequestDTO aRequest = null;
@@ -158,9 +158,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateNonconformanceFromLinked + emptyRequest + testPassed);
+            System.out.println(testCreateNonconformanceFromLinked + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateNonconformanceFromLinked + emptyRequest + testFailed + e);
+            fail(testCreateNonconformanceFromLinked + nullRequest + testFailed + e);
         }
     }
 
@@ -193,7 +193,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateNonconformance_NullRequest() {
+    public void testCreateNonconformance() {
         try {
             //Arrange
             NonconformanceDTO aRequest = null;
@@ -205,9 +205,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateNonconformance + emptyRequest + testPassed);
+            System.out.println(testCreateNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateNonconformance + emptyRequest + testFailed + e);
+            fail(testCreateNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -239,7 +239,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateNonconformance_NullRequest() {
+    public void testUpdateNonconformance() {
         try {
             //Arrange
             NonconformanceDTO aRequest = null;
@@ -251,9 +251,9 @@ public class NonconformanceControllerTest {
             
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateNonconformance + emptyRequest + testPassed);
+            System.out.println(testUpdateNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateNonconformance + emptyRequest + testFailed + e);
+            fail(testUpdateNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -285,7 +285,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCleanup_NullRequest() {
+    public void testCleanup() {
         try {
             //Arrange
             NonconformanceDTO aRequest = null;
@@ -299,9 +299,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCleanup + emptyRequest + testPassed);
+            System.out.println(testCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCleanup + emptyRequest + testFailed + e);
+            fail(testCleanup + nullRequest + testFailed + e);
         }
     }
 
@@ -335,7 +335,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnlockLogout_NullRequest() {
+    public void testUnlockLogout() {
         try {
             //Arrange
             NonconformanceDTO aRequest = null;
@@ -349,9 +349,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUnlockLogout + emptyRequest + testPassed);
+            System.out.println(testUnlockLogout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUnlockLogout + emptyRequest + testFailed + e);
+            fail(testUnlockLogout + nullRequest + testFailed + e);
         }
     }
 
@@ -385,7 +385,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNonconformance_NullRequest() {
+    public void testGetNonconformance() {
         try {
             //Arrange
             NonconformanceGetRequestDTO aRequest = null;
@@ -397,9 +397,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNonconformance + emptyRequest + testPassed);
+            System.out.println(testGetNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNonconformance + emptyRequest + testFailed + e);
+            fail(testGetNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -431,7 +431,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testLockNonconformance_NullRequest() {
+    public void testLockNonconformance() {
         try {
             //Arrange
             NonconformanceGetRequestDTO aRequest = null;
@@ -443,9 +443,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testLockNonconformance + emptyRequest + testPassed);
+            System.out.println(testLockNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLockNonconformance + emptyRequest + testFailed + e);
+            fail(testLockNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -477,7 +477,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnlockNonconformance_NullRequest() {
+    public void testUnlockNonconformance() {
         try {
             //Arrange
             NonconformanceGetRequestDTO aRequest = null;
@@ -489,9 +489,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUnlockNonconformance + emptyRequest + testPassed);
+            System.out.println(testUnlockNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUnlockNonconformance + emptyRequest + testFailed + e);
+            fail(testUnlockNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -523,7 +523,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testProcessToNextStatus_NullRequest() {
+    public void testProcessToNextStatus() {
         try {
             //Arrange
             NonconformanceDTO aRequest = null;
@@ -535,9 +535,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testProcessToNextStatus + emptyRequest + testPassed);
+            System.out.println(testProcessToNextStatus + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testProcessToNextStatus + emptyRequest + testFailed + e);
+            fail(testProcessToNextStatus + nullRequest + testFailed + e);
         }
     }
 
@@ -569,7 +569,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcType_NullRequest() {
+    public void testGetNcType() {
         try {
             //Arrange
             NcTypeRequestDTO aRequest = null;
@@ -581,9 +581,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcType + emptyRequest + testPassed);
+            System.out.println(testGetNcType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcType + emptyRequest + testFailed + e);
+            fail(testGetNcType + nullRequest + testFailed + e);
         }
     }
 
@@ -615,7 +615,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDefectCodes_NullRequest() {
+    public void testGetDefectCodes() {
         try {
             //Arrange
             SimpleCodeRequestDTO aRequest = null;
@@ -627,9 +627,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDefectCodes + emptyRequest + testPassed);
+            System.out.println(testGetDefectCodes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDefectCodes + emptyRequest + testFailed + e);
+            fail(testGetDefectCodes + nullRequest + testFailed + e);
         }
     }
 
@@ -661,7 +661,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDispositionCodes_NullRequest() {
+    public void testGetDispositionCodes() {
         try {
             //Arrange
             SimpleCodeRequestDTO aRequest = null;
@@ -673,9 +673,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDispositionCodes + emptyRequest + testPassed);
+            System.out.println(testGetDispositionCodes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDispositionCodes + emptyRequest + testFailed + e);
+            fail(testGetDispositionCodes + nullRequest + testFailed + e);
         }
     }
 
@@ -707,7 +707,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDefectLocations_NullRequest() {
+    public void testGetDefectLocations() {
         try {
             //Arrange
             SimpleCodeRequestDTO aRequest = null;
@@ -719,9 +719,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDefectLocations + emptyRequest + testPassed);
+            System.out.println(testGetDefectLocations + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDefectLocations + emptyRequest + testFailed + e);
+            fail(testGetDefectLocations + nullRequest + testFailed + e);
         }
     }
 
@@ -754,7 +754,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPortalNonconformances_NullRequest() {
+    public void testGetPortalNonconformances() {
         try {
             //Arrange
             PortalRequestDTO req = null;
@@ -766,9 +766,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPortalNonconformances + emptyRequest + testPassed);
+            System.out.println(testGetPortalNonconformances + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPortalNonconformances + emptyRequest + testFailed + e);
+            fail(testGetPortalNonconformances + nullRequest + testFailed + e);
         }
     }
 
@@ -801,7 +801,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testReverseNonconformance_NullRequest() {
+    public void testReverseNonconformance() {
         try {
             //Arrange
             NonconformanceGetRequestDTO params = null;
@@ -813,9 +813,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReverseNonconformance + emptyRequest + testPassed);
+            System.out.println(testReverseNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReverseNonconformance + emptyRequest + testFailed + e);
+            fail(testReverseNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -847,7 +847,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testAppendToNonconformance_NullRequest() {
+    public void testAppendToNonconformance() {
         try {
             //Arrange
             NonconformanceLinkedCreateRequestDTO params = null;
@@ -859,9 +859,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testAppendToNonconformance + emptyRequest + testPassed);
+            System.out.println(testAppendToNonconformance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testAppendToNonconformance + emptyRequest + testFailed + e);
+            fail(testAppendToNonconformance + nullRequest + testFailed + e);
         }
     }
 
@@ -893,7 +893,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAvailableNcTypes_NullRequest() {
+    public void testGetAvailableNcTypes() {
         try {
             //Arrange
             NcTypeRequestDTO request = null;
@@ -905,9 +905,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetAvailableNcTypes + emptyRequest + testPassed);
+            System.out.println(testGetAvailableNcTypes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetAvailableNcTypes + emptyRequest + testFailed + e);
+            fail(testGetAvailableNcTypes + nullRequest + testFailed + e);
         }
     }
 
@@ -939,7 +939,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateOrUpdateNc_NullRequest() {
+    public void testCreateOrUpdateNc() {
         try {
             //Arrange
             NcCreateAndUpdateRequestDTO req = null;
@@ -951,9 +951,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateOrUpdateNc + emptyRequest + testPassed);
+            System.out.println(testCreateOrUpdateNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateOrUpdateNc + emptyRequest + testFailed + e);
+            fail(testCreateOrUpdateNc + nullRequest + testFailed + e);
         }
     }
 
@@ -985,7 +985,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcRecord_NullRequest() {
+    public void testGetNcRecord() {
         try {
             //Arrange
             NonconformanceGetRequestDTO aRequest = null;
@@ -997,9 +997,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcRecord + emptyRequest + testPassed);
+            System.out.println(testGetNcRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcRecord + emptyRequest + testFailed + e);
+            fail(testGetNcRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -1031,7 +1031,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcsTypes_NullRequest() {
+    public void testGetNcsTypes() {
         try {
             //Arrange
             NcBaseDTO req = null;
@@ -1043,9 +1043,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcsTypes + emptyRequest + testPassed);
+            System.out.println(testGetNcsTypes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcsTypes + emptyRequest + testFailed + e);
+            fail(testGetNcsTypes + nullRequest + testFailed + e);
         }
     }
 
@@ -1077,7 +1077,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcSerialMasterList_NullRequest() {
+    public void testGetNcSerialMasterList() {
         try {
             //Arrange
             NcBaseDTO req = null;
@@ -1089,9 +1089,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcSerialMasterList + emptyRequest + testPassed);
+            System.out.println(testGetNcSerialMasterList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcSerialMasterList + emptyRequest + testFailed + e);
+            fail(testGetNcSerialMasterList + nullRequest + testFailed + e);
         }
     }
 
@@ -1123,7 +1123,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveDescripancyForNc_NullRequest() {
+    public void testSaveDescripancyForNc() {
         try {
             //Arrange
             NclineListDTO req = null;
@@ -1135,9 +1135,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveDescripancyForNc + emptyRequest + testPassed);
+            System.out.println(testSaveDescripancyForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveDescripancyForNc + emptyRequest + testFailed + e);
+            fail(testSaveDescripancyForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -1170,7 +1170,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDefectCodesFromProcessCode_NullRequest() {
+    public void testGetDefectCodesFromProcessCode() {
         try {
             //Arrange
             GDefectCodeFromProcessCodeAndDefLocRequestDTO req = null;
@@ -1182,9 +1182,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDefectCodesFromProcessCode + emptyRequest + testPassed);
+            System.out.println(testGetDefectCodesFromProcessCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDefectCodesFromProcessCode + emptyRequest + testFailed + e);
+            fail(testGetDefectCodesFromProcessCode + nullRequest + testFailed + e);
         }
     }
 
@@ -1218,7 +1218,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDefectCodeBasedOnDefLocationForNc_NullRequest() {
+    public void testGetDefectCodeBasedOnDefLocationForNc() {
         try {
             //Arrange
             GDefectCodeFromProcessCodeAndDefLocRequestDTO req = null;
@@ -1230,9 +1230,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDefectCodeBasedOnDefLocationForNc + emptyRequest + testPassed);
+            System.out.println(testGetDefectCodeBasedOnDefLocationForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDefectCodeBasedOnDefLocationForNc + emptyRequest + testFailed + e);
+            fail(testGetDefectCodeBasedOnDefLocationForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -1265,7 +1265,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidatePn_NullRequest() {
+    public void testValidatePn() {
         try {
             //Arrange
             ValidatePartNumberRequestDTO req = null;
@@ -1277,9 +1277,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidatePn + emptyRequest + testPassed);
+            System.out.println(testValidatePn + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidatePn + emptyRequest + testFailed + e);
+            fail(testValidatePn + nullRequest + testFailed + e);
         }
     }
 
@@ -1311,7 +1311,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNcSerialCreate_NullRequest() {
+    public void testSaveNcSerialCreate() {
         try {
             //Arrange
             NcSerialCreateListDTO req = null;
@@ -1323,9 +1323,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNcSerialCreate + emptyRequest + testPassed);
+            System.out.println(testSaveNcSerialCreate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNcSerialCreate + emptyRequest + testFailed + e);
+            fail(testSaveNcSerialCreate + nullRequest + testFailed + e);
         }
     }
 
@@ -1357,7 +1357,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNcSerialDisp_NullRequest() {
+    public void testSaveNcSerialDisp() {
         try {
             //Arrange
             NcSerialDispListDTO req = null;
@@ -1369,9 +1369,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNcSerialDisp + emptyRequest + testPassed);
+            System.out.println(testSaveNcSerialDisp + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNcSerialDisp + emptyRequest + testFailed + e);
+            fail(testSaveNcSerialDisp + nullRequest + testFailed + e);
         }
     }
 
@@ -1403,7 +1403,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNcSerialCls_NullRequest() {
+    public void testSaveNcSerialCls() {
         try {
             //Arrange
             NcSerialClsListDTO req = null;
@@ -1415,9 +1415,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNcSerialCls + emptyRequest + testPassed);
+            System.out.println(testSaveNcSerialCls + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNcSerialCls + emptyRequest + testFailed + e);
+            fail(testSaveNcSerialCls + nullRequest + testFailed + e);
         }
     }
 
@@ -1449,7 +1449,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteNcSerialCreate_NullRequest() {
+    public void testDeleteNcSerialCreate() {
         try {
             //Arrange
             NcSerialCreateListDTO req = null;
@@ -1461,9 +1461,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteNcSerialCreate + emptyRequest + testPassed);
+            System.out.println(testDeleteNcSerialCreate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteNcSerialCreate + emptyRequest + testFailed + e);
+            fail(testDeleteNcSerialCreate + nullRequest + testFailed + e);
         }
     }
 
@@ -1495,7 +1495,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteNcSerialDisp_NcSerialDispListDTO_NullRequest() {
+    public void testDeleteNcSerialDisp_NcSerialDispListDTO() {
         try {
             //Arrange
             NcSerialDispListDTO req = null;
@@ -1507,9 +1507,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteNcSerialDisp_NcSerialDispListDTO + emptyRequest + testPassed);
+            System.out.println(testDeleteNcSerialDisp_NcSerialDispListDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteNcSerialDisp_NcSerialDispListDTO + emptyRequest + testFailed + e);
+            fail(testDeleteNcSerialDisp_NcSerialDispListDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -1541,7 +1541,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteNcSerialDisp_NcSerialClsListDTO_NullRequest() {
+    public void testDeleteNcSerialDisp_NcSerialClsListDTO() {
         try {
             //Arrange
             NcSerialClsListDTO req = null;
@@ -1553,9 +1553,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteNcSerialDisp_NcSerialClsListDTO + emptyRequest + testPassed);
+            System.out.println(testDeleteNcSerialDisp_NcSerialClsListDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteNcSerialDisp_NcSerialClsListDTO + emptyRequest + testFailed + e);
+            fail(testDeleteNcSerialDisp_NcSerialClsListDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -1588,7 +1588,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcSerialMasterFromNcSerialCreate_NullRequest() {
+    public void testGetNcSerialMasterFromNcSerialCreate() {
         try {
             //Arrange
             NcSerialCreateDTO req = null;
@@ -1600,9 +1600,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcSerialMasterFromNcSerialCreate + emptyRequest + testPassed);
+            System.out.println(testGetNcSerialMasterFromNcSerialCreate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcSerialMasterFromNcSerialCreate + emptyRequest + testFailed + e);
+            fail(testGetNcSerialMasterFromNcSerialCreate + nullRequest + testFailed + e);
         }
     }
 
@@ -1636,7 +1636,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcSerialMasterFromNcSerialDisp_NullRequest() {
+    public void testGetNcSerialMasterFromNcSerialDisp() {
         try {
             //Arrange
             NcSerialCreateDTO req = null;
@@ -1648,9 +1648,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcSerialMasterFromNcSerialDisp + emptyRequest + testPassed);
+            System.out.println(testGetNcSerialMasterFromNcSerialDisp + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcSerialMasterFromNcSerialDisp + emptyRequest + testFailed + e);
+            fail(testGetNcSerialMasterFromNcSerialDisp + nullRequest + testFailed + e);
         }
     }
 
@@ -1684,7 +1684,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcSerialMasterFromNcSerialCls_NullRequest() {
+    public void testGetNcSerialMasterFromNcSerialCls() {
         try {
             //Arrange
             NcSerialCreateDTO req = null;
@@ -1696,9 +1696,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcSerialMasterFromNcSerialCls + emptyRequest + testPassed);
+            System.out.println(testGetNcSerialMasterFromNcSerialCls + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcSerialMasterFromNcSerialCls + emptyRequest + testFailed + e);
+            fail(testGetNcSerialMasterFromNcSerialCls + nullRequest + testFailed + e);
         }
     }
 
@@ -1732,7 +1732,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateSerialAllotment_NullRequest() {
+    public void testValidateSerialAllotment() {
         try {
             //Arrange
             NcBaseDTO req = null;
@@ -1744,9 +1744,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateSerialAllotment + emptyRequest + testPassed);
+            System.out.println(testValidateSerialAllotment + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateSerialAllotment + emptyRequest + testFailed + e);
+            fail(testValidateSerialAllotment + nullRequest + testFailed + e);
         }
     }
 
@@ -1779,7 +1779,7 @@ public class NonconformanceControllerTest {
      */
     //#Ignore
     @Test
-    public void testProcessToNextNcState_NullRequest() {
+    public void testProcessToNextNcState() {
         try {
             //Arrange
             NcProcessToNextStatusRequestDTO req = null;
@@ -1791,9 +1791,9 @@ public class NonconformanceControllerTest {
             
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testProcessToNextNcState + emptyRequest + testPassed);
+            System.out.println(testProcessToNextNcState + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testProcessToNextNcState + emptyRequest + testFailed + e);
+            fail(testProcessToNextNcState + nullRequest + testFailed + e);
         }
     }
 
@@ -1825,7 +1825,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveCaCoForNc_NullRequest() {
+    public void testSaveCaCoForNc() {
         try {
             //Arrange
             NclineCListDTO req = null;
@@ -1837,9 +1837,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveCaCoForNc + emptyRequest + testPassed);
+            System.out.println(testSaveCaCoForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveCaCoForNc + emptyRequest + testFailed + e);
+            fail(testSaveCaCoForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -1871,7 +1871,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNclineDForNc_NullRequest() {
+    public void testSaveNclineDForNc() {
         try {
             //Arrange
             NclineDListDTO req = null;
@@ -1883,9 +1883,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNclineDForNc + emptyRequest + testPassed);
+            System.out.println(testSaveNclineDForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNclineDForNc + emptyRequest + testFailed + e);
+            fail(testSaveNclineDForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -1917,7 +1917,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNclineClsForNc_NullRequest() {
+    public void testSaveNclineClsForNc() {
         try {
             //Arrange
             NclineClsListDTO req = null;
@@ -1929,9 +1929,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNclineClsForNc + emptyRequest + testPassed);
+            System.out.println(testSaveNclineClsForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNclineClsForNc + emptyRequest + testFailed + e);
+            fail(testSaveNclineClsForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -1964,7 +1964,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetStandardClosuresForNc_NullRequest() {
+    public void testGetStandardClosuresForNc() {
         try {
             //Arrange
             StandardClosureRequestDTO request = null;
@@ -1976,9 +1976,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetStandardClosuresForNc + emptyRequest + testPassed);
+            System.out.println(testGetStandardClosuresForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetStandardClosuresForNc + emptyRequest + testFailed + e);
+            fail(testGetStandardClosuresForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -2011,7 +2011,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testReassignNc_NullRequest() {
+    public void testReassignNc() {
         try {
             //Arrange
             ReassignNcRequestDTO request = null;
@@ -2023,9 +2023,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReassignNc + emptyRequest + testPassed);
+            System.out.println(testReassignNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReassignNc + emptyRequest + testFailed + e);
+            fail(testReassignNc + nullRequest + testFailed + e);
         }
     }
 
@@ -2058,7 +2058,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateAssignToDataForNc_NullRequest() {
+    public void testValidateAssignToDataForNc() {
         try {
             //Arrange
             NcBaseDTO request = null;
@@ -2070,9 +2070,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateAssignToDataForNc + emptyRequest + testPassed);
+            System.out.println(testValidateAssignToDataForNc + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateAssignToDataForNc + emptyRequest + testFailed + e);
+            fail(testValidateAssignToDataForNc + nullRequest + testFailed + e);
         }
     }
 
@@ -2105,7 +2105,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLoginidListForApprovalGroup_NullRequest() {
+    public void testGetLoginidListForApprovalGroup() {
         try {
             //Arrange
             ApprovalGroupRequestDTO request = null;
@@ -2117,9 +2117,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLoginidListForApprovalGroup + emptyRequest + testPassed);
+            System.out.println(testGetLoginidListForApprovalGroup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLoginidListForApprovalGroup + emptyRequest + testFailed + e);
+            fail(testGetLoginidListForApprovalGroup + nullRequest + testFailed + e);
         }
     }
 
@@ -2152,7 +2152,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testNcCleanup_NullRequest() {
+    public void testNcCleanup() {
         try {
             //Arrange
             NonconformanceCleanupRequestDTO aRequest = null;
@@ -2166,21 +2166,21 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testNcCleanup + emptyRequest + testPassed);
+            System.out.println(testNcCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNcCleanup + emptyRequest + testFailed + e);
+            fail(testNcCleanup + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of ncCleanup method, of class NonconformanceController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testNcCleanup_EmptyRequest() {
         try {
             //Arrange
-            NonconformanceCleanupRequestDTO aRequest = null;
+            NonconformanceCleanupRequestDTO aRequest = new NonconformanceCleanupRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
             NonconformanceController instance = new NonconformanceController();
@@ -2203,7 +2203,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateNcForViaCreateForm_NullRequest() {
+    public void testCreateNcForViaCreateForm() {
         try {
             //Arrange
             NcCreateAndUpdateRequestDTO req = null;
@@ -2215,9 +2215,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateNcForViaCreateForm + emptyRequest + testPassed);
+            System.out.println(testCreateNcForViaCreateForm + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateNcForViaCreateForm + emptyRequest + testFailed + e);
+            fail(testCreateNcForViaCreateForm + nullRequest + testFailed + e);
         }
     }
 
@@ -2250,7 +2250,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNcApprovalsList_NullRequest() {
+    public void testGetNcApprovalsList() {
         try {
             //Arrange
             NcApprovalsListRequestDTO req = null;
@@ -2262,9 +2262,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNcApprovalsList + emptyRequest + testPassed);
+            System.out.println(testGetNcApprovalsList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNcApprovalsList + emptyRequest + testFailed + e);
+            fail(testGetNcApprovalsList + nullRequest + testFailed + e);
         }
     }
 
@@ -2296,7 +2296,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateNewNcApproval_NullRequest() {
+    public void testCreateNewNcApproval() {
         try {
             //Arrange
             NcProcessToNextStatusRequestDTO req = null;
@@ -2308,9 +2308,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateNewNcApproval + emptyRequest + testPassed);
+            System.out.println(testCreateNewNcApproval + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateNewNcApproval + emptyRequest + testFailed + e);
+            fail(testCreateNewNcApproval + nullRequest + testFailed + e);
         }
     }
 
@@ -2343,7 +2343,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveUpdateApprovalComments_NullRequest() {
+    public void testSaveUpdateApprovalComments() {
         try {
             //Arrange
             NCApprovalCommentsRequestDTO req = null;
@@ -2355,9 +2355,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveUpdateApprovalComments + emptyRequest + testPassed);
+            System.out.println(testSaveUpdateApprovalComments + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveUpdateApprovalComments + emptyRequest + testFailed + e);
+            fail(testSaveUpdateApprovalComments + nullRequest + testFailed + e);
         }
     }
 
@@ -2390,7 +2390,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSortApprovals_NullRequest() {
+    public void testSortApprovals() {
         try {
             //Arrange
             NcSortApprovalRequestDTO req = null;
@@ -2402,9 +2402,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSortApprovals + emptyRequest + testPassed);
+            System.out.println(testSortApprovals + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSortApprovals + emptyRequest + testFailed + e);
+            fail(testSortApprovals + nullRequest + testFailed + e);
         }
     }
 
@@ -2436,7 +2436,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNextStatusAssignTo_NullRequest() {
+    public void testGetNextStatusAssignTo() {
         try {
             //Arrange
             NcProcessToNextStatusRequestDTO req = null;
@@ -2448,9 +2448,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNextStatusAssignTo + emptyRequest + testPassed);
+            System.out.println(testGetNextStatusAssignTo + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNextStatusAssignTo + emptyRequest + testFailed + e);
+            fail(testGetNextStatusAssignTo + nullRequest + testFailed + e);
         }
     }
 
@@ -2482,7 +2482,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadReport_NullRequest() {
+    public void testDownloadReport() {
         try {
             //Arrange
             NcBaseDTO req = null;
@@ -2494,9 +2494,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDownloadReport + emptyRequest + testPassed);
+            System.out.println(testDownloadReport + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDownloadReport + emptyRequest + testFailed + e);
+            fail(testDownloadReport + nullRequest + testFailed + e);
         }
     }
 
@@ -2528,7 +2528,7 @@ public class NonconformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPwAdmin_NullRequest() {
+    public void testGetPwAdmin() {
         try {
             //Arrange
             pwAdminRequestDTO req = null;
@@ -2540,9 +2540,9 @@ public class NonconformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPwAdmin + emptyRequest + testPassed);
+            System.out.println(testGetPwAdmin + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPwAdmin + emptyRequest + testFailed + e);
+            fail(testGetPwAdmin + nullRequest + testFailed + e);
         }
     }
 
@@ -2567,7 +2567,7 @@ public class NonconformanceControllerTest {
             assertTrue(resultValue.contains(expValue));
             System.out.println(testGetPwAdmin + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPwAdmin + emptyRequest + testFailed + e);
+            fail(testGetPwAdmin + nullRequest + testFailed + e);
         }
     }
 

@@ -80,7 +80,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testIframeLogin_NullRequest() {
+    public void testIframeLogin() {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
@@ -94,9 +94,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIframeLogin + emptyRequest + testPassed);
+            System.out.println(testIframeLogin + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIframeLogin + emptyRequest + testFailed + e);
+            fail(testIframeLogin + nullRequest + testFailed + e);
         }
     }
 
@@ -130,7 +130,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testAuthorization_NullRequest() throws Exception {
+    public void testAuthorization() throws Exception {
         try {
             //Arrange
             String client = "";
@@ -144,9 +144,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testAuthorization + emptyRequest + testPassed);
+            System.out.println(testAuthorization + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testAuthorization + emptyRequest + testFailed + e);
+            fail(testAuthorization + nullRequest + testFailed + e);
         }
     }
 
@@ -180,7 +180,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSfsGetUser_NullRequest() {
+    public void testSfsGetUser() {
         try {
             //Arrange
             MockHttpServletRequest request = new MockHttpServletRequest();
@@ -193,9 +193,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSfsGetUser + emptyRequest + testPassed);
+            System.out.println(testSfsGetUser + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSfsGetUser + emptyRequest + testFailed + e);
+            fail(testSfsGetUser + nullRequest + testFailed + e);
         }
     }
 
@@ -228,7 +228,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSfsLogin_NullRequest() {
+    public void testSfsLogin() {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
@@ -242,9 +242,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSfsLogin + emptyRequest + testPassed);
+            System.out.println(testSfsLogin + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSfsLogin + emptyRequest + testFailed + e);
+            fail(testSfsLogin + nullRequest + testFailed + e);
         }
     }
 
@@ -278,7 +278,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSqmLogin_NullRequest() {
+    public void testSqmLogin() {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
@@ -292,9 +292,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSqmLogin + emptyRequest + testPassed);
+            System.out.println(testSqmLogin + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSqmLogin + emptyRequest + testFailed + e);
+            fail(testSqmLogin + nullRequest + testFailed + e);
         }
     }
 
@@ -328,7 +328,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSqmGetUser_NullRequest() {
+    public void testSqmGetUser() {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
@@ -342,9 +342,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSqmGetUser + emptyRequest + testPassed);
+            System.out.println(testSqmGetUser + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSqmGetUser + emptyRequest + testFailed + e);
+            fail(testSqmGetUser + nullRequest + testFailed + e);
         }
     }
 
@@ -378,7 +378,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSfsCallback_NullRequest() {
+    public void testSfsCallback() {
         try {
             //Arrange
             String username = "";
@@ -393,9 +393,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSfsCallback + emptyRequest + testPassed);
+            System.out.println(testSfsCallback + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSfsCallback + emptyRequest + testFailed + e);
+            fail(testSfsCallback + nullRequest + testFailed + e);
         }
     }
 
@@ -430,7 +430,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSqmCallback_NullRequest() {
+    public void testSqmCallback() {
         try {
             //Arrange
             String username = "";
@@ -445,9 +445,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSqmCallback + emptyRequest + testPassed);
+            System.out.println(testSqmCallback + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSqmCallback + emptyRequest + testFailed + e);
+            fail(testSqmCallback + nullRequest + testFailed + e);
         }
     }
 
@@ -482,7 +482,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testIframegetLangProps_NullRequest() throws Exception {
+    public void testIframegetLangProps() throws Exception {
         try {
             //Arrange
             getLanguageRequestDTO languageDTO = null;
@@ -494,9 +494,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIframegetLangProps + emptyRequest + testPassed);
+            System.out.println(testIframegetLangProps + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIframegetLangProps + emptyRequest + testFailed + e);
+            fail(testIframegetLangProps + nullRequest + testFailed + e);
         }
     }
 
@@ -528,7 +528,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testIframeLogout_NullRequest() {
+    public void testIframeLogout() {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
@@ -542,9 +542,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIframeLogout + emptyRequest + testPassed);
+            System.out.println(testIframeLogout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIframeLogout + emptyRequest + testFailed + e);
+            fail(testIframeLogout + nullRequest + testFailed + e);
         }
     }
 
@@ -578,7 +578,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testChangePassword_NullRequest() {
+    public void testChangePassword() {
         try {
             //Arrange
             UserChangePasswordRequestDTO userChangePasswordRequestDTO = null;
@@ -590,9 +590,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testChangePassword + emptyRequest + testPassed);
+            System.out.println(testChangePassword + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testChangePassword + emptyRequest + testFailed + e);
+            fail(testChangePassword + nullRequest + testFailed + e);
         }
     }
 
@@ -624,7 +624,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testChangeBU_NullRequest() {
+    public void testChangeBU() {
         try {
             //Arrange
             ChangeBURequestDTO changeBURequestDTO = null;
@@ -636,9 +636,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testChangeBU + emptyRequest + testPassed);
+            System.out.println(testChangeBU + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testChangeBU + emptyRequest + testFailed + e);
+            fail(testChangeBU + nullRequest + testFailed + e);
         }
     }
 
@@ -670,7 +670,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testSetDefaultBU_NullRequest() {
+    public void testSetDefaultBU() {
         try {
             //Arrange
             setDefaultBURequestDTO defaultBURequestDTO = null;
@@ -682,9 +682,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSetDefaultBU + emptyRequest + testPassed);
+            System.out.println(testSetDefaultBU + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSetDefaultBU + emptyRequest + testFailed + e);
+            fail(testSetDefaultBU + nullRequest + testFailed + e);
         }
     }
 
@@ -716,7 +716,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSkillsForModule_NullRequest() {
+    public void testGetSkillsForModule() {
         try {
             //Arrange
             UserModuleSkillsRequestDTO req = null;
@@ -728,9 +728,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSkillsForModule + emptyRequest + testPassed);
+            System.out.println(testGetSkillsForModule + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSkillsForModule + emptyRequest + testFailed + e);
+            fail(testGetSkillsForModule + nullRequest + testFailed + e);
         }
     }
 
@@ -762,7 +762,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetBUObj_NullRequest() {
+    public void testGetBUObj() {
         try {
             //Arrange
             getBUObjectRequestDTO getBUObjectRequest = null;
@@ -774,9 +774,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetBUObj + emptyRequest + testPassed);
+            System.out.println(testGetBUObj + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetBUObj + emptyRequest + testFailed + e);
+            fail(testGetBUObj + nullRequest + testFailed + e);
         }
     }
 
@@ -808,7 +808,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testGetSQMDashboardPreferences_NullRequest() {
+    public void testGetSQMDashboardPreferences() {
         try {
             //Arrange
             SQMDashboardPrefsRequestDTO reqDTO = null;
@@ -820,9 +820,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSQMDashboardPreferences + emptyRequest + testPassed);
+            System.out.println(testGetSQMDashboardPreferences + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSQMDashboardPreferences + emptyRequest + testFailed + e);
+            fail(testGetSQMDashboardPreferences + nullRequest + testFailed + e);
         }
     }
 
@@ -854,7 +854,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testUpdateSQMDashboardPreferences_NullRequest() {
+    public void testUpdateSQMDashboardPreferences() {
         try {
             //Arrange
             SQMDashboardPrefsDTO reqDTO = null;
@@ -866,9 +866,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSQMDashboardPreferences + emptyRequest + testPassed);
+            System.out.println(testUpdateSQMDashboardPreferences + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSQMDashboardPreferences + emptyRequest + testFailed + e);
+            fail(testUpdateSQMDashboardPreferences + nullRequest + testFailed + e);
         }
     }
 
@@ -901,7 +901,7 @@ public class LoginControllerTest {
      */
     //@Ignore
     @Test
-    public void testIfUserHasValidSkillLevelForOperation_NullRequest() {
+    public void testIfUserHasValidSkillLevelForOperation() {
         try {
             //Arrange
             TestInspectListRequestDTO request = null;
@@ -913,9 +913,9 @@ public class LoginControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIfUserHasValidSkillLevelForOperation + emptyRequest + testPassed);
+            System.out.println(testIfUserHasValidSkillLevelForOperation + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIfUserHasValidSkillLevelForOperation + emptyRequest + testFailed + e);
+            fail(testIfUserHasValidSkillLevelForOperation + nullRequest + testFailed + e);
         }
     }
 

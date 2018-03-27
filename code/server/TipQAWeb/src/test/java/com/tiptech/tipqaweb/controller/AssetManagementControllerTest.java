@@ -75,7 +75,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLocationCodes_NullRequest() {
+    public void testGetLocationCodes() {
 
         LocationCodeRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -95,7 +95,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateLocations_NullRequest() {
+    public void testUpdateLocations() {
 
         AssetSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -116,7 +116,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAsset_NullRequest() {
+    public void testGetAsset() {
 
         AssetRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -136,7 +136,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testCheckOutAssets_NullRequest() {
+    public void testCheckOutAssets() {
 
         AssetSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -156,7 +156,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testCheckInAssets_NullRequest() {
+    public void testCheckInAssets() {
 
         AssetSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -176,7 +176,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetGtStatuses_NullRequest() {
+    public void testGetGtStatuses() {
 
         GtStatusRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -197,7 +197,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetGtToolCriticalities_NullRequest() {
+    public void testGetGtToolCriticalities() {
 
         GtToolCriticalityRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -217,7 +217,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetStockRoomLocations_NullRequest() {
+    public void testGetStockRoomLocations() {
 
         StockRoomLocationRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -238,7 +238,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetWorkOrderOperations_NullRequest() {
+    public void testGetWorkOrderOperations() {
 
         WorkOrderOperationRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -258,7 +258,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateAssetsUsageWO_NullRequest() {
+    public void testUpdateAssetsUsageWO() {
 
         AssetUsageSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -278,7 +278,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAssetUsageIpSns_NullRequest() {
+    public void testGetAssetUsageIpSns() {
 
         AssetUsageIpSnRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -298,7 +298,7 @@ public class AssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateAssetsUsageIP_NullRequest() {
+    public void testUpdateAssetsUsageIP() {
 
         AssetUsageSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();

@@ -18,7 +18,6 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
         this.validateLotCode = validateLotCode;
     }
 
- 
     public String getWorkOrder() {
         return workOrder;
     }
@@ -34,7 +33,7 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-    
+
     public void setSerialNumber(String serialNumber) {
         this.serialNumber = serialNumber;
     }
@@ -57,5 +56,17 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
 
     public void setComponentBomConfigID(String componentBomConfigID) {
         this.componentBomConfigID = componentBomConfigID;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Traceable Configuration Pick List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

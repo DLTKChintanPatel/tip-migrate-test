@@ -14,7 +14,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class MemoControllerTest {
-    
+
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -22,20 +23,21 @@ public class MemoControllerTest {
     private final String testGetMemoAudit = "testGetMemoAudit";
     private final String testGetMemoText = "testGetMemoText";
     private final String testGetMemoHistText = "testGetMemoHistText";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
-    
+    // </editor-fold>
+
     public MemoControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -45,7 +47,7 @@ public class MemoControllerTest {
      */
     //@Ignore
     @Test
-    public void testReceivingCorrectiveAction_NullRequest() {
+    public void testReceivingCorrectiveAction() {
         try {
             //Arrange
             MemoRequestDTO req = null;
@@ -57,9 +59,9 @@ public class MemoControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReceivingCorrectiveAction + emptyRequest + testPassed);
+            System.out.println(testReceivingCorrectiveAction + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReceivingCorrectiveAction + emptyRequest + testFailed + e);
+            fail(testReceivingCorrectiveAction + nullRequest + testFailed + e);
         }
     }
 
@@ -72,12 +74,12 @@ public class MemoControllerTest {
         try {
             //Arrange
             MemoRequestDTO req = new MemoRequestDTO();
-        MemoController instance = new MemoController();
-            
+            MemoController instance = new MemoController();
+
             //Act
             MemoResponseDTO result = instance.receivingCorrectiveAction(req);
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testReceivingCorrectiveAction + emptyRequest + testPassed);
@@ -91,21 +93,21 @@ public class MemoControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetMemoAudit_NullRequest() {
+    public void testGetMemoAudit() {
         try {
             //Arrange
             MemoRequestDTO req = null;
-        MemoController instance = new MemoController();
-        MemoResponseDTO expResult = null;
-            
+            MemoController instance = new MemoController();
+            MemoResponseDTO expResult = null;
+
             //Act
             MemoResponseDTO result = instance.getMemoAudit(req);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetMemoAudit + emptyRequest + testPassed);
+            System.out.println(testGetMemoAudit + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetMemoAudit + emptyRequest + testFailed + e);
+            fail(testGetMemoAudit + nullRequest + testFailed + e);
         }
     }
 
@@ -118,12 +120,12 @@ public class MemoControllerTest {
         try {
             //Arrange
             MemoRequestDTO req = new MemoRequestDTO();
-        MemoController instance = new MemoController();
-            
+            MemoController instance = new MemoController();
+
             //Act
             MemoResponseDTO result = instance.getMemoAudit(req);
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testGetMemoAudit + emptyRequest + testPassed);
@@ -137,7 +139,7 @@ public class MemoControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetMemoText_NullRequest() {
+    public void testGetMemoText() {
         try {
             //Arrange
             MemoRequestDTO req = null;
@@ -149,9 +151,9 @@ public class MemoControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetMemoText + emptyRequest + testPassed);
+            System.out.println(testGetMemoText + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetMemoText + emptyRequest + testFailed + e);
+            fail(testGetMemoText + nullRequest + testFailed + e);
         }
     }
 
@@ -164,12 +166,12 @@ public class MemoControllerTest {
         try {
             //Arrange
             MemoRequestDTO req = new MemoRequestDTO();
-        MemoController instance = new MemoController();
-            
+            MemoController instance = new MemoController();
+
             //Act
             MemoResponseDTO result = instance.getMemoText(req);
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testGetMemoText + emptyRequest + testPassed);
@@ -183,24 +185,24 @@ public class MemoControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetMemoHistText_NullRequest() {
+    public void testGetMemoHistText() {
         try {
             //Arrange
             MemoRequestDTO request = null;
-        MemoController instance = new MemoController();
-        MemoResponseDTO expResult = null;
-            
+            MemoController instance = new MemoController();
+            MemoResponseDTO expResult = null;
+
             //Act
             MemoResponseDTO result = instance.getMemoHistText(request);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetMemoHistText + emptyRequest + testPassed);
+            System.out.println(testGetMemoHistText + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetMemoHistText + emptyRequest + testFailed + e);
+            fail(testGetMemoHistText + nullRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getMemoHistText method, of class MemoController.
      */
@@ -210,12 +212,12 @@ public class MemoControllerTest {
         try {
             //Arrange
             MemoRequestDTO request = new MemoRequestDTO();
-        MemoController instance = new MemoController();
-            
+            MemoController instance = new MemoController();
+
             //Act
             MemoResponseDTO result = instance.getMemoHistText(request);
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testGetMemoHistText + emptyRequest + testPassed);
@@ -223,5 +225,5 @@ public class MemoControllerTest {
             fail(testGetMemoHistText + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

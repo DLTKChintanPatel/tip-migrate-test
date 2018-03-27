@@ -47,7 +47,7 @@ public class UserSettingsControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetUserPreferences_NullRequest() {
+    public void testGetUserPreferences() {
         try {
             //Arrange
             UserSettingsRequestDTO req = null;
@@ -59,9 +59,9 @@ public class UserSettingsControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetUserPreferences + emptyRequest + testPassed);
+            System.out.println(testGetUserPreferences + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetUserPreferences + emptyRequest + testFailed + e);
+            fail(testGetUserPreferences + nullRequest + testFailed + e);
         }
     }
 
@@ -93,7 +93,7 @@ public class UserSettingsControllerTest {
      */
     //@Ignore
     @Test
-    public void testSetUserPreferences_NullRequest() {
+    public void testSetUserPreferences() {
         try {
             //Arrange
             UserSettingsRequestDTO req = null;
@@ -105,9 +105,9 @@ public class UserSettingsControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSetUserPreferences + emptyRequest + testPassed);
+            System.out.println(testSetUserPreferences + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSetUserPreferences + emptyRequest + testFailed + e);
+            fail(testSetUserPreferences + nullRequest + testFailed + e);
         }
     }
 

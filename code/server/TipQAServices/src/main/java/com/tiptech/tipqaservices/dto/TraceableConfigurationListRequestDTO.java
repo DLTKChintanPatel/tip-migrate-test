@@ -4,8 +4,8 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
-public class TraceableConfigurationListRequestDTO extends BaseDTO{
-    
+public class TraceableConfigurationListRequestDTO extends BaseDTO {
+
     private String businessUnit;
     private String masterBusinessUnit;
     private String orderNum;
@@ -51,5 +51,17 @@ public class TraceableConfigurationListRequestDTO extends BaseDTO{
     public void setIsSerialized(Boolean isSerialized) {
         this.isSerialized = isSerialized;
     }
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Traceable Configuration List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

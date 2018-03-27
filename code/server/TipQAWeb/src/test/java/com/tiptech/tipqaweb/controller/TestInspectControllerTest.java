@@ -68,7 +68,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSetup_NullRequest() {
+    public void testGetSetup() {
         try {
             //Arrange
             TestInspectCreateSetupRequestDTO request = null;
@@ -80,9 +80,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSetup + emptyRequest + testPassed);
+            System.out.println(testGetSetup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSetup + emptyRequest + testFailed + e);
+            fail(testGetSetup + nullRequest + testFailed + e);
         }
     }
 
@@ -114,7 +114,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSerialReworkOrScrap_NullRequest() {
+    public void testGetSerialReworkOrScrap() {
         try {
             //Arrange
             SerialReworkScrapRequestDTO request = null;
@@ -126,9 +126,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSerialReworkOrScrap + emptyRequest + testPassed);
+            System.out.println(testGetSerialReworkOrScrap + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSerialReworkOrScrap + emptyRequest + testFailed + e);
+            fail(testGetSerialReworkOrScrap + nullRequest + testFailed + e);
         }
     }
 
@@ -172,9 +172,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSerialScrap + emptyRequest + testPassed);
+            System.out.println(testGetSerialScrap + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSerialScrap + emptyRequest + testFailed + e);
+            fail(testGetSerialScrap + nullRequest + testFailed + e);
         }
     }
 
@@ -206,7 +206,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSerialRework_NullRequest() {
+    public void testGetSerialRework() {
         try {
             //Arrange
             SerialReworkRequestDTO request = null;
@@ -218,9 +218,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSerialRework + emptyRequest + testPassed);
+            System.out.println(testGetSerialRework + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSerialRework + emptyRequest + testFailed + e);
+            fail(testGetSerialRework + nullRequest + testFailed + e);
         }
     }
 
@@ -252,7 +252,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetComponentRefDesFromBOM_NullRequest() {
+    public void testGetComponentRefDesFromBOM() {
         try {
             //Arrange
             ComponentRefDesFromBOMRequestDTO request = null;
@@ -264,9 +264,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetComponentRefDesFromBOM + emptyRequest + testPassed);
+            System.out.println(testGetComponentRefDesFromBOM + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetComponentRefDesFromBOM + emptyRequest + testFailed + e);
+            fail(testGetComponentRefDesFromBOM + nullRequest + testFailed + e);
         }
     }
 
@@ -298,7 +298,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetComponentPartFromBOM_NullRequest() {
+    public void testGetComponentPartFromBOM() {
         try {
             //Arrange
             ComponentPartFromBOMRequestDTO request = null;
@@ -310,9 +310,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetComponentPartFromBOM + emptyRequest + testPassed);
+            System.out.println(testGetComponentPartFromBOM + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetComponentPartFromBOM + emptyRequest + testFailed + e);
+            fail(testGetComponentPartFromBOM + nullRequest + testFailed + e);
         }
     }
 
@@ -344,7 +344,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierFromReceiver_NullRequest() {
+    public void testGetSupplierFromReceiver() {
         try {
             //Arrange
             SupplierFromReceiverRequestDTO request = null;
@@ -356,9 +356,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierFromReceiver + emptyRequest + testPassed);
+            System.out.println(testGetSupplierFromReceiver + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierFromReceiver + emptyRequest + testFailed + e);
+            fail(testGetSupplierFromReceiver + nullRequest + testFailed + e);
         }
     }
 
@@ -390,7 +390,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierSiteCodes_NullRequest() {
+    public void testGetSupplierSiteCodes() {
         try {
             //Arrange
             SupplierSiteCodesRequestDTO request = null;
@@ -402,9 +402,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierSiteCodes + emptyRequest + testPassed);
+            System.out.println(testGetSupplierSiteCodes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierSiteCodes + emptyRequest + testFailed + e);
+            fail(testGetSupplierSiteCodes + nullRequest + testFailed + e);
         }
     }
 
@@ -436,7 +436,7 @@ public class TestInspectControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveTestInspect_NullRequest() {
+    public void testSaveTestInspect() {
         try {
             //Arrange
             TestInspectSaveRequestDTO request = null;
@@ -448,9 +448,9 @@ public class TestInspectControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveTestInspect + emptyRequest + testPassed);
+            System.out.println(testSaveTestInspect + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveTestInspect + emptyRequest + testFailed + e);
+            fail(testSaveTestInspect + nullRequest + testFailed + e);
         }
     }
 
