@@ -31,6 +31,8 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
@@ -290,13 +292,13 @@ public class ShopFloorService {
         return response;
     }
 
-//    public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
-//        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
-//        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
-//        SFEClockResponseDTO response = new SFEClockResponseDTO();
-//        response.setSfeClockList( sfeClockList );
-//        return response;
-//    }
+    public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class );
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock( userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime() );
+        SFEClockResponseDTO response = new SFEClockResponseDTO();
+        response.setSfeClockList( sfeClockList );
+        return response;
+    }
 
     public BaseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
         BaseDTO response = new BaseDTO();

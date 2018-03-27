@@ -16,6 +16,10 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private WorkOrderOperationsResponseDTO currentWoOperationStep;
     private WorkOrderOperationsResponseDTO nextWoOperationStep;
     private UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep;
+
+    public WoOperationStepCompletionQtyUpdateRequestDTO() {
+    }
+    
     
     public WorkOrderOperationsResponseDTO getCurrentWoOperationStep() {
         return currentWoOperationStep;

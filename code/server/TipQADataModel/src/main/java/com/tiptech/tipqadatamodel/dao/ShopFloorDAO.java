@@ -52,7 +52,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         String busUnit = businessUnitList.get( 0 );
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
-
+        
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );

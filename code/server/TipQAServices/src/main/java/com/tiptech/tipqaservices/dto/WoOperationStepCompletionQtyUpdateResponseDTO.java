@@ -14,6 +14,11 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class WoOperationStepCompletionQtyUpdateResponseDTO extends BaseDTO{
     private boolean isWorkOrderComplete;
 
+    public WoOperationStepCompletionQtyUpdateResponseDTO() {
+    }
+    
+    
+
     public boolean isIsWorkOrderComplete() {
         return isWorkOrderComplete;
     }

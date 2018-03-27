@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
@@ -30,6 +32,7 @@ import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -113,18 +116,18 @@ public class ShopFloorController {
     }
     
 	
-//    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
-//    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
-//        SFEClockResponseDTO response = null;
-//        try {
-//            response = shopFloorService.getViewTime(req);
-//        } catch (Exception e) {
-//            response = new SFEClockResponseDTO();
-//            logger.error( e.getMessage(), e );
-//            response.setMessage( "Service failed due to unexpected exception." );
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
+    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+        SFEClockResponseDTO response = null;
+        try {
+            response = shopFloorService.getViewTime(req);
+        } catch (Exception e) {
+            response = new SFEClockResponseDTO();
+            logger.error( e.getMessage(), e );
+            response.setMessage( "Service failed due to unexpected exception." );
+        }
+        return response;
+    }
     
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
@@ -266,14 +269,14 @@ public class ShopFloorController {
     }
     
     @RequestMapping( value = "sf/woOperationStepCompletionQtyUpdate", method = RequestMethod.PUT )
-    public BaseDTO updateWoOperationStepBasedOnCompletionQty ( @RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req ) {
-        BaseDTO response = new BaseDTO();
+    public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty ( @RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req ) {
+        WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         try {
             response = shopFloorService.updateWoOperationStepBasedOnCompletionQty( req );
         } catch ( Exception e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
-            response = new BaseDTO();
+            response = new WoOperationStepCompletionQtyUpdateResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;

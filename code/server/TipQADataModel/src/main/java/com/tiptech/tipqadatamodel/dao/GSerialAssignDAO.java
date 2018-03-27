@@ -172,8 +172,6 @@ public class GSerialAssignDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("workOrder", workOrder);
-        query.setParameter("businessUnit", businessUnit);
         query.setParameter("operation", operation);
         query.setParameter("stepOrder", stepOrder);
         query.setParameter("subStepOrder", subStepOrder);

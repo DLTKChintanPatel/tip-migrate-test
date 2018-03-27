@@ -5,10 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+//import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+//import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+//import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+//import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -38,13 +38,13 @@ public class WorkOrderOperationsResponseDTO {
     private String stepOrderDesc;
     private String RStatus;
     private String whoModifiedStep;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModifiedStep;
     private String hostMrpType;
     private String hostOrganization;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+//    @JsonSerialize(using=JsonDateSerializer.class)
+//    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date hostLastImportDate;
     private long hostItemid;
     private long stepOrderSub;
@@ -69,6 +69,10 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal closedNcCount;
     private BigDecimal openFailchainNcCount;
 
+    public WorkOrderOperationsResponseDTO() {
+        
+    }
+    
     public WorkOrderOperationsResponseDTO(Object[] element) {
         this.workOrder = (String) element[0];
         this.stepSn = (element[1] != null) ? ((BigDecimal)element[1]).longValue() : 0;
