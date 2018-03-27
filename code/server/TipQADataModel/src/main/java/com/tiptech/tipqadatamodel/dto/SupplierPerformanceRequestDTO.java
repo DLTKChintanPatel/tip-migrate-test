@@ -234,7 +234,9 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getAgentType() == null) {
+// rjw 3/27/18 - AgentType is only valid for Crons, not when it's executed interactive via Process Monthly Results        
+//        if (this.getBusinessUnit() == null || this.getAgentType() == null) {
+        if (this.getBusinessUnit() == null) {
             String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nAgent Type : " + getAgentType();
             throw new IllegalArgumentException(message);
