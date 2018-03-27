@@ -928,7 +928,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (!result || result.length == 0) {
                 self.partIsOnHold = false;
             } else {
-                for (i=0; i < result.length; i++) {
+                for (let i=0; i < result.length; i++) {
                     if (result[i] == self.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION) {
                         self.canInitiateOp = false;
                         showedWarning = true;
