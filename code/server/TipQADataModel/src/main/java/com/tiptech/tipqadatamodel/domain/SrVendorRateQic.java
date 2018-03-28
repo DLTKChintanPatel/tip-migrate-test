@@ -99,7 +99,10 @@ public class SrVendorRateQic implements java.io.Serializable {
     }
     
     public BigDecimal getQicScore() {
-        //return BigDecimal.valueOf((qicRank * qicWeight) / 100L);
-        return BigDecimal.valueOf((100L * qicWeight) / qicRank);
+        // Formula per: 
+        //   U:\RoadToWeb\Supplier Management\Requirements\Issue 32140 Supplier Management Qualitiative Measure Example.xlsx		
+        return BigDecimal.valueOf(qicWeight)
+                .divide(BigDecimal.valueOf(100), 2, BigDecimal.ROUND_HALF_UP)
+                .multiply(BigDecimal.valueOf(qicRank));
     }
 }

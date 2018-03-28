@@ -44,13 +44,13 @@ public class SupplierPerformanceQicService {
         return resultList;
     }
     
-    private void calculateQicResult(List<SrVendorRateQic> qicRateList, SpQualitative qualitativeRating) {
-
-        //Total Score = Average of calculated qicScore in List<SrVendorRateQic>
+    public void calculateQicResult(List<SrVendorRateQic> qicRateList, SpQualitative qualitativeRating) {
+        // 3/27/18 - Total score is SUM of qicScore:
+        //   U:\RoadToWeb\Supplier Management\Requirements\Issue 32140 Supplier Management Qualitiative Measure Example.xlsx
         BigDecimal totalScore = qicRateList.stream()
                 .map(SrVendorRateQic::getQicScore)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        qualitativeRating.setTotalScore(totalScore.divide(BigDecimal.valueOf(qicRateList.size()), 2, BigDecimal.ROUND_HALF_UP));        
+        qualitativeRating.setTotalScore(totalScore);
     }
     
     private List<SrVendorRateQic> calculateQicSupplierRating(SpSupplierSearch spSupplierSearch, 
