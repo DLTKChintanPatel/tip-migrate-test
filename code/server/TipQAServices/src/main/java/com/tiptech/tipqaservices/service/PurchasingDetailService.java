@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
@@ -29,6 +31,8 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -63,13 +67,30 @@ public class PurchasingDetailService {
     @Autowired
     private MemoService memoService;
     
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> response;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        HashSet<String> buList = new HashSet<>();
+        List<String> businessUList = new ArrayList<>();
         
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());   
+        buList.addAll(businessUnits);
+        
+        if(!request.isInternalUser()){
+            List<MasterBUDTO> buTempList = businessUnitDAO.getBU(request.getLoginId());
+            for (MasterBUDTO buTemp : buTempList) {
+                buList.add(buTemp.getBusinessUnit());
+                for(int i=0; i< buTemp.getChildBU().size(); i++){
+                    buList.add(buTemp.getChildBU().get(i).getChildBU());
+                }
+            }   
+        }
+        businessUList.addAll(buList);
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
 
-        response = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary);
+        response = purchasingDetailDao.getPuchasingDetailList(request, allowProprietary, businessUList);
 
         return response;
     }
@@ -214,7 +235,7 @@ public class PurchasingDetailService {
         
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
         
-        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary); 
+        purchasingDetailList = purchasingDetailDao.getPuchasingDetailList(request.getQueryBuilderRequest(), allowProprietary, businessUnits); 
         
         response.setPurchasingDetailList(purchasingDetailList);
         
