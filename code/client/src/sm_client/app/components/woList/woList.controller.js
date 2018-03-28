@@ -26,9 +26,9 @@ class WoListController extends ComponentController {
 
         var self = this;
 
-        // if (!this.vari){
-        //     this.initLanguage($timeout);
-        // }
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }
        
         $scope.$on('LANGUAGE_READY',function(event,arg){
             self.vari = self.dataService.returnLanguage();
