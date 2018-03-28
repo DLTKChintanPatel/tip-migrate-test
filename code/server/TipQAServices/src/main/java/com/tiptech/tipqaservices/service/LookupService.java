@@ -8,21 +8,37 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
+import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
@@ -32,6 +48,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
@@ -78,6 +98,21 @@ public class LookupService {
     
     @Autowired
     private PoLineItemDAO poLineItemDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
+    
+    @Autowired
+    private ProductGroupDAO productGroupDAO;
+    
+    @Autowired
+    private GRouteCodeDAO routeCodeDAO;
+    
+    @Autowired
+    private WorkCenterDAO workCenter;
+    
+    @Autowired 
+    private GSerialAssignDAO serialAssignDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -246,6 +281,54 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<RiPoLineItemDTO> poLineItem = poLineItemDAO.getPoNumberPerModule(businessUnits, req);
         response.setPoLineItemList(poLineItem);
+        return response;
+    }
+    
+    public FindFormLoginIdResponseDTO getLoginIdList(FindFormLoginIdRequestDTO req){
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
+        response.setLoginIdList(loginIdList);
+        return response;
+    }
+    
+    public FindFormProductGroupResponseDTO getProductGroupList(FindFormProductGroupRequestDTO req){
+        FindFormProductGroupResponseDTO response = new FindFormProductGroupResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<ChProductGroup> productGroupList = productGroupDAO.getProductGroupList(req.getProductGroup(), req.getDescription(), businessUnits);
+        response.setProductGroup(productGroupList);
+        return response;
+    } 
+    
+    public FindFormProductSubGroupResponseDTO getProductSubGroupList(FindFormProductGroupRequestDTO req){
+        FindFormProductSubGroupResponseDTO response = new FindFormProductSubGroupResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<ChProductSubgroup> productSubGroupList = productGroupDAO.getProductSubGroupList(req.getProductGroup(), req.getDescription(), businessUnits);
+        response.setProductSubGroup(productSubGroupList);
+        return response;
+    }
+    
+    public FindFormRouteCodeResponseDTO getRouteCodeList(FindFormRouteCodeRequestDTO req){
+        FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeFindForm(req, businessUnits);
+        response.setRouteCodeList(routeCodeList);
+        return response;
+    }
+    
+    public FindFormWorkCenterResponseDTO getWorkCenterList(FindFormWorkCenterRequestDTO req){
+        FindFormWorkCenterResponseDTO response = new FindFormWorkCenterResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GWorkCenter> workCenterList = workCenter.getWorkCenterList(req, businessUnits);
+        response.setWorkCenterList(workCenterList);
+        return response;
+    }
+    
+    public FindFormSerialAssignResponseDTO getSerialAssignList(FindFormSerialAssignRequestDTO req){
+        FindFormSerialAssignResponseDTO response = new FindFormSerialAssignResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
+        response.setSerialAssignList(serialAssignList);
         return response;
     }
     

@@ -16,6 +16,15 @@ public class FindFormProjectListRequestDTO extends BaseRequestDTO {
     private String contract;
     private String priorityRating;
     private String appliesToFracas;
+    private String contractType;
+
+    public String getContractType() {
+        return contractType;
+    }
+
+    public void setContractType(String contractType) {
+        this.contractType = contractType;
+    }
 
     public String getProject() {
         return project;

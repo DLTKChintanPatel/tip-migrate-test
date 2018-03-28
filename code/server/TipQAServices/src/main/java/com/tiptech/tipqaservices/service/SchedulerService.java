@@ -24,6 +24,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -146,16 +147,17 @@ public class SchedulerService {
             GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
 
             try {
-                String query = formatValueQuery(q);
-                LOGGER.debug("Value Query formed :: \n" + query);
-                Long value = gDashboardConfigWebDAO.getAggregateValue(query);
+                if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumns().size() > 0 && q.getConditions().size() > 0) {
+                    String query = formatValueQuery(q);
+                    LOGGER.debug("Value Query formed :: \n" + query);
+                    Long value = gDashboardConfigWebDAO.getAggregateValue(query);
 
-                query = formatQuery(q);
-                LOGGER.debug("Query formed :: \n" + query);
-                 List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
+                    query = formatQuery(q);
+                    LOGGER.debug("Query formed :: \n" + query);
+                     List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
 
-                gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), q.getAggregate(), q.getColumnList(), response, value);
-//                request.setLastRunTime(utilDAO.getDBCurrentDate());
+                    gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), q.getAggregate(), q.getColumnList(), response, value);
+                }
             } catch (Exception e) {
                 LOGGER.warn("Exception parsing and executing query", e);
             }
@@ -262,42 +264,42 @@ public class SchedulerService {
     }
 
     public long calculateDelay(GDashboardConfigWeb request) {
-    long delay = 0;
-
-        switch (request.getScheduleType()) {
-            case "hourly":
-                delay = 60 * 60;
-                break;
-            case "daily":
-                delay = 24 * 60 * 60;
-                break;
-            case "weekly":
-                delay = 7 * 24 * 60 * 60;
-                break;
-            case "monthly":
-                delay = 30 * 24 * 60 * 60;
-                break;
-            case "custom":
-            default:
-                switch (request.getScheduleInterval()) {
-                    case "hours":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 60 * 60;
-                        break;
-                    case "days":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 24 * 60 * 60;
-                        break;
-                    case "weeks":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 7 * 24 * 60 * 60;
-                        break;
-                    case "months":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 30 * 24 * 60 * 60;
-                        break;
-                    default:
-                        break;
-                }
-                break;
+        long delay = 0;
+        if (!isNull(request.getScheduleType())) {
+            switch (request.getScheduleType()) {
+                case "hourly":
+                    delay = 60 * 60;
+                    break;
+                case "daily":
+                    delay = 24 * 60 * 60;
+                    break;
+                case "weekly":
+                    delay = 7 * 24 * 60 * 60;
+                    break;
+                case "monthly":
+                    delay = 30 * 24 * 60 * 60;
+                    break;
+                case "custom":
+                default:
+                    switch (request.getScheduleInterval()) {
+                        case "hours":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 60 * 60;
+                            break;
+                        case "days":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 24 * 60 * 60;
+                            break;
+                        case "weeks":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 7 * 24 * 60 * 60;
+                            break;
+                        case "months":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 30 * 24 * 60 * 60;
+                            break;
+                        default:
+                            break;
+                    }
+                    break;
+            }
         }
-
         return delay;
     }
 }
