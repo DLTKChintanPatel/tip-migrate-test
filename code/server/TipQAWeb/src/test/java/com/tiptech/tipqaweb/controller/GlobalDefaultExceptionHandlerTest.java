@@ -12,7 +12,7 @@ import org.springframework.web.servlet.ModelAndView;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class GlobalDefaultExceptionHandlerTest {
     
     public GlobalDefaultExceptionHandlerTest() {
@@ -29,18 +29,10 @@ public class GlobalDefaultExceptionHandlerTest {
     /**
      * Test of defaultErrorHandler method, of class GlobalDefaultExceptionHandler.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDefaultErrorHandler() throws Exception {
-        System.out.println("defaultErrorHandler");
-        HttpServletRequest req = null;
-        Exception e = null;
-        GlobalDefaultExceptionHandler instance = new GlobalDefaultExceptionHandler();
-        ModelAndView expResult = null;
-        ModelAndView result = instance.defaultErrorHandler(req, e);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        
     }
     
 }

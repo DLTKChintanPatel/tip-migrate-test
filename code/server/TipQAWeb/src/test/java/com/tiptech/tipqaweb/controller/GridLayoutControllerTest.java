@@ -20,7 +20,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class GridLayoutControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -35,6 +36,7 @@ public class GridLayoutControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public GridLayoutControllerTest() {
     }
@@ -64,9 +66,9 @@ public class GridLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetGridLayout + emptyRequest + testPassed);
+            System.out.println(testGetGridLayout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetGridLayout + emptyRequest + testFailed + e);
+            fail(testGetGridLayout + nullRequest + testFailed + e);
         }
     }
 
@@ -98,7 +100,7 @@ public class GridLayoutControllerTest {
      */
     //@Ignore
     @Test
-    public void testSetGridLayout_NullRequest() {
+    public void testSetGridLayout() {
         try {
             //Arrange
             GridLayoutDTO layout = null;
@@ -110,9 +112,9 @@ public class GridLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSetGridLayout + emptyRequest + testPassed);
+            System.out.println(testSetGridLayout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSetGridLayout + emptyRequest + testFailed + e);
+            fail(testSetGridLayout + nullRequest + testFailed + e);
         }
     }
 
@@ -144,7 +146,7 @@ public class GridLayoutControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetGridConfigList_NullRequest() {
+    public void testGetGridConfigList() {
         try {
             //Arrange
             GetGridLayoutRequestDTO req = null;
@@ -156,9 +158,9 @@ public class GridLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetGridConfigList + emptyRequest + testPassed);
+            System.out.println(testGetGridConfigList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetGridConfigList + emptyRequest + testFailed + e);
+            fail(testGetGridConfigList + nullRequest + testFailed + e);
         }
     }
 
@@ -190,7 +192,7 @@ public class GridLayoutControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteGridConfig_NullRequest() {
+    public void testDeleteGridConfig() {
         try {
             //Arrange
             GridConfigDeleteRequestDTO req = null;
@@ -202,9 +204,9 @@ public class GridLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteGridConfig + emptyRequest + testPassed);
+            System.out.println(testDeleteGridConfig + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteGridConfig + emptyRequest + testFailed + e);
+            fail(testDeleteGridConfig + nullRequest + testFailed + e);
         }
     }
 
@@ -236,7 +238,7 @@ public class GridLayoutControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateGridLayout_NullRequest() {
+    public void testUpdateGridLayout() {
         try {
             //Arrange
             GridConfigDTO request = null;
@@ -248,9 +250,9 @@ public class GridLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateGridLayout + emptyRequest + testPassed);
+            System.out.println(testUpdateGridLayout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateGridLayout + emptyRequest + testFailed + e);
+            fail(testUpdateGridLayout + nullRequest + testFailed + e);
         }
     }
 

@@ -133,8 +133,9 @@ public class NonconformanceClosureController {
                 response = nonconformanceClosureService.nonconformanceCheckTaskIsComplete(params);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            //e.printStackTrace();
             logger.error(e.getMessage(), e);
+            response = false;
         }
         return response;
     }

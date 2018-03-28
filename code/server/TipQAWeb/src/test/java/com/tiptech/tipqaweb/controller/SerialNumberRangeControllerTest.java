@@ -17,7 +17,7 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class SerialNumberRangeControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
@@ -50,7 +50,7 @@ public class SerialNumberRangeControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSerialNumberRange_NullRequest() {
+    public void testGetSerialNumberRange() {
         try {
             //Arrange
             SerialNumberRangeRequestDTO req = null;
@@ -62,9 +62,9 @@ public class SerialNumberRangeControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSerialNumberRange + emptyRequest + testPassed);
+            System.out.println(testGetSerialNumberRange + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSerialNumberRange + emptyRequest + testFailed + e);
+            fail(testGetSerialNumberRange + nullRequest + testFailed + e);
         }
     }
 

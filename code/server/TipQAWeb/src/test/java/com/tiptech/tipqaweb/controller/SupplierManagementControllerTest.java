@@ -76,7 +76,7 @@ public class SupplierManagementControllerTest {
      */
     //Ignore
     @Test
-    public void testGetPurchasingDetailList_NullRequest() {
+    public void testGetPurchasingDetailList() {
         try {
             //Arrange
             PurchasingDetailListRequestDTO req = null;
@@ -88,9 +88,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPurchasingDetailList + emptyRequest + testPassed);
+            System.out.println(testGetPurchasingDetailList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPurchasingDetailList + emptyRequest + testFailed + e);
+            fail(testGetPurchasingDetailList + nullRequest + testFailed + e);
         }
     }
 
@@ -124,7 +124,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPurchasingDetail_NullRequest() {
+    public void testGetPurchasingDetail() {
         try {
             //Arrange
             PurchasingDetailRequestDTO req = null;
@@ -136,9 +136,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPurchasingDetail + emptyRequest + testPassed);
+            System.out.println(testGetPurchasingDetail + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPurchasingDetail + emptyRequest + testFailed + e);
+            fail(testGetPurchasingDetail + nullRequest + testFailed + e);
         }
     }
 
@@ -172,7 +172,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPurchasingDetailClause_NullRequest() {
+    public void testGetPurchasingDetailClause() {
         try {
             //Arrange
             PurchasingDetailClauseListRequestDTO req = null;
@@ -184,9 +184,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPurchasingDetailClause + emptyRequest + testPassed);
+            System.out.println(testGetPurchasingDetailClause + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPurchasingDetailClause + emptyRequest + testFailed + e);
+            fail(testGetPurchasingDetailClause + nullRequest + testFailed + e);
         }
     }
 
@@ -220,7 +220,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreatePurchasingDetailClause_NullRequest() {
+    public void testCreatePurchasingDetailClause() {
         try {
             //Arrange
             PurchasingDetailClauseCreateRequestDTO req = null;
@@ -232,9 +232,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreatePurchasingDetailClause + emptyRequest + testPassed);
+            System.out.println(testCreatePurchasingDetailClause + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreatePurchasingDetailClause + emptyRequest + testFailed + e);
+            fail(testCreatePurchasingDetailClause + nullRequest + testFailed + e);
         }
     }
 
@@ -268,7 +268,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeletePurchasingDetailClause_NullRequest() {
+    public void testDeletePurchasingDetailClause() {
         try {
             //Arrange
             PurchasingDetailClauseDeleteRequestDTO req = null;
@@ -280,9 +280,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeletePurchasingDetailClause + emptyRequest + testPassed);
+            System.out.println(testDeletePurchasingDetailClause + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeletePurchasingDetailClause + emptyRequest + testFailed + e);
+            fail(testDeletePurchasingDetailClause + nullRequest + testFailed + e);
         }
     }
 
@@ -315,7 +315,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierData_NullRequest() {
+    public void testGetSupplierData() {
         try {
             //Arrange
             BidCalculatorRequestDTO req = null;
@@ -327,9 +327,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierData + emptyRequest + testPassed);
+            System.out.println(testGetSupplierData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierData + emptyRequest + testFailed + e);
+            fail(testGetSupplierData + nullRequest + testFailed + e);
         }
     }
 
@@ -361,7 +361,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPartInfo_NullRequest() {
+    public void testGetPartInfo() {
         try {
             //Arrange
             GItemMasterPartInfoRequestDTO req = null;
@@ -373,9 +373,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPartInfo + emptyRequest + testPassed);
+            System.out.println(testGetPartInfo + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPartInfo + emptyRequest + testFailed + e);
+            fail(testGetPartInfo + nullRequest + testFailed + e);
         }
     }
 
@@ -408,7 +408,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testPurchasingDetailUpdate_NullRequest() {
+    public void testPurchasingDetailUpdate() {
         try {
             //Arrange
             PurchasingDetailUpdateRequestDTO req = null;
@@ -420,9 +420,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testPurchasingDetailUpdate + emptyRequest + testPassed);
+            System.out.println(testPurchasingDetailUpdate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testPurchasingDetailUpdate + emptyRequest + testFailed + e);
+            fail(testPurchasingDetailUpdate + nullRequest + testFailed + e);
         }
     }
 
@@ -456,7 +456,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testPurchasingDetailMassUpdate_NullRequest() {
+    public void testPurchasingDetailMassUpdate() {
         try {
             //Arrange
             PurchasingDetailMassUpdateRequestDTO req = null;
@@ -468,9 +468,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testPurchasingDetailMassUpdate + emptyRequest + testPassed);
+            System.out.println(testPurchasingDetailMassUpdate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testPurchasingDetailMassUpdate + emptyRequest + testFailed + e);
+            fail(testPurchasingDetailMassUpdate + nullRequest + testFailed + e);
         }
     }
 
@@ -503,7 +503,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetRouteCodeList_NullRequest() {
+    public void testGetRouteCodeList() {
         try {
             //Arrange
             BaseRequestDTO req = null;
@@ -515,9 +515,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetRouteCodeList + emptyRequest + testPassed);
+            System.out.println(testGetRouteCodeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetRouteCodeList + emptyRequest + testFailed + e);
+            fail(testGetRouteCodeList + nullRequest + testFailed + e);
         }
     }
 
@@ -551,7 +551,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetRatingHistoryList_NullRequest() {
+    public void testGetRatingHistoryList() {
         try {
             //Arrange
             BaseRequestDTO req = null;
@@ -563,9 +563,9 @@ public class SupplierManagementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetRatingHistoryList + emptyRequest + testPassed);
+            System.out.println(testGetRatingHistoryList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetRatingHistoryList + emptyRequest + testFailed + e);
+            fail(testGetRatingHistoryList + nullRequest + testFailed + e);
         }
     }
 
@@ -599,7 +599,7 @@ public class SupplierManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadReport_EmptyRequest() {
+    public void testDownloadReport() {
         try {
             //Arrange
             SupplierManagementController instance = new SupplierManagementController();
@@ -611,9 +611,9 @@ public class SupplierManagementControllerTest {
             //Assert
             assertNotNull(result);
             //assertTrue(resultValue.contains(expValue));
-            System.out.println(testDownloadReport + emptyRequest + testPassed);
+            System.out.println(testDownloadReport + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDownloadReport + emptyRequest + testFailed + e);
+            fail(testDownloadReport + nullRequest + testFailed + e);
         }
     }
 

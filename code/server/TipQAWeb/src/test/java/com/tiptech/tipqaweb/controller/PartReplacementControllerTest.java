@@ -54,7 +54,7 @@ public class PartReplacementControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateSnPrameter_NullRequest() throws Exception {
+    public void testValidateSnPrameter() throws Exception {
         try {
             //Arrange
             PartReplacementSnParameterRequestDTO requestDTO = null;
@@ -66,9 +66,9 @@ public class PartReplacementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateSnPrameter + emptyRequest + testPassed);
+            System.out.println(testValidateSnPrameter + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateSnPrameter + emptyRequest + testFailed + e);
+            fail(testValidateSnPrameter + nullRequest + testFailed + e);
         }
     }
 
@@ -100,7 +100,7 @@ public class PartReplacementControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateUlSn_NullRequest() throws Exception {
+    public void testValidateUlSn() throws Exception {
         try {
             //Arrange
             PartReplacementPartNumberRequestDTO requestDTO = null;
@@ -112,9 +112,9 @@ public class PartReplacementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateUlSn + emptyRequest + testPassed);
+            System.out.println(testValidateUlSn + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateUlSn + emptyRequest + testFailed + e);
+            fail(testValidateUlSn + nullRequest + testFailed + e);
         }
     }
 
@@ -146,7 +146,7 @@ public class PartReplacementControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateLlSn_NullRequest() throws Exception {
+    public void testValidateLlSn() throws Exception {
         try {
             //Arrange
             PartReplacementPartNumberRequestDTO requestDTO = null;
@@ -158,9 +158,9 @@ public class PartReplacementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateLlSn + emptyRequest + testPassed);
+            System.out.println(testValidateLlSn + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateLlSn + emptyRequest + testFailed + e);
+            fail(testValidateLlSn + nullRequest + testFailed + e);
         }
     }
 
@@ -192,7 +192,7 @@ public class PartReplacementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetRecord_NullRequest() throws Exception {
+    public void testGetRecord() throws Exception {
         try {
             //Arrange
             PartChangeRequestDTO requestDTO = null;
@@ -204,9 +204,9 @@ public class PartReplacementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetRecord + emptyRequest + testPassed);
+            System.out.println(testGetRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetRecord + emptyRequest + testFailed + e);
+            fail(testGetRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -238,7 +238,7 @@ public class PartReplacementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateRecord_NullRequest() throws Exception {
+    public void testUpdateRecord() throws Exception {
         try {
             //Arrange
             UpdatePartChangeRequestDTO requestDTO = null;
@@ -250,9 +250,9 @@ public class PartReplacementControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateRecord + emptyRequest + testPassed);
+            System.out.println(testUpdateRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateRecord + emptyRequest + testFailed + e);
+            fail(testUpdateRecord + nullRequest + testFailed + e);
         }
     }
 

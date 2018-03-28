@@ -17,7 +17,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class LanguageControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -32,6 +33,7 @@ public class LanguageControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public LanguageControllerTest() {
     }
@@ -70,7 +72,7 @@ public class LanguageControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateLanguage_NullRequest() {
+    public void testUpdateLanguage() {
         try {
             //Arrange
             UpdateLanguagePreferanceRequestDTO req = null;
@@ -82,9 +84,9 @@ public class LanguageControllerTest {
 
             //Assert
             assertNotNull(result);
-            System.out.println(testUpdateLanguage + emptyRequest + testPassed);
+            System.out.println(testUpdateLanguage + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateLanguage + emptyRequest + testFailed + e);
+            fail(testUpdateLanguage + nullRequest + testFailed + e);
         }
     }
 
@@ -115,7 +117,7 @@ public class LanguageControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLanguagePreferance_NullRequest() {
+    public void testGetLanguagePreferance() {
         try {
             //Arrange
             GetLanguagePreferanceRequestDTO req = null;
@@ -127,9 +129,9 @@ public class LanguageControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLanguagePreferance + emptyRequest + testPassed);
+            System.out.println(testGetLanguagePreferance + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLanguagePreferance + emptyRequest + testFailed + e);
+            fail(testGetLanguagePreferance + nullRequest + testFailed + e);
         }
     }
 
@@ -161,7 +163,7 @@ public class LanguageControllerTest {
      */
     //@Ignore
     @Test
-    public void testSetAvailableLanguages_NullRequest() {
+    public void testSetAvailableLanguages() {
         try {
             //Arrange
             UpdateLanguagePreferanceRequestDTO req = null;
@@ -173,9 +175,9 @@ public class LanguageControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSetAvailableLanguages + emptyRequest + testPassed);
+            System.out.println(testSetAvailableLanguages + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSetAvailableLanguages + emptyRequest + testFailed + e);
+            fail(testSetAvailableLanguages + nullRequest + testFailed + e);
         }
     }
 

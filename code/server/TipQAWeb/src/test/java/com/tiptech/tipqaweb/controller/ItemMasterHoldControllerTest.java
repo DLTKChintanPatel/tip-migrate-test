@@ -15,6 +15,7 @@ import org.junit.Ignore;
 //@Ignore
 public class ItemMasterHoldControllerTest {
     
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -25,6 +26,9 @@ public class ItemMasterHoldControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
+    
+    
     
     public ItemMasterHoldControllerTest() {
     }
@@ -40,9 +44,9 @@ public class ItemMasterHoldControllerTest {
     /**
      * Test of getItemMasterOnHold method, of class ItemMasterHoldController.
      */
-    @Ignore
+    //@Ignore
     @Test
-    public void testGetItemMasterOnHold_NullRequest() {
+    public void testGetItemMasterOnHold() {
         try {
             //Arrange
             ItemMasterHoldRequestDTO req = null;

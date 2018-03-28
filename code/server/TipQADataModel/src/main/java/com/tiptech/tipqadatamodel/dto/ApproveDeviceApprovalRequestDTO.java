@@ -6,11 +6,12 @@
 package com.tiptech.tipqadatamodel.dto;
 
 public class ApproveDeviceApprovalRequestDTO extends BaseDTO {
+
     private String loginId;
     private String businessUnit;
     private String masterBusinessUnit;
     private String orderNum;
-    private String partNumber;    
+    private String partNumber;
     private String serialNumber;
     private String dateCode;
     private String heatCode;
@@ -104,6 +105,18 @@ public class ApproveDeviceApprovalRequestDTO extends BaseDTO {
 
     public void setApproved(Boolean approved) {
         this.approved = approved;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Approve Device Approval request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 
 }

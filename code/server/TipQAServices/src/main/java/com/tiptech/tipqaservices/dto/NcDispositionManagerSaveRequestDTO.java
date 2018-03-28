@@ -2,8 +2,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class NcDispositionManagerSaveRequestDTO extends BaseDTO{
-    
+public class NcDispositionManagerSaveRequestDTO extends BaseDTO {
+
     private Long ncsn;
     private String ncLetter;
     private Long lineNumber;
@@ -256,5 +256,16 @@ public class NcDispositionManagerSaveRequestDTO extends BaseDTO{
     public void setIsActionTakenTextRevised(String isActionTakenTextRevised) {
         this.isActionTakenTextRevised = isActionTakenTextRevised;
     }
-        
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

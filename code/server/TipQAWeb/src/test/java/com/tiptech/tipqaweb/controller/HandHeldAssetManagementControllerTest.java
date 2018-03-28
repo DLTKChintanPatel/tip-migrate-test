@@ -29,6 +29,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
 //@Ignore
 public class HandHeldAssetManagementControllerTest {
     
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -48,6 +49,8 @@ public class HandHeldAssetManagementControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
+    
     
     public HandHeldAssetManagementControllerTest() {
     }
@@ -66,7 +69,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateLocations_NullRequest() {
+    public void testUpdateLocations() {
         try {
             //Arrange
             HandHeldUpdateLocationAndCheckOutRequestDTO req = null;
@@ -116,7 +119,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testCheckOutTools_NullRequest() {
+    public void testCheckOutTools() {
         try {
             //Arrange
             HandHeldUpdateLocationAndCheckOutRequestDTO req = null;
@@ -166,7 +169,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetHandHeldToolUsageOperation_NullRequest() {
+    public void testGetHandHeldToolUsageOperation() {
         try {
             //Arrange
             HandHeldToolUsageGetOperationRequestDTO req = null;
@@ -216,7 +219,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateAssetsUsageWO_NullRequest() {
+    public void testUpdateAssetsUsageWO() {
         try {
             //Arrange
             HandHeldToolUsageUpdateWORequestDTO req = null;
@@ -266,7 +269,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetBusinessUnitForCheckIn_NullRequest() {
+    public void testGetBusinessUnitForCheckIn() {
         try {
             //Arrange
             HandHeldCheckInToolGetBURequestDTO req = null;
@@ -316,7 +319,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testCheckInAssets_NullRequest() {
+    public void testCheckInAssets() {
         try {
             //Arrange
             AssetSaveRequestListDTO req = null;
@@ -366,7 +369,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetHandHeldToolUsageOperationAndIpSn_NullRequest() {
+    public void testGetHandHeldToolUsageOperationAndIpSn() {
         try {
             //Arrange
             HandHeldToolUsageGetOperationRequestDTO req = null;
@@ -416,7 +419,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateAssetsUsageIP_NullRequest() {
+    public void testUpdateAssetsUsageIP() {
         try {
             //Arrange
             HandHeldToolUsageUpdateIPRequestDTO req = null;
@@ -466,7 +469,7 @@ public class HandHeldAssetManagementControllerTest {
      */
     //@Ignore
     @Test
-    public void testLogOut_NullRequest() {
+    public void testLogOut() {
         try {
             //Arrange
             HandHeldLogOutRequestDTO req = null;
