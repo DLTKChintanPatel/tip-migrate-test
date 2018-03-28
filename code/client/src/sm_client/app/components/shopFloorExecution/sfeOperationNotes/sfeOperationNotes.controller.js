@@ -62,8 +62,8 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
     getOperationNotesData(){
 
          let request = {
-            stepSn: this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-            businessUnit: this.userData.businessUnit
+            "stepSn": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            "businessUnit": this.userData.businessUnit
         }
 
         this.operationNotesService.getOperationNotes(request)

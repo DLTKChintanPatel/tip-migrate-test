@@ -181,10 +181,10 @@
         </div>
         <div class="col-md-2 col-sm-3">
             <i class="tasks"></i>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
