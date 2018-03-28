@@ -639,11 +639,11 @@ class ShopFloorExecutionController extends ComponentController {
         let self = thisScope;
         if(selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev){
             let params ={
-                workOrder: selectedWorkOrderData.workOrder,
-                routeRev: selectedWorkOrderData.routeRev,
-                businessUnit: this.userData.businessUnit,
+                "workOrder": selectedWorkOrderData.workOrder,
+                "routeRev": selectedWorkOrderData.routeRev,
+                "businessUnit": this.userData.businessUnit,
             }
-            self.dataService.getOperationsList(params).then(data =>{
+            self.opListResPromise = self.dataService.getOperationsList(params).then(data =>{
                 $log.info("loadWoOperationsList: " + data.data.workOrderOperationsList.length);
                 self.domain.originalOperationGridData = [];
                 if (data.data.message){
