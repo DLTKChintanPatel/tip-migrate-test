@@ -1939,6 +1939,9 @@ class DataService {
     /**Part Certification---End */
 
     getPurchasingDetailList(params){
+        const userData = this.getUser().getUserData();
+        let internalUser = (userData.restrictSupplier == null ? true : false);
+        params.internalUser = internalUser;
         return this.doPut('SupplierManagement/getPurchasingDetailList', params);
     }
 
