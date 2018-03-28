@@ -627,6 +627,7 @@ class CaIdentificationController extends CorrectiveActionController {
         } 
         this.loadUILayout();
         if(this.userData.restrictSupplier) {
+            this.caRecord.businessUnit=this.userData.businessUnit;
             this.getDefaultContacts();
         }
     }
