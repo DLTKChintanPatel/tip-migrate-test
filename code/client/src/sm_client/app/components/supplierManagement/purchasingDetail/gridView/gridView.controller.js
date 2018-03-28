@@ -200,6 +200,7 @@ class GridViewController extends PurchasingDetailController{
                     "masterBusinessUnit": this.userData.masterBusinessUnit,
                     "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
                     "newRouteCode": this.routeCode,
+                    "newPlanningStatus" : this.planningStatus,
                     "newInspRequired": inspectionRequiredString,
                     "loginId": this.userData.loginId,
                     "queryBuilderRequest": queryBuilderParams
