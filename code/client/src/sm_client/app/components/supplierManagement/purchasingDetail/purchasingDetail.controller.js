@@ -163,6 +163,7 @@ class PurchasingDetailController extends SupplierManagementController{
         if   ( self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
                self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
+               self.pdService.currentPOLine.planningStatus !== self.pdService.newPlanningStatus ||
                self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.activeStatusToggle) {
             var params = this.pdService.getParamBase();
             $log.info("loginId: " + params.loginId);
@@ -174,6 +175,7 @@ class PurchasingDetailController extends SupplierManagementController{
                 "releaseNumber": self.pdService.currentPOLine.releaseNumber,
                 "businessUnit": self.pdService.currentPOLine.businessUnit,
                 "routeCode": self.pdService.currentPOLine.routeCode,
+                "planningStatus":self.pdService.currentPOLine.planningStatus,
                 "inspRequired": self.pdService.currentPOLine.inspRequired,
                 "poLineStatus": self.pdService.currentPOLine.poLineStatus,
                 "hostOrganization": self.pdService.currentPOLine.hostOrganization,
@@ -182,6 +184,7 @@ class PurchasingDetailController extends SupplierManagementController{
             params.purchasingDetailRecord = updateRecord;
             params.activateOutboundPoRouting = this.userData.businessUnitObj.activateOutboundPoRouting
             params.newRouteCode = self.pdService.newRouteCode;
+            params.newPlanningStatus = self.pdService.newPlanningStatus;
             var inspectionRequiredString = "";
             if (!(self.pdService.newInspRequired == null)) {
                 if (self.pdService.newInspRequired){
