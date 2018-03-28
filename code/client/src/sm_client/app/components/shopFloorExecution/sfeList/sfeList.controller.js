@@ -112,13 +112,14 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
+        gridConfig.paging.enabled = false;
+        gridConfig['scrolling'] = {
+            mode: 'standard'
+        };
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-        }
+        };
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
