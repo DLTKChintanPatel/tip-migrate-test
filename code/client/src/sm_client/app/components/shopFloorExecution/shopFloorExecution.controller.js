@@ -1064,6 +1064,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['export'] = {
             enabled: false
         }
+        gridConfig['height'] = 200;
         return gridConfig;
     }
 
