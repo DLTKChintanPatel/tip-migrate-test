@@ -24,6 +24,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -262,42 +263,42 @@ public class SchedulerService {
     }
 
     public long calculateDelay(GDashboardConfigWeb request) {
-    long delay = 0;
-
-        switch (request.getScheduleType()) {
-            case "hourly":
-                delay = 60 * 60;
-                break;
-            case "daily":
-                delay = 24 * 60 * 60;
-                break;
-            case "weekly":
-                delay = 7 * 24 * 60 * 60;
-                break;
-            case "monthly":
-                delay = 30 * 24 * 60 * 60;
-                break;
-            case "custom":
-            default:
-                switch (request.getScheduleInterval()) {
-                    case "hours":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 60 * 60;
-                        break;
-                    case "days":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 24 * 60 * 60;
-                        break;
-                    case "weeks":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 7 * 24 * 60 * 60;
-                        break;
-                    case "months":
-                        delay = Integer.parseInt(request.getScheduleIntervalTime()) * 30 * 24 * 60 * 60;
-                        break;
-                    default:
-                        break;
-                }
-                break;
+        long delay = 0;
+        if (!isNull(request.getScheduleType())) {
+            switch (request.getScheduleType()) {
+                case "hourly":
+                    delay = 60 * 60;
+                    break;
+                case "daily":
+                    delay = 24 * 60 * 60;
+                    break;
+                case "weekly":
+                    delay = 7 * 24 * 60 * 60;
+                    break;
+                case "monthly":
+                    delay = 30 * 24 * 60 * 60;
+                    break;
+                case "custom":
+                default:
+                    switch (request.getScheduleInterval()) {
+                        case "hours":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 60 * 60;
+                            break;
+                        case "days":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 24 * 60 * 60;
+                            break;
+                        case "weeks":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 7 * 24 * 60 * 60;
+                            break;
+                        case "months":
+                            delay = Integer.parseInt(request.getScheduleIntervalTime()) * 30 * 24 * 60 * 60;
+                            break;
+                        default:
+                            break;
+                    }
+                    break;
+            }
         }
-
         return delay;
     }
 }

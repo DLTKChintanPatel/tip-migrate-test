@@ -40,6 +40,7 @@ import java.util.Objects;
 import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,6 +72,15 @@ public class LoginController {
        
     public LoginController() {
     }
+
+    private void setSessionTimeout(UserLoginResponseDTO userLogin, HttpServletRequest request) {
+        if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserLogout().equals("T") && userLogin.getSetupObj().getInactiveUserTime() > 0) {
+            HttpSession session = request.getSession(false);
+            if (session != null) {
+                session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime());
+            }
+        }
+    }
     
     // TODO - rjw, should not be used anywhere, Portal has been removed
 //    @RequestMapping(value = "/login", method = RequestMethod.PUT)
@@ -93,6 +103,7 @@ public class LoginController {
         try {  //mob: Added HttpServletRequest to get client ipAddress
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
             UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME, context.getRealPath(""));
+            setSessionTimeout(resp, request);
             return resp;
         } catch (Throwable e) {
             System.out.println(userLoginRequestDTO.toString());
@@ -178,6 +189,7 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+                setSessionTimeout(response, request);
             }            
         } catch (Exception e) {
             e.printStackTrace();
@@ -213,6 +225,7 @@ public class LoginController {
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
+                setSessionTimeout(response, request);
             } else { 
                 String message = "An unspecified error occured while logging in.";
                 if (Objects.nonNull(response)) {
@@ -231,7 +244,7 @@ public class LoginController {
    }
     
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {        
+    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response = null;
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -257,6 +270,7 @@ public class LoginController {
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
+                setSessionTimeout(response, request);
             } else { 
                 String message = "An unspecified error occured while logging in.";
                 if (Objects.nonNull(response)) {
@@ -304,6 +318,7 @@ public class LoginController {
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+                setSessionTimeout(response, request);
             }            
         } catch (Exception e) {
             e.printStackTrace();

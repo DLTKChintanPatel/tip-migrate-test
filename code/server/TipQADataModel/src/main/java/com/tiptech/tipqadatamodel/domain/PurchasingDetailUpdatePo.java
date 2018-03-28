@@ -20,6 +20,7 @@ public class PurchasingDetailUpdatePo {
     private String poLineStatus;
     private String hostOrganization;
     private String rStatus;
+    private String planningStatus;
     private long revision;
     
 
@@ -93,6 +94,14 @@ public class PurchasingDetailUpdatePo {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+
+    public String getPlanningStatus() {
+        return planningStatus;
+    }
+
+    public void setPlanningStatus(String planningStatus) {
+        this.planningStatus = planningStatus;
     }
 
     public long getRevision() {
