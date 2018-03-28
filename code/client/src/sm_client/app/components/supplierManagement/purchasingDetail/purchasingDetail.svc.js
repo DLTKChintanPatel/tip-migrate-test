@@ -149,6 +149,7 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
+                this.scope.$broadcast('PO_RECORD_CHANGED');
                 this.currentPOLine = angular.extend(rowData, data.data);
                 
                 if (this.currentPOLine.shipments){
@@ -198,11 +199,6 @@ class PurchasingDetailService {
                             this.currentPOLine.poHeaderNotes = data.text
                         }
                     });;
-                }
-                $log.info('this.multipleSelection', this.multipleSelection);
-                
-                if (!this.multipleSelection){
-                    angular.element('#tabPOLine').trigger('click');
                 }
             }
         });

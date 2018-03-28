@@ -29,6 +29,7 @@ class QueryBuildController extends PurchasingDetailController{
     }
 
     getQueryData(){
+        this.queryBuildService.opLineIndex = 0;
         this.queryBuildService.getPurchaseData(); 
     }
 
