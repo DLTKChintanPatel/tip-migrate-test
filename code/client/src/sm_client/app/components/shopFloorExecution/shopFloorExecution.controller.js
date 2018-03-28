@@ -14,10 +14,11 @@ class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = shopfloorexecutiondomain;
+        this.myscope = $scope;
         this.Scope = $scope.vm;
 
         this.serialNumbers = null;
-        
+
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
@@ -45,9 +46,13 @@ class ShopFloorExecutionController extends ComponentController {
         this.orderQty = ""
         this.partNumber = ""
         this.partIsOnHold = false;
+        this.partHoldChecks = [this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION, this.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION];
+        this.canInitiateOp = true;
+        this.canCompleteOp = true;
         this.woIsActive = true;
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
+        this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
 
 
         let self = this;
@@ -125,25 +130,25 @@ class ShopFloorExecutionController extends ComponentController {
     disableSubMenu(thisScope) {
         $log.info("disableSubMenu");
         let self = thisScope;
-        self.disableCompletion(self);
-        self.disableShopData(self);
-        self.deactiveClockOn(self);
-        self.disableClockOn(self);
+        self.enableCompletion(self, false);
+        self.enableShopData(self, false);
+        self.activeClockOn(self, false);
+        self.enableClockOn(self, false);
     }
 
     subMenuDisableAll(thisScope) {
         $log.info("subMenuDisableAll");
         let self = thisScope;
         self.disableSubMenu(self);
-        self.disableViewTime(self);
-        self.disableSerialNumbers(self);
+        self.enableViewTime(self, false);
+        self.enableSerialNumbers(self, false);
 
         thisScope.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
     }
 
     viewTimeEnable(thisScope) {
         let self = thisScope;
-        self.enableViewTime(self);
+        self.enableViewTime(self, true);
 
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
@@ -289,6 +294,103 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mruValues = [];
                 break;
         }
+    }
+
+    opListGetGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.shopFloorExecutionService.getOpListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] = {
+            mode: 'row'
+        }
+        gridConfig['export'] = {
+            enabled: true
+        }
+        gridConfig.paging.enabled = false;
+        gridConfig['scrolling'] = {
+            mode: 'standard'
+        };
+        gridConfig['height'] = 500
+        gridConfig['bindingOptions'] = {
+            dataSource: 'vm.results',
+        };
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            let selectedRow;
+    	    if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
+                selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
+                this.changeSelectedOpRow(selectedRow);
+            }
+            let gridContainer = this.domain.opGridController;
+            var dataGrid = getGridInstance(gridContainer);
+            if (self.domain.originalOperationGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                self.domain.opMapSource.filter(filter ? filter : null);
+                self.domain.opMapSource.sort(sortOptions ? sortOptions : null);               
+
+                self.domain.opGridResults = self.domain.opMapSource.store()._array;
+                
+                if (filter || sortOptions) {
+                    self.domain.opMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.setOpCurrentGridResults(items);
+                            $log.info("opGridResults: " + self.domain.opGridResults.length);
+                        });
+                }
+                self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                $log.info("domain.opResIndex: " + self.domain.opResIndex)
+
+            }
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            // self.domain.clear();
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            let selectedRow = e.data;
+            super.setCurrentOperation(selectedRow, this.parentScope);
+            this.changeSelectedOpRow(selectedRow);
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);
+        }
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridController, self.domain.sfeOperationsListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            // if ( !self.internalUserOrAdmin ) {
+            //     let mr = {
+            //         location: "after",
+            //         widget: "dxButton",
+            //         options: {
+            //             hint: self.vari[0].REFRESH,
+            //             icon: "refresh",
+            //             onClick: function (e) {
+            //                 self.refreshData();
+            //             }
+            //         }
+            //     };
+            //     e.toolbarOptions.items.push(mr);
+            // }
+        }
+        return gridConfig;
+    }
+
+    changeSelectedOpRow(selectedRow) {
+        $log.info("changeSelectedOpRow enter");
+    	if (this.domain.originalOperationGridData) {
+            let dataGrid = getGridInstance(this.domain.opGridController);
+            dataGrid.selectRows(selectedRow, false);
+    	}
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -473,15 +575,22 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    setSelectedWorkOrderData(rowData, thisScope) {
+    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning) {
+        var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
         let result = false;
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
-        self.domain.current.recordIndex = self.domain.current.gridData.indexOf(rowData);
+        self.domain.current.recordIndex = self.domain.current.gridResults.indexOf(rowData);
         self.setHeaderInfo(rowData, self);
-        self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+
+        let promise1 = self.checkItemMasterControl(self, showItemHoldWarning);
+        promise1.then(data => {
+            self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+            deferred.resolve(data);
+        });
+        return deferred.promise;
     }
 
 	 //get SnSetup Data
@@ -530,19 +639,31 @@ class ShopFloorExecutionController extends ComponentController {
         let self = thisScope;
         if(selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev){
             let params ={
-                workOrder: selectedWorkOrderData.workOrder,
-                routeRev: selectedWorkOrderData.routeRev,
-                businessUnit: this.userData.businessUnit,
+                "workOrder": selectedWorkOrderData.workOrder,
+                "routeRev": selectedWorkOrderData.routeRev,
+                "businessUnit": this.userData.businessUnit,
             }
-            self.dataService.getOperationsList(params).then(data =>{
-                if(data.message){
-                    self.domain.originalOperationGridData = {};
-                    self.warningMessage = data.message;
+            self.opListResPromise = self.dataService.getOperationsList(params).then(data =>{
+                $log.info("loadWoOperationsList: " + data.data.workOrderOperationsList.length);
+                self.domain.originalOperationGridData = [];
+                if (data.data.message){
+                    self.warningMessage = data.data.message;
                     self.openWarningModel();
                 }
                 else{
                     self.domain.originalOperationGridData = data.data.workOrderOperationsList;
+                    self.domain.opGridResults = data.data.workOrderOperationsList;
                     self.setLowestWoOpSelected(self.domain.originalOperationGridData, self);
+                    self.domain.opMapSource = new DevExpress.data.DataSource({
+                        store: self.domain.originalOperationGridData,
+                        paginate: false
+                    });
+                    self.domain.opResIndex = self.domain.opGridResults.indexOf(self.domain.currentOperationInfo.woOperationStepRecord);
+                    $log.info("opResIndex: " + self.domain.opResIndex);
+                    if (!self.domain.opGridConfig ) {
+                        self.domain.opGridConfig = self.opListGetGridConfig();
+                    }
+                    self.scope.$broadcast('LOAD_OPERATIONS');
                 }
             })
         }
@@ -568,15 +689,92 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    setCurrentOperation(woOperation, parentScope) {
+    setCurrentOperation(selectedRow, self) {
         $log.info("setCurrentOperation enter");
-        let self = parentScope;
+        self.domain.currentOperationInfo = {}
         self.domain.currentOperationInfo.isOperationEditable = false;
         self.domain.currentOperationInfo.isOperationReadOnly = false;
+        self.domain.currentOperationInfo.hasBeenOverridden = false;
         self.domain.currentOperationInfo.operation = {};
-        self.domain.currentOperationInfo.woOperationStepRecord = woOperation;
+        self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
+        self.domain.setSfeInstructionData(null);
+        self.performValidationForSelectedRow(selectedRow, self);
+
         self.scope.$broadcast('OPERATION_CHANGED');
         $log.info("setCurrentOperation exit");
+    }
+
+    enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope){
+        $log.info("enableDisableSubmenuElementsBasedOnSelectedRow");
+        let self = parentScope;
+
+        if(!angular.equals(selectedRow, {})){
+            let isNotAlt = (selectedRow.altOperation == "N");
+            let isNotCls = (selectedRow.operationStatus != "C");
+
+            self.enableCompletion(self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive);
+            self.enableClockOn(self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive);
+            self.enableShopData(self, isNotAlt && self.canInitiateOp && self.woIsActive);
+            self.enableSerialNumbers(self, isNotAlt && self.woIsActive);
+            self.enableViewTime(self, isNotAlt);
+        }
+    }
+
+    performValidationForSelectedRow(selectedRow, parentScope){
+        $log.info("performValidationForSelectedRow");
+        let self = parentScope;
+
+        let params ={
+            operationCode: selectedRow.operationCode,
+            businessUnit: self.userData.businessUnit,
+            masterBusinessUnit: self.userData.masterBusinessUnit,
+            loginid: self.userData.loginId,
+            workOrder: self.domain.selectedWorkOrderData.workOrder,
+            stepOrder: selectedRow.stepOrder? selectedRow.stepOrder.toString():"",
+            stepOrderSub: selectedRow.stepOrderSub? selectedRow.stepOrderSub.toString():"",
+        }
+        self.shopFloorExecutionService.validateUserSkillLevelForOperation(params).then(data =>{
+            if(data.message){
+                self.warningMessage = data.message
+                self.openWarningModel()
+            }
+            else{
+                if(!data.clockOn){
+                    self.activeClockOn(self, false);
+                    self.domain.currentOperationInfo.operation = data.operationRecord;
+
+                    if((self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode) ||data.hasSkills){
+                        if(selectedRow.operationStatus != "C"){
+                            //process
+                            self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
+                            self.domain.currentOperationInfo.isOperationEditable = true
+                            self.domain.currentOperationInfo.isOperationReadOnly = false
+                        }
+                        else{
+                            self.disableSubMenu(self);
+                            self.domain.currentOperationInfo.isOperationEditable = false
+                            self.domain.currentOperationInfo.isOperationReadOnly = true
+                            //Do nothing : No Message provided in Requirments or Wireframe
+                        }
+                    }
+                    else{
+                        self.domain.currentOperationInfo.hasBeenOverridden = false
+                        self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION //Override functionality here will be chnaged in different task
+                        self.domain.currentOperationInfo.isOperationEditable = false
+                        self.domain.currentOperationInfo.isOperationReadOnly = false
+                        self.openSkillLevelModal(data, self);
+                        self.disableSubMenu(self);
+                    }
+                }
+                else{
+                    //Clocked ON
+                    self.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, self);
+                    self.activeClockOn(self, true);
+                    self.domain.currentOperationInfo.isOperationEditable = true;
+                    self.domain.currentOperationInfo.isOperationReadOnly = false;
+                }
+            }
+        })
     }
 
     //Memo text from G_MEMO_TEXT
@@ -593,53 +791,28 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    enableCompletion(thisScope) {
-        thisScope.completionDisabled = false
+    enableCompletion(thisScope, isEnabled) {
+        thisScope.completionDisabled = !isEnabled;
     }
 
-    disableCompletion(thisScope) {
-        thisScope.completionDisabled = true
+    enableShopData(thisScope, isEnabled) {
+        thisScope.shopDataDisabled = !isEnabled;
     }
 
-
-    enableShopData(thisScope) {
-        thisScope.shopDataDisabled = false
+    enableSerialNumbers(thisScope, isEnabled) {
+        thisScope.serialNumbersDisabled = !isEnabled;
     }
 
-    disableShopData(thisScope) {
-        thisScope.shopDataDisabled = true
+    activeClockOn(thisScope, isEnabled) {
+        thisScope.clockOnActive = isEnabled;
     }
 
-    enableSerialNumbers(thisScope) {
-        thisScope.serialNumbersDisabled = false
+    enableClockOn(thisScope, isEnabled) {
+        thisScope.clockOnDisable = !isEnabled;
     }
 
-    disableSerialNumbers(thisScope) {
-        thisScope.serialNumbersDisabled = true
-    }
-
-    activeClockOn(thisScope) {
-        thisScope.clockOnActive = true
-    }
-
-    deactiveClockOn(thisScope) {
-        thisScope.clockOnActive = false
-    }
-
-    enableClockOn(thisScope) {
-        thisScope.clockOnDisable = false
-    }
-
-    disableClockOn(thisScope) {
-        thisScope.clockOnDisable = true
-    }
-
-    enableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = false
-    }
-
-    disableViewTime(thisScope) {
-        thisScope.viewTimeDisabled = true
+    enableViewTime(thisScope, isEnabled) {
+        thisScope.viewTimeDisabled = !isEnabled;
     }
 
     openSkillLevelModal(data, thisScope) {
@@ -751,6 +924,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentOperationInfo.overrideComments = this.overrideComments
             this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp
             this.drawRedBorder = false
+            this.enableCompletion(this, true);
+            this.enableShopData(this, true);
+            this.enableClockOn(this, true);
             angular.element("#supervisorOverride").modal("hide");
         }
         else {
@@ -769,7 +945,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
         else if(this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO){
             angular.element("#nonSerializedCompletionModal").modal("show");
-    }
+        }
+        else if(this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1){
+            angular.element("#nonSerializedCompletionModal").modal("show");
+        }
     }
 
     openSerialNumbersModal() {
@@ -800,26 +979,43 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    // Allow user to click & view current Part Hold details
-    viewItemMasterControl() {
-        checkItemMasterControl(this, this.partNumber, null);
-    }
+    // // Allow user to click & view current Part Hold details
+    // viewItemMasterControl() {
+    //     checkItemMasterControl(this, this.partNumber, null, true);
+    // }
 
     // Perform check to see if user is allowed to continue processing
     //  The enum will need to change and be passed in from caller, there are 2 that apply
     //  to SFE - BEGINSFEOPERATION & COMPLETESFEOPERATION
-    checkItemMasterControl() {
-        let deferred = checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
+    checkItemMasterControl(thisScope, showItemHoldWarning) {
+        var deferred = this.$q.defer();
 
-        deferred.then( function (result) {
-                // $log.info("checkItemMasterControl");
-                // if (result) {
-                //     $log.info("checkItemMasterControl = True");
-                // } else {
-                //     $log.info("checkItemMasterControl = False");
-                // }
-                return result;
-            });
+        let self = thisScope;
+        self.canInitiateOp = true;
+        self.canCompleteOp = true;
+
+        let promise1 = checkItemMasterControl(self, self.partNumber, self.partHoldChecks, showItemHoldWarning);
+
+        promise1.then( function (result) {
+            let showedWarning = false;
+            if (!result || result.length == 0) {
+                self.partIsOnHold = false;
+            } else {
+                for (let i=0; i < result.length; i++) {
+                    if (result[i] == self.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION) {
+                        self.canInitiateOp = false;
+                        showedWarning = true;
+                    }
+                    if (result[i] == self.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION) {
+                        self.canCompleteOp = false;
+                        showedWarning = true;
+                    }
+                }
+                self.partIsOnHold = true;
+            }
+            deferred.resolve(showedWarning);
+        });
+        return deferred.promise;
     }
 
     getSerialNumbersGridConfigs() {
@@ -976,6 +1172,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['export'] = {
             enabled: false
         }
+        gridConfig['height'] = 200;
         return gridConfig;
     }
 
@@ -1163,7 +1360,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }
-            })
+            });
         }
 
     }
@@ -1204,8 +1401,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#shopDataModal").modal("show")
                         if(data.data.sfeToolUsage){
                             this.shopToolsGridData = data.data.sfeToolUsage;
-                            this.domain.setSnSetup(data.data.snSetup);
-                            this.domain.setGSkillsToEmp(data.data.gSkillsToEmpList);
+                            this.domain.setSnSetup(data.data.snSetup);     
                         }else{
                             this.shopToolsGridData =[];
                         }
@@ -1350,9 +1546,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     deleteTool() {
-        self =this;
-        var dataGrid = getGridInstance(self.shopToolsGridContainer);
-        var rows = dataGrid.getSelectedRowKeys();
+        self = this;
+        let dataGrid = getGridInstance(self.shopToolsGridContainer);
+        let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
             this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
@@ -1393,7 +1589,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
     modalContinue() {
         angular.element('#warningMessYesNo').modal('hide');
-        this.modalYesEvent();
+        this.modalYesEvent(this.toolNumEntry, this.shopToolsGridData);
         this.modalYesEvent = null;
         this.doFocus();
     }
@@ -1534,14 +1730,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completions(){
+        let currentOp = this.domain.currentOperationInfo;
         let params = {
-            workOrder: this.domain.currentOperationInfo.workOrder,
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
             businessUnit: this.userData.businessUnit,
-            operation: this.domain.currentOperationInfo.operationCode,
-            stepOrder: this.domain.currentOperationInfo.stepOrder,
-            subStepOrder: this.domain.currentOperationInfo.stepOrderSub,
-            controlMfg: this.domain.currentOperationInfo.opControlManufacturing
+            operation: currentOp.operation.operationCode,
+            stepOrder: currentOp.woOperationStepRecord.stepOrder,
+            subStepOrder: currentOp.woOperationStepRecord.stepOrderSub,
+            controlMfg: currentOp.operation.opControlManufacturing
         }
+
         this.dataService.getGSerialAssignRecords(params).then(data =>{
             if (data.data.message) {
                 this.warningMessage = data.data.message
@@ -1550,6 +1748,8 @@ class ShopFloorExecutionController extends ComponentController {
                 if(data.data.serializedWorkOrder == true){
                     this.serialNumbers = data.data.gSerialUnassigned;
                     angular.element("#serialCompletionModal").modal("show");
+                } else {
+                    this.nonSerializedCompletionModalOpen();
                 }
             }
         });
@@ -1572,7 +1772,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#nonSerializedCompletionModal").modal("show")
         let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
         let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty: 0;
-        this.completionQty = workOrderQty - workOrderQty
+        this.completionQty = workOrderQty - mfgQty
     }
 
     nonSerializedCompleteClickOk(){
@@ -1588,16 +1788,26 @@ class ShopFloorExecutionController extends ComponentController {
     updateCompletionQuantities(){
        let workOrderOperationStep ={
           workOrder : this.domain.selectedWorkOrderData.workOrder,
-          operationStatus: this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.mfgQty + this.completionQty) ? "C":"S",
+          operationStatus: this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty) ? "C":"S",
           whoModifiedStep: this.userData.loginId,
           stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
           stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
           businessUnit: this.userData.businessUnit,
           routeRev: this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
-          mfgQty: this.domain.currentOperationInfo.woOperationStepRecord.mfgQty + this.completionQty,
+          mfgQty: this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty,
           partNumber: this.domain.selectedWorkOrderData.partNumber,
           partRevision: this.domain.selectedWorkOrderData.partRevision,
-          dateCodeQuantity: this.completionQty
+          dateCodeQuantity: this.completionQty,
+          hostOrganization: this.domain.selectedWorkOrderData.hostOrganization,
+          storedUID: this.domain.selectedWorkOrderData.storedUID? this.domain.selectedWorkOrderData.storedUID:"",
+          concatenatedUID: this.domain.selectedWorkOrderData.concatenatedUid? this.domain.selectedWorkOrderData.concatenatedUid : "",
+          heatCode: this.domain.selectedWorkOrderData.heatCode? this.domain.selectedWorkOrderData.heatCode:"",
+          dateCode: this.domain.selectedWorkOrderData.dateCode? this.domain.selectedWorkOrderData.dateCode:"",
+          lotCode: this.domain.selectedWorkOrderData.lotCode? this.domain.selectedWorkOrderData.lotCode:"",
+          traceCode: this.domain.selectedWorkOrderData.traceCode? this.domain.selectedWorkOrderData.traceCode: "",
+          overrideBy: this.domain.currentOperationInfo.hasBeenOverridden? this.domain.currentOperationInfo.hasBeenOverridden:"",
+          overrideComment: this.domain.currentOperationInfo.overrideComments? this.domain.currentOperationInfo.overrideComments:"",
+          overrideAttachmentGrp: this.domain.currentOperationInfo.overrideAttachmentGrp? this.domain.currentOperationInfo.overrideAttachmentGrp:0,
        }
        let params = {
             workOrderOperationStep: workOrderOperationStep,
@@ -1612,22 +1822,22 @@ class ShopFloorExecutionController extends ComponentController {
 
            }
            else{
-
-                this.scope.$broadcast('LOAD_OPERATIONS');
+                this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
            }
        })
    }
 
-   validateCompletionQtyForEmptyOrZero(completionQty){
-        if(!completionQty || completionQty == 0){
+   validateCompletionQty(completionQty){
+        if(!completionQty || completionQty <= 0){
             angular.element("#nonSerializedCompletionModal").modal("hide")
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO
             angular.element("#warningModalParent").modal("show")
             return false
         }
-        else if(completionQty > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty- this.domain.currentOperationInfo.woOperationStepRecord.mfgQty)){
+        else if(completionQty > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty- this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)){
             angular.element("#nonSerializedCompletionModal").modal("hide")
-            this.warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY
+            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%completionQty%", completionQty)
+            this.warningMessage = warningMessage.replace("%highestQtyAllowed%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty- this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)
             angular.element("#warningModalParent").modal("show")
             return false
         }
@@ -1667,7 +1877,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     inputSerial(){
-        
+
         var found = false;
         var selectedOpts = $('#assignedSerial option');
         for(var i = 0 ;i < selectedOpts.length ;i++){
@@ -1689,6 +1899,102 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#inputAssignedSerial').val("");
                 }
             }
+        }
+    }
+
+    allowPrev() {
+        return (this.domain.current.recordIndex > 0);
+    }
+
+    allowNext() {
+        return ( this.domain.current.gridResults && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) );
+    }
+
+    firstRecord() {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
+            this.domain.current.recordIndex = 0;
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData.workOrder);
+            this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    prevRecord() {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
+            this.domain.current.recordIndex--;
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData.workOrder);
+            this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    nextRecord() {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
+            this.domain.current.recordIndex++;
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData.workOrder);
+            this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    lastRecord() {
+        if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
+            this.domain.current.recordIndex = this.domain.current.gridData.length -1;
+            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
+            $log.info("rowData: " + rowData.workOrder);
+            this.setSelectedWorkOrderData(rowData, this);
+            this.scope.$broadcast('SFE_RECORD_CHANGED');
+        }
+    }
+
+    allowPrevOp() {
+        return (this.domain.opResIndex > 0);
+    }
+
+    allowNextOp() {
+        return ( this.domain.opGridResults && this.domain.opResIndex < (this.domain.opGridResults.length - 1) );
+    }
+
+    moveToFirstOperation() {
+        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex > 0 ) {
+            this.domain.opResIndex = 0;
+            let rowData = this.domain.opGridResults[this.domain.opResIndex];
+            this.setCurrentOperation(rowData, this);
+            this.changeSelectedOpRow(rowData);
+        }
+    }
+
+    movePrevOperation() {
+        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex > 0 ) {
+            this.domain.opResIndex--;
+            let rowData = this.domain.opGridResults[this.domain.opResIndex];
+            this.setCurrentOperation(rowData, this);
+            this.changeSelectedOpRow(rowData);
+        }
+    }
+
+    moveNextOperation() {
+        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex < (this.domain.opGridResults.length - 1) ) {
+            this.domain.opResIndex++;
+            let rowData = this.domain.opGridResults[this.domain.opResIndex];
+            this.setCurrentOperation(rowData, this);
+            this.changeSelectedOpRow(rowData);
+        }
+    }
+
+    moveToLastOperation() {
+        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex < (this.domain.opGridResults.length - 1) ) {
+            this.domain.opResIndex = this.domain.opGridResults.length - 1;
+            let rowData = this.domain.opGridResults[this.domain.opResIndex];
+            this.setCurrentOperation(rowData, this);
+            this.changeSelectedOpRow(rowData);
         }
     }
 }

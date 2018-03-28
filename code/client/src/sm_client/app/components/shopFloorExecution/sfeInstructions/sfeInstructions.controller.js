@@ -35,6 +35,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             self.getSpecificInstructions();
         });
 
+        $scope.$on('LOAD_OPERATIONS',function(event,arg){
+            $log.info("specificInstructions OPERATION_CHANGED");
+            self.getSpecificInstructions();
+        });
+
         this.activate();
         $scope.$on('sfeFullScreenModal', function(event,arg){
             $( "#sfeModalInstructionImageDiv" ).draggable({
@@ -59,6 +64,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if(this.domain.getSfeInstructionData()){
             this.instructionData = this.domain.getSfeInstructionData();
             this.setSpecificInstructions();
+            this.setInstructionHeader();
         } else {
             this.getSpecificInstructions();
         }

@@ -133,9 +133,12 @@ class PurchasingDetailService {
 
         this.currentPOLine = rowData;
         this.newRouteCode = rowData.routeCode;
+        this.newPlanningStatus = rowData.planningStatus;
         this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
         this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
         this.activeStatusToggle = (this.currentPoActiveStatus);
+        this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
+
         $log.info('currentPOLine params', params);
         this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
@@ -147,6 +150,7 @@ class PurchasingDetailService {
                 }
                 angular.element('#warningMess').modal('show');
             } else {
+                this.scope.$broadcast('PO_RECORD_CHANGED');
                 this.currentPOLine = angular.extend(rowData, data.data);
                 
                 if (this.currentPOLine.shipments){
@@ -196,11 +200,6 @@ class PurchasingDetailService {
                             this.currentPOLine.poHeaderNotes = data.text
                         }
                     });;
-                }
-                $log.info('this.multipleSelection', this.multipleSelection);
-                
-                if (!this.multipleSelection){
-                    angular.element('#tabPOLine').trigger('click');
                 }
             }
         });
@@ -675,11 +674,13 @@ class PurchasingDetailService {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.UpdatePDData = data.data; 
-                    this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.purchaseNotesMtsn;
+                    this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.riPoLineItem.purchNotesMtsn;
                     this.currentPOLine.routeCode = this.newRouteCode;
+                    this.currentPOLine.planningStatus = this.newPlanningStatus;
                     this.currentPOLine.inspRequired = this.BooleanToTF(this.newInspRequired);
                     this.currentPOLine.activeStatus = this.BooleanToAStatus(this.activeStatusToggle);
                     this.currentPOLine.rStatus = this.BooleanToAStatus(this.activeStatusToggle);
+                    this.currentPOLine.revision = this.UpdatePDData.riPoLineItem.revision;
                     this.origPoLineNotes = this.currentPOLine.poLineNotes;
                 }
             });

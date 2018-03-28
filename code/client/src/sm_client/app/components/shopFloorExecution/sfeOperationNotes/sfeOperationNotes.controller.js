@@ -39,22 +39,31 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 this.springlogout();
             }
         });
+
+        var self = this;
+        $scope.$on('LOAD_OPERATIONS', function (event, arg) {
+            self.getOperationNotesData();
+        });
+
+        $scope.$on('OPERATION_CHANGED',function(event,arg){
+            self.getOperationNotesData();
+        });
     }
 
     activate(){
         super.activate();
-        if(this.domain.getSfeOperationNotesData() != null){
-           this.operationNotes = this.domain.getSfeOperationNotesData();
-        }else{
+        // if(this.domain.getSfeOperationNotesData() != null){
+        //    this.operationNotes = this.domain.getSfeOperationNotesData();
+        // }else{
             this.getOperationNotesData();
-        };
+        // };
     }
 
     getOperationNotesData(){
 
          let request = {
-            stepSn: this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-            businessUnit: this.userData.businessUnit
+            "stepSn": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            "businessUnit": this.userData.businessUnit
         }
 
         this.operationNotesService.getOperationNotes(request)

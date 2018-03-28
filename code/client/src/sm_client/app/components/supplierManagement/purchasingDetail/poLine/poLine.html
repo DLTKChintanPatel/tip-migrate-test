@@ -120,7 +120,7 @@
                 </div>
                 <div class="col-sm-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.purchaseOrderLineNotes">
-                                <textarea readonly id="poHeaderNotes" readonly ng-model="vm.poLineService.currentPOLine.poHeaderNotes" rows="4" cols="55"></textarea>
+                                <textarea readonly id="poHeaderNotes" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly ng-model="vm.poLineService.currentPOLine.poHeaderNotes" rows="4" cols="55"></textarea>
                         </div>
                 </div>
                 <div class="col-sm-12">
@@ -133,24 +133,24 @@
                 </div>
                 <div class="col-sm-7">
                     <div ng-if="vm.poLineService.userCanEdit">
-                        <select class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
+                        <select ng-disabled="!vm.poLineService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
                     </div>
                     <div ng-if="!vm.poLineService.userCanEdit">
-                        <input type="text" readonly class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.newRouteCode">
+                        <input type="text" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCode" ng-model="vm.poLineService.newRouteCode">
                     </div>
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus" style="float:right">{{vm.vari[0].PLANNING_STATUS}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate()" id="planningStatus" ng-model="vm.poLineService.currentPOLine.planningStatus">
+                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate()" id="planningStatus" ng-model="vm.poLineService.newPlanningStatus">
                 </div>
                 <div class="col-sm-5">
                     <label for="inspectionRequired" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <input type="checkbox" ng-disabled="!vm.poLineService.userCanEdit" id="inspectionRequired" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newInspRequired">
+                        <input type="checkbox" ng-disabled="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" id="inspectionRequired" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newInspRequired">
                     </label>
                 </div>
                 <div class="col-sm-5">

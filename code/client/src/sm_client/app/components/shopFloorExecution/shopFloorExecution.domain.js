@@ -20,9 +20,9 @@ class ShopFloorExecutionDomain {
             "gridConfig" : {},
             "gridData" : [],
             "gridContainer": 'gridContainerTI',
-            "gridResults": {}
+            "gridResults": []
         }
-
+    
         this.infoWO = {
             "queryType" : 'SFE_WO',
             "query" : 'getSFEWorkOrderList',
@@ -31,16 +31,21 @@ class ShopFloorExecutionDomain {
             "gridConfig" : {},
             "gridData" : [],
             "gridContainer": 'gridContainerWO',
-            "gridResults": {}
+            "gridResults": []
         }
 
+        this.snSetup = {};
         this.current = this.infoWO;
         this.sfePwAdmin = {};
-        this.snSetup = {};
-        this.gSkillsToEmp
         this.sfeList = null;
         this.sfeInstructionData = null;
-		this.sfeOperationNotesData = null;
+        this.sfeOperationNotesData = null;
+        this.originalOperationGridData = [];
+        this.currentOperationInfo = {};
+        this.opGridController = 'sfeOperationsGridContainer';
+        this.opGridResults = [];
+        this.sfeOperationsListGenericName = "";
+        this.opResIndex;
 
         this.QEChoices = [];
     }
@@ -63,20 +68,27 @@ class ShopFloorExecutionDomain {
         return this.current.gridResults;
     }
 
-    // getSelectedListRow(){
-    //     return this.current.selectedListRow;
-    // }
+    setOpCurrentGridResults(results){
+        this.opGridResults = results;
+    }
 
-    // setSelectedListRow(selectedListRow){
-    //     this.current.selectedListRow = selectedListRow;
-    // }
+    getOpCurrentGridResults() {
+        return this.opGridResults;
+    }
+
+    getSelectedListRow(){
+        return this.current.selectedListRow;
+    }
+
+    setSelectedListRow(selectedListRow){
+        this.current.selectedListRow = selectedListRow;
+    }
 
     getQueryType() {
         return this.current.queryType;
     }
 
     setQueryType(qt) {
-        $log.info("setQueryType(): from " + this.current.queryType + " to " + qt);
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }
@@ -101,14 +113,6 @@ class ShopFloorExecutionDomain {
         return this.snSetup;
     }
 
-    setGSkillsToEmp(gSkillsToEmp){
-        this.gSkillsToEmp = gSkillsToEmp;
-    }
-
-    getGSkillsToEmp(){
-        return this.gSkillsToEmp;
-    }
-
     setSfeInstructionData(data){
         this.sfeInstructionData = data;
     }
@@ -120,7 +124,7 @@ class ShopFloorExecutionDomain {
     // getSelectedClockedListRow(){
     //     return this.selectedClockedListRow;
     // }
-
+    
     // setSelectedClockedListRow(selectedClockedListRow){
     //     this.selectedClockedListRow = selectedClockedListRow;
     // }
@@ -140,14 +144,6 @@ class ShopFloorExecutionDomain {
     getSfeOperationNotesData(){
         return this.sfeOperationNotesData;
     }
-
-    // setCurrentOperationInfo(data){
-    //     this.currentOperationInfo = data;
-    // }
-
-    // getCurrentOperationInfo(){
-    //     return this.currentOperationInfo;
-    // }
 
     static factory () {
         return new ShopFloorExecutionDomain();

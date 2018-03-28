@@ -37,7 +37,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         if (!this.vari){
             this.initLanguage($timeout);
-        }  
+        }
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
@@ -79,7 +79,7 @@ class ProcessMonthlyResultsController extends ComponentController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message == 'Invalid Supplier') {
-                    this.supplierDescription = data.message;                    
+                    this.supplierDescription = data.message;
                 } else {
                     this.supplierDescription = data.supplierName;
                 }
@@ -117,7 +117,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                     debugMode: false//boolean
                 }
             }
-            
+
             this.dataService.getProcessMonthlyResultsData(params)
                 .then(data => {
                     data = data.data;
@@ -138,7 +138,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.poDelivery = data.spRatingResult.poDelivery;
                         this.domain.poDelivery.activeAbbr = data.spRatingResult.poDelivery.activity[0];
                         //Ontime pieces are all delivered pieces not early or late.
-                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyTotal - 
+                        this.domain.poDelivery.deliveryPieces.qtyOnTime = data.spRatingResult.poDelivery.deliveryPieces.qtyTotal -
                                         (data.spRatingResult.poDelivery.deliveryPieces.qtyEarly + data.spRatingResult.poDelivery.deliveryPieces.qtyLate);
                         this.domain.caTransactionsData = data.caTransactions;
                         this.domain.caRate = data.spRatingResult.caRate;
@@ -146,9 +146,11 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.ncRate = data.spRatingResult.ncRate;
                         this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity = 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
                         this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
-                        for(var i=0; i < this.domain.supplierQualitativeRecords.length; i++ ){
-                            this.domain.supplierQualitativeRecords[i].qicScore = ((this.domain.supplierQualitativeRecords[i].qicWeight * this.domain.supplierQualitativeRecords[i].qicRank)/100);
-                        } 
+                        // qicScore comes from Server
+                        // for(var i=0; i < this.domain.supplierQualitativeRecords.length; i++ ){
+                            // this.domain.supplierQualitativeRecords[i].qicScore = ((100 * this.domain.supplierQualitativeRecords[i].qicWeight) / this.domain.supplierQualitativeRecords[i].qicRank);
+//                            this.domain.supplierQualitativeRecords[i].qicScore = ((this.domain.supplierQualitativeRecords[i].qicWeight * this.domain.supplierQualitativeRecords[i].qicRank)/100);
+                        // }
                         this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
                         this.domain.settings = data.spRatingResult.spSettings;
 
@@ -286,7 +288,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         $log.info("validateSupplierAndGetSiteCodes");
     }
 
-    
+
     applyMenuItemAccess(childScope) {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
