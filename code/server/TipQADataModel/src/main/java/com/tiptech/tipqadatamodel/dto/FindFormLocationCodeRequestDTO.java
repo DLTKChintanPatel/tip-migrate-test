@@ -14,6 +14,33 @@ public class FindFormLocationCodeRequestDTO extends BaseRequestDTO {
     private String description;
     private String locationCode;
     private String moduleType;
+    private String primaryContact;
+    private String secondaryContact;
+    private String alternateContact;
+
+    public String getPrimaryContact() {
+        return primaryContact;
+    }
+
+    public void setPrimaryContact(String primaryContact) {
+        this.primaryContact = primaryContact;
+    }
+
+    public String getSecondaryContact() {
+        return secondaryContact;
+    }
+
+    public void setSecondaryContact(String secondaryContact) {
+        this.secondaryContact = secondaryContact;
+    }
+
+    public String getAlternateContact() {
+        return alternateContact;
+    }
+
+    public void setAlternateContact(String alternateContact) {
+        this.alternateContact = alternateContact;
+    }
 
     public String getDescription() {
         return description;

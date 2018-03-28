@@ -71,13 +71,21 @@ public class FactoryDAO {
         }
         
         if(!StringHelper.isNullorEmpty(req.getDescription())){
-            cr.add(Restrictions.eq("factoryDesc", req.getDescription()));
+            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
+                cr.add(Restrictions.like("factoryDesc", req.getDescription()));
+            }else{
+                cr.add(Restrictions.eq("factoryDesc", req.getDescription()));
+            }
+            
         }
         
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
-            cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
-        }
-        
+            if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")){
+                cr.add(Restrictions.like("factoryCode", req.getFactoryCode()));
+            }else{
+                cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
+            }
+        } 
         List<GFactoryCode> factoryCodes = cr.list();
         return factoryCodes;     
     }

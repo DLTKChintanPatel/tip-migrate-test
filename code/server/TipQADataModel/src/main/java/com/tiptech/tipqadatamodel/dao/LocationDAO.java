@@ -95,6 +95,15 @@ public class LocationDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             cr.add(Restrictions.eq("locateCodeDesc", req.getDescription()));
         }
+        if(!StringHelper.isNullorEmpty(req.getPrimaryContact())){
+            cr.add(Restrictions.eq("primaryLocationContact", req.getPrimaryContact()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getSecondaryContact())){
+            cr.add(Restrictions.eq("secondaryLocationContact", req.getSecondaryContact()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getAlternateContact())){
+            cr.add(Restrictions.eq("alternateLocationContact", req.getAlternateContact()));
+        }
         
         List<GLocationCodes> locationCodes = cr.list();
         return locationCodes;     

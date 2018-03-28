@@ -10,9 +10,12 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AcIdsPwAndSaltDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -386,6 +389,139 @@ public class UserDAO extends BaseDAO {
             UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);
             response.add(record);
         }
+        return response;
+    }
+    
+    public List<FindFormLoginIdDTO> getLoginIdList(FindFormLoginIdRequestDTO req, List<String> businessUnitList){
+        List<FindFormLoginIdDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                   " ac.loginid,"+
+                   " ac.firstname,"+
+                   " ac.lastname,"+
+                   " ab.DEPT_NUM,"+
+                   " ac.INSP_STAMP_ID,"+
+                   " ac.phone,"+
+                   " ac.PHONE_EXTENSION,"+
+                   " ac.email,"+
+                   " ac.PART_BUYER,"+
+                   " ac.PART_PLANNER"+
+                   " FROM AC_IDS AC, AC_IDS_BUM AB, AC_ID_COUNTRY_CODE_REL CC, AC_ID_SECGRP_REL SG"+
+                   " WHERE (AB.LOGINID = AC.LOGINID) "+
+                   " AND (AC.LOGINID IS NOT NULL)"+
+                   " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   " AND AC.R_STATUS = 'A'"+
+                   " AND AB.ALLOW_BU_ACCESS = 'T'");
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
+                sql.append(" AND AC.LOGINID LIKE :loginId");
+              }else{
+                sql.append(" AND AC.LOGINID = :loginId");
+            } 
+        }
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
+           if(req.getDepartmentNumber().contains("%") || req.getDepartmentNumber().contains("_")){
+               sql.append(" AND ab.DEPT_NUM LIKE :deptNum");
+           }else{
+               sql.append(" AND ab.DEPT_NUM = :deptNum");
+           }
+        }
+        if(!StringHelper.isNullorEmpty(req.getFirstName())){
+           if(req.getFirstName().contains("%") || req.getFirstName().contains("_")){
+             sql.append(" AND ac.firstname LIKE :firstName");
+           }else{
+             sql.append(" AND ac.firstname = :firstName");  
+           }
+            
+        }
+        if(!StringHelper.isNullorEmpty(req.getLastName())){
+            if(req.getLastName().contains("%") || req.getLastName().contains("_")){
+                sql.append(" AND ac.lastname LIKE :lastName"); 
+            }else{
+                sql.append(" AND ac.lastname = :lastName");
+            } 
+        }
+        if(!StringHelper.isNullorEmpty(req.getInspectionStamp())){
+           if(req.getInspectionStamp().contains("%") || req.getInspectionStamp().contains("_")){
+               sql.append(" AND AC.INSP_STAMP_ID LIKE :inspectionStamp");
+           }else{
+               sql.append(" AND AC.INSP_STAMP_ID = :inspectionStamp");
+           }
+            
+        }
+        if(!StringHelper.isNullorEmpty(req.getCountryCode())){
+           if(req.getCountryCode().contains("%") || req.getCountryCode().contains("_")){
+               sql.append(" AND AC.LOGINID = CC.LOGINID"); 
+               sql.append(" AND CC.COUNTRY_CODE LIKE :countryCode");
+           }else{
+               sql.append(" AND AC.LOGINID = CC.LOGINID"); 
+               sql.append(" AND CC.COUNTRY_CODE = :countryCode");
+           }       
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupervisor())){
+           if(req.getSupervisor().contains("%") || req.getSupervisor().contains("_")){
+               sql.append(" AND AB.SUPERVISOR LIKE :supervisor");
+           }else{
+               sql.append(" AND AB.SUPERVISOR = :supervisor");
+           }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSecurityGroup())){
+           if(req.getSecurityGroup().contains("%") || req.getSecurityGroup().contains("_")){
+              sql.append(" AND AC.LOGINID = SG.LOGINID"); 
+              sql.append(" AND SG.SECURITY_GROUP LIKE :securityGroup"); 
+           }else{
+               sql.append(" AND AC.LOGINID = SG.LOGINID"); 
+               sql.append(" AND SG.SECURITY_GROUP = :securityGroup");
+           }
+            
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnits", businessUnitList);
+        
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+           query.setParameter("loginId", req.getLoginId());
+        }
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
+           query.setParameter("deptNum", req.getDepartmentNumber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getFirstName())){
+           query.setParameter("firstName", req.getFirstName()); 
+        }
+        if(!StringHelper.isNullorEmpty(req.getLastName())){
+            query.setParameter("lastName", req.getLastName()); 
+        }
+        if(!StringHelper.isNullorEmpty(req.getInspectionStamp())){
+            query.setParameter("inspectionStamp", req.getInspectionStamp()); 
+        }
+        if(!StringHelper.isNullorEmpty(req.getCountryCode())){
+           query.setParameter("countryCode", req.getCountryCode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupervisor())){
+            query.setParameter("supervisor", req.getSupervisor());
+        }
+        if(!StringHelper.isNullorEmpty(req.getSecurityGroup())){
+            query.setParameter("securityGroup", req.getSecurityGroup()); 
+        }
+        
+         List<Object[]> queryResult = query.list();
+         for(Object[] element : queryResult){
+             FindFormLoginIdDTO temp = new FindFormLoginIdDTO();
+             temp.setLoginId((String) element[0]);
+             temp.setFirstName((String) element[1]);
+             temp.setLastName((String) element[2]);
+             temp.setDeptNum((String) element[3]);
+             temp.setInspStamp((String) element[4]);
+             temp.setPhone((String) element[5]);
+             temp.setPhoneExtension((String) element[6]);
+             temp.setEmail((String) element[7]);
+             temp.setPartBuyer((String) element[8]);
+             temp.setPartPlanner((String) element[9]);
+             response.add(temp);
+         }
+        
         return response;
     }
     

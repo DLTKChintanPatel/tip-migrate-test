@@ -535,6 +535,22 @@ APPLIES_TO_COMMODITY = Applies To Commodity
 APPLIES_TO_PART = Applies To Part
 APPLIES_TO_SUPPLIER = Applies To Supplier
 REACTIVATE_CONFIRM = This code is currently inactive. Would you like to reactivate?
+CONTRACT_TYPE = Contract Type
+INSPECTION_STAMP = Inspection Stamp
+COUNTRY_CODE = Country Code
+SUPERVISOR = Supervisor
+SECURITY_GROUP = Security Group
+PRIMARY_CONTACT = Primary Contract
+SECONDARY_CONTACT = Secondary Contact
+ALTERNATE_CONTACT = Alternate Contact
+FIND_PRODUCT_GROUP = Find Product Group
+FIND_PRODUCT_SUB_GROUP = Find Product Sub Group
+PRODUCT_SUB_GROUP = Product Sub Group
+FIND_ROUTE_CODE = Find Route Code
+ALTERNATE = Alternate
+ORIGINAL_ROUTE_CODE = Original Route Code
+ROUTING_RELEASED = Routing Released
+FIND_WORK_CENTER = Find Work Center
 
 #SRCAT General screen
 INVALID_LOGINID = Invalid Login id

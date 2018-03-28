@@ -11,11 +11,16 @@ import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
@@ -24,6 +29,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
@@ -31,6 +40,8 @@ import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
+import com.tiptech.tipqaservices.service.FindFormLoginIdResponseDTO;
+import com.tiptech.tipqaservices.service.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
@@ -269,6 +280,102 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormPoListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getLoginIdList", method = RequestMethod.PUT)
+    public FindFormLoginIdResponseDTO getLoginIdList(@RequestBody FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getLoginIdList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getProductGroupList", method = RequestMethod.PUT)
+    public FindFormProductGroupResponseDTO getProductGroupList(@RequestBody FindFormProductGroupRequestDTO req) {
+        FindFormProductGroupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getProductGroupList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormProductGroupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getProductSubGroupList", method = RequestMethod.PUT)
+    public FindFormProductSubGroupResponseDTO getProductSubGroupList(@RequestBody FindFormProductGroupRequestDTO req) {
+        FindFormProductSubGroupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getProductSubGroupList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormProductSubGroupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getRouteCodes", method = RequestMethod.PUT)
+    public FindFormRouteCodeResponseDTO getRouteCodeList(@RequestBody FindFormRouteCodeRequestDTO req) {
+        FindFormRouteCodeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getRouteCodeList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormRouteCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getWorkCenter", method = RequestMethod.PUT)
+    public FindFormWorkCenterResponseDTO getWorkCenterList(@RequestBody FindFormWorkCenterRequestDTO req) {
+        FindFormWorkCenterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getWorkCenterList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormWorkCenterResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getSerialAssign", method = RequestMethod.PUT)
+    public FindFormSerialAssignResponseDTO getSerialAssignList(@RequestBody FindFormSerialAssignRequestDTO req) {
+        FindFormSerialAssignResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getSerialAssignList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormSerialAssignResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
