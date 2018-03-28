@@ -95,7 +95,37 @@ class FactoryFindFormController{
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: 'Business Unit'
-            }
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: 'Applies to AM'
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: 'Applies to IP'
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption: 'Applies to RI'
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: 'Applies to NC'
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: 'Applies to CA'
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToDm',
+                caption: 'Applies to DM'
+            },
             
         ];
         return columns;
