@@ -20,7 +20,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
  */
 //@Ignore
 public class NonconformanceClosureControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -35,6 +36,9 @@ public class NonconformanceClosureControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
+
+    
 
     public NonconformanceClosureControllerTest() {
     }
@@ -53,7 +57,7 @@ public class NonconformanceClosureControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetNonconformanceClosureInfo_NullRequest() {
+    public void testGetNonconformanceClosureInfo() {
         try {
             //Arrange
             NonconformCloseRequestDTO request = null;
@@ -65,9 +69,9 @@ public class NonconformanceClosureControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetNonconformanceClosureInfo + emptyRequest + testPassed);
+            System.out.println(testGetNonconformanceClosureInfo + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetNonconformanceClosureInfo + emptyRequest + testFailed + e);
+            fail(testGetNonconformanceClosureInfo + nullRequest + testFailed + e);
         }
     }
 
@@ -101,7 +105,7 @@ public class NonconformanceClosureControllerTest {
      */
     //@Ignore
     @Test
-    public void testNonconformanceClosureSave_NullRequest() {
+    public void testNonconformanceClosureSave() {
         try {
             //Arrange
             NonconformCloseSaveRequestDTO request = null;
@@ -113,9 +117,9 @@ public class NonconformanceClosureControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testNonconformanceClosureSave + emptyRequest + testPassed);
+            System.out.println(testNonconformanceClosureSave + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNonconformanceClosureSave + emptyRequest + testFailed + e);
+            fail(testNonconformanceClosureSave + nullRequest + testFailed + e);
         }
     }
 
@@ -149,7 +153,7 @@ public class NonconformanceClosureControllerTest {
      */
     //@Ignore
     @Test
-    public void testNonconformanceClosureCleanup_NullRequest() {
+    public void testNonconformanceClosureCleanup() {
         try {
             //Arrange
             NonconformCloseSaveRequestDTO aRequest = null;
@@ -163,9 +167,9 @@ public class NonconformanceClosureControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testNonconformanceClosureCleanup + emptyRequest + testPassed);
+            System.out.println(testNonconformanceClosureCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNonconformanceClosureCleanup + emptyRequest + testFailed + e);
+            fail(testNonconformanceClosureCleanup + nullRequest + testFailed + e);
         }
     }
 
@@ -200,7 +204,7 @@ public class NonconformanceClosureControllerTest {
      */
     //@Ignore
     @Test
-    public void testProcessToClose_NullRequest() {
+    public void testProcessToClose() {
         try {
             //Arrange
             NonconformProcessToCloseRequestDTO request = null;
@@ -212,9 +216,9 @@ public class NonconformanceClosureControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testProcessToClose + emptyRequest + testPassed);
+            System.out.println(testProcessToClose + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testProcessToClose + emptyRequest + testFailed + e);
+            fail(testProcessToClose + nullRequest + testFailed + e);
         }
     }
 
@@ -247,7 +251,7 @@ public class NonconformanceClosureControllerTest {
      */
     //@Ignore
     @Test
-    public void testNonconformanceCheckTaskIsComplete_NullRequest() {
+    public void testNonconformanceCheckTaskIsComplete() {
         try {
             //Arrange
             NonconformProcessToCloseRequestDTO params = null;
@@ -259,9 +263,9 @@ public class NonconformanceClosureControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testNonconformanceCheckTaskIsComplete + emptyRequest + testPassed);
+            System.out.println(testNonconformanceCheckTaskIsComplete + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNonconformanceCheckTaskIsComplete + emptyRequest + testFailed + e);
+            fail(testNonconformanceCheckTaskIsComplete + nullRequest + testFailed + e);
         }
     }
 
@@ -269,20 +273,21 @@ public class NonconformanceClosureControllerTest {
      * Test of nonconformanceCheckTaskIsComplete method, of class
      * NonconformanceClosureController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testNonconformanceCheckTaskIsComplete_EmptyRequest() {
         try {
             //Arrange
             NonconformProcessToCloseRequestDTO params = new NonconformProcessToCloseRequestDTO();
             NonconformanceClosureController instance = new NonconformanceClosureController();
+            boolean expResult = false;
 
             //Act
             boolean result = instance.nonconformanceCheckTaskIsComplete(params);
             //resultValue = result.getMessage();
 
             //Assert
-            //assertTrue(resultValue.contains(expValue));
+            assertEquals(expResult, result);
             System.out.println(testNonconformanceCheckTaskIsComplete + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testNonconformanceCheckTaskIsComplete + emptyRequest + testFailed + e);

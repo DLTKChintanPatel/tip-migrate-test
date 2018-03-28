@@ -44,7 +44,7 @@ public class StandardDispControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetStandardDisp_NullRequest() {
+    public void testGetStandardDisp() {
         try {
             //Arrange
             StandardDispRequestDTO request = null;
@@ -56,9 +56,9 @@ public class StandardDispControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetStandardDisp + emptyRequest + testPassed);
+            System.out.println(testGetStandardDisp + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetStandardDisp + emptyRequest + testFailed + e);
+            fail(testGetStandardDisp + nullRequest + testFailed + e);
         }
     }
 

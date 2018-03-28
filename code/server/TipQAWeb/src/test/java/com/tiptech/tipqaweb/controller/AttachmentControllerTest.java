@@ -19,9 +19,10 @@ import org.springframework.http.ResponseEntity;
  */
 //@Ignore
 public class AttachmentControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
+    private final String expValue = "expects a value for";
     private final String expHTTPCode = "500";
     private final long expLong = 0L;
 
@@ -39,6 +40,7 @@ public class AttachmentControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public AttachmentControllerTest() {
     }
@@ -56,7 +58,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAttachmentList_NullRequest() {
+    public void testGetAttachmentList() {
         try {
             //Arrange
             AttachmentRequestDTO req = null;
@@ -77,7 +79,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAttachment_NullRequest() {
+    public void testGetAttachment() {
         try {
             //Arrange
             AttachmentRequestDTO req = null;
@@ -98,7 +100,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadAttachment_NullRequest() {
+    public void testDownloadAttachment() {
         try {
             //Arrange
             AttachmentRequestDTO req = null;
@@ -119,7 +121,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadDMDocument_NullRequest() {
+    public void testDownloadDMDocument() {
         try {
             //Arrange
             long dmsn = 0L;
@@ -143,7 +145,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testDMDocument_NullRequest() {
+    public void testDMDocument() {
         try {
             //Arrange
             long dmsn = 0L;
@@ -167,7 +169,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateAttachment_NullRequest() {
+    public void testUpdateAttachment() {
         try {
             //Arrange
             AttachmentUpdateRequestDTO req = null;
@@ -188,7 +190,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testCopyAttachments_NullRequest() {
+    public void testCopyAttachments() {
         try {
             //Arrange
             AttachmentCopyRequestDTO request = null;
@@ -209,7 +211,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadDMDocumentGET_NullRequest() {
+    public void testDownloadDMDocumentGET() {
         try {
             //Arrange
             long dmsn = 0L;

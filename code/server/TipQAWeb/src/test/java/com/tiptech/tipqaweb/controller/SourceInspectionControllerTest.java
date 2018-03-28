@@ -37,12 +37,12 @@ import org.springframework.mock.web.MockHttpServletRequest;
  */
 //@Ignore
 public class SourceInspectionControllerTest {
-    
+
     // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
     private final String expHTTPCode = "500";
-    
+
     private final String testQuerySiList = "testQuerySiList";
     private final String testGetSiList = "testGetSiList";
     private final String testGetSiconfig = "testGetSiconfig";
@@ -59,21 +59,21 @@ public class SourceInspectionControllerTest {
     private final String testSiInspectionUnlockLogout = "testSiInspectionUnlockLogout";
     private final String testDownloadReport = "testDownloadReport";
     private final String testGetPwAdmin = "testGetPwAdmin";
-    
+
     private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
-    
+
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
     // </editor-fold>
-    
+
     public SourceInspectionControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -83,21 +83,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testQuerySiList_NullRequest() {
+    public void testQuerySiList() {
         try {
             //Arrange
             QueryRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiListResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiListResponseDTO expResult = null;
 
             //Act
             SiListResponseDTO result = instance.querySiList(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testQuerySiList + emptyRequest + testPassed);
+            System.out.println(testQuerySiList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testQuerySiList + emptyRequest + testFailed + e);
+            fail(testQuerySiList + nullRequest + testFailed + e);
         }
     }
 
@@ -110,7 +110,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             QueryRequestDTO req = new QueryRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiListResponseDTO result = instance.querySiList(req);
@@ -129,21 +129,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSiList_NullRequest() {
+    public void testGetSiList() {
         try {
             //Arrange
-             SiListRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiListResponseDTO expResult = null;
+            SiListRequestDTO req = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiListResponseDTO expResult = null;
 
             //Act
             SiListResponseDTO result = instance.getSiList(req);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSiList + emptyRequest + testPassed);
+            System.out.println(testGetSiList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSiList + emptyRequest + testFailed + e);
+            fail(testGetSiList + nullRequest + testFailed + e);
         }
     }
 
@@ -156,7 +156,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiListRequestDTO req = new SiListRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiListResponseDTO result = instance.getSiList(req);
@@ -175,21 +175,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSiconfig_NullRequest() {
+    public void testGetSiconfig() {
         try {
             //Arrange
             SiCreateBeginRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiCreateBeginResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiCreateBeginResponseDTO expResult = null;
 
             //Act
             SiCreateBeginResponseDTO result = instance.getSiconfig(req);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSiconfig + emptyRequest + testPassed);
+            System.out.println(testGetSiconfig + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSiconfig + emptyRequest + testFailed + e);
+            fail(testGetSiconfig + nullRequest + testFailed + e);
         }
     }
 
@@ -202,7 +202,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiCreateBeginRequestDTO req = new SiCreateBeginRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiCreateBeginResponseDTO result = instance.getSiconfig(req);
@@ -221,21 +221,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSiCreate_NullRequest() {
+    public void testSiCreate() {
         try {
             //Arrange
             SiCreateRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiCreateResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiCreateResponseDTO expResult = null;
 
             //Act
             SiCreateResponseDTO result = instance.siCreate(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSiCreate + emptyRequest + testPassed);
+            System.out.println(testSiCreate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSiCreate + emptyRequest + testFailed + e);
+            fail(testSiCreate + nullRequest + testFailed + e);
         }
     }
 
@@ -248,7 +248,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiCreateRequestDTO req = new SiCreateRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiCreateResponseDTO result = instance.siCreate(req);
@@ -267,21 +267,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSIRecord_NullRequest() {
+    public void testGetSIRecord() {
         try {
             //Arrange
             SiRecordsRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiRecordsResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiRecordsResponseDTO expResult = null;
 
             //Act
             SiRecordsResponseDTO result = instance.getSIRecord(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSIRecord + emptyRequest + testPassed);
+            System.out.println(testGetSIRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSIRecord + emptyRequest + testFailed + e);
+            fail(testGetSIRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -294,7 +294,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiRecordsRequestDTO req = new SiRecordsRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiRecordsResponseDTO result = instance.getSIRecord(req);
@@ -313,21 +313,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetInspectionRecord_NullRequest() {
+    public void testGetInspectionRecord() {
         try {
             //Arrange
             SiIdentificationRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiIdentificationResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiIdentificationResponseDTO expResult = null;
 
             //Act
             SiIdentificationResponseDTO result = instance.getInspectionRecord(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetInspectionRecord + emptyRequest + testPassed);
+            System.out.println(testGetInspectionRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetInspectionRecord + emptyRequest + testFailed + e);
+            fail(testGetInspectionRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -340,7 +340,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiIdentificationRequestDTO req = new SiIdentificationRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiIdentificationResponseDTO result = instance.getInspectionRecord(req);
@@ -359,21 +359,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSiInitiationParam_NullRequest() {
+    public void testGetSiInitiationParam() {
         try {
             //Arrange
             SiInitiateRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiInitiateResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiInitiateResponseDTO expResult = null;
 
             //Act
             SiInitiateResponseDTO result = instance.getSiInitiationParam(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSiInitiationParam + emptyRequest + testPassed);
+            System.out.println(testGetSiInitiationParam + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSiInitiationParam + emptyRequest + testFailed + e);
+            fail(testGetSiInitiationParam + nullRequest + testFailed + e);
         }
     }
 
@@ -386,7 +386,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiInitiateRequestDTO req = new SiInitiateRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiInitiateResponseDTO result = instance.getSiInitiationParam(req);
@@ -405,39 +405,39 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionSave_NullRequest() {
+    public void testIpInspectionSave() {
         try {
             //Arrange
             SaveSourceInspectionRowRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SaveSourceInspectionRowResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SaveSourceInspectionRowResponseDTO expResult = null;
 
             //Act
             SaveSourceInspectionRowResponseDTO result = instance.ipInspectionSave(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionSave + emptyRequest + testPassed);
+            System.out.println(testIpInspectionSave + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionSave + emptyRequest + testFailed + e);
+            fail(testIpInspectionSave + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of ipInspectionSave method, of class SourceInspectionController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testIpInspectionSave_EmptyRequest() {
         try {
             //Arrange
             SaveSourceInspectionRowRequestDTO req = new SaveSourceInspectionRowRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SaveSourceInspectionRowResponseDTO result = instance.ipInspectionSave(req);
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testIpInspectionSave + emptyRequest + testPassed);
@@ -451,21 +451,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testReassignSi_NullRequest() {
+    public void testReassignSi() {
         try {
             //Arrange
             ReassignSiRequestDTO request = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        ReassignSiResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            ReassignSiResponseDTO expResult = null;
 
             //Act
             ReassignSiResponseDTO result = instance.reassignSi(request);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReassignSi + emptyRequest + testPassed);
+            System.out.println(testReassignSi + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReassignSi + emptyRequest + testFailed + e);
+            fail(testReassignSi + nullRequest + testFailed + e);
         }
     }
 
@@ -478,7 +478,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             ReassignSiRequestDTO request = new ReassignSiRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             ReassignSiResponseDTO result = instance.reassignSi(request);
@@ -493,30 +493,32 @@ public class SourceInspectionControllerTest {
     }
 
     /**
-     * Test of reassignCorrectiveAction method, of class SourceInspectionController.
+     * Test of reassignCorrectiveAction method, of class
+     * SourceInspectionController.
      */
     //@Ignore
     @Test
-    public void testReassignCorrectiveAction_NullRequest() {
+    public void testReassignCorrectiveAction() {
         try {
             //Arrange
             SiStdLinesRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiStdLinesResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiStdLinesResponseDTO expResult = null;
 
             //Act
             SiStdLinesResponseDTO result = instance.reassignCorrectiveAction(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReassignCorrectiveAction + emptyRequest + testPassed);
+            System.out.println(testReassignCorrectiveAction + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReassignCorrectiveAction + emptyRequest + testFailed + e);
+            fail(testReassignCorrectiveAction + nullRequest + testFailed + e);
         }
     }
 
     /**
-     * Test of reassignCorrectiveAction method, of class SourceInspectionController.
+     * Test of reassignCorrectiveAction method, of class
+     * SourceInspectionController.
      */
     //@Ignore
     @Test
@@ -524,7 +526,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiStdLinesRequestDTO req = new SiStdLinesRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiStdLinesResponseDTO result = instance.reassignCorrectiveAction(req);
@@ -543,30 +545,30 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testIpInspectionCleanup_NullRequest() {
+    public void testIpInspectionCleanup() {
         try {
             //Arrange
             SaveSourceInspectionRowRequestDTO req = null;
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
-        SourceInspectionController instance = new SourceInspectionController();
-        SaveSourceInspectionRowRequestDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SaveSourceInspectionRowRequestDTO expResult = null;
 
             //Act
             SaveSourceInspectionRowRequestDTO result = instance.ipInspectionCleanup(req, request);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIpInspectionCleanup + emptyRequest + testPassed);
+            System.out.println(testIpInspectionCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIpInspectionCleanup + emptyRequest + testFailed + e);
+            fail(testIpInspectionCleanup + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of ipInspectionCleanup method, of class SourceInspectionController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testIpInspectionCleanup_EmptyRequest() {
         try {
@@ -574,7 +576,7 @@ public class SourceInspectionControllerTest {
             SaveSourceInspectionRowRequestDTO req = new SaveSourceInspectionRowRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SaveSourceInspectionRowRequestDTO result = instance.ipInspectionCleanup(req, request);
@@ -593,21 +595,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testLockAudit_NullRequest() {
+    public void testLockAudit() {
         try {
             //Arrange
             SiIdentificationRequestDTO aRequest = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        RecordLockingResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            RecordLockingResponseDTO expResult = null;
 
             //Act
             RecordLockingResponseDTO result = instance.lockAudit(aRequest);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testLockAudit + emptyRequest + testPassed);
+            System.out.println(testLockAudit + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLockAudit + emptyRequest + testFailed + e);
+            fail(testLockAudit + nullRequest + testFailed + e);
         }
     }
 
@@ -620,7 +622,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiIdentificationRequestDTO aRequest = new SiIdentificationRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             RecordLockingResponseDTO result = instance.lockAudit(aRequest);
@@ -639,21 +641,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnlockSiInspection_NullRequest() {
+    public void testUnlockSiInspection() {
         try {
             //Arrange
             SiIdentificationRequestDTO aRequest = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        RecordLockingResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            RecordLockingResponseDTO expResult = null;
 
             //Act
             RecordLockingResponseDTO result = instance.unlockSiInspection(aRequest);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUnlockSiInspection + emptyRequest + testPassed);
+            System.out.println(testUnlockSiInspection + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUnlockSiInspection + emptyRequest + testFailed + e);
+            fail(testUnlockSiInspection + nullRequest + testFailed + e);
         }
     }
 
@@ -666,7 +668,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiIdentificationRequestDTO aRequest = new SiIdentificationRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             RecordLockingResponseDTO result = instance.unlockSiInspection(aRequest);
@@ -681,32 +683,34 @@ public class SourceInspectionControllerTest {
     }
 
     /**
-     * Test of siInspectionUnlockLogout method, of class SourceInspectionController.
+     * Test of siInspectionUnlockLogout method, of class
+     * SourceInspectionController.
      */
     //@Ignore
     @Test
-    public void testSiInspectionUnlockLogout_NullRequest() {
+    public void testSiInspectionUnlockLogout() {
         try {
             //Arrange
             SiIdentificationRequestDTO aRequest = null;
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
-        SourceInspectionController instance = new SourceInspectionController();
-        RecordLockingResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            RecordLockingResponseDTO expResult = null;
 
             //Act
             RecordLockingResponseDTO result = instance.siInspectionUnlockLogout(aRequest, request);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSiInspectionUnlockLogout + emptyRequest + testPassed);
+            System.out.println(testSiInspectionUnlockLogout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSiInspectionUnlockLogout + emptyRequest + testFailed + e);
+            fail(testSiInspectionUnlockLogout + nullRequest + testFailed + e);
         }
     }
 
     /**
-     * Test of siInspectionUnlockLogout method, of class SourceInspectionController.
+     * Test of siInspectionUnlockLogout method, of class
+     * SourceInspectionController.
      */
     //@Ignore
     @Test
@@ -735,21 +739,21 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadReport_NullRequest() {
+    public void testDownloadReport() {
         try {
             //Arrange
             SiIdentificationRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        ResponseEntity expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            ResponseEntity expResult = null;
 
             //Act
             ResponseEntity result = instance.downloadReport(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDownloadReport + emptyRequest + testPassed);
+            System.out.println(testDownloadReport + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDownloadReport + emptyRequest + testFailed + e);
+            fail(testDownloadReport + nullRequest + testFailed + e);
         }
     }
 
@@ -762,7 +766,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             SiIdentificationRequestDTO req = new SiIdentificationRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             ResponseEntity result = instance.downloadReport(req);
@@ -781,24 +785,24 @@ public class SourceInspectionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPwAdmin_NullRequest() {
+    public void testGetPwAdmin() {
         try {
             //Arrange
             pwAdminRequestDTO req = null;
-        SourceInspectionController instance = new SourceInspectionController();
-        SiPwAdminResponseDTO expResult = null;
+            SourceInspectionController instance = new SourceInspectionController();
+            SiPwAdminResponseDTO expResult = null;
 
             //Act
             SiPwAdminResponseDTO result = instance.getPwAdmin(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPwAdmin + emptyRequest + testPassed);
+            System.out.println(testGetPwAdmin + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPwAdmin + emptyRequest + testFailed + e);
+            fail(testGetPwAdmin + nullRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getPwAdmin method, of class SourceInspectionController.
      */
@@ -808,7 +812,7 @@ public class SourceInspectionControllerTest {
         try {
             //Arrange
             pwAdminRequestDTO req = new pwAdminRequestDTO();
-        SourceInspectionController instance = new SourceInspectionController();
+            SourceInspectionController instance = new SourceInspectionController();
 
             //Act
             SiPwAdminResponseDTO result = instance.getPwAdmin(req);
@@ -821,5 +825,5 @@ public class SourceInspectionControllerTest {
             fail(testGetPwAdmin + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

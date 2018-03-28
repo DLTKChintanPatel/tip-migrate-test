@@ -24,6 +24,7 @@ import org.junit.Ignore;
 //@Ignore
 public class ConfigurationControllerTest {
 
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -58,6 +59,7 @@ public class ConfigurationControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public ConfigurationControllerTest() {
     }
@@ -75,7 +77,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCapabilityCodeList_NullRequest() {
+    public void testGetCapabilityCodeList() {
         try {
             //Arrange
             CodeRequestDTO req = null;
@@ -87,9 +89,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetCapabilityCodeList + emptyRequest + testPassed);
+            System.out.println(testGetCapabilityCodeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCapabilityCodeList + emptyRequest + testFailed + e);
+            fail(testGetCapabilityCodeList + nullRequest + testFailed + e);
         }
     }
 
@@ -122,7 +124,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateCapabilityCode_NullRequest() {
+    public void testCreateCapabilityCode() {
         try {
             //Arrange
             CodeCreateRequestDTO req = null;
@@ -134,9 +136,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateCapabilityCode + emptyRequest + testPassed);
+            System.out.println(testCreateCapabilityCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateCapabilityCode + emptyRequest + testFailed + e);
+            fail(testCreateCapabilityCode + nullRequest + testFailed + e);
         }
     }
 
@@ -169,7 +171,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateCapabilityCode_NullRequest() {
+    public void testUpdateCapabilityCode() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -181,9 +183,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateCapabilityCode + emptyRequest + testPassed);
+            System.out.println(testUpdateCapabilityCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateCapabilityCode + emptyRequest + testFailed + e);
+            fail(testUpdateCapabilityCode + nullRequest + testFailed + e);
         }
     }
 
@@ -217,7 +219,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testReactivateCapabilityCode_NullRequest() {
+    public void testReactivateCapabilityCode() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -229,9 +231,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReactivateCapabilityCode + emptyRequest + testPassed);
+            System.out.println(testReactivateCapabilityCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReactivateCapabilityCode + emptyRequest + testFailed + e);
+            fail(testReactivateCapabilityCode + nullRequest + testFailed + e);
         }
     }
 
@@ -266,7 +268,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteCapabilityCodeList_NullRequest() {
+    public void testDeleteCapabilityCodeList() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -278,9 +280,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteCapabilityCodeList + emptyRequest + testPassed);
+            System.out.println(testDeleteCapabilityCodeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteCapabilityCodeList + emptyRequest + testFailed + e);
+            fail(testDeleteCapabilityCodeList + nullRequest + testFailed + e);
         }
     }
 
@@ -314,7 +316,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierTypeList_NullRequest() {
+    public void testGetSupplierTypeList() {
         try {
             //Arrange
             CodeRequestDTO req = null;
@@ -326,9 +328,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierTypeList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierTypeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierTypeList + emptyRequest + testFailed + e);
+            fail(testGetSupplierTypeList + nullRequest + testFailed + e);
         }
     }
 
@@ -361,7 +363,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateSupplierType_NullRequest() {
+    public void testCreateSupplierType() {
         try {
             //Arrange
             CodeCreateRequestDTO req = null;
@@ -373,9 +375,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateSupplierType + emptyRequest + testPassed);
+            System.out.println(testCreateSupplierType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateSupplierType + emptyRequest + testFailed + e);
+            fail(testCreateSupplierType + nullRequest + testFailed + e);
         }
     }
 
@@ -408,7 +410,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateSupplierType_NullRequest() {
+    public void testUpdateSupplierType() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -420,9 +422,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSupplierType + emptyRequest + testPassed);
+            System.out.println(testUpdateSupplierType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSupplierType + emptyRequest + testFailed + e);
+            fail(testUpdateSupplierType + nullRequest + testFailed + e);
         }
     }
 
@@ -455,7 +457,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testReactivateSupplierType_NullRequest() {
+    public void testReactivateSupplierType() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -467,9 +469,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReactivateSupplierType + emptyRequest + testPassed);
+            System.out.println(testReactivateSupplierType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReactivateSupplierType + emptyRequest + testFailed + e);
+            fail(testReactivateSupplierType + nullRequest + testFailed + e);
         }
     }
 
@@ -502,7 +504,7 @@ public class ConfigurationControllerTest {
      */
     //Ignore
     @Test
-    public void testDeleteSupplierType_NullRequest() {
+    public void testDeleteSupplierType() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -514,9 +516,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteSupplierType + emptyRequest + testPassed);
+            System.out.println(testDeleteSupplierType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteSupplierType + emptyRequest + testFailed + e);
+            fail(testDeleteSupplierType + nullRequest + testFailed + e);
         }
     }
 
@@ -549,7 +551,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSurveyApprovalList_NullRequest() {
+    public void testGetSurveyApprovalList() {
         try {
             //Arrange
             CodeRequestDTO req = null;
@@ -561,9 +563,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSurveyApprovalList + emptyRequest + testPassed);
+            System.out.println(testGetSurveyApprovalList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSurveyApprovalList + emptyRequest + testFailed + e);
+            fail(testGetSurveyApprovalList + nullRequest + testFailed + e);
         }
     }
 
@@ -597,7 +599,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateSurveyApprovalClass_NullRequest() {
+    public void testCreateSurveyApprovalClass() {
         try {
             //Arrange
             CodeCreateRequestDTO req = null;
@@ -609,9 +611,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateSurveyApprovalClass + emptyRequest + testPassed);
+            System.out.println(testCreateSurveyApprovalClass + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateSurveyApprovalClass + emptyRequest + testFailed + e);
+            fail(testCreateSurveyApprovalClass + nullRequest + testFailed + e);
         }
     }
 
@@ -645,7 +647,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateSurveyApproval_NullRequest() {
+    public void testUpdateSurveyApproval() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -657,9 +659,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSurveyApproval + emptyRequest + testPassed);
+            System.out.println(testUpdateSurveyApproval + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSurveyApproval + emptyRequest + testFailed + e);
+            fail(testUpdateSurveyApproval + nullRequest + testFailed + e);
         }
     }
 
@@ -693,7 +695,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testReactivateSurveyApproval_NullRequest() {
+    public void testReactivateSurveyApproval() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -705,9 +707,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReactivateSurveyApproval + emptyRequest + testPassed);
+            System.out.println(testReactivateSurveyApproval + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReactivateSurveyApproval + emptyRequest + testFailed + e);
+            fail(testReactivateSurveyApproval + nullRequest + testFailed + e);
         }
     }
 
@@ -741,7 +743,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteSurveyApproval_NullRequest() {
+    public void testDeleteSurveyApproval() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -753,9 +755,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteSurveyApproval + emptyRequest + testPassed);
+            System.out.println(testDeleteSurveyApproval + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteSurveyApproval + emptyRequest + testFailed + e);
+            fail(testDeleteSurveyApproval + nullRequest + testFailed + e);
         }
     }
 
@@ -789,7 +791,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierStatusCodeList_NullRequest() {
+    public void testGetSupplierStatusCodeList() {
         try {
             //Arrange
             CodeRequestDTO req = null;
@@ -801,9 +803,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierStatusCodeList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierStatusCodeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierStatusCodeList + emptyRequest + testFailed + e);
+            fail(testGetSupplierStatusCodeList + nullRequest + testFailed + e);
         }
     }
 
@@ -838,7 +840,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateSupplierStatusCode_NullRequest() {
+    public void testCreateSupplierStatusCode() {
         try {
             //Arrange
             SupplierStatusCreateRequestDTO req = null;
@@ -850,9 +852,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateSupplierStatusCode + emptyRequest + testPassed);
+            System.out.println(testCreateSupplierStatusCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateSupplierStatusCode + emptyRequest + testFailed + e);
+            fail(testCreateSupplierStatusCode + nullRequest + testFailed + e);
         }
     }
 
@@ -887,7 +889,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateSupplierStatusCode_NullRequest() {
+    public void testUpdateSupplierStatusCode() {
         try {
             //Arrange
             SupplierStatusCodeUpdateRequestDTO req = null;
@@ -899,9 +901,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSupplierStatusCode + emptyRequest + testPassed);
+            System.out.println(testUpdateSupplierStatusCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSupplierStatusCode + emptyRequest + testFailed + e);
+            fail(testUpdateSupplierStatusCode + nullRequest + testFailed + e);
         }
     }
 
@@ -936,7 +938,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testReactivateSupplierStatusCode_NullRequest() {
+    public void testReactivateSupplierStatusCode() {
         try {
             //Arrange
             SupplierStatusCodeUpdateRequestDTO req = null;
@@ -948,9 +950,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReactivateSupplierStatusCode + emptyRequest + testPassed);
+            System.out.println(testReactivateSupplierStatusCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReactivateSupplierStatusCode + emptyRequest + testFailed + e);
+            fail(testReactivateSupplierStatusCode + nullRequest + testFailed + e);
         }
     }
 
@@ -985,7 +987,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteSupplierStatusCodeList_NullRequest() {
+    public void testDeleteSupplierStatusCodeList() {
         try {
             //Arrange
             SupplierStatusCodeUpdateRequestDTO req = null;
@@ -997,9 +999,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteSupplierStatusCodeList + emptyRequest + testPassed);
+            System.out.println(testDeleteSupplierStatusCodeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteSupplierStatusCodeList + emptyRequest + testFailed + e);
+            fail(testDeleteSupplierStatusCodeList + nullRequest + testFailed + e);
         }
     }
 
@@ -1033,7 +1035,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSrQICCodesList_NullRequest() {
+    public void testGetSrQICCodesList() {
         try {
             //Arrange
             CodeRequestDTO req = null;
@@ -1045,9 +1047,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSrQICCodesList + emptyRequest + testPassed);
+            System.out.println(testGetSrQICCodesList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSrQICCodesList + emptyRequest + testFailed + e);
+            fail(testGetSrQICCodesList + nullRequest + testFailed + e);
         }
     }
 
@@ -1080,7 +1082,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateSrQICCode_NullRequest() {
+    public void testCreateSrQICCode() {
         try {
             //Arrange
             CodeCreateRequestDTO req = null;
@@ -1092,9 +1094,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateSrQICCode + emptyRequest + testPassed);
+            System.out.println(testCreateSrQICCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateSrQICCode + emptyRequest + testFailed + e);
+            fail(testCreateSrQICCode + nullRequest + testFailed + e);
         }
     }
 
@@ -1127,7 +1129,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateSrQICCode_NullRequest() {
+    public void testUpdateSrQICCode() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = null;
@@ -1139,9 +1141,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSrQICCode + emptyRequest + testPassed);
+            System.out.println(testUpdateSrQICCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSrQICCode + emptyRequest + testFailed + e);
+            fail(testUpdateSrQICCode + nullRequest + testFailed + e);
         }
     }
 
@@ -1150,7 +1152,7 @@ public class ConfigurationControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateSrQICCode() {
+    public void testUpdateSrQICCode_EmptyRequest() {
         try {
             //Arrange
             CodeUpdateRequestDTO req = new CodeUpdateRequestDTO();
@@ -1186,9 +1188,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteSrQICCode + emptyRequest + testPassed);
+            System.out.println(testDeleteSrQICCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteSrQICCode + emptyRequest + testFailed + e);
+            fail(testDeleteSrQICCode + nullRequest + testFailed + e);
         }
     }
 
@@ -1233,9 +1235,9 @@ public class ConfigurationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testReactivateSrQICCode + emptyRequest + testPassed);
+            System.out.println(testReactivateSrQICCode + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testReactivateSrQICCode + emptyRequest + testFailed + e);
+            fail(testReactivateSrQICCode + nullRequest + testFailed + e);
         }
     }
 

@@ -45,7 +45,7 @@ public class TestInspectionValidateControllerTest {
      */
     //@Ignore
     @Test
-    public void testTestInspectList_NullRequest() {
+    public void testTestInspectList() {
         try {
             //Arrange
             TestInspectValidationRequestDTO request = null;
@@ -57,9 +57,9 @@ public class TestInspectionValidateControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testTestInspectList + emptyRequest + testPassed);
+            System.out.println(testTestInspectList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testTestInspectList + emptyRequest + testFailed + e);
+            fail(testTestInspectList + nullRequest + testFailed + e);
         }
     }
 

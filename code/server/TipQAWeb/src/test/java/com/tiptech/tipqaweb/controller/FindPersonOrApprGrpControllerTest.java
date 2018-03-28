@@ -14,7 +14,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class FindPersonOrApprGrpControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -25,6 +26,7 @@ public class FindPersonOrApprGrpControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public FindPersonOrApprGrpControllerTest() {
     }
@@ -43,7 +45,7 @@ public class FindPersonOrApprGrpControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindPersonOrApprGrp_NullRequest() {
+    public void testFindPersonOrApprGrp() {
         try {
             //Arrange
             FindPersonOrApprGrpRequestDTO request = null;

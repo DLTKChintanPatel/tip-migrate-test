@@ -31,136 +31,167 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author lgh
  */
-
 @Controller(value = "NonconformanceDispositionManagerController")
 public class NonconformanceDispositionManagerController {
-    
+
     final static Logger logger = LogManager.getLogger(NonconformanceDispositionManagerController.class);
-    
+
     @Autowired
     private NonconformanceDispositionManagerService nonconformanceDispositionManagerService;
-    
+
     @Autowired
     private RecordLockingService recordLockingService;
-    
+
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private ServletContext context;
-    
+
     @RequestMapping(value = "getDispositionManagerData", method = RequestMethod.PUT)
-    public @ResponseBody List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO aRequest) {
-        try {
-            return nonconformanceDispositionManagerService.getDispositionManagerData(aRequest);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            List<NonconformanceDispositionManagerDTO> response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            return response;
-        }        
-    }
-    
-    @RequestMapping(value = "getDispositionManagerAuditData", method = RequestMethod.PUT)
-    public @ResponseBody List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(@RequestBody NonconformanceGetRequestDTO aRequest) {
-        try {
-            return nonconformanceDispositionManagerService.getDispositionManagerAuditData(aRequest);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            List<NonconformanceDispositionManagerDTO> response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            return response;
-        }        
-    }
-    
-    @RequestMapping(value = "/insertDispositionManagerData", method = RequestMethod.PUT)
-    public @ResponseBody List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO aRequest){
-        try{
-            return nonconformanceDispositionManagerService.insertDispositionManagerData(aRequest);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            List<NonconformanceDispositionManagerDTO> response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            return response;
-        }
-    }
-    
-    @RequestMapping(value = "/saveDispositionManagerData", method = RequestMethod.PUT)
-    public @ResponseBody List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody DispositionManagerRequestDTO aRequest){
-        try{
-            return nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            List<NonconformanceDispositionManagerDTO> response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            return response;
-        }
-    }
-    
-    @RequestMapping(value = "/saveDispositionManagerData/cleanup", method = RequestMethod.PUT)
-    public @ResponseBody List<NonconformanceDispositionManagerDTO> cleanup(@RequestBody DispositionManagerRequestDTO aRequest, HttpServletRequest request){
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO aRequest) {
         List<NonconformanceDispositionManagerDTO> response = null;
-        if(aRequest.getActionCompletedBy() != null){
-            try{
-                response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
-            } catch (Exception e) {
-                logger.error(e.getMessage(), e);
-                response = new ArrayList();
-                response.add(new NonconformanceDispositionManagerDTO());
-                response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return nonconformanceDispositionManagerService.getDispositionManagerData(aRequest);
             }
-        }
-        try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), "");
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ArrayList();
             response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.get(0).setMessage(e.getMessage());
         }
-        try {
-            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new ArrayList();
-            response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }      
         return response;
     }
-    
+
+    @RequestMapping(value = "getDispositionManagerAuditData", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        List<NonconformanceDispositionManagerDTO> response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return nonconformanceDispositionManagerService.getDispositionManagerAuditData(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/insertDispositionManagerData", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO aRequest) {
+        List<NonconformanceDispositionManagerDTO> response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return nonconformanceDispositionManagerService.insertDispositionManagerData(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveDispositionManagerData", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(@RequestBody DispositionManagerRequestDTO aRequest) {
+        List<NonconformanceDispositionManagerDTO> response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/saveDispositionManagerData/cleanup", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> cleanup(@RequestBody DispositionManagerRequestDTO aRequest, HttpServletRequest request) {
+        List<NonconformanceDispositionManagerDTO> response = null;
+        //if (aRequest.getActionCompletedBy() != null) {
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                if (aRequest.getActionCompletedBy() != null) {
+                    response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage(e.getMessage());
+        }
+        //}
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), "");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage(e.getMessage());
+            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ArrayList();
+            response.add(new NonconformanceDispositionManagerDTO());
+            response.get(0).setMessage(e.getMessage());
+            response.get(0).setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/updateDispositionLine", method = RequestMethod.PUT)
-    public @ResponseBody List<NonconformanceDispositionManagerDTO> updateDispositionLine(@RequestBody NcDispositionManagerSaveRequestDTO aRequest){
-        try{
-            return nonconformanceDispositionManagerService.updateDispositionLine(aRequest);
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> updateDispositionLine(@RequestBody NcDispositionManagerSaveRequestDTO aRequest) {
+        List<NonconformanceDispositionManagerDTO> response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return nonconformanceDispositionManagerService.updateDispositionLine(aRequest);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            List<NonconformanceDispositionManagerDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new NonconformanceDispositionManagerDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            return response;
-        }
-    }
-    
-    @RequestMapping(value = "/insertDisposition", method = RequestMethod.PUT)
-    public @ResponseBody Boolean insertDisposition(@RequestBody NcDispositionManagerSaveRequestDTO aRequest){
-        boolean response = false;
-        try{
-            response = nonconformanceDispositionManagerService.insertDisposition(aRequest);
-        } catch (Exception e) {
-            e.printStackTrace();
-            logger.error(e.getMessage(), e);
+            response.get(0).setMessage(e.getMessage());
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/insertDisposition", method = RequestMethod.PUT)
+    public @ResponseBody
+    Boolean insertDisposition(@RequestBody NcDispositionManagerSaveRequestDTO aRequest) {
+        boolean response = false;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceDispositionManagerService.insertDisposition(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = false;
+        }
+        return response;
+    }
+
 }

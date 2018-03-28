@@ -10,7 +10,7 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class CommonServerCallsControllerTest {
     
     public CommonServerCallsControllerTest() {
@@ -24,11 +24,9 @@ public class CommonServerCallsControllerTest {
     public static void tearDownClass() {
     }
 
-    @Ignore
+    //@Ignore
     @Test
     public void testSomeMethod() {
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
     }
     
 }

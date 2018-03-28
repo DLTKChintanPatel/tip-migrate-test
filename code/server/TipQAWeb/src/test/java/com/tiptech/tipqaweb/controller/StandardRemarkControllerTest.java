@@ -44,7 +44,7 @@ public class StandardRemarkControllerTest {
      */
     //@Ignore
     @Test
-    public void testFindPersonOrApprGrp_NullRequest() {
+    public void testFindPersonOrApprGrp() {
         try {
             //Arrange
             StandardRemarkRequestDTO request = null;
@@ -56,9 +56,9 @@ public class StandardRemarkControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testFindPersonOrApprGrp + emptyRequest + testPassed);
+            System.out.println(testFindPersonOrApprGrp + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testFindPersonOrApprGrp + emptyRequest + testFailed + e);
+            fail(testFindPersonOrApprGrp + nullRequest + testFailed + e);
         }
     }
 

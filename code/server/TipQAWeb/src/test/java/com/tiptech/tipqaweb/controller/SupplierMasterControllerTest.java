@@ -194,9 +194,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierList + emptyRequest + testFailed + e);
+            fail(testGetSupplierList + nullRequest + testFailed + e);
         }
     }
 
@@ -239,9 +239,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertNotNull(result);
-            System.out.println(testGetDefaultVNumbers + emptyRequest + testPassed);
+            System.out.println(testGetDefaultVNumbers + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDefaultVNumbers + emptyRequest + testFailed + e);
+            fail(testGetDefaultVNumbers + nullRequest + testFailed + e);
         }
     }
 
@@ -262,9 +262,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierSubtiers + emptyRequest + testPassed);
+            System.out.println(testGetSupplierSubtiers + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierSubtiers + emptyRequest + testFailed + e);
+            fail(testGetSupplierSubtiers + nullRequest + testFailed + e);
         }
     }
 
@@ -309,9 +309,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierSubtiersList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierSubtiersList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierSubtiersList + emptyRequest + testFailed + e);
+            fail(testGetSupplierSubtiersList + nullRequest + testFailed + e);
         }
     }
 
@@ -356,9 +356,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testAddSubtierSupplier + emptyRequest + testPassed);
+            System.out.println(testAddSubtierSupplier + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testAddSubtierSupplier + emptyRequest + testFailed + e);
+            fail(testAddSubtierSupplier + nullRequest + testFailed + e);
         }
     }
 
@@ -402,9 +402,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDelSubtierSupplier + emptyRequest + testPassed);
+            System.out.println(testDelSubtierSupplier + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDelSubtierSupplier + emptyRequest + testFailed + e);
+            fail(testDelSubtierSupplier + nullRequest + testFailed + e);
         }
     }
 
@@ -448,9 +448,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateOrUpdate + emptyRequest + testPassed);
+            System.out.println(testCreateOrUpdate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateOrUpdate + emptyRequest + testFailed + e);
+            fail(testCreateOrUpdate + nullRequest + testFailed + e);
         }
     }
 
@@ -494,9 +494,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSupplierRecoveryList + emptyRequest + testPassed);
+            System.out.println(testSupplierRecoveryList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSupplierRecoveryList + emptyRequest + testFailed + e);
+            fail(testSupplierRecoveryList + nullRequest + testFailed + e);
         }
     }
 
@@ -541,9 +541,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierRecoveryDocumentTypeList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierRecoveryDocumentTypeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierRecoveryDocumentTypeList + emptyRequest + testFailed + e);
+            fail(testGetSupplierRecoveryDocumentTypeList + nullRequest + testFailed + e);
         }
     }
 
@@ -589,9 +589,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSupplierProcessCapabilityList_BaseSupplierRequestDTO + emptyRequest + testPassed);
+            System.out.println(testSupplierProcessCapabilityList_BaseSupplierRequestDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSupplierProcessCapabilityList_BaseSupplierRequestDTO + emptyRequest + testFailed + e);
+            fail(testSupplierProcessCapabilityList_BaseSupplierRequestDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -637,9 +637,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSupplierProcessCapabilityList_ProcessCapabilityUpdateRequestDTO + emptyRequest + testPassed);
+            System.out.println(testSupplierProcessCapabilityList_ProcessCapabilityUpdateRequestDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSupplierProcessCapabilityList_ProcessCapabilityUpdateRequestDTO + emptyRequest + testFailed + e);
+            fail(testSupplierProcessCapabilityList_ProcessCapabilityUpdateRequestDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -684,9 +684,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetProcessCodesForSr + emptyRequest + testPassed);
+            System.out.println(testGetProcessCodesForSr + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetProcessCodesForSr + emptyRequest + testFailed + e);
+            fail(testGetProcessCodesForSr + nullRequest + testFailed + e);
         }
     }
 
@@ -730,9 +730,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSiteDetails + emptyRequest + testPassed);
+            System.out.println(testGetSiteDetails + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSiteDetails + emptyRequest + testFailed + e);
+            fail(testGetSiteDetails + nullRequest + testFailed + e);
         }
     }
 
@@ -777,9 +777,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCreateOrUpdateSiteDetails + emptyRequest + testPassed);
+            System.out.println(testCreateOrUpdateSiteDetails + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCreateOrUpdateSiteDetails + emptyRequest + testFailed + e);
+            fail(testCreateOrUpdateSiteDetails + nullRequest + testFailed + e);
         }
     }
 
@@ -824,9 +824,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetReportSetupRecord + emptyRequest + testPassed);
+            System.out.println(testGetReportSetupRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetReportSetupRecord + emptyRequest + testFailed + e);
+            fail(testGetReportSetupRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -870,9 +870,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveReportSetupRecord + emptyRequest + testPassed);
+            System.out.println(testSaveReportSetupRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveReportSetupRecord + emptyRequest + testFailed + e);
+            fail(testSaveReportSetupRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -916,9 +916,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSurveyRecord + emptyRequest + testPassed);
+            System.out.println(testGetSurveyRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSurveyRecord + emptyRequest + testFailed + e);
+            fail(testGetSurveyRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -962,9 +962,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveSurveyRecord + emptyRequest + testPassed);
+            System.out.println(testSaveSurveyRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveSurveyRecord + emptyRequest + testFailed + e);
+            fail(testSaveSurveyRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -1008,9 +1008,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierSiteCodes + emptyRequest + testPassed);
+            System.out.println(testGetSupplierSiteCodes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierSiteCodes + emptyRequest + testFailed + e);
+            fail(testGetSupplierSiteCodes + nullRequest + testFailed + e);
         }
     }
 
@@ -1055,9 +1055,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDefaultInternalContacts + emptyRequest + testPassed);
+            System.out.println(testGetDefaultInternalContacts + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDefaultInternalContacts + emptyRequest + testFailed + e);
+            fail(testGetDefaultInternalContacts + nullRequest + testFailed + e);
         }
     }
 
@@ -1102,9 +1102,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierStatusList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierStatusList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierStatusList + emptyRequest + testFailed + e);
+            fail(testGetSupplierStatusList + nullRequest + testFailed + e);
         }
     }
 
@@ -1148,9 +1148,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSupplierStatus + emptyRequest + testPassed);
+            System.out.println(testUpdateSupplierStatus + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSupplierStatus + emptyRequest + testFailed + e);
+            fail(testUpdateSupplierStatus + nullRequest + testFailed + e);
         }
     }
 
@@ -1194,9 +1194,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPartStatusList + emptyRequest + testPassed);
+            System.out.println(testGetPartStatusList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPartStatusList + emptyRequest + testFailed + e);
+            fail(testGetPartStatusList + nullRequest + testFailed + e);
         }
     }
 
@@ -1240,9 +1240,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSavePartStatus + emptyRequest + testPassed);
+            System.out.println(testSavePartStatus + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSavePartStatus + emptyRequest + testFailed + e);
+            fail(testSavePartStatus + nullRequest + testFailed + e);
         }
     }
 
@@ -1286,9 +1286,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPartStatusRecord + emptyRequest + testPassed);
+            System.out.println(testGetPartStatusRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPartStatusRecord + emptyRequest + testFailed + e);
+            fail(testGetPartStatusRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -1332,9 +1332,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetHostOrganization + emptyRequest + testPassed);
+            System.out.println(testGetHostOrganization + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetHostOrganization + emptyRequest + testFailed + e);
+            fail(testGetHostOrganization + nullRequest + testFailed + e);
         }
     }
 
@@ -1379,9 +1379,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testProcessPartStatusMassUpdate + emptyRequest + testPassed);
+            System.out.println(testProcessPartStatusMassUpdate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testProcessPartStatusMassUpdate + emptyRequest + testFailed + e);
+            fail(testProcessPartStatusMassUpdate + nullRequest + testFailed + e);
         }
     }
 
@@ -1426,9 +1426,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetEffectiveDateFlags + emptyRequest + testPassed);
+            System.out.println(testGetEffectiveDateFlags + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetEffectiveDateFlags + emptyRequest + testFailed + e);
+            fail(testGetEffectiveDateFlags + nullRequest + testFailed + e);
         }
     }
 
@@ -1472,9 +1472,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeletePartStatus + emptyRequest + testPassed);
+            System.out.println(testDeletePartStatus + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeletePartStatus + emptyRequest + testFailed + e);
+            fail(testDeletePartStatus + nullRequest + testFailed + e);
         }
     }
 
@@ -1518,9 +1518,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetCommodityStatusList + emptyRequest + testPassed);
+            System.out.println(testGetCommodityStatusList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCommodityStatusList + emptyRequest + testFailed + e);
+            fail(testGetCommodityStatusList + nullRequest + testFailed + e);
         }
     }
 
@@ -1564,9 +1564,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveCommodityStatus + emptyRequest + testPassed);
+            System.out.println(testSaveCommodityStatus + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveCommodityStatus + emptyRequest + testFailed + e);
+            fail(testSaveCommodityStatus + nullRequest + testFailed + e);
         }
     }
 
@@ -1611,9 +1611,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetCommodityStatusRecord + emptyRequest + testPassed);
+            System.out.println(testGetCommodityStatusRecord + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCommodityStatusRecord + emptyRequest + testFailed + e);
+            fail(testGetCommodityStatusRecord + nullRequest + testFailed + e);
         }
     }
 
@@ -1659,9 +1659,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testProcessCommodityStatusMassUpdate + emptyRequest + testPassed);
+            System.out.println(testProcessCommodityStatusMassUpdate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testProcessCommodityStatusMassUpdate + emptyRequest + testFailed + e);
+            fail(testProcessCommodityStatusMassUpdate + nullRequest + testFailed + e);
         }
     }
 
@@ -1707,9 +1707,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetQualitativeAnanlysisData + emptyRequest + testPassed);
+            System.out.println(testGetQualitativeAnanlysisData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetQualitativeAnanlysisData + emptyRequest + testFailed + e);
+            fail(testGetQualitativeAnanlysisData + nullRequest + testFailed + e);
         }
     }
 
@@ -1754,9 +1754,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSrQICRanks + emptyRequest + testPassed);
+            System.out.println(testUpdateSrQICRanks + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSrQICRanks + emptyRequest + testFailed + e);
+            fail(testUpdateSrQICRanks + nullRequest + testFailed + e);
         }
     }
 
@@ -1801,9 +1801,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteCommodityStatus + emptyRequest + testPassed);
+            System.out.println(testDeleteCommodityStatus + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteCommodityStatus + emptyRequest + testFailed + e);
+            fail(testDeleteCommodityStatus + nullRequest + testFailed + e);
         }
     }
 
@@ -1847,9 +1847,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetCommCodeList + emptyRequest + testPassed);
+            System.out.println(testGetCommCodeList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCommCodeList + emptyRequest + testFailed + e);
+            fail(testGetCommCodeList + nullRequest + testFailed + e);
         }
     }
 
@@ -1894,9 +1894,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierPartCertificationList + emptyRequest + testPassed);
+            System.out.println(testGetSupplierPartCertificationList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierPartCertificationList + emptyRequest + testFailed + e);
+            fail(testGetSupplierPartCertificationList + nullRequest + testFailed + e);
         }
     }
 
@@ -1942,9 +1942,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSupplierPartCertificationList + emptyRequest + testPassed);
+            System.out.println(testUpdateSupplierPartCertificationList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSupplierPartCertificationList + emptyRequest + testFailed + e);
+            fail(testUpdateSupplierPartCertificationList + nullRequest + testFailed + e);
         }
     }
 
@@ -1989,9 +1989,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetPnCertParams + emptyRequest + testPassed);
+            System.out.println(testGetPnCertParams + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetPnCertParams + emptyRequest + testFailed + e);
+            fail(testGetPnCertParams + nullRequest + testFailed + e);
         }
     }
 
@@ -2035,9 +2035,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDmDocumentList + emptyRequest + testPassed);
+            System.out.println(testGetDmDocumentList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDmDocumentList + emptyRequest + testFailed + e);
+            fail(testGetDmDocumentList + nullRequest + testFailed + e);
         }
     }
 
@@ -2067,47 +2067,49 @@ public class SupplierMasterControllerTest {
     /**
      * Test of downloadDMDocument method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDownloadDMDocument() {
-        try {
-            //Arrange
-            DMDocumentDownloadRequestDTO req = null;
-            SupplierMasterController instance = new SupplierMasterController();
-            ResponseEntity expResult = null;
-
-            //Act
-            ResponseEntity result = instance.downloadDMDocument(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testDownloadDMDocument + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDownloadDMDocument + emptyRequest + testFailed + e);
-        }
+        //To be removed
+//        try {
+//            //Arrange
+//            DMDocumentDownloadRequestDTO req = null;
+//            SupplierMasterController instance = new SupplierMasterController();
+//            ResponseEntity expResult = null;
+//
+//            //Act
+//            ResponseEntity result = instance.downloadDMDocument(req);
+//
+//            //Assert
+//            assertEquals(expResult, result);
+//            System.out.println(testDownloadDMDocument + nullRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testDownloadDMDocument + nullRequest + testFailed + e);
+//        }
     }
 
     /**
      * Test of downloadDMDocument method, of class SupplierMasterController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDownloadDMDocument_EmptyRequest() {
-        try {
-            //Arrange
-            DMDocumentDownloadRequestDTO req = new DMDocumentDownloadRequestDTO();
-            SupplierMasterController instance = new SupplierMasterController();
-
-            //Act
-            ResponseEntity result = instance.downloadDMDocument(req);
-            resultValue = result.getStatusCode().toString();
-
-            //Assert
-            assertTrue(resultValue.contains(expHTTPCode));
-            System.out.println(testDownloadDMDocument + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testDownloadDMDocument + emptyRequest + testFailed + e);
-        }
+        //To be removed
+//        try {
+//            //Arrange
+//            DMDocumentDownloadRequestDTO req = new DMDocumentDownloadRequestDTO();
+//            SupplierMasterController instance = new SupplierMasterController();
+//
+//            //Act
+//            ResponseEntity result = instance.downloadDMDocument(req);
+//            resultValue = result.getStatusCode().toString();
+//
+//            //Assert
+//            assertTrue(resultValue.contains(expHTTPCode));
+//            System.out.println(testDownloadDMDocument + emptyRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testDownloadDMDocument + emptyRequest + testFailed + e);
+//        }
     }
 
     /**
@@ -2127,9 +2129,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetMaxDmRepository + emptyRequest + testPassed);
+            System.out.println(testGetMaxDmRepository + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetMaxDmRepository + emptyRequest + testFailed + e);
+            fail(testGetMaxDmRepository + nullRequest + testFailed + e);
         }
     }
 
@@ -2173,9 +2175,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDmRepository + emptyRequest + testPassed);
+            System.out.println(testGetDmRepository + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDmRepository + emptyRequest + testFailed + e);
+            fail(testGetDmRepository + nullRequest + testFailed + e);
         }
     }
 
@@ -2219,9 +2221,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetMaxDmDocument + emptyRequest + testPassed);
+            System.out.println(testGetMaxDmDocument + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetMaxDmDocument + emptyRequest + testFailed + e);
+            fail(testGetMaxDmDocument + nullRequest + testFailed + e);
         }
     }
 
@@ -2265,9 +2267,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDmDocument + emptyRequest + testPassed);
+            System.out.println(testGetDmDocument + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDmDocument + emptyRequest + testFailed + e);
+            fail(testGetDmDocument + nullRequest + testFailed + e);
         }
     }
 
@@ -2311,9 +2313,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testIsDmsnUnique + emptyRequest + testPassed);
+            System.out.println(testIsDmsnUnique + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testIsDmsnUnique + emptyRequest + testFailed + e);
+            fail(testIsDmsnUnique + nullRequest + testFailed + e);
         }
     }
 
@@ -2357,9 +2359,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testAddDmDocument + emptyRequest + testPassed);
+            System.out.println(testAddDmDocument + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testAddDmDocument + emptyRequest + testFailed + e);
+            fail(testAddDmDocument + nullRequest + testFailed + e);
         }
     }
 
@@ -2403,9 +2405,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetZNextId + emptyRequest + testPassed);
+            System.out.println(testGetZNextId + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetZNextId + emptyRequest + testFailed + e);
+            fail(testGetZNextId + nullRequest + testFailed + e);
         }
     }
 
@@ -2449,9 +2451,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveUserSavedQuery + emptyRequest + testPassed);
+            System.out.println(testSaveUserSavedQuery + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveUserSavedQuery + emptyRequest + testFailed + e);
+            fail(testSaveUserSavedQuery + nullRequest + testFailed + e);
         }
     }
 
@@ -2495,9 +2497,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetUserSavedQueries + emptyRequest + testPassed);
+            System.out.println(testGetUserSavedQueries + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetUserSavedQueries + emptyRequest + testFailed + e);
+            fail(testGetUserSavedQueries + nullRequest + testFailed + e);
         }
     }
 
@@ -2541,9 +2543,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteUserSavedQuery + emptyRequest + testPassed);
+            System.out.println(testDeleteUserSavedQuery + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteUserSavedQuery + emptyRequest + testFailed + e);
+            fail(testDeleteUserSavedQuery + nullRequest + testFailed + e);
         }
     }
 
@@ -2587,9 +2589,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testAddGDmVendorRel + emptyRequest + testPassed);
+            System.out.println(testAddGDmVendorRel + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testAddGDmVendorRel + emptyRequest + testFailed + e);
+            fail(testAddGDmVendorRel + nullRequest + testFailed + e);
         }
     }
 
@@ -2633,9 +2635,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteGDmVendorRel + emptyRequest + testPassed);
+            System.out.println(testDeleteGDmVendorRel + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteGDmVendorRel + emptyRequest + testFailed + e);
+            fail(testDeleteGDmVendorRel + nullRequest + testFailed + e);
         }
     }
 
@@ -2679,9 +2681,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetGVendor + emptyRequest + testPassed);
+            System.out.println(testGetGVendor + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetGVendor + emptyRequest + testFailed + e);
+            fail(testGetGVendor + nullRequest + testFailed + e);
         }
     }
 
@@ -2726,9 +2728,9 @@ public class SupplierMasterControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidatePartAndMfgPart + emptyRequest + testPassed);
+            System.out.println(testValidatePartAndMfgPart + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidatePartAndMfgPart + emptyRequest + testFailed + e);
+            fail(testValidatePartAndMfgPart + nullRequest + testFailed + e);
         }
     }
 

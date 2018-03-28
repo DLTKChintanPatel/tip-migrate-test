@@ -1,8 +1,7 @@
 package com.tiptech.tipqaservices.dto;
 
-
 public class TraceableConfigurationLotHeatCodeRequestDTO {
-    
+
     private String serialNumber;
     private String partNumber;
     private String masterBusinessUnit;
@@ -66,8 +65,16 @@ public class TraceableConfigurationLotHeatCodeRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
 
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Traceable Configuration Lot Heat Code request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
 
-    
+        return result;
+    }
+
 }

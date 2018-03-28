@@ -54,7 +54,7 @@ public class SupplierCommunicationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLetterSetupList_NullRequest() {
+    public void testGetLetterSetupList() {
         try {
             //Arrange
             BaseRequestDTO request = null;
@@ -66,9 +66,9 @@ public class SupplierCommunicationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLetterSetupList + emptyRequest + testPassed);
+            System.out.println(testGetLetterSetupList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLetterSetupList + emptyRequest + testFailed + e);
+            fail(testGetLetterSetupList + nullRequest + testFailed + e);
         }
     }
 
@@ -101,7 +101,7 @@ public class SupplierCommunicationControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveLetterSetup_NullRequest() {
+    public void testSaveLetterSetup() {
         try {
             //Arrange
             SupplierCommunicationSaveRequestDTO request = null;
@@ -113,9 +113,9 @@ public class SupplierCommunicationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveLetterSetup + emptyRequest + testPassed);
+            System.out.println(testSaveLetterSetup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveLetterSetup + emptyRequest + testFailed + e);
+            fail(testSaveLetterSetup + nullRequest + testFailed + e);
         }
     }
 
@@ -148,7 +148,7 @@ public class SupplierCommunicationControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteLetterSetup_NullRequest() {
+    public void testDeleteLetterSetup() {
         try {
             //Arrange
             SupplierCommunicationSaveRequestDTO request = null;
@@ -160,9 +160,9 @@ public class SupplierCommunicationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteLetterSetup + emptyRequest + testPassed);
+            System.out.println(testDeleteLetterSetup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteLetterSetup + emptyRequest + testFailed + e);
+            fail(testDeleteLetterSetup + nullRequest + testFailed + e);
         }
     }
 
@@ -196,7 +196,7 @@ public class SupplierCommunicationControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetLetterSetupDetails_NullRequest() {
+    public void testGetLetterSetupDetails() {
         try {
             //Arrange
             SupplierCommunicationDetailRequestDTO request = null;
@@ -208,9 +208,9 @@ public class SupplierCommunicationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLetterSetupDetails + emptyRequest + testPassed);
+            System.out.println(testGetLetterSetupDetails + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLetterSetupDetails + emptyRequest + testFailed + e);
+            fail(testGetLetterSetupDetails + nullRequest + testFailed + e);
         }
     }
 
@@ -244,7 +244,7 @@ public class SupplierCommunicationControllerTest {
      */
     //@Ignore
     @Test
-    public void testCheckForDuplicateLetterType_NullRequest() {
+    public void testCheckForDuplicateLetterType() {
         try {
             //Arrange
             SupplierCommunicationDuplicateCheckRequestDTO request = null;
@@ -256,9 +256,9 @@ public class SupplierCommunicationControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCheckForDuplicateLetterType + emptyRequest + testPassed);
+            System.out.println(testCheckForDuplicateLetterType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCheckForDuplicateLetterType + emptyRequest + testFailed + e);
+            fail(testCheckForDuplicateLetterType + nullRequest + testFailed + e);
         }
     }
 

@@ -70,7 +70,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCalculateSupplierRating_NullRequest() {
+    public void testCalculateSupplierRating() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
@@ -82,9 +82,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCalculateSupplierRating + emptyRequest + testPassed);
+            System.out.println(testCalculateSupplierRating + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCalculateSupplierRating + emptyRequest + testFailed + e);
+            fail(testCalculateSupplierRating + nullRequest + testFailed + e);
         }
     }
 
@@ -118,7 +118,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCalculateSupplierRatingExecutor_NullRequest() {
+    public void testCalculateSupplierRatingExecutor() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
@@ -130,9 +130,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCalculateSupplierRatingExecutor + emptyRequest + testPassed);
+            System.out.println(testCalculateSupplierRatingExecutor + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCalculateSupplierRatingExecutor + emptyRequest + testFailed + e);
+            fail(testCalculateSupplierRatingExecutor + nullRequest + testFailed + e);
         }
     }
 
@@ -166,7 +166,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCalculateSupplierRatingScheduled_NullRequest() {
+    public void testCalculateSupplierRatingScheduled() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
@@ -178,9 +178,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCalculateSupplierRatingScheduled + emptyRequest + testPassed);
+            System.out.println(testCalculateSupplierRatingScheduled + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCalculateSupplierRatingScheduled + emptyRequest + testFailed + e);
+            fail(testCalculateSupplierRatingScheduled + nullRequest + testFailed + e);
         }
     }
 
@@ -214,7 +214,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testCalculateSupplierRatingCron_NullRequest() {
+    public void testCalculateSupplierRatingCron() {
         try {
             //Arrange
             SupplierPerformanceRequestDTO req = null;
@@ -226,9 +226,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCalculateSupplierRatingCron + emptyRequest + testPassed);
+            System.out.println(testCalculateSupplierRatingCron + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCalculateSupplierRatingCron + emptyRequest + testFailed + e);
+            fail(testCalculateSupplierRatingCron + nullRequest + testFailed + e);
         }
     }
 
@@ -261,7 +261,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateSupplier_NullRequest() {
+    public void testValidateSupplier() {
         try {
             //Arrange
             SupplierNameRequestDTO req = null;
@@ -273,9 +273,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateSupplier + emptyRequest + testPassed);
+            System.out.println(testValidateSupplier + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateSupplier + emptyRequest + testFailed + e);
+            fail(testValidateSupplier + nullRequest + testFailed + e);
         }
     }
 
@@ -308,7 +308,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidatePartNumber_NullRequest() {
+    public void testValidatePartNumber() {
         try {
             //Arrange
             ValidatePNReqestDTO req = null;
@@ -320,9 +320,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidatePartNumber + emptyRequest + testPassed);
+            System.out.println(testValidatePartNumber + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidatePartNumber + emptyRequest + testFailed + e);
+            fail(testValidatePartNumber + nullRequest + testFailed + e);
         }
     }
 
@@ -355,7 +355,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateCommodity_NullRequest() {
+    public void testValidateCommodity() {
         try {
             //Arrange
             ValidateCommodityRequestDTO req = null;
@@ -367,9 +367,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateCommodity + emptyRequest + testPassed);
+            System.out.println(testValidateCommodity + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateCommodity + emptyRequest + testFailed + e);
+            fail(testValidateCommodity + nullRequest + testFailed + e);
         }
     }
 
@@ -401,7 +401,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCurrentRating_NullRequest() {
+    public void testGetCurrentRating() {
         try {
             //Arrange
             BaseSupplierRequestDTO req = null;
@@ -413,9 +413,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetCurrentRating + emptyRequest + testPassed);
+            System.out.println(testGetCurrentRating + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCurrentRating + emptyRequest + testFailed + e);
+            fail(testGetCurrentRating + nullRequest + testFailed + e);
         }
     }
 
@@ -447,7 +447,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetRatingHistory_NullRequest() {
+    public void testGetRatingHistory() {
         try {
             //Arrange
             SupplierRatingHistoryRequestDTO req = null;
@@ -459,9 +459,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetRatingHistory + emptyRequest + testPassed);
+            System.out.println(testGetRatingHistory + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetRatingHistory + emptyRequest + testFailed + e);
+            fail(testGetRatingHistory + nullRequest + testFailed + e);
         }
     }
 
@@ -493,7 +493,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testViewResult_NullRequest() {
+    public void testViewResult() {
         try {
             //Arrange
             SupplierMonthlyResultRequestDTO request = null;
@@ -505,9 +505,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testViewResult + emptyRequest + testPassed);
+            System.out.println(testViewResult + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testViewResult + emptyRequest + testFailed + e);
+            fail(testViewResult + nullRequest + testFailed + e);
         }
     }
 
@@ -540,7 +540,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testViewResultByCalcType_NullRequest() {
+    public void testViewResultByCalcType() {
         try {
             //Arrange
             SupplierMonthlyResultRequestDTO request = null;
@@ -552,9 +552,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testViewResultByCalcType + emptyRequest + testPassed);
+            System.out.println(testViewResultByCalcType + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testViewResultByCalcType + emptyRequest + testFailed + e);
+            fail(testViewResultByCalcType + nullRequest + testFailed + e);
         }
     }
 
@@ -587,7 +587,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadReport_NullRequest() {
+    public void testDownloadReport() {
         try {
             //Arrange
             SupplierLetterDistributionRequestDTO req = null;
@@ -599,9 +599,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDownloadReport + emptyRequest + testPassed);
+            System.out.println(testDownloadReport + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDownloadReport + emptyRequest + testFailed + e);
+            fail(testDownloadReport + nullRequest + testFailed + e);
         }
     }
 
@@ -633,7 +633,7 @@ public class SupplierPerformanceControllerTest {
      */
     //@Ignore
     @Test
-    public void testSendReport_NullRequest() {
+    public void testSendReport() {
         try {
             //Arrange
             SupplierLetterDistributionRequestDTO req = null;
@@ -645,9 +645,9 @@ public class SupplierPerformanceControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSendReport + emptyRequest + testPassed);
+            System.out.println(testSendReport + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSendReport + emptyRequest + testFailed + e);
+            fail(testSendReport + nullRequest + testFailed + e);
         }
     }
 

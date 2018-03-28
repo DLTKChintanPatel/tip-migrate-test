@@ -12,6 +12,7 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
+//@Ignore
 public class TestInspectListControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
@@ -43,7 +44,7 @@ public class TestInspectListControllerTest {
      */
     //@Ignore
     @Test
-    public void testTestInspectList_NullRequest() {
+    public void testTestInspectList() {
         try {
             //Arrange
             TestInspectListRequestDTO req = null;
@@ -55,9 +56,9 @@ public class TestInspectListControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testTestInspectList + emptyRequest + testPassed);
+            System.out.println(testTestInspectList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testTestInspectList + emptyRequest + testFailed + e);
+            fail(testTestInspectList + nullRequest + testFailed + e);
         }
     }
 

@@ -22,6 +22,7 @@ public class PurchasingDetailUpdateRequestDTO {
     private String newRouteCode;
     private String newInspRequired;
     private String rStatusNeedsUpdate;
+    private String newPlanningStatus;
     private long purchaseNotesMtsn;
     private String purchaseNotes;
     private boolean purchaseNotesChanged;
@@ -85,6 +86,14 @@ public class PurchasingDetailUpdateRequestDTO {
 
     public String getrStatusNeedsUpdate() {
         return rStatusNeedsUpdate;
+    }
+
+    public String getNewPlanningStatus() {
+        return newPlanningStatus;
+    }
+
+    public void setNewPlanningStatus(String newPlanningStatus) {
+        this.newPlanningStatus = newPlanningStatus;
     }
 
     public void setrStatusNeedsUpdate(String rStatusNeedsUpdate) {

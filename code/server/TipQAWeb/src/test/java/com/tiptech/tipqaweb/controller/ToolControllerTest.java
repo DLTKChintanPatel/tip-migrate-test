@@ -44,7 +44,7 @@ public class ToolControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateToolNumberEntered_NullRequest() throws Exception {
+    public void testValidateToolNumberEntered() throws Exception {
         try {
             //Arrange
             ToolNumberEnteredValidateRequestDTO requestDTO = null;
@@ -56,9 +56,9 @@ public class ToolControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testValidateToolNumberEntered + emptyRequest + testPassed);
+            System.out.println(testValidateToolNumberEntered + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testValidateToolNumberEntered + emptyRequest + testFailed + e);
+            fail(testValidateToolNumberEntered + nullRequest + testFailed + e);
         }
     }
 

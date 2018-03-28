@@ -21,7 +21,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
  */
 //@Ignore
 public class LicenseControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -32,6 +33,7 @@ public class LicenseControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public LicenseControllerTest() {
     }
@@ -68,9 +70,9 @@ public class LicenseControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetLicenseRequirement + emptyRequest + testPassed);
+            System.out.println(testGetLicenseRequirement + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetLicenseRequirement + emptyRequest + testFailed + e);
+            fail(testGetLicenseRequirement + nullRequest + testFailed + e);
         }
     }
 
