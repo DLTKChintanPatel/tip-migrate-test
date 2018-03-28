@@ -40,6 +40,7 @@ class ProjectFindFormController{
             appliesToFracas: this.findForm.fracas,
             contract: this.findForm.contract,
             priorityRating: this.findForm.priorityRating,
+            contractType: this.findForm.contractType,
         }
         this.dataService.getProjectList(params).then(data =>{
             if(data.data.message){
@@ -113,7 +114,11 @@ class ProjectFindFormController{
                 dataField: 'appliesToFracas',
                 caption: 'Applies To FRACAS'
             },
-            
+            {
+                alignment: 'center',
+                dataField: 'contractType',
+                caption: 'Contract Type'
+            },
         ];
         return columns;
     }

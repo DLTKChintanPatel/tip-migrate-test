@@ -73,8 +73,9 @@ class QueryBuilderController extends ComponentController {
         //add other modules with active status here &&
         if(params.queryType == "AM"){
             this.showActive = true;
-        }
-        else{
+        }else if (params.queryType == "SM"){
+            this.showActive = true;
+        } else{
             this.showActive = false; 
         }
 
@@ -222,6 +223,8 @@ class QueryBuilderController extends ComponentController {
             }
             //Add other modules with Active status here &&
             if(params.queryType == "AM"){
+                params.rStatus = this.isStatusActive;
+            }else if(params.queryType == "SM"){
                 params.rStatus = this.isStatusActive;
             }
             params.conditions = JSON.stringify(q);

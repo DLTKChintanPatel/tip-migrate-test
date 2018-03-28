@@ -1,0 +1,131 @@
+<!-- route Code Find Form -->
+<div class="modal" id="routeCodeQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FIND_ROUTE_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findRouteCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findRouteCodeQuery')">
+                        <a id="routeCodeQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.QUERY}}
+                        </a>
+                    </li>
+                    <li id="findRouteCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findRouteCodeQueryResult')">
+                        <a id="routeCodeListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findRouteCodeQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findRouteCode()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.ROUTE_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.routeCode" />
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.ROUTING_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.routingNumber" />
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.MRP_REVISION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.mrpRevision" />
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.ALTERNATE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.alternate" />
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.HOST_ORGANIZATION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.hostOrganization" />
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.ORIGINAL_ROUTE_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.originalRouteCode" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.NC_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.ncNumber" />
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.ROUTING_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <select type="text" class="form-control input-sm " ng-model="vm.findForm.routingType" >
+                                <option value="P">{{vm.lang.PRIMARY}}</option>
+                                <option value="S">{{vm.lang.STANDARD}}</option>
+                                <option value="R">{{vm.lang.REWORK}}</option>
+                                <option value="O">{{vm.lang.OTHER}}</option>
+                            </select>
+                        </div>
+                    </div>   
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label>{{vm.lang.ROUTING_RELEASED}}</label>
+                            <input type="checkbox" ng-model="vm.findForm.routingReleased"/>
+                        </div>
+                    </div>          
+                </div>
+                <div id="findRouteCodeQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-8 col-sm-4">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.routeCodeGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.routeCodeGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.routeCodeListGridContainer" gridconfig="vm.routeCodeListGridConfig" results="vm.routeCodeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

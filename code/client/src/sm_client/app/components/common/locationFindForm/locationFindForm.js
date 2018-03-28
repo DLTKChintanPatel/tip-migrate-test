@@ -7,9 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import locationFindFormComponent from './locationFindForm.component';
+import loginIdFindForm from '../loginIdFindForm/loginIdFindForm';
 
 let locationFindFormModule = angular.module('locationfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'loginidfindform'
 ])
 .directive('tiplocationfindform', locationFindFormComponent);
 

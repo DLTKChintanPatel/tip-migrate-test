@@ -1,0 +1,153 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class SerialAssignFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'serialAssignFindForm';
+        this.dataService = dataService
+        this.serialAssignListGridContainer = 'serialAssignListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.serialAssignListGridConfig = this.getSerialAssignListGridConfig();
+        this.serialAssignListGridData = [];
+        this.findForm = {};
+        this.findForm.routingReleased = true;
+
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findSerialAssign(){
+        angular.element('#serialAssignListTab').trigger('click');
+
+        this.serialAssignListGridData = [];
+        let params ={
+            serialAssign: this.findForm.serialAssign,
+            routingNumber: this.findForm.routingNumber,
+            businessUnit: this.userData.businessUnit
+        }
+        console.log(this.findForm)
+
+        this.dataService.findSerialAssignList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.serialAssignListGridData = data.data.serialAssignList;
+            }
+        });
+    }
+
+    getSerialAssignListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getSerialAssignListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.serialAssignListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.serialAssignRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.serialAssignRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getSerialAssignListGridColumns(lang){
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'serialnum',
+                caption: lang.INTERNAL_SERIAL_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'operator',
+                caption: lang.OPERATOR,
+            },
+            {
+                alignment: 'center',
+                dataField: 'opdatetime',
+                caption: lang.DATE_OF_OPERATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lastOperation',
+                caption: lang.LAST_OPERATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'custSerialNumber',
+                caption: lang.CUSTOMER_SERIAL_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'assetNumber',
+                caption: lang.ASSET_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+
+           
+        ]
+
+        return this.columns;
+    }
+
+    serialAssignGridClickOK(){
+        parentScope.serialAssignFindFormGridClickOK(this.serialAssignRowData);;
+    }
+
+    serialAssignGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.findForm.routingReleased = true;
+        this.serialAssignRowData = {}
+    }
+}
+
+export function openSerialAssignFindForm(pageScope){
+    angular.element('#serialAssignQueryTab').trigger('click');
+    parentScope = pageScope;
+}
+
+export default SerialAssignFindFormController;
