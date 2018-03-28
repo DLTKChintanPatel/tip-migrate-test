@@ -56,7 +56,8 @@ public class PurchasingDetailListRequestDTO {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateMrpNeeded;
-
+    private boolean internalUser;
+    
     public String getPoNumber() {
         return poNumber;
     }
@@ -305,6 +306,14 @@ public class PurchasingDetailListRequestDTO {
         this.rStatus = rStatus;
     }
 
+    public boolean isInternalUser() {
+        return internalUser;
+    }
+
+    public void setInternalUser(boolean internalUser) {
+        this.internalUser = internalUser;
+    }
+     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

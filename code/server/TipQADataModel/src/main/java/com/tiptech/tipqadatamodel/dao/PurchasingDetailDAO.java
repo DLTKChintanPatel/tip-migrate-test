@@ -42,7 +42,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(PurchasingDetailDAO.class);
     
-    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary) {
+    public List<PurchasingDetailListResponseDTO> getPuchasingDetailList(PurchasingDetailListRequestDTO request, Boolean allowProprietary, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RI.BUSINESS_UNIT, RI.PO_NUMBER, RI.PO_LINE, RI.PART_NUMBER, RI.PART_REVISION, ");
         sql.append("RI.SUPPLIER, RI.PO_LINE_STATUS, RI.INSP_REQUIRED, RI.PROCESS_DATE, RI.R_STATUS, ");
@@ -56,10 +56,10 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("from RI_PO_LINE_ITEM RI ");
         sql.append("left join RI_PO_LINE_SHIPMENT RIS on RIS.PO_NUMBER = RI.PO_NUMBER and RIS.RELEASE_NUM = RI.RELEASE_NUM ");
         sql.append("and RIS.PO_LINE = RI.PO_LINE and RIS.BUSINESS_UNIT = RI.BUSINESS_UNIT ");
-        sql.append("left join G_VENDOR GV on GV.V_NUMBER = RI.SUPPLIER and GV.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("left join G_VENDOR GV on GV.V_NUMBER = RI.SUPPLIER and GV.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append("left join G_ITEM_MASTER GIM On GIM.PART_NUMBER = COALESCE(RI.ALT_MAT_NUM, RI.PART_NUMBER) ");
-        sql.append("and GIM.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
-        sql.append("where RI.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("and GIM.BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append("where RI.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append("and RI.R_STATUS = :rStatus ");
 
         if (!allowProprietary) {
@@ -238,8 +238,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", request.getBusinessUnit());
-        query.setParameter("mbu", request.getMasterBusinessUnit());
+        query.setParameterList("businessUnits", businessUnitList);
+        
         query.setParameter("rStatus", request.getrStatus());
 
         if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
@@ -578,8 +578,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         return riRecords.size() > 0;
     }
 
-    public void updatePoLineRecord(PurchasingDetailUpdatePo request, String loginId, String newRouteCode,
-            String newInspRequired, String rStatus, boolean updateInspRequired, boolean updateRouteCode, boolean updateRStatus, long mtsn) throws Exception {
+    public RiPoLineItem updatePoLineRecord(PurchasingDetailUpdatePo request, String loginId, String newRouteCode,
+            String newInspRequired, String rStatus, String planningStatus, boolean updateInspRequired, boolean updateRouteCode, boolean updateRStatus, boolean updatePlanningStatus, long mtsn) throws Exception {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -603,6 +603,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             if(!StringHelper.isNullorEmpty(rStatus) && updateRStatus){
                 riPoLineItem.setRStatus(rStatus);
             }
+            if(updatePlanningStatus){
+                riPoLineItem.setPlanningStatus(planningStatus);
+            }
             if (mtsn > -1) {
                 riPoLineItem.setPurchNotesMtsn(mtsn);
             }
@@ -615,6 +618,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
             tx.commit();
             session.close();
+            return riPoLineItem;
         } catch (Exception e) {
             tx.rollback();
             session.close();

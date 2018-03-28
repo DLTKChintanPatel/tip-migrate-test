@@ -5,20 +5,21 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+
 /**
  *
  * @author pkk
  */
-public class PurchasingDetailUpdateResponseDTO extends BaseDTO {
-    private long purchaseNotesMtsn;
+public class PurchasingDetailUpdateResponseDTO extends BaseDTO {    
+    private RiPoLineItem riPoLineItem;
 
-    public long getPurchaseNotesMtsn() {
-        return purchaseNotesMtsn;
+    public RiPoLineItem getRiPoLineItem() {
+        return riPoLineItem;
     }
 
-    public void setPurchaseNotesMtsn(long purchaseNotesMtsn) {
-        this.purchaseNotesMtsn = purchaseNotesMtsn;
+    public void setRiPoLineItem(RiPoLineItem riPoLineItem) {
+        this.riPoLineItem = riPoLineItem;
     }
-    
     
 }
