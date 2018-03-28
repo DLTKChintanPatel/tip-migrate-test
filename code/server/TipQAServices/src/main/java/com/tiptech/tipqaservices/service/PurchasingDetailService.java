@@ -126,7 +126,7 @@ public class PurchasingDetailService {
         boolean updateRStatus = (!StringHelper.isNullorEmpty(rStatusNeedsUpdate) 
                 && rStatusNeedsUpdate.compareTo("true") == 0);
 
-        boolean updatePlanningStatus = !StringHelper.areEqual(newPlanningStatus, poRecord.getPlanningStatus());
+        boolean updatePlanningStatus = !(newPlanningStatus == null) && !StringHelper.areEqual(newPlanningStatus, poRecord.getPlanningStatus());
 
         String failedRecordMessage = "";
 
@@ -200,7 +200,7 @@ public class PurchasingDetailService {
         //currently not updating planningStatus
         for (PurchasingDetailUpdatePo poRecord : purchasingDetailRecords) {
             tempMessage = PurchasingDetailUpdate(poRecord, riSetup, 
-                request.getNewRouteCode(), request.getNewInspRequired(), null, null,
+                request.getNewRouteCode(), poRecord.getPlanningStatus(), request.getNewInspRequired(), null,
                 request.getActivateOutboundPoRouting(), request.getLoginId(), mtsn).getMessage();
             failedRecordMessage.append(tempMessage);
         }
