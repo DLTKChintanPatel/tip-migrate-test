@@ -75,4 +75,15 @@ public class SupplierRecoveryRequestDTO {
         this.masterBusinessUnit = masterBusinessUnit;
     }
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Supplier Recovery request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }

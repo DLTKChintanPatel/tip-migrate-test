@@ -1,7 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
@@ -62,50 +61,29 @@ public class SFEToolUsageDAO extends BaseDAO{
         return response;
     }
         
-    public GtMasterUsage saveTool(GtMasterUsage gtMasterUsage) throws Exception {
-        ZNextId nextId = null;       
-        
-        if (gtMasterUsage.getGtUsageSn() == 0) {
-            nextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
-            gtMasterUsage.setGtUsageSn(nextId.getNextId());
-        }
-        
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        try {
-            tx.setTimeout(1000);          
-            session.saveOrUpdate(gtMasterUsage);
-            
-            tx.commit();
-            
-            gtMasterUsage = getGtMasterUsage(gtMasterUsage.getGtUsageSn(), gtMasterUsage.getBusinessUnit());  //return back record with PK.
-            
-        } catch (Exception iae) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(iae);
-            throw exception;
-        }finally {
-            session.close(); 
-        }
-        return gtMasterUsage;
-    }
-    
-    public GtMasterUsage getGtMasterUsage(long usageSn, String BusinessUnit) throws Exception {
+    public List<GtMasterUsage> getGtMasterUsageData(SFEToolUsageDTO req) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtMasterUsage.class);
-        cr.add(Restrictions.eq("gtUsageSn", usageSn));
-        cr.add(Restrictions.eq("businessUnit", BusinessUnit));
-        return (GtMasterUsage) cr.uniqueResult();          
+        cr.add(Restrictions.eq("toolNum", req.getToolNum()));
+        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+        cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
+        cr.add(Restrictions.eq("operation", req.getOperation()));
+        List<GtMasterUsage> gtMasterUsages = (List<GtMasterUsage>) cr.list();
+        return gtMasterUsages;
     }
     
-    public void deleteTool(GtMasterUsage gtMasterUsage) throws Exception {
-        if (gtMasterUsage != null) {         
+    public void deleteTool(List<GtMasterUsage> gtMasterUsages) throws Exception {
+        if (gtMasterUsages != null) {         
             Session session = sessionFactory.openSession();
             Transaction tx = session.beginTransaction();
             try {
                 tx.setTimeout(1000);
-                session.delete(gtMasterUsage);
+                if (gtMasterUsages.size() > 0) {
+                    for(int i=0; i<gtMasterUsages.size(); i++) {
+                        session.delete(gtMasterUsages.get(i));
+                    }
+                }                
                 tx.commit();
             } catch (IllegalArgumentException iae) {
                 tx.rollback();

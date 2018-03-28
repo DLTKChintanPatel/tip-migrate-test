@@ -11,7 +11,7 @@ public class  VendorSurveyRequestDTO {
     String siteCode;
     String supplierNumber;
 
-    VendorSurveyRequestDTO() {    
+    public VendorSurveyRequestDTO() {    
     }
 
     public String getBusinessUnit() {
@@ -36,5 +36,18 @@ public class  VendorSurveyRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplierNumber() == null) {
+            String message = "Vendor Survey request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber();
+                    //+ ":\nSite Code : " + getSiteCode();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
     }
 }

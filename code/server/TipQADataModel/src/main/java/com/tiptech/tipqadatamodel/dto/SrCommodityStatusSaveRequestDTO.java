@@ -16,24 +16,24 @@ import java.util.Date;
  * @author jmc
  */
 public class SrCommodityStatusSaveRequestDTO {
-    
-     private long srCommodityStatusPk;
-     private String supplierNumber;
-     private String commRefNum;
-     private String supplierStatus;
-     private String siteCode;
-     private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateModified;
-     private String businessUnit;
-     private String hostMrpType;
-     private String hostOrganization;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date hostLastImportDate;
-     private String isSmCreating;
-     private String isSmUpdating;
+
+    private long srCommodityStatusPk;
+    private String supplierNumber;
+    private String commRefNum;
+    private String supplierStatus;
+    private String siteCode;
+    private String whoModified;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dateModified;
+    private String businessUnit;
+    private String hostMrpType;
+    private String hostOrganization;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date hostLastImportDate;
+    private String isSmCreating;
+    private String isSmUpdating;
 
     public SrCommodityStatusSaveRequestDTO() {
     }
@@ -141,6 +141,18 @@ public class SrCommodityStatusSaveRequestDTO {
     public void setIsSmUpdating(String isSmUpdating) {
         this.isSmUpdating = isSmUpdating;
     }
-     
-     
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null || this.getCommRefNum() == null || this.getSupplierNumber() == null || this.getSiteCode() == null) {
+            String message = "SR Commodity Status Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber()
+                    + ":\nComm Ref Num : " + getCommRefNum()
+                    + ":\nSite Code : " + getSiteCode();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

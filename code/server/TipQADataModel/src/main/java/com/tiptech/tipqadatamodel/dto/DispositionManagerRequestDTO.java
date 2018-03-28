@@ -15,7 +15,8 @@ import java.util.Date;
  *
  * @author mwi
  */
-public class DispositionManagerRequestDTO extends BaseDTO  {
+public class DispositionManagerRequestDTO extends BaseDTO {
+
     private String loginId;
     private Long ncsn;
     private String ncLetter;
@@ -45,11 +46,11 @@ public class DispositionManagerRequestDTO extends BaseDTO  {
     private Long actionTakenMtsn;
     private String isActionNeededTextRevised;
     private String isActionTakenTextRevised;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateActionCompleted;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateInspected;
 
     public String getLoginId() {
@@ -299,6 +300,17 @@ public class DispositionManagerRequestDTO extends BaseDTO  {
     public void setDateInspected(Date dateInspected) {
         this.dateInspected = dateInspected;
     }
-    
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Disposition Manager request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

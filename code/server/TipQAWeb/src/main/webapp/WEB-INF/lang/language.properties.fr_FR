@@ -107,6 +107,13 @@ COMMODITY_CODE_DESCRIPTION = \FR Description
 PART_GROUP = \FR Part Group
 PART_GROUP_DESCRIPTION = \FR Description
 PART_NUMBER_DESCRIPTION = \FR Description
+INVALID_PROJECT = \FR Entered project is invalid
+INVALID_CUSTOMER = \FR Entered customer number is invalid
+INVALID_PROGRAM_CODE = \FR Entered program code is invalid
+COMMODITY_CODE_NOT_FOUND = \FR Entered commodity code is invalid
+ENTERED_PART_NOT_FOUND = \FR Entered part number is invalid
+PART_GROUP_NOT_FOUND = \FR Entered part group is invalid
+PROCESS_CODE_NOT_FOUND = \FR Entered process code is invalid
 
 #auditResult.html
 INSTRUCTION = \FR Instruction

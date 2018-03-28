@@ -37,11 +37,14 @@ public class ProjectAccess {
             return null;
         }
 
-        long leftSignicantDigits = busUnit.getSigNumOfPrjCh();
+        Long leftSignificantDigits = busUnit.getSigNumOfPrjCh();
+        if ( leftSignificantDigits == null ) {
+            leftSignificantDigits = Long.valueOf(0L);
+        }
         String includeNull = busUnit.getInclNullProjects();
         String accessType = userBuInfo.getProjectAccess();
 
-        return CreateProjectSQL(projectField, accessType, loginId, businessUnit, leftSignicantDigits, includeNull);
+        return CreateProjectSQL(projectField, accessType, loginId, businessUnit, leftSignificantDigits, includeNull);
     }
 
     public String CreateProjectSQL ( String projectField, String projectAccessType, String loginId, String businessUnit, long leftProjectDigits, String includeNullProjects ) {

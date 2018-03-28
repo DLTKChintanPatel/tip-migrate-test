@@ -54,18 +54,19 @@ public class MRUController {
      @RequestMapping(value = "/setMRUList", method = RequestMethod.PUT)
     public BaseDTO setMRUList(@RequestBody SetMRURequestDTO req){
         //System.out.println(req);
-         BaseDTO response = new BaseDTO();
+         BaseDTO response = null;
          try {
              if (req != null && req.validate()) {
                  boolean result = mruService.setMRUList(req);
                  if (result == false) {
+                     response = new BaseDTO();
                      response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                      response.setMessage("The MRU Update was not successfull");
                  }
              }
          } catch (Exception e) {
-             System.out.println(req.toString());
              logger.error(e.getMessage(), e);
+             response = new BaseDTO();
              response.setMessage(e.getMessage());
          }
          return response;

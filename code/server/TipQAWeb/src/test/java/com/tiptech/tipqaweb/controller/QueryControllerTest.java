@@ -52,7 +52,7 @@ public class QueryControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetQuerySetup_NullRequest() {
+    public void testGetQuerySetup() {
         try {
             //Arrange
             QuerySetupRequestDTO req = null;
@@ -64,9 +64,9 @@ public class QueryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetQuerySetup + emptyRequest + testPassed);
+            System.out.println(testGetQuerySetup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetQuerySetup + emptyRequest + testFailed + e);
+            fail(testGetQuerySetup + nullRequest + testFailed + e);
         }
     }
 
@@ -98,7 +98,7 @@ public class QueryControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetUserSavedQueries_NullRequest() {
+    public void testGetUserSavedQueries() {
         try {
             //Arrange
             QueryUserSavedRequestDTO req = null;
@@ -110,9 +110,9 @@ public class QueryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetUserSavedQueries + emptyRequest + testPassed);
+            System.out.println(testGetUserSavedQueries + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetUserSavedQueries + emptyRequest + testFailed + e);
+            fail(testGetUserSavedQueries + nullRequest + testFailed + e);
         }
     }
 
@@ -144,7 +144,7 @@ public class QueryControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveUserQuery_NullRequest() {
+    public void testSaveUserQuery() {
         try {
             //Arrange
             QuerySaveRequestDTO req = null;
@@ -156,9 +156,9 @@ public class QueryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveUserQuery + emptyRequest + testPassed);
+            System.out.println(testSaveUserQuery + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveUserQuery + emptyRequest + testFailed + e);
+            fail(testSaveUserQuery + nullRequest + testFailed + e);
         }
     }
 
@@ -190,7 +190,7 @@ public class QueryControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteUserQuery_NullRequest() {
+    public void testDeleteUserQuery() {
         try {
             //Arrange
             QueryDeleteRequestDTO req = null;
@@ -202,9 +202,9 @@ public class QueryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteUserQuery + emptyRequest + testPassed);
+            System.out.println(testDeleteUserQuery + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteUserQuery + emptyRequest + testFailed + e);
+            fail(testDeleteUserQuery + nullRequest + testFailed + e);
         }
     }
 

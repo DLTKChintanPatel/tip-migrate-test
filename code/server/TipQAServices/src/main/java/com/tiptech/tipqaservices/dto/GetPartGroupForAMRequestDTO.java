@@ -31,10 +31,10 @@ public class GetPartGroupForAMRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getPartGroup() == null) {
-            String message = "Get Part Group for AM request expects a value for the following : \nReceived the values :\nPart Group : " + getPartGroup();
-            throw new IllegalArgumentException(message);
-        } 
+//        if (this.getPartGroup() == null) {
+//            String message = "Get Part Group for AM request expects a value for the following : \nReceived the values :\nPart Group : " + getPartGroup();
+//            throw new IllegalArgumentException(message);
+//        } 
         result = true;
         
         return result;

@@ -59,8 +59,9 @@ import org.springframework.mock.web.MockHttpServletRequest;
 //@Ignore
 public class CorrectiveActionControllerTest {
 
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
-    private final String expValue = "request expects a value for the following";
+    private final String expValue = "expects a value for";
     private final String expHTTPCode = "500";
 
     private final String testQueryCAList = "testQueryCAList";
@@ -97,6 +98,7 @@ public class CorrectiveActionControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public CorrectiveActionControllerTest() {
     }
@@ -114,7 +116,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testQueryCAList_NullRequest() {
+    public void testQueryCAList() {
         try {
             //Arrange
             QueryRequestDTO req = null;
@@ -161,7 +163,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCAList_NullRequest() {
+    public void testGetCAList() {
         try {
             //Arrange
             CaListRequestDTO req = null;
@@ -208,7 +210,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCAApprovalsList_NullRequest() {
+    public void testGetCAApprovalsList() {
         try {
             //Arrange
             CaApprovalsListRequestDTO req = null;
@@ -255,7 +257,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCA_NullRequest() {
+    public void testGetCA() {
         try {
             //Arrange
             CorrectiveActionRequestDTO req = null;
@@ -302,7 +304,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCaTypes_NullRequest() {
+    public void testGetCaTypes() {
         try {
             //Arrange
             CaTypesRequestDTO req = null;
@@ -350,7 +352,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCATypesToGenerateCAFromAM_NullRequest() {
+    public void testGetCATypesToGenerateCAFromAM() {
         try {
             //Arrange
             CaTypesForAmRequestDTO req = null;
@@ -398,7 +400,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCaTaskPlan_NullRequest() {
+    public void testGetCaTaskPlan() {
         try {
             //Arrange
             CaTaskPlanRequestDTO req = null;
@@ -446,7 +448,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCaTaskPlanTemplate_NullRequest() {
+    public void testGetCaTaskPlanTemplate() {
         try {
             //Arrange
             CaTaskPlanTemplateRequestDTO req = null;
@@ -494,7 +496,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCaPartNumber_NullRequest() {
+    public void testGetCaPartNumber() {
         try {
             //Arrange
             PartNumberRequestDTO req = null;
@@ -541,7 +543,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateOrUpdate_NullRequest() {
+    public void testCreateOrUpdate() {
         try {
             //Arrange
             CaCreateOrUpdateRequestDTO req = null;
@@ -588,7 +590,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveDiscrepancy_NullRequest() {
+    public void testSaveDiscrepancy() {
         try {
             //Arrange
             CalineDListDTO req = null;
@@ -635,7 +637,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveTaskPlans_NullRequest() {
+    public void testSaveTaskPlans() {
         try {
             //Arrange
             CaTaskPlanUpdateDTO req = null;
@@ -683,7 +685,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveCauseCorrectiveAction_NullRequest() {
+    public void testSaveCauseCorrectiveAction() {
         try {
             //Arrange
             CalineCaCoListDTO req = null;
@@ -731,7 +733,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveClosure_NullRequest() {
+    public void testSaveClosure() {
         try {
             //Arrange
             CalineClsListDTO req = null;
@@ -778,7 +780,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testProcessToNextCaState_NullRequest() {
+    public void testProcessToNextCaState() {
         try {
             //Arrange
             CaProcessRequestDTO req = null;
@@ -825,7 +827,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testValidateApprovedGrp_NullRequest() {
+    public void testValidateApprovedGrp() {
         try {
             //Arrange
             ValidateApprovedGrpRequestDTO req = null;
@@ -872,7 +874,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateNewCAApproval_NullRequest() {
+    public void testCreateNewCAApproval() {
         try {
             //Arrange
             CaProcessRequestDTO req = null;
@@ -919,7 +921,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testReassignCaRecord_NullRequest() {
+    public void testReassignCaRecord() {
         try {
             //Arrange
             ReassignCaRequestDTO request = null;
@@ -967,7 +969,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testReassignCorrectiveAction_NullRequest() {
+    public void testReassignCorrectiveAction() {
         try {
             //Arrange
             CaStdLinesRequestDTO req = null;
@@ -1016,7 +1018,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveUpdateApprovalComments_NullRequest() {
+    public void testSaveUpdateApprovalComments() {
         try {
             //Arrange
             CAApprovalCommentsRequestDTO req = null;
@@ -1064,7 +1066,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testSortApprovals_NullRequest() {
+    public void testSortApprovals() {
         try {
             //Arrange
             CASortApprovalRequestDTO req = null;
@@ -1112,7 +1114,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnlockCorrectiveAction_NullRequest() {
+    public void testUnlockCorrectiveAction() {
         try {
             //Arrange
             RecordLockingRequestDTO aRequest = null;
@@ -1160,7 +1162,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testLockCorrectiveAction_NullRequest() {
+    public void testLockCorrectiveAction() {
         try {
             //Arrange
             RecordLockingRequestDTO aRequest = null;
@@ -1208,7 +1210,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testCorrectiveActionCleanup_NullRequest() {
+    public void testCorrectiveActionCleanup() {
         try {
             //Arrange
             CorrectiveActionCleanupRequestDTO aRequest = null;
@@ -1260,7 +1262,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateLinkedCa_NullRequest() {
+    public void testCreateLinkedCa() {
         try {
             //Arrange
             CreateLinkedCAFromAMRequestDTO req = null;
@@ -1307,7 +1309,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetFactoryCodeList_NullRequest() {
+    public void testGetFactoryCodeList() {
         try {
             //Arrange
             CaFactoryCodeRequestDTO req = null;
@@ -1354,7 +1356,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadReport_NullRequest() {
+    public void testDownloadReport() {
         try {
             //Arrange
             CaBaseDTO req = null;
@@ -1365,7 +1367,7 @@ public class CorrectiveActionControllerTest {
             ResponseEntity result = instance.downloadReport(req);
 
             resultValue = result.getStatusCode().toString();
-            
+
             //Assert
             assertTrue(resultValue.contains(expHTTPCode));
             System.out.println(testDownloadReport + nullRequest + testPassed);
@@ -1403,7 +1405,7 @@ public class CorrectiveActionControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPwadmin_NullRequest() {
+    public void testGetPwadmin() {
         try {
             //Arrange
             pwAdminRequestDTO request = null;

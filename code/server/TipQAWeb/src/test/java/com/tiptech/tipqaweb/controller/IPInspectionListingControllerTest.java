@@ -12,9 +12,10 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class IPInspectionListingControllerTest {
 
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -25,6 +26,8 @@ public class IPInspectionListingControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
+    
 
     public IPInspectionListingControllerTest() {
     }
@@ -41,9 +44,9 @@ public class IPInspectionListingControllerTest {
      * Test of ipInspectionListing method, of class
      * IPInspectionListingController.
      */
-    @Ignore
+    //@Ignore
     @Test
-    public void testIpInspectionListing_NullRequest() {
+    public void testIpInspectionListing() {
         try {
             //Arrange
             InspectionListingRequestDTO req = null;
@@ -67,7 +70,7 @@ public class IPInspectionListingControllerTest {
      * Test of ipInspectionListing method, of class
      * IPInspectionListingController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testIpInspectionListing_EmptyRequest() {
         try {

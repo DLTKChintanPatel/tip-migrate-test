@@ -14,7 +14,7 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class UiLayoutControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
@@ -45,9 +45,9 @@ public class UiLayoutControllerTest {
     /**
      * Test of loadLayout method, of class UiLayoutController.
      */
-    @Ignore
+    //@Ignore
     @Test
-    public void testLoadLayout_NullRequest() {
+    public void testLoadLayout() {
         try {
             //Arrange
             LoadLayoutRequestDTO request = null;
@@ -59,16 +59,16 @@ public class UiLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testLoadLayout + emptyRequest + testPassed);
+            System.out.println(testLoadLayout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLoadLayout + emptyRequest + testFailed + e);
+            fail(testLoadLayout + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of loadLayout method, of class UiLayoutController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testLoadLayout_EmptyRequest() {
         try {
@@ -91,9 +91,9 @@ public class UiLayoutControllerTest {
     /**
      * Test of saveLayout method, of class UiLayoutController.
      */
-    @Ignore
+    //@Ignore
     @Test
-    public void testSaveLayout_NullRequest() {
+    public void testSaveLayout() {
         try {
             //Arrange
             SaveLayoutRequestDTO request = null;
@@ -105,16 +105,16 @@ public class UiLayoutControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveLayout + emptyRequest + testPassed);
+            System.out.println(testSaveLayout + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveLayout + emptyRequest + testFailed + e);
+            fail(testSaveLayout + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of saveLayout method, of class UiLayoutController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveLayout_EmptyRequest() {
         try {

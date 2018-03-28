@@ -112,7 +112,7 @@ public class ToolUsageService {
         return resp;
     }    
 
-    private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception {
+    public void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception {
         if (isNull(req)) {
             throw new IllegalArgumentException(objToString(req, RecordToolUsageRequestDTO.class));
         }

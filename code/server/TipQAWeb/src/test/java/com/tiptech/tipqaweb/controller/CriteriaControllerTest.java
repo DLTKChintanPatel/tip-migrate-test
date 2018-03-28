@@ -16,7 +16,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class CriteriaControllerTest {
-
+    
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
    
@@ -28,6 +29,8 @@ public class CriteriaControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
+    
 
     public CriteriaControllerTest() {
     }
@@ -45,7 +48,7 @@ public class CriteriaControllerTest {
      */
     //@Ignore
     @Test
-    public void testCommonCriteriaLookup_NullRequest() {
+    public void testCommonCriteriaLookup() {
         try {
             //Arrange
             CommonCriteriaLookupRequestDTO request = null;
@@ -92,7 +95,7 @@ public class CriteriaControllerTest {
      */
     //@Ignore
     @Test
-    public void testSingleCommonCriteriaLookup_NullRequest() {
+    public void testSingleCommonCriteriaLookup() {
         try {
             //Arrange
             SingleCommonCriteriaLookupRequestDTO request = null;

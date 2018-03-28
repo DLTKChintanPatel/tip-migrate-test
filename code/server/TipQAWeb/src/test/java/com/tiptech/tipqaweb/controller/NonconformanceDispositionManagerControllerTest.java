@@ -17,7 +17,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class NonconformanceDispositionManagerControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
@@ -56,7 +56,7 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDispositionManagerData_NullRequest() {
+    public void testGetDispositionManagerData() {
         try {
             //Arrange
             NonconformanceGetRequestDTO aRequest = null;
@@ -68,9 +68,9 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDispositionManagerData + emptyRequest + testPassed);
+            System.out.println(testGetDispositionManagerData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDispositionManagerData + emptyRequest + testFailed + e);
+            fail(testGetDispositionManagerData + nullRequest + testFailed + e);
         }
     }
 
@@ -78,7 +78,7 @@ public class NonconformanceDispositionManagerControllerTest {
      * Test of getDispositionManagerData method, of class
      * NonconformanceDispositionManagerController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetDispositionManagerData_EmptyRequest() {
         try {
@@ -88,10 +88,10 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Act
             List<NonconformanceDispositionManagerDTO> result = instance.getDispositionManagerData(aRequest);
-            //resultValue = result.getMessage();
+            resultValue = result.get(0).getMessage();
 
             //Assert
-            //assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains(expValue));
             System.out.println(testGetDispositionManagerData + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetDispositionManagerData + emptyRequest + testFailed + e);
@@ -104,7 +104,7 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetDispositionManagerAuditData_NullRequest() {
+    public void testGetDispositionManagerAuditData() {
         try {
             //Arrange
             NonconformanceGetRequestDTO aRequest = null;
@@ -116,9 +116,9 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetDispositionManagerAuditData + emptyRequest + testPassed);
+            System.out.println(testGetDispositionManagerAuditData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetDispositionManagerAuditData + emptyRequest + testFailed + e);
+            fail(testGetDispositionManagerAuditData + nullRequest + testFailed + e);
         }
     }
 
@@ -126,7 +126,7 @@ public class NonconformanceDispositionManagerControllerTest {
      * Test of getDispositionManagerAuditData method, of class
      * NonconformanceDispositionManagerController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetDispositionManagerAuditData_EmptyRequest() {
         try {
@@ -136,10 +136,10 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Act
             List<NonconformanceDispositionManagerDTO> result = instance.getDispositionManagerAuditData(aRequest);
-            //resultValue = result.getMessage();
+            resultValue = result.get(0).getMessage();
 
             //Assert
-            //assertTrue(resultValue.contains(expValue));
+            assertTrue(resultValue.contains(expValue));
             System.out.println(testGetDispositionManagerAuditData + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetDispositionManagerAuditData + emptyRequest + testFailed + e);
@@ -152,7 +152,7 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testInsertDispositionManagerData_NullRequest() {
+    public void testInsertDispositionManagerData() {
         try {
             //Arrange
             NcDispositionManagerSaveRequestDTO aRequest = null;
@@ -164,9 +164,9 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testInsertDispositionManagerData + emptyRequest + testPassed);
+            System.out.println(testInsertDispositionManagerData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testInsertDispositionManagerData + emptyRequest + testFailed + e);
+            fail(testInsertDispositionManagerData + nullRequest + testFailed + e);
         }
     }
 
@@ -174,7 +174,7 @@ public class NonconformanceDispositionManagerControllerTest {
      * Test of insertDispositionManagerData method, of class
      * NonconformanceDispositionManagerController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testInsertDispositionManagerData_EmptyRequest() {
         try {
@@ -184,7 +184,7 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Act
             List<NonconformanceDispositionManagerDTO> result = instance.insertDispositionManagerData(aRequest);
-            //resultValue = result.getMessage();
+            resultValue = result.get(0).getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));
@@ -200,7 +200,7 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveDispositionManagerData_NullRequest() {
+    public void testSaveDispositionManagerData() {
         try {
             //Arrange
             DispositionManagerRequestDTO aRequest = null;
@@ -212,9 +212,9 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveDispositionManagerData + emptyRequest + testPassed);
+            System.out.println(testSaveDispositionManagerData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveDispositionManagerData + emptyRequest + testFailed + e);
+            fail(testSaveDispositionManagerData + nullRequest + testFailed + e);
         }
     }
 
@@ -222,7 +222,7 @@ public class NonconformanceDispositionManagerControllerTest {
      * Test of saveDispositionManagerData method, of class
      * NonconformanceDispositionManagerController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveDispositionManagerData_EmptyRequest() {
         try {
@@ -232,7 +232,7 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Act
             List<NonconformanceDispositionManagerDTO> result = instance.saveDispositionManagerData(aRequest);
-            //resultValue = result.getMessage();
+            resultValue = result.get(0).getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));
@@ -248,7 +248,7 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testCleanup_NullRequest() {
+    public void testCleanup() {
         try {
             //Arrange
             DispositionManagerRequestDTO aRequest = null;
@@ -262,9 +262,9 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCleanup + emptyRequest + testPassed);
+            System.out.println(testCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCleanup + emptyRequest + testFailed + e);
+            fail(testCleanup + nullRequest + testFailed + e);
         }
     }
 
@@ -272,7 +272,7 @@ public class NonconformanceDispositionManagerControllerTest {
      * Test of cleanup method, of class
      * NonconformanceDispositionManagerController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCleanup_EmptyRequest() {
         try {
@@ -283,7 +283,7 @@ public class NonconformanceDispositionManagerControllerTest {
             NonconformanceDispositionManagerController instance = new NonconformanceDispositionManagerController();
             //Act
             List<NonconformanceDispositionManagerDTO> result = instance.cleanup(aRequest, request);
-            //resultValue = result.getMessage();
+            resultValue = result.get(0).getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));
@@ -299,7 +299,7 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateDispositionLine_NullRequest() {
+    public void testUpdateDispositionLine() {
         try {
             //Arrange
             NcDispositionManagerSaveRequestDTO aRequest = null;
@@ -311,9 +311,9 @@ public class NonconformanceDispositionManagerControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateDispositionLine + emptyRequest + testPassed);
+            System.out.println(testUpdateDispositionLine + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateDispositionLine + emptyRequest + testFailed + e);
+            fail(testUpdateDispositionLine + nullRequest + testFailed + e);
         }
     }
 
@@ -321,7 +321,7 @@ public class NonconformanceDispositionManagerControllerTest {
      * Test of updateDispositionLine method, of class
      * NonconformanceDispositionManagerController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testUpdateDispositionLine_EmptyRequest() {
         try {
@@ -330,7 +330,7 @@ public class NonconformanceDispositionManagerControllerTest {
             NonconformanceDispositionManagerController instance = new NonconformanceDispositionManagerController();
             //Act
             List<NonconformanceDispositionManagerDTO> result = instance.updateDispositionLine(aRequest);
-            //resultValue = result.getMessage();
+            resultValue = result.get(0).getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));
@@ -346,20 +346,21 @@ public class NonconformanceDispositionManagerControllerTest {
      */
     //@Ignore
     @Test
-    public void testInsertDisposition_NullRequest() {
+    public void testInsertDisposition() {
         try {
             //Arrange
             NcDispositionManagerSaveRequestDTO aRequest = null;
             NonconformanceDispositionManagerController instance = new NonconformanceDispositionManagerController();
-            Boolean expResult = null;
+            Boolean expResult = false;
+            
             //Act
             Boolean result = instance.insertDisposition(aRequest);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testInsertDisposition + emptyRequest + testPassed);
+            System.out.println(testInsertDisposition + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testInsertDisposition + emptyRequest + testFailed + e);
+            fail(testInsertDisposition + nullRequest + testFailed + e);
         }
     }
 
@@ -374,13 +375,13 @@ public class NonconformanceDispositionManagerControllerTest {
             //Arrange
             NcDispositionManagerSaveRequestDTO aRequest = new NcDispositionManagerSaveRequestDTO();
             NonconformanceDispositionManagerController instance = new NonconformanceDispositionManagerController();
+            Boolean expResult = false;
 
             //Act
             Boolean result = instance.insertDisposition(aRequest);
-            //resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertEquals(expResult, result);
             System.out.println(testInsertDisposition + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testInsertDisposition + emptyRequest + testFailed + e);

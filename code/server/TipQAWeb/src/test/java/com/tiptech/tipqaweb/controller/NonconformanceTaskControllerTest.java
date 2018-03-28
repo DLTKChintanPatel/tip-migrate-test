@@ -57,7 +57,7 @@ public class NonconformanceTaskControllerTest {
      */
     //@Ignore
     @Test
-    public void testLoadNonconformanceTask_NullRequest() {
+    public void testLoadNonconformanceTask() {
         try {
             //Arrange
             NonconformanceTaskLoadRequestDTO request = null;
@@ -69,9 +69,9 @@ public class NonconformanceTaskControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testLoadNonconformanceTask + emptyRequest + testPassed);
+            System.out.println(testLoadNonconformanceTask + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testLoadNonconformanceTask + emptyRequest + testFailed + e);
+            fail(testLoadNonconformanceTask + nullRequest + testFailed + e);
         }
     }
 
@@ -105,7 +105,7 @@ public class NonconformanceTaskControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNonconformanceTask_NullRequest() {
+    public void testSaveNonconformanceTask() {
         try {
             //Arrange
             NonconformanceTaskSaveRequestDTO request = null;
@@ -117,9 +117,9 @@ public class NonconformanceTaskControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNonconformanceTask + emptyRequest + testPassed);
+            System.out.println(testSaveNonconformanceTask + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNonconformanceTask + emptyRequest + testFailed + e);
+            fail(testSaveNonconformanceTask + nullRequest + testFailed + e);
         }
     }
 
@@ -153,7 +153,7 @@ public class NonconformanceTaskControllerTest {
      */
     //@Ignore
     @Test
-    public void testNonconformanceTaskCleanup_NullRequest() {
+    public void testNonconformanceTaskCleanup() {
         try {
             //Arrange
             NonconformanceTaskSaveRequestDTO aRequest = null;
@@ -167,9 +167,9 @@ public class NonconformanceTaskControllerTest {
             
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testNonconformanceTaskCleanup + emptyRequest + testPassed);
+            System.out.println(testNonconformanceTaskCleanup + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testNonconformanceTaskCleanup + emptyRequest + testFailed + e);
+            fail(testNonconformanceTaskCleanup + nullRequest + testFailed + e);
         }
     }
 
@@ -204,7 +204,7 @@ public class NonconformanceTaskControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveNcTaskPlans_NullRequest() {
+    public void testSaveNcTaskPlans() {
         try {
             //Arrange
             NcTaskPlanUpdateDTO request = null;
@@ -216,9 +216,9 @@ public class NonconformanceTaskControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSaveNcTaskPlans + emptyRequest + testPassed);
+            System.out.println(testSaveNcTaskPlans + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSaveNcTaskPlans + emptyRequest + testFailed + e);
+            fail(testSaveNcTaskPlans + nullRequest + testFailed + e);
         }
     }
 
@@ -251,7 +251,7 @@ public class NonconformanceTaskControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCaTaskPlanTemplate_NullRequest() {
+    public void testGetCaTaskPlanTemplate() {
         try {
             //Arrange
             NcBaseDTO req = null;
@@ -263,9 +263,9 @@ public class NonconformanceTaskControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetCaTaskPlanTemplate + emptyRequest + testPassed);
+            System.out.println(testGetCaTaskPlanTemplate + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetCaTaskPlanTemplate + emptyRequest + testFailed + e);
+            fail(testGetCaTaskPlanTemplate + nullRequest + testFailed + e);
         }
     }
 

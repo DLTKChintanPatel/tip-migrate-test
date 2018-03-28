@@ -393,11 +393,9 @@ public class SupplierMasterService {
             temp.setIsOnlySiteCode(true);
         }
         else{
-            boolean addressesInSiteList = false;
             for(GVendorSites list : tempList){
                 if(!isSiteDetailsAddressEmpty(list))
                 {
-                    addressesInSiteList = true;
                     temp.setListHasAddress(true);
                     break;
                 }

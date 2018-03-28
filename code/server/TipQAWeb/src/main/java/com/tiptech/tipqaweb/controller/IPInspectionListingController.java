@@ -26,17 +26,19 @@ public class IPInspectionListingController {
     public @ResponseBody InspectionListingResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req){
         InspectionListingResponseDTO response = null;
         try {
-            //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
-            response = inspectionListingService.getIPInspectionListingRecords(
-                                        req.getBusinessUnit(),
-                                        req.getMasterBusinessUnit(),
-                                        req.getOrderNum(), 
-                                        req.getOperation(), 
-                                        req.getStepOrder(), 
-                                        req.getSubStepOrder(),
-                                        req.getIpType(),
-                                        req.getSerials());
-            //return response;
+            if (req != null && req.validate()) {
+                //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+                response = inspectionListingService.getIPInspectionListingRecords(
+                        req.getBusinessUnit(),
+                        req.getMasterBusinessUnit(),
+                        req.getOrderNum(),
+                        req.getOperation(),
+                        req.getStepOrder(),
+                        req.getSubStepOrder(),
+                        req.getIpType(),
+                        req.getSerials());
+                //return response;
+            }
         } catch (Throwable e) {
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -44,7 +46,6 @@ public class IPInspectionListingController {
             response = new InspectionListingResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
         return response;
     }

@@ -55,7 +55,7 @@ public class SupplierCategoryControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierCategoryList_SrCategoryListRequestDTO_NullRequest() {
+    public void testGetSupplierCategoryList_SrCategoryListRequestDTO() {
         try {
             //Arrange
             SrCategoryListRequestDTO request = null;
@@ -67,9 +67,9 @@ public class SupplierCategoryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierCategoryList_SrCategoryListRequestDTO + emptyRequest + testPassed);
+            System.out.println(testGetSupplierCategoryList_SrCategoryListRequestDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierCategoryList_SrCategoryListRequestDTO + emptyRequest + testFailed + e);
+            fail(testGetSupplierCategoryList_SrCategoryListRequestDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -104,7 +104,7 @@ public class SupplierCategoryControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierCategoryList_SrCategoryRequestDTO_NullRequest() {
+    public void testGetSupplierCategoryList_SrCategoryRequestDTO() {
         try {
             //Arrange
             SrCategoryRequestDTO request = null;
@@ -116,9 +116,9 @@ public class SupplierCategoryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierCategoryList_SrCategoryRequestDTO + emptyRequest + testPassed);
+            System.out.println(testGetSupplierCategoryList_SrCategoryRequestDTO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierCategoryList_SrCategoryRequestDTO + emptyRequest + testFailed + e);
+            fail(testGetSupplierCategoryList_SrCategoryRequestDTO + nullRequest + testFailed + e);
         }
     }
 
@@ -151,7 +151,7 @@ public class SupplierCategoryControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetSupplierCategory_NullRequest() {
+    public void testGetSupplierCategory() {
         try {
             //Arrange
             SrCategoryRequestDTO request = null;
@@ -163,9 +163,9 @@ public class SupplierCategoryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetSupplierCategory + emptyRequest + testPassed);
+            System.out.println(testGetSupplierCategory + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetSupplierCategory + emptyRequest + testFailed + e);
+            fail(testGetSupplierCategory + nullRequest + testFailed + e);
         }
     }
 
@@ -198,7 +198,7 @@ public class SupplierCategoryControllerTest {
      */
     //@Ignore
     @Test
-    public void testCheckForDuplicateSrCategory_NullRequest() {
+    public void testCheckForDuplicateSrCategory() {
         try {
             //Arrange
             SrCategoryRequestDTO request = null;
@@ -210,9 +210,9 @@ public class SupplierCategoryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testCheckForDuplicateSrCategory + emptyRequest + testPassed);
+            System.out.println(testCheckForDuplicateSrCategory + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testCheckForDuplicateSrCategory + emptyRequest + testFailed + e);
+            fail(testCheckForDuplicateSrCategory + nullRequest + testFailed + e);
         }
     }
 
@@ -246,7 +246,7 @@ public class SupplierCategoryControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateSupplierCategory_NullRequest() {
+    public void testUpdateSupplierCategory() {
         try {
             //Arrange
             SrCategoryUpdateRequestDTO request = null;
@@ -258,9 +258,9 @@ public class SupplierCategoryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testUpdateSupplierCategory + emptyRequest + testPassed);
+            System.out.println(testUpdateSupplierCategory + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testUpdateSupplierCategory + emptyRequest + testFailed + e);
+            fail(testUpdateSupplierCategory + nullRequest + testFailed + e);
         }
     }
 
@@ -294,7 +294,7 @@ public class SupplierCategoryControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteSupplierCategory_NullRequest() {
+    public void testDeleteSupplierCategory() {
         try {
             //Arrange
             SrCategoryUpdateRequestDTO request = null;
@@ -306,9 +306,9 @@ public class SupplierCategoryControllerTest {
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testDeleteSupplierCategory + emptyRequest + testPassed);
+            System.out.println(testDeleteSupplierCategory + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testDeleteSupplierCategory + emptyRequest + testFailed + e);
+            fail(testDeleteSupplierCategory + nullRequest + testFailed + e);
         }
     }
 

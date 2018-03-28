@@ -296,6 +296,10 @@ public class SupplierPerformanceService {
 
                 qualitativeRecords = supplierPerformanceQicService.executeQicRating(spSupplierSearch, 
                         request, spSupplierRatingResult);
+                
+                List<SrVendorRateQic> rollupQicRecords = buildAndReturnRolledUpSupplierLevelQICRecords(qualitativeRecords);
+                // use Rollup records to calculate Qualitive Rating for Vendor level record
+                supplierPerformanceQicService.calculateQicResult(rollupQicRecords, spSupplierRatingResult.getQualitativeRate());
 
                 carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
 
@@ -361,6 +365,7 @@ public class SupplierPerformanceService {
                         && !isNull(spSupplierRatingResult) 
                         && !isNull(spSupplierRatingResult.getBaseVendorRate())
                         && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
+
                     spResponse.setSpRatingResult(spSupplierRatingResult);
                     populateSupplierPerformanceSettings(spSupplierRatingResult, srSetup);
                     spResponse.setRiDeliveries(riDeliveries);
@@ -368,7 +373,7 @@ public class SupplierPerformanceService {
                     spResponse.setPoDeliveries(poDeliveries);
                     spResponse.setCaTransactions(caTransactions);
                     spResponse.setNcLineRecords(nonconformances);
-                    spResponse.setSupplierQualitativeRecords(buildAndReturnRolledUpSupplierLevelQICRecords(qualitativeRecords));
+                    spResponse.setSupplierQualitativeRecords(rollupQicRecords);                    
                     spResponse.setBlendRates(blendRates);
                     firstResultPopulated = true;
                 }

@@ -1426,7 +1426,7 @@ public class InspectionService {
         if (isNull(saveInspectionRowRequestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveInspectionRowRequestDTO.class));
         }
-       
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(saveInspectionRowRequestDTO.getBusinessUnit());
         logger.log(Level.DEBUG, "saveInspectionRow Start. Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " IPSN="+saveInspectionRowRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
@@ -1575,7 +1575,7 @@ public class InspectionService {
                 req.setProject(ipRecord.getProject());
                 req.setStepOrder(ipRecord.getStepOrder());
                 req.setStepOrderSub(ipRecord.getStepOrderSub());                
-                GContract contract = contractDAO.getContract(ipRecord.getProject(), saveInspectionRowRequestDTO.getBusinessUnit());
+                GContract contract = contractDAO.getContract(ipRecord.getProject(), businessUnits);
                 if(!isNull(contract)) {
                     req.setContract(contract.getContract());
                 }

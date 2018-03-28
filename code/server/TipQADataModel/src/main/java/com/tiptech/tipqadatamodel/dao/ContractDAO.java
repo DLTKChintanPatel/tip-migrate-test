@@ -30,11 +30,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ContractDAO extends BaseDAO {
     
-    public GContract getContract(String aProject, String aBusinessUnit) {
+    public GContract getContract(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContract.class);
         cr.add(Restrictions.eq("project", aProject));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         GContract gContract = (GContract) cr.uniqueResult();
         return gContract;

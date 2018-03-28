@@ -11,7 +11,7 @@ private String siteCode;
 private String supplierNumber;
 private String rStatus;
 
-    VendorReportSetupRequestDTO() {    
+    public VendorReportSetupRequestDTO() {    
     }
 
     public String getBusinessUnit() {
@@ -44,6 +44,18 @@ private String rStatus;
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null) {
+            String message = "Vendor Report Setup request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nSupplier Number : " + getSupplierNumber();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
     }
 
 }

@@ -16,7 +16,8 @@ import org.junit.Ignore;
  */
 //@Ignore
 public class MRUControllerTest {
-    
+
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
@@ -28,14 +29,15 @@ public class MRUControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
-    
+    // </editor-fold>
+
     public MRUControllerTest() {
     }
-    
+
     @BeforeClass
     public static void setUpClass() {
     }
-    
+
     @AfterClass
     public static void tearDownClass() {
     }
@@ -45,24 +47,24 @@ public class MRUControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetMRUList_NullRequest() {
+    public void testGetMRUList() {
         try {
             //Arrange
             MRURequestDTO req = null;
-        MRUController instance = new MRUController();
-        MRUResponseDTO expResult = null;
-            
+            MRUController instance = new MRUController();
+            MRUResponseDTO expResult = null;
+
             //Act
             MRUResponseDTO result = instance.getMRUList(req);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetMRUList + emptyRequest + testPassed);
+            System.out.println(testGetMRUList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetMRUList + emptyRequest + testFailed + e);
+            fail(testGetMRUList + nullRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of getMRUList method, of class MRUController.
      */
@@ -72,13 +74,13 @@ public class MRUControllerTest {
         try {
             //Arrange
             MRURequestDTO req = new MRURequestDTO();
-        MRUController instance = new MRUController();
-            
+            MRUController instance = new MRUController();
+
             //Act
             MRUResponseDTO result = instance.getMRUList(req);
-            
+
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testGetMRUList + emptyRequest + testPassed);
@@ -90,26 +92,26 @@ public class MRUControllerTest {
     /**
      * Test of setMRUList method, of class MRUController.
      */
-    @Ignore
+    //@Ignore
     @Test
-    public void testSetMRUList_NullRequest() {
+    public void testSetMRUList() {
         try {
             //Arrange
             SetMRURequestDTO req = null;
-        MRUController instance = new MRUController();
-        BaseDTO expResult = null;
-            
+            MRUController instance = new MRUController();
+            BaseDTO expResult = null;
+
             //Act
             BaseDTO result = instance.setMRUList(req);
-            
+
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testSetMRUList + emptyRequest + testPassed);
+            System.out.println(testSetMRUList + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testSetMRUList + emptyRequest + testFailed + e);
+            fail(testSetMRUList + nullRequest + testFailed + e);
         }
     }
-    
+
     /**
      * Test of setMRUList method, of class MRUController.
      */
@@ -119,13 +121,13 @@ public class MRUControllerTest {
         try {
             //Arrange
             SetMRURequestDTO req = new SetMRURequestDTO();
-        MRUController instance = new MRUController();
-            
+            MRUController instance = new MRUController();
+
             //Act
             BaseDTO result = instance.setMRUList(req);
-            
+
             resultValue = result.getMessage();
-            
+
             //Assert
             assertTrue(resultValue.contains(expValue));
             System.out.println(testSetMRUList + emptyRequest + testPassed);
@@ -133,5 +135,5 @@ public class MRUControllerTest {
             fail(testSetMRUList + emptyRequest + testFailed + e);
         }
     }
-    
+
 }

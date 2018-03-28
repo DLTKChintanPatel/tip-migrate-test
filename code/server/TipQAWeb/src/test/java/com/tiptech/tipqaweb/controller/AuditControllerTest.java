@@ -71,7 +71,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
  */
 //@Ignore
 public class AuditControllerTest {
-
+   
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
     private final String expHTTPCode = "500";
@@ -129,6 +130,7 @@ public class AuditControllerTest {
 
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
 
     public AuditControllerTest() {
     }
@@ -146,7 +148,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAuditIdentification_NullRequest() {
+    public void testGetAuditIdentification() {
         try {
             //Arrange
             AuditIdentificationRequestDTO req = null;
@@ -169,7 +171,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testQueryAuditList_NullRequest() {
+    public void testQueryAuditList() {
         try {
             //Arrange
             QueryRequestDTO req = null;
@@ -192,7 +194,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAuditResult_NullRequest() {
+    public void testGetAuditResult() {
         try {
             //Arrange
             SavedCriteriaListRequestDTO req = null;
@@ -213,7 +215,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testUpdateCriteria_NullRequest() {
+    public void testUpdateCriteria() {
         try {
             //Arrange
             UpdateCriteriaRequestDTO req = null;
@@ -235,7 +237,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveAuditRecord_NullRequest() {
+    public void testSaveAuditRecord() {
         try {
             //Arrange
             SaveAuditRequestDTO req = null;
@@ -257,7 +259,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAuditMemoText_NullRequest() {
+    public void testGetAuditMemoText() {
         try {
             //Arrange
             MemoRequestDTO req = null;
@@ -278,7 +280,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testReassignAudit_NullRequest() {
+    public void testReassignAudit() {
         try {
             //Arrange
             ReassignAuditRequestDTO req = null;
@@ -300,7 +302,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAvailableAuditTypes_NullRequest() {
+    public void testGetAvailableAuditTypes() {
         try {
             //Arrange
             AuditTypesRequestDTO req = null;
@@ -321,7 +323,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testLockAudit_NullRequest() {
+    public void testLockAudit() {
         try {
             //Arrange
             AuditIdentificationRequestDTO aRequest = null;
@@ -342,7 +344,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testUnlockAudit_NullRequest() {
+    public void testUnlockAudit() {
         try {
             //Arrange
             AuditIdentificationRequestDTO aRequest = null;
@@ -363,7 +365,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAuditCleanup_NullRequest() {
+    public void testAuditCleanup() {
         try {
             //Arrange
             SaveAuditRequestDTO aRequest = null;
@@ -387,7 +389,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAuditUnlockLogout_NullRequest() {
+    public void testAuditUnlockLogout() {
         try {
             //Arrange
             SaveAuditRequestDTO aRequest = null;
@@ -409,7 +411,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCommodityCodeList_NullRequest() {
+    public void testGetCommodityCodeList() {
         try {
             //Arrange
             GetCommodityCodesRequestDTO aRequest = null;
@@ -431,7 +433,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetCommodityToCommonCritRelationList_NullRequest() {
+    public void testGetCommodityToCommonCritRelationList() {
         try {
             //Arrange
             GetAmCommodityCodeToCommonCritListRequestDTO request = null;
@@ -452,7 +454,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAmCommonCritRelationList_NullRequest() {
+    public void testGetAmCommonCritRelationList() {
         try {
             //Arrange
             GetAuditCommonCriteriaListRequestDTO request = null;
@@ -474,7 +476,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAmCommodityToCommonCritSaveOrUpdate_NullRequest() {
+    public void testAmCommodityToCommonCritSaveOrUpdate() {
         try {
             //Arrange
             AmCommToCritSaveOrUpdateRequestDTO request = null;
@@ -496,7 +498,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetProcessCodeListForProcessToCommonCritRelation_NullRequest() {
+    public void testGetProcessCodeListForProcessToCommonCritRelation() {
         try {
             //Arrange
             GetProcessCodesRequestDTO aRequest = null;
@@ -518,7 +520,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetProcessToCommonCritRelationList_NullRequest() {
+    public void testGetProcessToCommonCritRelationList() {
         try {
             //Arrange
             GetAmProcessCodesToCommonCritListRequestDTO request = null;
@@ -540,7 +542,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAmProcessToCommonCritSaveOrUpdate_NullRequest() {
+    public void testAmProcessToCommonCritSaveOrUpdate() {
         try {
             //Arrange
             AmProcessToCritSaveOrUpdateRequestDTO request = null;
@@ -561,7 +563,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetAuditTypeCommonCriteria_NullRequest() {
+    public void testGetAuditTypeCommonCriteria() {
         try {
             //Arrange
             AuditTypeCommonCritRequestDTO request = null;
@@ -582,7 +584,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveAuditTypeCommonCriteria_NullRequest() {
+    public void testSaveAuditTypeCommonCriteria() {
         try {
             //Arrange
             AuditTypeCommCritSaveRequestDTO request = null;
@@ -604,7 +606,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPartGroupListForPartGroupToCommonCritRelation_NullRequest() {
+    public void testGetPartGroupListForPartGroupToCommonCritRelation() {
         try {
             //Arrange
             GetPartGroupForAMRequestDTO aRequest = null;
@@ -626,7 +628,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetPartGroupToCommonCritRelationList_NullRequest() {
+    public void testGetPartGroupToCommonCritRelationList() {
         try {
             //Arrange
             GetAmPartGroupToCommonCritListRequestDTO request = null;
@@ -648,7 +650,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAmPartGroupToCommonCritSaveOrUpdate_NullRequest() {
+    public void testAmPartGroupToCommonCritSaveOrUpdate() {
         try {
             //Arrange
             AmPartGroupToCritSaveOrUpdateRequestDTO request = null;
@@ -669,7 +671,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAmSchedulingGetList_NullRequest() {
+    public void testAmSchedulingGetList() {
         try {
             //Arrange
             AuditSchedulingQueryRequestDTO request = null;
@@ -690,7 +692,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAmSchedulingTypeSelect_NullRequest() {
+    public void testAmSchedulingTypeSelect() {
         try {
             //Arrange
             AuditSchedulingTypeRequestDTO request = null;
@@ -711,7 +713,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testGetObjectiveComments_NullRequest() {
+    public void testGetObjectiveComments() {
         try {
             //Arrange
             amObjectiveCommentsRequestDTO req = null;
@@ -732,7 +734,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveAmAuditToCommodity_NullRequest() {
+    public void testSaveAmAuditToCommodity() {
         try {
             //Arrange
             AmAuditToCommSaveOrDeleteRequestDTO request = null;
@@ -753,7 +755,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteAmAuditToCommodity_NullRequest() {
+    public void testDeleteAmAuditToCommodity() {
         try {
             //Arrange
             AmAuditToCommSaveOrDeleteRequestDTO request = null;
@@ -774,7 +776,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveAmAuditToPartNumber_NullRequest() {
+    public void testSaveAmAuditToPartNumber() {
         try {
             //Arrange
             AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
@@ -795,7 +797,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteAmAuditToPartNumber_NullRequest() {
+    public void testDeleteAmAuditToPartNumber() {
         try {
             //Arrange
             AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
@@ -816,7 +818,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveAmAuditToPartGroup_NullRequest() {
+    public void testSaveAmAuditToPartGroup() {
         try {
             //Arrange
             AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
@@ -837,7 +839,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteAmAuditToPartGroup_NullRequest() {
+    public void testDeleteAmAuditToPartGroup() {
         try {
             //Arrange
             AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
@@ -858,7 +860,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testSaveAmAuditToProcessCode_NullRequest() {
+    public void testSaveAmAuditToProcessCode() {
         try {
             //Arrange
             AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
@@ -879,7 +881,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteAmAuditToProcessCode_NullRequest() {
+    public void testDeleteAmAuditToProcessCode() {
         try {
             //Arrange
             AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
@@ -900,7 +902,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testCreateOrUpdateAudit_NullRequest() {
+    public void testCreateOrUpdateAudit() {
         try {
             //Arrange
             CreateOrUpdateAuditRequestDTO request = null;
@@ -921,7 +923,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testDeleteScheduledAudit_NullRequest() {
+    public void testDeleteScheduledAudit() {
         try {
             //Arrange
             AmDeleteScheduledAuditRequestDTO request = null;
@@ -942,7 +944,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testReactivateScheduledAudit_NullRequest() {
+    public void testReactivateScheduledAudit() {
         try {
             //Arrange
             AmReactivateScheduledAuditRequestDTO request = null;
@@ -963,7 +965,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testAuditInitiate_NullRequest() {
+    public void testAuditInitiate() {
         try {
             //Arrange
             AuditInitiateRequestDTO request = null;
@@ -984,7 +986,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testReverseAudit_NullRequest() {
+    public void testReverseAudit() {
         try {
             //Arrange
             AmReverseAuditRequestDTO request = null;
@@ -1005,7 +1007,7 @@ public class AuditControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadReport_NullRequest() {
+    public void testDownloadReport() {
         try {
             //Arrange
             AmBaseDTO req = null;
@@ -1333,10 +1335,8 @@ public class AuditControllerTest {
             //Act
             GetCommodityCodesResponseDTO result = instance.getCommodityCodeList(aRequest);
 
-            resultValue = result.getMessage();
-
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertNotNull(result);
             System.out.println(testGetCommodityCodeList + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetCommodityCodeList + emptyRequest + testFailed + e);
@@ -1555,10 +1555,10 @@ public class AuditControllerTest {
             //Act
             GetPartGroupResponseDTO result = instance.getPartGroupListForPartGroupToCommonCritRelation(aRequest);
 
-            resultValue = result.getMessage();
+            //resultValue = result.getMessage();
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
+            assertNotNull(result);
             System.out.println(testGetPartGroupListForPartGroupToCommonCritRelation + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetPartGroupListForPartGroupToCommonCritRelation + emptyRequest + testFailed + e);

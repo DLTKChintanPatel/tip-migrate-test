@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  *
  * @author rs
  */
-public class SupplierListResponseDTO {
+public class SupplierListResponseDTO extends BaseDTO {
     
     List<SupplierListResultDTO> supplierListResponseDTO;
     String businessUnit;
