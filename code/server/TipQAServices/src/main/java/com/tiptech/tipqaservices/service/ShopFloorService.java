@@ -51,7 +51,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;

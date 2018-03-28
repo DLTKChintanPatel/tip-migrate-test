@@ -22,7 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
