@@ -136,6 +136,8 @@ class PurchasingDetailService {
         this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
         this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
         this.activeStatusToggle = (this.currentPoActiveStatus);
+        this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
+
         $log.info('currentPOLine params', params);
         this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;

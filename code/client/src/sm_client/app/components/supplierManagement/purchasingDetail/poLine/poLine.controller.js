@@ -13,11 +13,10 @@ class PoLineController extends PurchasingDetailController{
         this.poLineService = poLineService;   
         this.vari = this.dataService.returnLanguage();    
 
-              
-     //   this.poLineDetails = this.poLineService.currentPOLine;
         this.poLineNoteAttachSettings = {};
         this.clauseNotesAttachSettings = {};
         this.selectedClauseNote = "";
+        this.canEditAndIsActivePO = this.poLineService.userCanEdit && this.poLineService.activeStatusToggle;
 
         $log.info('this.poLineService.currentPOLine.clauses :' + this.poLineService.currentPOLine.clauses);
         this.mapSource = new DevExpress.data.DataSource({
@@ -60,7 +59,7 @@ class PoLineController extends PurchasingDetailController{
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "PURCHASE_ORDER_LINE_NOTES",
                 isVisible: true,
-                isReadOnly: !poLineService.userCanEdit,
+                isReadOnly: !this.poLineService.canEditAndIsActivePO,
                 dataSourceName: "poLineService.currentPOLine",
                 bindValue: "poLineNotes",
                 attachmentSettingsName: "poLineNoteAttachSettings",
@@ -99,7 +98,7 @@ class PoLineController extends PurchasingDetailController{
 
     initAttachmentBars() {
         this.poLineNoteAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: !this.poLineService.canEditAndIsActivePO,
             moduleType: "RI",
             canInsertAttachment: true,
             maxAttachmentSize: 0,

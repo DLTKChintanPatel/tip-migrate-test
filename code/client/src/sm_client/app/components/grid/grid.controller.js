@@ -77,6 +77,53 @@ export function initGridStateStoring(pageScope, gridContainer, genericConfigName
 export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton) {
     var dataGrid = thisGrid.component; 
     let configList = globalConfigList[gridContainer] = [];
+    /**Uncomment following code for filter builder */
+    // let gridColumns = dataGrid._options.columns;
+    // let popup = $("#popupContainer").dxPopup({
+    //     title: "Filter Builder",
+    //     deferRendering: false,
+    //     contentTemplate: function($contentElement) {
+    //         filterBuilder = $("<div/>").dxFilterBuilder({
+    //             fields: gridColumns
+    //         }).appendTo($contentElement).dxFilterBuilder("instance");
+
+    //         $contentElement.dxScrollView({ direction: "both" });
+    //     },
+    //     onShowing: function() {
+    //         if(filterBuilder.option("value") != dataGrid.filter())
+    //             filterBuilder.option("value", dataGrid.filter());
+    //     },
+    //     toolbarItems: [
+    //         {
+    //             toolbar: "bottom", 
+    //             location: "after", 
+    //             widget: "dxButton", 
+    //             options: {
+    //                 text: "OK", 
+    //                 onClick: function(e) {
+    //                     var filter = filterBuilder.option("value");
+
+    //                     dataGrid.filter(filter);
+    //                     filterButton.option("type", filter ? "success" : "default");
+    //                     clearFilterButton.option("disabled", !filter);
+    //                     popup.hide();
+    //                 }
+    //             }
+    //         },
+    //         {
+    //             toolbar: "bottom", 
+    //             location: "after", 
+    //             widget: "dxButton", 
+    //             options: {
+    //                 text: "Cancel", 
+    //                 onClick: function(e) {
+    //                     popup.hide();
+    //                 }
+    //             }
+    //         }
+    //     ]
+    // }).dxPopup("instance");
+
     var toolbar = [
         {
             location: "after",
@@ -115,6 +162,37 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
                 }
             }
         }
+         /**Uncomment following code for filter builder */
+        // ,  {
+        //         location: "before",
+        //         widget: "dxButton",
+        //         options: {
+        //             text: "Filter Builder",
+        //             type: "success",
+        //             icon: "filter",
+        //             onClick: function(e) {
+        //                 popup.show(); 
+        //             },
+        //             onInitialized: function(e) {
+        //                 filterButton = e.component;
+        //             }
+        //         }
+        //     }, {
+        //         location: "before",
+        //         widget: "dxButton",
+        //         options: {
+        //             text: "Clear Filter",
+        //             onInitialized: function(e) {
+        //                 clearFilterButton = e.component;
+        //             },
+        //             onClick: function(e) {
+        //                 dataGrid.clearFilter();
+        //                 filterBuilder.option("value", null);
+        //                 e.component.option("disabled", true);
+        //                 filterButton.option("type", "default");
+        //             }
+        //         }
+        //     }
     ]
     if (qyeryButton) {
         toolbar.push(

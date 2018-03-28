@@ -46,7 +46,7 @@ class SfeListController extends ShopFloorExecutionController {
         });
 
         if (this.vari) {
-            let origQueryType = this.domain.getQueryType;
+            let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType("SFE_WO");
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
             this.domain.setQueryType("SFE_TI");
@@ -55,7 +55,7 @@ class SfeListController extends ShopFloorExecutionController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                let origQueryType = this.domain.getQueryType;
+                let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");
                 self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "SFE_WO");
                 this.domain.setQueryType("SFE_TI");
@@ -112,13 +112,14 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
+        gridConfig.paging.enabled = false;
+        gridConfig['scrolling'] = {
+            mode: 'standard'
+        };
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-        }
+        };
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);

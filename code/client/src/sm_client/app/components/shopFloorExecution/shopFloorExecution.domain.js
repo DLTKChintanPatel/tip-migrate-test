@@ -39,7 +39,13 @@ class ShopFloorExecutionDomain {
         this.sfePwAdmin = {};
         this.sfeList = null;
         this.sfeInstructionData = null;
-		this.sfeOperationNotesData = null;
+        this.sfeOperationNotesData = null;
+        this.originalOperationGridData = [];
+        this.currentOperationInfo = {};
+        this.opGridController = 'sfeOperationsGridContainer';
+        this.opGridResults = [];
+        this.sfeOperationsListGenericName = "";
+        this.opResIndex;
 
         this.QEChoices = [];
     }
@@ -60,6 +66,14 @@ class ShopFloorExecutionDomain {
 
     getCurrentGridResults(){
         return this.current.gridResults;
+    }
+
+    setOpCurrentGridResults(results){
+        this.opGridResults = results;
+    }
+
+    getOpCurrentGridResults() {
+        return this.opGridResults;
     }
 
     getSelectedListRow(){

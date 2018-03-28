@@ -47,7 +47,7 @@ class QueryBuilderController extends ComponentController {
             
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self1.vari = self1.dataService.returnLanguage();
-                self1.lang = this.vari[0];
+                self1.lang = self1.vari[0];
             });
         }
         $scope.$on('UPDATE_LANG',function(event,arg){
