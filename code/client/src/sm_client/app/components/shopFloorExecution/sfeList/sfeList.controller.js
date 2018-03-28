@@ -46,7 +46,7 @@ class SfeListController extends ShopFloorExecutionController {
         });
 
         if (this.vari) {
-            let origQueryType = this.domain.getQueryType;
+            let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType("SFE_WO");
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
             this.domain.setQueryType("SFE_TI");
@@ -55,7 +55,7 @@ class SfeListController extends ShopFloorExecutionController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                let origQueryType = this.domain.getQueryType;
+                let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");
                 self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "SFE_WO");
                 this.domain.setQueryType("SFE_TI");
@@ -80,6 +80,11 @@ class SfeListController extends ShopFloorExecutionController {
                         if (clock && clock.transactType === "O") {
                             runDefault = 'T'
                         }
+                        if (clock && clock.transactType === "I") {
+                            // Run query to get work order info and operation info and nav to instructions
+                            //TODO
+                            self.gotoClockedInTask(self);
+                        }
                         defaultSFEQueryPopup(self, runDefault);
                     });
                 });
@@ -90,6 +95,62 @@ class SfeListController extends ShopFloorExecutionController {
         $scope.$on('SFE_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
             });
+    }
+
+    gotoClockedInTask(self) {
+        let clock = self.domain.clockState;
+        // run main query
+        let params = {};
+        let tempCondition = {};
+        let crit = [tempCondition];
+        params.queryType = "SFE_WO";
+        tempCondition.columnValue = "165";
+        tempCondition.operationValue = "1";
+        tempCondition.criteriaValue = [clock.workOrder];
+        if ( self.domain.current.queryType !== "SFE_WO") {
+            self.domain.setQueryType("SFE_WO");
+            self.saveSessionVars();
+        }
+        let q = {
+            "conditions": crit
+        }
+        params.conditions = JSON.stringify(q);
+        
+        self.executeQuery(params);
+        
+        self.queryResultPromise.then(data => {
+            if ( self.domain.current.gridData && self.domain.current.gridData.length > 0 ) {
+                // run operations
+                let rowData = self.domain.current.gridData[0];
+                let promise = super.setSelectedWorkOrderData(rowData,  self.parentScope, false );
+                
+                promise.then(data=> {
+                    self.parentScope.opListResPromise.then(data => {
+                        if ( self.domain.originalOperationGridData && self.domain.originalOperationGridData.length > 0 ) {
+                            // set selected operation to match clock 
+                            let found = false;
+                            for (let i=0; i < self.domain.originalOperationGridData.length; i++) {
+                                let opData = self.domain.originalOperationGridData[i];
+                                if ( opData.operationCode === clock.operationCode &&
+                                     opData.stepOrder === clock.stepOrder &&
+                                     opData.stepOrderSub == clock.stepOrderSub ) {
+                                    super.setCurrentOperation(opData, self.parentScope);
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            // go to instructions
+                            if ( found ) {
+                                self.navigateToInstructionTab(rowData);
+                            }
+                        }
+                        
+                    });
+                });
+                
+            } 
+            
+        });
     }
 
     listGetGridConfig(self, queryType) {
@@ -112,13 +173,14 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
+        gridConfig.paging.enabled = false;
+        gridConfig['scrolling'] = {
+            mode: 'virtual'
+        };
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-        }
+        };
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
@@ -253,10 +315,12 @@ class SfeListController extends ShopFloorExecutionController {
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);
         let self = this;
-        this.dataService[this.domain.current.query](params).then(data => {
+        this.queryPromise = this.dataService[this.domain.current.query](params);
+        this.queryResultPromise = this.queryPromise.then(data => {
             $log.info('Received: ', data);
             if (data.data.message) {
-                // self.$state.go('error', { data: data.data.message });
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
             } else {
                 self.domain.current.gridData = data.data.list;
                 self.domain.current.mapSource = new DevExpress.data.DataSource({

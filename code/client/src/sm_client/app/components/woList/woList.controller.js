@@ -6,7 +6,6 @@ import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
-//const REST = new WeakMap();
 
 class WoListController extends ComponentController {
     constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, WoListDomain, $sessionStorage,$timeout,$element){
@@ -15,20 +14,21 @@ class WoListController extends ComponentController {
         this.domain = WoListDomain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
-        //REST.set(this, dataService);
-        this.vari;
-
         super.activate();
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
-    
+
         $log.info("LoggedIn UserId",this.userData.loginId);
         
         this.setLanguage();
 
         var self = this;
+
+        $scope.$on('LANGUAGE_READY',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();

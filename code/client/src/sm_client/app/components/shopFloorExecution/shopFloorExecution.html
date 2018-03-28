@@ -58,20 +58,29 @@
         </div>
         <div class="row">
             <div ng-if="vm.partIsOnHold">
-                <div class="col-sm-4" style="background-color:red">
+                <div class="col-sm-3" style="background-color:red">
                     <label>{{vm.vari[0].PART_NUMBER}} :</label>
                     <span>{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
                 </div>
             </div>
             <div ng-if="!vm.partIsOnHold">
-                <div class="col-sm-4">
+                <div class="col-sm-3">
                     <label>{{vm.vari[0].PART_NUMBER}} :</label>
                     <span>{{vm.partNumber}}</span>
                 </div>
             </div>
-            <div class="col-sm-2">
+
+            <div class="col-sm-3">
+                <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
+                    <i class="glyphicon glyphicon-search noMargin"></i>
+                </button>
+                <!-- Remove: Added button for testing only -->
+                <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
+                    <i class="glyphicon glyphicon-search noMargin"></i>
+                </button>
                 <span>
             </div>
+
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -30px">
@@ -172,10 +181,10 @@
         </div>
         <div class="col-md-2 col-sm-3">
             <i class="tasks"></i>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn btn-xs btn-default" ng-disabled="false" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn btn-xs btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
@@ -196,7 +205,7 @@
 </div>
 </div>
 
-<tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
+<tipitemmastercontrolform lang='vm.vari[0]' pagescope='vm'></tipitemmastercontrolform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
@@ -327,11 +336,11 @@
                     <div class="col-sm-6">
                         <form class="form-inline">
                                 <div class="form-group">
-                                    <label> {{vm.vari[0].WORK_ORDER}}</label>
+                                    <label>{{vm.vari[0].WORK_ORDER}}</label>
                                     <input type="text" class="form-control" ng-model="vm.ctWoNumber"/>
                                 </div>
                                 <div class="form-group" style="margin-top:5px;">
-                                    <label>{{vm.vari[0].STEP_ORDER}} </label>
+                                    <label>{{vm.vari[0].STEP_ORDER}}  </label>
                                     <input type="text" class="form-control" ng-model="vm.ctStepOrder"/>
                                 </div>
                         </form>
@@ -357,7 +366,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary fixed-footer-button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -415,7 +424,7 @@
                 <h5 class="modal-title">{{vm.vari[0].SHOP_DATA_COLLECTION}}</h5>
             </div>
             <div class="modal-body">
-               <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
+                <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
             <div class="row">
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
@@ -424,12 +433,8 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-12">
-                    <div class="row">
-                        <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
-                        </div>
-                    </div>
+                <div class="col-sm-12" style="height: 300px">
+                    <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
                 </div>
             </div>
         </div>
@@ -453,13 +458,13 @@
                 <div class="row">
                     <div class="col-sm-8">
                         <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="text-uppercase" style="width: 250px" id="serialPartNumber" ng-model="vm.partNumber" ng-readonly="true">
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="serialPartNumber" ng-model="vm.partNumber" ng-readonly="true">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
                     <div class="col-xs-8 offset-xs-2">
                         <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="text-uppercase" style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true">
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -535,6 +540,9 @@
 <div class="modal" id="nonSerializedCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].COMPLETION_QUANTITY}}</h5>
+            </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
