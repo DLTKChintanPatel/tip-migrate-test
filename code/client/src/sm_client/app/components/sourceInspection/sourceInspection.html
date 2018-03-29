@@ -37,11 +37,13 @@
             <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                    
     </div>
 </h4>
-<div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-    <p>{{vm.vari[0].SEQENCE}} <span class="blue-text">{{vm.receiverNum}}</span></p>
-    <p>{{vm.vari[0].STATUS}} <span class="blue-text">{{vm.inspStatus}}</span></p>
-    <p>{{vm.vari[0].REVISED_BY}} <span class="blue-text">{{vm.whoModified}}</span></p>
-    <p>{{vm.vari[0].INSPECTION_QTY}} <span class="blue-text">{{vm.lotQty}}</span></p>
+<div style="clear:both;">
+    <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+        <p>{{vm.vari[0].SEQENCE}} <span class="blue-text">{{vm.receiverNum}}</span></p>
+        <p>{{vm.vari[0].STATUS}} <span class="blue-text">{{vm.inspStatus}}</span></p>
+        <p>{{vm.vari[0].REVISED_BY}} <span class="blue-text">{{vm.whoModified}}</span></p>
+        <p>{{vm.vari[0].INSPECTION_QTY}} <span class="blue-text">{{vm.lotQty}}</span></p>
+    </div>
 </div>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">

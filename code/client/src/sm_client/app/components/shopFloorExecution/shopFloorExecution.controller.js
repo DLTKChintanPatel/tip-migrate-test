@@ -1401,8 +1401,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#shopDataModal").modal("show")
                         if(data.data.sfeToolUsage){
                             this.shopToolsGridData = data.data.sfeToolUsage;
-                            this.domain.setSnSetup(data.data.snSetup);
-                            this.domain.setGSkillsToEmp(data.data.gSkillsToEmpList);
+                            this.domain.setSnSetup(data.data.snSetup);     
                         }else{
                             this.shopToolsGridData =[];
                         }

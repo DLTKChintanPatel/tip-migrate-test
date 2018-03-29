@@ -391,7 +391,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
             if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                 angular.element('#warningMess').modal('show');
             } else {
                 if ( data.data.contactList.length > 0 ) {
@@ -919,8 +919,10 @@ class NcIdentificationController extends NonconformanceController {
             }
             this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && ncType.siteCodeValidate != 'D' ? true: false;
             this.lookUpUIElementById["siteCode"].isReadOnly = this.lookUpUIElementById["ncSupplier"].isReadOnly == true ? true: false;
-            this.lookUpUIElementById["manufacturer"].isReadOnly = ncType.lockMfgFld === 'T'? true : false;
-            this.lookUpUIElementById["manufacturer"].isVisible = ncType.mfgValidate === 'D'? false : true;
+            if (this.lookUpUIElementById["manufacturer"]) {
+                this.lookUpUIElementById["manufacturer"].isReadOnly = ncType.lockMfgFld === 'T' ? true : false;
+                this.lookUpUIElementById["manufacturer"].isVisible = ncType.mfgValidate === 'D' ? false : true;
+            }
         }
     }
 
@@ -1318,13 +1320,12 @@ class NcIdentificationController extends NonconformanceController {
         this.populateCodes();
         // getDefaultContacts
         if(this.userData.restrictSupplier) {
+            this.ncRecord.businessUnit = this.userData.businessUnit;
             this.getDefaultContacts();
         }
         if(this.isNcCreating){
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
-            // this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-            // this.ncRecord.siteCode = this.userData.restrictSupplierSite;
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
         }
         this.formatDate();

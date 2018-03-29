@@ -172,6 +172,7 @@ class SupplierMasterController extends ComponentController{
     }
 
     selectSupplierByIndex(index, element) {
+        this.domain.currentRecordIndex = index;
         let newSup = this.domain.supplierList[index];
         this.domain.setCurrentSupplier(newSup);  
         this.domain.setCurrentSiteCode(newSup.siteCode);

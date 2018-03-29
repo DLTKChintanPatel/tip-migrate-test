@@ -2,7 +2,7 @@ REM build iframe app.js file and copy to source views folder for packaging in th
 echo on
 Echo "TeamCity SQM Build version 22-Feb-2018"
 cd iframe
-call npm install
+REM call npm install
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\app\app.js .\src\sm_client\app\app.bak.js
@@ -48,7 +48,7 @@ type .\product\temp.js >> .\product\app.min.js
 del .\product\temp.js
 
 REM Copy artifacts to java project and build. 
-copy /Y product\app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
-copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\app.min.js "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\styles\app.css "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
+copy /Y product\login.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\home.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
