@@ -338,5 +338,14 @@
     <property name="opcodeRevision" type="long">
       <column name="OPCODE_REVISION" not-null="true" precision="10" scale="0"/>
     </property>
+    <property name="overrideAttachmentGrp" type="java.lang.Long">
+      <column name="OVERRIDE_ATTACHMENT_GRP" precision="10" scale="0"/>
+    </property>
+    <property name="overrideBy" type="string">
+      <column length="8" name="OVERRIDE_BY" />
+    </property>
+    <property name="overrideMtsn" type="java.lang.Long">
+      <column name="OVERRIDE_MTSN" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

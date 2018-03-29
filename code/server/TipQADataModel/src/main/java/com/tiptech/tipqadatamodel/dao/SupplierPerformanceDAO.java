@@ -557,16 +557,17 @@ public class SupplierPerformanceDAO {
 
             session.save(srVendorRateQic);
             tx.commit();
-            session.close();
-            
+
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
 
             }
-            session.close();
             throw e;
-        }      
+        } finally {
+            session.close();
+            session = null;
+        }
     }
     
     

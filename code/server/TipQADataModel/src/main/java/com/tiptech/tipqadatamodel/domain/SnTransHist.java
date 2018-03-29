@@ -84,6 +84,9 @@ public class SnTransHist  implements java.io.Serializable {
      private String opControlManufacturing;
      private String opControlOsp;
      private long opcodeRevision;
+     private Long overrideAttachmentGrp;
+     private String overrideBy;
+     private Long overrideMtsn;
 
     public SnTransHist() {
     }
@@ -183,6 +186,88 @@ public class SnTransHist  implements java.io.Serializable {
        this.opControlOsp = opControlOsp;
        this.opcodeRevision = opcodeRevision;
     }
+
+    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision, Long overrideAttachmentGrp, String overrideBy, Long overrideMtsn) {
+        this.snTransHistPk = snTransHistPk;
+        this.serialnum = serialnum;
+        this.partNumber = partNumber;
+        this.operation = operation;
+        this.opdatetime = opdatetime;
+        this.operator = operator;
+        this.defectnum = defectnum;
+        this.component = component;
+        this.designate = designate;
+        this.compvend = compvend;
+        this.transHistMtsn = transHistMtsn;
+        this.operresp = operresp;
+        this.queTimeHrs = queTimeHrs;
+        this.retestInsp = retestInsp;
+        this.defectQty = defectQty;
+        this.ncsn = ncsn;
+        this.snsn = snsn;
+        this.failureSn = failureSn;
+        this.failureGrouping = failureGrouping;
+        this.failureParent = failureParent;
+        this.essSetNumber = essSetNumber;
+        this.essSetPosition = essSetPosition;
+        this.essOccuranceNum = essOccuranceNum;
+        this.essSessionSn = essSessionSn;
+        this.essTestdate = essTestdate;
+        this.dpmCounted = dpmCounted;
+        this.attachmentGrp = attachmentGrp;
+        this.defectPopupSn = defectPopupSn;
+        this.businessUnit = businessUnit;
+        this.partRev = partRev;
+        this.RStatus = RStatus;
+        this.workOrder = workOrder;
+        this.prevWorkOrder = prevWorkOrder;
+        this.ncnumber = ncnumber;
+        this.ncLetter = ncLetter;
+        this.lineQty = lineQty;
+        this.workCenter = workCenter;
+        this.dateCode = dateCode;
+        this.accepted = accepted;
+        this.dateCodeQuantity = dateCodeQuantity;
+        this.lotCode = lotCode;
+        this.revision = revision;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.isTextRevised = isTextRevised;
+        this.isAttachmentRevised = isAttachmentRevised;
+        this.snPopupType = snPopupType;
+        this.customPopRevision = customPopRevision;
+        this.storedUid = storedUid;
+        this.rawUid = rawUid;
+        this.concatenatedUid = concatenatedUid;
+        this.stepOrder = stepOrder;
+        this.heatCode = heatCode;
+        this.siteCode = siteCode;
+        this.fromHost = fromHost;
+        this.hostMrpType = hostMrpType;
+        this.hostOrganization = hostOrganization;
+        this.hostLastImportDate = hostLastImportDate;
+        this.traceCode = traceCode;
+        this.nextOperationStepOrder = nextOperationStepOrder;
+        this.locateCode = locateCode;
+        this.factoryCode = factoryCode;
+        this.nextOperation = nextOperation;
+        this.inspectPartRevision = inspectPartRevision;
+        this.stepOrderSub = stepOrderSub;
+        this.nextOperationStepOrderSub = nextOperationStepOrderSub;
+        this.reworkStep = reworkStep;
+        this.uidConfirmed = uidConfirmed;
+        this.dateUidConfirmed = dateUidConfirmed;
+        this.whoUidConfirmed = whoUidConfirmed;
+        this.opControlInspection = opControlInspection;
+        this.opControlManufacturing = opControlManufacturing;
+        this.opControlOsp = opControlOsp;
+        this.opcodeRevision = opcodeRevision;
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
+        this.overrideBy = overrideBy;
+        this.overrideMtsn = overrideMtsn;
+    }
+    
+    
    
     public long getSnTransHistPk() {
         return this.snTransHistPk;
@@ -702,6 +787,32 @@ public class SnTransHist  implements java.io.Serializable {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
+
+    public Long getOverrideAttachmentGrp() {
+        return overrideAttachmentGrp;
+    }
+
+    public void setOverrideAttachmentGrp(Long overrideAttachmentGrp) {
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
+    }
+
+    public String getOverrideBy() {
+        return overrideBy;
+    }
+
+    public void setOverrideBy(String overrideBy) {
+        this.overrideBy = overrideBy;
+    }
+
+    public Long getOverrideMtsn() {
+        return overrideMtsn;
+    }
+
+    public void setOverrideMtsn(Long overrideMtsn) {
+        this.overrideMtsn = overrideMtsn;
+    }
+    
+    
 }
 
 

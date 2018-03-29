@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import java.util.List;
 
 /**
  *
@@ -16,6 +17,8 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private WorkOrderOperationsResponseDTO currentWoOperationStep;
     private WorkOrderOperationsResponseDTO nextWoOperationStep;
     private UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep;
+    private boolean serializedWorkOrder;
+    private List<String> serialNumbers;
 
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
@@ -44,6 +47,24 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     public void setWorkOrderOperationStep(UpdateWorkOrderOperationStepsRequestDTO workOrderOperationStep) {
         this.workOrderOperationStep = workOrderOperationStep;
     }
+
+    public boolean isSerializedWorkOrder() {
+        return serializedWorkOrder;
+    }
+
+    public void setSerializedWorkOrder(boolean serializedWorkOrder) {
+        this.serializedWorkOrder = serializedWorkOrder;
+    }
+
+
+    public List<String> getSerialNumbers() {
+        return serialNumbers;
+    }
+
+    public void setSerialNumbers(List<String> serialNumbers) {
+        this.serialNumbers = serialNumbers;
+    }
+    
     
     
 }
