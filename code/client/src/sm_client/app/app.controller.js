@@ -243,7 +243,7 @@ class AppController extends ComponentController {
         //Available to Admin only
         this.saveEnabledLanguages = () => {
             let requestDTO = {
-                    "loginId" : this.userObj.loginId,
+                    "loginId" : this.userData.loginId,
                     "language": JSON.stringify(this.selectedLanguages)
                 };
             console.log(requestDTO);
@@ -260,7 +260,7 @@ class AppController extends ComponentController {
             this.languageArray = [];
             this.languageCodeArray = [];
             this.selectedLang = "";
-            this.dataService.getEnabledLanguages(this.userObj.loginId).then(result =>{
+            this.dataService.getEnabledLanguages(this.userData.loginId).then(result =>{
                 console.log(result.data)
                 this.languageListResponseDTO = result.data.langList;
                 for(var i=0;i<result.data.langList.length;i++){

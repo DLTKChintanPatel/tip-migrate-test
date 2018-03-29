@@ -37,16 +37,18 @@
             <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
-    <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-        <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.canumber}}</span></p>
-        <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.caStatus}}</span></p>
-        <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span></p>
-        <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
-        <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.caWhoResp}}</span></p>
-        <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.caSupplier}}</span></p>
-        <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
-        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
-        <p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
+    <div style="clear:both;">
+        <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.canumber}}</span></p>
+            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.caStatus}}</span></p>
+            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span></p>
+            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
+            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.caWhoResp}}</span></p>
+            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.caSupplier}}</span></p>
+            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
+            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
+            <p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
+        </div>
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
@@ -99,7 +101,7 @@
             </li>
         </ul>
         <ui-view></ui-view>
-
+    </div>
 <!-- typeSelect -->
 <div class="modal" id="CaTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">

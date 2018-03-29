@@ -1,0 +1,130 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class ProductSubGroupFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'productSubGroupFindForm';
+        this.dataService = dataService
+        this.scope = $scope;
+        this.productSubGroupListGridContainer = 'productSubGroupListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.productSubGroupListGridConfig = this.getProductSubGroupListGridConfig();
+        this.productSubGroupListGridData = [];
+        this.findForm ={}
+        this.isOKDisabled = false
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findProductSubGroup(){
+        openTab(event, 'findProductSubGroupQueryResult')
+        this.productSubGroupListGridData = [];
+        let params ={
+            description: this.findForm.description,
+            productGroup: this.findForm.productSubGroup,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getProductSubGroupList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#productSubGroupQuery').modal('hide');
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.productSubGroupListGridData = data.data.productSubGroup;
+                if(!this.productSubGroupListGridData || !(this.productSubGroupListGridData.length > 0) ){
+                    this.isOKDisabled = true
+                }
+            }
+        });
+    }
+
+    getProductSubGroupListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getProductSubGroupListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['selection'] = {
+            mode: "multiple"
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.productSubGroupListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.productSubGroupRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.productSubGroupRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getProductSubGroupListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'productSubgroup',
+                caption: 'Product Sub Group'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'productSubgroupDesc',
+                caption: 'Description'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: 'Business Unit'
+            }
+            
+        ];
+        return columns;
+    }
+
+    clickProductSubGroupOkFunction(){
+        let dataGrid = getGridInstance(this.productSubGroupListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.productSubGroupFindFormGridClickOK(selectedRows)
+        
+    }
+
+    productSubGroupGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.productSubGroupRowData = {}
+    }
+
+}
+
+export function openProductSubGroupFindForm(pageScope){
+    
+    openTab(event, 'findProductSubGroupQuery')
+    parentScope = pageScope;
+    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+}
+
+export default ProductSubGroupFindFormController;
