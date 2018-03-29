@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
@@ -112,7 +113,7 @@ public class SupplierMasterDAO {
         
     }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO opt){
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO opt, QueryRequestDTO req){
         
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
@@ -205,7 +206,7 @@ public class SupplierMasterDAO {
             }
         }
 
-        sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
+        sql.append("WHERE G_VENDOR.R_STATUS = :rStatus \n");
         if ( StringUtils.isEmpty(buInfo.getParentBU()) ) {
             sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
         } else {
@@ -226,6 +227,12 @@ public class SupplierMasterDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
+        if(isNullorEmpty(req.getrStatus())){
+             query.setParameter("rStatus", 'A');
+        }else{
+            query.setParameter("rStatus", req.getrStatus());
+        }
+       
         if ( !StringUtils.isEmpty(buInfo.getParentBU()) ) {
             query.setParameter("parentBU", buInfo.getParentBU());
         }

@@ -123,7 +123,7 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;

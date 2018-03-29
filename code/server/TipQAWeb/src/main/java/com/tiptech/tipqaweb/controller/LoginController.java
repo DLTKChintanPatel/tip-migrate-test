@@ -77,7 +77,7 @@ public class LoginController {
         if (!isNull(userLogin.getSetupObj()) && userLogin.getSetupObj().getInactiveUserLogout().equals("T") && userLogin.getSetupObj().getInactiveUserTime() > 0) {
             HttpSession session = request.getSession(false);
             if (session != null) {
-                session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime());
+                session.setMaxInactiveInterval(userLogin.getSetupObj().getInactiveUserTime() * 60);
             }
         }
     }

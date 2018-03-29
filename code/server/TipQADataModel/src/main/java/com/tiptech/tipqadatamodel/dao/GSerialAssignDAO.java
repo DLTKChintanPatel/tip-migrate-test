@@ -8,7 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -180,6 +182,62 @@ public class GSerialAssignDAO {
         query.setParameter("controlMfg", controlMfg);
         List<String> queryResult = query.list();
         return queryResult;               
+    }
+    
+    public List<GSerialAssign> getSerialAssignList(FindFormSerialAssignRequestDTO req, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        if(!StringHelper.isNullorEmpty(req.getInternalSn())){
+            if(req.getInternalSn().contains("%") || req.getInternalSn().contains("_")){
+                cr.add(Restrictions.like("serialnum", req.getInternalSn()));
+            }else{
+                cr.add(Restrictions.eq("serialnum", req.getInternalSn()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
+                cr.add(Restrictions.like("partNumber", req.getPartNumber()));
+            }else{
+                cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())){
+            if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")){
+                cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
+            }else{
+                cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getOperator())){
+            if(req.getOperator().contains("%") || req.getOperator().contains("_")){
+                cr.add(Restrictions.like("operator", req.getOperator()));
+            }else{
+                cr.add(Restrictions.eq("operator", req.getOperator()));
+            }
+        }
+        if(req.getDateOfOperation() != null){
+            cr.add(Restrictions.eq("opdatetime", req.getDateOfOperation()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getLastOperation())){
+            if(req.getLastOperation().contains("%") || req.getLastOperation().contains("_")){
+                cr.add(Restrictions.like("lastOperation", req.getLastOperation()));
+            }else{
+                cr.add(Restrictions.eq("lastOperation", req.getLastOperation()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomerSerialNumber())){
+            if(req.getCustomerSerialNumber().contains("%") || req.getCustomerSerialNumber().contains("_")){
+                cr.add(Restrictions.like("custSerialNumber", req.getCustomerSerialNumber()));
+            }else{
+                cr.add(Restrictions.eq("custSerialNumber", req.getCustomerSerialNumber()));
+            }
+        }
+        if(req.getAssetNumber() != null){
+            cr.add(Restrictions.eq("assetNumber", req.getAssetNumber()));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GSerialAssign> records =  cr.list();
+        return records;
     }
     
 }

@@ -150,6 +150,14 @@ public class ContractDAO extends BaseDAO {
             }
         }
         
+        if(!StringHelper.isNullorEmpty(req.getDescription())){            
+            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
+                cr.add(Restrictions.like("contractType", req.getContractType()));
+            }else{
+                cr.add(Restrictions.eq("contractType", req.getContractType()));
+            } 
+        }
+        
         List<GContract> contractCodes = cr.list();
         
         return contractCodes;
