@@ -553,7 +553,7 @@ public class SnProcDAO extends BaseDAO {
      * @param businessUnit
      * @return 
      */
-    public SnTransCurr getHeatCodeFromSnTranCurr(String partNumber, String serialNumber, String businessUnit) {
+    public SnTransCurr getSnTranCurrRecord(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnTransCurr.class);

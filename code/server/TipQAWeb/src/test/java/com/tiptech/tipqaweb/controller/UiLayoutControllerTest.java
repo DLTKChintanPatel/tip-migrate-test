@@ -68,7 +68,7 @@ public class UiLayoutControllerTest {
     /**
      * Test of loadLayout method, of class UiLayoutController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testLoadLayout_EmptyRequest() {
         try {
