@@ -543,6 +543,24 @@ class AuditProcessController extends ComponentController {
 
     }
 
+    showAuditTrail() {
+        let params = {};
+        params.amsn = this.sequenceNumber;
+        params.module = "AM";
+        params.businessUnit = this.businessUnit;
+        
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + '/getAuditTrail';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+        this.addFieldsToDownloadForm(params, form);
+
+        document.body.appendChild(form);
+
+    }
+
     downloadReport(){
         if(this.validateRequestData()){
             let form = this.constructDownloadForm();
@@ -571,17 +589,15 @@ class AuditProcessController extends ComponentController {
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm(form);
+        let params = this.prepParamsForReport();
+        this.addFieldsToDownloadForm(params, form);
 
         document.body.appendChild(form);
 
         return form;
     }
 
-    addFieldsToDownloadForm(form) {
-        let params = this.prepParamsForReport();
-        
+    addFieldsToDownloadForm(params, form) {
         Object.keys(params).forEach(function (key) {
             var value = params[key];
 

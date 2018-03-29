@@ -25,6 +25,11 @@ class supplierQueryService {
             }, 
             {
                 alignment: 'center',
+                dataField: 'rstatus',
+                caption: lang.STATUS 
+            }, 
+            {
+                alignment: 'center',
                 dataField: 'supplierStatus',
                 caption: lang.SUPPLIER_STATUS 
             }, 
@@ -262,7 +267,12 @@ class supplierQueryService {
                 alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME 
-            },  
+            },
+            {
+                alignment: 'center',
+                dataField: 'rstatus',
+                caption: lang.STATUS 
+            },   
             {
                 alignment: 'center',
                 dataField: 'parentSupplierID',
