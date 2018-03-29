@@ -48,7 +48,7 @@ type .\product\temp.js >> .\product\app.min.js
 del .\product\temp.js
 
 REM Copy artifacts to java project and build. 
-copy /Y product\app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
-copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\app.min.js "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\styles\app.css "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
+copy /Y product\login.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\home.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
