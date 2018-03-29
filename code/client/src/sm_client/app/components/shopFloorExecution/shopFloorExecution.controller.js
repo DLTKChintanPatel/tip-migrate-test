@@ -13,6 +13,7 @@ import { openOperationFindForm } from '../common/operationFindForm/operationFind
 class ShopFloorExecutionController extends ComponentController {
     constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
+        $log.info("shopFloorExecution");
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
@@ -78,11 +79,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.allowQEFind = true;
 
-        if (!this.domain.QEChoice) {
-            this.getSessionVars();
-        } else {
-            this.openQEMRU();
-        }
+        this.getSessionVars();
         this.QEValue = "";
 
         this.initAttachmentBars();
@@ -582,7 +579,6 @@ class ShopFloorExecutionController extends ComponentController {
         let result = false;
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
-        self.domain.current.recordIndex = self.domain.current.gridResults.indexOf(rowData);
         self.setHeaderInfo(rowData, self);
 
         let promise1 = self.checkItemMasterControl(self, showItemHoldWarning);
@@ -1902,6 +1898,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    // Work Order Navigation
     allowPrev() {
         return (this.domain.current.recordIndex > 0);
     }
@@ -1913,7 +1910,7 @@ class ShopFloorExecutionController extends ComponentController {
     firstRecord() {
         if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
             this.domain.current.recordIndex = 0;
-            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            $log.info("first recordIndex: ", this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
             $log.info("rowData: " + rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
@@ -1924,9 +1921,9 @@ class ShopFloorExecutionController extends ComponentController {
     prevRecord() {
         if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
             this.domain.current.recordIndex--;
-            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            $log.info("prev recordIndex: ", this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData.workOrder);
+            $log.info("rowData: ", rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
             this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
@@ -1934,10 +1931,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     nextRecord() {
         if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
+            $log.info("recordIndex: ", this.domain.current.recordIndex);
             this.domain.current.recordIndex++;
-            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            $log.info("next recordIndex: ", this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData.workOrder);
+            $log.info("rowData: ", rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
             this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
@@ -1946,14 +1944,15 @@ class ShopFloorExecutionController extends ComponentController {
     lastRecord() {
         if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
             this.domain.current.recordIndex = this.domain.current.gridData.length -1;
-            $log.info("recordIndex: " + this.domain.current.recordIndex);
+            $log.info("last recordIndex: ", this.domain.current.recordIndex);
             let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-            $log.info("rowData: " + rowData.workOrder);
+            $log.info("rowData: ", rowData.workOrder);
             this.setSelectedWorkOrderData(rowData, this);
             this.scope.$broadcast('SFE_RECORD_CHANGED');
         }
     }
 
+    // WO Operation Navigation
     allowPrevOp() {
         return (this.domain.opResIndex > 0);
     }

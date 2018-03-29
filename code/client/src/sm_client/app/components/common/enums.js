@@ -67,7 +67,8 @@ class Enums {
         this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
 
         //SFE Grids
-        this.SFE_LIST_GENERIC_NAME = "shopfloorexecutionlist";
+        this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
+        this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist"
 
         /** Dashboard */

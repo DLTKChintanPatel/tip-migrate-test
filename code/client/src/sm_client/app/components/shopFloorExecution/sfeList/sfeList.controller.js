@@ -11,12 +11,12 @@ import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPo
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location);
+        $log.info("sfeList");
         this.hideSideBar();
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.sfeListService = sfeListService;
 
-        this.sfeListGenericName = this.enums.SFE_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         super.disableSubMenu(this.parentScope);
 
@@ -71,7 +71,11 @@ class SfeListController extends ShopFloorExecutionController {
             let runDefault = 'F';
             //TODO
             if ( self.domain.current.gridData.length > 0 ) {
-                    defaultSFEQueryPopup(self, runDefault);
+                self.parentScope.sfSessionVarsPromise.then(data => {
+                    self.clockStatePromise.then(data => {
+                        defaultSFEQueryPopup(self, runDefault);
+                    });
+                });
             } else {
                 self.parentScope.sfSessionVarsPromise.then(data => {
                     self.clockStatePromise.then(data => {
@@ -95,6 +99,7 @@ class SfeListController extends ShopFloorExecutionController {
         $scope.$on('SFE_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
             });
+
     }
 
     gotoClockedInTask(self) {
@@ -263,9 +268,9 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
         }
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeListGridContainer, self.sfeListGenericName);
+        gridConfig['stateStoring'] = initGridStateStoring(self, self.domain.current.gridController, self.domain.current.genericName);
         gridConfig['onToolbarPreparing'] = (e) => {
-            getToolBarConfig(e, self, self.sfeListGridContainer, self.sfeListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            getToolBarConfig(e, self, self.domain.current.gridController, self.domain.current.genericName, self.domain.current.gridConfig, self.vari[0], self.qyeryButton);
             if (!self.internalUserOrAdmin) {
                 let mr = {
                     location: "before",
@@ -319,7 +324,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.queryResultPromise = this.queryPromise.then(data => {
             $log.info('Received: ', data);
             if (data.data.message) {
-                this.warningMessage = data.data.message;
+                self.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             } else {
                 self.domain.current.gridData = data.data.list;
@@ -328,6 +333,11 @@ class SfeListController extends ShopFloorExecutionController {
                     paginate: false
                 });
                 self.domain.current.recordIndex = 0;
+                $log.info("recordIndex: ", self.domain.current.recordIndex)
+                // var dataGrid = getGridInstance(self.domain.current.gridController);
+                // dataGrid.refresh();
+                // let dgst = dataGrid.state();
+                // $log.info("dgst", dgst);
             }
         });
     }

@@ -1,16 +1,19 @@
 'use strict';
 import $log from 'hlog';
+import Enums from '../common/enums'
 
 const SFE = new WeakMap();
 class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
+        $log.info("shopFloorDomain");
         this.isOperationAccesible = true
         this.currentOperationInfo = {};
         this.selectedWorkOrderData = {};
         this.originalOperationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
+        this.enums = new Enums();
 
         this.infoTI = {
             "queryType" : 'SFE_TI',
@@ -20,7 +23,8 @@ class ShopFloorExecutionDomain {
             "gridConfig" : {},
             "gridData" : [],
             "gridContainer": 'gridContainerTI',
-            "gridResults": []
+            "gridResults": [],
+            "genericName": this.enums.SFE_LIST_GENERIC_NAME_TI
         }
     
         this.infoWO = {
@@ -31,7 +35,8 @@ class ShopFloorExecutionDomain {
             "gridConfig" : {},
             "gridData" : [],
             "gridContainer": 'gridContainerWO',
-            "gridResults": []
+            "gridResults": [],
+            "genericName": this.enums.SFE_LIST_GENERIC_NAME_WO
         }
 
         this.snSetup = {};
