@@ -59,7 +59,7 @@ class ShopFloorExecutionService {
            },
            {
                alignment: 'center',
-               dataField: 'altOperation',
+               dataField: 'launchExternalType',
                caption: lang.OPERATION_METHOD
            },
            {

@@ -11,6 +11,7 @@ class PurchasingDetailController extends SupplierManagementController{
         this.dataService = dataService;   
         this.parent = SupplierManagementController;
         this.pdService = purchasingDetailService;   
+        this.pdService.scope = $scope;  
         this.vari = this.dataService.returnLanguage();  
         
         this.currentShipmentIndex = 0;

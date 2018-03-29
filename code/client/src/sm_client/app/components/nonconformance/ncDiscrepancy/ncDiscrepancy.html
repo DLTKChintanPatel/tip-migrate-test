@@ -31,7 +31,7 @@
                 <label>{{vm.vari[0].DATE_REVISED}}</label><input type="text" class="form-control" ng-model="vm.ncLineItem.ndate" readonly>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromNcUIConfig" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

@@ -2,8 +2,10 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controller'
 var parentScope = {};
 var moduleType = "";
+
 
 class LocationFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -38,6 +40,9 @@ class LocationFindFormController{
             description: this.findForm.description,
             moduleType: moduleType,
             businessUnit: this.userData.businessUnit,
+            primaryContact: this.findForm.primaryContact,
+            alternateContact: this.findForm.alternateContact,
+            secondaryContact: this.findForm.secondaryContact,
         }
         this.dataService.getLocationList(params).then(data =>{
             if(data.data.message){
@@ -83,19 +88,180 @@ class LocationFindFormController{
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'locationCode',
+                dataField: 'locateCode',
                 caption: 'Location Code'
             }, 
             {
                 alignment: 'center',
-                dataField: 'locationDesc',
+                dataField: 'locateCodeDesc',
                 caption: 'Description'
             }, 
             {
                 alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: 'Applies to AM',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: 'Applies to CA',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCh',
+                caption: 'Applies to CH',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToDm',
+                caption: 'Applies to DM',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToGt',
+                caption: 'Applies to GT',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: 'Applies to IP',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: 'Applies to NC',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption: 'Applies to RI',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSn',
+                caption: 'Applies to SN',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToTm',
+                caption: 'Applies to TM',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToTm == 'T' || data.appliesToTm == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'primaryLocationContact',
+                caption: 'Primary Contact'
+            },
+            {
+                alignment: 'center',
+                dataField: 'secondaryLocationContact',
+                caption: 'Secondary Contact'
+            },
+            {
+                alignment: 'center',
+                dataField: 'alternateLocationContact',
+                caption: 'Alternate Contact'
+            },
+            {
+                alignment: 'center',
+                dataField: 'useLocToBinLocRel',
+                caption: 'Use Location to Bin Location Relation',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.useLocToBinLocRel == 'T' || data.useLocToBinLocRel == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                alignment: 'center',
                 dataField: 'businessUnit',
                 caption: 'Business Unit'
-            }
+            },
             
         ];
         return columns;
@@ -115,6 +281,15 @@ class LocationFindFormController{
     clearFields(){
         this.findForm ={}
         this.locationRowData = {}
+    }
+
+    primaryContact(){
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOk(rowData){
+        angular.element('#loginIdQuery').modal('hide');
     }
 
 }

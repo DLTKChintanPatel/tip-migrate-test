@@ -18,6 +18,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
+        this.firstLoad = true;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         
@@ -103,10 +104,11 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.smListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if(keys.length == 0 && this.domain.currentRecordIndex == null){
                 e.component.selectRowsByIndexes(0);
                 this.smRowData = e.component.getSelectedRowsData(0)[0];
                 if(this.smRowData){
+                    this.domain.currentRecordIndex = 0;
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
                     this.domain.setCurrentSupplier(this.smRowData);
@@ -115,7 +117,22 @@ class SupplierQueryController extends SupplierMasterController {
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
                     this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
                 }
-            }         
+            }     
+            
+            if(!this.firstLoad && this.domain.currentRecordIndex != null){
+                this.smRowData = this.smListGridData[this.domain.currentRecordIndex];
+                    this.domain.setSmRecord(this.smRowData);
+                    super.setHeaderInfo(this.smRowData);
+                    this.domain.setCurrentSupplier(this.smRowData);
+                    super.getSupplierSites();
+                    this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
+                    this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
+                    this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                this.changeSelectedRow();
+            }
+            else{
+                this.firstLoad = false;
+            }
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);  
@@ -124,6 +141,7 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('onRowClick', e);
             this.smRowData = e.data;
             if(this.smRowData){
+                this.domain.currentRecordIndex = this.smListGridData.indexOf(e.data);
                 this.domain.setSmRecord(this.smRowData);
                 this.domain.setCurrentSupplier(this.smRowData);
                 this.domain.setSupplierSelected(true);
@@ -296,6 +314,7 @@ class SupplierQueryController extends SupplierMasterController {
                         this.$state.go('error', { data: data.message });                    
                     }
                     this.smListGridData = data.supplierListResponseDTO;
+                    // this.domain.currentRecordIndex = 0;
                     if(this.smListGridData){
                         for(var i=0; i < this.smListGridData.length; i++){
                             this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
@@ -637,6 +656,10 @@ class SupplierQueryController extends SupplierMasterController {
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }    
 
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.smListGridContainer);
+        dataGrid.selectRows(this.smRowData, false);
+    }
 
 }
 export default SupplierQueryController;
