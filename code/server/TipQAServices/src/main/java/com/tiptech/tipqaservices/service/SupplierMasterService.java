@@ -122,7 +122,7 @@ import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -264,7 +264,7 @@ public class SupplierMasterService {
             qop.getCriteria().add(sql);
             qop.getLists().put("SM1", supList);
         }
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop);
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop, req);
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for (SupplierListResultDTO result : temp) {

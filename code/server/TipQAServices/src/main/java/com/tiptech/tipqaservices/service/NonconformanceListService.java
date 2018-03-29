@@ -17,7 +17,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.HashMap;

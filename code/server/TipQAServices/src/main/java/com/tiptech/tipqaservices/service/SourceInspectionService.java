@@ -103,7 +103,7 @@ import static java.util.Objects.nonNull;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;

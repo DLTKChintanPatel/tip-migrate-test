@@ -29,6 +29,10 @@ public class GLocationCodes  implements java.io.Serializable {
      private String hostMrpType;
      private String hostOrganization;
      private Date hostLastImportDate;
+     private String primaryLocationContact;
+     private String secondaryLocationContact;
+     private String alternateLocationContact;
+     private String useLocToBinLocRel;
 
     public GLocationCodes() {
     }
@@ -207,9 +211,37 @@ public class GLocationCodes  implements java.io.Serializable {
         this.hostLastImportDate = hostLastImportDate;
     }
 
+    public String getPrimaryLocationContact() {
+        return primaryLocationContact;
+    }
 
+    public void setPrimaryLocationContact(String primaryLocationContact) {
+        this.primaryLocationContact = primaryLocationContact;
+    }
 
+    public String getSecondaryLocationContact() {
+        return secondaryLocationContact;
+    }
 
+    public void setSecondaryLocationContact(String secondaryLocationContact) {
+        this.secondaryLocationContact = secondaryLocationContact;
+    }
+
+    public String getAlternateLocationContact() {
+        return alternateLocationContact;
+    }
+
+    public void setAlternateLocationContact(String alternateLocationContact) {
+        this.alternateLocationContact = alternateLocationContact;
+    }
+
+    public String getUseLocToBinLocRel() {
+        return useLocToBinLocRel;
+    }
+
+    public void setUseLocToBinLocRel(String useLocToBinLocRel) {
+        this.useLocToBinLocRel = useLocToBinLocRel;
+    }
 }
 
 

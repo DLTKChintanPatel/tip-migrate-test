@@ -1,0 +1,70 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.ChProductGroup;
+import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author rs
+ */
+
+@Repository(value = "ProductGroupDAO")
+@Transactional
+public class ProductGroupDAO extends BaseDAO{
+    
+    public List<ChProductGroup> getProductGroupList(String productGroup, String description, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChProductGroup.class);
+        if(!StringHelper.isNullorEmpty(productGroup)){
+            if(productGroup.contains("%") || productGroup.contains("_")){
+                cr.add(Restrictions.like("productGroup", productGroup));
+            }else{
+                cr.add(Restrictions.eq("productGroup", productGroup));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(description)){
+            if(description.contains("%") || description.contains("_")){
+                cr.add(Restrictions.like("productGroupDesc", description));
+            }else{
+                cr.add(Restrictions.eq("productGroupDesc", description));
+            }
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<ChProductGroup> productGroupList = cr.list();
+        return productGroupList;
+    }
+    
+    public List<ChProductSubgroup> getProductSubGroupList(String productGroup, String description, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(ChProductSubgroup.class);
+        if(!StringHelper.isNullorEmpty(productGroup)){
+            if(productGroup.contains("%") || productGroup.contains("_")){
+                cr.add(Restrictions.like("productSubgroup", productGroup));
+            }else{
+                cr.add(Restrictions.eq("productSubgroup", productGroup));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(description)){
+            if(description.contains("%") || description.contains("_")){
+                cr.add(Restrictions.like("productSubgroupDesc", description));
+            }else{
+                cr.add(Restrictions.eq("productSubgroupDesc", description));
+            }
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<ChProductSubgroup> productSubGroupList = cr.list();
+        return productSubGroupList;
+    }
+}

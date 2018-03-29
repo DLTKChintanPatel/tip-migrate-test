@@ -49,15 +49,17 @@ public class LoadLayoutRequestDTO {
     }
 
     public boolean validate() throws Exception {
-        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getScreenName() == null || this.getTypeCode() == null) {
+       //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        /*
+        boolean result; 
+       if (this.getBusinessUnit() == null || this.getScreenName() == null || this.getTypeCode() == null) {
             String message = "Load Layout request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nScreen Name : " + getScreenName()
                     + ":\nType Code : " + getTypeCode();
             throw new IllegalArgumentException(message);
         }
-        result = true;
+        result = true;*/
 
-        return result;
+        return true;
     }
 }
