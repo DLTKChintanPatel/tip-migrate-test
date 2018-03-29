@@ -2066,7 +2066,13 @@ $screen-md-min: 992px !default;
 
 .page-sidebar-wrapper .page-sidebar-menu > li.sidebar-mobile-offcanvas-toggler {
   display: none; }
-
+  
+//adding scrollbar for sidebar
+.main-page-sidebar-wrapper{
+  overflow-y: auto; 
+  overflow-x: hidden;
+  height: calc(100vh - 15vh);
+ }
 @media (max-width: 991px) {
   /* 991px */
   .page-sidebar {
@@ -3634,4 +3640,8 @@ div[dx-chart] {
 }
 .fa-angle-double-right:before{
 	content:"\f101"
+}
+.fa-history:before{
+  content:"\f1da";
+  font-size: 18px;
 }
