@@ -23,8 +23,17 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
     private String partNumber;
     private String partRevision;
     private Long dateCodeQuantity;
+    private String hostOrganization;
+    private String overrideBy;
+    private String overrideComment;
+    private Long overrideAttachmentGrp;
+    private String storedUID;
+    private String concatenatedUID;
+    private String heatCode;
+    private String dateCode;
+    private String lotCode;
+    private String traceCode;
     
-
     public String getWorkOrder() {
         return workOrder;
     }
@@ -112,6 +121,89 @@ public class UpdateWorkOrderOperationStepsRequestDTO {
     public void setDateCodeQuantity(Long dateCodeQuantity) {
         this.dateCodeQuantity = dateCodeQuantity;
     }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public String getOverrideBy() {
+        return overrideBy;
+    }
+
+    public void setOverrideBy(String overrideBy) {
+        this.overrideBy = overrideBy;
+    }
+
+    public String getOverrideComment() {
+        return overrideComment;
+    }
+
+    public void setOverrideComment(String overrideComment) {
+        this.overrideComment = overrideComment;
+    }
+
+    public Long getOverrideAttachmentGrp() {
+        return overrideAttachmentGrp;
+    }
+
+    public void setOverrideAttachmentGrp(Long overrideAttachmentGrp) {
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
+    }
+
+    public String getStoredUID() {
+        return storedUID;
+    }
+
+    public void setStoredUID(String storedUID) {
+        this.storedUID = storedUID;
+    }
+
+    public String getConcatenatedUID() {
+        return concatenatedUID;
+    }
+
+    public void setConcatenatedUID(String concatenatedUID) {
+        this.concatenatedUID = concatenatedUID;
+    }
+
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getTraceCode() {
+        return traceCode;
+    }
+
+    public void setTraceCode(String traceCode) {
+        this.traceCode = traceCode;
+    }
+
+
+    
     
     
 }

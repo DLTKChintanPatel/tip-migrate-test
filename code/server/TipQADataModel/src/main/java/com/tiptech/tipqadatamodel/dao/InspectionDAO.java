@@ -446,7 +446,7 @@ public class InspectionDAO extends BaseDAO {
                 gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID");
                 gHostTrans.setTransId(gHostTransNext.getNextId());
             }
-
+            gHostTrans.setDateModified(dateUtils.getCurrentDBDate());
             session.saveOrUpdate(gHostTrans);
             tx.commit();
             session.close();

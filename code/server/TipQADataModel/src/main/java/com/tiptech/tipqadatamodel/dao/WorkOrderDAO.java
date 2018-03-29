@@ -804,7 +804,7 @@ public class WorkOrderDAO extends BaseDAO {
         return success;
     }
     
-    public boolean updateMfgQtyForNonSerializedCompletion(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
+    public boolean updateMfgQtyForWOCompletion(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
         boolean  success = false;
         success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request);
         return success;
