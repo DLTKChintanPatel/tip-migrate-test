@@ -42,8 +42,7 @@ class ComponentController {
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
             this.removeOrAddListeners(false);
-            this.cleanup("stateChange");
-            //this.cleanup("stateChange", event);
+            this.cleanup("stateChange", event);
         });
 
         this.messageHandler = (event) => {

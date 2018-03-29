@@ -1939,6 +1939,9 @@ class DataService {
     /**Part Certification---End */
 
     getPurchasingDetailList(params){
+        const userData = this.getUser().getUserData();
+        let internalUser = (userData.restrictSupplier == null ? true : false);
+        params.internalUser = internalUser;
         return this.doPut('SupplierManagement/getPurchasingDetailList', params);
     }
 
@@ -2307,6 +2310,26 @@ class DataService {
         return this.doPut('find/CustomerList', params);
     }
 
+    getLoginIdList(params){
+        return this.doPut('find/getLoginIdList', params);
+    }
+
+    getProductGroupList(params){
+        return this.doPut('find/getProductGroupList', params);
+    }
+
+    getProductSubGroupList(params){
+        return this.doPut('find/getProductSubGroupList', params);
+    }
+
+    findRouteCodeList(params){
+        return this.doPut('find/getRouteCodes', params);
+    }
+
+    findWorkCenterList(params){
+        return this.doPut('find/getWorkCenter', params);
+    }
+
     //PwAdmins
 
     getNcPwAdmin(params){
@@ -2435,6 +2458,7 @@ class DataService {
     getSFSessionVars(params){
         return this.doPut('sf/getSessionVars', params);
     }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

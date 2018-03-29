@@ -19,10 +19,10 @@ class GridViewController extends PurchasingDetailController{
         
         this.gridContainer = 'gridViewContainer';
         this.purchaseGridGenericName = this.enums.SUPPLIER_PURCHASE_GRID_GENERIC_NAME;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -32,6 +32,10 @@ class GridViewController extends PurchasingDetailController{
         this.massUpdateRecords = [];
         this.routeCodeList = this.gridViewService.routeCodeList;
         this.gridViewService.multipleSelection = false;
+
+        $scope.$on('PO_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+        });
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -60,34 +64,48 @@ class GridViewController extends PurchasingDetailController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            var dataGrid = getGridInstance(this.gridContainer);
-            if (dataGrid._options.selection.mode == "single"){
-                this.updateHeaderSection(e.selectedRowsData[0]);
-            }
-        }
-
-        gridConfig['onContentReady'] = (e) => {    
             var dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource().sort();
-                
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            self.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
+            this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
+            //In some cases list is empty so update the map again on grid load
+            if(this.gridViewService.sortedFilteredGpoLineList.length == 0){
+                this.mapSource = new DevExpress.data.DataSource({
+                    store: this.gridViewService.poLineList,
+                    paginate: false
+                });
+                filter =  dataGrid.getCombinedFilter();
+                sortOptions = dataGrid.getDataSource().sort();
+                this.mapSource.filter(filter ? filter: null);
+                this.mapSource.sort(sortOptions ? sortOptions:null);
+                this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
+            }
+            this.gridViewService.anyPurchaseOrders =  this.gridViewService.sortedFilteredGpoLineList.length > 1;
+            this.mapSource.load()
+                .done(function (items) {
+                    $log.info('My filtered datasource', items);
+                    self.gridViewService.sortedFilteredGpoLineList = items;
+                    self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
+                    //set first row selected
+                    if(self.gridViewService.opLineIndex == null){
+                        self.gridViewService.opLineIndex = 0;
+                    }
+                    if(self.gridViewService.sortedFilteredGpoLineList.length > 0){
+                        self.updateHeaderSection(self.gridViewService.sortedFilteredGpoLineList[self.gridViewService.opLineIndex]);
+                        self.changeSelectedRow();
+                    }
+                });
+        }
 
-            self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
-            if (filter || sortOptions){
-                    this.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-
-                        self.gridViewService.sortedFilteredGpoLineList = items;
-                        self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
-                    });
+        gridConfig['onRowClick'] = (e) => {    
+            $log.info('onRowClick', e);
+            var dataGrid = getGridInstance(this.gridContainer);
+            if (dataGrid._options.selection.mode == "single"){
+                // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
+                this.updateHeaderSection(e.data);
+                this.$state.go('app.suppliermanagement.purchasingdetail.poline', {});
             }
         }
 
@@ -178,6 +196,7 @@ class GridViewController extends PurchasingDetailController{
                     "masterBusinessUnit": this.userData.masterBusinessUnit,
                     "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
                     "newRouteCode": this.routeCode,
+                    "newPlanningStatus" : this.planningStatus,
                     "newInspRequired": inspectionRequiredString,
                     "loginId": this.userData.loginId,
                     "queryBuilderRequest": queryBuilderParams
@@ -212,6 +231,12 @@ class GridViewController extends PurchasingDetailController{
             //})
             angular.element('#massUpdate').modal('show');
         }
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRowData = this.gridViewService.sortedFilteredGpoLineList[this.gridViewService.opLineIndex];
+        dataGrid.selectRows(selectedRowData, false);
     }
 
     
