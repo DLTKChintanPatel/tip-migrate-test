@@ -15,10 +15,11 @@ import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindFo
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let ncIdentification = angular.module('ncIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
-    'ponumberfindform'
+    'ponumberfindform', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -27,7 +28,7 @@ let ncIdentification = angular.module('ncIdentification', [
             .state('app.nonconformance.ncidentification', {
                 url: '/ncidentification',
                 template: '<ncidentification></ncidentification>',
-                params: { 
+                params: {
                     ncType : null,   //Used on create of new NC
                     ncsn: null,
                 },

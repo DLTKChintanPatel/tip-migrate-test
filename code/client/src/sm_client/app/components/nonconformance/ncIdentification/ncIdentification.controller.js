@@ -3,10 +3,11 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
-import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller'
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -1014,8 +1015,10 @@ class NcIdentificationController extends NonconformanceController {
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "ncRecord",
+                maxlength: 255,
                 bindValue: "ncSummary",
                 ngChangeEventName: "dataModified",
+                zoomMemoEventName: "openZoomMemoForm"
             },
             {
                 id: "ncPn",
@@ -1403,7 +1406,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.siteCode = "";
                         this.lookUpUIElementById["ncSupplier"].isReadOnly = this.ncType.lockSupplierFld === 'T'? true : false;;
                         this.lookUpUIElementById["siteCode"].isReadOnly =  this.lookUpUIElementById["ncSupplier"].isReadOnly == true? true : false;
-                        
+
                     } else {
                         this.isSaveDisable = false;
                         this.ncRecord.ncPn = data.partNumber;
@@ -1421,7 +1424,7 @@ class NcIdentificationController extends NonconformanceController {
                         if(this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled){
                             this.isTraceByNoneDisabled = true
                         }
-                        
+
                         this.ncRecord.ncSupplier = data.supplier;
                         this.ncRecord.siteCode = data.siteCode;
                         this.updateSiteCode();
@@ -1435,6 +1438,12 @@ class NcIdentificationController extends NonconformanceController {
         //     angular.element('#warningMess').modal('show');
         //     // $("#releaseNum").focus();
         // }
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 
     /** Save UI layout configuration into the database */

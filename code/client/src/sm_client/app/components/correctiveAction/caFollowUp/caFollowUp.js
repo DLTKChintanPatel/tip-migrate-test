@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import caFollowUpComponent from './caFollowUp.component';
 import caFollowUpService from './caFollowUp.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let caFollowUp = angular.module('caFollowUp', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
