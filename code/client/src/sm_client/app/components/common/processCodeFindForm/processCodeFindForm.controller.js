@@ -121,6 +121,66 @@ class ProcessCodeFindFormController{
             },
             {
                 alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: lang.APPLIES_TO_AM,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: lang.APPLIES_TO_CA,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNcIdent',
+                caption: lang.APPLIES_TO_NC_IDENTIFICATION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNcCreate',
+                caption: lang.APPLIES_TO_NC_CREATE_PRESDISP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSr',
+                caption: lang.APPLIES_TO_SR,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESSS_UNIT,
             },
