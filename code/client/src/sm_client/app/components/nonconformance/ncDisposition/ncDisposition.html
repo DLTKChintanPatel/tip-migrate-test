@@ -20,7 +20,7 @@
                 <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickCancel()"> 
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickCancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -44,27 +44,27 @@
         </div>
         <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
         <!-- <div class="fixed-footer-button" > -->
-                <div class="div-display-inline"> 
+                <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-hide="vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                 </div>
-                <!-- <div class="div-display-inline"> 
+                <!-- <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" >{{vm.vari[0].SAVE}}</button>
                 </div> -->
-                <div class="div-display-inline"> 
+                <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                 </div>
-                <div class="div-display-inline"> 
+                <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
                 </div>
-                <div class="div-display-inline"> 
+                <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>
-                </div> 
+                </div>
                 <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-disable="vm.ncType.activateApp =='F'" ng-show="vm.ncData.ncPwadminObject.allowProcDis == 'T'">{{vm.vari[0].PROCESS}}</button>
                 </div>
-        </div> 
+        </div>
         <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig">
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
@@ -85,7 +85,7 @@
 </div>
 
 <!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform> 
+<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
 
 <!-- loginIdModal model -->
 <div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -115,7 +115,7 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-xs-12 col-sm-6 col-md-6">   
+                    <div class="col-xs-12 col-sm-6 col-md-6">
                         <span> Select Letter </span>
                     </div>
                     <div class="col-xs-12 col-sm-6 col-md-6">
@@ -127,7 +127,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickAddLetter()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>            
+            </div>
         </div>
     </div>
 </div>
@@ -221,3 +221,5 @@
 
 <!-- Part Number Find Form -->
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

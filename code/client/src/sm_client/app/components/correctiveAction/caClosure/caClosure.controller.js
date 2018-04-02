@@ -4,6 +4,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaClosureController extends CorrectiveActionController {
     constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -48,7 +49,7 @@ class CaClosureController extends CorrectiveActionController {
             self.$state.go(self.stateName, {}, {reload: self.stateName});
             self.activate();
         });
-        
+
         $scope.$on('CA_RECORD_SAVE', function(event,arg){
             self.saveData();
         });
@@ -63,7 +64,7 @@ class CaClosureController extends CorrectiveActionController {
         this.initUISortingOptions();
         this.bindDataToScreen();
         if(this.caRecord && this.caRecord.casn > 0){
-            super.lockCa(this.caRecord.casn); 
+            super.lockCa(this.caRecord.casn);
         }
     }
 
@@ -167,7 +168,8 @@ class CaClosureController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 bindValue: "closureComment",
                 width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
-                ngChangeEventName: "updateClosureComment"
+                ngChangeEventName: "updateClosureComment",
+                zoomMemoEventName: "openZoomMemoForm"
             }
         ];
         this.teamRecognitionView = [
@@ -681,6 +683,13 @@ class CaClosureController extends CorrectiveActionController {
         }
         return doLogout;
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default CaClosureController;

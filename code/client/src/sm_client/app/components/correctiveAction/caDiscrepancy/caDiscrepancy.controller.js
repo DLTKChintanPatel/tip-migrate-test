@@ -4,6 +4,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -303,6 +304,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 attachmentSettingsName: "discrepancyAttachSettings",
                 attachmentSaveEventName: "saveDiscrepancyAttachments",
                 ngChangeEventName: "updateDiscrepancyText",
+                zoomMemoEventName: "openZoomMemoForm"
             }
         ];
 
@@ -318,6 +320,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 attachmentSettingsName: "eraAttachSettings",
                 attachmentSaveEventName: "saveEraAttachments",
                 ngChangeEventName: "updateEraText",
+                zoomMemoEventName: "openZoomMemoForm"
             },
             {
                 id: "dateEraComplete",
@@ -360,6 +363,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 attachmentSettingsName: "containmentAttachSettings",
                 attachmentSaveEventName: "saveContainmentAttachments",
                 ngChangeEventName: "updateContainmentText",
+                zoomMemoEventName: "openZoomMemoForm"
             },
              {
                 id: "dateContainmentDue",
@@ -412,6 +416,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 attachmentSettingsName: "riskAssessmentAttachSettings",
                 attachmentSaveEventName: "saveRiskAssessmentAttachments",
                 ngChangeEventName: "updateRiskAssessmentText",
+                zoomMemoEventName: "openZoomMemoForm"
             },
              {
                 id: "riskCompletedBy",
@@ -458,7 +463,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     loadCADiscrepancyData() {
         this.bindDataToScreen();
         if(this.caRecord && this.caRecord.casn > 0){
-            super.lockCa(this.caRecord.casn); 
+            super.lockCa(this.caRecord.casn);
         }
     }
 
@@ -846,7 +851,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             mtsn: caLineItem.discrepMtsn,
             businessUnit: this.userData.businessUnit
         };
-    
+
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
             let deMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
 
@@ -1464,6 +1469,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         return doLogout;
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default caDiscrepancyController;

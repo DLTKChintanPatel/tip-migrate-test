@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncClosureComponent from './ncClosure.component';
 import ncClosureService from './ncClosure.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let ncClosure = angular.module('ncclosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

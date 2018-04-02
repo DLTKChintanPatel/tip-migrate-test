@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import caCauseCorrectiveActionComponent from './caCauseCorrectiveAction.component';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import caCauseCorrectiveActionService from './caCauseCorrectiveAction.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let caCauseCorrectiveAction = angular.module('caCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

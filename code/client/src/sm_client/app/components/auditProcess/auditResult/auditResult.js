@@ -12,9 +12,10 @@ import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let auditResult = angular.module('auditResult', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent'
+	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

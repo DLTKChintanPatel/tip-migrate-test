@@ -4,6 +4,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor(caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -265,6 +266,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 ngChangeEventName: "updateFollowupText",
                 dataSourceName: "caRecord",
                 bindValue: "followupText",
+                zoomMemoEventName: "openZoomMemoForm"
             },
         ];
         this.reinspectionResultView = [
@@ -401,6 +403,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 attachmentSaveEventName: "saveEffectivenessAttachments",
                 ngChangeEventName: "updateEffectivenessText",
                 bindValue: "effectivenessText",
+                zoomMemoEventName: "openZoomMemoForm"
             },
 
         ];
@@ -1035,6 +1038,13 @@ class CaFollowUpController extends CorrectiveActionController {
     reassignInfoOkClick() {
         this.$state.go('app.correctiveaction.cafollowup', {}, { reload: 'app.correctiveaction.cafollowup' });
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default CaFollowUpController;

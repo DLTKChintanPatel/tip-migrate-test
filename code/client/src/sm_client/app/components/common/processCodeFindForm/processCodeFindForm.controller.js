@@ -15,7 +15,6 @@ class ProcessCodeFindFormController{
     }
     
     initialize(){
-        this.processCodeListGridConfig = this.getProcessCodeListGridConfig();
         this.processCodeListGridData = [];
         this.findForm ={}
     }
@@ -29,12 +28,21 @@ class ProcessCodeFindFormController{
 
     findProcessCode(){
         openTab(event, 'findProcessCodeQueryResult')
-
+        let screen =""
+        if(parentScope.name =="auditIdentification"){
+            screen = "AM"
+        }
         this.processCodeListGridData = [];
         let params ={
-            processCode:this.findForm.processCode,
+            processCode:this.findForm.processCode? this.findForm.processCode.toUpperCase():"",
             description:this.findForm.description,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            screen: screen,
+            specification: this.findForm.specification,
+            specificationRevision: this.findForm.specificationRevision,
+            categoryCode: this.findForm.categoryCode,
+            internalSpecification: this.findForm.internalSpecification,
+            internalSpecificationRevision: this.findForm.internalSpecificationRevision
         }
         this.dataService.findProcessCodeList(params).then(data =>{
             if(data.data.message){
@@ -42,6 +50,7 @@ class ProcessCodeFindFormController{
                 angular.element('#warningMess').modal('show');
             }
             else{
+                this.processCodeListGridConfig = this.getProcessCodeListGridConfig();
                 this.processCodeListGridData = data.data.processCodeList;
             }
         });
@@ -109,6 +118,66 @@ class ProcessCodeFindFormController{
                 alignment: 'center',
                 dataField: 'processIntSRev',
                 caption: lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: lang.APPLIES_TO_AM,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: lang.APPLIES_TO_CA,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNcIdent',
+                caption: lang.APPLIES_TO_NC_IDENTIFICATION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNcCreate',
+                caption: lang.APPLIES_TO_NC_CREATE_PRESDISP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSr',
+                caption: lang.APPLIES_TO_SR,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: 'center',

@@ -20,11 +20,12 @@ import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindFo
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let auditIdentification = angular.module('auditIdentification', [
     'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','commodityfindform',
     'partnumberfindform','processcodefindform','partgroupfindform','memotextfindform','reassigneefindform', 'supplierfindform',
-    'programfindform', 'projectfindform'
+    'programfindform', 'projectfindform','zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -32,7 +33,7 @@ let auditIdentification = angular.module('auditIdentification', [
         $stateProvider
             .state('app.auditprocess.auditidentification', {
                 url: '/auditidentification',
-                params: { 
+                params: {
                     auditDTO : null,
                     amsn : null
                 },
