@@ -612,6 +612,7 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     prepareUIFields() {
+        $log.info("prepareUIFields");
 
         let column = {
             // id: this.counter++,
@@ -795,6 +796,7 @@ class SFEQueryPopupController extends ComponentController {
         } catch (e) {
             // do nothing. this catch block is added so that the app doesnt break.
         }
+        this.counter = 1;
         this.addCondition();
     }
 

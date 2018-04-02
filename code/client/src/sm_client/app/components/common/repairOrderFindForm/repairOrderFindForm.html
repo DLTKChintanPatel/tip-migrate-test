@@ -1,0 +1,188 @@
+<!-- repair order Find Form -->
+<div class="modal" id="repairOrderQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 90px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.lang.FIND_ROUTE_CODE}}</h5>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="findRepairOrderQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findRepairOrderQuery')">
+                            <a id="repairOrderQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.lang.QUERY}}
+                            </a>
+                        </li>
+                        <li id="findRepairOrderQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findRepairOrderQueryResult')">
+                            <a id="repairOrderListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.lang.LIST}}
+                            </a>
+                        </li>
+                    </ul>
+                    <div id="findRepairOrderQuery" class="tabcontent white-bk" style="display: block;">
+                        <div class="row">
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.findSerialAssign()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                            </div>
+                        </div>
+                        </br>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.REPAIR_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" list="pnList" />
+                                <datalist id="pnList">
+                                    <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
+                                </datalist>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PART_REVISION}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PROBLEM_DESC}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <textarea style="width:100%;" class="form-control input-sm " rows="5"  ng-model="vm.findForm.serialnum"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.CUSTOMER_NUM}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.SERVICE_REQ_NUM}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.REQUEST_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DATE_CREATED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DATE_CLOSED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.RESOLVE_BY_DATE}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PROMISE_DATE}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.UNIT_OF_MESURE}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.QUANTITY}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.QTY_RECEIVED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.QTY_SHIPPED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.QTY_IN_WIP}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="findRepairOrderQueryResult" class="tabcontent white-bk">
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-offset-8 col-sm-4">
+                                <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.repairOrderGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.repairOrderGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.repairOrderListGridContainer" gridconfig="vm.repairOrderListGridConfig" results="vm.repairOrderListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
