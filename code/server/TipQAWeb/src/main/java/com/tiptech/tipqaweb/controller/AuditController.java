@@ -484,24 +484,7 @@ public class AuditController {
         }   
         return response;
     }
-    
-    @RequestMapping(value = "/audit/getProcessCodeListForProcessCodesToCommonCritRel", method = RequestMethod.PUT)
-    public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForProcessToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
-        GetProcessCodesResponseDTO response = null;
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                response = auditService.getProcessCodesForProcessToCommonInAudit(aRequest);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new GetProcessCodesResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            
-        }   
-        return response;
-    }
-    
+   
     @RequestMapping(value = "/audit/getAmProcessToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
         GetAmProcessCodesToCommonCritListResponseDTO response = null;

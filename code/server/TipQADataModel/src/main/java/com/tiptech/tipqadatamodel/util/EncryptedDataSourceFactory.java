@@ -41,14 +41,12 @@ public class EncryptedDataSourceFactory extends BasicDataSourceFactory {
     @Override
     public Object getObjectInstance(Object obj, Name name, Context context, Hashtable<?, ?> environment) throws InvalidKeyException, IllegalBlockSizeException, BadPaddingException, NoSuchAlgorithmException, NoSuchPaddingException, Exception{
 
-        System.out.println("===============>>>>>>>>>>>>>Updating password<=====================");
         Object o = super.getObjectInstance(obj, name, context, environment);
         if (o != null) {
             BasicDataSource ds = (BasicDataSource) o;
-            System.out.println("===============>>>>>>>>>>>>>original password : "+ds.getPassword());
             if (ds.getPassword() != null && ds.getPassword().length() > 0) {
                 String pwd = encryptor.decrypt(ds.getPassword());
-                System.out.println("===============>>>>>>>>>>>>>desc password : "+pwd);
+                log.info("Decrypting database password");
                 ds.setPassword(pwd);
             }
             return ds;

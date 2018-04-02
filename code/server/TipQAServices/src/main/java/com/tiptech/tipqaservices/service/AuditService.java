@@ -793,17 +793,9 @@ public class AuditService {
             amRecordAndDesc.setWhoModified((String) temp[33]);
             amRecordAndDesc.setDateModified((Date) temp[34]);
             amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : 0);
-            
-            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : 0);
-                amRecordAndDesc.setIsTextRevised((String) temp[37]);
-                amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
-            }else{
-                amRecordAndDesc.setRevision((temp[37] != null) ? ((BigDecimal) temp[37]).longValueExact() : 0);
-                amRecordAndDesc.setIsTextRevised((String) temp[38]);
-                amRecordAndDesc.setAuditPerformedBy((String) temp[36]);
-            }
-  
+            amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : 0);
+            amRecordAndDesc.setIsTextRevised((String) temp[37]);
+            amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
             amRecordAndDesc.setProgramCode((String) temp[39]);
             amRecordAndDesc.setCustomerNumber((String) temp[40]);
             amRecordAndDesc.setSiteCode((String) temp[41]);
@@ -1238,15 +1230,6 @@ public class AuditService {
         return response;
     }
     
-        
- 
-    public GetProcessCodesResponseDTO getProcessCodesForProcessToCommonInAudit(GetProcessCodesRequestDTO request){
-        GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesForProcessToCommonInAudit(request.getProcessCode(), request.getDescription(), businessUnitList);
-        response.setProcessCodeList(processCodesList);
-        return response;
-    }
     
     public GetAmProcessCodesToCommonCritListResponseDTO getActivatedAndOrDeactivatedProcessToCommonCritRelList(GetAmProcessCodesToCommonCritListRequestDTO request){
         GetAmProcessCodesToCommonCritListResponseDTO response = new GetAmProcessCodesToCommonCritListResponseDTO();

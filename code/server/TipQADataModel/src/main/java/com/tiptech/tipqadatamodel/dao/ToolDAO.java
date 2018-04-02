@@ -171,15 +171,14 @@ public class ToolDAO extends BaseDAO {
             session.saveOrUpdate(gtMaster);
             session.save(gtMasterHist);
             tx.commit();
-            session.close();
-            
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
-        }      
+        } finally {
+            session.close();
+        }
     } 
     
     public void saveGtPM(GtPreventMaintenance gtPM) throws Exception {
