@@ -472,17 +472,19 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
+        Transaction tx = null;
         try {
+            tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(snUpperLevel);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
-            tx.rollback();
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new Exception(e);
+        } finally {
             session.close();
-            Exception exception = new Exception(e);
-            throw exception;
         }
     }
 
