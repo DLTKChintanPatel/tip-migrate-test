@@ -27,12 +27,14 @@ import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -1366,6 +1368,136 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncsn", ncsn));
         List<NcAging> actionHistory = (List<NcAging>) cr.list();
         return actionHistory;
+    }
+    
+    public List<Nonconform> getNonconformanceList(FindFormNCRequestDTO req, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        if(!StringHelper.isNullorEmpty(req.getNcNumber())){
+            if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")){
+                cr.add(Restrictions.like("ncnumber", req.getNcNumber()));
+            }else{
+                cr.add(Restrictions.eq("ncnumber", req.getNcNumber()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
+                cr.add(Restrictions.like("ncPn", req.getPartNumber()));
+            }else{
+                cr.add(Restrictions.eq("ncPn", req.getPartNumber()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getReceiverNumber())){
+            if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
+                cr.add(Restrictions.like("ncRecNum", req.getReceiverNumber()));
+            }else{
+                cr.add(Restrictions.eq("ncRecNum", req.getReceiverNumber()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())){
+            if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")){
+                cr.add(Restrictions.like("workOrder", req.getWorkOrder()));
+            }else{
+                cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
+                cr.add(Restrictions.like("ncSupplier", req.getSupplier()));
+            }else{
+                cr.add(Restrictions.eq("ncSupplier", req.getSupplier()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSummary())){
+            if(req.getSummary().contains("%") || req.getSummary().contains("_")){
+                cr.add(Restrictions.like("ncSummary", req.getSummary()));
+            }else{
+                cr.add(Restrictions.eq("ncSummary", req.getSummary()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCommodityCode())){
+            if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")){
+                cr.add(Restrictions.like("ncCommodity", req.getCommodityCode()));
+            }else{
+                cr.add(Restrictions.eq("ncCommodity", req.getCommodityCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())){
+            if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")){
+                cr.add(Restrictions.like("ncFactoryCode", req.getFactoryCode()));
+            }else{
+                cr.add(Restrictions.eq("ncFactoryCode", req.getFactoryCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())){
+            if(req.getLocationCode().contains("%") || req.getLocationCode().contains("_")){
+                cr.add(Restrictions.like("ncLocation", req.getLocationCode()));
+            }else{
+                cr.add(Restrictions.eq("ncLocation", req.getLocationCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomer())){
+            if(req.getCustomer().contains("%") || req.getCustomer().contains("_")){
+                cr.add(Restrictions.like("customerNumber", req.getCustomer()));
+            }else{
+                cr.add(Restrictions.eq("customerNumber", req.getCustomer()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())){
+            if(req.getProcessCode().contains("%") || req.getProcessCode().contains("_")){
+                cr.add(Restrictions.like("processCode", req.getProcessCode()));
+            }else{
+                cr.add(Restrictions.eq("processCode", req.getProcessCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())){
+            if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")){
+                cr.add(Restrictions.like("workCenter", req.getWorkCenter()));
+            }else{
+                cr.add(Restrictions.eq("workCenter", req.getWorkCenter()));
+            }
+        }
+        if(req.getDateCreated() != null){
+            cr.add(Restrictions.eq("ncDateCreat", req.getDateCreated()));   
+        }
+        if(req.getDateClosed()!= null){
+            cr.add(Restrictions.eq("ncDateCls", req.getDateClosed()));   
+        }
+        if(req.getDateModified()!= null){
+            cr.add(Restrictions.eq("dateModified", req.getDateModified()));   
+        }
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("%") || req.getProject().contains("_")){
+                cr.add(Restrictions.like("ncProject", req.getProject()));
+            }else{
+                cr.add(Restrictions.eq("ncProject", req.getProject()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+            if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
+                cr.add(Restrictions.like("ncProgramcode", req.getProgramCode()));
+            }else{
+                cr.add(Restrictions.eq("ncProgramcode", req.getProgramCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())){
+            if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
+                cr.add(Restrictions.like("ncPartCriticality", req.getPartCriticalityCode()));
+            }else{
+                cr.add(Restrictions.eq("ncPartCriticality", req.getPartCriticalityCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProductGroup())){
+            if(req.getProductGroup().contains("%") || req.getProductGroup().contains("_")){
+                cr.add(Restrictions.like("productGroup", req.getProductGroup()));
+            }else{
+                cr.add(Restrictions.eq("productGroup", req.getProductGroup()));
+            }
+        }
+        
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<Nonconform> ncList = cr.list();
+        return ncList; 
     }
 }
 

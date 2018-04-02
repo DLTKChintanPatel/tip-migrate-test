@@ -201,6 +201,8 @@ public class SupplierPerformanceService {
         for(SpSupplierSearch distinctSupplier : suppliers){
             if(!StringHelper.isNullorEmpty(distinctSupplier.getSupplier())){
                 nonNullSuppliers.add(distinctSupplier);
+                distinctSupplier.setPartNumber(request.getPartNumber());
+                distinctSupplier.setCommodity(request.getCommodityCode());
             }
         }
         List<SpSupplierSearch> distinctSuppliers = nonNullSuppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());

@@ -9,13 +9,16 @@ import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
@@ -24,20 +27,28 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
@@ -50,8 +61,10 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
@@ -120,6 +133,18 @@ public class LookupService {
     
     @Autowired 
     private GSerialAssignDAO serialAssignDAO;
+    
+    @Autowired 
+    private GRepairOrdersDAO gRepairOrdersDAO; 
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private RiRecordDAO riRecordDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -347,4 +372,110 @@ public class LookupService {
         return response;
     }
     
+    public FindFormRepairOrderResponseDTO getRepairOrderList(FindFormRepairOrderRequestDTO req){
+        FindFormRepairOrderResponseDTO response = new FindFormRepairOrderResponseDTO();
+        Integer dcnt = 0;
+
+        String bu = userInfo.getBusinessUnit();
+        List<String> criteria = new ArrayList<>();
+        List<String> joins = new ArrayList<>();
+
+        if ( req.getRepairNumber() != null ) {
+            String str = "G_REPAIR_ORDERS.REPAIR_NUMBER LIKE '" + req.getRepairNumber() + "'";
+            criteria.add( str );
+        }
+        if ( req.getPartNumber() != null ) {
+            String str = "G_REPAIR_ORDERS.PART_NUMBER LIKE '" + req.getPartNumber() + "'";
+            criteria.add( str );
+        }
+        if ( req.getPartRevision() != null ) {
+            String str = "G_REPAIR_ORDERS.PART_REVISION LIKE '" + req.getPartRevision() + "'";
+            criteria.add( str );
+        }
+        if ( req.getSerialNumber() != null ) {
+            String str = "G_REPAIR_ORDERS.SERIALNUMBER LIKE '" + req.getSerialNumber() + "'";
+            criteria.add( str );
+            //joins.add( "INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
+        }
+
+        if ( req.getProblemDescription() != null ) {
+            String str = "G_REPAIR_ORDERS.PROBLEM_DESCRIPTION LIKE '" + req.getProblemDescription() + "'";
+            criteria.add( str );
+        }
+        if ( req.getCustomerNumber() != null ) {
+            String str = "G_REPAIR_ORDERS.CUSTOMER_NUMBER LIKE '" + req.getCustomerNumber() + "'";
+            criteria.add( str );
+        }
+        if ( req.getServiceRequestNumber() != null ) {
+            String str = "G_REPAIR_ORDERS.SERVICE_REQUEST_NUMBER LIKE '" + req.getServiceRequestNumber() + "'";
+            criteria.add( str );
+        }
+        if ( req.getRequestType() != null ) {
+            String str = "G_REPAIR_ORDERS.REQUEST_TYPE LIKE '" + req.getRequestType() + "'";
+            criteria.add( str );
+        }
+        if ( req.getDateCreated() != null ) {
+            String str = "G_REPAIR_ORDERS.DATE_CREATED LIKE '" + req.getDateCreated() + "'";
+            criteria.add( str );
+        }
+        if ( req.getDateClosed() != null ) {
+            String str = "G_REPAIR_ORDERS.DATE_CLOSED LIKE '" + req.getDateClosed() + "'";
+            criteria.add( str );
+        }
+        if ( req.getResolveByDate()!= null ) {
+            String str = "G_REPAIR_ORDERS.RESOLVE_BY_DATE LIKE '" + req.getResolveByDate() + "'";
+            criteria.add( str );
+        }
+        if ( req.getPromiseDate() != null ) {
+            String str = "G_REPAIR_ORDERS.PROMISE_DATE LIKE '" + req.getPromiseDate() + "'";
+            criteria.add( str );
+        }
+        if ( req.getUnitOfMeasure() != null ) {
+            String str = "G_REPAIR_ORDERS.UNIT_OF_MEASURE LIKE '" + req.getUnitOfMeasure() + "'";
+            criteria.add( str );
+        }
+        if ( req.getQuantity() != null ) {
+            String str = "G_REPAIR_ORDERS.QUANTITY '" + req.getQuantity() + "'";
+            criteria.add( str );
+        }
+        if ( req.getQtyReceived() != null ) {
+            String str = "G_REPAIR_ORDERS.QTY_RECEIVED LIKE '" + req.getQtyReceived() + "'";
+            criteria.add( str );
+        }
+        if ( req.getQtyShipped() != null ) {
+            String str = "G_REPAIR_ORDERS.QTY_SHIPPED LIKE '" + req.getQtyShipped() + "'";
+            criteria.add( str );
+        }
+        if ( req.getQtyInWip() != null ) {
+            String str = "G_REPAIR_ORDERS.QTY_IN_WIP LIKE '" + req.getQtyInWip() + "'";
+            criteria.add( str );
+        }
+        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria, joins );
+                
+        
+        response.setRepairOrderList(repairOrderList);
+
+        return response;
+    }
+
+    public FindFormNCResponseDTO getNonconformanceList(FindFormNCRequestDTO req){
+        FindFormNCResponseDTO response = new FindFormNCResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<Nonconform> ncList = nonconformanceDAO.getNonconformanceList(req, businessUnits);
+        response.setNonconformanceList(ncList);
+        return response;
+
+
+    }
+    
+    public FindFormReceiverResponseDTO getReceiverList(FindFormReceiverRequestDTO req){
+        FindFormReceiverResponseDTO response = new FindFormReceiverResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<RiRecord> receiverList = riRecordDAO.getReceiverList(req, businessUnits);
+        response.setReceiverList(receiverList);
+        return response;
+    }
+      
 }
+
+
