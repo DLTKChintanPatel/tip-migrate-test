@@ -558,6 +558,13 @@ ALTERNATE = Alternate
 ORIGINAL_ROUTE_CODE = Original Route Code
 ROUTING_RELEASED = Routing Released
 FIND_WORK_CENTER = Find Work Center
+FIND_SERIAL_NUMBER_ASSIGN = Find Serial Number Assign
+INTERNAL_SERIAL_NUMBER = Internal Serial Number
+DATE_OF_OPERATION  = Date of Operation
+ASSET_NUMBER = Asset Number
+FIND_NONCONFORMANCE = Find Nonconformance
+FIND_RECEIVER = Find Receiver
+
 
 #SRCAT General screen
 INVALID_LOGINID = Invalid Login id
