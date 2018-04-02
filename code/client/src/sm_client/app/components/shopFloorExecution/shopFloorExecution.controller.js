@@ -47,11 +47,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        
+
         this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
-        
+
         this.domain.sfeOperationsgridCanEdit = false;
-        
+
         this.woNumber = ""
         this.orderQty = ""
         this.partNumber = ""
@@ -64,6 +64,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
 
+        this.domain.fullScreenDisable = true
 
         let self = this;
         if (this.vari) {
@@ -149,7 +150,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.enableViewTime(self, false);
         self.enableSerialNumbers(self, false);
 
-        thisScope.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
+        thisScope.domain.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
     }
 
     viewTimeEnable(thisScope) {
@@ -337,10 +338,10 @@ class ShopFloorExecutionController extends ComponentController {
             //     let sortOptions = dataGrid.getDataSource().sort();
 
             //     self.domain.opMapSource.filter(filter ? filter : null);
-            //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);               
+            //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
             //     self.domain.opGridResults = self.domain.opMapSource.store()._array;
-                
+
             //     if (filter || sortOptions) {
             //         self.domain.opMapSource.load()
             //             .done(function (items) {
@@ -951,7 +952,7 @@ class ShopFloorExecutionController extends ComponentController {
         else if(this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO){
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
-        else if(this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1){
+        else if(this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)){
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
     }
@@ -959,7 +960,7 @@ class ShopFloorExecutionController extends ComponentController {
     openSerialNumbersModal() {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
-            workOrder: this.domain.selectedWorkOrderData.workOrder,
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
             }
             this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data => {
@@ -984,10 +985,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    // // Allow user to click & view current Part Hold details
-    // viewItemMasterControl() {
-    //     checkItemMasterControl(this, this.partNumber, null, true);
-    // }
+    // Allow user to click & view current Part Hold details
+    viewItemMasterControl() {
+        checkItemMasterControl(this, this.partNumber, null, true);
+    }
 
     // Perform check to see if user is allowed to continue processing
     //  The enum will need to change and be passed in from caller, there are 2 that apply
@@ -1458,7 +1459,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#shopDataModal").modal("show")
                         if(data.data.sfeToolUsage){
                             this.shopToolsGridData = data.data.sfeToolUsage;
-                            this.domain.setSnSetup(data.data.snSetup);     
+                            this.domain.setSnSetup(data.data.snSetup);
                         }else{
                             this.shopToolsGridData =[];
                         }
@@ -1804,10 +1805,10 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 if(data.data.serializedWorkOrder == true){
                     this.serialNumbers = [];
-                    $('#assignedSerial option').remove();
+                    this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
                     angular.element("#serialCompletionModal").modal("show");
-                    
+
                 } else {
                     this.nonSerializedCompletionModalOpen();
                 }
@@ -1817,28 +1818,37 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Serialized completion
 
+    manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts){
+        let selectedSerials = []
+        if(selectedOpts){
+            for(let i=0;i<selectedOpts.length;i++){
+                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value)
+                if(elementIndex > -1){
+                    arrayTo.push(arrayFrom[elementIndex])
+                    arrayFrom.splice(elementIndex, 1)
+                }
+            }
+        }
+    }
+
     snCompletionRight(){
         var selectedOpts = $('#unassignedSerial option:selected');
-        $('#assignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionRightAll(){
         var selectedOpts = $('#unassignedSerial option');
-        $('#assignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionLeft(){
         var selectedOpts = $('#assignedSerial option:selected');
-        $('#unassignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
     snCompletionLeftAll(){
         var selectedOpts = $('#assignedSerial option');
-        $('#unassignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
     allocateSerialNumbers(){
@@ -2078,6 +2088,12 @@ class ShopFloorExecutionController extends ComponentController {
             this.setCurrentOperation(rowData, this);
             this.changeSelectedOpRow(rowData);
         }
+    }
+    
+    
+    // Legend Modal 
+    openLegendModal(){
+        angular.element("#legendModal").modal("show")
     }
 }
 

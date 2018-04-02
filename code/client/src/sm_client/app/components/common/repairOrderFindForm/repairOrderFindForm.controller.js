@@ -34,8 +34,23 @@ class RepairOrderFindFormController{
 
         this.repairOrderListGridData = [];
         let params ={
-            serialAssign: this.findForm.serialAssign,
-            routingNumber: this.findForm.routingNumber,
+            repairNumber: this.findForm.repairNumber,
+            partNumber: this.findForm.partNumber,
+            partRevision: this.findForm.partRevision,
+            serialNumber: this.findForm.serialNumber,
+            problemDescription: this.findForm.problemDescription,
+            customerNumber: this.findForm.customerNumber,
+            serviceRequestNumber: this.findForm.serviceRequestNumber,
+            requestType: this.findForm.requestType,
+            dateCreated: this.dateToFrmtDate(this.findForm.dateCreated),
+            dateClosed: this.dateToFrmtDate(this.findForm.dateClosed),
+            resolveByDate: this.dateToFrmtDate(this.findForm.resolveByDate),
+            promiseDate: this.dateToFrmtDate(this.findForm.promiseDate),
+            unitOfMeasure: this.findForm.unitOfMeasure,
+            quantity: this.findForm.quantity,
+            qtyReceived: this.findForm.qtyReceived,
+            qtyShipped: this.findForm.qtyShipped,
+            qtyInWip: this.findForm.qtyInWip,
             businessUnit: this.userData.businessUnit
         }
         console.log(this.findForm)
@@ -186,7 +201,7 @@ class RepairOrderFindFormController{
     }
 
     repairOrderGridClickOK(){
-        parentScope.repairOrderFindFormGridClickOK(this.repairOrderRowData);;
+        parentScope.repairOrderFindFormGridClickOK(this.repairOrderRowData);
     }
 
     repairOrderGridClickCancel(){
@@ -197,6 +212,25 @@ class RepairOrderFindFormController{
         this.findForm ={}
         this.findForm.routingReleased = true;
         this.repairOrderRowData = {}
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if ( dateObj ) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' +  year);
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 }
 
