@@ -42,7 +42,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        
+        this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
+        
+        this.domain.sfeOperationsgridCanEdit = false;
+        
         this.woNumber = ""
         this.orderQty = ""
         this.partNumber = ""
