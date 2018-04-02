@@ -18,6 +18,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.myscope = $scope;
         this.Scope = $scope.vm;
 
+        let someDate = new Date();
+        $log.info("someDate:", someDate.toJSON());
+        let nextDate = new Date(someDate.toJSON());
+        $log.info("nextDate:", nextDate);
+
         this.serialNumbers = null;
 
         // this.$stateParams = $stateParams;
