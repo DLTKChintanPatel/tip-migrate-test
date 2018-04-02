@@ -1375,9 +1375,16 @@ public class AuditDAO extends BaseDAO{
                 amRecord.setWhoModified((String) item[33]);
                 amRecord.setDateModified((Date) item[34]);
                 amRecord.setAttachmentGrp2((item[35] != null)?((BigDecimal)item[35]).longValueExact() : 0);
-                amRecord.setRevision((item[36] != null)?((BigDecimal)item[36]).longValueExact() : 0);
-                amRecord.setIsTextRevised((String) item[37]);
-                amRecord.setAuditPerformedBy((String) item[38]);
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    amRecord.setRevision((item[36] != null) ? ((BigDecimal) item[36]).longValueExact() : 0);
+                    amRecord.setIsTextRevised((String) item[37]);
+                    amRecord.setAuditPerformedBy((String) item[38]);
+                } else {
+                    amRecord.setRevision((item[37] != null) ? ((BigDecimal) item[37]).longValueExact() : 0);
+                    amRecord.setIsTextRevised((String) item[38]);
+                    amRecord.setAuditPerformedBy((String) item[36]);
+                }
+                
                 amRecord.setProgramCode((String) item[39]);
                 amRecord.setCustomerNumber((String) item[40]);
                 amRecord.setSiteCode((String) item[41]);
