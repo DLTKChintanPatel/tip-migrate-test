@@ -542,22 +542,6 @@ APPLIES_TO_COMMODITY = Applies To Commodity
 APPLIES_TO_PART = Applies To Part
 APPLIES_TO_SUPPLIER = Applies To Supplier
 REACTIVATE_CONFIRM = This code is currently inactive. Would you like to reactivate?
-CONTRACT_TYPE = Contract Type
-INSPECTION_STAMP = Inspection Stamp
-COUNTRY_CODE = Country Code
-SUPERVISOR = Supervisor
-SECURITY_GROUP = Security Group
-PRIMARY_CONTACT = Primary Contract
-SECONDARY_CONTACT = Secondary Contact
-ALTERNATE_CONTACT = Alternate Contact
-FIND_PRODUCT_GROUP = Find Product Group
-FIND_PRODUCT_SUB_GROUP = Find Product Sub Group
-PRODUCT_SUB_GROUP = Product Sub Group
-FIND_ROUTE_CODE = Find Route Code
-ALTERNATE = Alternate
-ORIGINAL_ROUTE_CODE = Original Route Code
-ROUTING_RELEASED = Routing Released
-FIND_WORK_CENTER = Find Work Center
 FIND_SERIAL_NUMBER_ASSIGN = Find Serial Number Assign
 INTERNAL_SERIAL_NUMBER = Internal Serial Number
 DATE_OF_OPERATION  = Date of Operation
@@ -1874,7 +1858,17 @@ NORMAL_MANUFACTURING = Normal Manufacturing
 CLOCKED_ON_WARNING =  You are currently Clocked On to Operation
 WISH_TO_CLOCK_OFF = Do you wish to Clock Off?
 Allocated_SN_FROM_WO = Allocate Serial Numbers from Work Order
-
+REPAIR_ORDER = Repair Order
+PROBLEM_DESC = Problem Description
+SERVICE_REQ_NUM = Service Request Number
+REQUEST_TYPE = Request Type
+RESOLVE_BY_DATE = Resolve By Date
+PROMISE_DATE = Promise Date
+UNIT_OF_MESURE = Unit Of Measure
+QTY_RECEIVED = Quantity Received
+QTY_SHIPPED = Quantity Shipped
+QTY_IN_WIP = Quantity In Wip
+WHO_MODIFIED = Who Modified
 
 #SFE Work Order Status
 
@@ -1950,7 +1944,6 @@ APPLIES_TO_NC = Applies to NC Identification
 USE_AS_HIST_FOR_IPSN = Use as Device History Record for IP and SN
 QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO = The Quantity to complete cannot be blank or zero
 COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY = The partial quantity (%completionQty%) cannot be greater than the remaining Work Order Operation Quantity (%highestQtyAllowed%).
-COMPLETION_QUANTITY = Completion Quantity
 SHOP_DATA_COLLECTION = Shop Data Collection
 
 # Item Master Control (Hold)

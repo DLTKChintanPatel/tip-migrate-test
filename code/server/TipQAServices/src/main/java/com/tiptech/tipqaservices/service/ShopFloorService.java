@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
@@ -19,6 +20,8 @@ import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -29,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
@@ -51,7 +55,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
@@ -69,6 +74,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -149,6 +155,9 @@ public class ShopFloorService {
     @Autowired
     private ToolDAO toolDAO;
     
+    @Autowired
+    private InspectionDAO inspectionDAO;
+        
     @Autowired
     private SnSetupDAO snSetUpDAO;
     
@@ -637,20 +646,51 @@ public class ShopFloorService {
     
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-//        if(){//serialized
-//        
-//        }
-//        else{//non-serialized
-                nonSNWoCompletionUpdate(request);
-//        }
+        if(request.isSerializedWorkOrder()){
+            response= serializedWoCompletionUpdate(request);
+        }
+        else{//non-serialized WO
+            response = nonSNWoCompletionUpdate(request);
+        }
+        return response;
+    }
+    
+    private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
+        WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        for(String serialNumber: request.getSerialNumbers()){
+            SnTransHist  snTransHistRecord = new SnTransHist();        
+            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
+            SnTransCurr snTransCurrRecord = null;
+            snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
+            if(!isNull(snTransCurrRecord)){
+                snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
+                snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
+                snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
+                snTransCurrRecord.setLastOperation(request.getCurrentWoOperationStep().getOperationCode());
+                snTransCurrRecord.setWhoModified(userInfo.getLoginId());
+                snTransCurrRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
+                snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
+                snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+                snTransCurrRecord.setDateCodeQuantity(1L);
+                snProcDAO.saveSnTransCurr(snTransCurrRecord);
+            }
+        }
+        response = performCompletionUpdates(request);
         return response;
     }
     
     private WoOperationStepCompletionQtyUpdateResponseDTO nonSNWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
+        WoOperationStepCompletionQtyUpdateResponseDTO response = null;
+        SnTransHist  snTransHistRecord = new SnTransHist();      
+        saveSnTransHistRecordForWo(snTransHistRecord, request, "");
+        response = performCompletionUpdates(request);
+        return response;
+    }
+    
+    private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        SnTransHist  snTransHistRecord = new SnTransHist();        
-        setSnTransHistRecordForNonSNWo(snTransHistRecord, request);
-        boolean success = workOrderDAO.updateMfgQtyForNonSerializedCompletion(request.getWorkOrderOperationStep());
+        boolean success = false;
+        success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
         WorkOrderOperationsListResponseDTO operationList = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getWorkOrderOperationStep().getRouteRev());
@@ -662,6 +702,10 @@ public class ShopFloorService {
             }
         }
         if(allOperationsComplete){
+            GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
+            if(businessUnitObj.getActivateOutboundMfg().equals("T")){
+                createOutBoudRecordsForShopFloorWO(request);
+            }
             GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getBusinessUnit() );
             record.setWorkOrderStatus( "CLS" );
             woStatusDAO.updateWorkOrderStatusRecord( record );
@@ -674,20 +718,24 @@ public class ShopFloorService {
             response.setMessage("NOT_SAVED");
         }
         return response;
-    
     }
     
-    private void setSnTransHistRecordForNonSNWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
+    private void saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
         snTransHistRecord.setAccepted("F");
         snTransHistRecord.setAttachmentGrp(0);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
         snTransHistRecord.setComponent(null);
         snTransHistRecord.setCompvend(null);
-        snTransHistRecord.setConcatenatedUid("");
+        snTransHistRecord.setConcatenatedUid(request.getWorkOrderOperationStep().getConcatenatedUID());
         snTransHistRecord.setCustomPopRevision(new Long(0));
-        snTransHistRecord.setDateCode(null);
-        snTransHistRecord.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
-        snTransHistRecord.setDateModified(null);//date
+        snTransHistRecord.setDateCode(request.getWorkOrderOperationStep().getDateCode());
+        if(request.isSerializedWorkOrder()){
+            snTransHistRecord.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
+        }
+        else{
+            snTransHistRecord.setDateCodeQuantity(1L);
+        }
+        snTransHistRecord.setDateModified(dateUtils.getCurrentDBDate());
         snTransHistRecord.setDateUidConfirmed(null);
         snTransHistRecord.setDefectnum("0");
         snTransHistRecord.setDefectPopupSn(0);
@@ -704,16 +752,16 @@ public class ShopFloorService {
         snTransHistRecord.setFailureParent(new Long(0));
         snTransHistRecord.setFailureSn(new Long(0));
         snTransHistRecord.setFromHost("F");
-        snTransHistRecord.setHeatCode(null);
+        snTransHistRecord.setHeatCode(request.getWorkOrderOperationStep().getHeatCode());
         snTransHistRecord.setHostLastImportDate(null);
         snTransHistRecord.setHostMrpType(null);
-        snTransHistRecord.setHostOrganization(null);
+        snTransHistRecord.setHostOrganization(request.getWorkOrderOperationStep().getHostOrganization());
         snTransHistRecord.setInspectPartRevision(null);
         snTransHistRecord.setIsAttachmentRevised("F");
         snTransHistRecord.setIsTextRevised("F");
         snTransHistRecord.setLineQty(new Long(0));
         snTransHistRecord.setLocateCode("");
-        snTransHistRecord.setLotCode(null);
+        snTransHistRecord.setLotCode(request.getWorkOrderOperationStep().getLotCode());
         snTransHistRecord.setNcnumber(null);
         snTransHistRecord.setNcsn(new Long(0));
         snTransHistRecord.setNcLetter(null);
@@ -721,13 +769,22 @@ public class ShopFloorService {
         snTransHistRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
         snTransHistRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
         snTransHistRecord.setOpcodeRevision(0);
-        snTransHistRecord.setOpdatetime(null);//date
+        snTransHistRecord.setOpdatetime(dateUtils.getCurrentDBDate());
         snTransHistRecord.setOperation(request.getCurrentWoOperationStep().getOperationCode());
         snTransHistRecord.setOperator(userInfo.getLoginId());
         snTransHistRecord.setOperresp(null);
-        snTransHistRecord.setOpControlInspection("F");
-        snTransHistRecord.setOpControlManufacturing("F");
-        snTransHistRecord.setOpControlOsp("F");
+        snTransHistRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
+        snTransHistRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
+        snTransHistRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+        if(!isNull(request.getWorkOrderOperationStep().getOverrideAttachmentGrp())){
+            snTransHistRecord.setOverrideAttachmentGrp(request.getWorkOrderOperationStep().getOverrideAttachmentGrp());
+        }
+        if(!StringHelper.isNullorEmpty(request.getWorkOrderOperationStep().getOverrideBy())){
+            snTransHistRecord.setOverrideBy(request.getWorkOrderOperationStep().getOverrideBy());
+        }
+        if(!StringHelper.isNullorEmpty(request.getWorkOrderOperationStep().getOverrideComment())){
+            snTransHistRecord.setOverrideMtsn(memoService.saveMemo("G", request.getWorkOrderOperationStep().getBusinessUnit(), request.getWorkOrderOperationStep().getOverrideComment(), 0L));
+        }
         snTransHistRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
         snTransHistRecord.setPartRev(request.getWorkOrderOperationStep().getPartRevision());
         snTransHistRecord.setPrevWorkOrder(null);
@@ -737,14 +794,16 @@ public class ShopFloorService {
         snTransHistRecord.setRevision(1);
         snTransHistRecord.setReworkStep("F");
         snTransHistRecord.setRStatus("A");
-        snTransHistRecord.setSerialnum("");
+        if(request.isSerializedWorkOrder()){
+            snTransHistRecord.setSerialnum(serialNumber);
+        }
         snTransHistRecord.setSiteCode("");
         snTransHistRecord.setSnsn(0);
         snTransHistRecord.setSnPopupType(null);
         snTransHistRecord.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
         snTransHistRecord.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
-        snTransHistRecord.setStoredUid(null);
-        snTransHistRecord.setTraceCode(null);
+        snTransHistRecord.setStoredUid(request.getWorkOrderOperationStep().getStoredUID());
+        snTransHistRecord.setTraceCode(request.getWorkOrderOperationStep().getTraceCode());
         snTransHistRecord.setTransHistMtsn(new Long(0));
         snTransHistRecord.setUidConfirmed("F");
         snTransHistRecord.setWhoModified(userInfo.getLoginId());
@@ -752,6 +811,27 @@ public class ShopFloorService {
         snTransHistRecord.setWorkCenter(request.getCurrentWoOperationStep().getWorkCenter());
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         snProcDAO.saveSnTransHist(snTransHistRecord);
+    }
+    
+    private void createOutBoudRecordsForShopFloorWO(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
+        GHostTrans ghostTransRecord =  new GHostTrans();
+        ghostTransRecord.setModuleCode("WO");
+        ghostTransRecord.setQaOrderNumber(request.getWorkOrderOperationStep().getWorkOrder());
+        ghostTransRecord.setQtyAccepted(BigDecimal.ZERO);
+        ghostTransRecord.setDateCompleted(dateUtils.getCurrentDBDate());
+        ghostTransRecord.setDateModified(dateUtils.getCurrentDBDate());
+        ghostTransRecord.setInspBy(userInfo.getLoginId());
+        ghostTransRecord.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
+        ghostTransRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
+        ghostTransRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+        ghostTransRecord.setHostOrganization(request.getWorkOrderOperationStep().getHostOrganization());
+        ghostTransRecord.setOperationCode(request.getCurrentWoOperationStep().getOperationCode());
+        ghostTransRecord.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
+        ghostTransRecord.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
+        ghostTransRecord.setOpControlInspection(request.getCurrentWoOperationStep().getOpControlInspection());
+        ghostTransRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
+        ghostTransRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
+        inspectionDAO.saveGHostTrans(ghostTransRecord);
     }
     
     public SFEToolUsageResponseDTO getSFEToolUsage(SFEToolUsageRequestDTO request) throws Exception{

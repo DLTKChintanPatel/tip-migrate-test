@@ -1373,7 +1373,7 @@ public class ValidationService {
             TraceableConfigurationLotHeatCodeResponseDTO responseDTO) {
         
         
-        SnTransCurr snTransCurrRecord = snProcDAO.getHeatCodeFromSnTranCurr(partNumber, serialNumber, businessUnit);
+        SnTransCurr snTransCurrRecord = snProcDAO.getSnTranCurrRecord(partNumber, serialNumber, businessUnit);
         if (snTransCurrRecord != null && snTransCurrRecord.getHeatCode() != null) {
             responseDTO.setHeatCode(snTransCurrRecord.getHeatCode());
         } else {

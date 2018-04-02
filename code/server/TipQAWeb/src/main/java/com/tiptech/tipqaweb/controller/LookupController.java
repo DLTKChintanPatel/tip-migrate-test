@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
@@ -385,14 +387,32 @@ public class LookupController {
         }
         return response;
     }
-    
-    @RequestMapping(value = "/find/getNonconformanceList", method = RequestMethod.PUT)
+    @RequestMapping(value = "/find/getRepairOrder", method = RequestMethod.PUT)
+    public FindFormRepairOrderResponseDTO getRepairOrderList(@RequestBody FindFormRepairOrderRequestDTO req) {
+        FindFormRepairOrderResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getRepairOrderList(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormRepairOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+ @RequestMapping(value = "/find/getNonconformanceList", method = RequestMethod.PUT)
     public FindFormNCResponseDTO getNonconformanceList(@RequestBody FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getNonconformanceList(req);
             }
+
+
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormNCResponseDTO();

@@ -160,6 +160,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/oracle_database_users_READ_ME.rtf</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/TIPEncryptor.class</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -377,30 +380,30 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <pattern>&amp;</pattern>
             <substitution>\&amp;amp;</substitution>
             <text>${dbPassword}</text>
-		</setInstallerVariableFromRegEx>
-		<setInstallerVariableFromRegEx>
-			<name>dbPassword</name>
-			<pattern>&gt;</pattern>
-			<substitution>\&amp;gt;</substitution>
-			<text>${dbPassword}</text>
         </setInstallerVariableFromRegEx>
-		<setInstallerVariableFromRegEx>
-			<name>dbPassword</name>
-			<pattern>&lt;</pattern>
-			<substitution>\&amp;lt;</substitution>
-			<text>${dbPassword}</text>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>&gt;</pattern>
+            <substitution>\&amp;gt;</substitution>
+            <text>${dbPassword}</text>
         </setInstallerVariableFromRegEx>
-		<setInstallerVariableFromRegEx>
-			<name>dbPassword</name>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>&lt;</pattern>
+            <substitution>\&amp;lt;</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
 			<pattern>&apos;</pattern>
-			<substitution>\&amp;apos;</substitution>
-			<text>${dbPassword}</text>
+            <substitution>\&amp;apos;</substitution>
+            <text>${dbPassword}</text>
         </setInstallerVariableFromRegEx>
-		<setInstallerVariableFromRegEx>
-			<name>dbPassword</name>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
 			<pattern>&quot;</pattern>
-			<substitution>\&amp;quot;</substitution>
-			<text>${dbPassword}</text>
+            <substitution>\&amp;quot;</substitution>
+            <text>${dbPassword}</text>
         </setInstallerVariableFromRegEx>
     </readyToInstallActionList>
     <postInstallationActionList>
@@ -808,6 +811,11 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
                 </ruleGroup>
             </ruleList>
         </deleteFile>
+        <setInstallerVariableFromScriptOutput>
+            <exec>${java_executable}</exec>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword}</execArgs>
+            <name>dbPassword</name>
+        </setInstallerVariableFromScriptOutput>
         <addTextToFile>
             <file>${catalinaDir}\TipQAWebSQM.xml</file>
             <insertAt>beginning</insertAt>
@@ -1336,6 +1344,9 @@ The installer found Java at = ${javaw_executable}</text>
         </deleteWindowsService>
     </preUninstallationActionList>
     <postUninstallationActionList>
+        <deleteFile>
+            <path>${catalinaDir}\TIPEncryptor.class</path>
+        </deleteFile>
         <deleteFile>
             <path>${catalinaDir}\TipQAWebSQM.xml</path>
         </deleteFile>

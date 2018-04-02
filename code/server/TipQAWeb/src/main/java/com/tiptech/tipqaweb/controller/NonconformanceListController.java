@@ -6,7 +6,7 @@ import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
-import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceListService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
