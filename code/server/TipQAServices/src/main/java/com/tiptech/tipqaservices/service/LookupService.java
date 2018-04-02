@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
@@ -69,6 +71,8 @@ import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -108,6 +112,9 @@ public class LookupService {
     
     @Autowired
     private ProgramDAO programDAO;
+    
+    @Autowired
+    private GProcessCodesDAO gprocessCodesDAO;
     
     @Autowired
     private PoLineItemDAO poLineItemDAO;
@@ -354,6 +361,14 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GSerialAssign> serialAssignList = serialAssignDAO.getSerialAssignList(req, businessUnits);
         response.setSerialAssignList(serialAssignList);
+        return response;
+    }
+    
+    public GetProcessCodesResponseDTO getProcessCodesBasedOnModule(GetProcessCodesRequestDTO request){
+        GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesBasedOnModule(request.getProcessCode(), request.getDescription(), businessUnitList, request.getScreen(), request.getSpecification(), request.getSpecificationRevision(), request.getCategoryCode(), request.getInternalSpecification(), request.getInternalSpecificationRevision());
+        response.setProcessCodeList(processCodesList);
         return response;
     }
     

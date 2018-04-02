@@ -492,27 +492,27 @@ public class AuditControllerTest {
         }
     }
 
-    /**
-     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetProcessCodeListForProcessToCommonCritRelation() {
-        try {
-            //Arrange
-            GetProcessCodesRequestDTO aRequest = null;
-            AuditController instance = new AuditController();
-            GetProcessCodesResponseDTO expResult = null;
-            //Act
-            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testFailed + e);
-        }
-    }
+//    /**
+//     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
+//     * AuditController.
+//     */
+//    //@Ignore
+//    @Test
+//    public void testGetProcessCodeListForProcessToCommonCritRelation() {
+//        try {
+//            //Arrange
+//            GetProcessCodesRequestDTO aRequest = null;
+//            AuditController instance = new AuditController();
+//            GetProcessCodesResponseDTO expResult = null;
+//            //Act
+//            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
+//            //Assert
+//            assertEquals(expResult, result);
+//            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getProcessToCommonCritRelationList method, of class
@@ -1417,30 +1417,30 @@ public class AuditControllerTest {
         }
     }
 
-    /**
-     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
-     * AuditController.
-     */
-    //@Ignore
-    @Test
-    public void testGetProcessCodeListForProcessToCommonCritRelation_EmptyRequest() {
-        try {
-            //Arrange
-            GetProcessCodesRequestDTO aRequest = new GetProcessCodesRequestDTO();
-            AuditController instance = new AuditController();
-
-            //Act
-            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
-
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testFailed + e);
-        }
-    }
+//    /**
+//     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
+//     * AuditController.
+//     */
+//    //@Ignore
+//    @Test
+//    public void testGetProcessCodeListForProcessToCommonCritRelation_EmptyRequest() {
+//        try {
+//            //Arrange
+//            GetProcessCodesRequestDTO aRequest = new GetProcessCodesRequestDTO();
+//            AuditController instance = new AuditController();
+//
+//            //Act
+//            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
+//
+//            resultValue = result.getMessage();
+//
+//            //Assert
+//            assertTrue(resultValue.contains(expValue));
+//            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getProcessToCommonCritRelationList method, of class

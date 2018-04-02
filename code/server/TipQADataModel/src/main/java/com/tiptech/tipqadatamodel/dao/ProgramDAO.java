@@ -44,10 +44,21 @@ public class ProgramDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));;
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
-            cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            if(req.getProgramCode().contains("_") || req.getProgramCode().contains("%")){
+                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+            }
+            else{
+                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getDescription())){
-            cr.add(Restrictions.eq("programDesc", req.getDescription()));
+            if(req.getDescription().contains("_") || req.getDescription().contains("%")){
+                cr.add(Restrictions.like("programDesc", req.getDescription()));
+            }
+            else{
+                cr.add(Restrictions.eq("programDesc", req.getDescription()));
+            }
+            
         }
         
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){

@@ -15,6 +15,12 @@ public class GetProcessCodesRequestDTO {
     private String businessUnit;
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
+    private String screen;
+    private String specification;
+    private String specificationRevision;
+    private String categoryCode;
+    private String internalSpecification;
+    private String internalSpecificationRevision;
 
     public String getProcessCode() {
         return processCode;
@@ -55,6 +61,56 @@ public class GetProcessCodesRequestDTO {
     public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
     }
+
+    public String getScreen() {
+        return screen;
+    }
+
+    public void setScreen(String screen) {
+        this.screen = screen;
+    }
+
+    public String getSpecification() {
+        return specification;
+    }
+
+    public void setSpecification(String specification) {
+        this.specification = specification;
+    }
+
+    public String getSpecificationRevision() {
+        return specificationRevision;
+    }
+
+    public void setSpecificationRevision(String specificationRevision) {
+        this.specificationRevision = specificationRevision;
+    }
+
+    public String getCategoryCode() {
+        return categoryCode;
+    }
+
+    public void setCategoryCode(String categoryCode) {
+        this.categoryCode = categoryCode;
+    }
+
+    public String getInternalSpecification() {
+        return internalSpecification;
+    }
+
+    public void setInternalSpecification(String internalSpecification) {
+        this.internalSpecification = internalSpecification;
+    }
+
+    public String getInternalSpecificationRevision() {
+        return internalSpecificationRevision;
+    }
+
+    public void setInternalSpecificationRevision(String internalSpecificationRevision) {
+        this.internalSpecificationRevision = internalSpecificationRevision;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
