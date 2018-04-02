@@ -42,11 +42,11 @@ class ShopFloorExecutionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        
+
         this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
-        
+
         this.domain.sfeOperationsgridCanEdit = false;
-        
+
         this.woNumber = ""
         this.orderQty = ""
         this.partNumber = ""
@@ -332,10 +332,10 @@ class ShopFloorExecutionController extends ComponentController {
             //     let sortOptions = dataGrid.getDataSource().sort();
 
             //     self.domain.opMapSource.filter(filter ? filter : null);
-            //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);               
+            //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
             //     self.domain.opGridResults = self.domain.opMapSource.store()._array;
-                
+
             //     if (filter || sortOptions) {
             //         self.domain.opMapSource.load()
             //             .done(function (items) {
@@ -979,10 +979,10 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    // // Allow user to click & view current Part Hold details
-    // viewItemMasterControl() {
-    //     checkItemMasterControl(this, this.partNumber, null, true);
-    // }
+    // Allow user to click & view current Part Hold details
+    viewItemMasterControl() {
+        checkItemMasterControl(this, this.partNumber, null, true);
+    }
 
     // Perform check to see if user is allowed to continue processing
     //  The enum will need to change and be passed in from caller, there are 2 that apply
@@ -1453,7 +1453,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#shopDataModal").modal("show")
                         if(data.data.sfeToolUsage){
                             this.shopToolsGridData = data.data.sfeToolUsage;
-                            this.domain.setSnSetup(data.data.snSetup);     
+                            this.domain.setSnSetup(data.data.snSetup);
                         }else{
                             this.shopToolsGridData =[];
                         }
@@ -1802,7 +1802,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $('#assignedSerial option').remove();
                     this.serialNumbers = data.data.gSerialUnassigned;
                     angular.element("#serialCompletionModal").modal("show");
-                    
+
                 } else {
                     this.nonSerializedCompletionModalOpen();
                 }
