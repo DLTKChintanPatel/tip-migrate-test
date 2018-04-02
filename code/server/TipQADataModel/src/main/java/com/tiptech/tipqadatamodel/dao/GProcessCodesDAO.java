@@ -99,20 +99,101 @@ public class GProcessCodesDAO {
         
     }
     
-    public List<GProcessCodes> getProcessCodesForProcessToCommonInAudit(String processCode, String description, List<String> businessUnitList){
+    public List<GProcessCodes> getProcessCodesBasedOnModule(String processCode, String description, List<String> businessUnitList, String screenOrModule, String specification, String specificationRevision, String categoryCode, String internalSpecification, String internalSpecificationRevision){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProcessCodes.class);
         if(!isNullorEmpty(processCode)){
-            cr.add(Restrictions.like("processCode", processCode));
+            if(processCode.contains("_") || processCode.contains("%"))
+            {
+                cr.add(Restrictions.like("processCode", processCode));
+            }
+            else{
+                cr.add(Restrictions.eq("processCode", processCode));
+            }
 
         }
         if(!isNullorEmpty(description)){
-            cr.add(Restrictions.like("processDesc", description));
+            if(description.contains("_") || description.contains("%"))
+            {
+                cr.add(Restrictions.like("processDesc", description));
+            }
+            else{
+                cr.add(Restrictions.eq("processDesc", description));
+            }
         }
+        
+        if(!isNullorEmpty(specification)){
+            if(specification.contains("_") || specification.contains("%"))
+            {
+                cr.add(Restrictions.like("processSpec", specification));
+            }
+            else{
+                cr.add(Restrictions.eq("processSpec", specification));
+            }
+        }
+        
+        if(!isNullorEmpty(specificationRevision)){
+            if(specificationRevision.contains("_") || specificationRevision.contains("%"))
+            {
+                cr.add(Restrictions.like("processSRev", specificationRevision));
+            }
+            else{
+                cr.add(Restrictions.eq("processSRev", specificationRevision));
+            }
+        }
+        
+        if(!isNullorEmpty(categoryCode)){
+            if(categoryCode.contains("_") || categoryCode.contains("%"))
+            {
+                cr.add(Restrictions.like("processCategory", categoryCode));
+            }
+            else{
+                cr.add(Restrictions.eq("processCategory", categoryCode));
+            }
+        }
+        
+        if(!isNullorEmpty(internalSpecification)){
+            if(internalSpecification.contains("_") || internalSpecification.contains("%"))
+            {
+                cr.add(Restrictions.like("processIntS", internalSpecification));
+            }
+            else{
+                cr.add(Restrictions.eq("processIntS", internalSpecification));
+            }
+        }
+        
+        if(!isNullorEmpty(internalSpecificationRevision)){
+            if(internalSpecificationRevision.contains("_") || internalSpecificationRevision.contains("%"))
+            {
+                cr.add(Restrictions.like("processIntSRev", internalSpecificationRevision));
+            }
+            else{
+                cr.add(Restrictions.eq("processIntSRev", internalSpecificationRevision));
+            }
+        }
+        
 
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("appliesToAm", "T"));
+        if(screenOrModule.equals("AM")){
+            cr.add(Restrictions.eq("appliesToAm", "T"));
+        }
+        else if(screenOrModule.equals("CA")){
+            cr.add(Restrictions.eq("appliesToCa", "T"));
+        }
+        else if(screenOrModule.equals("IP")){
+            cr.add(Restrictions.eq("appliesToIp", "T"));
+        }
+        else if(screenOrModule.equals("SR")){
+            cr.add(Restrictions.eq("appliesToSr", "T"));
+        }
+        else if(screenOrModule.equals("NC_IDENTIFICATION")){
+            cr.add(Restrictions.eq("appliesToNcIdent", "T"));
+        }
+        else if(screenOrModule.equals("NC_CREATE_PRE_DISP")){
+            cr.add(Restrictions.eq("appliesToNcCreate", "T"));
+        }
+        
         List<GProcessCodes> processCodes = cr.list();   
         return processCodes;
     }

@@ -37,6 +37,8 @@ import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
@@ -251,6 +253,23 @@ public class LookupController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getProcessCodeListPerModule", method = RequestMethod.PUT)
+    public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForProcessToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
+        GetProcessCodesResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = lookupService.getProcessCodesBasedOnModule(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetProcessCodesResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
         return response;
     }
     

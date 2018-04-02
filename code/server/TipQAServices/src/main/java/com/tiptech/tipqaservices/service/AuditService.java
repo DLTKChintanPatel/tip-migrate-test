@@ -1238,15 +1238,6 @@ public class AuditService {
         return response;
     }
     
-        
- 
-    public GetProcessCodesResponseDTO getProcessCodesForProcessToCommonInAudit(GetProcessCodesRequestDTO request){
-        GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesForProcessToCommonInAudit(request.getProcessCode(), request.getDescription(), businessUnitList);
-        response.setProcessCodeList(processCodesList);
-        return response;
-    }
     
     public GetAmProcessCodesToCommonCritListResponseDTO getActivatedAndOrDeactivatedProcessToCommonCritRelList(GetAmProcessCodesToCommonCritListRequestDTO request){
         GetAmProcessCodesToCommonCritListResponseDTO response = new GetAmProcessCodesToCommonCritListResponseDTO();

@@ -1945,6 +1945,22 @@ QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO = The Quantity to complete cannot be blank 
 COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY = The partial quantity (%completionQty%) cannot be greater than the remaining Work Order Operation Quantity (%highestQtyAllowed%).
 COMPLETION_QUANTITY = Completion Quantity
 SHOP_DATA_COLLECTION = Shop Data Collection
+COMPLETED_NO_FAILURES = Completed, No Failures
+COMPLETED_PRIOR_FAILURES = Completed, Prior Failures
+OPEN_NC = Open NC
+OPEN_FAIL_CHAIN_NC = Open Fail Chain NC
+STARTED_STEP = Started Step
+WAITING_STEP = Waiting Step
+COMPLETED = Completed
+WAITING = Waiting
+LEGEND = Legend
+EXPAND_TABBED_FORM_INTO_POP_UP_WINDOW = Enable Tabbed Form Into Pop Up Window
+CLEAR_SCREEN = Clear Screen
+REFRESH_SCREEN = Refresh Screen
+INSERT_TIMER_ON_TRANSACTION = Insert Timer On Transaction
+INSERT_TIMER_OFF_TRANSACTION = Insert Timer Off Transaction
+AUTO_GENERATED_TRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM =  Auto-Generated Trace Codes if Activated, will be applied to Receivers for this Program
+USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR Relation for Approving This Program
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control
