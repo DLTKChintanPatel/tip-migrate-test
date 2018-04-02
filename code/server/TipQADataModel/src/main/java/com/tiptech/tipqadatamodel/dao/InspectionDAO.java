@@ -449,12 +449,13 @@ public class InspectionDAO extends BaseDAO {
             gHostTrans.setDateModified(dateUtils.getCurrentDBDate());
             session.saveOrUpdate(gHostTrans);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
-            tx.rollback();
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new Exception(e);
+        } finally {
             session.close();
-            Exception exception = new Exception(e);
-            throw exception;
         }
         //Get gHostTransPK, from transId and businessUnit.  Used for populating child traceable records in GHostTransDisp. 
         session = sessionFactory.getCurrentSession();

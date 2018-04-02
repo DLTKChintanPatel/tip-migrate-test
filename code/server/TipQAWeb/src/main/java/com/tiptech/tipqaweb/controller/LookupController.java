@@ -12,12 +12,14 @@ import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
@@ -31,8 +33,10 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
@@ -383,7 +387,6 @@ public class LookupController {
         }
         return response;
     }
-    
     @RequestMapping(value = "/find/getRepairOrder", method = RequestMethod.PUT)
     public FindFormRepairOrderResponseDTO getRepairOrderList(@RequestBody FindFormRepairOrderRequestDTO req) {
         FindFormRepairOrderResponseDTO response = null;
@@ -391,9 +394,44 @@ public class LookupController {
             if (req != null && req.validate()) {
                 response = lookupService.getRepairOrderList(req);
             }
+
+
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormRepairOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+ @RequestMapping(value = "/find/getNonconformanceList", method = RequestMethod.PUT)
+    public FindFormNCResponseDTO getNonconformanceList(@RequestBody FindFormNCRequestDTO req) {
+        FindFormNCResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getNonconformanceList(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormNCResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getReceiverList", method = RequestMethod.PUT)
+    public FindFormReceiverResponseDTO getReceiverList(@RequestBody FindFormReceiverRequestDTO req) {
+        FindFormReceiverResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getReceiverList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormReceiverResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -8,8 +8,10 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -174,5 +176,102 @@ public class RiRecordDAO extends BaseDAO{
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
+    
+    public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        if(!StringHelper.isNullorEmpty(req.getReceiverNumber())){
+            if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
+                cr.add(Restrictions.like("receiverNum", req.getReceiverNumber()));
+            }else{
+                cr.add(Restrictions.eq("receiverNum", req.getReceiverNumber()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
+                cr.add(Restrictions.like("partNumber", req.getPartNumber()));
+            }else{
+                cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPoNumber())){
+            if(req.getPoNumber().contains("%") || req.getPoNumber().contains("_")){
+                cr.add(Restrictions.like("poNumber", req.getPoNumber()));
+            }else{
+                cr.add(Restrictions.eq("poNumber", req.getPoNumber()));
+            }
+        }
+        if(req.getPoLineNumber() != null){
+            cr.add(Restrictions.eq("lineNumber", req.getPoLineNumber())); 
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupplier())){
+            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
+                cr.add(Restrictions.like("supplier", req.getSupplier()));
+            }else{
+                cr.add(Restrictions.eq("supplier", req.getSupplier()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getInspectedBy())){
+            if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
+                cr.add(Restrictions.like("inspBy", req.getInspectedBy()));
+            }else{
+                cr.add(Restrictions.eq("inspBy", req.getInspectedBy()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("%") || req.getProject().contains("_")){
+                cr.add(Restrictions.like("wdsProject", req.getProject()));
+            }else{
+                cr.add(Restrictions.eq("wdsProject", req.getProject()));
+            }
+        }
+        if(req.getDateDue() != null){
+            cr.add(Restrictions.eq("dueDate", req.getDateDue()));
+        }
+        if(req.getDateCompleted()!= null){
+            cr.add(Restrictions.eq("dateCompleted", req.getDateCompleted()));
+        }
+        if(req.getDateModified()!= null){
+            cr.add(Restrictions.eq("dateModified", req.getDateModified()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartGroup())){
+            if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_")){
+                cr.add(Restrictions.like("partGroup", req.getPartGroup()));
+            }else{
+                cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCommodityCode())){
+            if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")){
+                cr.add(Restrictions.like("commRefNum", req.getCommodityCode()));
+            }else{
+                cr.add(Restrictions.eq("commRefNum", req.getCommodityCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+            if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
+                cr.add(Restrictions.like("programCode", req.getProgramCode()));
+            }else{
+                cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())){
+            if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
+                cr.add(Restrictions.like("partCriticalityCode", req.getPartCriticalityCode()));
+            }else{
+                cr.add(Restrictions.eq("partCriticalityCode", req.getPartCriticalityCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomer())){
+            if(req.getCustomer().contains("%") || req.getCustomer().contains("_")){
+                cr.add(Restrictions.like("customerNumber", req.getCustomer()));
+            }else{
+                cr.add(Restrictions.eq("customerNumber", req.getCustomer()));
+            }
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<RiRecord> riList = cr.list();
+        return riList;
     }
 }

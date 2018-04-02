@@ -542,6 +542,13 @@ APPLIES_TO_COMMODITY = Applies To Commodity
 APPLIES_TO_PART = Applies To Part
 APPLIES_TO_SUPPLIER = Applies To Supplier
 REACTIVATE_CONFIRM = This code is currently inactive. Would you like to reactivate?
+FIND_SERIAL_NUMBER_ASSIGN = Find Serial Number Assign
+INTERNAL_SERIAL_NUMBER = Internal Serial Number
+DATE_OF_OPERATION  = Date of Operation
+ASSET_NUMBER = Asset Number
+FIND_NONCONFORMANCE = Find Nonconformance
+FIND_RECEIVER = Find Receiver
+
 
 #SRCAT General screen
 INVALID_LOGINID = Invalid Login id
