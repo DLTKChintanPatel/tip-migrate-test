@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -55,7 +56,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $scope.$on('CA_RECORD_SAVE', function(event,arg){
             self.saveData();
         });
-    
+
 
         this.activate();
     }
@@ -379,6 +380,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 attachmentSettingsName: "causeAttachSettings",
                 attachmentSaveEventName: "saveCauseAttachments",
                 ngChangeEventName: "updateCauseDescription",
+                zoomMemoEventName: "openZoomMemoForm"
             },
 
         ];
@@ -396,6 +398,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 attachmentSettingsName: "correctiveActionAttachSettings",
                 attachmentSaveEventName: "saveCorrectiveActionAttachments",
                 ngChangeEventName: "updateCorrectiveActionDescription",
+                zoomMemoEventName: "openZoomMemoForm"
             },
 
         ];
@@ -413,6 +416,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 attachmentSettingsName: "preventiveActionAttachSettings",
                 attachmentSaveEventName: "savePreventiveActionAttachments",
                 ngChangeEventName: "updatePreventiveActionDescription",
+                zoomMemoEventName: "openZoomMemoForm"
             },
 
         ];
@@ -486,7 +490,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if(this.caRecord && this.caRecord.casn > 0){
             super.lockCa(this.caRecord.casn);
         }
-        
+
     }
 
      /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
@@ -1293,6 +1297,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
         return doLogout;
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default caCauseCorrectiveActionController;

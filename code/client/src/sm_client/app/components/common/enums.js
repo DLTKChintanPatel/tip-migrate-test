@@ -67,8 +67,27 @@ class Enums {
         this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
 
         //SFE Grids
-        this.SFE_LIST_GENERIC_NAME = "shopfloorexecutionlist";
+        this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
+        this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist"
+
+        // MRU
+        this.MRUWORKORDER = "workorder";
+        this.MRUPARTNUMBER = "partnumber";
+        this.MRUCONTRACT = "contract";
+        this.MRUPLANNER = "planner";
+        this.MRUCUSTOMER = "customer";
+        this.MRUPRODUCTGROUP = "prodgroup";
+        this.MRUPRODSUBGROUP = "prodsubgroup";
+        this.MRUWORKSUPERVISOR = "worksuper";
+        this.MRUROUTECODE = "routecode";
+        this.MRUOPERATION = "operation";
+        this.MRUFACTORYCODE = "factorycode";
+        this.MRULOCATIONCODE = "locationcode";
+        this.MRUOPERATOR = "operator";
+        this.MRUNCNUMBER = "ncnumber";
+        this.MRUWORKCENTER = "workcenter";
+        this.MRUSERIALNUMBER = "serialnumber";
 
         /** Dashboard */
         this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';

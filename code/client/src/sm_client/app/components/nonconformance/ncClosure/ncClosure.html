@@ -14,7 +14,7 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickCancel()"> 
+                <button class="btn btn-default" ng-disabled="vm.isNcViewOnly"  ng-click="vm.clickCancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -37,27 +37,27 @@
             <div style="clear: both;"></div>
         </div>
         <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-hide="vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
             </div>
-            <!-- <div class="div-display-inline"> 
+            <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" >{{vm.vari[0].SAVE}}</button>
             </div> -->
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardClosure()">{{vm.vari[0].STANDARD_CLOSURE}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.isTaskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>
-            </div>   
+            </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-show="vm.isProcessVisible">{{vm.vari[0].PROCESS}}</button>
             </div>
-        </div> 
+        </div>
         <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig">
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
@@ -187,4 +187,6 @@
             </div>
         </div>
     </div>
-</div>  
+</div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

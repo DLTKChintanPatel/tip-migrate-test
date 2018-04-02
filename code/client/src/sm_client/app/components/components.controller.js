@@ -59,7 +59,7 @@ class ComponentController {
         //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
             $log.info("CAPTURED unload via unload event.");
-            if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
+            if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             }
         };
@@ -67,7 +67,7 @@ class ComponentController {
         this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.")
             this.cleanup("tip:download");
-            // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
+            // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
         }
@@ -246,7 +246,7 @@ class ComponentController {
     }
 
     //JPC 5/3/16 ID#32401 Disable the Up/Down Keys in text edit cells like IP Variable Criteria (measurement) entry.
-    // https://www.devexpress.com/Support/Center/Question/Details/T275412 
+    // https://www.devexpress.com/Support/Center/Question/Details/T275412
     disableUpDownKeysInGrid(e) {
         if (e.parentType !== 'dataRow') {
             return;
@@ -396,7 +396,7 @@ class ComponentController {
         // let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         // let uiLayout = {criticalView: criticalView, quantityView: quantityView, standardView: standardView, adminDrawerView: adminDrawerView};
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
         return uiLayoutString;
     }
     /*
@@ -416,7 +416,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEventName,...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -429,7 +429,7 @@ class ComponentController {
     }
 
     /** assignUILayoutDataSources takes the ui layout data stored from the server and re-attaches data source objects
-     * by using the name properties.  
+     * by using the name properties.
      */
     assignUILayoutDataSources(view) {
         if (view && angular.isArray(view)) {
@@ -452,10 +452,13 @@ class ComponentController {
                 if (element.ngClickEventName) {
                     element.ngClickEvent = (id) => { this[element.ngClickEventName](id) };
                 }
+                if (element.zoomMemoEventName) {
+                    element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id) };
+                }
             });
         }
     }
-    /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue. 
+    /** assignUILayoutDataBindSource connects the object reference in this from dataSourceName to be used by the bindValue.
      * This allows the "data" of the field to be seen and edited (bound).
      */
     assignUILayoutDataBindSource(element) {
@@ -576,7 +579,7 @@ class ComponentController {
                 let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
                 this.securityGroups[gridContainer][securityGroup] = isEnabled;
 
-                //Allow user to select grid config as public if permitted  
+                //Allow user to select grid config as public if permitted
                 this.selectedGridLayoutConfig[gridContainer].canEdit = true;
             }
         }
@@ -680,7 +683,7 @@ class ComponentController {
                         value: self.selectedGridLayoutConfig[gridContainer].configPk,
                         text: self.selectedGridLayoutConfig[gridContainer].configName
                     });
-                    //Update the selectbox datasource 
+                    //Update the selectbox datasource
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
                     //Set current config as active in select box
                     self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);

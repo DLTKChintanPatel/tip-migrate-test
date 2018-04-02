@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import ncDiscrepancyComponent from './ncDiscrepancy.component';
 import ncDiscrepancyService from './ncDiscrepancy.svc';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let ncDiscrepancy = angular.module('ncDiscrepancy', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -187,15 +187,15 @@
             <button class="btn btn-xs btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         </div>
         <div class=" col-md-offset-2 col-md-3 col-sm-4 ">
             <!-- enable -->
-            <button class="btn btn-md btn-sm btn-primary " ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary " ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <!-- disabled -->
-            <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-click="vm.fullScreenModal()" ng-disabled="vm.domain.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <button class="btn btn-md btn-sm btn-default" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
@@ -429,7 +429,7 @@
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
                     <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly">Add</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
                 </div>
             </div>
             <div class="row">
@@ -439,7 +439,7 @@
             </div>
         </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>

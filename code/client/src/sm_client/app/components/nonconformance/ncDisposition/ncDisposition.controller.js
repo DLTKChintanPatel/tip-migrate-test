@@ -4,8 +4,9 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -417,7 +418,8 @@ class ncDispositionController extends NonconformanceController {
                 attachmentSettingsName: "dispositionAttachSettings",
                 attachmentSaveEventName: "saveDispositionAttachments",
                 ngChangeEventName: "updateDispoText",
-                drawRedBorder: false
+                drawRedBorder: false,
+                zoomMemoEventName: "openZoomMemoForm"
             },
         ];
     }
@@ -1905,6 +1907,13 @@ class ncDispositionController extends NonconformanceController {
         angular.element('#partNumberQuery').modal('hide');
         this.ncLineItem.dispPn = selectedRow[0].partNumber;
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default ncDispositionController;

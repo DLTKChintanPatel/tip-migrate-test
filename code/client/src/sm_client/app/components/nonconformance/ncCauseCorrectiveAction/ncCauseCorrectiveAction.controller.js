@@ -4,7 +4,8 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor(ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -270,6 +271,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     attachmentSettingsName: "causeAttachSettings",
                     attachmentSaveEventName: "saveCauseAttachments",
                     ngChangeEventName: "updateCauseDescription",
+                    zoomMemoEventName: "openZoomMemoForm"
                 },
                 {
                     id: "correctiveActionDescription",
@@ -283,6 +285,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     attachmentSettingsName: "correctiveActionAttachSettings",
                     attachmentSaveEventName: "saveCorrectiveActionAttachments",
                     ngChangeEventName: "updateCorrectiveActionDescription",
+                    zoomMemoEventName: "openZoomMemoForm"
                 },
 
             ];
@@ -382,7 +385,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             this.resetMemoTextFlags();
                             if(!this.processClick){
                                 this.checkFromState();
-                            }       
+                            }
                         }
                     });
             }
@@ -694,7 +697,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             this.ncCaCoService.getNcRecord(reqParams).
                                 then(ncData => {
                                     if (ncData.message) {
-    
+
                                     } else {
                                         this.domain.setNcData(ncData);
                                         this.ncRecord = ncData.ncRecord;
@@ -1055,6 +1058,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     createApproval(params){
         return this.dataService.processToNextNcStatus(params).then(result => result.data);
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 

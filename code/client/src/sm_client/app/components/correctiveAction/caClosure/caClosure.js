@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import caClosureComponent from './caClosure.component';
 import caClosureService from './caClosure.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let caClosure = angular.module('caClosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

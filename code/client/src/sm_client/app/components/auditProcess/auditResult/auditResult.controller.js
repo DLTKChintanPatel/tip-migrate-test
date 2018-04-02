@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick} from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
@@ -40,7 +41,7 @@ class AuditResultController extends AuditProcessController {
         $scope.$on('AM_RECORD_SAVE', function(event,arg){
             self.saveAudit();
          });
-        
+
         this.gridCanEdit = this.params.isAuditViewOnly ? false : true;
         this.isRecordViewOnly = this.params.isAuditViewOnly ? true : false;
 
@@ -48,7 +49,7 @@ class AuditResultController extends AuditProcessController {
         this.placeholderText = "Placeholder Text";
         this.uiDataSource = {};
 
-        this.internalUser = (this.userData.restrictSupplier==null? true:false);    
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);
 
         this.resultAttachSettings = {
             isViewOnly: true,
@@ -170,7 +171,7 @@ class AuditResultController extends AuditProcessController {
     loadDataBasedOnPreviousState(){
         if(this.state.previousState.name == "app.auditprocess.auditresult"){
             console.log("AmIdentification params from CA Info:", this.stateParams)
-            this.domain.setAuditIdentificationParams(this.stateParams.amIdentificationPrams) 
+            this.domain.setAuditIdentificationParams(this.stateParams.amIdentificationPrams)
         }
     }
 
@@ -219,7 +220,7 @@ class AuditResultController extends AuditProcessController {
              if(selectedRowKeys != undefined && selectedRowKeys.length !== 0) {
                       $log.info('selected row data', e.component.getSelectedRowsData()[0]);
                       e.component.editRow(e.component.getRowIndexByKey(selectedRowKeys[0])); //test
-                 
+
              }*/
         }
         this.gridConfig['onSelectionChanged'] = (e) => {
@@ -233,7 +234,7 @@ class AuditResultController extends AuditProcessController {
                     if (cont){
                         self1.changeRow(e.selectedRowKeys[0], dataGrid);
                     }
-                });    
+                });
             } else {
                 if (cont){
                     this.changeRow(e.selectedRowKeys[0], dataGrid);
@@ -278,7 +279,7 @@ class AuditResultController extends AuditProcessController {
                 }
                 self1.isFirstLoad = false;
             }else{
-                //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called. 
+                //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called.
                 //Hence selected row data would be different then actual selected data in grid
                 if(e.column.dataField == 'amResult.caRequired'){
                     e.cancel = true;
@@ -313,7 +314,7 @@ class AuditResultController extends AuditProcessController {
         this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
         this.gridConfigForAuditToCaList = new GridController().getGridDefaultConfig();
         this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
-        this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);                                                    
+        this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
         this.gridConfigForAuditToCaList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
     }
@@ -340,7 +341,7 @@ class AuditResultController extends AuditProcessController {
                 dataSourceName: "uiDataSource",
                 bindValue: "instructionText",
                 attachmentSettingsName: "instructionAttachSettings",
-
+                zoomMemoEventName: "openZoomMemoForm"
             }, {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
@@ -352,7 +353,7 @@ class AuditResultController extends AuditProcessController {
                 attachmentSettingsName: "resultAttachSettings",
                 attachmentSaveEventName: "saveResultAttachments",
                 ngChangeEventName: "inputChanged",
-                
+                zoomMemoEventName: "openZoomMemoForm"
             }, {
                 id: 3,
                 elementType: "input",
@@ -381,7 +382,8 @@ class AuditResultController extends AuditProcessController {
                 dataSourceName: "uiDataSource",
                 bindValue: "auditorsRemarks",
                 attachmentSettingsName: "auditorsRemarksAttachSettings",
-                attachmentSaveEventName: "saveAuditorRemarksAttachments"
+                attachmentSaveEventName: "saveAuditorRemarksAttachments",
+                zoomMemoEventName: "openZoomMemoForm"
             }, {
                 id: 6,
                 elementType: "input",
@@ -450,8 +452,8 @@ class AuditResultController extends AuditProcessController {
                 this.doSave(rowDataToSave, key, true);
                 contin = true;
             } else {
-                this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;    
-                angular.element('#warningMess').modal('show');     
+                this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;
+                angular.element('#warningMess').modal('show');
                 let gridInstance = getGridInstance(this.gridContainer);
                 gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(key)]);
             }
@@ -582,7 +584,7 @@ class AuditResultController extends AuditProcessController {
         //             resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
         //             businessUnit: rowData.amResult.businessUnit
         //         }
-        //         this.doSave(params, rowData, true)            
+        //         this.doSave(params, rowData, true)
         //     }
         // }
         let self2 = this;
@@ -626,7 +628,7 @@ class AuditResultController extends AuditProcessController {
                 }
             }
         });
-        
+
 
     }
 
@@ -635,7 +637,7 @@ class AuditResultController extends AuditProcessController {
             return item.amResult.critCode === critCode;
           })[0];
         return selItem.passFailRequired;
-        
+
     }
 
     saveUILayout(auditType) {
@@ -645,7 +647,7 @@ class AuditResultController extends AuditProcessController {
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerElements);
 
         let uiLayout = { criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
         let params = {
             loginId: this.userData.loginId,
             screenName: this.name,
@@ -726,7 +728,7 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getCriteria(request)
                 .then(data => {
                     $log.info('Received: ', data);
-                    
+
                     if (data.message && data.messageType == 'ERROR') {
                         this.$state.go('error', { data: data.message });
                     } else if (data.message && data.messageType == 'INFO') {
@@ -750,7 +752,7 @@ class AuditResultController extends AuditProcessController {
                     } else if(this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
-                    
+
                 });
         }
     }
@@ -812,7 +814,7 @@ class AuditResultController extends AuditProcessController {
                 });
         } else {
             this.uiDataSource.instructionText = '';
-            
+
         }
 
         let resultMemoReqDto = {
@@ -847,8 +849,8 @@ class AuditResultController extends AuditProcessController {
                         event.preventDefault();
                         angular.element('#unsavedDataWarning').modal('show');
                     }
-                   
-                } 
+
+                }
                 switch (super.getGoingToState()) {
                     case "app.auditprocess.auditidentification":
                     case "app.auditprocess.offlineAudit":
@@ -1270,7 +1272,7 @@ class AuditResultController extends AuditProcessController {
             else{
                 displayGenerateCa = false;
             }
-        }        
+        }
 
         return displayGenerateCa;
     }
@@ -1283,7 +1285,7 @@ class AuditResultController extends AuditProcessController {
                 if(this.auditCriteriaGridData[i].amResult.caNumber == null){
                     element.push(this.auditCriteriaGridData[i]);
                 }
-            }            
+            }
         }
 
         this.generatingCaSelectListGridConfig = this.getGeneratingCaSelectListGrid();
@@ -1299,16 +1301,16 @@ class AuditResultController extends AuditProcessController {
         gridConfig['editing'] =  {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
-            }       
+            }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
             if ( gridDoubleClick(e) ) {
@@ -1343,12 +1345,12 @@ class AuditResultController extends AuditProcessController {
                 amType: this.auditCriteriaAndDetails.amType.auditTypeCode,
                 amTypeRev: this.auditCriteriaAndDetails.amType.typeRev
             }
-            
+
             this.auditResultService.getCaTypesListForCaGeneration(request)
                 .then(data => {
                     if (data.message) {
                         this.warningMessage = data.message
-                        angular.element('#warningMess').modal('show');                 
+                        angular.element('#warningMess').modal('show');
                     }else{
                         this.caTypeListGridData = data.caTypes;
                         angular.element('#CaTypeSelect').modal('show');
@@ -1368,7 +1370,7 @@ class AuditResultController extends AuditProcessController {
         gridConfig['editing'] =  {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.caTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
@@ -1378,10 +1380,10 @@ class AuditResultController extends AuditProcessController {
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
-            }       
+            }
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
             if ( gridDoubleClick(e) ) {
@@ -1401,7 +1403,7 @@ class AuditResultController extends AuditProcessController {
                     break;
             }
         }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
@@ -1410,7 +1412,7 @@ class AuditResultController extends AuditProcessController {
     caTypeSelectOKClick(){
         this.generateLinkedCA();
     }
-    
+
 
     generateLinkedCA(){
         let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
@@ -1426,7 +1428,7 @@ class AuditResultController extends AuditProcessController {
                 modLinkFrom: "AM",
                 modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
                 businessUnit: this.userData.businessUnit,
-                caSummary: '',  
+                caSummary: '',
                 caPn: '',
                 caPo: '',
                 caLn: 0,
@@ -1458,7 +1460,7 @@ class AuditResultController extends AuditProcessController {
                     amResultList.push(selectedCriterias[i].amResult)
                 }
             }
-            
+
             let params ={
                 caRecordDataInfo: caRecordDataInfo,
                 calineList: this.generateCalineDList(),
@@ -1475,7 +1477,7 @@ class AuditResultController extends AuditProcessController {
                         caParams: data,
                         amIdentificationParams: this.params
                     }
-                    this.$state.go('app.correctiveaction.caidentification', stateParams); 
+                    this.$state.go('app.correctiveaction.caidentification', stateParams);
                 }
             })
         }
@@ -1629,7 +1631,7 @@ class AuditResultController extends AuditProcessController {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN
             angular.element('#warningMess').modal('show');
         }
-        
+
     }
 
     inputChanged(){
@@ -1643,6 +1645,12 @@ class AuditResultController extends AuditProcessController {
 
     unsavedDataOk(){
         this.unsavedDataIsOk = true
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 
 }

@@ -1,16 +1,16 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="parentId">
-        
+
         <div  class="white-bk">
             <div class="row">
                 <div class="col-sm-12">
-                    <tipgrid 
-                        gridcontainer="vm.gridContainer" 
-                        gridconfig="vm.gridConfig" 
-                        results="vm.auditCriteriaGridData" 
+                    <tipgrid
+                        gridcontainer="vm.gridContainer"
+                        gridconfig="vm.gridConfig"
+                        results="vm.auditCriteriaGridData"
                         gridcanedit="vm.gridCanEdit"
                         stategenericname= "vm.auditResultGenericName"
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]"
                         lang= "vm.vari[0]"
                         securitygroups= "vm.securityGroups"
                         savestate= "vm.saveGridConfigOkClick"
@@ -25,8 +25,8 @@
                     <div class="col-md-12">
                         <p>{{vm.vari[0].CRITERIA}}</p>
                         <hr>
-                    </div>  
-                </div>     
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="tipitem" ui-sortable="vm.sortableObptions2" ng-model="vm.criteriaSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
@@ -44,8 +44,8 @@
                     <div class="col-md-12">
                         <p>{{vm.vari[0].RESULTS}}</p>
                         <hr>
-                    </div>  
-                </div>     
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.resultSectionElements" style="padding: 10px; border: 2px solid #ebebe0; ">
@@ -127,13 +127,13 @@
                 </div>
                 <div class="row" style="margin-bottom: 72px">
                     <div class="col-sm-12">
-                        <tipgrid 
-                            gridcontainer="vm.auditToCaListGridContainer" 
-                            gridconfig="vm.gridConfigForAuditToCaList" 
-                            results="vm.auditToCaListGridData" 
+                        <tipgrid
+                            gridcontainer="vm.auditToCaListGridContainer"
+                            gridconfig="vm.gridConfigForAuditToCaList"
+                            results="vm.auditToCaListGridData"
                             gridcanedit="vm.gridCanEdit"
                             stategenericname= "vm.auditToCaListGeneraicName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.auditToCaListGridContainer]" 
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.auditToCaListGridContainer]"
                             lang= "vm.vari[0]"
                             securitygroups= "vm.securityGroups"
                             savestate= "vm.saveGridConfigOkClick"
@@ -144,10 +144,10 @@
                 </div>
             </div>
             <div class="fixed-footer-button">
-                <div class="div-display-inline"> 
+                <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly || vm.domain.isFromUIConfiguration || !vm.auditCriteriaAndDetails" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
                 </div>
-                <div class="div-display-inline" style="margin-left:15px" ng-hide="!vm.checkForCaRequired()"> 
+                <div class="div-display-inline" style="margin-left:15px" ng-hide="!vm.checkForCaRequired()">
                     <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.generateCA()">{{vm.vari[0].GENERATE_CA}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px" ng-show="vm.domain.isFromUIConfiguration">
@@ -208,13 +208,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                gridcontainer="vm.generatingCaSelectListGridContainer" 
-                                gridconfig="vm.generatingCaSelectListGridConfig" 
+                                <tipgrid
+                                gridcontainer="vm.generatingCaSelectListGridContainer"
+                                gridconfig="vm.generatingCaSelectListGridConfig"
                                 results="vm.generatingCaSelectListGridData"
                                 gridcanedit= "vm.generatingCaSelectgridCanEdit",
                                 stategenericname= "vm.generatingCaSelectListConfigGenericName",
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.generatingCaSelectListGridContainer]" 
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.generatingCaSelectListGridContainer]"
                                 lang= "vm.vari[0]",
                                 securitygroups= "vm.securityGroups"
                                 savestate= "vm.saveGridConfigOkClick"
@@ -245,13 +245,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                gridcontainer="vm.caTypeListGridContainer" 
-                                gridconfig="vm.caTypeListGridConfig" 
+                                <tipgrid
+                                gridcontainer="vm.caTypeListGridContainer"
+                                gridconfig="vm.caTypeListGridConfig"
                                 results="vm.caTypeListGridData"
                                 gridcanedit= "vm.caListgridCanEdit",
                                 stategenericname= "vm.caTypeListConfigGenericName",
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]" 
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]"
                                 lang= "vm.vari[0]",
                                 securitygroups= "vm.securityGroups"
                                 savestate= "vm.saveGridConfigOkClick"
@@ -285,4 +285,6 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

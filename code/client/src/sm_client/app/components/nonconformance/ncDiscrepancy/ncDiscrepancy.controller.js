@@ -4,8 +4,9 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -383,7 +384,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 attachmentSettingsName: "discrepancyAttachSettings",
                 attachmentSaveEventName: "saveDiscrepancyAttachments",
                 ngChangeEventName: "updateDiscrepancyText",
-                drawRedBorder: false
+                drawRedBorder: false,
+                zoomMemoEventName: "openZoomMemoForm"
             },
         ];
     }
@@ -2135,6 +2137,13 @@ class ncDiscrepancyController extends NonconformanceController {
     createApproval(params){
         return this.dataService.processToNextNcStatus(params).then(result => result.data);
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default ncDiscrepancyController;
