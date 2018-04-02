@@ -2330,6 +2330,10 @@ class DataService {
         return this.doPut('find/getWorkCenter', params);
     }
 
+    findRepairOrderList(params){
+        return this.doPut('find/getRepairOrder', params);
+    }
+
     //PwAdmins
 
     getNcPwAdmin(params){
