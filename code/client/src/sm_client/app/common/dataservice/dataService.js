@@ -2330,6 +2330,18 @@ class DataService {
         return this.doPut('find/getWorkCenter', params);
     }
 
+    findSerialAssignList(params){
+        return this.doPut('find/getSerialAssign', params);
+    }
+
+    findNonconformanceList(params){
+        return this.doPut('find/getNonconformanceList', params);
+    }
+
+    findReceiverList(params){
+        return this.doPut('find/getReceiverList', params);
+    }
+
     //PwAdmins
 
     getNcPwAdmin(params){

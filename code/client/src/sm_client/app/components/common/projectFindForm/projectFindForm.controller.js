@@ -101,6 +101,11 @@ class ProjectFindFormController{
             },
             {
                 alignment: 'center',
+                dataField: 'contractType',
+                caption: 'Contract Type'
+            },
+            {
+                alignment: 'center',
                 dataField: 'priorityRating',
                 caption: 'Priority Rating'
             },
@@ -113,11 +118,6 @@ class ProjectFindFormController{
                 alignment: 'center',
                 dataField: 'appliesToFracas',
                 caption: 'Applies To FRACAS'
-            },
-            {
-                alignment: 'center',
-                dataField: 'contractType',
-                caption: 'Contract Type'
             },
         ];
         return columns;

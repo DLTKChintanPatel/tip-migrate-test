@@ -3,7 +3,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 90px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.lang.FIND_ROUTE_CODE}}</h5>
+                    <h5 class="modal-title text-center">{{vm.lang.FIND_SERIAL_NUMBER_ASSIGN}}</h5>
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
@@ -32,10 +32,65 @@
                                 <label for="serialAssign">{{vm.lang.INTERNAL_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialAssign" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialNumber" />
                             </div>
                         </div> 
-                         
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" />
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrder" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.OPERATOR}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.operator" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.DATE_OF_OPERATION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="date" max="2999-12-31" class="form-control input-sm " ng-model="vm.findForm.dateOfOperation" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.LAST_OPERATION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.lastOperation" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.CUSTOMER_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.customerSn" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label for="serialAssign">{{vm.lang.ASSET_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control input-sm " ng-model="vm.findForm.assetNumber" />
+                            </div>
+                        </div>                      
                     </div>
                     <div id="findSerialAssignQueryResult" class="tabcontent white-bk">
                         <div class="row margin-btn-rows">
