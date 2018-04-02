@@ -16,7 +16,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.currentIndex = 0;
 
         this.instructionData = null;
-
+        this.domain.fullScreenDisable = false
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "SN",

@@ -15,7 +15,6 @@ class ProcessCodeFindFormController{
     }
     
     initialize(){
-        this.processCodeListGridConfig = this.getProcessCodeListGridConfig();
         this.processCodeListGridData = [];
         this.findForm ={}
     }
@@ -29,12 +28,21 @@ class ProcessCodeFindFormController{
 
     findProcessCode(){
         openTab(event, 'findProcessCodeQueryResult')
-
+        let screen =""
+        if(parentScope.name =="auditIdentification"){
+            screen = "AM"
+        }
         this.processCodeListGridData = [];
         let params ={
-            processCode:this.findForm.processCode,
+            processCode:this.findForm.processCode? this.findForm.processCode.toUpperCase():"",
             description:this.findForm.description,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            screen: screen,
+            specification: this.findForm.specification,
+            specificationRevision: this.findForm.specificationRevision,
+            categoryCode: this.findForm.categoryCode,
+            internalSpecification: this.findForm.internalSpecification,
+            internalSpecificationRevision: this.findForm.internalSpecificationRevision
         }
         this.dataService.findProcessCodeList(params).then(data =>{
             if(data.data.message){
@@ -42,6 +50,7 @@ class ProcessCodeFindFormController{
                 angular.element('#warningMess').modal('show');
             }
             else{
+                this.processCodeListGridConfig = this.getProcessCodeListGridConfig();
                 this.processCodeListGridData = data.data.processCodeList;
             }
         });

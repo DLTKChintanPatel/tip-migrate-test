@@ -1201,10 +1201,6 @@ class DataService {
         return this.doPut('audit/amSchedulingTypeSelect', params);
     }
 
-    findProcessCodeList(params){
-        return this.doPut('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
-    }
-
     saveProcessCodeList(params){
         return this.doPut('audit/saveAmAuditToProcessCode', params);
     }
@@ -2328,6 +2324,10 @@ class DataService {
 
     findWorkCenterList(params){
         return this.doPut('find/getWorkCenter', params);
+    }
+
+    findProcessCodeList(params){
+        return this.doPut('find/getProcessCodeListPerModule', params);
     }
 
     //PwAdmins
