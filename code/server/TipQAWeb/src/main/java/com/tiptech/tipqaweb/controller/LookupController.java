@@ -394,8 +394,6 @@ public class LookupController {
             if (req != null && req.validate()) {
                 response = lookupService.getRepairOrderList(req);
             }
-
-
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormRepairOrderResponseDTO();
