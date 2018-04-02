@@ -54,6 +54,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         //this.loadOperationsList();
         this.hideSideBar();
+        this.domain.fullScreenDisable = true
     }
 
     // loadOperationsList(){

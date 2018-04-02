@@ -23,7 +23,7 @@
                             <div class="pull-right">
                                 <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
                                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.findSerialAssign()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.findRepairOrder()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
                             </div>
                         </div>
                         </br>
@@ -32,7 +32,7 @@
                                 <label>{{vm.lang.REPAIR_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.repairNumber" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -59,7 +59,7 @@
                                 <label>{{vm.lang.SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialNumber" />
                             </div>
                         </div>
                         <div class="row">
@@ -67,7 +67,7 @@
                                 <label>{{vm.lang.PROBLEM_DESC}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <textarea style="width:100%;" class="form-control input-sm " rows="5"  ng-model="vm.findForm.serialnum"></textarea>
+                                <textarea style="width:100%;" class="form-control input-sm " rows="5"  ng-model="vm.findForm.problemDescription"></textarea>
                             </div>
                         </div>
                         <div class="row">
@@ -75,7 +75,7 @@
                                 <label>{{vm.lang.CUSTOMER_NUM}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.custSerialNumber" />
                             </div>
                         </div>
                         <div class="row">
@@ -83,7 +83,7 @@
                                 <label>{{vm.lang.SERVICE_REQ_NUM}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serviceRequestNumber" />
                             </div>
                         </div>
                         <div class="row">
@@ -91,7 +91,7 @@
                                 <label>{{vm.lang.REQUEST_TYPE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.requestType" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -99,7 +99,7 @@
                                 <label>{{vm.lang.DATE_CREATED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreated" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -107,7 +107,7 @@
                                 <label>{{vm.lang.DATE_CLOSED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosed" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -115,7 +115,7 @@
                                 <label>{{vm.lang.RESOLVE_BY_DATE}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.resolveByDate" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                                 <label>{{vm.lang.PROMISE_DATE}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.promiseDate" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -131,7 +131,7 @@
                                 <label>{{vm.lang.UNIT_OF_MESURE}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.unitOfMeasure" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -139,7 +139,7 @@
                                 <label>{{vm.lang.QUANTITY}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.quantity" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -147,7 +147,7 @@
                                 <label>{{vm.lang.QTY_RECEIVED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.qtyReceived" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -155,7 +155,7 @@
                                 <label>{{vm.lang.QTY_SHIPPED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.qtyShipped" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -163,7 +163,7 @@
                                 <label>{{vm.lang.QTY_IN_WIP}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.qtyInWip" />
                             </div>
                         </div>
                     </div>

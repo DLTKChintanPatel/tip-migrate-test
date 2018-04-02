@@ -197,8 +197,8 @@
             <!-- disabled -->
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
-            <button class="btn btn-md btn-sm btn-default" ng-click="vm.fullScreenModal()" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-list-alt"></span> </button>
+            <button class="btn btn-md btn-sm btn-default" ng-click="vm.fullScreenModal()" ng-disabled="vm.domain.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            <button class="btn btn-md btn-sm btn-default" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
         </div>
     </div>
     <ui-view></ui-view>
@@ -482,7 +482,10 @@
                     </div>
                     <div class="col-sm-5" style="padding-top:10px">
                         <label >{{vm.vari[0].ASSIGNED}}</label>
-                        <select style="width:100%" id="assignedSerial" size="15" multiple></select>
+                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                            <option ng-repeat="options in vm.assignedSerialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+
                     </div>
                 </div>
                 <div class="row">
@@ -492,7 +495,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="cm.snCompletionLeftAll()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.allocateSerialNumbers()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -556,6 +559,60 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.nonSerializedCompleteClickOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Legend Modal -->
+<div class="modal" id="legendModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].LEGEND}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span style="display: block;text-align: center">C = {{ vm.vari[0].COMPLETED}}</span>
+                                <span style="display: block;text-align: center">S = {{ vm.vari[0].STARTED}}</span>
+                                <span style="display: block;text-align: center">W = {{ vm.vari[0].WAITING}}</span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12">
+                                <span class="tip-green-background" style="display: block;text-align: center">{{ vm.vari[0].COMPLETED_NO_FAILURES}}</span>
+                                <span class="tip-purple-background" style="display: block;text-align: center">{{ vm.vari[0].COMPLETED_PRIOR_FAILURES}}</span>
+                                <span class="tip-red-background" style="display: block;text-align: center">{{ vm.vari[0].OPEN_NC}}</span>
+                                <span class="tip-orange-background" style="display: block;text-align: center">{{ vm.vari[0].OPEN_FAIL_CHAIN_NC}}</span>
+                                <span class="tip-yellow-background" style="display: block;text-align: center">{{ vm.vari[0].STARTED_STEP}}</span>
+                                <span class="tip-light-blue-background" style="display: block;text-align: center">{{ vm.vari[0].WAITING_STEP}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="margin-btn-rows" style="display: block;">
+                            <button class="btn btn-md  btn-primary " ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_OFF_TRANSACTION}}</span>                                                               
+                        </div>  
+                        <div class="margin-btn-rows" style="display: block;">
+                            <button class="btn btn-md  btn-default " ng-attr-title="{{vm.vari[0].CLOCK_ON}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_ON_TRANSACTION}}</span>                                
+                        </div> 
+                        <div class="margin-btn-rows" style="display: block;">
+                            <button class="btn btn-md btn-default " > <span class="fa fa-refresh"></button> <span> {{vm.vari[0].REFRESH_SCREEN}}</span>                                
+                        </div>
+                        <div class="margin-btn-rows" style="display: block;">
+                            <button class="btn btn-md btn-default "> <span class="fa fa-eraser"></button> <span> {{vm.vari[0].CLEAR_SCREEN}}</span>
+                        </div>        
+                        <div class="margin-btn-rows" style="display: block;">
+                            <button class="btn btn-md btn-default"> <span class="glyphicon glyphicon-fullscreen"></span></button>  <span> {{vm.vari[0].EXPAND_TABBED_FORM_INTO_POP_UP_WINDOW}}</span>                                                       
+                        </div>            
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

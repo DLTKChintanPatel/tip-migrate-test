@@ -29,7 +29,7 @@ class SfeListController extends ShopFloorExecutionController {
             "refreshFunction": this.refreshData,
             "context": this
         }
-
+        this.domain.fullScreenDisable = true
         let self = this;
         $scope.$on('tip:logout', (event) => {
             $log.info("sfeList tip:logout");

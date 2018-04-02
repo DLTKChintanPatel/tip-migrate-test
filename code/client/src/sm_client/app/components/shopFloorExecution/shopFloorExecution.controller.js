@@ -59,6 +59,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
 
+        this.domain.fullScreenDisable = true
 
         let self = this;
         if (this.vari) {
@@ -144,7 +145,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.enableViewTime(self, false);
         self.enableSerialNumbers(self, false);
 
-        thisScope.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
+        thisScope.domain.fullScreenDisable = true; // unused variable outside of this and the html, what was the purpose / intent?
     }
 
     viewTimeEnable(thisScope) {
@@ -946,7 +947,7 @@ class ShopFloorExecutionController extends ComponentController {
         else if(this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO){
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
-        else if(this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1){
+        else if(this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)){
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
     }
@@ -954,7 +955,7 @@ class ShopFloorExecutionController extends ComponentController {
     openSerialNumbersModal() {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
-            workOrder: this.domain.selectedWorkOrderData.workOrder,
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
             }
             this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data => {
@@ -1799,7 +1800,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 if(data.data.serializedWorkOrder == true){
                     this.serialNumbers = [];
-                    $('#assignedSerial option').remove();
+                    this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
                     angular.element("#serialCompletionModal").modal("show");
 
@@ -1812,28 +1813,37 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Serialized completion
 
+    manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts){
+        let selectedSerials = []
+        if(selectedOpts){
+            for(let i=0;i<selectedOpts.length;i++){
+                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value)
+                if(elementIndex > -1){
+                    arrayTo.push(arrayFrom[elementIndex])
+                    arrayFrom.splice(elementIndex, 1)
+                }
+            }
+        }
+    }
+
     snCompletionRight(){
         var selectedOpts = $('#unassignedSerial option:selected');
-        $('#assignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionRightAll(){
         var selectedOpts = $('#unassignedSerial option');
-        $('#assignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
     snCompletionLeft(){
         var selectedOpts = $('#assignedSerial option:selected');
-        $('#unassignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
     snCompletionLeftAll(){
         var selectedOpts = $('#assignedSerial option');
-        $('#unassignedSerial').append($(selectedOpts).clone());
-        $(selectedOpts).remove();
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
     allocateSerialNumbers(){
@@ -2073,6 +2083,12 @@ class ShopFloorExecutionController extends ComponentController {
             this.setCurrentOperation(rowData, this);
             this.changeSelectedOpRow(rowData);
         }
+    }
+    
+    
+    // Legend Modal 
+    openLegendModal(){
+        angular.element("#legendModal").modal("show")
     }
 }
 
