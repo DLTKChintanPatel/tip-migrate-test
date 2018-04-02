@@ -17,10 +17,9 @@ import poLine from './poLine/poLine';
 import queryBuild from './queryBuild/queryBuild';
 import receipts from './receipts/receipts';
 
-
 let purchasingDetail = angular.module('purchasingdetail', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent',
+    'ui.sortable','adminuidrawer','tipqauicomponent', 
     gridView.name,
     poLine.name,
     receipts.name,

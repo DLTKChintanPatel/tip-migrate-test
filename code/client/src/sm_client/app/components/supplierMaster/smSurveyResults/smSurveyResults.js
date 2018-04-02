@@ -11,9 +11,10 @@ import smSurveyResultsComponent from './smSurveyResults.component';
 import smSurveyResultsService from './smSurveyResults.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let smSurveyResults = angular.module('smSurveyResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

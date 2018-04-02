@@ -5,7 +5,6 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 
-
 class PoLineController extends PurchasingDetailController{
     constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
         super(poLineService, dataService,  suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout);

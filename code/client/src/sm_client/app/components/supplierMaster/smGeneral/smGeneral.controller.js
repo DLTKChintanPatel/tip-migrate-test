@@ -3,6 +3,7 @@ import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SmGeneralController extends SupplierMasterController {
     constructor(smGeneralService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
@@ -392,7 +393,8 @@ class SmGeneralController extends SupplierMasterController {
                 width: "col-xs-12 col-sm-12 col-md-12",
                 attachmentSettingsName: "commentsAttachSettings",
                 attachmentSaveEventName: "saveCommentsAttachments",
-                ngChangeEventName: "updateCommentsText" 
+                ngChangeEventName: "updateCommentsText",
+                zoomMemoEventName: "openZoomMemoForm"
             }  
         ];
     }
@@ -1005,6 +1007,12 @@ getSupplierSubtiers(){
         
     onNotificationRatingChange(bindValue,id) {
 
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 
 }
