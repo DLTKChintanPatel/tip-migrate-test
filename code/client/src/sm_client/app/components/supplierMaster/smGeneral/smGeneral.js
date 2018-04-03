@@ -11,9 +11,10 @@ import smGeneralComponent from './smGeneral.component';
 import smGeneralService from './smGeneral.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let smGeneral = angular.module('smGeneral', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

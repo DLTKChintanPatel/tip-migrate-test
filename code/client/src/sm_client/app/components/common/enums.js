@@ -81,7 +81,8 @@ class Enums {
         this.MRUPRODSUBGROUP = "prodsubgroup";
         this.MRUWORKSUPERVISOR = "worksuper";
         this.MRUROUTECODE = "routecode";
-        this.MRUOPERATION = "operation";
+        this.MRULASTOPERATION = "lastoperation";
+        this.MRUNEXTOPERATION = "nextoperation";
         this.MRUFACTORYCODE = "factorycode";
         this.MRULOCATIONCODE = "locationcode";
         this.MRUOPERATOR = "operator";

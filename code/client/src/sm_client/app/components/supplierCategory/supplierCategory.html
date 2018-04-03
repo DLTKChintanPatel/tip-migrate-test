@@ -81,7 +81,8 @@
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
-                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
+                            <span ng-click="vm.openZoomMemoForm(vm.descElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label>{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
@@ -853,3 +854,5 @@
         </div>
     </div>
 </div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

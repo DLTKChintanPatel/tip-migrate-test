@@ -3,6 +3,7 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../grid/grid.controller';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -51,6 +52,7 @@ class SupplierCategoryController extends ComponentController {
         this.historyGridContainer = 'historyGridContainer';
         this.qicWeightsGridContainer = 'qicWeightsGridContainer';
 
+        this.ta = {};
 
         this.recDeliveryGridCanEdit = this.gridCanEdit;
         this.poScaleGridCanEdit = this.gridCanEdit;
@@ -181,6 +183,14 @@ class SupplierCategoryController extends ComponentController {
                 self.historyGridConfig = self.getHistoryGridConfig();
                 self.qicWeightsGridConfig = self.getQualitativeScaleFactorsGridConfig(self); //Need to pass this variable to access scope in customizeColumns property
             });
+        }
+
+        this.descElement = {
+            "id": "tadesc",
+            "isReadOnly": this.isSrSetupReadOnly,
+            "dataSourceName": "ta",
+            "bindValue": "srCategoryDescription",
+            "ngChangeEvent": "updateField"
         }
         
         $scope.$on('tip:logout', (event) => {
@@ -393,7 +403,7 @@ class SupplierCategoryController extends ComponentController {
     updateCategoryInfo() {
         // generalTab
         this.srCategory = this.srCategorySpecificData.supplierCategory.srCategory;
-        this.srCategoryDescription = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
+        this.ta.srCategoryDescription = this.srCategorySpecificData.supplierCategory.srCategoryDesc;
         this.calcActiveOrCal = this.srCategorySpecificData.supplierCategory.calcActiveOrCal;
         this.dormantInactiveMonths = this.srCategorySpecificData.supplierCategory.dormantInactiveMonths;
         this.srCertFromSmPn = this.srCategorySpecificData.supplierCategory.srCertFromSmPn;
@@ -512,7 +522,7 @@ class SupplierCategoryController extends ComponentController {
         this.recDeliveryScaleData = [];
         // generalTab
         this.srCategory = "";
-        this.srCategoryDescription = "";
+        this.ta.srCategoryDescription = "";
         this.calcActiveOrCal = "";
         this.dormantInactiveMonths = "";
         this.srCertFromSmPn = "";
@@ -894,7 +904,7 @@ class SupplierCategoryController extends ComponentController {
             isQicWeightsUpdating: this.isQicWeightsUpdating,
             isCommentsUpdating: this.commentOriginal != this.comment ? true : false,
             srCategory: angular.uppercase(this.srCategory),
-            srCategoryDesc: this.srCategoryDescription,
+            srCategoryDesc: this.ta.srCategoryDescription,
             calcActiveOrCal: this.calcActiveOrCal,
             dormantInactiveMonths: this.dormantInactiveMonths,
             srCertFromSmPn: this.srCertFromSmPn,
@@ -1377,6 +1387,11 @@ class SupplierCategoryController extends ComponentController {
         return doLogout;
     }
 
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+      }
 }
 
 export default SupplierCategoryController;

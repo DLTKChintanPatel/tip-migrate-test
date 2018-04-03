@@ -12,10 +12,12 @@ import SupplierCategoryService from './supplierCategory.svc';
 import Grid from '../grid/grid';
 import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../common/tipqaUi/tipqaUi';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm';
 import 'angular-ui-sortable';
 
 let supplierCategory = angular.module('app.suppliercategory', [
-'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap','ui.sortable','adminuidrawer','tipqauicomponent'
+'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap','ui.sortable','adminuidrawer',
+'tipqauicomponent','zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

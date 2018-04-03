@@ -3,6 +3,7 @@ import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SmSurveyResultsController extends SupplierMasterController {
     constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -295,7 +296,8 @@ class SmSurveyResultsController extends SupplierMasterController {
                 width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 attachmentSettingsName: "commentsAttachSettings",
                 attachmentSaveEventName: "saveCommentsAttachments",
-                ngChangeEventName: "updateCommentsText"
+                ngChangeEventName: "updateCommentsText",
+                zoomMemoEventName: "openZoomMemoForm"
             }
 
         ];
@@ -510,6 +512,12 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.isSmViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 }
 export default SmSurveyResultsController;
