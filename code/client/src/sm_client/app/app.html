@@ -31,6 +31,7 @@
     }
 
 </script>
+
 <div>
     <!-- BEGIN HEADER -->
     <!--Anything you want to be on every page, place it in this file-->
@@ -474,7 +475,7 @@
                         <div class="col-sm-7"><input type="password" id="newPassword" ng-model="vm.newpassword" /></div>
                         <div class="col-sm-5" align="right"><label for="confirmPassword">{{vm.vari[0].CONFIRM_PASSWORD}}</label></div>
                         <div class="col-sm-7"><input type="password" id="confirmPassword" ng-model="vm.confirmpassword" /></div>
-                        
+
                     </div>
                     <div style="margin-top:10px" align="center">
                         <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
@@ -507,25 +508,25 @@
 <div class="modal fade" id="aboutTipQA" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document" style="margin-top: 80px !important;">
         <div class="modal-content ">
-            <div class="modal-header">  
+            <div class="modal-header">
                 <span> About TIPQA&trade;</span>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-default" ng-click="vm.getUserGuide()">User Guide</button>  
+                    <button type="button" class="btn btn-default" ng-click="vm.getUserGuide()">User Guide</button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12"> 
+                    <div class="col-sm-12">
                         <img src="images/default.png" alt="" style="width:100%">
                     </div>
                 </div>
                 <div class="row"  style="margin-top: 20px">
-                    <div class="text-center">   
+                    <div class="text-center">
                         <span> <b>Software</b></span>
                         <span><b>Version {{ vm.tipQaVersion }}</b></span>
                     </div>
                     <div class="col-sm-12 "  style="margin-top: 20px">
-                        <p>Copyright&copy; 2018 TIP Technologies, Inc. All rights reserved. 
+                        <p>Copyright&copy; 2018 TIP Technologies, Inc. All rights reserved.
                             Unpublished -- rights reserved under the copyrights laws of the United States.
                             TIPQA, a trademark of TIP Technologies, Inc.
                         </p>
@@ -533,7 +534,7 @@
                             <b>Notice to Government Users:</b> This is a restricted computer software as defined in 48 C.F.R. 52.227-19.
                                 As provided in 48 C.F.R. 227.7202-3, the rights of the Department of Defence regarding its use, reproduction
                                 and disclosure are as set forth in the Software License agreement between its contractor and TIP.
-                                
+
                                 This software is subjected to the terms and conditions of the Software License agreement between TIP Technologies, Inc.,
                                 or its agents, and the License to which this Software is Licensed. It is Confidential and proprietary information of TIP Technologies, Inc.
                                 which is legally privileged. This information is not to be distributed, in any manner, to any other party without the prior express
@@ -596,7 +597,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUserPreference()">{{vm.vari[0].SAVE}}</button>
                 <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-            </div>   
+            </div>
         </div>
     </div>
 </div>
@@ -658,3 +659,5 @@
         </div>
     </div>
 </div>
+
+

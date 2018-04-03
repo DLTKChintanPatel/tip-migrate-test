@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import caDiscrepancyComponent from './caDiscrepancy.component';
 import caDiscrepancyService from './caDiscrepancy.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let caDiscrepancy = angular.module('caDiscrepancy', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

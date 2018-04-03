@@ -34,7 +34,7 @@
                             <label for="routeCode">{{vm.lang.PROCESS_CODE }}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.processCode" />
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.processCode" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -45,8 +45,46 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
                         </div>
                     </div>  
-                    
-                    
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.SPECIFICATION }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.specification" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.SPECIFICATION_REVISION }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.specificationRevision" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.CATEGORY_CODE }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.categoryCode" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.INTERNAL_SPECIFICATION }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.internalSpecification" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="routeCode">{{vm.lang.INTERNAL_SPECIFICATION_REVISION }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.internalSpecificationRevision" />
+                        </div>
+                    </div> 
                 </div>
                 <div id="findProcessCodeQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">

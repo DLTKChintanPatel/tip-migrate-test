@@ -18,10 +18,11 @@ import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
 import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let caIdentification = angular.module('caIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform'
+    'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -30,7 +31,7 @@ let caIdentification = angular.module('caIdentification', [
             .state('app.correctiveaction.caidentification', {
                 url: '/caidentification',
                 template: '<caidentification></caidentification>',
-                params: { 
+                params: {
                     caParams : null,
                     caType : null,   //Used on create of new CA
                     amIdentificationParams: null,

@@ -11,11 +11,12 @@ import poLineComponent from './poLine.component';
 import PoLineService from './poLine.svc';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
+import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import 'angular-ui-sortable';
 
 let poLine = angular.module('poline', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent'
+    'ui.sortable','adminuidrawer','tipqauicomponent', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

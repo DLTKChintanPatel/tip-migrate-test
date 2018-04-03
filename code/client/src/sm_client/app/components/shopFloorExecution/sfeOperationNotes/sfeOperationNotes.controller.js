@@ -48,6 +48,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         $scope.$on('OPERATION_CHANGED',function(event,arg){
             self.getOperationNotesData();
         });
+        this.domain.fullScreenDisable = true
     }
 
     activate(){

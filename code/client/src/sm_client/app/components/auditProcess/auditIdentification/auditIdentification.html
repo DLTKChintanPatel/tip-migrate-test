@@ -14,7 +14,7 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-        </div>     
+        </div>
         <div class="panel-group margin-from-upperlower-divs" id="accordion">
             <div class="row margin-betn-panels" ng-show="vm.auditIdentificationData.partGroupTabVisible">
                 <div class="col-sm-12 ">
@@ -28,7 +28,7 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="vm.openFindFormForPartGroup()" ng-disabled="vm.isAmSchedulingDisabled || vm.isAuditReadOnly"> 
+                                            <button class="btn btn-default" ng-click="vm.openFindFormForPartGroup()" ng-disabled="vm.isAmSchedulingDisabled || vm.isAuditReadOnly">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
                                             <button class="btn btn-default" ng-click="vm.deletePartGroup()" ng-disabled="vm.isAmSchedulingDisabled || vm.isAuditReadOnly">
@@ -36,18 +36,18 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tipgrid 
-                                    gridcontainer="vm.gridContainerForPartGroupList" 
-                                    gridconfig="vm.gridConfigForPartGroupList" 
+                                <tipgrid
+                                    gridcontainer="vm.gridContainerForPartGroupList"
+                                    gridconfig="vm.gridConfigForPartGroupList"
                                     results="vm.partGroupListData"
                                     stategenericname= "vm.partGroupListGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForPartGroupList]" 
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForPartGroupList]"
                                     lang= "vm.vari[0]"
                                     securitygroups= "vm.securityGroups"
                                     savestate= "vm.saveGridConfigOkClick"
                                     deletestate= "vm.onGridConfigDeleteClick"
                                     pagescope= "vm">
-                                </tipgrid>     
+                                </tipgrid>
                             </div>
                         </div>
                     </div>
@@ -73,18 +73,18 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tipgrid 
-                                    gridcontainer="vm.gridContainerForProcessCodeList" 
-                                    gridconfig="vm.gridConfigForProcessCodeList" 
+                                <tipgrid
+                                    gridcontainer="vm.gridContainerForProcessCodeList"
+                                    gridconfig="vm.gridConfigForProcessCodeList"
                                     results="vm.processCodeListData"
                                     stategenericname= "vm.processCodeListGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForProcessCodeList]" 
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForProcessCodeList]"
                                     lang= "vm.vari[0]"
                                     securitygroups= "vm.securityGroups"
                                     savestate= "vm.saveGridConfigOkClick"
                                     deletestate= "vm.onGridConfigDeleteClick"
                                     pagescope= "vm">
-                                </tipgrid>     
+                                </tipgrid>
                             </div>
                         </div>
                     </div>
@@ -110,18 +110,18 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tipgrid 
-                                    gridcontainer="vm.gridContainerForCommodityCodeList" 
-                                    gridconfig="vm.gridConfigForCommodityCodeList" 
+                                <tipgrid
+                                    gridcontainer="vm.gridContainerForCommodityCodeList"
+                                    gridconfig="vm.gridConfigForCommodityCodeList"
                                     results="vm.commodityCodeListData"
                                     stategenericname= "vm.commodityCodeListGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForCommodityCodeList]" 
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForCommodityCodeList]"
                                     lang= "vm.vari[0]"
                                     securitygroups= "vm.securityGroups"
                                     savestate= "vm.saveGridConfigOkClick"
                                     deletestate= "vm.onGridConfigDeleteClick"
                                     pagescope= "vm">
-                                </tipgrid>      
+                                </tipgrid>
                             </div>
                         </div>
                     </div>
@@ -147,18 +147,18 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tipgrid 
-                                    gridcontainer="vm.gridContainerForPartNumberList" 
-                                    gridconfig="vm.gridConfigForPartNumberList" 
+                                <tipgrid
+                                    gridcontainer="vm.gridContainerForPartNumberList"
+                                    gridconfig="vm.gridConfigForPartNumberList"
                                     results="vm.partNumberListData"
                                     stategenericname= "vm.partNumberListGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForPartNumberList]" 
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainerForPartNumberList]"
                                     lang= "vm.vari[0]"
                                     securitygroups= "vm.securityGroups"
                                     savestate= "vm.saveGridConfigOkClick"
                                     deletestate= "vm.onGridConfigDeleteClick"
                                     pagescope= "vm">
-                                </tipgrid>          
+                                </tipgrid>
                             </div>
                         </div>
                     </div>
@@ -166,13 +166,13 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-           <!-- <div class="div-display-inline" ng-hide="vm.isAuditReadOnly || !vm.auditIdentificationData.amRecord"> 
+           <!-- <div class="div-display-inline" ng-hide="vm.isAuditReadOnly || !vm.auditIdentificationData.amRecord">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSaveIdentification()">{{vm.vari[0].SAVE}}</button>
             </div>      -->
-            <div class="div-display-inline" ng-show="!vm.userData.restrictSupplier && vm.auditIdentificationData.amRecord.auditStatus == 'W' &&  vm.auditIdentificationData.amRecord.amsn &&  vm.auditIdentificationData.amRecord.amsn > 0  && !vm.isAuditReadOnly"> 
+            <div class="div-display-inline" ng-show="!vm.userData.restrictSupplier && vm.auditIdentificationData.amRecord.auditStatus == 'W' &&  vm.auditIdentificationData.amRecord.amsn &&  vm.auditIdentificationData.amRecord.amsn > 0  && !vm.isAuditReadOnly">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openAuditSetParameters()">{{vm.vari[0].INITIATE}}</button>
-            </div>       
-            <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly"> 
+            </div>
+            <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
             </div>
             <div class="div-display-inline" ng-hide="!vm.viewReverseButton() || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly">
@@ -282,3 +282,5 @@
 
 <!-- Project Find Form -->
 <tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

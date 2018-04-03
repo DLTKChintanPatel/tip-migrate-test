@@ -157,7 +157,7 @@ export function checkItemMasterControl(pageScope, passedPartNumber, holdCheckEnu
 
     let holdCheckEnum = null;
 
-    if (holdCheckEnums.length > 0) {
+    if (holdCheckEnums && holdCheckEnums.length > 0) {
         holdCheckEnum = holdCheckEnums[0];
     }
 

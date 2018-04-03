@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncCauseCorrectiveActionComponent from './ncCauseCorrectiveAction.component';
 import ncCauseCorrectiveActionService from './ncCauseCorrectiveAction.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let ncCauseCorrectiveAction = angular.module('ncCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

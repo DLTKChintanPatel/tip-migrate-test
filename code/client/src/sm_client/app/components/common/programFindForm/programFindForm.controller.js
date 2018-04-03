@@ -17,9 +17,9 @@ class ProgramFindFormController{
     }
     
     initialize(){
-        this.programListGridConfig = this.getProgramListGridConfig();
         this.programListGridData = [];
         this.findForm ={}
+        this.findForm.fracas = "F"
         this.isOKDisabled = false
     }
 
@@ -34,7 +34,7 @@ class ProgramFindFormController{
         openTab(event, 'findProgramQueryResult')
         this.programListGridData = [];
         let params ={
-            programCode: this.findForm.programCode,
+            programCode: this.findForm.program? this.findForm.program.toUpperCase():"",
             description: this.findForm.description,
             businessUnit: this.userData.businessUnit,
             appliesToFracas: this.findForm.fracas,
@@ -46,9 +46,13 @@ class ProgramFindFormController{
                 angular.element('#warningMess').modal('show');
             }
             else{
+                this.programListGridConfig = this.getProgramListGridConfig();
                 this.programListGridData = data.data.programCodes;
                 if(!this.programListGridData || !(this.programListGridData.length > 0) ){
                     this.isOKDisabled = true
+                }
+                else{
+                    this.isOKDisabled = false
                 }
             }
         });
@@ -84,22 +88,37 @@ class ProgramFindFormController{
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption: 'Program Code'
+                caption: lang.PROGRAM_CODE
             }, 
             {
                 alignment: 'center',
                 dataField: 'programDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToFracas',
-                caption: 'Applies To FRACAS'
+                caption: 'Applies To FRACAS',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'useAutogenTraceInRi',
+                caption: lang.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
+            },
+            {
+                alignment: 'center',
+                dataField: 'useProgramMrbAppr',
+                caption: lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
             },
             
         ];
@@ -110,7 +129,7 @@ class ProgramFindFormController{
         let dataGrid = getGridInstance(this.programListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.programFindFormGridClickOK(selectedRows)
-        
+        angular.element("#programQuery").modal("hide")    
     }
 
     programGridClickCancel(){
@@ -119,6 +138,9 @@ class ProgramFindFormController{
 
     clearFields(){
         this.findForm ={}
+        this.findForm.program = ""
+        this.findForm.description=""
+        this.findForm.fracas = false
         this.programRowData = {}
     }
 

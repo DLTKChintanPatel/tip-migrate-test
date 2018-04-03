@@ -3,7 +3,8 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncClosureController extends NonconformanceController {
     constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -68,7 +69,7 @@ class ncClosureController extends NonconformanceController {
             this.ncRecord = this.ncData.ncRecord;
             if(this.userData.restrictSupplier) {
                 this.getDefaultContacts();
-            }    
+            }
             this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
                 this.activate();
@@ -89,10 +90,10 @@ class ncClosureController extends NonconformanceController {
             self.ncRecord = self.ncData.ncRecord;
             if(self.userData.restrictSupplier) {
                 self.getDefaultContacts();
-            }    
+            }
             self.ncType = self.ncData.ncTypeObject?self.ncData.ncTypeObject:self.domain.getNcType();
             self.activate();
-        });    
+        });
     }
 
     dataReset() {
@@ -301,7 +302,8 @@ class ncClosureController extends NonconformanceController {
                 attachmentSettingsName: "clsAttachSettings",
                 attachmentSaveEventName: "saveClsCommentsAttachments",
                 ngChangeEventName: "updateClsCommentsText",
-                drawRedBorder: false
+                drawRedBorder: false,
+                zoomMemoEventName: "openZoomMemoForm"
             },
         ];
     }
@@ -432,7 +434,7 @@ class ncClosureController extends NonconformanceController {
                         this.domain.setNcData(this.ncData);
                         if(!this.processClick){
                             this.checkFromState();
-                        }  
+                        }
                         this.updateViews();
                     }
                 });
@@ -1350,6 +1352,13 @@ class ncClosureController extends NonconformanceController {
         }
         return doLogout;
     }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
+
 }
 
 export default ncClosureController;
