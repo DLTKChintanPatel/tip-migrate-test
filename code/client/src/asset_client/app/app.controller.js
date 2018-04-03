@@ -56,7 +56,6 @@ class AppController extends ComponentController {
         $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},5000);
 
         this.setInitialData = () =>{
-            //this.MRUData = this.dataService.getMRU().workorder;
             this.vari = this.dataService.returnLanguage();
             $("#refreshImage").removeClass("inactiveLink");   
         }
