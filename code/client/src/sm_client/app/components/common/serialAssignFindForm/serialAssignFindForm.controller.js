@@ -34,11 +34,17 @@ class SerialAssignFindFormController{
 
         this.serialAssignListGridData = [];
         let params ={
-            serialAssign: this.findForm.serialAssign,
-            routingNumber: this.findForm.routingNumber,
+            internalSn: this.findForm.serialNumber,
+            partNumber: this.findForm.partNumber,
+            workOrder: this.findForm.workOrder,
+            operator: this.findForm.operator,
+            dateOfOperation: this.findForm.dateOfOperation,
+            lastOperation: this.findForm.lastOperation,
+            customerSerialNumber: this.findForm.customerSn,
+            assetNumber: this.findForm.assetNumber,
             businessUnit: this.userData.businessUnit
+
         }
-        console.log(this.findForm)
 
         this.dataService.findSerialAssignList(params).then(data =>{
             if(data.data.message){

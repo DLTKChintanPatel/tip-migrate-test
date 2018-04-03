@@ -1,0 +1,151 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+
+class ContractFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'contractFindForm';
+        this.dataService = dataService
+        this.scope = $scope;
+        this.contractListGridContainer = 'contractListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.contractListGridConfig = this.getContractListGridConfig();
+        this.contractListGridData = [];
+        this.findForm ={}
+        this.isOKDisabled = false
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findContractCodes(){
+        openTab(event, 'findContractQueryResult')
+        this.contractListGridData = [];
+        let params ={
+            project: this.findForm.project,
+            description: this.findForm.description,
+            businessUnit: this.userData.businessUnit,
+            appliesToFracas: this.findForm.fracas,
+            contract: this.findForm.contract,
+            priorityRating: this.findForm.priorityRating,
+            contractType: this.findForm.contractType,
+        }
+        this.dataService.getProjectList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#contractQuery').modal('hide');
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.contractListGridData = data.data.projectList;
+                if(!this.contractListGridData || !(this.contractListGridData.length > 0) ){
+                    this.isOKDisabled = true
+                }
+            }
+        });
+    }
+
+    getContractListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getContractListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.contractListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.contractRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.contractRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getContractListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'contract',
+                caption: 'Contract'
+            },
+            {
+                alignment: 'center',
+                dataField: 'contractType',
+                caption: 'Contract Type'
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption: 'Project'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'projectDesc',
+                caption: 'Project Description'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'priorityRating',
+                caption: 'Priority Rating'
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: 'Business Unit'
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToFracas',
+                caption: 'Applies To FRACAS'
+            },
+        ];
+        return columns;
+    }
+
+    clickContractOkFunction(){
+        let dataGrid = getGridInstance(this.contractListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.contractFindFormGridClickOK(selectedRows)
+        
+    }
+
+    contractGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.contractRowData = {}
+    }
+
+}
+
+export function openContractFindForm(pageScope, type){
+    
+    openTab(event, 'findContractQuery')
+    parentScope = pageScope;
+    
+}
+
+export default ContractFindFormController;

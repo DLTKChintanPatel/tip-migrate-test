@@ -1,0 +1,215 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class ReceiverFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'receiverFindForm';
+        this.dataService = dataService
+        this.receiverListGridContainer = 'receiverListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.receiverListGridConfig = this.getReceiverListGridConfig();
+        this.receiverListGridData = [];
+        this.findForm = {};
+        this.findForm.routingReleased = true;
+
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findReceiver(){
+        angular.element('#receiverListTab').trigger('click');
+
+        this.receiverListGridData = [];
+        let params ={
+            receiverNumber: this.findForm.receiverNumber,
+            partNumber: this.findForm.partNumber,
+            poNumber: this.findForm.poNumber,
+            poLineNumber: this.findForm.poLineNumber,
+            supplier: this.findForm.supplier,
+            inspectedBy: this.findForm.inspectedBy,
+            project: this.findForm.project,
+            dateDue: this.findForm.dateDue,
+            dateCompleted: this.findForm.dateCompleted,
+            inspectionRequired: this.findForm.inspectionRequired,
+            dateModified: this.findForm.dateModified,
+            partGroup: this.findForm.partGroup,
+            commodityCode: this.findForm.commodityCode,
+            programCode: this.findForm.programCode,
+            partCriticalityCode: this.findForm.partCriticalityCode,
+            customer: this.findForm.customer,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findReceiverList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.receiverListGridData = data.data.receiverList;
+            }
+        });
+    }
+
+    getReceiverListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getReceiverListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.receiverListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.receiverRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.receiverRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getReceiverListGridColumns(lang){
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'receiverNum',
+                caption: lang.RECEIVER_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PO_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineNumber',
+                caption: lang.PO_LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRec',
+                caption: lang.DATE_RECEIVED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateInsp',
+                caption: lang.ROUTING_DATE_INSPECTION_STARTED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspBy',
+                caption: lang.INSPECTED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dueDate',
+                caption: lang.DATE_DUE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'wdsProject',
+                caption: lang.PROJECT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_INSPECTION_COMPLETED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotQty',
+                caption: lang.LOT_QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_MODIFIED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partGroup',
+                caption: lang.PART_GROUP,
+            },
+            {
+                alignment: 'center',
+                dataField: 'commRefNum',
+                caption: lang.COMMODITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'programCode',
+                caption: lang.PROGRAM_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partCriticalityCode',
+                caption: lang.PART_CRITICALITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerNumber',
+                caption: lang.CUSTOMER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+           
+        ]
+
+        return this.columns;
+    }
+
+    receiverGridClickOK(){
+        parentScope.receiverFindFormGridClickOK(this.receiverRowData);;
+    }
+
+    receiverGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.findForm.routingReleased = true;
+        this.receiverRowData = {}
+    }
+}
+
+export function openReceiverFindForm(pageScope){
+    angular.element('#receiverQueryTab').trigger('click');
+    parentScope = pageScope;
+}
+
+export default ReceiverFindFormController;
