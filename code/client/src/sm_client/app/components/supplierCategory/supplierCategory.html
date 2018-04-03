@@ -79,10 +79,16 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].SR_CATEGORY}}</label>
                             <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()">
                         </div>
-                        <div class="equal-margin" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
+                        <div class="row ">
+                        <div class="col-xs-12">
+                        <div ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
+                            <span>
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
-                            <span ng-click="vm.openZoomMemoForm(vm.descElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+                            <label ng-click="vm.openZoomMemoForm(vm.descElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span>
                             <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
+                        </div>
+                        </div>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label>{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>

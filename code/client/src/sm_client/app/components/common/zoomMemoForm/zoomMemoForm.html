@@ -4,7 +4,7 @@
         <div class="modal-content">
              <!-- <div class="modal-body" style="white-space:pre-line;"> -->
             <div class="modal-body">
-                <textarea id="{{vm.zoomElement.id}}" name="{{vm.zoomElement.bindValue}}" maxlength="{{vm.zoomElement.maxlength}}" ng-model="vm.zoomElement.dataSource[vm.zoomElement.bindValue]" ng-change="vm.zoomElement.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" class="form-control" ng-readonly="vm.zoomElement.isReadOnly"></textarea>
+                <textarea rows="15" id="{{vm.zoomElement.id}}" name="{{vm.zoomElement.bindValue}}" maxlength="{{vm.zoomElement.maxlength}}" ng-model="vm.zoomElement.dataSource[vm.zoomElement.bindValue]" ng-change="vm.zoomElement.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" class="form-control" ng-readonly="vm.zoomElement.isReadOnly"></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>

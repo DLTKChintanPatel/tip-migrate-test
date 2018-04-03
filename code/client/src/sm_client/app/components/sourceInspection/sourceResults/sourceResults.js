@@ -8,11 +8,12 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import sourceResultsComponent from './sourceResults.component';
 import sourceResultsService from './sourceResults.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 import attachmentBarModule from '../../attachmentBar/attachmentBar';
 
 let sourceResults = angular.module('sourceResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','attachmentBar'
+	'ui.router','dx','ngSanitize','app.common', 'grid','attachmentBar', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
