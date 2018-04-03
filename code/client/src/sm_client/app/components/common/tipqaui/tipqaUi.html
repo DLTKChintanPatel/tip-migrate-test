@@ -239,7 +239,10 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+			<span class='pull-right'>
+				<button ng-click="vm.element.ngClickEvent()" ng-disabled="vm.element.isReadOnly" style="margin-right: 30px">{{vm.lang[vm.element.displayButtonID]}}</button>
+				<span ng-click="vm.element.zoomMemoEvent(vm.element)" class="form-control-feedback glyphicon glyphicon-fullscreen" style="pointer-events: auto;cursor:pointer;margin-right: 10px"></span>
+			</span>
 			<textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>

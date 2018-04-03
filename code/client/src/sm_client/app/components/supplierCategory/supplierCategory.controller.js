@@ -188,7 +188,7 @@ class SupplierCategoryController extends ComponentController {
         this.descElement = {
             "id": "tadesc",
             "isReadOnly": this.isSrSetupReadOnly,
-            "dataSourceName": "ta",
+            "dataSource": this.ta,
             "bindValue": "srCategoryDescription",
             "ngChangeEvent": "updateField"
         }

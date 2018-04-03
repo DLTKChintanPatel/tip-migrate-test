@@ -28,14 +28,12 @@ class MemoTextFindFormController{
     }
 
     findMemoText(){
-        openTab(event, 'findMemoTextQueryResult')
-
         this.memoTextListGridData = [];
         let params ={
             description:this.findForm.description,
             businessUnit: this.userData.businessUnit
         }
-        //memo text related to moudle AM
+        //memo text related to module AM
         if(parentScope.name == 'auditIdentification'){
             this.dataService.findMemoTextListAM(params).then(data =>{
                 if(data.data.message){
@@ -44,6 +42,7 @@ class MemoTextFindFormController{
                 }
                 else{
                     this.memoTextListGridData = data.data.objectiveComments;
+                    angular.element('#mtffresult').trigger('click');
                 }
             });
         }
@@ -135,7 +134,7 @@ class MemoTextFindFormController{
 }
 
 export function openMemoTextFindForm(pageScope){
-    openTab(event, 'findMemoTextQuery')
+    angular.element('#mtffquery').trigger('click');
     parentScope = pageScope;
 }
 
