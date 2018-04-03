@@ -7,6 +7,9 @@ ENTER_REQUIRED_FIELDS = \FR Please enter all required fields.
 CANCEL = \FR Cancel
 INSERT = \FR Insert
 SEQUENCE = \FR Sequence
+ADDITIONAL_INFORMATION = \FR (for additional information, please contact Customer Support.)
+NOT_AUTHORIZED = \FR You are not authorized for this.
+SAVE_FAILED_FOR = \FR Save failed for the following: %1%
 
 #Workflow status
 #AM/SI
@@ -25,6 +28,12 @@ SPR = \FR Supervisor Review
 WPD = \FR Waiting Predisposition
 WD = \FR Waiting Disposition
 
+DEFAULT_BU_CHANGED = \FR Default Business Unit has been changed to
+CHANGING_BU_FAILED = \FR Changing Business Unit failed.
+
+PW_CHANGE_SUCCESS = \FR Password has been successfully changed.
+PW_CHANGE_FAILED = \FR Failed to change Password.
+
 #Grid
 DUPLICATE_RECORD_IN_GRID = \FR Duplicate record found
 SAVE_GRID_CONFIG_AS = \FR Save grid config as
@@ -39,7 +48,7 @@ CAN_NOT_CHANGE_WARN = \FR You can not modify this public grid configuration.
 SELECT_SECURITY_GROUP = \FR Please select at least one security group.
 DELETE_CONFIG_WARN = \FR Do you want to delete this config?
 CAN_NOT_DELETE_WARN = \FR You can not delete this public config.
-
+REFRESH = \FR Refresh
 
 #Audit
 #auditProcess
@@ -48,11 +57,14 @@ AUDIT_IDENTIFICATION = \FR Audit Identification
 AUDIT_RESULTS = \FR Audit Results
 AUDIT_MANAGEMENT = \FR Audit Management
 AUDIT_TYPE = \FR Audit Type
-AUDIT_STATUS = \FR Status
+AUDIT_STATUS = \FR Audit Status
 SEQUENCE_NUMBER = \FR Sequence Number
 UI_CONFIG = \FR UI Configuration
 STARTED = \FR Started
-
+DESCRIPTION = \FR Description
+MINIMUM = \FR Minimum
+MAXIMUM = \FR Maximum
+DATE_OF_NEXT_AUDIT = \FR Date of Next Audit
 
 #auditTypeList.html
 TYPE_REV = \FR Type Revision
@@ -61,6 +73,8 @@ TYPE_DESC = \FR Type Description
 #auditList.html
 DATE_AUDIT_DUE = \FR Date Audit Due
 DATE_STARTED = \FR Date Started
+DATE_DUE = \FR Date Due
+DATE_ESC_DUE = \FR Date Escalation Due
 
 #auditIdentification.html
 AUDIT_SUMMARY = \FR Summary
@@ -85,6 +99,7 @@ REVISION = \FR Revision
 REVISED_BY = \FR Revised By
 DATE_REVISED = \FR Date Revised
 CUSTOMER = \FR Customer
+CUSTOMER_NUM = \FR Customer Number
 CUSTOMER_NAME = \FR Customer Name
 APPROVED_BY = \FR Approved By
 AUDIT_APPROVED = \FR Audit Approved
@@ -107,6 +122,19 @@ COMMODITY_CODE_DESCRIPTION = \FR Description
 PART_GROUP = \FR Part Group
 PART_GROUP_DESCRIPTION = \FR Description
 PART_NUMBER_DESCRIPTION = \FR Description
+PROJECT_DESC = \FR Project Description
+MAKE = \FR Make
+BUY = \FR Buy
+RI_PLANNING_REQUIRED = \FR RI Planning Required
+RI_PLANNING = \FR RI Planning
+ITEM_TYPE = \FR Item Type
+ENGINEERING = \FR Engineering
+MANUFACTURING = \FR Manufacturing
+PHANTOM = \FR Phantom
+SAVE_BEFORE_REASSIGN = \FR Please save your record before reassigning.
+RECORD_REASSIGNED = \FR Record has been reassigned to
+NO_CONTACT_FOR_REASSIGN = \FR No Customer Internal Contacts have been established. The Reassign function will cancel
+SET_AUDIT_PARAMETERS = \FR Set Audit Parameters
 INVALID_PROJECT = \FR Entered project is invalid
 INVALID_CUSTOMER = \FR Entered customer number is invalid
 INVALID_PROGRAM_CODE = \FR Entered program code is invalid
@@ -114,6 +142,15 @@ COMMODITY_CODE_NOT_FOUND = \FR Entered commodity code is invalid
 ENTERED_PART_NOT_FOUND = \FR Entered part number is invalid
 PART_GROUP_NOT_FOUND = \FR Entered part group is invalid
 PROCESS_CODE_NOT_FOUND = \FR Entered process code is invalid
+SPECIFICATION = \FR Specification
+SPECIFICATION_REVISION = \FR Specification Revision
+INTERNAL_SPECIFICATION = \FR Internal Specification
+INTERNAL_SPECIFICATION_REVISION = \FR Internal Specification Revision
+APPLIES_TO_AM = \FR Applies To AM
+APPLIES_TO_CA = \FR Applies To CA
+APPLIES_TO_NC_IDENTIFICATION = \FR Applies To NC Identification Tab
+APPLIES_TO_NC_CREATE_PRESDISP = \FR Applies To NC Create / Predisposition Tab
+APPLIES_TO_SR = \FR Applies To SR
 
 #auditResult.html
 INSTRUCTION = \FR Instruction
@@ -121,6 +158,8 @@ RESULT = \FR Result
 AUDITORS_REMARKS = \FR Auditor's Remarks
 PERCENT_QUANTITY_PASSED = \FR % Quantity Passed
 CRITERIA = \FR Criteria
+CRITERIA_REV = \FR Criteria Revision
+CRITERIA_TYPE = \FR Criteria Type
 AUDIT_SCORE_TOTALS = \FR Audit Score Totals
 TOTAL_POSSIBLE_SCORE = \FR Total Possible Score
 TOTAL_SCORE = \FR Total Score
@@ -130,11 +169,21 @@ PERCENT_OF_MAX_WEIGHTED_SCORE = \FR % of Max Weighted Score
 TOTAL_PASSED = \FR Total Passed
 TOTAL_FAILED = \FR Total Failed
 REASSIGN_AUDIT = \FR Reassign Audit
-AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = \FR Audit has been reassigned to 
+AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = \FR Audit has been reassigned to
 ERROR_SAVING_UI_LAYOUT = \FR Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = \FR Browser doesn't support a stable version of IndexedDB.
 PASS_FAIL_IS_REQUIRED = \FR Pass/Fail value must be selected.
 PASS_FAIL_IS_REQUIRED_CONTINUE = \FR Pass/Fail value is needed to complete task. Continue?
+SELECT_CRITERIA_FOR_GENERATING_CA = \FR Select criteria for generating CA
+GENERATE_CA = \FR Generate CA
+NO_CRITERIA_EXIST = \FR No Criteria on file.  Please contact your System Administrator.
+INITIATE = \FR Initiate
+WEIGHTED_SCORE = \FR Weighted Score
+CA_REQUIRED = \FR CA Required
+CRITERIA_STATUS = \FR Criteria Status
+ROW_ORDER = \FR Row Order
+UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE = \FR Theere is a unsaved data on the screen.
+NO_REQUIRED_SKILL = \FR You have not been assigned the required Skill Level (%1%) or the required Skill Level has expired.
 
 #AuditScheduling
 DATE_AUDIT_DUE_FROM = \FR Date Audit Due From
@@ -144,12 +193,21 @@ DATE_STARTED_TO = \FR Date Started To
 DATE_COMPLETED_FROM = \FR Date Completed From
 DATE_COMPLETED_TO = \FR Date Completed To
 APPROVED_TO = \FR Approved To
-APPROVED_BY = \FR Approved By
 TO_BE_AUDITED = \FR To Be Audited
 DATE_APPROVED_FROM = \FR Date Approved From
 DATE_APPROVED_TO = \FR Date Approved To
 AUDITED_BY = \FR Audited By
-
+SELECT_STANDARD_TEXT = \FR Select standard text
+NO_DEFAULT_CONTACT = \FR No Default Contact found.
+FIND_PART_GROUP = \FR Find part group
+FIND_PROCESS_CODE = \FR Find process code
+REACTIVATE = \FR Reactivate
+PLEASE_SELECT_AM_TYPE = \FR Please Select Am Type
+DELETE_AUDIT = \FR Delete Audit
+REVERSE = \FR Reverse
+CONFIRM_REVERSE_FROM_CLOSED = \FR Do you wish to reverse the current audit from status complete to status started?
+CLEAR_DATA_FROM_THE_REVIEW_APPROVAL = \FR Clear data from the Review / Approval?
+CONFIRM_REVERSE_FROM_STARTED = \FR Warning: Reversing the current audit from status started to status waiting will clear all results previously entered for the audit criteria, as well as audit trail history and Audit Approval(where applicable by AM Type).
 
 
 #SrCategorySetup
@@ -165,7 +223,7 @@ CONFIRM_SKIPLOT_PROCESSING = \FR Do you want all current Supplier - Part Number 
 
 #wostatus.html
 IP_INSPECTION = \FR IP Inspection
-NONCONFORMANCE = \FR Non-Conformance
+NONCONFORMANCE = \FR Nonconformance
 TRACEABLE_CONFIGURATION = \FR Traceable Configuration
 VIEW_ALL_OPERATIONS = \FR View All Operations
 VIEW_CURRENT_OPERATIONS = \FR View Current Operations
@@ -243,11 +301,8 @@ INSPECTION_STYLE = \FR Inspection Style
 INSPECTION_TYPE = \FR Inspection Type
 PART_CRITICALITY_CODE = \FR Part Criticality Code
 DATE_INSPECTION_STARTED = \FR Date Inspection Started
-LOCATION_CODE = \FR Location Code
 STARTED_BY = \FR Started By
 WAREHOUSE = \FR Warehouse
-FACTORY_CODE = \FR Factory Code
-PROGRAM_CODE = \FR Program Code
 REINSPECTION = \FR Reinspection
 
 
@@ -259,9 +314,9 @@ NEXT = \FR Next
 
 
 #ncclosure.html
-NC_NUMBER = \FR NC Number:
-NC_QTY = \FR NC Qty:
-NC_STATUS = \FR NC Status:
+NC_NUMBER = \FR NC Number
+NC_QTY = \FR NC Qty
+NC_STATUS = \FR NC Status
 REASSIGN = \FR Reassign
 PROCESS = \FR Process
 LETTER = \FR Letter
@@ -288,7 +343,7 @@ CLOSURE_COMMENTS = \FR Closure Comments
 
 
 #ncCreate.html
-SUMMARY = \FR Summary:
+SUMMARY = \FR Summary
 STANDARD_DISPOSITION = \FR Standard Disposition
 ALLOCATE_OR_DEALLOCATE = \FR Allocate / Deallocate
 
@@ -299,6 +354,7 @@ SERIAL_NUMBER = \FR Serial Number
 WORKFLOW = \FR Workflow
 AUTHOR = \FR Author
 DATE_CREATED = \FR Date Created
+DATE_CLOSED = \FR Date Closed
 LOT_QUANTITY = \FR Lot Quantity
 INSPECTED_QUANTITY = \FR Inspected Quantity
 NONCONFORMING_QUANTITY = \FR Nonconforming Quantity
@@ -310,7 +366,6 @@ SUB_STEP_ORDER = \FR Sub Step Order
 REWORK_OR_REPAIR = \FR Rework/Repair
 
 
-
 #nclist.html
 NONCONFORMANCE_STATUS = \FR Nonconformance Status
 CREATE_NC = \FR Create NC
@@ -319,13 +374,19 @@ NC_DATE_CLOSED = \FR NC Date Closed
 NC_SUMMARY = \FR NC Summary
 NC_PO = \FR NC PO
 NC_PO_LN = \FR NC PO Line
+NC_TYPE = \FR NC Type
+NC_TYPE_DESCRIPTION = \FR Description
+BIN_LOC_CODE = \FR Bin Location Code
+CUSTOMER_NC_NUM = \FR Customer NC Number
 
+#ncIdentification.html
+NC_MODEL_NUMBER = \FR End Use Part/Model Number
+RELEASE_NUM_REQUIRES_PO = \FR Release Number requires a PO Number to be entered
 
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = \FR Establish Nonconformance Quantities
 SET_THE_INSPECTION_AND_NONCONFORMING_QUANTITIES_ASSOCIATED_WITH_THIS_NON_SERIALIZED_NONCONFORMANCE = \FR Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance
-
 
 
 #ncReassign.html
@@ -355,9 +416,7 @@ SUBMIT = \FR Submit
 #ncSerailNumberList.html
 NONCONFORMANCE_SERIAL_NUMBERS = \FR Nonconformance - Serial Numbers
 
-#ncIdentification.html
-NC_MODEL_NUMBER = \FR End Use Part/Model Number
-RELEASE_NUM_REQUIRES_PO = \FR Release Number requires a PO Number to be entered
+
 
 
 #ncSerialNumbersAssign.html
@@ -369,6 +428,9 @@ NONCONFORMANCE_TASK_PLAN = \FR Nonconformance Task Plan
 DISPOSITION_TASK_INSTRUCTIONS = \FR Disposition Task Instructions
 RESULTS = \FR Results
 
+#ncApprovals
+SELECT_LOGINID_OR_APPROVAL_GRP = \FR  Select login id or approval group before continue.
+DUPLICATE_LOGINID_APPROVAL_GRP = \FR Login id or approval group already exist.
 
 #tcDetail.html
 VIEW_CONFIGURATION = \FR View Configuration
@@ -440,12 +502,13 @@ STEP = \FR Step
 WORKLIST = \FR Worklist
 TRACEABLE_CONFIGURATION = \FR Traceable Configuration
 SELECT_LANGUAGE = \FR Select Language
-SELECT_BUSINESS_UNIT = \FR Select Business Unit
+SELECT_BUSINESS_UNIT = \FR Select BU
 CHANGE_LANGUAGE = \FR Change Language
 SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT = \FR Select data to change the Business Unit
 SET_DEFAULT = \FR Set Default
 USERNAME = \FR Username
 CHANGE_PASSWORD = \FR Change Password
+CHANGE_PASSWORD_REQ = \FR Password Change Required
 OLD_PASSWORD = \FR Old Password
 NEW_PASSWORD = \FR New Password
 CONFIRM_PASSWORD = \FR Confirm Password
@@ -467,7 +530,10 @@ PASSWORD_SAME_AS_CURRENT_ONE = \FR Password same as current one
 PASSWORD_LESSTHAN_REQUIRED_LENGTH = \FR Password is shorter than required length
 PASSWORD_SAME_AS_ALIAS = \FR Password same as Alias
 PASSWORD_ONE_OF_THE_OLD_PASSWORD = \FR Password cannot be one of the old passwords
-PASSWORD_CONSTRAINS_NOT_SATISFIED = \FR Password constrains not satisfied
+PASSWORD_CONSTRAINS_NOT_SATISFIED = \FR Password constraints not satisfied
+PASSWORD_DATABASE_FAILURE = \FR Password not changed due to database failure.
+PASSWORD_MINIMUM_TIME = \FR Password cannot be changed due to minimum change window not being met.
+PASSWORD_EXCEEDED_INACTIVE = \FR Account disabled due to extended inactivity.
 INVALID_LOGINID_PASSWORD = \FR Invalid Login id or Password
 PASSWORD_SUCCESSFULLY_CHANGED = \FR Password successfully changed
 FORCE_PASSWORD_CHANGE = \FR Please change your password in order to continue.
@@ -475,11 +541,28 @@ NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = \FR New password did not match con
 SO_MANY_WORK_ORDER_WARNING = \FR There are more than 1000 records. Please refine your search criteria.
 AM_COMMODITY_TO_COMMON_CRITERIA = \FR Commodity to Common Criteria
 AUDIT_ADMINISTRATION = \FR  Audit Administration
+USER_PREFERENCE = \FR User Preference
 SHOW_DASHBOARD = \FR Show Dashboard
 CLOCK_OFF_SFE_COMPLETE = \FR Clock off when completing a SFE operation
 LOGIN_EXPIRED_RELOGIN = \FR Your login session has expired.
 
+#Code Maintenance
+APPLIES_TO_COMMODITY = \FR Applies To Commodity
+APPLIES_TO_PART = \FR Applies To Part
+APPLIES_TO_SUPPLIER = \FR Applies To Supplier
+REACTIVATE_CONFIRM = \FR This code is currently inactive. Would you like to reactivate?
+FIND_SERIAL_NUMBER_ASSIGN = \FR Find Serial Number Assign
+INTERNAL_SERIAL_NUMBER = \FR Internal Serial Number
+DATE_OF_OPERATION  = \FR Date of Operation
+ASSET_NUMBER = \FR Asset Number
+FIND_NONCONFORMANCE = \FR Find Nonconformance
+FIND_RECEIVER = \FR Find Receiver
+
+
 #SRCAT General screen
+INVALID_LOGINID = \FR Invalid Login id
+INVALID_APPR_GROUP = \FR Invalid Approval Group
+INVALID_MIXED = \FR Mixed case not allowed.
 ACTIVE = \FR Active
 CALENDAR = \FR Calendar
 SUPPLIER_MASTER = \FR Supplier Master
@@ -488,10 +571,10 @@ WINDOW = \FR Window
 SCALE = \FR Scale
 SCALE_FACTOR = \FR Scale Factor
 USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = \FR Use Active or Calendar months when processing Blended Ratings
-CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = \FR Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
+CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = \FR Consider a supplier dormant when the number of consecutive inactive months equals (=)
 REVISION = \FR Revision
-VERSION = \FR  Version
-REVISION_BY = \FR  Revision By
+VERSION = \FR Version
+REVISION_BY = \FR Revision By
 DATE_REVISED = \FR Date Revised
 DEFAULT_CONTACT_LOGIN = \FR Default Quality Contact Login
 DEFAULT_APPROVAL_GROUP = \FR Default Quality Contact Approval Group
@@ -525,7 +608,7 @@ QUALIFYING_LOTS_REQUESTED = \FR Qualifying Lots Requested
 OVERRIDE_NUMBER_OF_DAYS = \FR Override number of days
 WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = \FR When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
 RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = \FR Reset Qualified Lots to Zero for supplier's parts
-
+DATE_SI_DUE = \FR Date Source Inspection Due
 
 #SRCAT CA screen
 CORRECTIVE_ACTIONS_POINTS = \FR  Corrective Actions Points
@@ -552,7 +635,7 @@ QUALITY_WEIGHTING = \FR Quality Weighting
 DELIVERY_WINDOW = \FR Delivery Window
 ALLOWABLE_DAYS_EARLY = \FR Allowable days early
 ALLOWABLE_LATE = \FR Allowable days late
-DAYS_EARLY_LATE = \FR Days(Early/Late)
+DAYS_EARLY_LATE = \FR Days (Early/Late)
 ENTER_PURCHASE_SEP_SEMI_S_O = \FR Enter Purchase Types separated with semicolon e.g. S;O
 
 
@@ -629,7 +712,7 @@ LIST = \FR List
 #SRCAT QUALITATIVE SCREEN
 QUALITATIVE_ANALYSIS_SETUP = \FR Qualitative Analysis Setup
 Qualitative_Indicator_Code = \FR Qualitative Indicator Code
-Weight = \FR Weight
+WEIGHT = \FR Weight
 
 #SRCAT PO SCREEN
 PO_WITH_NO_DATE= \FR PO with no Date
@@ -661,12 +744,26 @@ TYPE_CLASSIFICATION = \FR Type Classification
 TYPE_STYLE = \FR Type Style
 SELECT_CA_TYPE = \FR Please Select a CA Type
 SAVE_CA_FIRST = \FR Please save corrective action first in order to reassign.
-CA_REASSIGNED_TO = \FR Corrective Action has been reassigned to 
+CA_REASSIGNED_TO = \FR Corrective Action has been reassigned to
+END_ITEM_SN = \FR End Item Serial Number
+PROD_SUB_GROUP = \FR Product Sub Group
+PROGRAM = \FR Program
+RESP_APPROVAL = \FR Responsible Approval
+SALES_ORDER_NUM = \FR Sales Order Number
+SALES_ORDER_LINE = \FR Sales Order Line Number
+SUBSCRIBED_DEPT = \FR Subscribed Department
+WORK_SUPERVISOR = \FR Work Supervisor
+MFG_PART_NUMBER = \FR Manufacturer Part Number
+DATE_CLOSED = \FR Date Closed
+WARN_ON_NAVIGATION = \FR You have not saved your data yet. Do you still want to continue without saving?
 
 #caIdentification.html
 PART_NOT_FOUND = \FR PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = \FR End Use Part/Model Number
 MOISTURE_SENSITIVITY = \FR Moisture Sensitivity
+MOD_LINK_FROM = \FR Linked Module Code
+MOD_LINK_SN = \FR Linked Sequence Number
+LAST_REVISED = \FR Last Revised
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = \FR The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action.
@@ -676,6 +773,9 @@ WARN_RISK_ASSESSMENT_COMPLETE = \FR The 'Risk Assessment Completed' checkbox mus
 WARN_DISCREPANCY_LETTER = \FR Please add at least 1 discrepancy letter associated to Corrective Action.
 STANDARD_TEXT = \FR Standard Text
 STANDARD_TEXT_CODE = \FR Standard Text Code
+CATEGORY_CODE_REQUIRED = \FR Category Code required and found empty for letter
+WARN_CONTAINMENT_REQUIRED = \FR Containment Text required and found empty for letter
+WARN_RISK_ASSESSMENT_LEVEL_REQUIRED = \FR Risk Assesment Level required and found empty for letter
 
 #caTaskPlan.html
 CATEGORY_CODE_DESC = \FR Category Code Description
@@ -694,6 +794,7 @@ COMPLETE_TASK_PLAN_WARN = \FR The CA Task Plan for this document must be complet
 TASK_PLAN_TEMPLATE_NAME = \FR Task Plan Template Name
 TASK_PLAN_DESCRIPTION = \FR Description
 DELETE_TASKS = \FR Delete Tasks
+PLANNER = \FR Planner
 
 #caApprovals
 CA_APPROVALS = \FR  Approvals
@@ -703,16 +804,18 @@ MARK_NOT_APPLICABLE = \FR Mark Not Applicable
 MARK_AS_APPROVED = \FR Mark As Approved
 RESPONSIBLE_APPRO = \FR Responsible for APPROVAL
 DATE_TIME_APPRO = \FR  Date/Time Approved
-APPROVED_BY = \FR Approved By
 N_A = \FR N/A
 CHANGE_APPR = \FR Change Approval
+N_A_NOT_ALLOWED = \FR N/A Not Allowed
 
 
 #caFollowUp.html
-CHECK_VERIFIED_WARN = \FR Please mark the Effectiveness Verified checkbox before processing.
-CHECK_EFFECTIVITY_VERIFIED_WARN = \FR Please mark the Verified checkbox before processing.
-ENTER_EFFECTIVITY_TEXT_WARN = \FR Please enter effectivity comment before continuing.
+CHECK_VERIFIED_WARN = \FR Please mark the Verified checkbox before processing.
+CHECK_EFFECTIVNESS_VERIFIED_WARN = \FR Please mark the Effectiveness Verified checkbox before processing.
+ENTER_EFFECTIVITY_TEXT_WARN = \FR Please enter Effectivity Comment before continuing.
 CHECK_PCA_VERIFIED_WARN  = \FR Please mark the Corrective Action Effectivity Verified checkbox before processing.
+ENTER_EFFECTIVENESS_TEXT_WARN = \FR Please enter Effectiveness Comment before continuing.
+CA_EFFECTIVENESS_VERIFIED = \FR CA Effectiveness Verified
 
 #caClosure.html
 CHECK_TEAM_RECOGNITION_WARN  = \FR Please mark the Team Recognized checkbox before processing.
@@ -729,6 +832,7 @@ ENTER_CA_CODE_WARN = \FR Please enter a Corrective Action Code in letter
 CHECK_RCA_VERIFIED_WARN  = \FR Please mark the 'RCA Defined' checkbox in letter
 CHECK_CA_VERIFIED_WARN  = \FR Please mark the 'CA Verified' checkbox in letter
 INSERT_TASK_PLAN_WARN = \FR Please enter a valid Task Plan for line item which requires detailed task planning.
+ROOT_TEXT = \FR Root Text
 
 #caFollowup.html
 CORRECTIVE_ACTION_EFFECTIVITY = \FR Corrective Action Description
@@ -761,6 +865,7 @@ CLOSURE_COMMENTS = \FR Closure Comments
 D8_TEAM_RECOGNITION = \FR D8 Team Recognition
 
 CORRECTIVE_ACTION = \FR Corrective Action
+CA_STATUS = \FR CA Status
 CA_NUMBER = \FR CA Number
 GENERATED_FROM = \FR Generated From
 IDENTIFICATION = \FR Identification
@@ -786,7 +891,6 @@ DATE_RESPONSE_RECEIVED = \FR Date Response Received
 DATE_EXTENDED = \FR Date Extended
 PART_CRITICALITY = \FR Part Criticality
 REASSIGN = \FR Reassign
-PROCESS = \FR Process
 ERA_COMMENTS = \FR ERA Comments
 DATA_ERA_COMPLETE = \FR Date ERA Complete
 ERA_PERFORMED_BY = \FR ERA Performed By
@@ -834,7 +938,6 @@ CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = \FR CA type or CA revision or CA sup
 NC_DISP_DESC_REQ = \FR Dispostion Description required for Line
 LINE_QTY_MUSTBE_GREATER_THAN_ZERO = \FR Quantity must be greater than zero for Line
 STANDARD_DISP_TEXT = \FR Standard Disposition Description
-FACTORY_CODE = \FR Factory Code
 CLS_COMMENTS = \FR Closure Comments
 PHYSICAL_QUANTITY = \FR Physical Quantity
 CLS_COMMENTS_REQ = \FR Closure Comments required for Line
@@ -863,13 +966,14 @@ DATE_ACTION_DUE_REQ = \FR Date Action Due Required for Task Code
 CLOSE_CA = \FR Nonconformance cannot be closed. Please close associated Corrective Action record.
 RELEASE_NUM = \FR  Release Number
 SELECT_LOGINID = \FR Select Login Id to assign
+RESP_EXT_DATE = \FR Response Extension Date
+ASSIGN_TO_IS_EMPTY = \FR Warning: At least One Task should have Assign To field per discrepancy in order to process.
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = \FR Source Inspection
 SUPPLIER_NUMBER = \FR Supplier Number
 SOURCE_INSPECTION_NUMBER = \FR Source Inspection Number
 PO_LINE = \FR Po Line
-ASSIGNED_TO = \FR Assigned To
 INSPECTED_BY = \FR Inspected By
 RISN = \FR RISN
 DATE_SOURCE_INSERTED = \FR Date Source Inserted
@@ -884,11 +988,11 @@ SERIALIZED_RECEIPT = \FR Serialized Receipt
 REINSPECTION = \FR Re-Inspection
 DATE_INSP_STARTED = \FR Date Inspection Started
 DATE_MRP_NEEDED = \FR Date MRP Needed
-QUANTITY_SCRAPPED = \FR Quantity Scrapped
 CREATE_SOURCE_INSP = \FR Create Source Inspection
 ENTER_VALID_PO_POLINE = \FR Please enter valid PO, Release and PO Line Numbers.
 INSPQTY = \FR Inspection Quantity
 INSPQTY_NOT_GT = \FR Inspection Quantity must not be greater than
+INSPQTY_NOT_LT = \FR Inspection Quantity must not be less than Zero.
 QTY_NOT_AVAILABLE_FOR_INSP = \FR Quantity is not available for Inspection
 INSP_QTY_REQ = \FR Inspection Quantity is required
 MANUFACTURER = \FR Manufacturer
@@ -904,9 +1008,8 @@ INSTRUCTIONS = \FR Instructions
 DATE_SCHEDULING = \FR Inspection Due Date
 NON_SERIALIZED_WARN_MSG = \FR The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
 DUPLICATE_SERIAL_P = \FR A duplicate Serial Number already exists in the database. Please re-enter.
-DUPLICATE_SERIAL_M = \FR A duplicate Part Number / Serial Number Combination exists on another receiver. Do you wish to mark this receiver as a reinspection?
+DUPLICATE_SERIAL_M = \FR A duplicate Part Number / Serial Number Combination exists on another source inspection. Do you wish to mark this source inspection as a reinspection?
 CONTACT_ADMINISTRATION = \FR Please contact your system Administration.
-
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = \FR Total Serial Numbers
@@ -966,6 +1069,8 @@ QTY_DO_NOT_MATCH = \FR Sum of letter quantity does not match Nonconformance Quan
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = \FR Sum of quantity must be less than or equal to Nonconformance Quantity
 DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = \FR Defect Qty must be greater than or equal to Line Qty for Letter
 ASSIGN_LOT_TRACEABILITY = \FR Assign Lot, Date or Heat Code traceability
+SERIAL_REQUIRED = \FR Serial Numbers are required for this Nonconformance
+SERIAL_NUMS_LESS_THAN_LOT = \FR The Number of Serial Numbers entered is less than the Lot Quantity, continue?
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = \FR Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = \FR Detail Task Planning Required for this line item
 NCNUMBER = \FR NC Number
@@ -989,7 +1094,7 @@ FIND_SUPPLIER_NUMBER = \FR Find Supplier Number
 PURCHASING_CONTACT = \FR Purchasing Contact
 QUALITY_CONTACT = \FR Quality Contact
 MRP_STATUS = \FR MRP Status
-PARENT_SUPPLIER_ID = \FR Parent Supplier ID 
+PARENT_SUPPLIER_ID = \FR Parent Supplier ID
 NUMBER = \FR Number
 NAME = \FR Name
 SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY = \FR Supplier Limited To Tool Manufacturing Only
@@ -1004,6 +1109,7 @@ ASSIGNEE_LOGINID_APPR_GRP = \FR Assignee LoginID/Approval Group
 VIEW_PERSON_APPR_GRP = \FR View Person/Approval Group
 DOC_REASSIGNMENTS = \FR  Documents Reassignments
 INVALID_ASSIGNEE = \FR Entered Login Id/Approval Group is Invalid
+NC_APPROVALS = \FR  Approvals
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = \FR Process Monthly Results
@@ -1041,6 +1147,7 @@ DATE_PROCESSED_FROM_WCA_TO_WA = \FR Date Processed from WCA to WA
 DATE_PROCESSED_FROM_NEW_TO_WCA = \FR Date Processed from New to WCA
 ASSIGNEE_DEPARTMENT = \FR Assignee Department
 PART_STANDARD_COST = \FR Part Standard Cost
+PART_EXTENDED_COST = \FR Part Extended Cost
 QUANTITY_NONCONFORMING = \FR Quantity Nonconforming
 QUANTITY_INSPECTED = \FR Quantity Inspected
 DATE_ANSWERED = \FR Date Answered
@@ -1130,20 +1237,24 @@ SM_CURRENTRATING = \FR Current Rating
 SM_RATINGHISTORY = \FR Rating History
 SM_PN_CERTS = \FR Part Certification
 SM_PART_STATUS = \FR Part Status
+SM_COMMODITY_STATUS = \FR Commodity Status
 SM_COMMODITY = \FR Commodity
+SM_ASSOCIATED_DOCUMENTS = \FR Associated Documents
 SM_DOCUMENTS = \FR Documents
 SM_SUBTIERS = \FR Sub-tiers
+SM_ASSOCIATED_SUBTIERS = \FR Associated Sub-tiers
 SM_SURVEY_RESULTS = \FR Survey Results
 SM_REPORT_SETUP = \FR Report Setup
 SM_PROCESS = \FR Process
 SM_STATUS_UPDATE = \FR Status Update
 SM_SUPPLIER_RECOVERY = \FR Supplier Recovery
-SM_QUALITATIVE_ANALYSIS = \FR QIC
+SM_QUALITATIVE_ANALYSIS = \FR Qualitative Analysis
 DUNS_NUMBER = \FR DUNS Number
 CAGE_CODE = \FR Cage Code
 HOST_ID = \FR Host Id
 CAPABILITY_CODE = \FR Capability Code
 PARENT_SUPPLIER = \FR Parent Supplier
+SUPPLIER_SUBTIER_TYPE_WARNING = \FR is currently associated as a sub-tier to other suppliers. The Assoication(s) must be removed before making this change.
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
@@ -1171,6 +1282,10 @@ CERTIFIED_SUPPLIER = \FR Certified Supplier
 SUPPLIER_INFO_GROUP = \FR - Supplier Information -
 RELATION_INFO_GROUP = \FR - Relation Information -
 PART_INFO_GROUP = \FR - Part Information -
+AUDIT_INFO_GROUP = \FR - Audit Information -
+CA_INFO_GROUP = \FR - CA Information -
+SI_INFO_GROUP = \FR - SI Information -
+NC_INFO_GROUP = \FR - NC Information -
 TEXT_OP_GROUP = \FR - TEXT -
 NUMERIC_OP_GROUP = \FR - NUMERIC -
 DATE_OP_GROUP = \FR - DATE -
@@ -1187,9 +1302,9 @@ SM_LAST_RECEIPT = \FR Last Receipt
 SM_BUSINESS_CODE = \FR Business Code
 SM_LABOR_TYPE = \FR Labor Type
 MRP_IS_BLANK = \FR is blank
-MRP_A = \FR equals A
-MRP_D = \FR equals D
-MRP_U = \FR equals U
+MRP_A = \FR Approved
+MRP_D = \FR Disapproved
+MRP_U = \FR Unapproved
 
 #smGeneral.html
 SM_PARENT_SUPPLIER_ID = \FR Parent Supplier ID
@@ -1215,8 +1330,8 @@ STATE = \FR State
 ZIP = \FR Postal Code
 PHONE = \FR Phone Number
 FAX = \FR Fax Number
-INTERNAL_CONTACT = \FR Internal Contact
-INTERNAL_APPROVAL_GRP = \FR Internal Approval Group
+INTERNAL_CONTACT = \FR Primary Internal Contact
+INTERNAL_CONTACT2 = \FR Secondary Internal Contact
 CONTACT1 = \FR Purchasing Contact
 CONTACT1_PHONE = \FR Purchasing Contact Phone
 CONTACT1_EMAIL = \FR Purchasing Contact Email
@@ -1229,6 +1344,7 @@ IAC_LD_DO_DAAC = \FR LD - DoDAAC
 IAC_UN_DUNS = \FR UN - DUNS
 NEW = \FR New
 INVALID_INTERNAL_CONTACT = \FR Please enter valid Internal Contact
+USE_FOR_REPORTS = \FR Use for reports
 
 #smCurrentRating.html
 MANAGE_BY_SITE_ERR = \FR Manage By Site Code requires a Site.
@@ -1301,12 +1417,13 @@ PART_NOT_FOUND_IN_DATABASE = \FR Entered part number does not exist in database.
 MFG_PART_NOT_FOUND_IN_DATABASE = \FR Entered Part Number and Mfg Part Number combination is not valid.
 CLEAR_EXISTING_CERT_CODE = \FR Clear Existing Cert Rev Code
 INSERT_MULTIPLE = \FR Insert Multiple
-DUPLICATE_PART_CERTIFICATION = \FR Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination. 
+DUPLICATE_PART_CERTIFICATION = \FR Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination.
 
 #smPartStatus.html
 PART_STATUS_EFFECTIVE_FROM = \FR Part Status Effective From
 PART_STATUS_EFFECTIVE_TO = \FR Part Status Effective To
 BU = \FR BU
+MULTIPLE_REQUIRED = \FR You must select multiple records to do a mass update.
 
 #smCommodity.html
 RECEIVED_BY = \FR Received By
@@ -1315,6 +1432,8 @@ ENTER_COMM_CODE = \FR Please enter Comm Code
 ENTER_SUPPLIER_STATUS = \FR Please enter Supplier Status
 DUPLICATE = \FR Row already Exists, Duplicate
 INSERT_MULTIPLE = \FR Insert Multiple
+WARNING_FOR_COMMODITY_CODE_OR_SUPPLIER_STATUS = \FR Warning: Please enter Commodity Code and Supplier Status before continuing.
+COMMODITY_CODE_ALREADY_EXIST = \FR Warning: Commodity Code already exist in the database. Please enter different Commodity Code.
 
 #smSupplierRecovery.html
 REFERENCE_DOCUMENT = \FR Reference Document
@@ -1328,6 +1447,7 @@ REASON_STATUS_CHANGED = \FR Reason Status Changed
 SUPPLIER_STATUS_BLANK_WARN = \FR Supplier status can not be left blank.
 REASON_STATUS_CHANGED_BLANK_WARN = \FR Reason Status Change can not be left blank.
 MRP_DESCRIPTION = \FR MRP Description
+WARNING_FOR_PART_NUMBER_OR_SUPPLIER_STATUS = \FR Warning: Please enter Part Number and Supplier Status before continuing.
 
 #smProcessCapability.html
 PROCESS_CAPABILITY = \FR Process Capability
@@ -1348,7 +1468,6 @@ DM_NUMBER = \FR DM Number
 DOC_REVISION = \FR Doc Revision
 DOCUMENT = \FR Document
 TITLE = \FR Title
-DOC_REVISION = \FR Doc Revision
 DM_STATUS = \FR DM Status
 DM_TYPE = \FR DM Type
 CATEGORY = \FR Category
@@ -1358,7 +1477,7 @@ OWNER = \FR Owner
 #smQualitativeAnalysis.html
 ENTER_RANK_IN_RANGE = \FR Please enter Rank in between 1 and 100.
 TOTAL_WEIGHT = \FR Total Weight
- 
+
 #smAccociatedTiers.html
 TIER = \FR Tier
 PARENT_TYPE = \FR Parent Type
@@ -1385,6 +1504,12 @@ SAVE_QUERY_MODAL_DESC = \FR Name this query and save it for quick access from th
 DELETE_QUERY_MODAL_TITLE = \FR Delete Query
 DELETE_QUERY_MODAL_DESC = \FR Are you sure you want to delete the selected query?
 MARK_AS_DEFAULT = \FR Mark as default
+DEFAULT_QUERY = \FR Default Query
+USER_DEFAULT_Q = \FR User Default Query
+MACH_DEFAULT_Q = \FR Machine Query
+MARK_AS_MACHINE = \FR Mark as machine
+QUERY_BY_WO = \FR Query by Work Order
+QUERY_BY_TI = \FR Query by Traceable Item
 PART_NUMBER_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_PART_NUMBER_STATUS, G_VENDOR, G_VENDOR_SITES WHERE pnsnip AND G_VENDOR.V_NUMBER = \FR G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = \FR G_VENDOR_SITES.BUSINESS_UNIT AND SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = \FR G_VENDOR.V_NUMBER AND SR_PART_NUMBER_STATUS.SITE_CODE = \FR G_VENDOR_SITES.SITE_CODE AND SR_PART_NUMBER_STATUS.BUSINESS_UNIT = \FR G_VENDOR.BUSINESS_UNIT )
 COMMODITY_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_COMMODITY_STATUS, G_VENDOR, G_VENDOR_SITES WHERE ccsnip AND G_VENDOR.V_NUMBER = \FR G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = \FR G_VENDOR_SITES.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SUPPLIER_NUMBER = \FR G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.SITE_CODE = \FR G_VENDOR_SITES.SITE_CODE AND SR_COMMODITY_STATUS.BUSINESS_UNIT = \FR G_VENDOR.BUSINESS_UNIT )
 PROCESS_CODE_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_P_CODES, G_VENDOR, G_VENDOR_SITES WHERE pcsnip AND G_VENDOR.V_NUMBER = \FR G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = \FR G_VENDOR_SITES.BUSINESS_UNIT AND SR_P_CODES.SUPPLIER_NUMBER = \FR G_VENDOR.V_NUMBER AND SR_P_CODES.SITE_CODE = \FR G_VENDOR_SITES.SITE_CODE AND SR_P_CODES.BUSINESS_UNIT = \FR G_VENDOR.BUSINESS_UNIT )
@@ -1411,14 +1536,13 @@ SHOW_PRINTER_OPTIONS = \FR Show Printer Options
 TEXT_WHICH_STARTS_WITH = \FR Which starts with
 TEXT_NOT_STARTS_WITH = \FR Which does not start with
 TEXT_WHICH_CONTAINS = \FR Which contains
-TEXT_WHICH_IS_NOT_BLANK = \FR Which is not blank
-TEXT_WHICH_IS_BLANK = \FR Which is blank
+WHICH_IS_NOT_BLANK = \FR Which is not blank
+WHICH_IS_BLANK = \FR Which is blank
 TEXT_NOT_CONTAIN = \FR Does not contain
 TEXT_ENDS_WITH = \FR Ends with
 TEXT_NOT_ENDS_WITH = \FR Does not end with
-TEXT_EQUALS = \FR Equals
+EQUALS = \FR Equals
 TEXT_CONTAINED_IN_LIST = \FR Contained in List
-NUMERIC_EQUALS = \FR Equals
 NUMERIC_LESS_THAN = \FR Is less than
 NUMERIC_GREATER_THAN = \FR Is greater than
 NUMERIC_LESS_OR_EQUAL = \FR Is less than or equal to
@@ -1430,6 +1554,9 @@ DATE_IS_ON = \FR Is on
 DATE_IS_BETWEEN = \FR Is between
 DATE_IN_LAST = \FR In past days
 DATE_IN_NEXT = \FR In next days
+DATE_BEFORE_RANGE = \FR Before x to y days
+DATE_AFTER_RANGE = \FR After x to y days
+DATE_AROUND_RANGE = \FR Before x to after y days
 
 # Supplier Comm Admin
 SUPPLIER_COMM_ADMIN = \FR Supplier Communication Admin
@@ -1498,8 +1625,8 @@ RELEASE_NUMBER = \FR Release Number
 SHIPMENT_NUMBER = \FR Shipment Number
 ALT_PART_NUMBER = \FR Alternate Part Number
 PART_FAMILY = \FR Part Family
-PART_CRITICALITY_CODE = \FR Part Criticality Code
 ROUTE_CODE = \FR Route Code
+ACTIVE_STATUS = \FR Active Status
 
 INSPECTION_REQUIRED = \FR Inspection Required
 RECORD_STATUS = \FR Record Status
@@ -1574,8 +1701,17 @@ QUALITY_ACTIVITY = \FR Quality Activity
 #Part Number Find Form
 FIND_PART_NUMBER = \FR Find Part Number
 ALT_MFG_PART_NUMBER = \FR Alternate Manufacturer Part Number
+Program_CODE = \FR Program Code
+FIND_Program_CODE = \FR Find Program Code
+FIND_FACTORY_CODE = \FR Find Factory Code
+FIND_LOCATION_CODE = \FR Find Location Code
+FIND_PO_NUMBER = \FR Find PO Number
+FIND_Project_CODE = \FR Find Project
+FIND_WORK_ORDER = \FR Find Work Order
+FIND_OPERATION = \FR Find Operation
 
 #Dashboard
+DASHBOARD = \FR Dashboard
 ADD_CHART_TITLE = \FR Add chart to dashboard
 ADD_CHART_DESC = \FR Please fill in the below details and hit Add Chart button
 ADD_CHART_TYPE = \FR Chart Type
@@ -1587,6 +1723,32 @@ INFORMATION = \FR Information
 DUPLICATE_CHART_ON_DASHBOARD = \FR Chart already added to dashboard
 QIC_CODE = \FR QIC Code
 QIC_WEIGHT = \FR QIC Weight
+DATA_MANAGER = \FR Data Manager
+NEW_DATASET = \FR New Dataset
+EDIT_DATASET = \FR Edit Dataset
+DATASET_NAME = \FR Dataset Name
+DATA_SOURCE = \FR Data Source
+UPDATE_FREQUENCY = \FR Update Frequency
+EVERY = \FR Every
+QUERY_BUILDER = \FR Query Builder
+COLUMN_BUILDER = \FR Column Builder
+DELETE_DATASET_TITLE = \FR Delete Dataset
+DELETE_DATASET_DESCRIPTION = \FR Are you sure you want to delete the Dataset?
+DELETE = \FR Delete
+EDIT = \FR Edit
+SELECT_DATASOURCE_TO_CONFIGURE_SECTION = \FR Please select a Data Source to configure this section
+DATE_MODIFIED = \FR Date Modified
+CHART_WIZARD = \FR Chart Wizard
+NEW_CHART = \FR New Chart
+EDIT_CHART = \FR Edit Chart
+CHART_NAME = \FR Chart Name
+CHART_TYPE = \FR Chart Type
+DATASET = \FR Dataset
+X_AXIS = \FR X Axis
+Y_AXIS = \FR Y Axis
+DELETE_CHART_TITLE = \FR Delete Chart
+DELETE_CHART_DESCRIPTION = \FR Are you sure you want to delete the Chart?
+DATASET_NAME = \FR Dataset Name
 COLUMNS_AVAILABLE = \FR Columns Available
 DRILLDOWN_COLUMNS = \FR Drilldown Columns
 AGGREGATE_COLUMN = \FR Aggregate Column
@@ -1594,6 +1756,8 @@ AGGREGATE_FUNCTION = \FR Aggregate Function
 AGGREGATE_COUNT = \FR Count
 AGGREGATE_SUM = \FR Sum
 AGGREGATE_AVG = \FR Average
+CLOSE = \FR Close
+EXECUTE_BUSINESS_UNIT = \FR Execute Business Unit
 
 ##Warning Error Text
 # CA
@@ -1602,9 +1766,232 @@ NOT_AUTHORIZED_CA_WCA = \FR You are not authorized to access Corrective Action a
 NOT_AUTHORIZED_CA_WA = \FR You are not authorized to access Corrective Action at status 'Waiting Approval'.
 NOT_AUTHORIZED_CA_WFL = \FR You are not authorized to access Corrective Action at status 'Waiting Followup'.
 NOT_AUTHORIZED_CA_CLS = \FR You are not authorized to access Corrective Action at status 'Waiting Closure' or 'Closed'.
-ERROR_SAVING_UI_LAYOUT = \FR Error saving UI Layout. The layout was not saved. Error is: 
+ERROR_SAVING_UI_LAYOUT = \FR Error saving UI Layout. The layout was not saved. Error is:
+
+##Data Sources
+NC = \FR Nonconformance
+AM = \FR Audit Management
+CA = \FR Corrective Action
+SI = \FR Source Inspection
+SM = \FR Supplier Master
 
 ## Serial Number Range
 SN_END_MATCH_EXPECTED = \FR Ending Serial Number does not match expected value of %1%
 SN_START_MATCH_PATTERN = \FR Starting Serial does not match pattern
 SN_END_MATCH_PATTERN = \FR Ending Serial does not match pattern
+
+#Letter Distribution
+PERFORMANCE_REPORT_SENT = \FR Report has been sent to email destination.
+SUPPLIER_NOT_FOUND_TO_SEND_REPORT = \FR Can not find any supplier based on your inputs.
+
+#Query Builder
+COLUMN_ELEMENT = \FR Query Element
+OP_ELEMENT = \FR Qualifier
+VALUE_ELEMENT = \FR Value
+ADD_ELEMENT = \FR Add Element
+
+#Shop Floor
+SHOP_FLOOR = \FR Shop Floor
+LISTING = \FR Listing
+SFE_OPERATIONS = \FR Operations
+SFE_INSTRUCTIONS = \FR Instructions
+SFE_OPERATION_NOTES = \FR Operation Notes
+SFE_WO_GROUP = \FR Work Order Group
+SFE_TI_GROUP = \FR Traceable Item Group
+SFE_MACH_GROUP = \FR Machine Group
+PART_NUMBER = \FR Part Number
+DATE_ADDED_TO_SYSTEM = \FR Date Added to System
+WORK_ORDER_TYPE = \FR Work Order Type
+ACCT_CLASS_CODE = \FR Acct Class Code
+REPAIR_NUMBER = \FR Repair Number
+SUBJOB_NUMBER = \FR Subjob Number
+WORKORDER_PRIORITY = \FR Work Order Priority
+WORKORDER_OFFSET = \FR Work Order Offset
+DATE_COMPLETE_SCHED = \FR Date Completion Scheduled
+PRODUCT_GROUP = \FR Product Group
+ROUTING_NUMBER = \FR Routing Number
+ROUTING_TYPE = \FR Routing Type
+LAST_STEP_ORDER = \FR Last Step Order
+LAST_SUB_STEP_ORDER = \FR Last Sub Step Order
+NEXT_OPERATION = \FR Next Operation
+NEXT_STEP_ORDER = \FR Next Step Order
+NEXT_SUB_STEP_ORDER = \FR Next Sub Step Order
+OPERATOR = \FR Operator
+DATE_OPERATION = \FR Date of Operation
+MACHINE_CODE = \FR Machine Code
+PRIORITY_SEQ = \FR Priority Sequence
+NC_SEQUENCE = \FR NC Sequence Number
+STORED_UID = \FR Stored UID
+CONCAT_UID = \FR Concatenated UID
+WO_PROJECT = \FR Work Order Project
+ROUTE_TEMPLATE = \FR Routing Template used
+ROUTE_TEMPLATE_REV = \FR Routing Template Revision
+ROUTE_TEMPLATE_NUM = \FR Template Routing Number Used
+ROUTE_HEADER_REV = \FR Routing Header Revision
+ROUTE_REV_BY = \FR Routing Revised By
+ROUTE_REV_DATE = \FR Date Routing Revised
+ROUTE_FROM_HOST = \FR From Host
+ROUTE_RELEASED = \FR Routing Released
+WO_ROUTE_TEMPLATE = \FR Work Order Routing Template used
+WO_ROUTE_TEMPLATE_REV = \FR Work Order Routing Template Revision
+WO_DATE_RELEASED = \FR Work Order Date Released
+WO_TEMPLATE = \FR Work Order Template used
+WO_TEMPLATE_REV = \FR Work Order Template Revision
+MRP_REVISION = \FR MRP Revision
+TRACE_CODE = \FR Trace Code
+ACTUAL_COST = \FR Actual Cost
+TOTAL_INCUR_COST = \FR Total Incurred Cost
+CONF_EFFECTIVE_DATE = \FR Configuration Effective Date
+BOM_CONF_ID = \FR BOM Configuration ID
+ORGANIZATION = \FR Organization
+WO_NUMBER = \FR Work Order Number
+WO_STATUS = \FR Work Order Status
+PART_NUM_DESC = \FR Part Number Description
+ROUTE_REVISION = \FR Route Revision
+WO_NOTES = \FR Work Order Notes
+LAST_OP_CODE = \FR Last Operation Code
+NEXT_OP_CODE = \FR Next Operation Code
+VIEW_CLOCKED_TIME = \FR View Clocked Time(Labor)
+CLOCK_IN_OUT = \FR Clocked In / Out Time
+LABOR_TYPE = \FR Labor Type
+REJECTION_DOC = \FR Rejection Document
+MFG_COMPLETE = \FR Mfg Complete
+SCRAP_QTY = \FR Scrap Qty
+ROUTE_SEQ_ID = \FR Routing Sequence ID
+OPERATION_NOTES_MODIFIED = \FR The Operation Notes have been modified. Do you want to save?
+PRIMARY = \FR Primary
+STANDARD = \FR Standard
+OTHER = \FR Other
+SIMPLE_PF_INSPECT = \FR Simple Pass/Fail Inspection
+NORMAL_MANUFACTURING = \FR Normal Manufacturing
+CLOCKED_ON_WARNING = \FR  You are currently Clocked On to Operation
+WISH_TO_CLOCK_OFF = \FR Do you wish to Clock Off?
+Allocated_SN_FROM_WO = \FR Allocate Serial Numbers from Work Order
+REPAIR_ORDER = \FR Repair Order
+PROBLEM_DESC = \FR Problem Description
+SERVICE_REQ_NUM = \FR Service Request Number
+REQUEST_TYPE = \FR Request Type
+RESOLVE_BY_DATE = \FR Resolve By Date
+PROMISE_DATE = \FR Promise Date
+UNIT_OF_MESURE = \FR Unit Of Measure
+QTY_RECEIVED = \FR Quantity Received
+QTY_SHIPPED = \FR Quantity Shipped
+QTY_IN_WIP = \FR Quantity In Wip
+WHO_MODIFIED = \FR Who Modified
+
+#SFE Work Order Status
+
+#SFE - Operations
+OPERATION_STATUS = \FR Operation Status
+STEP_ORDER = \FR Step Order
+STEP_ORDER_DESC = \FR Step Order Description
+OPERATION_CODE = \FR Operation Code
+OPERATION_METHOD = \FR Operation Method
+SUB_STEP_ORDER = \FR Sub Step Order
+MFG_COMPLETION_QTY = \FR Mfg Completion Qty
+ACCEPTED_QTY = \FR Accepted Qty
+SCRAPPED_QTY = \FR Scrapped Qty
+NCR_QTY = \FR NCR Qty
+TORAL_QTY = \FR Total Qty
+INSPECTION = \FR Inspection
+OSP = \FR OSP
+REWORK_STEP = \FR Rework Step
+REWORK_TYPE = \FR  Rework Type
+DEPARTMENT_CODE = \FR Department Code
+WORK_CENTER = \FR  Work Center
+OPERATION_HOURS = \FR Operation Hours
+ALTERNATE_OPERATION = \FR Alternate Operation
+PRIORITY_OVERRIDE_TYPE = \FR Priority Override Type
+ORDER_QUANTITY = \FR Order Quantity
+USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION = \FR One or more of the Skill Levels required for this Operation (%1%) have not been obtained or have expired.
+COMPLETIONS = \FR Completions
+SHOP_DATA = \FR Shop Data
+VIEW_TIME = \FR View Time
+SUPERVISOR_OVERRIDE = \FR Supervisor Override
+SKILL_LEVEL = \FR Skill Level
+SKILL_DESCRIPTION = \FR Skill Description
+SKILL_CURRENT = \FR Skill Current
+OBTAINED = \FR Obtained?
+EXPIRED = \FR Expired?
+DATE_EXPIRED = \FR Date Expired
+SUPERVISOR_SKILL_LEVEL_OVERRIDE = \FR Supervisor Skill Level Override
+AUTHENTICATE = \FR Authenticate
+OVERRIDE_COMMENTS = \FR Override Comments
+INVALID_LOGIN_PASS = \FR Please enter a valid Login ID and Password Combination before continuing
+CONTACT_SYSTEM_ADMIN = \FR You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator
+SUPPERVISOR_COMMENT_WARNING = \FR Please enter a Comment to support the  Supervisor Override
+PASSWORD = \FR Password
+INVALID_LOGIN_FOR_OVERRIDE = \FR The User ID entered is not allowed to perform Supervisor Override.
+CONFIG_CREATED = \FR Configuarion Created
+ASSIGED_SERIAL_NUMBERS = \FR Assigned Serial Numbers
+LABEL_PRINTED = \FR Label Printed
+ITEM_TYPE = \FR Item Type
+STORED_UID = \FR Store UID
+CUSTOMER_SERIAL_NUMBER = \FR Customer Serial Number
+ASSET_ID = \FR Asset ID
+CONTRACT = \FR Contract
+CONTRACT_LINE = \FR Contract Line
+WORK_ORDER_ASSIGNED_TRACEABILITY = \FR Work Order Assigned Traceability
+CLOCK_ON = \FR Clock On
+CLOCK_OFF = \FR Clock Off
+TIME_LABOR_COLLECTION = \FR Time(Labor) Collection
+BEGIN_CHARGING_TIME_TO_THIS_OPERATION = \FR Begin charging time (labor) to this  operation
+SETUP = \FR Setup
+REGULAR = \FR Regular
+REWORK = \FR Rework
+PART_ON_HOLD = \FR Part On Hold
+OP_PART_HOLD_PREVENT = \FR Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
+USE_PART_HOLD_WARNING = \FR The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
+WARN_MSG_WHEN_OPEN_NC = \FR One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order that may require review. Do you wish to Continue?
+ALLOW_PROCESS_WHEN_OPEN_NC_MSG = \FR One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers
+CLOCK_OFF_WARNING_MSG = \FR You are currently Clocked On to Operation (%1%). Do you wish to Clock Off?
+REWORK = \FR Rework
+APPLIES_TO_IP = \FR Applies to IP
+APPLIES_TO_SN = \FR Applies to SN
+APPLIES_TO_SPC = \FR Applies to SPC
+APPLIES_TO_NC = \FR Applies to NC Identification
+USE_AS_HIST_FOR_IPSN = \FR Use as Device History Record for IP and SN
+QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO = \FR The Quantity to complete cannot be blank or zero
+COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY = \FR The partial quantity (%completionQty%) cannot be greater than the remaining Work Order Operation Quantity (%highestQtyAllowed%).
+SHOP_DATA_COLLECTION = \FR Shop Data Collection
+COMPLETED_NO_FAILURES = \FR Completed, No Failures
+COMPLETED_PRIOR_FAILURES = \FR Completed, Prior Failures
+OPEN_NC = \FR Open NC
+OPEN_FAIL_CHAIN_NC = \FR Open Fail Chain NC
+STARTED_STEP = \FR Started Step
+WAITING_STEP = \FR Waiting Step
+COMPLETED = \FR Completed
+WAITING = \FR Waiting
+LEGEND = \FR Legend
+EXPAND_TABBED_FORM_INTO_POP_UP_WINDOW = \FR Enable Tabbed Form Into Pop Up Window
+CLEAR_SCREEN = \FR Clear Screen
+REFRESH_SCREEN = \FR Refresh Screen
+INSERT_TIMER_ON_TRANSACTION = \FR Insert Timer On Transaction
+INSERT_TIMER_OFF_TRANSACTION = \FR Insert Timer Off Transaction
+AUTO_GENERATED_TRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM = \FR  Auto-Generated Trace Codes if Activated, will be applied to Receivers for this Program
+USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM = \FR Use Program to NCR Relation for Approving This Program
+
+# Item Master Control (Hold)
+ITEM_MASTER_CONTROL = \FR Item Master Control
+PART_ON_HOLD = \FR [Part On Hold]
+HOLD_OP_PART_PREVENT = \FR Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
+HOLD_USE_PART_WARNING = \FR The Part Number (%1%) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
+HOLD_IS_ACTIVE = \FR Hold is Active
+HOLD_CLOSING_WO = \FR Prevent Closing an Existing Work Order associated to a Held Part
+HOLD_SN_ASSIGN = \FR Prevent Assigning Serial Numbers to a Work Order associated to a Held Part
+HOLD_COMPLETE_CONFIG = \FR Prevent Completing a Traceable Configuration associated to a Held Part
+HOLD_DEVICE_APPROVAL = \FR Prevent Device Approval on a Traceable Configuration associated to a Held Part
+HOLD_CONFIG_LOWER = \FR Prevent adding a lower level Part to a Traceable Configuration if it is a Held Part
+HOLD_INTERNAL_SN = \FR Prevent Internal / Customer Serial Number relations for a Held Part
+HOLD_SCAN_STOCK = \FR Prevent Scanning Serial Numbers to Stock for a Held Part
+HOLD_TEST_INSPECT = \FR Prevent Test / Inspections for a Held Part
+HOLD_COMPLETE_INSPECT = \FR Prevent Completing IP Inspections for a Held Part
+HOLD_RI_INSPECT = \FR Prevent Completing Receiving Inspections for a Held Part
+HOLD_COMPLETE_SFE_OPERATION = \FR Prevent Completing SFE Operations for a Held Part
+HOLD_BEGIN_INSPECT = \FR Prevent Initiating IP Inspections for a Held Part
+HOLD_BEGIN_RI_INSPECT = \FR Prevent Initiating RI Inspections for a Held Part
+HOLD_BEGIN_SFE_OPERATION = \FR Prevent Initiating SFE Operations for a Held Part
+HOLD_REASON = \FR Reason for Hold
+HELD_BY = \FR Held By
+DATE_HELD = \FR Date Held
+RELEASED_BY = \FR Released By
