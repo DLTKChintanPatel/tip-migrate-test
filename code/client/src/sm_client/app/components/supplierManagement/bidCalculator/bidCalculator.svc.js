@@ -143,7 +143,7 @@ class BidCalculatorService {
                 alignment: 'center',
                 dataField: 'bidPrice',
                 dataType: 'number',
-                format: "#,##0.##;",
+                format: "#,##0.##",
                 caption: lang.BID_PRICE
             }, 
             {

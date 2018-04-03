@@ -43,12 +43,15 @@ class smQAService {
                 dataField: 'rank',
                 caption: lang.QIC_RANK,
                 dataType: 'number',
+                format: "#,##0.##",
                 allowEditing: !viewonly
             },
             {
                 alignment: 'center',
                 dataField: 'score',
                 caption: lang.SCORE,
+                dataType: 'number',
+                format: "#,##0.##",
                 allowEditing: false,
                 cssClass: 'readonly'
             } 

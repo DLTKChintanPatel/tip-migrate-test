@@ -2328,6 +2328,18 @@ class DataService {
         return this.doPut('find/getProcessCodeListPerModule', params);
     }
 
+    findSerialAssignList(params){
+        return this.doPut('find/getSerialAssign', params);
+    }
+
+    findNonconformanceList(params){
+        return this.doPut('find/getNonconformanceList', params);
+    }
+
+    findReceiverList(params){
+        return this.doPut('find/getReceiverList', params);
+    }
+
 	findRepairOrderList(params){
         return this.doPut('find/getRepairOrder', params);
     }    //PwAdmins

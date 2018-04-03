@@ -46,7 +46,6 @@ class RouteCodeFindFormController{
             routingReleased: (this.findForm.routingReleased == true) ? 'T':'F',
             businessUnit: this.userData.businessUnit
         }
-        console.log(this.findForm)
 
         this.dataService.findRouteCodeList(params).then(data =>{
             if(data.data.message){

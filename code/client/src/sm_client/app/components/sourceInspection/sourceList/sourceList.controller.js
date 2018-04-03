@@ -271,12 +271,6 @@ class SourceListController extends SourceInspectionController {
         this.$state.go('app.sourceinspection.sourceidentification', params);
     }
 
-    supplierFindFormGridClickOK(supplier) {
-        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.supplier = supplier.supplierNumber;
-    }
-
-
     // PO Number tab
 
     insertPoNumber() {

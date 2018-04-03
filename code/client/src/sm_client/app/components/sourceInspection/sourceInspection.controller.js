@@ -501,6 +501,11 @@ class SourceInspectionController extends ComponentController{
 
     }
 
+    supplierFindFormGridClickOK(supplier) {
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.supplier = supplier.supplierNumber;
+    }
+
     poNumberFindFormGridClickOK(selectedRow) {
         angular.element('#poNumberQuery').modal('hide');
         this.poNumber = selectedRow[0].poNumber;

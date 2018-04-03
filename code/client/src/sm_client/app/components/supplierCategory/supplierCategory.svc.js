@@ -31,7 +31,7 @@ class SupplierCategoryService {
                 alignment: 'center',
                 dataField: 'scaleFactor',
                 dataType: 'number',
-                format: "#,##0.##;",
+                format: "#,##0.##",
                 validationRules: [{
                     type: 'required'
                 }],
@@ -110,7 +110,7 @@ class SupplierCategoryService {
                 dataField: 'scaleFactor',
                 caption: lang.SCALE_FACTOR, //'Scale Factor'
                 dataType: 'number',
-                format: "#,##0.##;",
+                format: "#,##0.##",
                 validationRules: [{
                     type: 'required'
                 }],
@@ -140,7 +140,7 @@ class SupplierCategoryService {
                 dataField: 'scaleFactor',
                 caption: lang.SCALE_FACTOR, //'Scale Factor'
                 dataType: 'number',
-                format: "#,##0.##;",
+                format: "#,##0.##",
                 validationRules: [{
                     type: 'required'
                 }],
@@ -240,7 +240,7 @@ class SupplierCategoryService {
                 dataField: 'qicWeight',
                 caption: lang.WEIGHT,
                 dataType: 'number',
-                format: "#,##0.##;",
+                format: "#,##0.##",
                 validationRules: [{
                     type: 'required'
                 }],

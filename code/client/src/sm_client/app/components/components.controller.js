@@ -82,21 +82,20 @@ class ComponentController {
                 let loginIdObj = { loginId: this.dataService.getUser().getUserData().loginId };
                 this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
                     let tempLData = null;
-                    let langObj = {}
-                    let mruObj = {}
-                    if (tempLData == null) {
-                        mruObj = {
-                            workorder: [],
-                        }
-                        langObj = {
-                            language: 'en_US'
-                        }
-                        tempLData = { workorder: [], language: 'en_US' }
-                    } else {
-                        langObj = {
-                            language: tempLData.language
+                    let availablelanguages = result.data.langList;
+                    let selectedLanguage = null;
+                    for(var i=0;i<result.data.langList.length;i++){
+                        if(result.data.langList[i].isEnabled == true){
+                            selectedLanguage = result.data.langList[i].langLocale;
                         }
                     }
+                    if(!selectedLanguage){
+                        selectedLanguage = 'en_US';
+                    }
+                    let langObj = {
+                        language : selectedLanguage
+                    }
+                    tempLData = { workorder: [], language: selectedLanguage }
                     this.dataService.getLanguage(langObj).then(resultLang => {
                         this.language = resultLang.data;
                         this.dataService.setLanguage(this.language);                            //alert("usersvc",this.language);
