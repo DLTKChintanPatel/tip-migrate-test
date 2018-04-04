@@ -690,7 +690,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (Object.keys(rowToBeSelected).length == 0) {
                 rowToBeSelected  = operationsList[operationsList.length - 1];
             }
-
+            self.sfeOperationQuickGridData = self.domain.originalOperationGridData;
             self.setCurrentOperation(rowToBeSelected, self);
         }
     }
@@ -705,6 +705,9 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
         self.performValidationForSelectedRow(selectedRow, self);
+
+        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
 
         self.scope.$broadcast('OPERATION_CHANGED');
         $log.info("setCurrentOperation exit");
@@ -1660,11 +1663,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     sideBar() {
-        this.sfeOperationQuickGridData = this.domain.originalOperationGridData;
-
-        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
-
 
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
@@ -1676,6 +1674,9 @@ class ShopFloorExecutionController extends ComponentController {
         else {
             this.hideSideBar();
         }
+
+        let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
 
     }
 
