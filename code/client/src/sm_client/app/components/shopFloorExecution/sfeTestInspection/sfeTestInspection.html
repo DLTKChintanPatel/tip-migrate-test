@@ -1,1 +1,21 @@
-testInspection
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-7 h2 margin2">{{vm.vari[0].T_I_LISTING}}</div>
+        <div class="col-xs-2 margin2"><label  id="WarningLabel" ng-show="!vm.userHasSkillLevel || vm.selectedPartOnHold" >{{vm.disabledMessage}}</label></div>
+        <div class="col-xs-3">
+            <button type="button" id="createTestInspect" class="btn btn-default" ng-disabled="!vm.userHasSkillLevel || vm.selectedPartOnHold" ng-click="vm.navToTestInspectDetail()">{{vm.vari[0].CREATE_TEST_INSPECTION}}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid 
+                gridcontainer= "vm.sfeTestInspectionGridContainer" 
+                gridconfig= "vm.sfeTestInspectionGridConfig" 
+                results= "vm.sfeTestInspectionGridData" 
+                gridcanedit= "vm.sfeListgridCanEdit"
+                lang= "vm.vari[0]"
+                pagescope= "vm">
+            </tipgrid>
+      </div>
+    </div>
+</div>
