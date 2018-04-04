@@ -105,5 +105,20 @@
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
       </column>
     </property>
+    <property name="primaryLocationContact" type="string">
+      <column length="1" name="PRIMARY_LOCATION_CONTACT" not-null="true">
+        <comment>primary contact : the id of primary contact</comment>
+      </column>
+    </property>
+    <property name="secondaryLocationContact" type="string">
+      <column length="1" name="SECONDARY_LOCATION_CONTACT" not-null="true">
+        <comment>secondary contact : the id of secondary contact</comment>
+      </column>
+    </property>
+    <property name="alternateLocationContact" type="string">
+      <column length="1" name="ALTERNATE_LOCATION_CONTACT" not-null="true">
+        <comment>alternate contact : the id of alternate contact</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
