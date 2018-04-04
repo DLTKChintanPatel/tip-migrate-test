@@ -25,46 +25,17 @@ class DataManagerController extends ComponentController {
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
 
-        let hasLangObj = this.userData.hasLangObj;
-        if(!hasLangObj){
-            let loginIdObj ={loginId:this.userData.loginId};
-            REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
-                console.log("PREFERED LANGUAGE",result.data);
-                    // console.log("LDATA",JSON.parse(resultLang.data.ldata));
-                    // let tempLData = JSON.parse(result.data.ldata);
-                    let tempLData = null;
-                    let langObj = {}
-                    let mruObj = {}
-                    if(tempLData == null){
-                        mruObj = {
-                            workorder: [],
-                        }
-                        langObj = {
-                        language: 'en_US'
-                        }
-                        tempLData = {workorder: [],language: 'en_US'}
-                    }else{
-                        langObj = {
-                            language: tempLData.language
-                        }
-                    }
-                    REST.get(this).getLanguage(langObj).then(resultLang => {
-                        this.language = resultLang.data;
-                        REST.get(this).setLanguage(this.language);
-                        this.userData.hasLangObj = true;
-                        this.setLanguage();
-                    });
-                    console.log("tempLData",tempLData);
-                    REST.get(this).setMRUToDataService(tempLData);
-            });
-        }else{
-            this.setLanguage();
-        }
+        this.setLanguage();
 
         var self = this;
 
+        if (!this.vari){
+            this.initLanguage($timeout);
+        }
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
+            self.loadAggregateFunctions();
         });
 
         if (this.vari){
@@ -74,7 +45,8 @@ class DataManagerController extends ComponentController {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
-                this.lang = this.vari[0];
+                self.lang = self.vari[0];
+                self.loadAggregateFunctions();
             });
         }
 
@@ -113,12 +85,16 @@ class DataManagerController extends ComponentController {
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
         // this.loadAllFieldOperators();
-        this.loadAggregateFunctions();
+        if(this.vari){
+            this.loadAggregateFunctions();
+        }
     }
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
-        this.lang = this.vari[0];
+        if(this.vari && this.vari.length > 0){
+            this.lang = this.vari[0];
+        }
     }
 
     isAddDataSetModalSubmitBtnDisabled() {
