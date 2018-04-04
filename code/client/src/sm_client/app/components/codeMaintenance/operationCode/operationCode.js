@@ -22,6 +22,7 @@ let operationCode = angular.module('operationcode', [
         $stateProvider
             .state('app.codemaintenance.operationcode', {
                 url: '/operationcode',
+                // abstract: true,
                 template: '<operationcode></operationcode>'
             });
     })

@@ -1,8 +1,82 @@
-<div class="page-bar">
-    <ul class="page-breadcrumb">        
-        <li>
-            placeholder!
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-5 col-sm-5">
+            <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
+        </div>
+        <div class="col-md-2 col-sm-2">
+            <button class="btn btn-md btn-primary">{{vm.vari[0].COPY_OPERATION}}</button>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <button class="btn" title="Beginning" ><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back"  ><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward"  ><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  ><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New"   ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete"   ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save"   ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel"  ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
+                </div>    
+                <div class="col-md-5">
+                    <input type="text"  class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="col-md-3">
+                <label>{{ vm.vari[0].DESCRIPTION}}</label>
+            </div>    
+            <div class="col-md-5">
+                <input type="text"  class="form-control">
+            </div >
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+                aria-controls="" role="tab">
+                    {{vm.vari[0].QUERY}}
+                </a>
+        </li>
+        <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+                aria-controls="" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+        </li>
+        <li id="opeartionCode" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+                aria-controls="" role="tab">
+                    {{vm.vari[0].OPERATION_CODE}}
+                </a>
+        </li>
+        <li id="dataCapture" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+                aria-controls="" role="tab">
+                    {{vm.vari[0].DATA_CAPTURE}}
+                </a>
+        </li>
+        <li id="ncCauseCorrectiveAction" role="presentation" ui-sref-active="active" style="max-width:19em">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+                aria-controls="" role="tab">
+                    {{vm.vari[0].SKILL_LEVEL_RELATION}}
+                </a>
+        </li>
+        <li id="ncDisposition" role="presentation" ui-sref-active="active"  style="max-width:19em">
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+                aria-controls="" role="tab">
+                    {{vm.vari[0].DEFECT_CODE_RELATION}}
+                </a>
         </li>
     </ul>
+    <ui-view></ui-view>
 </div>
-    <h3 class="page-title"><i class="fa fa-bullhorn"></i>placeholder: operation Code</h3>
