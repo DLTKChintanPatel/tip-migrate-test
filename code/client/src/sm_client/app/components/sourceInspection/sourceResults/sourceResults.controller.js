@@ -6,6 +6,7 @@ import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridCloseEditCell, gridSaveEditData, gridGetSelectedRowsDataAll, gridSelectRows, gridFilter, gridSelectRowsByIndexes, gridClearFilter, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
@@ -96,6 +97,14 @@ class SourceResultsController extends SourceInspectionController {
                 self.vari = self.dataService.returnLanguage();
                 self.sourceResultsGridConfig = self.listGridConfig(self.vari);
             });
+        }
+
+        this.remElement = {
+            "id": "taremark",
+            "isReadOnly": this.currentRowIsReadOnly,
+            "dataSource": this,
+            "bindValue": "resultRemarks",
+            "ngChangeEvent": "resultsRemarksChanged"
         }
 
         this.gridLayout = null;
@@ -2512,7 +2521,11 @@ class SourceResultsController extends SourceInspectionController {
         return this.sourceResultsService.getSiIdentificationData(rowData, lockRecord); 
     }
 
-
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
 }
 
 export default SourceResultsController;
