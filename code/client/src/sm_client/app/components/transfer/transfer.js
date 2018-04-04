@@ -8,10 +8,9 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import TransferService from './transfer.svc';
 import domain from './transfer.domain';
-import 'angularjs-dropdown-multiselect';
 
 let transferModule = angular.module('transfer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap', 'angularjs-dropdown-multiselect'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

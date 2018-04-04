@@ -20,6 +20,7 @@ import './woList/chartWizard/chartWizard'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
+import 'angularjs-dropdown-multiselect';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -40,7 +41,8 @@ export default angular.module('app.components', [
     'dataManager',
     'chartWizard',
     'app.shopfloorexecution',
-     error.name
+     error.name,
+     'angularjs-dropdown-multiselect'
     ])
     .filter('startFrom', function () {
         return function (input, start) {
