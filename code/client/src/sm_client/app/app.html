@@ -111,14 +111,17 @@
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
                                             </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}"><!-- need to change code status-->
+                                                    <a ng-click="vm.setURL('app.codemaintenance.operationcode')" href="#">Operation Code</a>
+                                            </li>
                                             <li>
                                                 <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
                                             </li>
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
-                                            </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                            </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType467}">
+                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
                                                 <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Survey Approval Class</a>
