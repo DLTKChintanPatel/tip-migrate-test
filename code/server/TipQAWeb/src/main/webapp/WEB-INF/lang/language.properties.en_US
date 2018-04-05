@@ -2016,3 +2016,8 @@ HOLD_REASON = Reason for Hold
 HELD_BY = Held By
 DATE_HELD = Date Held
 RELEASED_BY = Released By
+
+#Test Inspection
+SFE_TEST_INSPECTION = Test / Inspection
+T_I_LISTING = Test / Inspection Listing
+CREATE_TEST_INSPECTION = Create Test / Inspection
