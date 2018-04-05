@@ -34,6 +34,32 @@ public class GLocationCodes  implements java.io.Serializable {
      private String alternateLocationContact;
      private String useLocToBinLocRel;
 
+    public GLocationCodes(long GLocationCodesPk, String locateCode, String RStatus, String locateCodeDesc, String businessUnit, String appliesToAm, String appliesToCa, String appliesToCh, String appliesToGt, String appliesToIp, String appliesToNc, String appliesToRi, String appliesToTm, String appliesToDm, String appliesToSn, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String primaryLocationContact, String secondaryLocationContact, String alternateLocationContact, String useLocToBinLocRel) {
+        this.GLocationCodesPk = GLocationCodesPk;
+        this.locateCode = locateCode;
+        this.RStatus = RStatus;
+        this.locateCodeDesc = locateCodeDesc;
+        this.businessUnit = businessUnit;
+        this.appliesToAm = appliesToAm;
+        this.appliesToCa = appliesToCa;
+        this.appliesToCh = appliesToCh;
+        this.appliesToGt = appliesToGt;
+        this.appliesToIp = appliesToIp;
+        this.appliesToNc = appliesToNc;
+        this.appliesToRi = appliesToRi;
+        this.appliesToTm = appliesToTm;
+        this.appliesToDm = appliesToDm;
+        this.appliesToSn = appliesToSn;
+        this.fromHost = fromHost;
+        this.hostMrpType = hostMrpType;
+        this.hostOrganization = hostOrganization;
+        this.hostLastImportDate = hostLastImportDate;
+        this.primaryLocationContact = primaryLocationContact;
+        this.secondaryLocationContact = secondaryLocationContact;
+        this.alternateLocationContact = alternateLocationContact;
+        this.useLocToBinLocRel = useLocToBinLocRel;
+    }
+
     public GLocationCodes() {
     }
 
