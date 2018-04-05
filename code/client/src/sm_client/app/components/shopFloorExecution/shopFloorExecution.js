@@ -18,6 +18,7 @@ import WorkOrderFindForm from '../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterControlForm';
+import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 
 import 'angular-ui-sortable';
 
@@ -32,7 +33,8 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     'workorderfindform',
     'partnumberfindform',
     'operationfindform',
-    itemMasterControlForm.name
+    itemMasterControlForm.name,
+    sfeNonconformance.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -2090,9 +2090,9 @@ class ShopFloorExecutionController extends ComponentController {
             this.changeSelectedOpRow(rowData);
         }
     }
-    
-    
-    // Legend Modal 
+
+
+    // Legend Modal
     openLegendModal(){
         angular.element("#legendModal").modal("show")
     }

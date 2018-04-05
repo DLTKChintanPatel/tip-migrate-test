@@ -2,7 +2,7 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import nonconformanceComponent from './nonconformance.component';
+// import nonconformanceComponent from './nonconformance.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -20,6 +20,20 @@ import ncTypeList from './ncTypeList/ncTypeList';
 import nonconformanceDomain from './nonconformance.domain';
 import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
+//
+import template from './nonconformance.html!text';
+import controller from './nonconformanceState.controller';
+
+let nonconformanceComponent = function(){
+    return {
+        template,
+        controller,
+        restrict: 'E',
+        controllerAs: 'vm',
+        scope: {},
+        bindToController: true
+    };
+};
 
 let nonconformance = angular.module('app.nonconformance', [
     'ui.router',

@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
-    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain) {
         super('ncList', dataService, nonconformancedomain,ncListService, $state, $stateParams, $q, $scope, $timeout, $location);
 
         this.location = $location;
@@ -18,14 +18,36 @@ class NcListController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
-        // if(this.internalUserOrAdmin){
-        //     this.qyeryButton = true;
-        // }else{
-        //     this.qyeryButton = false;
-        // }
-        this.firstLoad = true;
-        
 
+        // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
+        //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder
+        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name)) {
+            this.domain.setNcList({});
+            this.domain.query = '';
+
+            if ($state.current.name.includes('shopfloorexecution') && shopfloorexecutiondomain && shopfloorexecutiondomain.selectedWorkOrderData) {
+                this.sfeWorkOrder = shopfloorexecutiondomain.selectedWorkOrderData.workOrder;
+                let params = {};
+                let tempCondition = {};
+                let crit = [tempCondition];
+
+                params.queryType = "NC";
+                tempCondition.columnValue = 121;
+                tempCondition.operationValue = "1";
+                tempCondition.criteriaValue = [this.sfeWorkOrder];
+                let q = {
+                    "conditions": crit
+                }
+                params.conditions = JSON.stringify(q);
+                params.ignoreSupplierRestriction = true;
+
+                this.domain.query = params;
+            } else {
+                this.sfeWorkOrder = '';
+            }
+        }
+
+        this.firstLoad = true;
 
         this.qyeryButton = false;
         let self = this;
@@ -34,7 +56,7 @@ class NcListController extends NonconformanceController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.ncListGridConfig = self.listGetGridConfig(self);                
+                self.ncListGridConfig = self.listGetGridConfig(self);
             });
         }
         $scope.$on('tip:logout', (event) => {
@@ -52,10 +74,10 @@ class NcListController extends NonconformanceController {
         });
 
         this.queryArg = {
-            queryType: 'NC', 
-            accessName: '', 
-            useDefault: false, 
-            loadFunction: this.loadNcListGrid, 
+            queryType: 'NC',
+            accessName: '',
+            useDefault: false,
+            loadFunction: this.loadNcListGrid,
             autoLoad: this.domain.getNcList().length > 0? false: true,
             ctx: this
         };
@@ -96,6 +118,13 @@ class NcListController extends NonconformanceController {
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
          });
+    }
+
+    getCurrentModule(current) {
+        // looking for root routing (nonconformance vs shopfloorexecution )
+        //  ie. app.nonconformance.nclist to app.shopfloorexecution.sfenonconformance.sfenclist
+        let s1 = current.split('.');
+        return s1[1];
     }
 
     listGetGridConfig(self) {
@@ -141,7 +170,7 @@ class NcListController extends NonconformanceController {
             } else if ( lastSelectedRow ){
                 this.changeSelectedRow();
                 super.setHeaderInfo(lastSelectedRow, self.parentScope);
-            } 
+            }
 
             self.mapSource.filter(filter ? filter: null);
             self.mapSource.sort(sortOptions ? sortOptions:null);
@@ -163,7 +192,7 @@ class NcListController extends NonconformanceController {
                         self_.firstLoad = false;
                     }
                     });
-            } 
+            }
                 }
             }
         gridConfig['onSelectionChanged'] = (e) => {
@@ -202,9 +231,9 @@ class NcListController extends NonconformanceController {
                     }});
 
 
-                
+
                 }
-            
+
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -288,13 +317,14 @@ class NcListController extends NonconformanceController {
                     self.mapSource = new DevExpress.data.DataSource({
                         store: self.ncListGridData,
                         paginate: false
-                    }); 
+                    });
                     self.domain.pwAdmin = data.data.ncPwadmin;
                     self.ncPwAdmin = data.data.ncPwadmin;
                     self.domain.setNcList(data.data.ncList);
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;
                 }
+                self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                 $log.info('RESULTS: ', data);
             });
     }
@@ -326,7 +356,7 @@ class NcListController extends NonconformanceController {
     //     $log.info('Submit NC type');
     //     let dataGrid = getGridInstance(this.ncTypeListGridContainer);
     //     let selectedRows = dataGrid.getSelectedRowsData(0);
-        
+
     //     if(selectedRows.length > 0){
     //         if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
     //             super.unlockNc(this.domain.getNcData().ncRecord.ncsn);

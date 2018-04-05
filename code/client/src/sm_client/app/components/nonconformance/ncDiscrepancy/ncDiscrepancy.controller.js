@@ -119,7 +119,8 @@ class ncDiscrepancyController extends NonconformanceController {
     clickOkWarnModal(){
         angular.element('#warningMess').modal('hide');
         if(this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST){
-            this.$state.go('app.nonconformance.ncidentification');
+            // this.$state.go('app.nonconformance.ncidentification');
+            super.navigateToPage('ncidentification');
         }
     }
 
@@ -802,7 +803,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 recordIsViewOnly: this.isNcViewOnly,
                 lineNumber: 1
             }
-            this.$state.go('app.nonconformance.nctaskplan', params);
+            // this.$state.go('app.nonconformance.nctaskplan', params);
+            super.navigateToPage('nctaskplan', params);
         })
     }
 
@@ -1203,7 +1205,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                     // this.eraseRedBorders();
                                     this.domain.setHighestLetter(this.scope.letterHighest);
                                     if(this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD'){
-                                        this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
+                                        // this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
+                                        super.navigateToPage('ncdiscrepancy', {}, true);
                                     }
                                     else{
                                         this.changeState();
@@ -1220,16 +1223,20 @@ class ncDiscrepancyController extends NonconformanceController {
 
     changeState(){
         if(this.ncRecord.ncStatus == 'WCA'){
-            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            super.navigateToPage('nccausecorrectiveaction');
         }
         else if(this.ncRecord.ncStatus == 'WD'){
-            this.$state.go('app.nonconformance.ncdisposition');
+            // this.$state.go('app.nonconformance.ncdisposition');
+            super.navigateToPage('ncdisposition');
         }
         else if(this.ncRecord.ncStatus == 'WA'){
-            this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
+            // this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
+            super.navigateToPage('ncdiscrepancy', {}, true);
         }
         else if(this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'){
-            this.$state.go('app.nonconformance.ncclosure');
+            // this.$state.go('app.nonconformance.ncclosure');
+            super.navigateToPage('ncclosure');
         }
     }
 
