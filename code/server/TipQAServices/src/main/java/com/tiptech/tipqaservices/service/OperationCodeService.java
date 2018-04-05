@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
@@ -29,5 +31,12 @@ public class OperationCodeService {
             throw new IllegalArgumentException(objToString(operation, GOperation.class));
         }
         return new OperationCodeResponseDTO(operation);
+    }
+    
+    public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request){
+        OperationCodeQueryResponseDTO response = null;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
+        return response;
     }
 }
