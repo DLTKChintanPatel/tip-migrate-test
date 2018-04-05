@@ -7,9 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import memoTextFindFormComponent from './memoTextFindForm.component';
+import ZoomMemoForm from '../zoomMemoForm/zoomMemoForm';
 
 let memoTextFindFormModule = angular.module('memotextfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'zoommemoform'
 ])
 .directive('tipmemotextfindform', memoTextFindFormComponent);
 

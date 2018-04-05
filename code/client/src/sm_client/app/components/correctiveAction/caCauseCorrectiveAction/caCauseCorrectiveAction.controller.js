@@ -1299,6 +1299,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openZoomMemoForm(element) {
+        $log.info('this.openZoomMemoForm');
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);

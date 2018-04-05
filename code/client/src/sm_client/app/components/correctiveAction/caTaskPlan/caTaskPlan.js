@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caTaskPlanComponent from './caTaskPlan.component';
 import caTaskPlanService from './caTaskPlan.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let caTaskPlan = angular.module('caTaskPlan', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

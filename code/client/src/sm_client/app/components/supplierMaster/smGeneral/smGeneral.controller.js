@@ -470,14 +470,14 @@ class SmGeneralController extends SupplierMasterController {
                }
             
                 if (this.smRecord.isSmCreating == 'T'){
-                smRecordParms.vstatus = 'U';
-                smRecordParms.rstatus = this.smRecord.rstatus;
-                smRecordParms.businessUnit = this.smRecord.businessUnit;
-                smRecordParms.attachmentGrp = this.smRecord.attachmentGrp;
-                smRecordParms.supplierStatus = this.smRecord.supplierStatus;   
-                smRecordParms.fromHost = this.smRecord.fromHost;
-                this.domain.setCurrentSiteCode(''); 
-               }                  
+                    smRecordParms.vstatus = 'U';
+                    smRecordParms.rstatus = 'A';
+                    smRecordParms.businessUnit = this.userData.businessUnit;
+                    smRecordParms.attachmentGrp = this.smRecord.attachmentGrp;
+                    smRecordParms.supplierStatus = this.smRecord.supplierStatus;   
+                    smRecordParms.fromHost = this.smRecord.fromHost;
+                    this.domain.setCurrentSiteCode(''); 
+                }                  
             this.smGeneralService.saveSmGeneral(smRecordParms)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -886,9 +886,7 @@ getSupplierSubtiers(){
         //this.smrecord.pymntYrToDateAmt = ;
     
 
-    }
-
-   
+    }  
 
     loadGVendor(){
         let gVendorRequestDto = {

@@ -52,7 +52,15 @@
                             <tipgrid gridcontainer="vm.memoTextListGridContainer" gridconfig="vm.memoTextListGridConfig" results="vm.memoTextListGridData"></tipgrid>
                         </div>
                         <div class="col-sm-12">
-                            <textarea ng-model="vm.memoTextTextArea" style="width:100%" ></textarea>
+                            <div>
+                                <div>
+                                <span>
+                                <label class="wrap-lablel" style="width:50px">{{vm.vari[0].CONTENT}}</label>
+                                <label ng-click="vm.openZoomMemoForm(vm.memoElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                </span>
+                                <textarea ng-model="vm.memoTextTextArea" style="width:100%" ></textarea>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -60,4 +68,3 @@
         </div>
     </div>
 </div>
-

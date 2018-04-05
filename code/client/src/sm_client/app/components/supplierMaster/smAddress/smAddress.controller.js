@@ -26,7 +26,15 @@ class SmAddressController extends SupplierMasterController {
         this.loadUILayout();
         this.activate();
         this.initUISortingOptions();
-        this.loadSMAddressData();
+        this.uilayoutPromise.then( res => {
+            this.loadSMAddressData();
+            if (this.domain.currentSupplier && this.domain.currentSupplier.siteCode){
+                this.getSiteDetails();
+            } else {
+                this.clearFields();
+            }
+        });
+        
 
         this.updateReports = false;
         this.originalReportsValue = false;
@@ -68,18 +76,8 @@ class SmAddressController extends SupplierMasterController {
                 }
             }
         });  
-  
-   
-        
-        let userData = this.dataService.getUser().getUserData();
 
-        if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
-            this.getSiteDetails();
-        } else {
-            this.smRecord.isSmUpdating = "F";
-            this.smRecord.isSmCreating = "T";
-            this.emptySiteInfo();
-        }
+        
     }
     
      activate() {
@@ -130,7 +128,7 @@ class SmAddressController extends SupplierMasterController {
                 elementType: "input",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: (this.domain.currentSupplier.siteCode ? true : false),
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
@@ -486,6 +484,10 @@ class SmAddressController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
+                        if ( this.smRecord.isSmCreating === "T" ) {
+                            this.domain.currentSupplier.siteCode = this.smRecord.siteCode;
+                            this.domain.setCurrentSiteCode(this.smRecord.siteCode);
+                        }
                         this.formatDate();
                         this.eraseRedBorders();
                         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
@@ -511,6 +513,9 @@ class SmAddressController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
+        if( !this.smRecord.siteCode ) {
+            isValid = false;
+        }
         if(this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.entidLdDoDaac){
             isValid = isValid ? false : isValid;
         }
@@ -529,6 +534,12 @@ class SmAddressController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
+        $log.info("drawRedBorders");
+        if ( !this.smRecord.siteCode ) {
+            this.lookUpUIElementById["siteCode"].drawRedBorder = true;
+        } else {
+            this.lookUpUIElementById["siteCode"].drawRedBorder = false;
+        }
         if(this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
             this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = true;
         }else{
@@ -548,6 +559,7 @@ class SmAddressController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     eraseRedBorders() {
+        this.lookUpUIElementById["siteCode"].drawRedBorder = false;
         this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = false;
         this.lookUpUIElementById["entidDCageCode"].drawRedBorder = false;
         this.lookUpUIElementById["entidUnDuns"].drawRedBorder = false;
@@ -572,7 +584,7 @@ class SmAddressController extends SupplierMasterController {
             screenName : 'smAddress',
             businessUnit: this.userData.businessUnit
         }
-        super.loadUILayout(params).then(result =>{
+        this.uilayoutPromise = super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
@@ -704,13 +716,14 @@ class SmAddressController extends SupplierMasterController {
 
         // SrSetup for default contact info
         let params = {
-            srCategory: this.domain.smRecords.smResults.srCategory
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "supplierCategory": this.domain.currentSupplier.srCategory
             };
-        this.dataService.getSrSetup(params)
-                .then(data => {
-                    this.smRecord.defaultInternalContact1 = data.srSetup.defaultInternalContact1; 
-                    this.smRecord.defaultInternalContact2 = data.srSetup.defaultInternalContact2;    
-                });      
+        this.dataService.getSrSetup(params).then(data => {
+            $log.info("getSrSetup result", data);
+            this.smRecord.defaultInternalContact1 = data.data.supplierCategory.defaultInternalContact1; 
+            this.smRecord.defaultInternalContact2 = data.data.supplierCategory.defaultInternalContact2;    
+        });      
     }
 
     applyMenuItemAccess() {
@@ -732,8 +745,7 @@ class SmAddressController extends SupplierMasterController {
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        this.lookUpUIElementById["siteCode"].isReadOnly = false;
-        
+        this.lookUpUIElementById["siteCode"].isReadOnly = false;        
     }  
  
     getSiteDetails(){

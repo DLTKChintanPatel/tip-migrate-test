@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll} from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
     constructor(ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter) {
@@ -37,6 +38,22 @@ class NcTaskPlanController extends NonconformanceController {
                 self.vari = self.dataService.returnLanguage();
                 self.activate(self);;
             });
+        }
+
+        this.taskElement = {
+            "id": "taTask",
+            "isReadOnly": false,
+            "dataSource": this,
+            "bindValue": "taskPlanText",
+            "ngChangeEvent": "updateTaskPlanText"
+        }
+
+        this.resultElement = {
+            "id": "taResult",
+            "isReadOnly": false,
+            "dataSource": this,
+            "bindValue": "resultsText",
+            "ngChangeEvent": "updateResultText"
         }
 
         $scope.$on('tip:logout', (event) => {
@@ -1206,6 +1223,12 @@ class NcTaskPlanController extends NonconformanceController {
                 break;
         }
         return doLogout;
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 }
 
