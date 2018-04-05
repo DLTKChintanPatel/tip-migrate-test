@@ -1270,6 +1270,38 @@ The installer found Java at = ${javaw_executable}</text>
                         </compareValues>
                     </ruleList>
                 </copyFile>
+				<copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>wildfly</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>weblogic</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </copyFile>
+				<copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
                 <deleteFile>
                     <path>${installDir}</path>
                 </deleteFile>
