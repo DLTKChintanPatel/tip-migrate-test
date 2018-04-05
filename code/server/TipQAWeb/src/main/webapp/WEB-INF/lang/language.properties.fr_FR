@@ -1995,3 +1995,5 @@ HOLD_REASON = \FR Reason for Hold
 HELD_BY = \FR Held By
 DATE_HELD = \FR Date Held
 RELEASED_BY = \FR Released By
+
+FIELD_CHOOSER = \FR Field Chooser
