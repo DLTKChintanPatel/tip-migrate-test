@@ -3,7 +3,7 @@ import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import QueryBuilderController from '../../common/queryBuilder/queryBuilder.controller'  
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
     constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -19,6 +19,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
         this.firstLoad = true;
+        this.pivotGridConfig =  null;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         
@@ -159,7 +160,11 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('onInitNewRow', e);            
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);        
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);   
+            //Add pivot grid button
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.smListGridData);
+        }     
         return gridConfig;   
     }
 
@@ -314,6 +319,7 @@ class SupplierQueryController extends SupplierMasterController {
                         this.$state.go('error', { data: data.message });                    
                     }
                     this.smListGridData = data.supplierListResponseDTO;
+                    this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
                     // this.domain.currentRecordIndex = 0;
                     if(this.smListGridData){
                         for(var i=0; i < this.smListGridData.length; i++){
@@ -387,6 +393,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }
                 //this.loadUILayout();    
                 this.domain.setSupplierList(this.smListGridData);
+                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
                 if (this.smListGridData.length){
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
                     this.domain.setSupplierSelected(true);
