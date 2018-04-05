@@ -551,12 +551,29 @@ APPLIES_TO_COMMODITY = Applies To Commodity
 APPLIES_TO_PART = Applies To Part
 APPLIES_TO_SUPPLIER = Applies To Supplier
 REACTIVATE_CONFIRM = This code is currently inactive. Would you like to reactivate?
+CONTRACT_TYPE = Contract Type
+INSPECTION_STAMP = Inspection Stamp
+COUNTRY_CODE = Country Code
+SUPERVISOR = Supervisor
+SECURITY_GROUP = Security Group
+PRIMARY_CONTACT = Primary Contract
+SECONDARY_CONTACT = Secondary Contact
+ALTERNATE_CONTACT = Alternate Contact
+FIND_PRODUCT_GROUP = Find Product Group
+FIND_PRODUCT_SUB_GROUP = Find Product Sub Group
+PRODUCT_SUB_GROUP = Product Sub Group
+FIND_ROUTE_CODE = Find Route Code
+ALTERNATE = Alternate
+ORIGINAL_ROUTE_CODE = Original Route Code
+ROUTING_RELEASED = Routing Released
+FIND_WORK_CENTER = Find Work Center
 FIND_SERIAL_NUMBER_ASSIGN = Find Serial Number Assign
 INTERNAL_SERIAL_NUMBER = Internal Serial Number
 DATE_OF_OPERATION  = Date of Operation
 ASSET_NUMBER = Asset Number
 FIND_NONCONFORMANCE = Find Nonconformance
 FIND_RECEIVER = Find Receiver
+FIND_LOGIN_ID = Find Login ID
 
 
 #SRCAT General screen
@@ -1996,3 +2013,4 @@ HELD_BY = Held By
 DATE_HELD = Date Held
 RELEASED_BY = Released By
 CONTENT = Content
+FIELD_CHOOSER = Field Chooser
