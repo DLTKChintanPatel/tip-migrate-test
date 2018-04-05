@@ -15,6 +15,7 @@
         </tipgrid>
     </div>
 </div>
+
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
 <div id="shopFloorUiTop">
 <div class="header-contents row white-bk" style="margin: 0px;">
@@ -179,6 +180,12 @@
             <a id="sfeTestInspection" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspection"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
+                </a>
+        </li>
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em">
+            <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].NONCONFORMANCE}}
                 </a>
         </li>
     </ul>
@@ -601,20 +608,20 @@
                     </div>
                     <div class="col-sm-8">
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md  btn-primary " ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_OFF_TRANSACTION}}</span>                                                               
-                        </div>  
+                            <button class="btn btn-md  btn-primary " ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_OFF_TRANSACTION}}</span>
+                        </div>
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md  btn-default " ng-attr-title="{{vm.vari[0].CLOCK_ON}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_ON_TRANSACTION}}</span>                                
-                        </div> 
+                            <button class="btn btn-md  btn-default " ng-attr-title="{{vm.vari[0].CLOCK_ON}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_ON_TRANSACTION}}</span>
+                        </div>
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md btn-default " > <span class="fa fa-refresh"></button> <span> {{vm.vari[0].REFRESH_SCREEN}}</span>                                
+                            <button class="btn btn-md btn-default " > <span class="fa fa-refresh"></button> <span> {{vm.vari[0].REFRESH_SCREEN}}</span>
                         </div>
                         <div class="margin-btn-rows" style="display: block;">
                             <button class="btn btn-md btn-default "> <span class="fa fa-eraser"></button> <span> {{vm.vari[0].CLEAR_SCREEN}}</span>
-                        </div>        
+                        </div>
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md btn-default"> <span class="glyphicon glyphicon-fullscreen"></span></button>  <span> {{vm.vari[0].EXPAND_TABBED_FORM_INTO_POP_UP_WINDOW}}</span>                                                       
-                        </div>            
+                            <button class="btn btn-md btn-default"> <span class="glyphicon glyphicon-fullscreen"></span></button>  <span> {{vm.vari[0].EXPAND_TABBED_FORM_INTO_POP_UP_WINDOW}}</span>
+                        </div>
                     </div>
                 </div>
             </div>

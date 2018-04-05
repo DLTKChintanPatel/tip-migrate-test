@@ -714,16 +714,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
         changeState(){
             if (this.ncRecord.ncStatus == 'WPD') {
-                this.$state.go('app.nonconformance.ncdiscrepancy');
+                // this.$state.go('app.nonconformance.ncdiscrepancy');
+                super.navigateToPage('ncdiscrepancy');
             }
             else if (this.ncRecord.ncStatus == 'WD') {
-                this.$state.go('app.nonconformance.ncdisposition');
+                // this.$state.go('app.nonconformance.ncdisposition');
+                super.navigateToPage('ncdisposition');
             }
             else if (this.ncRecord.ncStatus == 'WA') {
-                this.$state.go('app.nonconformance.ncapprovals');
+                // this.$state.go('app.nonconformance.ncapprovals');
+                super.navigateToPage('ncapprovals');
             }
             else if (this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS') {
-                this.$state.go('app.nonconformance.ncclosure');
+                // this.$state.go('app.nonconformance.ncclosure');
+                super.navigateToPage('ncclosure');
             }
         }
 
@@ -857,7 +861,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name
             }
-            this.$state.go('app.nonconformance.nctaskplan', params);
+            // this.$state.go('app.nonconformance.nctaskplan', params);
+            super.navigateToPage('nctaskplan', params);
         }
 
         getDefaultContacts() {
@@ -1049,7 +1054,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         this.ncRecord = data.ncRecord;
                         this.ncIdentificationData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncRecord, this.parentScope);
-                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        super.navigateToPage('ncapprovals', {}, true);
                     }
             });
         }

@@ -388,13 +388,16 @@ class NcApprovalsController extends NonconformanceController {
 
     changeState(){
         if(this.ncRecord.ncStatus == 'WA'){
-            this.$state.go('app.nonconformance.ncapprovals');
+            super.navigateToPage('ncapprovals');
+            // this.$state.go('app.nonconformance.ncapprovals');
         }
         else if(this.ncRecord.ncStatus == 'WCL'){
-            this.$state.go('app.nonconformance.ncclosure');
+            super.navigateToPage('ncclosure');
+            // this.$state.go('app.nonconformance.ncclosure');
         }
         else if(this.ncRecord.ncStatus == 'WCA'){
-            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            super.navigateToPage('nccausecorrectiveaction');
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
     }
 
@@ -423,7 +426,8 @@ class NcApprovalsController extends NonconformanceController {
                     angular.element('#findAssigneeModel').modal('hide');
                     this.ncIdentificationData.ncRecord = data.ncRecord;
                     super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
-                    this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    super.navigateToPage('ncapprovals', {}, true);
+                    // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                 }
         });
 
@@ -532,7 +536,8 @@ class NcApprovalsController extends NonconformanceController {
                     }else{
                         this.ncIdentificationData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
-                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        super.navigateToPage('ncapprovals', {}, true);
+                        // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                         angular.element('#findAssigneeModel').modal('hide');
                     }
                 });
@@ -593,7 +598,8 @@ class NcApprovalsController extends NonconformanceController {
                         this.apprModelClear();
                         this.ncIdentificationData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
-                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        super.navigateToPage('ncapprovals', {}, true);
+                        // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     }
                 });
         }
