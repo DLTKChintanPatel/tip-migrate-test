@@ -316,6 +316,7 @@ class SfeListController extends ShopFloorExecutionController {
     executeQuery(params) {
         this.domain.current.lastQuery = params;
         this.domain.current.recordIndex = 0;
+        this.domain.current.gridData = [];
         let queryType = this.domain.getQueryType();
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);

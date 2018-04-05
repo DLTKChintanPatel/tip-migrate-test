@@ -99,14 +99,6 @@ class SourceResultsController extends SourceInspectionController {
             });
         }
 
-        this.remElement = {
-            "id": "taremark",
-            "isReadOnly": this.currentRowIsReadOnly,
-            "dataSource": this,
-            "bindValue": "resultRemarks",
-            "ngChangeEvent": "resultsRemarksChanged"
-        }
-
         this.gridLayout = null;
         this.siCriteriaDTO = null;
         this.entryStateParameters = null;
@@ -209,6 +201,23 @@ class SourceResultsController extends SourceInspectionController {
             this.loadSICriteriaGrid(); 
             this.activate();
         }
+
+        this.remElement = {
+            "id": "taremark",
+            "isReadOnly": this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
+            "dataSource": this,
+            "bindValue": "resultRemarks",
+            "ngChangeEvent": "resultsRemarksChanged"
+        }
+    
+        this.instElement = {
+            "id": "tainstruct",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "instructions",
+            "ngChangeEvent": "resultsRemarksChanged"
+        }
+
     }
 
     cleanup(eventType) {
