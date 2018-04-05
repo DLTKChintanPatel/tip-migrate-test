@@ -40,7 +40,7 @@
                                 <label for="serialAssign">{{vm.lang.PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" />
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.partNumber" /><span ng-click="vm.partNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                             </div>
                         </div> 
                         <div class="row">
@@ -48,7 +48,7 @@
                                 <label for="serialAssign">{{vm.lang.WORK_ORDER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrder" />
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" /><span ng-click="vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                             </div>
                         </div>
                         <div class="row">
@@ -110,4 +110,8 @@
         </div>
     </div>
     
-    
+<!-- part number Find Form -->
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+
+<!-- work order Find Form -->
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
