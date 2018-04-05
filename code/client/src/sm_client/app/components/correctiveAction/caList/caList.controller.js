@@ -2,7 +2,8 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, activatePivotGrid, updatePivotGridConfig} from '../../grid/grid.controller';
+import PivotGridController from '../../pivotGrid/pivotGrid.controller';
 
 class CaListController extends CorrectiveActionController {
     constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -12,6 +13,7 @@ class CaListController extends CorrectiveActionController {
         this.fromState = $stateParams.fromState;
         this.domain.clear();
         this.caListService = caListService;
+        this.pivotGridConfig =  null;
         this.caListGridContainer = 'caListGridContainer';
         // this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListgridCanEdit = false;
@@ -73,6 +75,7 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig(false);
         if(this.domain.getCaGridList().length > 0){
             this.caListGridData = this.domain.getCaGridList();
+            this.pivotGridConfig = updatePivotGridConfig(this.caListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 store: this.caListGridData,
                 paginate: false
@@ -214,6 +217,7 @@ class CaListController extends CorrectiveActionController {
         }        
         gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+            //Add refresh button
             let mr = {
                 location: "after",
                 widget: "dxButton",
@@ -225,7 +229,9 @@ class CaListController extends CorrectiveActionController {
                     }
                 }
             };
-            e.toolbarOptions.items.push(mr);            
+            e.toolbarOptions.items.push(mr);  
+            //Add pivot grid button
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.caListGridData);
         }
         return gridConfig;   
     }
@@ -286,6 +292,7 @@ class CaListController extends CorrectiveActionController {
                 }else{
                     $log.info("loadCAList.messageType: " + data.data.messageType);
                     this.caListGridData = data.data.caresponseDTO;
+                    this.pivotGridConfig = updatePivotGridConfig(this.caListGridData);
                     this.domain.setSelectedListRow(null);
                     this.domain.setCaGridList(data.data.caresponseDTO);
                     this.caPwadmin = data.data.caPwadmin;
