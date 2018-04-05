@@ -12,7 +12,7 @@ call mvn antrun:run
 cd ..
 
 copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWebSQM.war
-copy /B ..\product\TipQAWebSQM.war ..\sqm_installer\sqm_installation_root
+copy /B ..\product\TipQAWebSQM.war ..\sqm_installer\sqm_installation_root\TipQAWebSQM.war
 cd ..
 cd sqm_installer
 call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/

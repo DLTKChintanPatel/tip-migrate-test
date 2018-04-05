@@ -985,8 +985,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
                 <compareValues>
                     <logic>equals</logic>
-                    <negate>1</negate>
-                    <value1>tomcat</value1>
+                    <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <compareTextLength>
