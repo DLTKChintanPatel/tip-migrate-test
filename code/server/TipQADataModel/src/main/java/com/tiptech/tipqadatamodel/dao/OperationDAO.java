@@ -1,11 +1,17 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
@@ -119,6 +125,44 @@ public class OperationDAO extends BaseDAO {
         return response;
     
     }
-    
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, List<String>businessUnitList){
+        
+        OperationSkillRelationListResponseDTO  response = new OperationSkillRelationListResponseDTO();
+        List<OperationSkillRelationDTO> gOpRelList = new ArrayList();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT G_OPERATION_TO_SKILL.OPERATION_CODE OPERATION_CODE,\n"
+                       + "G_OPERATION_TO_SKILL.SKILL_LEVEL SKILL_LEVEL,\n"
+                       + "G_OPERATION_TO_SKILL.BUSINESS_UNIT BUSINESS_UNIT,\n"
+                       + "G_OPERATION_TO_SKILL.G_OPERATION_TO_SKILL_PK G_OPERATION_TO_SKILL_PK,\n"
+                       + "G_OPERATION.OPERATION_DESC OPERATION_DESC\n");
+        sb.append(" FROM G_OPERATION_TO_SKILL\n");
+        sb.append("LEFT JOIN G_OPERATION\n");
+        sb.append("ON G_OPERATION_TO_SKILL.OPERATION_CODE = G_OPERATION.OPERATION_CODE \n");
+        sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
+        sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT in :businessUnitList \n");
+                
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("businessUnitList", businessUnitList);
+        
+        List<Object[]> results = query.list();        
+        for(Object[] result : results){            
+            OperationSkillRelationDTO temp = new OperationSkillRelationDTO();
+            GOperationToSkill skill = new GOperationToSkill();
+            skill.setOperationCode((String)result[0]);
+            skill.setSkillLevel((String)result[1]);
+            skill.setBusinessUnit((String)result[2]);
+            skill.setGOperationToSkillPk(((BigDecimal)result[3]).longValue());
+            
+            temp.setgOperationToSkill(skill);
+            temp.setOperationDescription((String)result[4]);
+            gOpRelList.add(temp);
+        }
+        response.setGOpSkillRelationList(gOpRelList);
+        
+        return response;    
+    }
    
 }

@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
 import java.util.List;
@@ -37,6 +39,13 @@ public class OperationCodeService {
         OperationCodeQueryResponseDTO response = null;
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
+        return response;
+    }
+    
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationListResult(OperationSkillRelationListRequestDTO request){
+        OperationSkillRelationListResponseDTO response = null;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = operationDAO.getOperationSkillRelationList(request.getOperationCode(), businessUnits);
         return response;
     }
 }
