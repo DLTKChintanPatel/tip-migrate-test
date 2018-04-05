@@ -56,6 +56,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         });
 
         this.activate();
+
+        this.disStdTextElement = {
+            "id": "tadisstdtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardTextModalValue"
+        }
     }
 
     activate() {

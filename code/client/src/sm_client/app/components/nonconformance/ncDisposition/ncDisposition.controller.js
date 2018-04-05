@@ -90,6 +90,13 @@ class ncDispositionController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             }
         }
+
+        this.ncStdDisElement = {
+            "id": "tancstddis",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardDispoModalValue"
+        }
     }
 
     loadData(self) {
@@ -195,12 +202,14 @@ class ncDispositionController extends NonconformanceController {
             this.letterList = [];
             let i=0;
             let letter;
-            let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
-            do{
-                letter = this.getLetterFromNumber(i);
-                this.letterList.push(letter);
-                i++;
-            }while(letter != highestLetter)
+            if ( this.ncData && this.ncData.nclines && this.ncData.nclines.length > 0 ) {
+                let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
+                do{
+                    letter = this.getLetterFromNumber(i);
+                    this.letterList.push(letter);
+                    i++;
+                }while(letter != highestLetter)
+            }
         }
     }
 

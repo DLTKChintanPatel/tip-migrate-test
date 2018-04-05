@@ -79,6 +79,13 @@ class ncClosureController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             }
         }
+
+        this.closureTextElement = {
+            "id": "taclosuretext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardClosureModalValue"
+        }
     }
 
     loadData(self) {

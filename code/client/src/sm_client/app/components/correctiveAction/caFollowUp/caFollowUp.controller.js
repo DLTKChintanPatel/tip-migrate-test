@@ -41,6 +41,14 @@ class CaFollowUpController extends CorrectiveActionController {
         if (this.caRecord && this.caRecord.casn > 0) {
             super.lockCa(this.caRecord.casn);
         }
+
+        this.folStdTextElement = {
+            "id": "tafolstdtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardTextModalValue"
+        }
+
         let self = this;
         $scope.$on('CA_RECORD_CHANGED', function (event, arg) {
             self.$state.go(self.stateName, {}, { reload: self.stateName });

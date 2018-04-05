@@ -93,7 +93,14 @@ class ncDiscrepancyController extends NonconformanceController {
             } else {
                 self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
                 angular.element('#warningMess').modal('show');
+            }
         }
+
+        this.ncStdDisElement = {
+            "id": "tancstddis",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardDispoModalValue"
         }
     }
 

@@ -59,6 +59,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
 
         this.activate();
+
+        this.stdTextElement = {
+            "id": "tastdtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardTextModalValue"
+        };
     }
 
     activate() {
