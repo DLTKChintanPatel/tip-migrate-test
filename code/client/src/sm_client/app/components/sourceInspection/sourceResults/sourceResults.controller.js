@@ -214,8 +214,7 @@ class SourceResultsController extends SourceInspectionController {
             "id": "tainstruct",
             "isReadOnly": true,
             "dataSource": this,
-            "bindValue": "instructions",
-            "ngChangeEvent": "resultsRemarksChanged"
+            "bindValue": "instructions"
         }
 
     }

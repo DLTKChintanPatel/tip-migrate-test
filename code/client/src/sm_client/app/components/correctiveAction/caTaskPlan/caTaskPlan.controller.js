@@ -47,7 +47,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         this.followElement = {
             "id": "taFollow",
-            "isReadOnly": this.caRecord.caStatus !== 'WFL',
+            "isReadOnly": this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments,
             "dataSource": this,
             "bindValue": "followupText",
             "ngChangeEvent": "updateFollowupText"
