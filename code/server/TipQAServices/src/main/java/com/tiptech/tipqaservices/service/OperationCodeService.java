@@ -6,6 +6,9 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
 import java.util.List;
@@ -39,4 +42,19 @@ public class OperationCodeService {
         response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
         return response;
     }
+    
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationListResult(OperationSkillAndDefectRelationRequestDTO request){
+        OperationSkillRelationListResponseDTO response = null;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = operationDAO.getOperationSkillRelationList(request.getOperationCode(), businessUnits);
+        return response;
+    }
+    
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationListResult(OperationSkillAndDefectRelationRequestDTO request){
+        OperationDefectRelationListResponseDTO response = null;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = operationDAO.getOperationDefectRelationList(request.getOperationCode(), businessUnits);
+        return response;
+    }
+    
 }

@@ -13,8 +13,10 @@ public class QueryRequestDTO {
     private String queryType;
     private String conditions;
     private String rStatus;
+    private Boolean ignoreSupplierRestriction;
     
     public QueryRequestDTO() {
+        this.ignoreSupplierRestriction = false;
     }
     
     public QueryRequestDTO(String queryType, String conditions) {
@@ -44,6 +46,14 @@ public class QueryRequestDTO {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+
+    public Boolean getIgnoreSupplierRestriction() {
+        return ignoreSupplierRestriction;
+    }
+
+    public void setIgnoreSupplierRestriction(Boolean ignoreSupplierRestriction) {
+        this.ignoreSupplierRestriction = ignoreSupplierRestriction;
     }
     
     public boolean validate() throws Exception {
