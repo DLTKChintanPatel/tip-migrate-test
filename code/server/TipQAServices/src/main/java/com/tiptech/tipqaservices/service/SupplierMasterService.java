@@ -740,9 +740,9 @@ public class SupplierMasterService {
         supplierProcessCapabilityDAO.updateGHostVendorProcess(gHostVendorProcess);
     }
 
-    public ProcessCodeListDTO getProcessCodes(BaseSupplierRequestDTO request) {
+    public ProcessCodeListDTO getProcessCodes() {
         ProcessCodeListDTO response = new ProcessCodeListDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
         response.setProcessCodesList(processCodes);
         return response;
