@@ -9,7 +9,6 @@ import * as dx from 'DevExpress';
 import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
 import capabilityCode from './capabilityCode/capabilityCode';
-import operationCode from './operationCode/operationCode';
 import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
 import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
@@ -20,7 +19,6 @@ let codemaintenance = angular.module('app.codemaintenance', [
         'ui.router',
         'ui.bootstrap',
         capabilityCode.name,
-        operationCode.name,
         qualitativeIndicator.name,
         supplierStatus.name,
         supplierType.name,

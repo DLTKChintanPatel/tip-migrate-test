@@ -1,0 +1,96 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-4 col-sm-4">
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</label>
+            <hr class="sqm-hr">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.operationCode" maxlength="15">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.operationDesc" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+            </div>
+            <div class=" equal-margin has-feedback">
+                <label>{{vm.vari[0].ROUTE_CODE }}</label>
+                <input type="text" ng-model="vm.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+            </div>
+            <div class="equal-margin">
+                <label>{{vm.vari[0].OPERATION_METHOD }}</label>
+                <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly"></select>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.reworkStep" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].REWORK_STEP}}</label>
+            </div>
+            <div>
+                <input type="checkbox" ng-model="vm.useForFAIProcessing"  ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+            </div>
+            <div class="equal-margin">
+                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL }}</label>
+                <hr class="sqm-hr">
+            </div>
+
+            <div>
+                <input type="checkbox" ng-model="vm.opControlFromHost" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].FROM_HOST}}</label>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.opControlManufacturing" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].MANUFACTURING}}</label>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.opControlInspection" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].INSPECTION}}</label>
+            </div>
+            <div>
+                <input type="checkbox" ng-model="vm.opControlOsp" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].OSP}}</label>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">  
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
+            <hr class="sqm-hr">
+            <div >
+                <input type="checkbox" ng-model="vm.appliesToIp" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].IP_MODULE}}</label>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.appliesToRouting" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].SN_MODULE}}</label>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.appliesToSpc" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].SPC_MODULE}}</label>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
+            </div>
+            <div >
+                <input type="checkbox" ng-model="vm.useAsDevhistRec" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+            </div>
+            <div class="equal-margin">
+                <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
+                <hr class="sqm-hr">
+            </div>
+            <div>
+                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <input type="checkbox" ng-model="vm.activeRecords" ng-true-value="'A'" ng-false-value="'I'" /><label>{{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="operationCodeQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+

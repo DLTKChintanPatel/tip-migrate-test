@@ -1,13 +1,12 @@
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
-import GridController from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
 
-class OperationCodeController extends CodeMaintenanceController{
-    constructor(operationCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
-        super('operationCode', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
-        super.activate();
+class OperationCodeController extends ComponentController{
+    constructor(name, dataService, operationcodedomain, operationcodeservice, $state, $stateParams, $q, $scope) {
+        super(name, dataService, $state, $q, $scope);
 
+        this.userData = this.dataService.getUser().getUserData();
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.gridCanEdit = false;
         //     this.warningMessage = "You are not authorized to access operation Codes";
@@ -17,12 +16,28 @@ class OperationCodeController extends CodeMaintenanceController{
         // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
         //     this.gridCanEdit = false;
         // }
-        let self = this;
-        if(!this.vari){
-            $scope.$on('LANGUAGE_READY', function(event, arg) {
-                self.vari = self.dataService.returnLanguage();
-            });
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+        $scope.$on('tip:logout', (event) => {
+            $log.info("OperationCodeController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
 
     }
 

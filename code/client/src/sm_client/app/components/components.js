@@ -7,6 +7,7 @@ import './auditprocess/auditprocess'
 import './auditscheduling/auditscheduling'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
+import './codeMaintenance/operationCode/operationCode'
 import './auditAdministration/auditAdministration'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
@@ -26,6 +27,7 @@ export default angular.module('app.components', [
     'app.nonconformance',
     'app.auditprocess',
     'app.auditscheduling',
+    'app.operationcode',
     'woList',
     'transfer',
     "app.suppliercategory",
