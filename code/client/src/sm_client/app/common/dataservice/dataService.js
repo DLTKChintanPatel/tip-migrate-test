@@ -2471,6 +2471,9 @@ class DataService {
         return this.doPut('sf/getSessionVars', params);
     }
 
+    getTestInspectList(qryParms) {
+        return this.doPut('testinspect/gettestinspectlist', qryParms);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

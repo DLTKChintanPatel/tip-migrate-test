@@ -5,7 +5,11 @@ class sfeTestInspectionService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    
+
+    getTestInspectionListing(parms) {
+        return this.dataService.getTestInspectList(parms).then(result => result.data);
+    }
+
     getTestInspectListColumns(isSerailized) {
         return [
             {
