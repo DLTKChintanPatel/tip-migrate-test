@@ -6,6 +6,7 @@ import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controll
 var parentScope = {};
 var moduleType = "";
 
+//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class LocationFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -33,7 +34,7 @@ class LocationFindFormController{
     }
 
     findLocationCodes(){
-        openTab(event, 'findLocationQueryResult')
+        angular.element('#findlocResult').trigger('click');
         this.locationListGridData = [];
         let params ={
             locationCode: this.findForm.locationCode,
@@ -295,8 +296,7 @@ class LocationFindFormController{
 }
 
 export function openLocationFindForm(pageScope, type){
-    
-    openTab(event, 'findLocationQuery')
+    angular.element('#findlocQuery').trigger('click');
     parentScope = pageScope;
     moduleType = type;
     

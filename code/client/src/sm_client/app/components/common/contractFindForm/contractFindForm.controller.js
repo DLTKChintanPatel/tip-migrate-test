@@ -4,6 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
+//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class ContractFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -31,7 +32,7 @@ class ContractFindFormController{
     }
 
     findContractCodes(){
-        openTab(event, 'findContractQueryResult')
+        angular.element('#fndContResult').trigger('click');
         this.contractListGridData = [];
         let params ={
             project: this.findForm.project,
@@ -142,8 +143,7 @@ class ContractFindFormController{
 }
 
 export function openContractFindForm(pageScope, type){
-    
-    openTab(event, 'findContractQuery')
+    angular.element('#fndContQuery').trigger('click');
     parentScope = pageScope;
     
 }

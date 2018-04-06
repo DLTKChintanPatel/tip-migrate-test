@@ -72,8 +72,7 @@ class WorkOrderFindFormController extends ComponentController {
 
     findWorkOrder() {
         $log.info("findWorkOrder");
-
-        openTab(event, 'findWorkOrderQueryResult');
+        angular.element('#fwoResultTab').trigger('click');
         this.workOrderListGridData = [];
 
         if (this.findForm.workOrder) {
@@ -291,7 +290,6 @@ class WorkOrderFindFormController extends ComponentController {
 
 export function openWorkOrderFindForm(pageScope) {
     $log.info("openWorkOrderFindForm");
-    // openTab(event, 'findWorkOrderQuery')
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
     woff.setup();

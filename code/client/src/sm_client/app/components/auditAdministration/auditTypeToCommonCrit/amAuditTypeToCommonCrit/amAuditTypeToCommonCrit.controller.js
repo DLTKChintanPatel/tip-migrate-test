@@ -159,7 +159,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             }
             else{
                 this.commonCritListGridData = data.auditCommonCriteriaList
-                openTab(event, 'commonCriteriaList')
+                angular.element('#amatcomcritresult').trigger('click');
             }
         })
     }
@@ -168,8 +168,8 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         if(this.auditadministrationdomain.getCurrentAuditTypeCodeData().auditTypeCode){
             angular.element('#commonCriteriaQueryModal3').modal('show');
             this.commonCritListGridData = []
-            this.clearFields()
-            // openTab(event, 'commonCriteriaQueryTab')
+            this.clearFields();
+            angular.element('#amatcomcritquery').trigger('click');
         }
     }
 

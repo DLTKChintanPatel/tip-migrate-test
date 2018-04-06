@@ -28,8 +28,7 @@ class PartGroupFindFormController{
     }
 
     findPartGroup(){
-        openTab(event, 'findPartGroupQueryResult')
-
+        angular.element('#fpgroupResult').trigger('click');
         this.partGroupListGridData = [];
         let params ={
             partGroup:this.findForm.partGroup,
@@ -115,7 +114,7 @@ class PartGroupFindFormController{
 }
 
 export function openPartGroupFindForm(pageScope){
-    openTab(event, 'findPartGroupQuery')
+    angular.element('#fpgroupQuery').trigger('click');
     parentScope = pageScope;
 }
 
