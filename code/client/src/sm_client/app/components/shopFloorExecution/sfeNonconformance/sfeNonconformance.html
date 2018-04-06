@@ -1,36 +1,54 @@
 <div id="sfeNonconformanceUi" style="margin: 0px; transition: 0.5s;">
     <div role="tabpanel" class="tab-pane active">
-        <div class="white-bk">
-            <h4 class="header-contents" style="margin: 0px;">
-            <div class="hidden-xs" style="display: inline-block;">
-                <span><i class="glyphicon glyphicon-remove-circle"></i></span>
-            </div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.ncStatus]}}">{{vm.ncStatus}}</div>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
+        <div class="row">
+            <div class="white-bk">
+                <h4 class="header-contents" style="margin: 0px;">
+                <div class="hidden-xs" style="display: inline-block;">
+                    <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+                </div>
+                <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
+                <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
+                <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+                <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+                <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.ncStatus]}}">{{vm.ncStatus}}</div>
+                <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+                <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+                <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
 
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-hide="vm.hideCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <div class="pull-right">
+                    <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-hide="vm.hideCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+                </h4>
             </div>
-            </h4>
+        </div>
+
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="col-md-10 col-sm-10">
+                <span></span>
+            </div>
+            <div class="col-md-2 col-sm-2" ng-show="!vm.isNcViewOnly">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-show="vm.isProcessVisible">{{vm.vari[0].PROCESS}}</button>
+            </div>
         </div>
     </div>
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
+<!--             <li id="ncTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:12em">
+                <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenctypelist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].UI_CONFIG}}
+                    </a>
+            </li> -->
             <li id="ncList" role="presentation" ui-sref-active="active" style="max-width:6em">
                 <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                     aria-controls="tab_disposition" role="tab">
@@ -78,102 +96,28 @@
     <ui-view></ui-view>
 </div>
 
-<!-- <div id="sfeNonconformanceUi" style="margin: 0px; transition: 0.5s;">
-    <div role="tabpanel" class="tab-pane active">
-        <div class="white-bk">
-            <h4 class="header-contents" style="margin: 0px;">
-            <div class="hidden-xs" style="display: inline-block;">
-                <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+<!-- NC Type Select -->
+<div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
             </div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.ncStatus]}}">{{vm.ncStatus}}</div>
-            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
-            <div class="hidden-xs" style="display: inline-block;">
-                <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.ncTypeListGridContainer" gridconfig="vm.ncTypeListGridConfig" results="vm.ncTypeListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-hide="vm.hideCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
             </div>
-            </h4>
         </div>
     </div>
-
-    <div style="clear:both;">
-        <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span></p>
-            <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
-            <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span></p>
-            <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span></p>
-            <p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
-            <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span></p>
-            <p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span></p>
-            <p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
-            <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
-            <p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
-        </div>
-    </div>
-
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="sfeNcList" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li id="ncIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncidentification"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].IDENTIFICATION}}
-                </a>
-            </li>
-            <li id="ncDiscrepancy" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncdiscrepancy"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].DISCREPANCY}}
-                </a>
-            </li>
-            <li id="ncCauseCorrectiveAction" role="presentation" ui-sref-active="active" style="max-width:19em">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nccausecorrectiveaction"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
-                </a>
-            </li>
-            <li id="ncDisposition" role="presentation" ui-sref-active="active"  style="max-width:11em">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncdisposition"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].DISPOSITION}}
-                </a>
-            </li>
-            <li id="ncApprovals" role="presentation" ui-sref-active="active"  style="max-width:19em">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncapprovals"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].NC_APPROVALS}}
-                </a>
-            </li>
-            <li id="ncClosure" role="presentation" ui-sref-active="active" style="max-width:8em">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncclosure"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CLOSURE}}
-                </a>
-            </li>
-        </ul>
-    </div>
-
-    <ui-view></ui-view>
 </div>
- -->

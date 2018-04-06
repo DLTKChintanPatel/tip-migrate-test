@@ -3,6 +3,7 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $timeout) {
@@ -28,6 +29,11 @@ class NonconformanceController extends ComponentController {
         this.deleteHide = false;
         this.saveHide = false;
         this.cancelHide = false;
+        if ($state.current.name.includes('shopfloorexecution')) {
+            this.domain.isShopFloorNc = true;
+        } else {
+            this.domain.isShopFloorNc = false;
+        }
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
@@ -36,7 +42,7 @@ class NonconformanceController extends ComponentController {
     }
 
     //Set the header information
-    setHeaderInfo( rowData, thisScope ) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+    setHeaderInfo( rowData, thisScope ) {
         if(rowData){
             thisScope.revision = rowData.revision;
             thisScope.ncStatus = rowData.ncStatus;
@@ -52,7 +58,7 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    emptyHeaderInfo(thisScope) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+    emptyHeaderInfo(thisScope) {
         thisScope.revision = "";
         thisScope.ncStatus = "";
         thisScope.whoModified = "";
@@ -494,6 +500,73 @@ class NonconformanceController extends ComponentController {
             this.$state.go(pagePath, params);
         }
     }
+
+    isProcessEnabled() {
+        return this.domain.getProcessEnabled();
+    }
+
+    isReassignEnabled() {
+        return this.domain.getReassignEnabled();
+    }
+
+    reassignNcPrompt(){
+        this.ncRecord = this.domain.getNcData();
+        this.ncType = this.domain.getNcType();
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else {
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(this.ncType, this, "NC");
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignNc(newWhoResp){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.ncRecord.ncSupplier,
+                ncsn: this.ncRecord.ncsn,
+                reassignComntText: this.reassignComntText? this.reassignComntText : null,
+                newNcWhoResp: newWhoResp,
+                isSupplier: this.userData.restrictSupplier? true: false
+            }
+            this.dataService.reassignNc(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    this.setHeaderInfo(data.data.ncRecord, this);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                    // angular.element('#warningMess').modal('show');
+                    this.scope.$broadcast('NC_RECORD_CHANGED');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    // updateNcRecordFieldAfterReassign(ncRecord){
+    //     this.ncRecord.whoModified = ncRecord.whoModified
+    //     this.ncRecord.dateModified = ncRecord.dateModified
+    //     this.ncRecord.revision = ncRecord.revision
+    //     this.ncRecord.nextEscDate = ncRecord.nextEscDate
+    //     this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId
+    //     this.ncRecord.ncWhoResp = ncRecord.ncWhoResp
+    //     this.ncRecord.nonconformPk = ncRecord.nonconformPk
+    //     super.setHeaderInfo(this.ncRecord, this.parentScope);
+    // }
 }
 
 export default NonconformanceController;

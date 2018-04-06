@@ -30,12 +30,12 @@ let ncTypeList = angular.module('sfeNcTypeList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.sfenonconformance.sfenctypelist', {
+            .state('app.shopfloorexecution.sfenonconformance.sfenctypelist', {
                 url: '/sfenctypelist',
-                template: '<nctypelist></nctypelist>'
+                template: '<sfenctypelist></sfenctypelist>'
             });
     })
-.directive('nctypelist', ncTypeListComponent)
+.directive('sfenctypelist', ncTypeListComponent)
 .factory('ncTypeListService', ncTypeListService.factory);
 
 export default ncTypeList;

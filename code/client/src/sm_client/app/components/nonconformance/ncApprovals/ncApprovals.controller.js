@@ -4,7 +4,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class NcApprovalsController extends NonconformanceController {
     constructor(ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -18,7 +18,6 @@ class NcApprovalsController extends NonconformanceController {
         this.ncApprovalsGridContainer = 'ncApprovalsGridContainer';
         this.ncApprovalsGridData = [];
         this.curruntRevision = "";
-        this.viewOnly = true;
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.ncApprovalsgridCanEdit = false;
@@ -57,6 +56,8 @@ class NcApprovalsController extends NonconformanceController {
 
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updatecommentsAttachSettings);
+        this.setIsStatusViewOnly(false);
+        this.domain.setReassignEnabled(false);
 
         if ( !this.directLoad ) {
             this.ncIdentificationData = this.domain.getNcData();
@@ -140,13 +141,21 @@ class NcApprovalsController extends NonconformanceController {
     allowAccess(){
         if(this.userData.menuAccessMap.NCtsApprovals349){
             if(this.userData.menuAccessMap.NCtsApprovals349.accessType == 'E'){
-                this.viewOnly = false;
+                this.setIsStatusViewOnly(false);
             }
         }
         if((this.ncRecord.ncStatus != "WA") || (this.ncIdentificationData.recordAlreadyLocked)){
-            this.viewOnly = true;
+            this.setIsStatusViewOnly(true);
         }
+    }
 
+    setIsStatusViewOnly(disabled) {
+        this.isStatusViewOnly = disabled;
+        this.domain.setProcessEnabled(!disabled);
+    }
+
+    getIsStatusViewOnly() {
+        return this.isStatusViewOnly;
     }
 
     getApprovalsGridConfig(vari){
@@ -700,61 +709,6 @@ class NcApprovalsController extends NonconformanceController {
             });
         }
     }
-
-    reassignNcPrompt(){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-           if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-               this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-               angular.element('#warningMess').modal('show');
-           } else{
-               angular.element('#reassignModel').modal('show');
-               openReassignModal(this.ncType, this, "NC");
-           }
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-   }
-
-   reassignNc(newWhoResp){
-       if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-           let params = {
-               businessUnit: this.userData.businessUnit,
-               supplierNumber: this.ncRecord.ncSupplier,
-               ncsn: this.ncRecord.ncsn,
-               reassignComntText: this.reassignComntText? this.reassignComntText : null,
-               newNcWhoResp: newWhoResp,
-               isSupplier: this.userData.restrictSupplier? true: false
-           }
-           this.dataService.reassignNc(params).then(data =>{
-               if(data.data.message){
-                   this.warningMessage = data.data.message;
-                   angular.element('#warningMess').modal('show');
-               }
-               else{
-                   this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                   this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                   angular.element('#warningMess').modal('show');
-               }
-           });
-       }
-       else{
-           this.warningMessage = this.vari[0].SAVE_NC_FIRST
-           angular.element('#warningMess').modal('show');
-       }
-   }
-
-   updateNcRecordFieldAfterReassign(ncRecord){
-       this.ncRecord.whoModified = ncRecord.whoModified,
-       this.ncRecord.dateModified = ncRecord.dateModified,
-       this.ncRecord.revision = ncRecord.revision,
-       this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-       this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-       this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
-       this.ncRecord.nonconformPk = ncRecord.nonconformPk
-       super.setHeaderInfo(this.ncRecord, this.parentScope);
-   }
 
    saveData(){
         this.checkFromState();

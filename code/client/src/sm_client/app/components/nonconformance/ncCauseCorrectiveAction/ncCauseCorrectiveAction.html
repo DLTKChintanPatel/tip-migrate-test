@@ -1,42 +1,38 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCCauseParentId" class="white-bk">
         <div class="row">
-            <div class="col-sm-7">
+            <div class="col-sm-2">
                 <button class="btn btn-default" ng-click="vm.clickFirst()">
-                    <span class="glyphicon glyphicon-step-backward "></span>
+                <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
                 <button class="btn btn-default" ng-click="vm.clickPrevious()">
-                    <span class="glyphicon glyphicon-backward "></span>
+                <span class="glyphicon glyphicon-backward "></span>
                 </button>
                 <button class="btn btn-default" ng-click="vm.clickNext()">
-                    <span class="glyphicon glyphicon-forward "></span>
+                <span class="glyphicon glyphicon-forward "></span>
                 </button>
                 <button class="btn btn-default" ng-click="vm.clickLast()">
-                    <span class="glyphicon glyphicon-step-forward "></span>
+                <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isNcViewOnly">
-                    <span class="glyphicon glyphicon-remove"></span>
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly">
+                <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
+
+            <div class="col-sm-10">
+                <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].AUDIT_TRAIL}}</button>
+                </div>
+            </div>
         </div>
-         <tipadminuidrawer ng-show="vm.isFromNcUIConfig" ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawerView" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+
+        <tipadminuidrawer ng-show="vm.isFromNcUIConfig" ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawerView" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
-        </div>
-        <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
-           <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()">{{vm.vari[0].SAVE}}</button>
-            </div> -->
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-show="vm.ncPwadmin.allowProcWca == 'T'">{{vm.vari[0].PROCESS}}</button>
-            </div>
         </div>
         <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig">
             <div class="div-display-inline">
@@ -45,6 +41,7 @@
         </div>
     </div>
 </div>
+
 <!-- General warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -77,7 +74,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                    <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>

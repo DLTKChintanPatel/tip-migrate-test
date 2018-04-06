@@ -4,7 +4,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
@@ -38,7 +38,6 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
-        this.isNcViewOnly = false;
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
         this.processClick = false;
@@ -64,6 +63,10 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         }
+
+        this.setIsStatusViewOnly(false);
+        this.domain.setReassignEnabled(false);
+
         $scope.$on('tip:logout', (event) => {
             $log.info("ncDiscrepancy tip:logout");
             this.removeOrAddListeners(false);
@@ -129,6 +132,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadNCDiscrepancyData();
+        this.domain.setReassignEnabled(true);
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -369,6 +373,25 @@ class ncDiscrepancyController extends NonconformanceController {
                 ngChangeEventName: "enableDisableTaskPlanButton",
                 dataSourceName: "ncLineItem",
                 bindValue: "detailTaskPlanReq",
+            },
+            {
+                id: "loginid",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "ncLineItem",
+                bindValue: "loginid",
+            },
+            {
+                id: "ndate",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                width: 'col-xs-6 col-sm-3 col-md-3',
+                dataSourceName: "ncLineItem",
+                bindValue: "ndate",
             },
         ];
 
@@ -619,7 +642,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             else{
                 this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = ncType.activateTaskPlanningDis
-                if(ncPwdAdmin.allowEditTaskPlanReq == 'F' || this.isNcViewOnly == true){
+                if(ncPwdAdmin.allowEditTaskPlanReq == 'F' || this.getIsStatusViewOnly()){
                     this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
                 }
             }
@@ -630,7 +653,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isNcNonTraceable = false
         if(this.isFromNcUIConfig == false){
             if(this.ncRecord){
-                if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false){
+                if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && !this.getIsStatusViewOnly()){
                     this.lookUpUIElementById["lineQty"].isReadOnly = false
                 }
                 if(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F'){
@@ -800,7 +823,7 @@ class ncDiscrepancyController extends NonconformanceController {
             let params = {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name,
-                recordIsViewOnly: this.isNcViewOnly,
+                recordIsViewOnly: this.getIsStatusViewOnly(),
                 lineNumber: 1
             }
             // this.$state.go('app.nonconformance.nctaskplan', params);
@@ -829,61 +852,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             });
         }
-    }
-
-    reassignNcPrompt(){
-         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
-            } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
-            }
-         }
-         else{
-             this.warningMessage = this.vari[0].SAVE_NC_FIRST
-             angular.element('#warningMess').modal('show');
-         }
-    }
-
-    reassignNc(newWhoResp){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: this.ncRecord.ncSupplier,
-                ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
-            this.dataService.reassignNc(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    angular.element('#warningMess').modal('show');
-                }
-            });
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-    }
-
-    updateNcRecordFieldAfterReassign(ncRecord){
-        this.ncRecord.whoModified = ncRecord.whoModified,
-        this.ncRecord.dateModified = ncRecord.dateModified,
-        this.ncRecord.revision = ncRecord.revision,
-        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
-        this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
     clickOkNcDescWarnModal(){
@@ -1518,24 +1486,21 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isNcViewOnly = true;
+        this.setIsStatusViewOnly(true);
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    // process() {
-    //     this.validateNcLines();
-    // }
+    setIsStatusViewOnly(disabled) {
+        this.isStatusViewOnly = disabled;
+        this.domain.setProcessEnabled(!disabled);
+    }
 
-    // validateNcLines() {
-    //     this.warningMessage = '';
-    //     let ncType = this.ncIdentificationData.ncTypes;
-    //     if(this.warningMessage){
-    //         angular.element('#warningMess').modal('show');
-    //     }
-    // }
+    getIsStatusViewOnly() {
+        return this.isStatusViewOnly;
+    }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
@@ -1575,8 +1540,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
-                // this.setScreenViewOnly();
-                this.isNcViewOnly = true;
+                this.setIsStatusViewOnly(true);
                 this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             }
