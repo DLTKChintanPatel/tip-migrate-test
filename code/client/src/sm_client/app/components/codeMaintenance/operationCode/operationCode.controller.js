@@ -5,7 +5,7 @@ import ComponentController from '../../components.controller';
 class OperationCodeController extends ComponentController{
     constructor(name, dataService, operationcodedomain, operationcodeservice, $state, $stateParams, $q, $scope) {
         super(name, dataService, $state, $q, $scope);
-
+        this.domain = operationcodedomain
         this.userData = this.dataService.getUser().getUserData();
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.gridCanEdit = false;

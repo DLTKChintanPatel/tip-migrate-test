@@ -24,17 +24,19 @@
                     <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text"  class="form-control">
+                    <input type="text" ng-model="vm.domain.currentSelectedOpeartionRecord.operationCode" class="form-control" readonly>
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
-            <div class="col-md-3">
-                <label>{{ vm.vari[0].DESCRIPTION}}</label>
-            </div>    
-            <div class="col-md-5">
-                <input type="text"  class="form-control">
-            </div >
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
+                </div>    
+                <div class="col-md-7">
+                    <input type="text"  ng-model="vm.domain.currentSelectedOpeartionRecord.operationDesc" class="form-control" readonly>
+                </div >
+            </div>
         </div>
     </div>
 </div>
@@ -48,7 +50,7 @@
                 </a>
         </li>
         <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode."
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodelist"
                 aria-controls="" role="tab">
                     {{vm.vari[0].LIST}}
                 </a>
