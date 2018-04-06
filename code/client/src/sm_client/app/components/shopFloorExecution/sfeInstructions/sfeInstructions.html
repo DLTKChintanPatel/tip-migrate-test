@@ -1,26 +1,26 @@
 <div role="tabpanel" class="tab-pane active" style="margin-bottom: 50px">
-    <div class="white-bk" id="panelTest">
+    <div class="white-bk" id="panelTest" style="height:100%">
         <!-- status and image nav -->
         <div class='row'> 
             <div style='display:inline-block' style="margin-left:15px">
                 <div style='display:inline-block; margin-left:10px' ng-attr-title="{{vm.vari[0].OPERATION}}">{{vm.vari[0].OPERATION}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.operationCode}}">{{vm.operationCode}}</div>
-                <div  style="display: inline-block;">&ensp;|&ensp;</div>
+                <div style="display: inline-block;">&ensp;|&ensp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].STEP}}">{{vm.vari[0].STEP}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.stepCode}}">{{vm.stepCode}}</div>
-                <div  style="display: inline-block;">&ensp;|&ensp;</div>
+                <div style="display: inline-block;">&ensp;|&ensp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].SUB_STEP}}">{{vm.vari[0].SUB_STEP}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.subStepCode}}">{{vm.subStepCode}}</div>
-                <div  style="display: inline-block;">&ensp;|&ensp;</div>
+                <div style="display: inline-block;">&ensp;|&ensp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].MFG_COMPLETE}}}">{{vm.vari[0].MFG_COMPLETE}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.mfgComplete}}">{{vm.mfgComplete}}</div>
                 <div style="display: inline-block;">&ensp;|&ensp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].ACCEPTED_QTY}}">{{vm.vari[0].ACCEPTED_QTY}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.acceptedQty}}">{{vm.acceptedQty}}</div>
-                <div  style="display: inline-block;">&ensp;|&ensp;</div>
+                <div style="display: inline-block;">&ensp;|&ensp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].NCR_QTY}}">{{vm.vari[0].NCR_QTY}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.ncrQty}}">{{vm.ncrQty}}</div>
-                <div  style="display: inline-block;">&ensp;|&ensp;</div>
+                <div style="display: inline-block;">&ensp;|&ensp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].SCRAP_QTY}}">{{vm.vari[0].SCRAP_QTY}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.scrapQty}}">{{vm.scrapQty}}</div>
             </div>
@@ -30,34 +30,23 @@
                 <button class="btn" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
                 <button class="btn" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>             
+                <button class="btn" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> 
+                <button class="btn" ng-click="vm.fullScreenModal()" ng-disabled="vm.domain.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>            
             </div>
             
         </div>
         <div style="height:650px"> 
             <!--image-->
             <div id="sfeImageDiv" style='height:500px; overflow: hidden; width:100%'>
-                <div  class="row">
-                    <div   id='sfeInstructionImageDiv' style='display:inline-block;width:100%' > 
-                        <img  ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;" />
-                    </div>
+                <div id='sfeInstructionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
+                    <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
                 </div>
             </div>
             <!-- notes-->
-            <div class='row'>
-                <div class="col-xs-12  col-sm-12 col-md-12">
-                    <div class="row">
-                        <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" style="height: 150px" ng-bind="vm.memoText" ng-click="vm.toggleImage()" class="form-control textarea-smaller" rows="3"
-                                readonly></textarea>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
-                        </div>
-                    </div>
-                </div>
+            <div id="resultInstructionsContainer" style="height: 150px">
+                <textarea id="instructionsMemo" style="height: inherit" ng-bind="vm.memoText" ng-click="vm.toggleImage()" class="form-control textarea-smaller" rows="3"
+                    readonly></textarea>
+                <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>  
             </div>
         </div>
     </div>

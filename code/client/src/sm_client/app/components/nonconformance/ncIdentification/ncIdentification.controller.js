@@ -355,7 +355,8 @@ class NcIdentificationController extends NonconformanceController {
                                         }
                                         else{
                                             this.domain.setNcType({});
-                                            this.$state.go('app.nonconformance.ncdiscrepancy');
+                                            // this.$state.go('app.nonconformance.ncdiscrepancy');
+                                            super.navigateToPage('ncdiscrepancy');
                                         }
                                         if(this.userData.restrictSupplier) {
                                             this.getDefaultContacts();
@@ -374,7 +375,8 @@ class NcIdentificationController extends NonconformanceController {
         this.isNcUpdating = false;
         this.isNcCreating = false;
         this.updateViews();
-        this.$state.go('app.nonconformance.nclist');
+        // this.$state.go('app.nonconformance.nclist');
+        super.navigateToPage('nclist');
     }
 
     isNullOrEmpty(field){

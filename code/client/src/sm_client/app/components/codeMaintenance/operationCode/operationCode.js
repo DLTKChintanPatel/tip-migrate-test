@@ -3,30 +3,35 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import operationCodeComponent from './operationCode.component';
+import operationCodeDomain from './operationCode.domain';
+import operationCodeService from './operationCode.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import operationCodeService from './operationCode.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
-import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+// import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import operationCodeQuery from './operationCodeQuery/operationCodeQuery';
 
-let operationCode = angular.module('operationcode', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent'
+let operationCode = angular.module('app.operationcode', [
+    'ui.router',
+    'ui.bootstrap',
+    operationCodeQuery.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.codemaintenance.operationcode', {
+            .state('app.operationcode', {
                 url: '/operationcode',
-                // abstract: true,
+                abstract: true,
                 template: '<operationcode></operationcode>'
             });
     })
 .directive('operationcode', operationCodeComponent)
-.factory('operationCodeService', operationCodeService.factory);
+.factory('operationcodeservice', operationCodeService.factory)
+.factory('operationcodedomain', operationCodeDomain.factory);
 
 export default operationCode;

@@ -1,0 +1,80 @@
+'use strict';
+import $log from 'hlog';
+import OperationCodeController from '../operationCode.controller';
+import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+
+class OperationCodeQueryController extends OperationCodeController {
+    constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('operationCodeQuery', dataService, operationcodedomain,operationCodeQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super.activate();
+        this.operationCodeQueryService = operationCodeQueryService;
+        this.domain = operationcodedomain;
+        this.warningMessage = ""
+        this.initializeVariables();
+
+    }
+
+    initializeVariables(){
+        this.operationMethodList ={
+            "": this.vari[0].BLANK,
+            "I": this.vari[0].IN_PROCESS_INSPECTION,
+            "S": this.vari[0].SIMPLE_TEST_INSPECTION,
+            "N": this.vari[0].NORMAL_MANUFACTURING,
+        }
+        this.launchExternalType = ""
+        this.activeRecords = "A"
+        this.appliesToIp ="F"
+        this.appliesToNc = "F"
+        this.appliesToRouting = "F"
+        this.appliesToSpc = "F"
+        this.useAsDevhistRec = "F"
+        this.opControlFromHost = "F"
+        this.opControlInspection = "F"
+        this.opControlManufacturing = "F"
+        this.opControlOsp = "F"
+        this.reworkStep = "F"
+    }
+
+    performQuery(){
+        let params ={
+             operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
+             operationDesc: this.operationDesc,
+             rStatus: this.activeRecords,
+             appliesToIp: this.appliesToIp,
+             appliesToRouting: this.appliesToRouting,
+             appliesToNc: this.appliesToNc,
+             appliesToSpc: this.appliesToSpc,
+             businessUnit: this.userData.businessUnit,
+             useAsDevhistRec: this.useAsDevhistRec,
+             routeCode: this.routeCode,
+             launchExternalType: this.launchExternalType,
+             opControlFromHost: this.opControlFromHost,
+             opControlInspection: this.opControlInspection,
+             opControlManufacturing: this.opControlManufacturing,
+             opControlOsp: this.opControlOsp,
+             reworkStep: this.reworkStep
+        }
+        this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message
+                angular.element("#operationCodeQueryWarningModal").modal("show");
+            }
+            else{
+                if(data.operationCodeList){
+                    this.domain.operationCodeGridData = data.operationCodeList
+                }
+                else{
+                    this.domain.operationCodeGridData = []
+                }
+            }
+        })
+    }
+
+    clear(){
+        this.initializeVariables();
+    }
+
+}
+
+export default OperationCodeQueryController;

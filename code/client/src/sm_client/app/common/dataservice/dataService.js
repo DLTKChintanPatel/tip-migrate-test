@@ -2474,6 +2474,10 @@ class DataService {
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
     }
+	// Opearation Code Maintenance
+    getOperationCodeQueryResult(params){
+        return this.doPut('/getOperationCodeQueryResult', params);
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

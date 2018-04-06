@@ -32,10 +32,10 @@ class NonconformanceController extends ComponentController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
-       
+
     }
 
-    //Set the header information 
+    //Set the header information
     setHeaderInfo( rowData, thisScope ) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
         if(rowData){
             thisScope.revision = rowData.revision;
@@ -95,7 +95,8 @@ class NonconformanceController extends ComponentController {
     }
 
     navigateToIdentification(params) {
-        this.$state.go('app.nonconformance.ncidentification', params);
+        // this.$state.go('app.nonconformance.ncidentification', params);
+        this.navigateToPage('ncidentification', params);
     }
 
     objectIsEmpty(obj) {
@@ -200,7 +201,7 @@ class NonconformanceController extends ComponentController {
             ncsn: ncsn,
             moduleCode: "NC"
         }
-        
+
         this.dataService.unlockNc(params, cleanup);
     }
 
@@ -256,7 +257,7 @@ class NonconformanceController extends ComponentController {
 
     addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
-        
+
         Object.keys(params).forEach(function (key) {
             var value = params[key];
 
@@ -264,7 +265,7 @@ class NonconformanceController extends ComponentController {
             hiddenField.setAttribute("type", "hidden");
             hiddenField.setAttribute("name", key);
             hiddenField.setAttribute("value", value);
-            
+
             form.appendChild(hiddenField);
         });
     }
@@ -292,7 +293,7 @@ class NonconformanceController extends ComponentController {
         let result = false;
         if ( this.domain.currentGridResults ) {
             result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        } 
+        }
         return result;
     }
 
@@ -300,7 +301,7 @@ class NonconformanceController extends ComponentController {
         let result = false;
         if ( this.domain.currentGridResults ) {
             result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        } 
+        }
         return result;
     }
 
@@ -331,7 +332,8 @@ class NonconformanceController extends ComponentController {
             this.scope.$broadcast('NC_RECORD_CHANGED');
         } else {
             this.domain.clear();
-            this.$state.go('app.nonconformance.nclist');
+            this.navigateToPage('nclist');
+//            this.$state.go('app.nonconformance.nclist');
         }
 
     }
@@ -375,7 +377,7 @@ class NonconformanceController extends ComponentController {
     }
 
     setRecord(record, scope){
-        
+
         this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
 
@@ -462,7 +464,7 @@ class NonconformanceController extends ComponentController {
         $log.info('Submit NC type');
         let dataGrid = getGridInstance(this.ncTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
-        
+
         if(selectedRows.length > 0){
             if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
                 this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
@@ -479,6 +481,19 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    navigateToPage(pageName, params, reloadPage) {
+        let pagePath = this.$state.current.name;
+        if (pagePath.indexOf('app.nonconformance') != -1) {
+            pagePath = 'app.nonconformance.' + pageName;
+        } else {
+            pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
+        }
+        if (reloadPage) {
+            this.$state.go(pagePath, params, {reload: true});
+        } else {
+            this.$state.go(pagePath, params);
+        }
+    }
 }
 
 export default NonconformanceController;
