@@ -56,11 +56,8 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getRStatus())){
-            cr.add(Restrictions.eq("RStatus", request.getRStatus()));
-        }
-        else{
-            cr.add(Restrictions.eq("RStatus","A"));
+        if(!isNullorEmpty(request.getrStatus())){
+            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
         }
         
         if(!isNullorEmpty(request.getAppliesToIp())){
