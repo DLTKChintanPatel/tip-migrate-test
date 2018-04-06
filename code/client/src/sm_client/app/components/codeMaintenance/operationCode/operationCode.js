@@ -14,11 +14,13 @@ import Grid from '../../grid/grid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import operationCodeQuery from './operationCodeQuery/operationCodeQuery';
+import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
 
 let operationCode = angular.module('app.operationcode', [
     'ui.router',
     'ui.bootstrap',
-    operationCodeQuery.name
+    operationCodeQuery.name,
+    operationCodeSkillLevelRelation.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
