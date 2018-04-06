@@ -1,8 +1,13 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.OperationCodeService;
 import org.apache.logging.log4j.LogManager;
@@ -37,5 +42,45 @@ public class OperationCodeController {
         return operationCodeResponseDTO;
     }
     
+    @RequestMapping(value = "/getOperationCodeQueryResult", method = RequestMethod.PUT)
+    public OperationCodeQueryResponseDTO getOperationCodeQueryList(@RequestBody OperationCodeQueryRequestDTO request){
+        OperationCodeQueryResponseDTO response = null;
+        try {
+            response = operationCodeService.getOperationCodeQueryResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationCodeQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/getOperationSkillRelationList", method = RequestMethod.PUT)
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationListResponse(@RequestBody OperationSkillAndDefectRelationRequestDTO request){
+        OperationSkillRelationListResponseDTO response = null;
+        try {
+            response = operationCodeService.getOperationSkillRelationListResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationSkillRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getOperationDefectRelationList", method = RequestMethod.PUT)
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationListResponse(@RequestBody OperationSkillAndDefectRelationRequestDTO request){
+        OperationDefectRelationListResponseDTO response = null;
+        try {
+            response = operationCodeService.getOperationDefectRelationListResult(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationDefectRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

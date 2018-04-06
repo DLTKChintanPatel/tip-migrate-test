@@ -47,6 +47,7 @@ public class GOperation  implements java.io.Serializable {
      private String opControlOsp;
      private long revision;
      private Long customPopupRevision;
+     private String reworkStep;
 
     public GOperation() {
     }
@@ -113,6 +114,48 @@ public class GOperation  implements java.io.Serializable {
        this.revision = revision;
        this.customPopupRevision = customPopupRevision;
     }
+
+    public GOperation(long GOperationPk, String operationCode, String operationDesc, String passFail, String warnOfOpenNc, String allowProWOpennc, String allowModsByUsr, BigDecimal operationOffset, Long operationOrder, String RStatus, long defectPopupSn, String appliesToIp, String appliesToRouting, String appliesToNc, String appliesToSpc, String businessUnit, String useAsDevhistRec, String preventIfPriorIncomplete, String whoModified, Date dateModified, String snPopupType, long attachmentGrpTemplate, String routeCode, String reqToolUsage, Long minToolsRequired, String limitConfigAccess, String hostMrpType, String hostOrganization, Date hostLastImportDate, String launchExternalType, String opControlFromHost, String opControlInspection, String opControlManufacturing, String opControlOsp, long revision, Long customPopupRevision, String reworkStep) {
+        this.GOperationPk = GOperationPk;
+        this.operationCode = operationCode;
+        this.operationDesc = operationDesc;
+        this.passFail = passFail;
+        this.warnOfOpenNc = warnOfOpenNc;
+        this.allowProWOpennc = allowProWOpennc;
+        this.allowModsByUsr = allowModsByUsr;
+        this.operationOffset = operationOffset;
+        this.operationOrder = operationOrder;
+        this.RStatus = RStatus;
+        this.defectPopupSn = defectPopupSn;
+        this.appliesToIp = appliesToIp;
+        this.appliesToRouting = appliesToRouting;
+        this.appliesToNc = appliesToNc;
+        this.appliesToSpc = appliesToSpc;
+        this.businessUnit = businessUnit;
+        this.useAsDevhistRec = useAsDevhistRec;
+        this.preventIfPriorIncomplete = preventIfPriorIncomplete;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.snPopupType = snPopupType;
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+        this.routeCode = routeCode;
+        this.reqToolUsage = reqToolUsage;
+        this.minToolsRequired = minToolsRequired;
+        this.limitConfigAccess = limitConfigAccess;
+        this.hostMrpType = hostMrpType;
+        this.hostOrganization = hostOrganization;
+        this.hostLastImportDate = hostLastImportDate;
+        this.launchExternalType = launchExternalType;
+        this.opControlFromHost = opControlFromHost;
+        this.opControlInspection = opControlInspection;
+        this.opControlManufacturing = opControlManufacturing;
+        this.opControlOsp = opControlOsp;
+        this.revision = revision;
+        this.customPopupRevision = customPopupRevision;
+        this.reworkStep = reworkStep;
+    }
+    
+    
    
     public long getGOperationPk() {
         return this.GOperationPk;
@@ -365,6 +408,14 @@ public class GOperation  implements java.io.Serializable {
     
     public void setCustomPopupRevision(Long customPopupRevision) {
         this.customPopupRevision = customPopupRevision;
+    }
+
+    public String getReworkStep() {
+        return reworkStep;
+    }
+
+    public void setReworkStep(String reworkStep) {
+        this.reworkStep = reworkStep;
     }
 
 

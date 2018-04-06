@@ -128,12 +128,17 @@ public class NonconformanceListService {
         return response;
     }
     
-   private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions) throws Exception {
+   private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction) throws Exception {
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), ncTypesToView, qOptions);
+        List<String> suppliers = new ArrayList<String>(); 
+        if (!ignoreSupplierRestriction) {
+            suppliers = userInfo.getSuppliers();
+        }
+        
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(suppliers, userInfo.getBusinessUnit(), ncTypesToView, qOptions);
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
@@ -214,12 +219,12 @@ public class NonconformanceListService {
     
     public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Exception {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions);
+        return queryList(qOptions, request.getIgnoreSupplierRestriction());
     }
     
     // TODO Remove
     public NcSQMListResponseDTO getListNc() throws Exception {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        return queryList(qOptions);
+        return queryList(qOptions, false);
     }
 }
