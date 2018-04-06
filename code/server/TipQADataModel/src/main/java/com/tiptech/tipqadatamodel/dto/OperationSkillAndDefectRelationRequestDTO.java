@@ -9,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author aef
  */
-public class OperationSkillRelationListRequestDTO {
+public class OperationSkillAndDefectRelationRequestDTO {
     private String operationCode;
     private String businessUnit;
 
