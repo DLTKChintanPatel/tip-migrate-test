@@ -1991,10 +1991,6 @@ INSERT_TIMER_ON_TRANSACTION = Insert Timer On Transaction
 INSERT_TIMER_OFF_TRANSACTION = Insert Timer Off Transaction
 AUTO_GENERATED_TRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM =  Auto-Generated Trace Codes if Activated, will be applied to Receivers for this Program
 USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR Relation for Approving This Program
-COPY_OPERATION = Copy Operation
-DATA_CAPTURE = Data Capture
-SKILL_LEVEL_RELATION = Skill Level Relation
-DEFECT_CODE_RELATION = Defect Code Relation
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control
@@ -2025,3 +2021,27 @@ RELEASED_BY = Released By
 SFE_TEST_INSPECTION = Test / Inspection
 T_I_LISTING = Test / Inspection Listing
 CREATE_TEST_INSPECTION = Create Test / Inspection
+
+
+#Operation Code
+COPY_OPERATION = Copy Operation
+DATA_CAPTURE = Data Capture
+SKILL_LEVEL_RELATION = Skill Level Relation
+DEFECT_CODE_RELATION = Defect Code Relation
+BLANK = 
+IN_PROCESS_INSPECTION = I - In-Process Inspection
+SIMPLE_TEST_INSPECTION =  S - Simple Test/Inspection
+NORMAL_MANUFACTURING = N - Normal Manufacturing
+USE_FOR_FAI_PROCESSING = Use for First Artical Inspection Processing
+REWORK_STEP = Rework Step
+OPERATION_METHOD = Operation Method
+FROM_HOST = From Host
+APPLIES_TO_MODULE_OR_SCREEN = Applies to Module or Screen
+IP_MODULE = IP
+SN_MODULE = SN
+SPC_MODULE = SPC
+NC_IDENTIFICATION_TAB = NC Identification Tab
+USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN = Use as Device History Record for IP and SN
+DATA_CAPTURE = Data Capture
+CUSTOM_DATA_CAPTURE = Custom Data Capture
+OPERATION_CONTROL = Operation Control

@@ -12,7 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class OperationCodeQueryRequestDTO {
     private String operationCode;
     private String operationDesc;
-    private String RStatus;
+    private String rStatus;
     private long defectPopupSn;
     private String appliesToIp;
     private String appliesToRouting;
@@ -44,12 +44,12 @@ public class OperationCodeQueryRequestDTO {
         this.operationDesc = operationDesc;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     public long getDefectPopupSn() {
