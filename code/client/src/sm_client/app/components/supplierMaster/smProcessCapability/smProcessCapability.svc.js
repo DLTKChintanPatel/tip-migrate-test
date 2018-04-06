@@ -25,8 +25,8 @@ class smProcessCapabilityService {
         return this.dataService.getCapabilities(request).then(result => result.data);
     }
 
-    getProcessCodes(request){
-        return this.dataService.getSrProcessCodes(request).then(result => result.data);
+    getProcessCodes(){
+        return this.dataService.getSrProcessCodes().then(result => result.data);
     }
     
     saveProcessCapability(request, hideLoadPanel){
