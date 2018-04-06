@@ -26,7 +26,6 @@ class OperationCodeListController extends OperationCodeController {
         else{
             this.operationCodeListGridData = []
         }
-
         this.operationCodeListGridConfig = this.listGetGridConfig(this)
         
     }
