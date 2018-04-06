@@ -10,6 +10,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
@@ -357,14 +358,15 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 id: "caLocation",
-                elementType: "dropdown",
+                elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "LOCATION_CODE",
                 isVisible: true,
                 isRequired: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
                 bindValue: "caLocation",
-                dropdownselection: "locationCodeList"
+                dropdownselection: "locationCodeList",
+                ngClickEventName: "openCaLocationFindForm"
             },
         ];
         this.quantityView = [
@@ -1360,6 +1362,17 @@ class CaIdentificationController extends CorrectiveActionController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);
+    }
+
+    //location find form
+    openCaLocationFindForm(){
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, "CA");
+    }
+
+    locationFindFormGridClickOK(RowData){
+        angular.element('#locationQuery').modal('hide');
+        this.caRecord.caLocation = RowData[0].locateCode;
     }
 
 

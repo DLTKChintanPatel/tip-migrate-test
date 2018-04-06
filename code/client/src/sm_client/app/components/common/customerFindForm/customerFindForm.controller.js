@@ -31,7 +31,7 @@ class CustomerFindFormController{
     }
 
     findCustomers(){
-        angular.element('#customer_Query').trigger('click');
+        angular.element('#customer_List').trigger('click');
         this.customerListGridData = [];
         let params ={
             customer: this.findForm.customer? this.findForm.customer.toUpperCase() : this.findForm.customer,

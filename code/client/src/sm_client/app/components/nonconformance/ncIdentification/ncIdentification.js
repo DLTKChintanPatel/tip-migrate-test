@@ -15,11 +15,13 @@ import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindFo
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
+import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import RecieverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let ncIdentification = angular.module('ncIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'zoommemoform'
+    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
