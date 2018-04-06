@@ -540,7 +540,8 @@ class ncClosureController extends NonconformanceController {
 
     changeState() {
         if (this.ncRecord.ncStatus == 'CLS') {
-            this.$state.go('app.nonconformance.ncclosure', {}, { reload: true });
+            // this.$state.go('app.nonconformance.ncclosure', {}, { reload: true });
+            super.navigateToPage('ncclosure', {}, true);
             if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
                 this.$state.go('app.sourceinspection.sourceresults');
             }

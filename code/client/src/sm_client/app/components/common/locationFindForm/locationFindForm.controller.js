@@ -6,6 +6,7 @@ import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controll
 var parentScope = {};
 var moduleType = "";
 
+//Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 
 class LocationFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -15,6 +16,7 @@ class LocationFindFormController{
         this.locationListGridContainer = 'locationListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.loginIdType = null;
         this.initialize();
     }
     
@@ -285,11 +287,35 @@ class LocationFindFormController{
 
     primaryContact(){
         angular.element('#loginIdQuery').modal('show');
+        this.loginIdType = 'primary';
+        openLoginIdFindForm(this);
+    }
+
+    secondaryContact(){
+        angular.element('#loginIdQuery').modal('show');
+        this.loginIdType = 'secondary';
+        openLoginIdFindForm(this);
+    }
+
+    alternateContact(){
+        angular.element('#loginIdQuery').modal('show');
+        this.loginIdType = 'alternate';
         openLoginIdFindForm(this);
     }
 
     loginIdFindFormGridClickOk(rowData){
         angular.element('#loginIdQuery').modal('hide');
+        openTab(event, 'findLocationQuery');
+        if(this.loginIdType){
+            if(this.loginIdType == 'primary'){
+                this.findForm.primaryContact = rowData[0].loginId
+            }else if(this.loginIdType == 'secondary'){
+                this.findForm.secondaryContact = rowData[0].loginId
+            }else if(this.loginIdType == 'alternate'){
+                this.findForm.alternateContact = rowData[0].loginId
+            }
+            this.loginIdType = null;
+        } 
     }
 
 }

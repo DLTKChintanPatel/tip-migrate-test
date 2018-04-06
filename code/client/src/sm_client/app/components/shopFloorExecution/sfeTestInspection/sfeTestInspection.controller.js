@@ -11,13 +11,62 @@ class SfeTestInspectionController extends ShopFloorExecutionController {
         super('sfeTestInspection', dataService, shopfloorexecutiondomain, sfeTestInspectionService, $state, $stateParams, $q, $scope, $timeout, $location);
         $log.info("sfeTestInspection");
         this.location = $location;
-        this.fromState = $stateParams.fromState;
-        this.sfeTestInspectionService = sfeTestInspectionService;
-
         this.parentScope = $scope.$parent.$parent.vm;
+        this.tiService = sfeTestInspectionService;
+        this.sfeTestInspectionGridContainer = 'sfeTestInspectionGridContainer';
+        this.sfeListgridCanEdit = false;
+        this.partOnHold = false;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
+        this.userHasSkillLevel = false;
+        this.selectedPartOnHold = false;
+        this.results = null;
+        this.disabledMessage = null;
+        var self = this;
+        if (this.vari){
+                this.sfeTestInspectionGridConfig = this.getListGridConfig(this.vari);
+            } else {
+                $scope.$on('LANGUAGE_READY',function(event,arg){
+                    self.vari = self.dataService.returnLanguage();
+                    self.sfeTestInspectionGridConfig = self.getListGridConfig(self.vari);
+                });       
+            }
+        this.activate();
+}
+
+    activate(){
+        super.activate();    
         
-
-
     }
+
+    getListGridConfig(vari){
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.tiService.getTestInspectListColumns(vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': false, 
+            'editing.allowAdding': false, 
+        }
+        gridConfig['paging'] = {
+            pageSize: 10
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }        
+        return gridConfig;   
+    }
+
 }
 export default SfeTestInspectionController;

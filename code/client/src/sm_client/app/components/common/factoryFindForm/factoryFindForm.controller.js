@@ -5,6 +5,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var moduleType = "";
 
+//Possible Module Types [AM,CA,DM,IP,NC,RI]
+
 class FactoryFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'factoryFindForm';

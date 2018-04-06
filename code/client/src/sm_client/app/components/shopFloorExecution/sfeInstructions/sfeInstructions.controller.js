@@ -41,17 +41,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         });
 
         this.activate();
-        $scope.$on('sfeFullScreenModal', function(event,arg){
-            $( "#sfeModalInstructionImageDiv" ).draggable({
-                handle: 'img',
-            });
-            if(self.instructionImage != null){
-                angular.element("#sfeMemotext").hide();
-                angular.element("#sfeModalImage").show();
-            }
-            angular.element("#instructionPopup").modal("show");
-
-        });
 
     }
 

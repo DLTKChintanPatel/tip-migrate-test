@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller'
+import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller'
 var parentScope = {};
 
 class SerialAssignFindFormController{
@@ -148,6 +150,32 @@ class SerialAssignFindFormController{
         this.findForm ={}
         this.findForm.routingReleased = true;
         this.serialAssignRowData = {}
+    }
+
+    //part number select
+
+    partNumber(){
+        angular.element('#partNumberdQuery').modal('show');
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(rowData){
+        angular.element('#partNumberdQuery').modal('hide');
+        angular.element('#findSerialAssignQuery').trigger('click');
+        this.findForm.partNumber = rowData[0].partNumber;
+    }
+
+    //work order select
+
+    workOrder(){
+        angular.element('#workOrderQuery').modal('show');
+        openWorkOrderFindForm(this, true);
+    }
+
+    workOrderFindFormGridClickOK(rowData){
+        angular.element('#workOrderQuery').modal('hide');
+        angular.element('#findSerialAssignQuery').trigger('click');
+        this.findForm.workOrder = rowData[0].workOrder;
     }
 }
 

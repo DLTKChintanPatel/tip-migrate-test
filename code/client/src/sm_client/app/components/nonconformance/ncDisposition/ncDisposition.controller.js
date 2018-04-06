@@ -554,7 +554,8 @@ class ncDispositionController extends NonconformanceController {
                 recordIsViewOnly: this.isNcViewOnly,
                 lineNumber: this.ncLineItem.lineNumber
             }
-            this.$state.go('app.nonconformance.nctaskplan', params);
+            // this.$state.go('app.nonconformance.nctaskplan', params);
+            super.navigateToPage('nctaskplan', params);
         });
     }
 
@@ -937,7 +938,8 @@ class ncDispositionController extends NonconformanceController {
                         this.ncData.ncRecord = data.ncRecord;
                         this.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncRecord, this.parentScope);
-                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        super.navigateToPage('ncapprovals', {}, true);
                     }
             });
         }
@@ -949,13 +951,16 @@ class ncDispositionController extends NonconformanceController {
 
     changeState(){
         if(this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'){
-            this.$state.go('app.nonconformance.ncclosure');
+            // this.$state.go('app.nonconformance.ncclosure');
+            super.navigateToPage('ncclosure');
         }
         else if(this.ncRecord.ncStatus == 'WA'){
-            this.$state.go('app.nonconformance.ncapprovals');
+            // this.$state.go('app.nonconformance.ncapprovals');
+            super.navigateToPage('ncapprovals');
         }
         else if(this.ncRecord.ncStatus == 'WCA'){
-            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            super.navigateToPage('nccausecorrectiveaction');
         }
     }
 
