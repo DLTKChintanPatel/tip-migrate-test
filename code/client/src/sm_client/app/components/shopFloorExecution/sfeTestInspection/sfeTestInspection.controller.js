@@ -36,7 +36,10 @@ class SfeTestInspectionController extends ShopFloorExecutionController {
 
     activate(){
         super.activate();    
-        
+        this.getGridAndData()
+            .then(hasMoreThanOne => {    
+                $log.info('TestInspectListController', hasMoreThanOne);
+            });
     }
 
     getListGridConfig(vari){
@@ -66,6 +69,44 @@ class SfeTestInspectionController extends ShopFloorExecutionController {
             $log.info('onRowClick', e);
         }        
         return gridConfig;   
+    }
+
+    getGridAndData() {
+        if(this.domain.currentOperationInfo.woOperationStepRecord){
+            let parms = {
+                workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,                        
+                businessUnit: super.getUser().getUserData().businessUnit,
+                masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
+                serials: null,
+                loginid: super.getUser().getUserData().loginId
+            };
+        return this.tiService.getTestInspectionListing(parms)
+            .then(data => {
+                $log.info('Received: ', data);
+                this.results = data;
+                this.sfeTestInspectionGridData = data.testInspectList;
+                this.selectedPartNumber = data.partNumber;
+                this.selectedDescription = data.partDescription;
+                this.selectedPartOnHold = data.partIsOnHold;
+                this.userHasSkillLevel = data.userHasSkillLevel;
+                
+                if (!this.userHasSkillLevel){
+                    this.disabledMessage = "Skill not assigned";
+                } else if (this.selectedPartOnHold){
+                    this.disabledMessage = "Part on hold";
+                }
+
+                // if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
+                //     this.navToTestInspectDetail(data, false);
+                // }
+
+                return (this.hasMoreThanOneRow(data.testInspectList));
+            });
+        
+        }
     }
 
 }

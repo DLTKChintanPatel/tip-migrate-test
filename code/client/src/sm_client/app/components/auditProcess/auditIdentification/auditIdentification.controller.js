@@ -13,6 +13,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
@@ -585,23 +587,25 @@ class AuditIdentificationController extends AuditProcessController {
         this.standardView = [
             {
                 id: 10,
-                elementType: "dropdown",
+                elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "LOCATION_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "locationCodeList",
                 bindValue: "location",
+                ngClickEventName: "openAmLocationFindForm",
             },
             {
                 id: 11,
-                elementType: "dropdown",
+                elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "factoryCodeList",
                 bindValue: "factoryCode",
+                ngClickEventName: "openAmFactoryFindForm",
             },
             {
                 id: 12,
@@ -1914,6 +1918,26 @@ class AuditIdentificationController extends AuditProcessController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);
+    }
+
+    //factory find form
+    openAmFactoryFindForm(){
+        angular.element('#factoryQuery').modal('show');
+        openFactoryFindForm(this);
+    }
+    factoryFindFormGridClickOK(RowData){
+        angular.element('#factoryQuery').modal('hide');
+        this.auditIdentificationData.amRecord.factoryCode = RowData[0].factoryCode;
+    }
+
+    //Location find form
+    openAmLocationFindForm(){
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, "AM");
+    }
+    locationFindFormGridClickOK(RowData){
+        angular.element('#locationQuery').modal('hide');
+        this.auditIdentificationData.amRecord.location = RowData[0].locateCode;
     }
 
 }

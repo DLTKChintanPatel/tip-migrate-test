@@ -99,7 +99,7 @@ class ReceiverFindFormController{
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: lang.PO_NUMBER,
+                caption: lang.PART_NUMBER,
             },
             {
                 alignment: 'center',
@@ -109,7 +109,7 @@ class ReceiverFindFormController{
             {
                 alignment: 'center',
                 dataField: 'poNumber',
-                caption: lang.PART_NUMBER,
+                caption: lang.PO_NUMBER,
             },
             {
                 alignment: 'center',

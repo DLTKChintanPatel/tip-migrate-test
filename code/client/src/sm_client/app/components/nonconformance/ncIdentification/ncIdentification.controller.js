@@ -7,6 +7,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
@@ -1047,13 +1049,14 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncRecNum",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "RECEIVER_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncRecNum",
+                ngClickEventName: "openNcReceiverFindForm",
             },
             {
                 id:  "ncPnRev",
@@ -1207,13 +1210,14 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "customerNumber",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "CUSTOMER",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "customerNumber",
+                ngClickEventName: "openNcCustomerFindForm",
             },
             {
                 id: "ncInspector",
@@ -1766,6 +1770,28 @@ class NcIdentificationController extends NonconformanceController {
 
     changeSelectedRow(){
         this.loadData();
+    }
+
+    //customer find form
+    openNcCustomerFindForm(){
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow){
+        angular.element('#customerQuery').modal('hide');
+        this.ncRecord.customerNumber = selectedRow[0].customer;
+    }
+
+    //receiver find form
+    openNcReceiverFindForm(){
+        angular.element('#receiverQuery').modal('show');
+        openReceiverFindForm(this);
+    }
+
+    receiverFindFormGridClickOK(selectedRow){
+        angular.element('#receiverQuery').modal('hide');
+        this.ncRecord.ncRecNum = selectedRow.receiverNum;
     }
 
 }

@@ -302,8 +302,8 @@ class LocationFindFormController{
         this.loginIdType = 'alternate';
         openLoginIdFindForm(this);
     }
-
-    loginIdFindFormGridClickOk(rowData){
+    
+    loginIdFindFormGridClickOK(rowData){
         angular.element('#loginIdQuery').modal('hide');
         openTab(event, 'findLocationQuery');
         if(this.loginIdType){
