@@ -270,7 +270,7 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(256);
         sb.append("select * ");
         sb.append("from G_ITEM_MASTER gim ");
-        sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS) ");
+        sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS ");
         sb.append("and gim.PART_NUMBER = (select PART_NUMBER  ");
         sb.append("		        from G_WORK_ORDERS  gwo");
         sb.append("		        where gwo.WORK_ORDER = :WORK_ORDER  ");
