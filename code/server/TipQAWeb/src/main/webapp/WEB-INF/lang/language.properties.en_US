@@ -305,20 +305,15 @@ STARTED_BY = Started By
 WAREHOUSE = Warehouse
 REINSPECTION = Reinspection
 
-
 #iptracebilty.html
 IP_INSPECTION_SERIAL_NUMBERS = IP Inspection - Serial Numbers
 PREVIOUS = Previous
 NEXT = Next
 
-
-
 #ncclosure.html
 NC_NUMBER = NC Number
 NC_QTY = NC Qty
 NC_STATUS = NC Status
-REASSIGN = Reassign
-PROCESS = Process
 LETTER = Letter
 HIGHEST_LETTER = Highest Letter
 QUANTITY = Quantity
@@ -340,14 +335,10 @@ TASK_PLAN = Task Plan
 DISPOSITION_INSTRUCTIONS = Disposition Instructions
 CLOSURE_COMMENTS = Closure Comments
 
-
-
 #ncCreate.html
 SUMMARY = Summary
 STANDARD_DISPOSITION = Standard Disposition
 ALLOCATE_OR_DEALLOCATE = Allocate / Deallocate
-
-
 
 #ncHeader.html
 SERIAL_NUMBER = Serial Number
@@ -364,7 +355,9 @@ FOUND = Found
 HOLD = Hold
 SUB_STEP_ORDER = Sub Step Order
 REWORK_OR_REPAIR = Rework/Repair
-
+REASSIGN = Reassign
+PROCESS = Process
+AUDIT_TRAIL = Audit Trail
 
 #nclist.html
 NONCONFORMANCE_STATUS = Nonconformance Status
@@ -378,11 +371,16 @@ NC_TYPE = NC Type
 NC_TYPE_DESCRIPTION = Description
 BIN_LOC_CODE = Bin Location Code
 CUSTOMER_NC_NUM = Customer NC Number
+CHECK_IN = Check In
+CHECK_OUT = Check Out
+RELEASE = Release
+
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
 RELEASE_NUM_REQUIRES_PO = Release Number requires a PO Number to be entered
-
+TRACEABILITY = Traceability
+PHYSICAL_ACCOUNTABILITY = Physical Accountability
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -907,7 +905,6 @@ BUYER = Buyer
 DATE_RESPONSE_RECEIVED = Date Response Received
 DATE_EXTENDED = Date Extended
 PART_CRITICALITY = Part Criticality
-REASSIGN = Reassign
 ERA_COMMENTS = ERA Comments
 DATA_ERA_COMPLETE = Date ERA Complete
 ERA_PERFORMED_BY = ERA Performed By
