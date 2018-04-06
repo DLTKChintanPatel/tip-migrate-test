@@ -574,6 +574,10 @@ ASSET_NUMBER = Asset Number
 FIND_NONCONFORMANCE = Find Nonconformance
 FIND_RECEIVER = Find Receiver
 FIND_LOGIN_ID = Find Login ID
+CUSTOMER_NAME2 = Customer Name 2
+COUNTRY = Country
+HOST_ADDRESS_ID = Host Address ID
+FIND_CUSTOMER = Find Customer
 
 
 #SRCAT General screen
