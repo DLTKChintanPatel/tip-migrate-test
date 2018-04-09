@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.service.OperationCodeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -78,6 +80,20 @@ public class OperationCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationDefectRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getOperationCodeAuditTrail", method = RequestMethod.PUT)
+    public OperationCodeAuditTrailResponseDTO getOperationDefectRelationListResponse(@RequestBody OperationCodeAuditTrailRequestDTO request){
+        OperationCodeAuditTrailResponseDTO response = null;
+        try {
+            response = operationCodeService.getOperationCodeAuditTrail(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationCodeAuditTrailResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

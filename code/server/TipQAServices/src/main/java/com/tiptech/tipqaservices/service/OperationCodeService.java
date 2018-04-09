@@ -3,12 +3,15 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
+import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
 import java.util.List;
@@ -54,6 +57,13 @@ public class OperationCodeService {
         OperationDefectRelationListResponseDTO response = null;
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response = operationDAO.getOperationDefectRelationList(request.getOperationCode(), businessUnits);
+        return response;
+    }
+    
+    public OperationCodeAuditTrailResponseDTO getOperationCodeAuditTrail(OperationCodeAuditTrailRequestDTO request){
+        OperationCodeAuditTrailResponseDTO response = new OperationCodeAuditTrailResponseDTO();
+        List<GOperationHist> historyList =  operationDAO.getOperationCodeAuditTrail(request.getOperationCode(), request.getBusinessUnit());
+        response.setgOperationHistList(historyList);
         return response;
     }
     
