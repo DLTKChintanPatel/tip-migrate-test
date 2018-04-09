@@ -1,21 +1,15 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-<!--
-    <div id="" class="white-bk">
-        <div id="QueryParentId" class="white-bk">
-            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
-        </div>
-        <div id="NCSurveyResultsParentId" class="white-bk"></div>
-        <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-            <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-            </div>
-            <div style="clear: both;"></div>
-        </div>
-    </div>
--->
 
     <div id="" class="white-bk">
-         <tipgrid
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="pull-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].CHECK_OUT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].CHECK_IN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].RELEASE}}</button>
+            </div>
+        </div>
+
+        <tipgrid
             gridcontainer="vm.ncListGridContainer"
             gridconfig="vm.ncListGridConfig"
             results="vm.ncListGridData"
@@ -28,36 +22,5 @@
             deletestate="vm.onGridConfigDeleteClick"
             pagescope="vm">
         </tipgrid>
-        <div class="fixed-footer-button" style="z-index:1000" ng-show="vm.ncPwAdmin.allowDocumentCreation == 'T'">
-           <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createNc()">{{vm.vari[0].CREATE}}</button>
-            </div> -->
-        </div>
     </div>
 </div>
-
-<!-- NC Type Select
-<div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.ncTypeListGridContainer" gridconfig="vm.ncTypeListGridConfig" results="vm.ncTypeListGridData"></tipgrid>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>     -->

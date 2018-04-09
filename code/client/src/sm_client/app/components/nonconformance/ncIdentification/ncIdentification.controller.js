@@ -3,7 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
@@ -31,15 +31,13 @@ class NcIdentificationController extends NonconformanceController {
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
-        this.isNcViewOnly = false;
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
         this.scope = $scope;
-
-
-        //this.loadData(this);
+        this.setIsStatusViewOnly(false);
+        this.domain.setReassignEnabled(true);
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
@@ -58,7 +56,7 @@ class NcIdentificationController extends NonconformanceController {
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
             self.$state.go(self.stateName, {}, {reload: self.stateName});
-            self.activate();;
+            self.activate();
          });
          $scope.$on('NC_RECORD_SAVE', function(event,arg){
             self.saveData();
@@ -66,23 +64,6 @@ class NcIdentificationController extends NonconformanceController {
 
          this.activate();
     }
-
-    // loadData(self) {
-    //     if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode) {
-    //         self
-    //     self.getNc(self.domain.getSelectedListRow()).then(data => {
-    //         self.domain.setNcData(data.data);
-
-    //         self.activate();
-    //         self.initUISortingOptions();
-    //         self.loadNcIdentificationData();
-    //         });
-    //     } else {
-    //         self.activate();
-    //         self.initUISortingOptions();
-    //         self.loadNcIdentificationData();
-    //     }
-    //}
 
      activate() {
         super.activate();
@@ -132,7 +113,6 @@ class NcIdentificationController extends NonconformanceController {
                         releaseNum: this.ncRecord.releaseNum,
                         isNcViewOnly: true
                     }
-
 
                     this.domain.setNcList([]);
                     this.domain.currentGridResults = []
@@ -409,70 +389,24 @@ class NcIdentificationController extends NonconformanceController {
         });
     }
 
-    reassignNcPrompt(){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
-            } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
-            }
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-    }
-
-    reassignNc(newWhoResp){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: this.ncRecord.ncSupplier,
-                ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
-            this.dataService.reassignNc(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    angular.element('#warningMess').modal('show');
-                }
-            });
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-    }
-
-    updateNcRecordFieldAfterReassign(ncRecord){
-        this.ncRecord.whoModified = ncRecord.whoModified
-        this.ncRecord.dateModified = ncRecord.dateModified
-        this.ncRecord.revision = ncRecord.revision
-        this.ncRecord.nextEscDate = ncRecord.nextEscDate
-        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId
-        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp
-        this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord, this.parentScope);
-    }
-
      /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isNcViewOnly = true;
+        this.setIsStatusViewOnly(true);
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if(this.ncIdentificationData.message){
             this.warningMessage = this.ncIdentificationData.message;
             angular.element('#warningMess').modal('show');
         }
+    }
+
+    setIsStatusViewOnly(disabled) {
+        this.isStatusViewOnly = disabled;
+        this.domain.setProcessEnabled(!disabled);
+    }
+
+    getIsStatusViewOnly() {
+        return this.isStatusViewOnly;
     }
 
     /** Validate Qty info */
@@ -862,8 +796,7 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.domain.getIsStateFromNcUIConfig() == true){
-                // this.setScreenViewOnly();
-                this.isNcViewOnly = true;
+                this.setIsStatusViewOnly(true);
                 this.isFromNcUIConfig = true;
             }
             else if(!this.userData.restrictSupplier){
@@ -1699,7 +1632,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openNcSupplierFindForm(){
-        if(this.isNcViewOnly != true){
+        if(!this.getIsStatusViewOnly()){
             angular.element('#supplierQuery').modal('show');
             openSupplierFindForm(this);
         }

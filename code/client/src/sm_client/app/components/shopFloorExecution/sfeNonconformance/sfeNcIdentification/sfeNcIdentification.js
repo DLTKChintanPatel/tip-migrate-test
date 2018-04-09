@@ -20,7 +20,6 @@ import ncIdentificationService from '../../../nonconformance/ncIdentification/nc
 import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
 import template from './sfeNcIdentification.html!text';
 
-
 let ncIdentificationComponent = function(){
     return {
         template,

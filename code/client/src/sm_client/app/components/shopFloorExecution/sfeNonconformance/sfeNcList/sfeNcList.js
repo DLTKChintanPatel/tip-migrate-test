@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import ncListService from '../../../nonconformance/ncList/ncList.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncList/ncList.controller';
-import template from './sfeNcList.html!text';
+import template from '../../../nonconformance/ncList/ncList.html!text';
 
 let ncListComponent = function(){
 	return {
