@@ -186,9 +186,9 @@ class SupplierStatusController extends CodeMaintenanceController {
             isAppliesToSupplierUpdating:true,
             isAppliesToPartUpdating: true,
             isAppliesToCommodityUpdating: true,
-            appliesToPart: row.appliesToPart == true || row.appliesToPart == "T"? "T":"F",
-            appliesToSupplier: row.appliesToSupplier == true || row.appliesToSupplier == "T"? "T":"F",
-            appliesToCommodity: row.appliesToCommodity == true || row.appliesToCommodity == "T"? "T":"F",
+            appliesToPart: row.appliesToPart,
+            appliesToSupplier: row.appliesToSupplier,
+            appliesToCommodity: row.appliesToCommodity,
             loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
@@ -198,6 +198,8 @@ class SupplierStatusController extends CodeMaintenanceController {
                 if (data.message) {      
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show'); 
+                }else{
+                    angular.merge(row, data.srValidStatus);
                 }
         });
     }
@@ -227,9 +229,9 @@ class SupplierStatusController extends CodeMaintenanceController {
             statusCode : row.statusCode,
             supplierStatus: row.supplierStatus,
             statusDesc : row.statusDesc,
-            appliesToPart: row.appliesToPart == true? "T":"F",
-            appliesToSupplier: row.appliesToSupplier == true? "T":"F",
-            appliesToCommodity: row.appliesToCommodity == true? "T":"F",
+            appliesToPart: row.appliesToPart,
+            appliesToSupplier: row.appliesToSupplier,
+            appliesToCommodity: row.appliesToCommodity,
             loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit,
         }
