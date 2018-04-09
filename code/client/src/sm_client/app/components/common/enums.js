@@ -135,6 +135,12 @@ class Enums {
             BEGINRIINSPECTION:13,
             BEGINSFEOPERATION:14
         };
+
+        // Operation Code
+        this.OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer"
+        this.OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList"
+        this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer"
+        this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation"
     }
 }
 

@@ -32,14 +32,14 @@ class ncClosureController extends NonconformanceController {
         this.scope = {};
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
-        this.isNcViewOnly = false;
         this.isFirstLoad = false;
-        this.isProcessVisible = true;
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData =[];
+        this.domain.setProcessEnabled(false);
+        this.domain.setReassignEnabled(false);
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncClosure tip:logout");
@@ -342,7 +342,7 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields() {
         this.isNcNonTraceable = false
         this.lookUpUIElementById["physicalQty"].isReadOnly = true
-        if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && this.isNcViewOnly == false) {
+        if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' && !this.getIsStatusViewOnly()) {
             this.lookUpUIElementById["physicalQty"].isReadOnly = false
             this.isNcNonTraceable = true;
         }
@@ -350,8 +350,8 @@ class ncClosureController extends NonconformanceController {
             this.isNcNonTraceable = true;
         }
 
-        if (this.ncData.ncPwadminObject.allowProcWcl == 'F' && this.ncRecord.ncStatus == 'WCL') {
-            this.isProcessVisible = false;
+        if (this.ncData.ncPwadminObject.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL') {
+            this.domain.setProcessEnabled(true);
         }
 
         // if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T'){
@@ -735,11 +735,21 @@ class ncClosureController extends NonconformanceController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isNcViewOnly = true;
+        this.setIsStatusViewOnly(true);
         this.clsAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
+
+    setIsStatusViewOnly(disabled) {
+        this.isStatusViewOnly = disabled;
+        this.domain.setProcessEnabled(!disabled);
+    }
+
+    getIsStatusViewOnly() {
+        return this.isStatusViewOnly;
+    }
+
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
@@ -784,8 +794,7 @@ class ncClosureController extends NonconformanceController {
             }
             super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
-                // this.setScreenViewOnly();
-                this.isNcViewOnly = true;
+                this.setIsStatusViewOnly(true);
                 this.isFromNcUIConfig = true;
             }
             else if(!this.userData.restrictSupplier){
@@ -833,7 +842,7 @@ class ncClosureController extends NonconformanceController {
         let params = {
             currentLetter: this.ncLineItem.ncLetter,
             fromState: this.$state.current.name,
-            recordIsViewOnly: this.isNcViewOnly,
+            recordIsViewOnly: this.getIsStatusViewOnly(),
             lineNumber: this.ncLineItem.lineNumber
         }
         this.$state.go('app.nonconformance.nctaskplan', params);
@@ -860,61 +869,6 @@ class ncClosureController extends NonconformanceController {
                 }
             });
         }
-    }
-
-    reassignNcPrompt(){
-         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
-            } else{
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
-            }
-         }
-         else{
-             this.warningMessage = this.vari[0].SAVE_NC_FIRST
-             angular.element('#warningMess').modal('show');
-         }
-    }
-
-    reassignNc(newWhoResp){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: this.ncRecord.ncSupplier,
-                ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
-            this.dataService.reassignNc(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    angular.element('#warningMess').modal('show');
-                }
-            });
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-    }
-
-    updateNcRecordFieldAfterReassign(ncRecord) {
-        this.ncRecord.whoModified = ncRecord.whoModified,
-        this.ncRecord.dateModified = ncRecord.dateModified,
-        this.ncRecord.revision = ncRecord.revision,
-        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
-        this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
     /** Save UI layout configuration into the database */

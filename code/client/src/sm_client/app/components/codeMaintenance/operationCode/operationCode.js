@@ -14,11 +14,13 @@ import Grid from '../../grid/grid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import operationCodeQuery from './operationCodeQuery/operationCodeQuery';
+import operationCodeList from './operationCodeList/operationCodeList';
 import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
 
 let operationCode = angular.module('app.operationcode', [
     'ui.router',
     'ui.bootstrap',
+    operationCodeList.name,
     operationCodeQuery.name,
     operationCodeSkillLevelRelation.name,
 ])

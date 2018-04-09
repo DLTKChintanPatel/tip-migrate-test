@@ -7,11 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
-// import ncApprovalsComponent from './ncApprovals.component';
 import ncApprovalsService from '../../../nonconformance/ncApprovals/ncApprovals.svc';
 // merged in from .component.js
-import template from './sfeNcApprovals.html!text';
 import controller from '../../../nonconformance/ncApprovals/ncApprovals.controller';
+import template from '../../../nonconformance/ncApprovals/ncApprovals.html!text';
 
 let ncApprovalsComponent = function(){
 	return {

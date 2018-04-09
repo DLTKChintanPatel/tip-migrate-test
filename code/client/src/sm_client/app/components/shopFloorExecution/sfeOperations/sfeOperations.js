@@ -7,6 +7,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import sfeOperationsComponent from './sfeOperations.component';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import sfeOperationsService from './sfeOperations.svc';
 
 let sfeOperations = angular.module('sfeOperations', [

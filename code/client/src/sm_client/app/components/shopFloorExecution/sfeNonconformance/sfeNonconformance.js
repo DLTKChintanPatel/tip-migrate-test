@@ -15,7 +15,7 @@ import ncApprovals from './sfeNcApprovals/sfeNcApprovals';
 import ncDiscrepancy from './sfeNcDiscrepancy/sfeNcDiscrepancy';
 import ncTaskPlan from './sfeNcTaskPlan/sfeNcTaskPlan';
 import ncDisposition from './sfeNcDisposition/sfeNcDisposition';
-// import ncTypeList from './sfeNcTypeList/sfeNcTypeList';
+import ncTypeList from './sfeNcTypeList/sfeNcTypeList';
 // import nonconformanceComponent from './sfeNonconformance.component';
 import nonconformanceDomain from '../../nonconformance/nonconformance.domain';
 import nonconformanceService from '../../nonconformance/nonconformance.svc';
@@ -45,8 +45,8 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncApprovals.name,
     ncTaskPlan.name,
     ncDisposition.name,
-    ncClosure.name //,
-    // ncTypeList.name
+    ncClosure.name,
+    ncTypeList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -63,5 +63,3 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
 .factory('nonconformanceservice', nonconformanceService.factory);
 
 export default sfeNonconformance;
-// export default nonconformance;
-// export default nonconformanceComponent;

@@ -2,27 +2,44 @@
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCodeSkillLevelController extends OperationCodeController {
-    constructor(operationCodeSkillLevelService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('operationCodeQuery', dataService, operationcodedomain,operationCodeSkillLevelService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(operationCodeSkillLevelRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('operationCodeSkillLevelRelation', dataService, operationcodedomain,operationCodeSkillLevelRelationService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
-        this.operationCodeSkillLevelService = operationCodeSkillLevelService;
+        this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;
-        this.warningMessage = ""
-        this.gridInstance = null;
-        this.gridConfig = this.getGridConfig();
-        
-        this.loadSkillLevelRelationList();
+        this.warningMessage = "";
+        this.operationCodeSkillLevelRelationListGridContainer = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER;
+        this.operationCodeSkillLevelRelationListGenericName = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
+        this.operationCodeSkillRelationListData = [];
 
+        //this.gridConfig = this.getGridConfig();
+                
+        this.loadData();
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
     }
-    getGridConfig(){
+
+    loadData(){
+        this.loadSkillLevelRelationList();
+        this.operationCodeSkillLevelRelationListGridConfig = this.skillRelationSetGridConfig(this);
+    }
+
+    skillRelationSetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.capabilityCodeService.getSkillRelationGridColumns();
+        gridConfig['columns'] = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['export'] = {
+            enabled: true
+        }
+        gridConfig['paging'] = {
+            pageSize: 0
+        }
+        gridConfig['height'] = 500
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
@@ -38,25 +55,29 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
         }  
+        gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeSkillLevelRelationListGridContainer, self.operationCodeSkillLevelRelationListGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, self, self.operationCodeSkillLevelRelationListGridContainer, self.operationCodeSkillLevelRelationListGenericName, self.operationCodeSkillLevelRelationListGridConfig, self.vari[0], self.qyeryButton);
+        }
         return gridConfig;
     }
 
     loadSkillLevelRelationList(){
         let params ={
-            operationCode: this.domain.operationCode,
-            businessUnit: this.domain.businessUnit
+            operationCode: this.domain.currentSelectedOperationRecord.operationCode,
+            businessUnit: this.domain.currentSelectedOperationRecord.businessUnit,
         }
-        this.operationCodeSkillLevelService.getOperationSkillRelationList(params).then(data =>{
+        this.operationCodeSkillLevelRelationService.getOperationSkillRelationList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#operationCodeSkillWarningModal").modal("show");
             }
             else{
                 if(data.opSkillRelationList){
-                    this.domain.opSkillRelationListData = data.opSkillRelationList;
+                    this.operationCodeSkillRelationListData = data.opSkillRelationList;
                 }
                 else{
-                    this.domain.opSkillRelationListData = [];
+                    this.operationCodeSkillRelationListData = [];
                 }
             }
         })

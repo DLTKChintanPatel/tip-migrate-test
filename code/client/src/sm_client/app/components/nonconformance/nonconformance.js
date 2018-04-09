@@ -7,6 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import ReassigneeFindForm from '../common/reassigneeFindForm/reassigneeFindForm';
 import ncList from './ncList/ncList';
 import ncIdentification from './ncIdentification/ncIdentification';
 import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
@@ -46,7 +47,8 @@ let nonconformance = angular.module('app.nonconformance', [
      ncTaskPlan.name,
      ncDisposition.name,
      ncClosure.name,
-     ncTypeList.name
+     ncTypeList.name,
+     'reassigneefindform'
     //  caDiscrepancy.name,
     //  caFollowUp.name
 ])

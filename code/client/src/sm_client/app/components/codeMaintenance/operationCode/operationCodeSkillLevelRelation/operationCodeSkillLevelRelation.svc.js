@@ -7,28 +7,28 @@ class OperationCodeSkillLevelRelationService
         this.dataService = dataService;
     }
 
-    getOperationSkillLevelList(params){
+    getOperationSkillRelationList(params){
         return this.dataService.getOperationSkillRelationList(params).then(result => result.data);
     }
     
-    getSkillRelationGridColumns() {
+    getSkillRelationGridColumns(lang) {//fix after everything is working
         let columns = [
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'gOperationToSkill.operationCode',
-                caption: 'Capability Code'
+                caption: 'Operation Code'
             }, 
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'description',
+                dataField: 'operationDescription',
                 caption: 'Description'
             }, 
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'gOperationToSkill.BusinessUnit',
+                dataField: 'gOperationToSkill.businessUnit',
                 caption: 'Business Unit'
             }
         ];
@@ -36,7 +36,7 @@ class OperationCodeSkillLevelRelationService
     }
 
     static factory (dataService) {
-        return new OperationCodeQueryService(dataService);
+        return new OperationCodeSkillLevelRelationService(dataService);
     }
 }
 
