@@ -101,22 +101,20 @@ class AuditIdentificationController extends AuditProcessController {
         this.initAttachmentBars();
         this.initUISortingOptions();
 		//Do not load data if fromState is UI config
-        if(!this.domain.getAuditIdentificationParams().auditTypeCode){
-            if (this.auditParams) {
-                this.loadAuditIdentificationData(this.auditParams);
-                this.domain.setAuditIdentificationParams(this.auditParams);
+        if (this.auditParams) {
+            this.loadAuditIdentificationData(this.auditParams);
+            this.domain.setAuditIdentificationParams(this.auditParams);
+        }
+        else if(this.auditamsn){
+            let params = {
+                amSn: this.auditamsn,
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                isAuditReadOnly: true,
             }
-            else if(this.auditamsn){
-                let params = {
-                    amSn: this.auditamsn,
-                    loginId: this.userData.loginId,
-                    businessUnit: this.userData.businessUnit,
-                    isAuditReadOnly: true,
-                }
-                this.loadAuditIdentificationDataFromAmsn(params);
-            } else {
-                this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
-            }
+            this.loadAuditIdentificationDataFromAmsn(params);
+        } else {
+            this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
         }
         this.setProcessCodeListGridAndData(self.vari);
         this.setCommodityCodeListGridAndData(self.vari);
@@ -882,6 +880,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     applyMenuItemAccess() {
+        $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if(this.userData.restrictSupplier || this.isRecordLocked || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C") ){
@@ -907,6 +906,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     enableDisableFields(){
+        $log.info("enableDisableFields");
         if(this.amTypeData){
             if(this.amTypeData.locationValidate == "D"){
                 this.lookUpUIElementById["10"].isVisible = false;
