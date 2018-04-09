@@ -543,23 +543,23 @@ class AuditProcessController extends ComponentController {
 
     }
 
-    showAuditTrail() {
-        let params = {};
-        params.amsn = this.sequenceNumber;
-        params.module = "AM";
-        params.businessUnit = this.businessUnit;
+    // showAuditTrail() {
+    //     let params = {};
+    //     params.amsn = this.sequenceNumber;
+    //     params.module = "AM";
+    //     params.businessUnit = this.businessUnit;
         
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + '/getAuditTrail';
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-        this.addFieldsToDownloadForm(params, form);
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + '/getAuditTrail';
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+    //     this.addFieldsToDownloadForm(params, form);
 
-        document.body.appendChild(form);
+    //     document.body.appendChild(form);
 
-    }
+    // }
 
     downloadReport(){
         if(this.validateRequestData()){

@@ -1106,6 +1106,10 @@ class DataService {
         return this.doPut('web/getUserPreferences', params);
     }
 
+    getAuditTrail(params){
+        return this.doPut('/getAuditTrail',params);
+    }
+
     // Audit Management server calls
     // TODO Remove this call
     getAuditList(params){

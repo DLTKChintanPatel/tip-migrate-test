@@ -132,37 +132,6 @@ class AppController extends ComponentController {
             return dashboardQueries;
         };
 
-        /* var dummyDashboardQueries = [
-            {
-                id: "q1",
-                title: "My 1st Query",
-                description: "Desc - 1st Query",
-                recommendedChartType: "bar",
-                sql: "select * from table",
-            },
-            {
-                id: "q2",
-                title: "My 2nd Query",
-                description: "Desc - 2nd Query",
-                recommendedChartType: "line",
-                sql: "select count(*) from table",
-            },
-            {
-                id: "q3",
-                title: "My 3rd Query",
-                description: "Desc - 3rd Query",
-                recommendedChartType: "candle",
-                sql: "select something from table",
-            },
-            {
-                id: "q4",
-                title: "My 4th Query",
-                description: "Desc - 4th Query",
-                recommendedChartType: "bubble",
-                sql: "select bubble from table",
-            }
-        ]; */
-
         this.setInitialData = () =>{
             this.MRUData = this.dataService.getMRU().workorder;
             this.vari = this.dataService.returnLanguage();

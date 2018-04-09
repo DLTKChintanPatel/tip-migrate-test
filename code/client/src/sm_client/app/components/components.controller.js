@@ -5,6 +5,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
+import GridController from './grid/grid.controller';
 import Enums from './common/enums'
 
 /** Contains the USER information */
@@ -748,6 +749,157 @@ class ComponentController {
                 arr.pop();
             }
         }
+    }
+
+    showAuditTrail(moduleName, moduleSn){
+        $log.info('showAuditTrail clicked')
+        if(!moduleName || !moduleSn){
+            $log.error('Seelct record to view audit trail.');
+            return;
+        }
+        angular.element('#auditTrailGrid').modal('show');
+        this.allAuditTrails = this.getAllAuditTrails(moduleName, moduleSn);
+        this.initAuditTrailGridHeader();
+        this.initAuditTrailGridContainers();
+        this.initAuditTrailGridConfigs();
+        this.initAuditTrailGridData();
+
+        /**Uncomment following code when server is ready**/
+
+        // this.allAuditTrails = this.getAllAuditTrails().then(data => {
+        //     this.initAuditTrailGridContainers();
+        //     this.initAuditTrailGridConfigs();
+        //     this.initAuditTrailGridData();
+        // });
+    }
+
+    getAllAuditTrails(moduleName, moduleSn){
+
+        let allData = [];
+        allData.push(this.getAuditTrailDummyData());
+        allData.push(this.getAuditTrailDummyData());
+        allData.push(this.getAuditTrailDummyData());
+        allData.push(this.getAuditTrailDummyData());
+        allData.push(this.getAuditTrailDummyData());
+        allData.push(this.getAuditTrailDummyData());
+        return allData;
+
+
+         /**Uncomment following code when server is ready**/
+        //  let params = {
+        //      businessUnit: this.userData.businessUnit,
+        //      moduleName: moduleName,
+        //      moduleSn: moduleSn
+        //  }
+        // return this.dataService.getAuditTrail(params).then(data => {
+        //     let response = data.data;
+        //     return response;
+        // });
+    }
+
+    initAuditTrailGridHeader(){
+        this.auditTrailGridHeaders = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName;
+        } 
+    }
+
+    initAuditTrailGridContainers(){
+        this.auditTrailGridContainers = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
+        } 
+    }
+
+    initAuditTrailGridConfigs(){
+        this.auditTrailGridConfigs = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i);
+        } 
+    }
+
+    initAuditTrailGridData(){
+        this.auditTrailGridData = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
+        } 
+    }
+
+    getAuditTrailGridConfig(index){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig['columns'] = this.getAuditTrailGridColumns(index);
+        return gridConfig;
+    }
+
+    getAuditTrailGridColumns(index) {
+        let dataFromDb =  this.allAuditTrails[index];
+        return dataFromDb.columnNames;
+    }
+
+    getAuditTrailGridData(index) {
+        let dataFromDb = this.allAuditTrails[index];
+        return dataFromDb.rowData;
+    }
+
+    getAuditTrailDummyData(){
+        let data = {
+            tableName : 'auditRecord',
+            columnNames : [
+                {
+                    dataField: 'supplier'
+                },
+                {
+                    dataField: 'siteCode'
+                },
+                {
+                    dataField: 'auditType'
+                }, 
+                {
+                    dataField: 'amsn'
+                },
+                {
+                    dataField: 'revision'
+                }
+            ] ,
+            columnValues: [
+                {
+                    supplier: '9',
+                    siteCode: 'SITE1',
+                    amsn: '1',
+                    auditType: 'ISO',
+                    revision: "1"
+                },
+                {
+                    supplier: '9',
+                    siteCode: 'SITE1',
+                    amsn: '1',
+                    auditType: 'ISO',
+                    revision: "2"
+                },
+                {
+                    supplier: '9',
+                    siteCode: 'SITE1',
+                    amsn: '1',
+                    auditType: 'ISO',
+                    revision: "3"
+                },
+                {
+                    supplier: '9',
+                    siteCode: 'SITE1',
+                    amsn: '1',
+                    auditType: 'ISO',
+                    revision: "4"
+                },
+                {
+                    supplier: '9',
+                    siteCode: 'SITE1',
+                    amsn: '1',
+                    auditType: 'ISO',
+                    revision: "5"
+                }
+            ]
+        }
+        return data;
     }
 
 }
