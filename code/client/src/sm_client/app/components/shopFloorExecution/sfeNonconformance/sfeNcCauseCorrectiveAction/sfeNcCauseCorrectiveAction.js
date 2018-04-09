@@ -7,11 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-// import ncCauseCorrectiveActionComponent from './ncCauseCorrectiveAction.component';
 import ncCauseCorrectiveActionService from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.controller';
-import template from './sfeNcCauseCorrectiveAction.html!text';
+import template from '../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.html!text';
 
 
 let ncCauseCorrectiveActionComponent = function(){

@@ -8,11 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-// import ncDiscrepancyComponent from './ncDiscrepancy.component';
 import ncDiscrepancyService from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.controller';
-import template from './sfeNcDiscrepancy.html!text';
+import template from '../../../nonconformance/ncDiscrepancy/ncDiscrepancy.html!text';
 
 let ncDiscrepancyComponent = function(){
 	return {

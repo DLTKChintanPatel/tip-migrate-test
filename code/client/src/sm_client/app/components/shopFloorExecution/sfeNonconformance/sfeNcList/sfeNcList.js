@@ -6,7 +6,6 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-// import ncListComponent from './ncList.component';
 import ncListService from '../../../nonconformance/ncList/ncList.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncList/ncList.controller';
