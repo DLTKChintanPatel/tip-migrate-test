@@ -736,6 +736,7 @@ public class ConfigurationService {
         statusCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(statusCode);
         response.setIsSuccess(isSuccess);
+        response.setSrValidStatus(statusCode);
         return response;
     }
 
