@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
-import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -30,7 +29,6 @@ import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -45,7 +43,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
@@ -1401,15 +1399,17 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmType> getAmTypeForScheduling(List<String> businessUnit, List<String> auditTypesToEdit) throws Exception {
-        List<AmType> amTypeRecord = null;
+        List<AmType> amTypeList = null;
         try {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AmType.class);
             cr.add(Restrictions.eq("RStatus", "A"));
             cr.add(Restrictions.in("businessUnit", businessUnit));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
+            cr.addOrder(Order.asc("typeOrder"));
+            cr.addOrder(Order.asc("auditTypeCode"));
 
-            amTypeRecord = cr.list();
+            amTypeList = cr.list();
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for editing.")
@@ -1421,7 +1421,7 @@ public class AuditDAO extends BaseDAO{
             logger.log(Level.ERROR, strBuild.toString(), ex);
             throw new Exception("There are no AM types configured for editing. Please verify user setup.");
         }
-        return amTypeRecord;
+        return amTypeList;
     }
     
     public List<AmObjComments> getObjectiveComments(String description,List<String>businessUnitList){
