@@ -116,7 +116,7 @@ class SupplierQueryController extends SupplierMasterController {
                     super.getSupplierSites();
                     this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                    this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
                 }
             }     
             
@@ -128,7 +128,7 @@ class SupplierQueryController extends SupplierMasterController {
                     super.getSupplierSites();
                     this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                    this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
                 this.changeSelectedRow();
             }
             else{
@@ -149,7 +149,7 @@ class SupplierQueryController extends SupplierMasterController {
                 $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
                 this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                 this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
                 this.navigateToGeneralTab(this.smRowData);
             }
         }
@@ -282,7 +282,7 @@ class SupplierQueryController extends SupplierMasterController {
             }
             //this.drawAsterisks();
             this.applyMenuItemAccess();  
-            this.domain.setSupplierReadOnly(this.smRecord.businessUnit == this.userData.businessUnit ? false : true);
+            this.domain.setSupplierReadOnly((this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A')? false : true);
             // this.domain.query = this.getDefaultQuery();
             // this.domain.setQuery(this.domain.query);
             // this.loadSupplierList(this.domain.query);
@@ -638,7 +638,7 @@ class SupplierQueryController extends SupplierMasterController {
                 this.smRecord.lastReceipt = data.data.VLastRec;
 
                 // super.setHeaderInfo(this.smRecord);
-                if ( this.smRecord.businessUnit == this.userData.businessUnit ) {
+                if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
                     this.domain.setSupplierReadOnly(false);
                 } else {
                     this.domain.setSupplierReadOnly(true);

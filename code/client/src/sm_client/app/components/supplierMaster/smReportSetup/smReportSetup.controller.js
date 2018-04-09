@@ -68,7 +68,7 @@ class SmReportSetupController extends SupplierMasterController {
         var self = this;
         $scope.$on('SUPPLIER_CHANGED', (event) => {
             $log.info("smReportSetup SUPPLIER_CHANGED");
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -100,7 +100,7 @@ class SmReportSetupController extends SupplierMasterController {
 
         $scope.$on('SITE_CODE_CHANGED', (event) => {
             $log.info("smReportSetup SITE_CODE_CHANGED");
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
