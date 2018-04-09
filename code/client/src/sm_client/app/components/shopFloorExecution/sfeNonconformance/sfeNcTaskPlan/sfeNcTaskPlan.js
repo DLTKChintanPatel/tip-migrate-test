@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import ncTaskPlanService from '../../../nonconformance/ncTaskPlan/ncTaskPlan.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncTaskPlan/ncTaskPlan.controller';
-import template from './sfeNcTaskPlan.html!text';
+import template from '../../../nonconformance/ncTaskPlan/ncTaskPlan.html!text';
 
 let ncTaskPlanComponent = function(){
     return {

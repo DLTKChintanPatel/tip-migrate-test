@@ -9,11 +9,10 @@ import Grid from '../../../grid/grid';
 import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-// import ncDispositionComponent from './ncDisposition.component';
 import ncDispositionService from '../../../nonconformance/ncDisposition/ncDisposition.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncDisposition/ncDisposition.controller';
-import template from './sfeNcDisposition.html!text';
+import template from '../../../nonconformance/ncDisposition/ncDisposition.html!text';
 
 let ncDispositionComponent = function(){
 	return {
