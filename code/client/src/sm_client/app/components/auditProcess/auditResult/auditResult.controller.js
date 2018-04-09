@@ -804,7 +804,7 @@ class AuditResultController extends AuditProcessController {
     getCriteriaSectionMemoText(rowData) {
         let instMemoReqDto = {
             mtsn: rowData.instMtsn,
-            businessUnit: rowData.amResult.businessUnit
+            businessUnit: rowData.amResult.origBusinessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
@@ -991,7 +991,9 @@ class AuditResultController extends AuditProcessController {
 
         var CriteriaMemo = {
             criteriaCode: criteriaCode.amResult.critCode,
-            instructionText: " ", resultText: " ", instMtsn: criteriaCode.instMtsn,
+            instructionText: " ", 
+            resultText: " ", 
+            instMtsn: criteriaCode.instMtsn,
             resultMtsn: criteriaCode.amResult.resultMtsn
         };
 

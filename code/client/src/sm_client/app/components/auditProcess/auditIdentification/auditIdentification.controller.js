@@ -1653,6 +1653,7 @@ class AuditIdentificationController extends AuditProcessController {
         else{
             this.auditIdentificationData.objCommentText = data;
         }
+        this.updatedObjComment();
     }
 
     openAssignedToFindForm(){
