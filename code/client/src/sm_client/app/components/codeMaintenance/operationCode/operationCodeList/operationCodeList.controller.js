@@ -12,7 +12,7 @@ class OperationCodeListController extends OperationCodeController {
         this.domain = operationcodedomain;
         this.qyeryButton = false;
         this.operationCodeListGridContainer = this.enums.OPERATION_CODE_LIST_GRID_CONTAINER;
-        this.operationCodeListGenericName = this.enums.OPERARTION_CODE_LIST_GENERIC_NAME;
+        this.operationCodeListGenericName = this.enums.OPERATION_CODE_LIST_GENERIC_NAME;
         this.operationCodeListGridCanEdit = false
         this.operationCodeListGridData =[]
         this.warningMessage = "";

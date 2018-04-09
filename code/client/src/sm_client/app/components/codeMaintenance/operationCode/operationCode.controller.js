@@ -16,10 +16,10 @@ class OperationCodeController extends ComponentController{
         // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
         //     this.gridCanEdit = false;
         // }
-        this.vari = this.dataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
+         this.vari = this.dataService.returnLanguage();
+        // if (!this.vari) {
+        //     this.initLanguage($timeout);
+        // }
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

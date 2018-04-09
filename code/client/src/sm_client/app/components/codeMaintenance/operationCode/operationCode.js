@@ -16,13 +16,18 @@ import Grid from '../../grid/grid';
 import operationCodeQuery from './operationCodeQuery/operationCodeQuery';
 import operationCodeList from './operationCodeList/operationCodeList';
 import operationCodeDetails from './operationCodeDetails/operationCodeDetails';
+import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
+import operationCodeDefectRelation from './operationCodeDefectRelation/operationCodeDefectRelation';
 
 let operationCode = angular.module('app.operationcode', [
     'ui.router',
     'ui.bootstrap',
+    operationCodeList.name,
     operationCodeQuery.name,
     operationCodeList.name,
     operationCodeDetails.name
+    operationCodeSkillLevelRelation.name,
+    operationCodeDefectRelation.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
