@@ -116,7 +116,11 @@ class SourceInspectionController extends ComponentController{
                     this.supplierLength = this.userData.suppliers.length;
                     if (this.supplierLength == 1) {
                         this.supplier = this.userData.suppliers[0];
-                        this.updateSiteCode();
+                        if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'F'){
+                            this.disableSupplierField = true;
+                        }else{
+                            this.updateSiteCode();
+                        }
                     }
                     this.siConfigData = data.riSetup;
                     this.domain.setSiConfig(this.siConfigData);
@@ -233,6 +237,7 @@ class SourceInspectionController extends ComponentController{
                     //Auto populate supplier and sitecode associated to po line and disable the input field.
                     this.supplier = this.siPoRecord.supplier;
                     this.siteCode = this.siPoRecord.siteCode;
+                    this.updateSiteCode();
                     if(this.supplier){
                         this.disableSupplierField = true;
                     }
@@ -406,6 +411,9 @@ class SourceInspectionController extends ComponentController{
             for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
                 this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
             }
+            if(this.supplierLength && this.supplierLength ==1 && this.siteCodeList.length == 1){
+                this.disableSupplierField = true;
+            }
             if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
                 this.siteCode = this.siteCodeList[0];
             }
@@ -503,6 +511,7 @@ class SourceInspectionController extends ComponentController{
 
     supplierFindFormGridClickOK(supplier) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.disableSupplierField = false;
         this.supplier = supplier.supplierNumber;
     }
 
