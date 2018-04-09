@@ -1897,7 +1897,7 @@ QTY_SHIPPED = Quantity Shipped
 QTY_IN_WIP = Quantity In Wip
 WHO_MODIFIED = Who Modified
 TRANSACTIONS = Transactions
-
+FULL_SCREEN =  Full Screen
 #SFE Work Order Status
 
 #SFE - Operations
