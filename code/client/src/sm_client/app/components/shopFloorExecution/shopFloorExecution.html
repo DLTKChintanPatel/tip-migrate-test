@@ -73,14 +73,13 @@
             </div>
 
             <div class="col-sm-3">
-                <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
+                <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
                     <i class="glyphicon glyphicon-search noMargin"></i>
                 </button>
 <!--                 <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
                     <i class="glyphicon glyphicon-search noMargin"></i>
                 </button>
  -->
-                <span>
             </div>
 
             <div class="col-sm-6">
@@ -91,17 +90,17 @@
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
                         <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keyup="$event.keyCode == 13 && vm.qeQueryBegin()" />
                         <datalist id="mruList">
-                                <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}">
+                                <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
                         </datalist>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px;margin-right: -10px">
-                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></button>
+                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></span></button>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                        <button class="btn btn-md btn-default " ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></button>
+                        <button class="btn btn-md btn-default " ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                        <button class="btn btn-md btn-default " ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></button>
+                        <button class="btn btn-md btn-default " ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
                     </div>
                 </div>
             </div>
@@ -194,7 +193,9 @@
                     {{vm.vari[0].TRANSACTIONS}}
                 </a>
         </li>
-    </ul>
+    </ul> 
+</div>
+</div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="col-md-1 col-sm-1">
                 <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
@@ -218,14 +219,13 @@
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
+            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
         </div>
     </div>
-    </div>
-</div>
     <ui-view></ui-view>
 </div>
 
-<tipitemmastercontrolform lang='vm.vari[0]' pagescope='vm'></tipitemmastercontrolform>
+<tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
@@ -550,13 +550,13 @@
 </div>
 
 <!-- Work Order Find Form -->
-<tipworkorderfindform lang='vm.vari[0]' pagescope='vm' ></tipworkorderfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ></tipworkorderfindform>
 
 <!-- Part Number Find Form -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 
 <!-- Operation Find Form -->
-<tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 
 <!-- Non Serialized WO Completions -->
 
@@ -614,16 +614,16 @@
                     </div>
                     <div class="col-sm-8">
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md  btn-primary " ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_OFF_TRANSACTION}}</span>
+                            <button class="btn btn-md  btn-primary " ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" > <span class="glyphicon glyphicon-time"></span></button> <span> {{vm.vari[0].INSERT_TIMER_OFF_TRANSACTION}}</span>
                         </div>
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md  btn-default " ng-attr-title="{{vm.vari[0].CLOCK_ON}}" > <span class="glyphicon glyphicon-time"></button> <span> {{vm.vari[0].INSERT_TIMER_ON_TRANSACTION}}</span>
+                            <button class="btn btn-md  btn-default " ng-attr-title="{{vm.vari[0].CLOCK_ON}}" > <span class="glyphicon glyphicon-time"></span></button> <span> {{vm.vari[0].INSERT_TIMER_ON_TRANSACTION}}</span>
                         </div>
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md btn-default " > <span class="fa fa-refresh"></button> <span> {{vm.vari[0].REFRESH_SCREEN}}</span>
+                            <button class="btn btn-md btn-default " > <span class="fa fa-refresh"></span></button> <span> {{vm.vari[0].REFRESH_SCREEN}}</span>
                         </div>
                         <div class="margin-btn-rows" style="display: block;">
-                            <button class="btn btn-md btn-default "> <span class="fa fa-eraser"></button> <span> {{vm.vari[0].CLEAR_SCREEN}}</span>
+                            <button class="btn btn-md btn-default "> <span class="fa fa-eraser"></span></button> <span> {{vm.vari[0].CLEAR_SCREEN}}</span>
                         </div>
                         <div class="margin-btn-rows" style="display: block;">
                             <button class="btn btn-md btn-default"> <span class="glyphicon glyphicon-fullscreen"></span></button>  <span> {{vm.vari[0].EXPAND_TABBED_FORM_INTO_POP_UP_WINDOW}}</span>
