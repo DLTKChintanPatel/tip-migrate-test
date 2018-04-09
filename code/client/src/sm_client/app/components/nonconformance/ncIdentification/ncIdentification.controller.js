@@ -220,6 +220,7 @@ class NcIdentificationController extends NonconformanceController {
 
     updateViews(){
         $log.info('updateViews');
+        this.lookUpUIElementById["ncSupplier"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput"
         this.formatDate();
         this.populateCodes();
         this.ncRecordOrig = angular.copy(this.ncRecord);

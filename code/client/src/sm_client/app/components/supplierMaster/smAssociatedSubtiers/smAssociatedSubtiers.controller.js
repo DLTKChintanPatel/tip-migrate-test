@@ -64,7 +64,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
@@ -88,7 +88,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {

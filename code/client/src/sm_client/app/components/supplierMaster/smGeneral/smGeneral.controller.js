@@ -51,7 +51,7 @@ class SmGeneralController extends SupplierMasterController {
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();  
                 self.loadSMGeneralData();
-                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                     self.domain.setSupplierReadOnly(true);
                     self.setScreenViewOnly();
                 } else {
@@ -70,7 +70,7 @@ class SmGeneralController extends SupplierMasterController {
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();  
                 self.loadSMGeneralData();
-                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                     self.domain.setSupplierReadOnly(true);
                     self.setScreenViewOnly();
                 } else {

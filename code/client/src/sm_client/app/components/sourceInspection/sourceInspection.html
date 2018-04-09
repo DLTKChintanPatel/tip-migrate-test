@@ -85,12 +85,8 @@
                                         <label>{{vm.vari[0].SUPPLIER}}</label><span class="required">*</span>
                                     </div>
                                     <div class="col-sm-8" ng-if="!vm.internalUser">
-                                        <div ng-if="vm.supplierLength == 1">
-                                            <input type="text" class="form-control" ng-model="vm.supplier" />
-                                            <br/>
-                                        </div>
-                                        <div ng-if="vm.supplierLength > 1">
-                                            <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers" ng-change="vm.updateSiteCode()"></select>
+                                        <div>
+                                            <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers" ng-disabled="vm.disableSupplierField" ng-change="vm.updateSiteCode()"></select>
                                             <br/>
                                         </div>
                                     </div>
@@ -109,11 +105,7 @@
                                         <label>{{vm.vari[0].SITE_CODE}}</label>
                                     </div>
                                     <div class="col-sm-8" ng-if="!vm.internalUser">
-                                        <div ng-if="vm.supplierLength == 1">
-                                            <input type="text" class="form-control" ng-model="vm.siteCode" ng-disabled="vm.disableSupplierField">
-                                            <br/>
-                                        </div>
-                                        <div ng-if="vm.supplierLength > 1">
+                                        <div>
                                             <select class="form-control" ng-model="vm.siteCode" ng-disabled="vm.disableSupplierField" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"
                                                 ng-change="vm.getDefaultContacts()"></select>
                                             <br/>

@@ -798,6 +798,8 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updateViews(){
         $log.info('updateViews');
+        this.lookUpUIElementById["caSupplier"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput";
+        this.lookUpUIElementById["factoryCode"].elementType = this.caIdentificationData.caTypes.useCaTypeToFactory == "T"? "dropdown": "searchableinput";
         this.formatDate();
         this.populateCodes();
         if(this.caRecord) {
