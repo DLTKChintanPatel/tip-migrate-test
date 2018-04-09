@@ -15,7 +15,7 @@ import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
-import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -29,6 +29,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -387,14 +388,22 @@ public class CriteriaDAO extends BaseDAO{
        return response;
     }
        
-    public RiCommCritIntfc getDefaultCrit(List<String> businessUnits){
+    public CriteriaIntfc getDefaultCrit(String businessUnit){
        Session session = sessionFactory.getCurrentSession();
+       
+       DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(RiCriteria.class);
+       Projection proj = Projections.max("critRev");
+       maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit)); 
+       maxRevisionQuery.add(Restrictions.eq("critCode", "DFLT"));   
+       maxRevisionQuery.add(Restrictions.eq("critStatus", "A"));   
+       maxRevisionQuery.add(Restrictions.eq("sourceInsp", "T"));   
+       maxRevisionQuery.setProjection(proj); 
+       
        Criteria cr = session.createCriteria(RiCriteria.class);
-       cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("critCode", "DFLT"));
-       cr.add(Restrictions.eq("critStatus", "A"));
-       cr.add(Restrictions.eq("sourceInsp", "T"));
-       RiCommCritIntfc siSuppRecord = (RiCommCritIntfc) cr.uniqueResult();
+       cr.add(Subqueries.propertyEq("critRev", maxRevisionQuery));
+       CriteriaIntfc siSuppRecord = (CriteriaIntfc) cr.uniqueResult();
        return siSuppRecord;
     }
     

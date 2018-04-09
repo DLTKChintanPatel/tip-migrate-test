@@ -90,7 +90,7 @@ public class LocationDAO extends BaseDAO{
             cr.add(Restrictions.eq(StringHelper.formatAppliesTo(req.getModuleType()), "T"));
         }
         if(!StringHelper.isNullorEmpty(req.getLocationCode())){
-            cr.add(Restrictions.eq("locationCode", req.getLocationCode()));
+            cr.add(Restrictions.eq("locateCode", req.getLocationCode()));
         }
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             cr.add(Restrictions.eq("locateCodeDesc", req.getDescription()));

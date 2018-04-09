@@ -1371,7 +1371,13 @@ public class SourceInspectionService {
             
             if (siCriteriaDTOList.isEmpty()) {
                 if ("T".equals(riSetup.getUseDefIfnoCrit())) {
-                    RiCommCritIntfc defaultCriteriaList = criteriaDAO.getDefaultCrit(businessUnits);
+                    String businessUnitForCriteria = null;
+                    if ((siInitiateRequestDTO.getMasterBusinessUnit() == null) || (siInitiateRequestDTO.getMasterBusinessUnit().trim().length() == 0)) {
+                        businessUnitForCriteria = siInitiateRequestDTO.getBusinessUnit();
+                    } else {
+                        businessUnitForCriteria = siInitiateRequestDTO.getMasterBusinessUnit();
+                    }
+                    CriteriaIntfc defaultCriteriaList = criteriaDAO.getDefaultCrit(businessUnitForCriteria);
                     siCriteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, siInitiateRequestDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit()));
                 } else {
                     //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
@@ -1573,7 +1579,7 @@ public class SourceInspectionService {
         return sourceInspectionCriteriaList;
     }
 
-    private List<SourceInspectionCriteriaDTO> loadDefaultCriteria(RiCommCritIntfc riDefaultCriteriaList, Integer lotQty, RiSetup riSetup, String businessUnit) throws Exception {
+    private List<SourceInspectionCriteriaDTO> loadDefaultCriteria(CriteriaIntfc riDefaultCriteriaList, Integer lotQty, RiSetup riSetup, String businessUnit) throws Exception {
         List<SourceInspectionCriteriaDTO> sourceInspectionCriteriaDTOList = new ArrayList();
         SourceInspectionCriteriaDTO sourceInspectionCriteriaDTO = new SourceInspectionCriteriaDTO();
 

@@ -671,47 +671,47 @@ public class SupplierMasterControllerTest {
      * Test of getProcessCodesForSr method, of class SupplierMasterController.
      */
     //@Ignore
-    @Test
-    public void testGetProcessCodesForSr() {
-        try {
-            //Arrange
-            BaseSupplierRequestDTO req = null;
-            SupplierMasterController instance = new SupplierMasterController();
-            ProcessCodeListDTO expResult = null;
-
-            //Act
-            ProcessCodeListDTO result = instance.getProcessCodesForSr(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetProcessCodesForSr + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessCodesForSr + nullRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testGetProcessCodesForSr() {
+//        try {
+//            //Arrange
+//            BaseSupplierRequestDTO req = null;
+//            SupplierMasterController instance = new SupplierMasterController();
+//            ProcessCodeListDTO expResult = null;
+//
+//            //Act
+//            ProcessCodeListDTO result = instance.getProcessCodesForSr(req);
+//
+//            //Assert
+//            assertEquals(expResult, result);
+//            System.out.println(testGetProcessCodesForSr + nullRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetProcessCodesForSr + nullRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getProcessCodesForSr method, of class SupplierMasterController.
      */
     //@Ignore
-    @Test
-    public void testGetProcessCodesForSr_EmptyRequest() {
-        try {
-            //Arrange
-            BaseSupplierRequestDTO req = new BaseSupplierRequestDTO();
-            SupplierMasterController instance = new SupplierMasterController();
-
-            //Act
-            ProcessCodeListDTO result = instance.getProcessCodesForSr(req);
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetProcessCodesForSr + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetProcessCodesForSr + emptyRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testGetProcessCodesForSr_EmptyRequest() {
+//        try {
+//            //Arrange
+//            BaseSupplierRequestDTO req = new BaseSupplierRequestDTO();
+//            SupplierMasterController instance = new SupplierMasterController();
+//
+//            //Act
+//            ProcessCodeListDTO result = instance.getProcessCodesForSr(req);
+//            resultValue = result.getMessage();
+//
+//            //Assert
+//            assertTrue(resultValue.contains(expValue));
+//            System.out.println(testGetProcessCodesForSr + emptyRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetProcessCodesForSr + emptyRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getSiteDetails method, of class SupplierMasterController.

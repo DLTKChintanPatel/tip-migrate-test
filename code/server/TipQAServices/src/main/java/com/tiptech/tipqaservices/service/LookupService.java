@@ -378,7 +378,6 @@ public class LookupService {
 
         String bu = userInfo.getBusinessUnit();
         List<String> criteria = new ArrayList<>();
-        List<String> joins = new ArrayList<>();
 
         if ( req.getRepairNumber() != null ) {
             String str = "G_REPAIR_ORDERS.REPAIR_NUMBER LIKE '" + req.getRepairNumber() + "'";
@@ -393,9 +392,8 @@ public class LookupService {
             criteria.add( str );
         }
         if ( req.getSerialNumber() != null ) {
-            String str = "G_REPAIR_ORDERS.SERIALNUMBER LIKE '" + req.getSerialNumber() + "'";
+            String str = "G_REPAIR_ORDERS.SERIAL_NUMBER LIKE '" + req.getSerialNumber() + "'";
             criteria.add( str );
-            //joins.add( "INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
         }
 
         if ( req.getProblemDescription() != null ) {
@@ -407,7 +405,7 @@ public class LookupService {
             criteria.add( str );
         }
         if ( req.getServiceRequestNumber() != null ) {
-            String str = "G_REPAIR_ORDERS.SERVICE_REQUEST_NUMBER LIKE '" + req.getServiceRequestNumber() + "'";
+            String str = "G_REPAIR_ORDERS.SERVICE_REQUEST_NUMBER = '" + req.getServiceRequestNumber() + "'";
             criteria.add( str );
         }
         if ( req.getRequestType() != null ) {
@@ -415,42 +413,42 @@ public class LookupService {
             criteria.add( str );
         }
         if ( req.getDateCreated() != null ) {
-            String str = "G_REPAIR_ORDERS.DATE_CREATED LIKE '" + req.getDateCreated() + "'";
+            String str = "G_REPAIR_ORDERS.DATE_CREATED = '" + req.getDateCreated() + "'";
             criteria.add( str );
         }
         if ( req.getDateClosed() != null ) {
-            String str = "G_REPAIR_ORDERS.DATE_CLOSED LIKE '" + req.getDateClosed() + "'";
+            String str = "G_REPAIR_ORDERS.DATE_CLOSED = '" + req.getDateClosed() + "'";
             criteria.add( str );
         }
         if ( req.getResolveByDate()!= null ) {
-            String str = "G_REPAIR_ORDERS.RESOLVE_BY_DATE LIKE '" + req.getResolveByDate() + "'";
+            String str = "G_REPAIR_ORDERS.RESOLVE_BY_DATE = '" + req.getResolveByDate() + "'";
             criteria.add( str );
         }
         if ( req.getPromiseDate() != null ) {
-            String str = "G_REPAIR_ORDERS.PROMISE_DATE LIKE '" + req.getPromiseDate() + "'";
+            String str = "G_REPAIR_ORDERS.PROMISE_DATE = '" + req.getPromiseDate() + "'";
             criteria.add( str );
         }
         if ( req.getUnitOfMeasure() != null ) {
-            String str = "G_REPAIR_ORDERS.UNIT_OF_MEASURE LIKE '" + req.getUnitOfMeasure() + "'";
+            String str = "G_REPAIR_ORDERS.UNIT_OF_MEASURE = '" + req.getUnitOfMeasure() + "'";
             criteria.add( str );
         }
         if ( req.getQuantity() != null ) {
-            String str = "G_REPAIR_ORDERS.QUANTITY '" + req.getQuantity() + "'";
+            String str = "G_REPAIR_ORDERS.QUANTITY = '" + req.getQuantity() + "'";
             criteria.add( str );
         }
         if ( req.getQtyReceived() != null ) {
-            String str = "G_REPAIR_ORDERS.QTY_RECEIVED LIKE '" + req.getQtyReceived() + "'";
+            String str = "G_REPAIR_ORDERS.QTY_RECEIVED = '" + req.getQtyReceived() + "'";
             criteria.add( str );
         }
         if ( req.getQtyShipped() != null ) {
-            String str = "G_REPAIR_ORDERS.QTY_SHIPPED LIKE '" + req.getQtyShipped() + "'";
+            String str = "G_REPAIR_ORDERS.QTY_SHIPPED = '" + req.getQtyShipped() + "'";
             criteria.add( str );
         }
         if ( req.getQtyInWip() != null ) {
-            String str = "G_REPAIR_ORDERS.QTY_IN_WIP LIKE '" + req.getQtyInWip() + "'";
+            String str = "G_REPAIR_ORDERS.QTY_IN_WIP = '" + req.getQtyInWip() + "'";
             criteria.add( str );
         }
-        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria, joins );
+        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria );
                 
         
         response.setRepairOrderList(repairOrderList);

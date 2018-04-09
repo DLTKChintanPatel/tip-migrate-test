@@ -318,12 +318,10 @@ public class SupplierMasterController {
 
     @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
     public @ResponseBody
-    ProcessCodeListDTO getProcessCodesForSr(@RequestBody BaseSupplierRequestDTO req) {
+    ProcessCodeListDTO getProcessCodesForSr() {
         ProcessCodeListDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getProcessCodes(req);
-            }
+            response = supplierMasterService.getProcessCodes();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ProcessCodeListDTO();

@@ -295,7 +295,11 @@ public class AttachmentsDAO extends BaseDAO {
         if (!resultList.isEmpty()) {
             //Object[] attachment = resultList.get(0);
             //responseDTO.setAttachment((Blob) attachment[0]);
-            responseDTO.setAttachment((Blob) resultList.get(0));
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                responseDTO.setAttachment((Blob) resultList.get(0));
+            }else{
+                responseDTO.setAttachment((byte[]) resultList.get(0));
+            } 
             responseDTO.setMessage("Success: ");
         } else {
             responseDTO.setMessage("Failure: Attachment not found");
