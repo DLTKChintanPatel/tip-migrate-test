@@ -21,6 +21,8 @@ class NonconformanceDomain {
         this.currentGridResults = [];
         this.selectedListRow = null;
         this.pwAdmin = [];
+        this.processEnabled = false;
+        this.reassignEnabled = false;
     }
 
     dumpToLog(){
@@ -67,7 +69,7 @@ class NonconformanceDomain {
     getSelectedListRow(){
         return this.selectedListRow;
     }
-    
+
     setSelectedListRow(selectedListRow){
         this.selectedListRow = selectedListRow;
     }
@@ -170,29 +172,21 @@ class NonconformanceDomain {
     }
 
 
-    // setAuditListState(state) {
-    //     this.auditListGridState = state;
-    // }
+    getProcessEnabled() {
+        return this.processEnabled;
+    }
 
-    // getAuditListState(){
-    //     return this.auditListGridState;
-    // }
+    setProcessEnabled(processEnabled) {
+        this.processEnabled = processEnabled;
+    }
 
-    // setAuditIdentificationParams(params) {
-    //     this.auditIdentificationTabParams = params;
-    // }
+    getReassignEnabled() {
+        return this.reassignEnabled;
+    }
 
-    // getAuditIdentificationParams(){
-    //     return this.auditIdentificationTabParams;
-    // }
-
-    // setAuditResultsParams(params) {
-    //     AP.set(this, params);
-    // }
-
-    // getAuditResultsParams(){
-    //     return AP.get(this);
-    // }
+    setReassignEnabled(reassignEnabled) {
+        this.reassignEnabled = reassignEnabled;
+    }
 
     static factory () {
         return new NonconformanceDomain();

@@ -14,12 +14,10 @@ import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm'
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../../common/poNumberFindForm/poNumberFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-// import ncIdentificationComponent from './ncIdentification.component';
 import ncIdentificationService from '../../../nonconformance/ncIdentification/ncIdentification.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
-import template from './sfeNcIdentification.html!text';
-
+import template from '../../../nonconformance/ncIdentification/ncIdentification.html!text';
 
 let ncIdentificationComponent = function(){
     return {

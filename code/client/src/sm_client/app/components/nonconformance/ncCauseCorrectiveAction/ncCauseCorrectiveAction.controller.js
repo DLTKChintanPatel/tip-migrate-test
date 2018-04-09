@@ -4,7 +4,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
@@ -30,10 +30,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
-        this.isNcViewOnly = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.setIsStatusViewOnly(false);
+        this.domain.setReassignEnabled(false);
+
         if (!this.directLoad) {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncRecord = this.ncIdentificationData.ncRecord;
@@ -555,11 +557,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
 
         setScreenViewOnly() {
-            this.isNcViewOnly = true;
+            this.setIsStatusViewOnly(true);
             this.causeAttachSettings.isViewOnly = true;
             this.correctiveActionAttachSettings.isViewOnly = true;
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             super.setScreenViewOnly(combinedArrayOfAllSection);
+        }
+
+        setIsStatusViewOnly(disabled) {
+            this.isStatusViewOnly = disabled;
+            this.domain.setProcessEnabled(!disabled);
+        }
+
+        getIsStatusViewOnly() {
+            return this.isStatusViewOnly;
         }
 
         isNullOrEmpty(field){
@@ -768,8 +779,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 super.setHeaderInfo(this.ncRecord, this.parentScope);
                 if (this.domain.getIsStateFromNcUIConfig() == true) {
-                    // this.setScreenViewOnly();
-                    this.isNcViewOnly = true;
+                    this.setIsStatusViewOnly(true);
                     this.isFromNcUIConfig = true;
                     this.scope.letterHighest = '';
                 }
@@ -886,61 +896,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                 });
             }
-        }
-
-        reassignNcPrompt(){
-            if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-                if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
-                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.ncType, this, "NC");
-                }
-            }
-            else {
-                this.warningMessage = this.vari[0].SAVE_NC_FIRST
-                angular.element('#warningMess').modal('show');
-            }
-        }
-
-        reassignNc(newWhoResp){
-            if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
-                let params = {
-                    businessUnit: this.userData.businessUnit,
-                    supplierNumber: this.ncRecord.ncSupplier,
-                    ncsn: this.ncRecord.ncsn,
-                    reassignComntText: this.reassignComntText ? this.reassignComntText : null,
-                    newNcWhoResp: newWhoResp,
-                    isSupplier: this.userData.restrictSupplier ? true : false
-                }
-                this.dataService.reassignNc(params).then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                    else {
-                        this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                        this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                        angular.element('#warningMess').modal('show');
-                    }
-                });
-            }
-            else {
-                this.warningMessage = this.vari[0].SAVE_NC_FIRST
-                angular.element('#warningMess').modal('show');
-            }
-        }
-
-        updateNcRecordFieldAfterReassign(ncRecord){
-            this.ncRecord.whoModified = ncRecord.whoModified,
-                this.ncRecord.dateModified = ncRecord.dateModified,
-                this.ncRecord.revision = ncRecord.revision,
-                this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-                this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-                this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
-                this.ncRecord.nonconformPk = ncRecord.nonconformPk
-            super.setHeaderInfo(this.ncRecord, this.parentScope);
         }
 
         getLoginIdGridConfig() {

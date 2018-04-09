@@ -10,7 +10,8 @@
     </ul>
 </div>
 
-<h4 class="header-contents" style="margin: 0px;">
+<div class="row">
+    <h4 class="header-contents" style="margin: 0px;">
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
@@ -34,12 +35,21 @@
             <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                    
+            <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
-</h4>
+    </h4>
+</div>
+
+<div class="row">
+    <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()">{{vm.vari[0].REASSIGN}}</button>
+        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()">{{vm.vari[0].PROCESS}}</button>
+    </div>
+</div>
+
 <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-        <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span></p>            
+        <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span></p>
         <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
         <p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span></p>
         <p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span></p>
@@ -51,6 +61,7 @@
         <p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
     </div>
 </div>
+
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="ncTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:12em">
@@ -130,4 +141,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
+
+<!-- Reassign and Find Assignee model -->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
