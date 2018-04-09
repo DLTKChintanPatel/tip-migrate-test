@@ -13,6 +13,7 @@ class OperationCodeListController extends OperationCodeController {
         this.qyeryButton = false;
         this.operationCodeListGridContainer = this.enums.OPERATION_CODE_LIST_GRID_CONTAINER;
         this.operationCodeListGenericName = this.enums.OPERARTION_CODE_LIST_GENERIC_NAME;
+        this.operationCodeListGridCanEdit = false
         this.operationCodeListGridData =[]
         this.warningMessage = "";
         this.loadData();
@@ -29,10 +30,6 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridConfig = this.listGetGridConfig(this)
         
     }
-
-
-
-
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -102,7 +99,7 @@ class OperationCodeListController extends OperationCodeController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedOpeartionRecord = e.data
+            this.domain.currentSelectedOperationRecord = e.data
             // if (e.key) {
             //     var rowData = e.key;
             //     this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);

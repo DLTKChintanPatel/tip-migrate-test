@@ -7,7 +7,7 @@ class OperationCodeDomain {
     constructor() {
         OC.set(this, {});
         this.operationCodeGridData = []
-        this.currentSelectedOpeartionRecord = {}
+        this.currentSelectedOperationRecord = {}
 
     }
 

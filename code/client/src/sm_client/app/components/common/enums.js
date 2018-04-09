@@ -139,6 +139,8 @@ class Enums {
         // Operation Code
         this.OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer"
         this.OPERARTION_CODE_LIST_GENERIC_NAME = "operationCodeList"
+        this.OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer"
+        this.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME =  "operationCodeDetails"
     }
 }
 
