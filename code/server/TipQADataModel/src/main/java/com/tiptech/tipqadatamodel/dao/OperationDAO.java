@@ -194,15 +194,15 @@ public class OperationDAO extends BaseDAO {
             GOperationToSnDefect defect = new GOperationToSnDefect();
             defect.setGOperationToSnDefectPk(((BigDecimal)result[0]).longValue());
             defect.setOperationCode((String)result[1]);
-            defect.setDefectcode((String)result[2]);
+            defect.setDefectCode((String)result[2]);
             defect.setBusinessUnit((String)result[3]);
             
             temp.setgOperationDefect(defect);
-            temp.setOperationDescription(operationCode);
+            temp.setOperationDescription((String)result[4]);
             
             gOpRelList.add(temp);
         }
-        response.setDefectList(gOpRelList);
+        response.setDefectRelationList(gOpRelList);
         return response;
     }
    

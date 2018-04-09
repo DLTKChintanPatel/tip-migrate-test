@@ -11,16 +11,16 @@ public class GOperationToSnDefect  implements java.io.Serializable {
 
      private long GOperationToSnDefectPk;
      private String operationCode;
-     private String defectcode;
+     private String defectCode;
      private String businessUnit;
 
     public GOperationToSnDefect() {
     }
 
-    public GOperationToSnDefect(long GOperationToSnDefectPk, String operationCode, String defectcode, String businessUnit) {
+    public GOperationToSnDefect(long GOperationToSnDefectPk, String operationCode, String defectCode, String businessUnit) {
        this.GOperationToSnDefectPk = GOperationToSnDefectPk;
        this.operationCode = operationCode;
-       this.defectcode = defectcode;
+       this.defectCode = defectCode;
        this.businessUnit = businessUnit;
     }
    
@@ -38,12 +38,12 @@ public class GOperationToSnDefect  implements java.io.Serializable {
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
     }
-    public String getDefectcode() {
-        return this.defectcode;
+    public String getDefectCode() {
+        return this.defectCode;
     }
     
-    public void setDefectcode(String defectcode) {
-        this.defectcode = defectcode;
+    public void setDefectCode(String defectcode) {
+        this.defectCode = defectcode;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
