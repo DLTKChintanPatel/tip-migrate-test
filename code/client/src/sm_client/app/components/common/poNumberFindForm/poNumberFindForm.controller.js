@@ -34,7 +34,7 @@ class PoNumberFindFormController{
     }
 
     findPoNumberCodes(){
-        openTab(event, 'findPoNumberQueryResult')
+        angular.element('#fponumResult').trigger('click');
         this.poNumberListGridData = [];
         if(this.userData.restrictSupplier){
             this.findForm.supplier = this.userData.restrictSupplier;
@@ -164,8 +164,7 @@ class PoNumberFindFormController{
 }
 
 export function openPoNumberFindForm(pageScope){
-    
-    openTab(event, 'findPoNumberQuery')
+    angular.element('#fponumQuery').trigger('click');
     parentScope = pageScope;
     
 }

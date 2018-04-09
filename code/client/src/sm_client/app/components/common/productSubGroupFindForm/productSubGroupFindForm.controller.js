@@ -4,6 +4,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
+//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
+
 class ProductSubGroupFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'productSubGroupFindForm';
@@ -30,7 +32,7 @@ class ProductSubGroupFindFormController{
     }
 
     findProductSubGroup(){
-        openTab(event, 'findProductSubGroupQueryResult')
+        angular.element('#fprodsubgrpResult').trigger('click');
         this.productSubGroupListGridData = [];
         let params ={
             description: this.findForm.description,
@@ -121,8 +123,7 @@ class ProductSubGroupFindFormController{
 }
 
 export function openProductSubGroupFindForm(pageScope){
-    
-    openTab(event, 'findProductSubGroupQuery')
+    angular.element('#fprodsubgrpQuery').trigger('click');
     parentScope = pageScope;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

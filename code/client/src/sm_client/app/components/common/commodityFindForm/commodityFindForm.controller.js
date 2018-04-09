@@ -30,7 +30,7 @@ class CommodityFindFormController{
     }
 
     findCommodities(){
-        openTab(event, 'findCommodityQueryResult')
+        angular.element('#findCmdtyResult').trigger('click');
         this.commodityListGridData = [];
         let params ={
             description: this.findForm.description,
@@ -120,8 +120,7 @@ class CommodityFindFormController{
 }
 
 export function openCommodityFindForm(pageScope){
-    
-    openTab(event, 'findCommodityQuery')
+    angular.element('#findCmdtyQuery').trigger('click');
     parentScope = pageScope;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

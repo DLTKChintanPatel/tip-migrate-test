@@ -1839,8 +1839,8 @@ class DataService {
         return this.doPut('supplierMaster/supplierProcessCapability/update', request, hideLoadPanel);
     }
 
-    getSrProcessCodes(request){
-        return this.doPut('supplierMaster/processCodes', request);
+    getSrProcessCodes(){
+        return this.doPut('supplierMaster/processCodes');
     }
 
     getSupplierName(params){

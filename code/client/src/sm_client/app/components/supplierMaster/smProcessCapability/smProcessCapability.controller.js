@@ -332,12 +332,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm === 'T') {
             //Allow user to select from list
             this.processCodesSelectGridConfig = this.getProcessCodesSelectGridConfig();
-            let request = {
-                loginId: this.userData.loginId,
-                businessUnit: this.userData.businessUnit
-            }
             this.processCodes = [];
-            this.smProcessCapabilityService.getProcessCodes(request)
+            this.smProcessCapabilityService.getProcessCodes()
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {

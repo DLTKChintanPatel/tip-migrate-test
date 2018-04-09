@@ -5,6 +5,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var moduleType = "";
 
+//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
+
 class CustomerFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'customerFindForm';
@@ -31,7 +33,7 @@ class CustomerFindFormController{
     }
 
     findCustomers(){
-        angular.element('#customer_Query').trigger('click');
+        angular.element('#customer_List').trigger('click');
         this.customerListGridData = [];
         let params ={
             customer: this.findForm.customer? this.findForm.customer.toUpperCase() : this.findForm.customer,
@@ -149,8 +151,7 @@ class CustomerFindFormController{
 }
 
 export function openCustomerFindForm(pageScope, type){
-    
-    openTab(event, 'findCustomerQuery')
+    angular.element('#customer_Query').trigger('click');
     parentScope = pageScope;
     moduleType = type;
     

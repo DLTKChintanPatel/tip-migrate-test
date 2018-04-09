@@ -650,6 +650,7 @@ class SmListController extends SupplierMasterController {
     findPartNumberForm() {
         this.gridSelectionMode = 'multiple'
         angular.element('#partNumberFindForm').modal('show');
+        angular.element('#fprtQuery').trigger('click');
     }
 
     getPartListGridConfig(){
@@ -675,7 +676,7 @@ class SmListController extends SupplierMasterController {
     }
 
     findPartNumber(){
-        openTab(event, 'findPartQueryResult')
+        angular.element('#fprtResult').trigger('click');
         let request = {
             partNumber: this.partNumberToFind? angular.uppercase(this.partNumberToFind) : null,
             partGroup: this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
