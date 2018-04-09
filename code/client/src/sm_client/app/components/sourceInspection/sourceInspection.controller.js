@@ -115,12 +115,19 @@ class SourceInspectionController extends ComponentController{
                 else {
                     this.supplierLength = this.userData.suppliers.length;
                     if (this.supplierLength == 1) {
+                        //Auto select supplier if there is only one in list
                         this.supplier = this.userData.suppliers[0];
+                        //Disable the supplier select field if businessunit is not manage by sitecode
                         if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'F'){
                             this.disableSupplierField = true;
                         }else{
                             this.updateSiteCode();
                         }
+                    }else{
+                        //Auto select default supplier and site code if there is multiple available in list
+                        this.supplier = this.userData.restrictSupplier;
+                        this.siteCode  = this.userData.restrictSupplierSite;
+                        this.updateSiteCode();
                     }
                     this.siConfigData = data.riSetup;
                     this.domain.setSiConfig(this.siConfigData);
