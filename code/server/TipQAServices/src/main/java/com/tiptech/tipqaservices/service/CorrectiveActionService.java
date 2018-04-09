@@ -652,7 +652,7 @@ public class CorrectiveActionService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
         boolean hasAccessToPo = false;
-        if(userInfo.isSupplierLogin()){
+        if(userInfo.isSupplierLogin() && response != null){
             Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
             Set<String> supplierList = siteCodesBySupplierNum.keySet();
             if(!StringHelper.isNullorEmpty(response.getSupplier()) && supplierList.contains(response.getSupplier())){
@@ -665,7 +665,7 @@ public class CorrectiveActionService {
                     }
                 }
             }
-        }else{
+        }else if(response != null){
             hasAccessToPo = true;
         }
         if (response == null || !hasAccessToPo) {
