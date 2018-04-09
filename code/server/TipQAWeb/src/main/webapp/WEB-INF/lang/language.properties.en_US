@@ -1970,6 +1970,10 @@ INSERT_TIMER_ON_TRANSACTION = Insert Timer On Transaction
 INSERT_TIMER_OFF_TRANSACTION = Insert Timer Off Transaction
 AUTO_GENERATED_TRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM =  Auto-Generated Trace Codes if Activated, will be applied to Receivers for this Program
 USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR Relation for Approving This Program
+COPY_OPERATION = Copy Operation
+DATA_CAPTURE = Data Capture
+SKILL_LEVEL_RELATION = Skill Level Relation
+DEFECT_CODE_RELATION = Defect Code Relation
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control
