@@ -70,7 +70,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillLevelRelationService.getOperationSkillRelationList(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
-                angular.element("#operationCodeSkillWarningModal").modal("show");
+                angular.element("#operationCodeSkillRelationWarningModal").modal("show");
             }
             else{
                 if(data.opSkillRelationList){
