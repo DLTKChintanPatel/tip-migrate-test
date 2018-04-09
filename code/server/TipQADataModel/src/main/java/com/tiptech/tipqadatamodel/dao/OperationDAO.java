@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
@@ -204,6 +205,15 @@ public class OperationDAO extends BaseDAO {
         }
         response.setDefectList(gOpRelList);
         return response;
+    }
+    
+    public List<GOperationHist> getOperationCodeAuditTrail(String operationCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperationHist.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        List<GOperationHist> resultList = cr.list();
+        return resultList;
     }
    
 }

@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -30,6 +34,8 @@ public class GOperation  implements java.io.Serializable {
      private String useAsDevhistRec;
      private String preventIfPriorIncomplete;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String snPopupType;
      private long attachmentGrpTemplate;
@@ -39,6 +45,8 @@ public class GOperation  implements java.io.Serializable {
      private String limitConfigAccess;
      private String hostMrpType;
      private String hostOrganization;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String launchExternalType;
      private String opControlFromHost;
