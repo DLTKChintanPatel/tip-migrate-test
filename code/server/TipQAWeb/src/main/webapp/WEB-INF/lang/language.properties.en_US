@@ -1899,6 +1899,7 @@ QTY_RECEIVED = Quantity Received
 QTY_SHIPPED = Quantity Shipped
 QTY_IN_WIP = Quantity In Wip
 WHO_MODIFIED = Who Modified
+TRANSACTIONS = Transactions
 
 #SFE Work Order Status
 
