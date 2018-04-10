@@ -12,9 +12,14 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain = operationcodedomain;
         this.warningMessage = ""
         this.qyeryButton = false;
+        this.domain.firstLoad = false
         this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER
         this.operationCodeAuditTrailListGenericName = this.enums.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME
         this.operationCodeAuditTrailListGridData = []
+        let self1 = this
+        $scope.$on('OPERATION_RECORD_CHANGED', function(event,arg){
+            self1.initializeVariables();
+        });
         this.initializeVariables();
 
     }

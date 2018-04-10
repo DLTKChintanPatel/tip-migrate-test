@@ -25,7 +25,7 @@ let operationCode = angular.module('app.operationcode', [
     operationCodeList.name,
     operationCodeQuery.name,
     operationCodeList.name,
-    operationCodeDetails.name
+    operationCodeDetails.name,
     operationCodeSkillLevelRelation.name,
     operationCodeDefectRelation.name,
 ])
