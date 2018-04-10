@@ -12,14 +12,14 @@ import java.util.List;
  * @author aef
  */
 public class OperationDefectRelationListResponseDTO extends BaseDTO{
-    List<OperationDefectRelationDTO> defectList;
+    List<OperationDefectRelationDTO> defectRelationList;
 
-    public List<OperationDefectRelationDTO> getDefectList() {
-        return defectList;
+    public List<OperationDefectRelationDTO> getDefectRelationList() {
+        return defectRelationList;
     }
 
-    public void setDefectList(List<OperationDefectRelationDTO> defectList) {
-        this.defectList = defectList;
+    public void setDefectRelationList(List<OperationDefectRelationDTO> defectList) {
+        this.defectRelationList = defectList;
     }
         
 }
