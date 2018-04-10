@@ -374,16 +374,49 @@ public class SupplierMasterService {
                 isSuccess = gVendorDAO.updateSmRecord(smRecord);//
                 if (isSuccess) {
                     response.setSmRecord(smRecord);
+                    //Create default site if supplier is managed by sites
+                    if(!request.isManageSupplierBySiteCode()){
+                        this.createDefaultSite(response, request);
+                    }
                 }
             } else {
                 response.setSmRecord(originalSmRecord);
             }
-
         }
         response.setIsSuccess(isSuccess);
         return response;
     }
-
+    
+    private void createDefaultSite(SmCreateOrUpdateResponseDTO response, SmCreateOrUpdateRequestDTO request) throws Exception{
+        SiteDetailsCreateOrUpdateRequestDTO siteCreateReq = new SiteDetailsCreateOrUpdateRequestDTO();
+        siteCreateReq.setVNumber(request.getVNumber());
+        siteCreateReq.setSiteCode(request.getDefaultSiteCode());
+        siteCreateReq.setBusinessUnit(request.getBusinessUnit());
+        siteCreateReq.setIsSmCreating("T");
+        siteCreateReq.setUseForReports("F");
+        siteCreateReq.setRStatus("A");
+        siteCreateReq.setIacDCageCode("F");
+        siteCreateReq.setIacLbAnsiTi220("F");
+        siteCreateReq.setIacLdDoDaac("F");
+        siteCreateReq.setIacLhEhibcc("F");
+        siteCreateReq.setIacUnDuns("F");
+        siteCreateReq.setIacEanUcc0("F");
+        siteCreateReq.setIacEanUcc1("F");
+        siteCreateReq.setIacEanUcc2("F");
+        siteCreateReq.setIacEanUcc3("F");
+        siteCreateReq.setIacEanUcc4("F");
+        siteCreateReq.setIacEanUcc5("F");
+        siteCreateReq.setIacEanUcc6("F");
+        siteCreateReq.setIacEanUcc7("F");
+        siteCreateReq.setIacEanUcc8("F");
+        siteCreateReq.setIacEanUcc9("F");
+        siteCreateReq.setCodeUsedForUid("F");
+        SiteDetailsCreateOrUpdateResponseDTO result = this.createOrUpdateSiteDetails(siteCreateReq);
+        if(!StringHelper.isNullorEmpty(result.getMessage())){
+            response.setMessage(result.getMessage());
+        }
+    }
+    
     public SiteDetailsResultDTO getSiteDetails(SiteDetailsRequestDTO req) {
         
         SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode());
