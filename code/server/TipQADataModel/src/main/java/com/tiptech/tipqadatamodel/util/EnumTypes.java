@@ -181,4 +181,33 @@ public final class EnumTypes {
         }
     }
 
+    public static enum INFO_DRILLDOWN_TYPE {
+        ASSIGNTO(0),
+        ITEMMASTER(1);
+        
+        private final int value;
+        private INFO_DRILLDOWN_TYPE(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }        
+    };
+
+    public static enum APPROVAL_GROUP_LOGIN_REL {
+        AM ("AM"),
+        CA ("CA"),
+        CH ("CH"),
+        NC ("NC");
+        
+        private final String value;
+        private APPROVAL_GROUP_LOGIN_REL(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };    
 }

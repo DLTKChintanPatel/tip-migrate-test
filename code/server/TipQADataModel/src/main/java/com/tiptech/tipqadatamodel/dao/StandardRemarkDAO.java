@@ -35,7 +35,7 @@ public class StandardRemarkDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameterList("businessUnit", businessUnits);
+        query.setParameterList("businessUnits", businessUnits);
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<StandardRemarkDTO> response = new ArrayList();
