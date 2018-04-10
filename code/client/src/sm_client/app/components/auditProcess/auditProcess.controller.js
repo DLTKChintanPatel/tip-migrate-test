@@ -526,7 +526,9 @@ class AuditProcessController extends ComponentController {
                     let AuditList = this.domain.getAuditList();
                     AuditList[this.domain.currentAuditRecordIndex] = data.amRecord;
                     this.domain.setAuditList(AuditList);
-                    this.setRecord(data.amRecord);
+                    this.domain.setSelectedListRow(data.amRecord);
+                    this.setRecord(data.amRecord, this.Scope);
+                    this.scope.$broadcast('AM_RECORD_CHANGED');
                 }
 
             });

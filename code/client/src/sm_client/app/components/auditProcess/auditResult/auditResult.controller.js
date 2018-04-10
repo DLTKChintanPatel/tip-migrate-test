@@ -18,6 +18,9 @@ class AuditResultController extends AuditProcessController {
         this.gridInstance = null;
         this.gridConfig = null;
         this.auditResultService = auditResultService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.fromState = this.$state.previousState.url;
+        $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData =[]
         this.params = this.domain.getAuditIdentificationParams();
@@ -36,6 +39,10 @@ class AuditResultController extends AuditProcessController {
                 self.vari = self.dataService.returnLanguage();
                 self.activate(self);
             });
+        }
+
+        if ( this.fromState && !this.fromState.startsWith("/audit") ) {
+            this.setHeaderInfo(this.domain.getSelectedListRow(), this.parentScope);
         }
 
         $scope.$on('AM_RECORD_SAVE', function(event,arg){
@@ -752,6 +759,7 @@ class AuditResultController extends AuditProcessController {
                     } else if(this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
+                    
 
                 });
         }

@@ -175,7 +175,7 @@
             <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
             </div>
-            <div class="div-display-inline" ng-hide="!vm.viewReverseButton() || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly">
+            <div class="div-display-inline" ng-hide="!vm.viewReverseButton() || !vm.auditIdentificationData.amRecord">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
             </div>
             <div class="div-display-inline" ng-show="vm.domain.isFromUIConfiguration">
