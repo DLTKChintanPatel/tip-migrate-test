@@ -562,9 +562,9 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
                     + ":\nVendor Number : " + getVNumber()
                     + ":\nSite Code : " + getSiteCode();
             throw new IllegalArgumentException(message);
-        } else if ("F".equalsIgnoreCase(this.getIsSmCreating()) && "F".equalsIgnoreCase(this.getIsSmCreating()) || this.getIsSmCreating() == null && this.getIsSmUpdating() == null) {
+        } else if ("F".equalsIgnoreCase(this.getIsSmCreating()) && "F".equalsIgnoreCase(this.getIsSmUpdating()) || this.getIsSmCreating() == null && this.getIsSmUpdating() == null) {
             String message = "Site Details Create or Update request expects a value for the following : \nReceived the values :\nIs Supplier Master Creating : " + getIsSmCreating()
-                    + ":\nIs Supplier Master Updating : " + getIsSmCreating();
+                    + ":\nIs Supplier Master Updating : " + getIsSmUpdating();
             throw new IllegalArgumentException(message);
         }
         

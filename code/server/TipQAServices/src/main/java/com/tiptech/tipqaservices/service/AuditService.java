@@ -309,28 +309,28 @@ public class AuditService {
             response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
             response.setPartNumTabVisible("T".equals(amTypeRecord.getShowTabPartNumber()));
         }
-        if(response.getPartGroupTabVisible()){
+        if( response.getPartGroupTabVisible() != null && response.getPartGroupTabVisible() ){
             List<AmAuditToPgrpTabDTO> pgrpTabDataList = null;
             List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(req.getAmSn(), req.getBusinessUnit());
             pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
             response.setAmAuditToPgrpTabDTO(pgrpTabDataList);
         }
         
-        if(response.getCommCodeTabVisible()){
+        if( response.getCommCodeTabVisible() != null && response.getCommCodeTabVisible() ){
             List<AmAuditToCommCodeTabDTO> commCodeTabDataList = null;
             List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(req.getAmSn(), req.getBusinessUnit());
             commCodeTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
             response.setAmAuditToCommCodeTabDTO(commCodeTabDataList);
         }
         
-        if(response.getPartNumTabVisible()){
+        if( response.getPartNumTabVisible() != null && response.getPartNumTabVisible() ){
             List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
             List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(req.getAmSn(), req.getBusinessUnit());
             partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
             response.setAmAuditToPartNumTabDTO(partNumTabDataList);
         }
         
-        if(response.getProcCodeTabVisible()){
+        if( response.getProcCodeTabVisible() != null && response.getProcCodeTabVisible() ){
             List<AmAuditToProcTabDTO> procCodeTabDataList = null;
             List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(req.getAmSn(), req.getBusinessUnit());
             procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
@@ -2033,10 +2033,12 @@ public class AuditService {
                 auditDAO.updateAmResult(amResult, true);
             }
             AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+            Date now = dateUtils.getCurrentDBDate();
             amRecord.setAuditStatus("S");
             amRecord.setStartedBy(userInfo.getLoginId());
             amRecord.setWhoModified(userInfo.getLoginId());
-            amRecord.setDateModified(dateUtils.getCurrentDBDate());
+            amRecord.setDateModified( now );
+            amRecord.setDateStarted( now );
             amRecord.setRevision(amRecord.getRevision() + 1);
             if(!isNullorEmpty(request.getFactoryCode())){
                 amRecord.setFactoryCode(request.getFactoryCode());

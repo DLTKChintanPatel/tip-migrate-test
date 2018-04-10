@@ -333,12 +333,14 @@ public class SupplierMasterService {
 
         if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {
             smRecord = gVendorDAO.getGVendor(request.getVNumber(), request.getBusinessUnit());
-            BeanUtils.copyProperties(smRecord, originalSmRecord);
-            this.updateSmMemoText(request);
             if (smRecord == null) {
                 response.setMessage("VENDOR_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+            this.updateSmMemoText(request);
+            
 //            if ( ! smRecord.getSubtierType().equals(request.getSubtierType()) ) {
 //                if ( "P".equals(request.getSubtierType()) ) {
 //                    // check if it is allowed, i.e., not in use as a subtier
