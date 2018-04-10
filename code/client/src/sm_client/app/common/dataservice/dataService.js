@@ -2417,6 +2417,10 @@ class DataService {
         return this.doPut('sf/woOperationStepCompletionQtyUpdate',params);
     }
 
+    getTransactionsHistory(params){
+        return this.doPut('sf/getTransactionsHistory',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
