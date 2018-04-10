@@ -976,18 +976,8 @@ class DataService {
         return this.doPut('memo', qryParms, true);
     }
 
-    getTestInspectCreateSetup() {
-        let user = this.getUser().getUserData();
-        let qryParams = {
-            workOrder: user.orderNum,
-            operationCode: user.operation,
-            businessUnit: user.businessUnit,
-            masterBusinessUnit: user.masterBusinessUnit,
-            stepOrder: user.stepOrder,
-            subStepOrder: user.subStepOrder,
-            loginId: user.loginId
-        };
-        return this.doPut('testInspect/getSetup', qryParams);
+    getTestInspectCreateSetup(parms) {
+        return this.doPut('testInspect/getSetup', parms);
     }
 
     //mwi 6/6/2016 #31965 - returns a list of open Nonconformances linked to the inspection

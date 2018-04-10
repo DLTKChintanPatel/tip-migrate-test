@@ -1,18 +1,18 @@
 'use strict';
 import $log from 'hlog';
-import ShopFloorExecutionController from '../shopFloorExecution.controller';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import SfeTestInspectController from '../sfetestinspect.controller';
+import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
+import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
-class SfeTestInspectionController extends ShopFloorExecutionController {
-    constructor(sfeTestInspectionService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sfeTestInspection', dataService, shopfloorexecutiondomain, sfeTestInspectionService, $state, $stateParams, $q, $scope, $timeout, $location);
-        $log.info("sfeTestInspection");
+class SfeTestInspectListController extends SfeTestInspectController {
+    constructor(sfeTestInspectListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('sfeTestInspectList', dataService, shopfloorexecutiondomain, sfeTestInspectListService, $state, $stateParams, $q, $scope, $timeout);
+        $log.info("sfeTestInspectList");
         this.location = $location;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.tiService = sfeTestInspectionService;
+        this.tiService = sfeTestInspectListService;
         this.sfeTestInspectionGridContainer = 'sfeTestInspectionGridContainer';
         this.sfeListgridCanEdit = false;
         this.partOnHold = false;
@@ -99,15 +99,21 @@ class SfeTestInspectionController extends ShopFloorExecutionController {
                     this.disabledMessage = "Part on hold";
                 }
 
-                // if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
-                //     this.navToTestInspectDetail(data, false);
-                // }
+                if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
+                    this.navToTestInspectDetail(data, false);
+                }
 
                 return (this.hasMoreThanOneRow(data.testInspectList));
             });
         
         }
+    }    
+    navToTestInspectDetail(data, autoNavigated) {
+        let parms = {};
+        $log.info('navToTestInspectDetail');
+        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { data: parms });
     }
 
+
 }
-export default SfeTestInspectionController;
+export default SfeTestInspectListController;
