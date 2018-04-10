@@ -133,6 +133,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "siteCode",
+                maxlength: "15"
             },
             {
                 id: "internalContact",
@@ -144,7 +145,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "defaultInternalContact1",
-                ngBlurEventName: "validateInternalContact1"
+                ngBlurEventName: "validateInternalContact1",
+                maxlength: "8"
             },
             {
                 id: "internalContact2",
@@ -156,7 +158,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "defaultInternalContact2",
-                ngBlurEventName: "validateInternalContact2"
+                ngBlurEventName: "validateInternalContact2",
+                maxlength: "8"
             },
             {
                 id: "hostSiteId",
@@ -168,6 +171,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "hostSiteId",
+                maxlength: "40"
             },
             {
                 id: "phone",
@@ -179,6 +183,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "phone",
+                maxlength: "32"
             },
             {
                 id: "entidLdDoDaac",
@@ -190,6 +195,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidLdDoDaac",
+                maxlength: "10"
             },
             {
                 id: "add1",
@@ -202,6 +208,7 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "add1",
                 ngBlurEventName: "toggleReport",
+                maxlength: "80"
             },
             {
                 id: "fax",
@@ -213,6 +220,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "fax",
+                maxlength: "32"
             },
             {
                 id: "entidUnDuns",
@@ -224,6 +232,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidUnDuns",
+                maxlength: "10"
             },
             {
                 id: "add2",
@@ -236,6 +245,7 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "add2",
                 ngBlurEventName: "toggleReport",
+                maxlength: "80"
             },
             {
                 id: "contact1",
@@ -247,6 +257,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact1",
+                maxlength: "80"
             },
             {
                 id: "entidDCageCode",
@@ -258,6 +269,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidDCageCode",
+                maxlength: "10"
             },
             {
                 id: "add3",
@@ -270,6 +282,7 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "add3",
                 ngBlurEventName: "toggleReport",
+                maxlength: "80"
             },
             {
                 id: "contact1Phone",
@@ -281,6 +294,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact1Phone",
+                maxlength: "32"
             },
             {
                 id: "city",
@@ -292,6 +306,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "city",
+                maxlength: "30"
             },
             {
                 id: "add4",
@@ -304,6 +319,7 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "add4",
                 ngBlurEventName: "toggleReport",
+                maxlength: "35"
             },
             {
                 id: "contact1Email",
@@ -315,6 +331,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact1Email",
+                maxlength: "100"
             },   
             {
                 id: "state",
@@ -326,6 +343,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "state",
+                maxlength: "2"
             },
             {
                 id: "add5",
@@ -338,6 +356,7 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "add5",
                 ngBlurEventName: "toggleReport",
+                maxlength: "35"
             },
             {
                 id: "qualityContact",
@@ -349,6 +368,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact2",
+                maxlength: "80"
             },
             {
                 id: "county",
@@ -360,6 +380,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "county",
+                maxlength: "25"
             },
             {
                 id: "add6",
@@ -372,6 +393,7 @@ class SmAddressController extends SupplierMasterController {
                 dataSourceName: "smRecord",
                 bindValue: "add6",
                 ngBlurEventName: "toggleReport",
+                maxlength: "35"
             },
             {
                 id: "contact2Phone",
@@ -383,6 +405,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact2Phone",
+                maxlength: "32"
             }, 
             {
                 id: "zip",
@@ -394,6 +417,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "zip",
+                maxlength: "20"
             },
             {
                 id: "www",
@@ -405,6 +429,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "www",
+                maxlength: "80"
             },
             {
                 id: "contact2Email",
@@ -416,6 +441,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact2Email",
+                maxlength: "100"
             }, 
             {
                 id: "province",
@@ -427,6 +453,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "province",
+                maxlength: "25"
             },
             {
                 id: "useForReports",
@@ -464,6 +491,7 @@ class SmAddressController extends SupplierMasterController {
     }
 
     saveData() {
+        $log.info("saveData");
         if(this.validateRequiredField()){
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
@@ -525,6 +553,7 @@ class SmAddressController extends SupplierMasterController {
         if(this.lookUpUIElementById["entidUnDuns"].isRequired && !this.smRecord.entidUnDuns){
             isValid = isValid ? false : isValid;
         }
+        $log.info("isValid: ", isValid);
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
@@ -749,7 +778,7 @@ class SmAddressController extends SupplierMasterController {
     }  
  
     getSiteDetails(){
-    
+        $log.info("getSiteDetails");
         let siteDetailsRequestDTO = {
             businessUnit: this.domain.supplierBusinessUnit,
             siteCode: this.domain.currentSiteCode,
@@ -785,6 +814,7 @@ class SmAddressController extends SupplierMasterController {
     }
     
     validateInternalContact(id){
+        $log.info("validateInternalContact: ", this.smRecord[id]);
         if( this.smRecord[id] ){
             // Check for mixed case 
             this.warningMessage = this.isSingleCase(this.smRecord[id]);
