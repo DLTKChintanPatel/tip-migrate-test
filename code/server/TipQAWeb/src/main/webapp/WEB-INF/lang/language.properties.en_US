@@ -1897,6 +1897,23 @@ QTY_SHIPPED = Quantity Shipped
 QTY_IN_WIP = Quantity In Wip
 WHO_MODIFIED = Who Modified
 TRANSACTIONS = Transactions
+NC_SEQUENCE_NUMBER = NC Sequence Number
+ELAPSED_TIME = Elapsed Time
+OPERATOR_RESPONSIBLE = Operator Responsible
+COMPONENT_SUPPLIER Component Supplier
+CONCATENATED_UID = Concatenated UID
+WORK_ORDER_PROJECTS = Work Order Projects
+WORK_ORDER_ROUTING_TEMPLATE_USED = Work Order Routing Template Used
+WORK_ORDER_ROUTING_TEMPLATE_REVISION Work Order Routing Template Revision
+WORK_ORDER_PLANNER = Work Order Planner
+WORK_ORDER_DATE_RELEASED = Work Order Date Released
+WORK_ORDER_DATE_COMPLETION_SCHEDULED = Work Order Date Completion Scheduled
+WORK_ORDER_STATUS = Work Order Status
+WORK_ORDER_PRIORITY = Work Order Priority
+OPERATION_CODE_REVISION = Operation Code Revision\
+INSPECTION = Inspection
+MANUFACTURING = Manufacturing
+OSP = OSP
 
 #SFE Work Order Status
 

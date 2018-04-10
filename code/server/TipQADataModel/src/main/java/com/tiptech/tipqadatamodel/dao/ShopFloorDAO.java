@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -679,5 +681,162 @@ public class ShopFloorDAO extends BaseDAO {
         return shopToolList;
     }
     
+    public List<SnTransactionsDTO> getTransactionsHistory(List<String> businessUnitList,String businessUnit, String partNumber, long stepOrder, long subStepOrder, String workOrder){
+        List<SnTransactionsDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder( 4092 );
+        sql.append( "   SELECT SN_TRANS_HIST.*,\n" +
+                    "         G_WORK_ORDERS.PROJECT,\n" +
+                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
+                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,\n" +
+                    "         G_WORK_ORDERS.PLANNER,\n" +
+                    "         G_WORK_ORDERS.JOBDATE,\n" +
+                    "         G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
+                    "         G_WORK_ORDERS.WORK_ORDER_STATUS,\n" +
+                    "         (SELECT ITEM_TYPE\n" +
+                    "            FROM G_ITEM_MASTER\n" +
+                    "           WHERE     SN_TRANS_HIST.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
+                    "                 AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS ITEM_TYPE,\n" +
+                    "         (SELECT NCNUMBER\n" +
+                    "            FROM NONCONFORM\n" +
+                    "           WHERE     SN_TRANS_HIST.NCSN = NONCONFORM.NCSN\n" +
+                    "                 AND (NONCONFORM.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS GEN_NCNUMBER,\n" +
+                    "         (SELECT PRIORITY\n" +
+                    "            FROM SFE_PRIORITY\n" +
+                    "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
+                    "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS PRIORITY\n" +
+                    "    FROM SN_TRANS_HIST SN_TRANS_HIST\n" +
+                    "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n" +
+                    "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n" +
+                    "                AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "   WHERE     1 = 1\n" +
+                    "         AND (SN_TRANS_HIST.PART_NUMBER = :partNumber)\n" +
+                    "         AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder)\n" +
+                    "         AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder)\n" +
+                    "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n" +
+                    "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n" +
+                    "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n" +
+                    "ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
+                    "         SN_TRANS_HIST.PART_NUMBER,\n" +
+                    "         SN_TRANS_HIST.OPDATETIME \n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameterList( "businessUnitList",  businessUnitList);
+        query.setParameter( "partNumber",  partNumber);
+        query.setParameter( "stepOrder",  stepOrder);
+        query.setParameter( "subStepOrder",  subStepOrder);
+        query.setParameter( "workOrder",  workOrder);
+        query.setParameter( "businessUnit",  businessUnit);
+        List<Object[]> qlist = query.list();
+        for ( Object item[] : qlist ) {
+            SnTransactionsDTO temp = new SnTransactionsDTO();
+            
+            temp.setSerialnum((String) item[0]);
+            temp.setPartNumber((String) item[1]);
+            temp.setOperation((String) item[2]);
+            temp.setOpdatetime((Date) item[3]);
+            temp.setOperator((String) item[4]);
+            temp.setDefectnum((String) item[5]);
+            temp.setComponent((String) item[6]);
+            temp.setDesignate((String) item[7]);
+            temp.setCompvend((String) item[8]);
+            temp.setTransHistMtsn(( (Number) item[9] ).longValue() );
+            temp.setOperresp((String) item[10]);
+            temp.setQueTimeHrs(( (Number) item[11] ).longValue() );
+            temp.setRetestInsp((String) item[12]);
+            temp.setDefectQty(( (Number) item[13] ).longValue() );
+            temp.setNcsn(( (Number) item[14] ).longValue() );
+            temp.setSnsn(( (Number) item[15] ).longValue() );
+            temp.setFailureSn(( (Number) item[16] ).longValue() );
+            temp.setFailureGrouping(( (Number) item[17] ).longValue() );
+            temp.setFailureParent(( (Number) item[18] ).longValue() );
+            temp.setEssSetNumber(( (Number) item[19] ).longValue() );
+            temp.setEssSetPosition(( (Number) item[20] ).longValue() );
+            if ( item[21] != null ) {
+            temp.setEssOccuranceNum(( (Number) item[21] ).longValue() );
+            }
+            if ( item[22] != null ) {
+                temp.setEssSessionSn(( (Number) item[22] ).longValue() );
+            }            
+            temp.setEssTestdate((Date) item[23]);
+            temp.setDpmCounted((String) item[24]);
+            temp.setAttachmentGrp(( (Number) item[25] ).longValue() );
+            temp.setDefectPopupSn(( (Number) item[26] ).longValue() );
+            temp.setBusinessUnit((String) item[27]);
+            temp.setPartRev((String) item[28]);
+            temp.setRStatus((String) item[29]);
+            temp.setWorkOrder((String) item[30]);
+            temp.setPrevWorkOrder((String) item[31]);
+            temp.setNcnumber((String) item[32]);
+            temp.setNcLetter((String) item[33]);
+            temp.setLineQty(( (Number) item[34] ).longValue() );
+            temp.setWorkCenter((String) item[35]);
+            temp.setDateCode((String) item[36]);
+            temp.setAccepted((String) item[37]);
+            temp.setDateCodeQuantity(( (Number) item[38] ).longValue() );
+            temp.setLotCode((String) item[39]);
+            temp.setRevision(( (Number) item[40] ).longValue() );
+            temp.setWhoModified((String) item[41]);
+            temp.setDateModified((Date) item[42]);
+            temp.setIsTextRevised((String) item[43]);
+            temp.setIsAttachmentRevised((String)item[44]);
+            temp.setSnPopupType((String) item[45]);
+            temp.setCustomPopRevision(( (Number) item[46] ).longValue() );
+            temp.setStoredUid((String) item[47]);
+            temp.setRawUid((String) item[48]);
+            temp.setConcatenatedUid((String) item[49]);
+            temp.setStepOrder(( (Number) item[50] ).longValue() );
+            temp.setHeatCode((String) item[51]);
+            temp.setSiteCode((String) item[52]);
+            temp.setFromHost((String) item[53]);
+            temp.setHostMrpType((String) item[54]);
+            temp.setHostOrganization((String) item[55]);
+            temp.setHostLastImportDate((Date) item[56]);
+            temp.setTraceCode((String) item[57]);
+            temp.setNextOperationStepOrder(( (Number) item[58] ).longValue() );
+            temp.setLocateCode((String) item[59]);
+            temp.setFactoryCode((String) item[60]);
+            temp.setNextOperation((String) item[61]);
+            temp.setInspectPartRevision((String) item[62]);
+            temp.setStepOrderSub(( (Number) item[63] ).longValue() );
+            temp.setNextOperationStepOrderSub(( (Number) item[64] ).longValue() );
+            temp.setReworkStep((String) item[65]);
+            temp.setUidConfirmed((String) item[66]);
+            temp.setDateUidConfirmed((Date) item[67]);
+            temp.setWhoUidConfirmed((String) item[68]);
+            temp.setOpControlInspection((String) item[69]);
+            temp.setOpControlManufacturing((String) item[70]);
+            temp.setOpControlOsp((String) item[71]);
+            temp.setSnTransHistPk(( (Number) item[72] ).longValue() );
+            temp.setOpcodeRevision(( (Number) item[73] ).longValue() );
+            temp.setOverrideBy((String) item[74]);
+            if ( item[75] != null ) {
+                temp.setOverrideMtsn(( (Number) item[75] ).longValue() );
+            }
+            if ( item[76] != null ) {
+                temp.setOverrideAttachmentGrp(( (Number) item[76] ).longValue() );
+            }
+            temp.setProject((String) item[77]);
+            temp.setTemplateRouteCodeUsed((String) item[78]);
+            if ( item[79] != null ) {
+                temp.setTemplateRouteRevUsed(( (Number) item[79] ).longValue() );
+            }
+            temp.setPlanner((String) item[80]);
+            temp.setJobDate((Date) item[81]);
+            temp.setSchCompleteDate((Date) item[82]);
+            temp.setWorkOrderStatus((String) item[83]);
+            temp.setItemType((String) item[84]);
+            temp.setGenNcNumber((String) item[85]);
+            temp.setPriority((String) item[86]);
+
+            response.add(temp);
+        }
+
+        
+        return response;
+    }
 
 }
