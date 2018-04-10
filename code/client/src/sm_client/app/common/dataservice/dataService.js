@@ -976,18 +976,8 @@ class DataService {
         return this.doPut('memo', qryParms, true);
     }
 
-    getTestInspectCreateSetup() {
-        let user = this.getUser().getUserData();
-        let qryParams = {
-            workOrder: user.orderNum,
-            operationCode: user.operation,
-            businessUnit: user.businessUnit,
-            masterBusinessUnit: user.masterBusinessUnit,
-            stepOrder: user.stepOrder,
-            subStepOrder: user.subStepOrder,
-            loginId: user.loginId
-        };
-        return this.doPut('testInspect/getSetup', qryParams);
+    getTestInspectCreateSetup(parms) {
+        return this.doPut('testInspect/getSetup', parms);
     }
 
     //mwi 6/6/2016 #31965 - returns a list of open Nonconformances linked to the inspection
@@ -2483,6 +2473,16 @@ class DataService {
         return this.doPut('/getOperationCodeQueryResult', params);
     }
 
+    getOperationCodeAuditTrail(params){
+        return this.doPut('/getOperationCodeAuditTrail', params);
+    }
+
+    getOperationSkillRelationList(params){
+        return this.doPut('getOperationSkillRelationList', params);
+    }
+    getOperationDefectRelationList(params){
+        return this.doPut('getOperationDefectRelationList', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

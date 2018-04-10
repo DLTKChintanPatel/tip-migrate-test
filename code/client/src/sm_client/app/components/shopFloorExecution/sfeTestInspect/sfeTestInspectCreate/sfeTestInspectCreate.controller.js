@@ -1,0 +1,1361 @@
+'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
+import moment from 'moment';
+import SfeTestInspectController from '../sfetestinspect.controller';
+
+const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
+class SfeTestInspectCreateController extends SfeTestInspectController {
+    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
+        // this.$compile = $compile;
+        this.$state = $state;
+        this.domain = shopfloorexecutiondomain;
+        this.entryStateParams = $stateParams;
+
+        this.dataService = dataService;
+        this.service = sfeTestInspectCreateService;
+
+        this.initShowHideFlags();
+        this.initEnableDisableFlags();
+        this.initAttachSettingsObjects();
+        this.validations = this.service.getValidationOjbect();
+        this.initMiscProperties();
+        this.initSerialNumbersProperties();
+        this.initMiscObjects();
+
+        this.activate();
+    }
+    initShowHideFlags() {
+        //Show/Hide flags
+        this.showCustom = false;
+        this.showTestInspection = true;
+        this.showImgPlus = false;
+        this.showSingleMultiple = false;
+        this.hideSingle = false;
+        this.hideGetSupplierBtn = false;
+        this.hideSerialBtn = false;
+        this.hideWorkOrderPartRev = false;
+        this.hidePartRevision = false;
+    }
+    initEnableDisableFlags() {
+        //Enable/Disable Flags
+        this.disallowDefectFreeComments = false;
+        this.disableRetestCheckbox = false;
+        this.disableStandardRemarkButton = false;
+        this.disabledNCCreate = true;
+    }
+    initSerialNumbersProperties() {
+        this.pageSize = 50;
+        this.currentPage = 0;
+        this.allSelected = false;
+        this.allowSubmit = false;
+        this.serialNumberList = [];
+    }
+    initAttachSettingsObjects(){
+        let attachSettings = this.service.getAttachSettings()
+        this.instructionAttachSettings = attachSettings.instructionAttachSettings;
+        this.resultAttachSettings = attachSettings.resultAttachSettings;
+        this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
+    }
+    initMiscProperties() {
+        this.dataObject = null;
+        this.userData = null;
+        this.isMultiple = false;
+        this.isSerialized = false;
+        this.inspQty = null;
+        this.standardRemarkModalValue = null;
+        this.standardRemarkGridConfiguration = null;
+        this.tiToolUsageGridConfiguration = null;
+        this.parentSerialNumber = null;
+        this.isRetest = false;
+        this.inpsectImage = TRANSPARENT_IMAGE;
+        this.uniqueId = 0;
+        this.siteCodesList = ["", " ", "  "];
+        this.lastSupplier = null;
+        this.focusId = null;
+        this.tempSerialListSelection = null;
+        this.BOMRefDesList = null;
+        this.BOMPartRev = null;
+        this.BOMPartRevList = null;   
+        this.tiBomRefDesSubmitFn = 'vm.componentRefDesModalSubmit()'; 
+        this.tiBomPartRevisionSubmitFn = 'componentPartRevModalSubmit()';    
+        this.tiRefDesRowSelected = 'false';
+        this.tiPartRevSelected = 'false';
+        this.fromGridRefDes = 'false';
+        this.fromGridPartRev = 'false';
+        this.needsFailChain = false;
+        this.warningMessOkEvent = this.defaultWarningOkEvent;
+
+    }
+    initMiscObjects(){
+        let miscObjects = this.service.getMiscObjects()
+        this.componentDetails = miscObjects.componentDetails;
+        this.componentItem = miscObjects.componentItem;
+        this.toolNumEntry = miscObjects.toolNumEntry;
+    }
+
+    activate() {
+        super.activate();
+        let parms = {
+            workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,                        
+            businessUnit: super.getUser().getUserData().businessUnit,
+            masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
+            loginId: super.getUser().getUserData().loginId
+        };
+        this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => { this.thenSetupData(data) });
+        this.userData = this.dataService.getUser().getUserData();
+        this.getStandardRemarkGridAndData();
+        this.setupAttachBars(this.resultAttachSettings);
+        this.setupAttachBars(this.standardRemarkAttachSettings);
+        this.getTIRecordToolsGridSettings();
+        this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
+        this.tiBOMPartRevGridConfiguration = this.service.gettiBOMPartRevGridConfiguration(this);
+        $('.modal-backdrop').remove();
+    }
+    thenSetupData(data) {
+        let stripedHTML = this.stripMetaTitleTag( data.snSpecialInstructionHtmlText);
+        data.snSpecialInstructionHtmlText = stripedHTML;
+        $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
+        this.dataObject = data;
+        this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
+        this.inpsectImage = data.attachment;
+        if (data.componentDetails === null) {
+            data.componentDetails = this.componentDetails;
+        } else {
+            this.componentDetails = data.componentDetails;
+        }
+        if (data.selectedSerials && data.selectedSerials.length > 0) {
+            this.inspQty = data.selectedSerials.length;
+            this.setRetestReinspect(data.selectedSerials);
+            this.initSerialNumbersPopup(data);
+        } else {
+            this.inspQty = data.gWorkOrders.orderQty;
+            this.hideSerialBtn = true;
+        }
+
+        this.BOMulPartRev = data.snSetup.substPartRev;  
+        this.isSerialized = data.isSerialized;  
+        this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
+        this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T" && !data.isFailChain;
+        this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
+        this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
+        this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
+        this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
+        this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" &&
+            data.snSetup.reqCnfmDfctInfo === "F";
+        //this.setVisibleComponent();
+        this.isOperationFail = data.operation.passFail === "F";
+        this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
+        this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
+        this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
+            this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
+        this.setStandardButton();
+        this.gridConfiguration = this.getGridConfiguration();
+        if (this.dataObject.selectedDefectCode) {
+            this.selectDefectCode();
+        } else {
+            this.setupRedborders();
+        }
+        this.instructionAttachSettings.attachmentGrp = this.dataObject.attachmentGrp;
+        this.setupAttachBars(this.instructionAttachSettings);
+        this.disabledNCCreate = this.dataObject.isPass || this.dataObject.snSetup.usingNcTrace !== "T";
+        if (angular.isDefined(this.dataObject.ncsn)) {
+            if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
+                this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
+                                       Please create a Nonconformance for this Test/Inspection.`
+                angular.element('#warningMess').modal('show');
+            }
+            if (this.dataObject.ncsn > 0) {
+                this.doTestInspectComplete();
+            }
+        }
+    }
+    initSerialNumbersPopup(data){
+        let allSerials = [];
+        if (data.isFailChain) {
+            allSerials = data.selectedSerials;  //Fail Chain is limited to one serial number only.
+        } else {
+            allSerials = this.dataService.getUser().getUserData().serials; //All Serial Numbers the user is able to pick from.(The clocked on serial numbers from Proficy)
+        };
+        this.serialNumberList = lodash.map(allSerials, function (serialNumber) {
+            return { SerialNumber: serialNumber, Selected: false };
+        });
+        data.selectedSerials.forEach(sn =>{
+            lodash.find(this.serialNumberList, {'SerialNumber': sn}).Selected = true;
+        });
+        this.setSNSelectControls();
+
+        this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
+        // if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
+        //     this.onclickAllSerialNumbers();
+        //     this.clickSubmitSN();
+        // };
+    }
+
+    getGridConfiguration() {
+        $log.info('getGridConfiguration');
+        let data = this.dataObject.defectCodeList;
+
+        let gridConfiguration = {
+            bindingOptions: {
+                dataSource: 'vm.dataObject.component',
+                'editing.allowUpdating': 'true'
+            },
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: false,
+            columns: this.service.getMultDefectColumns(data),
+            headerFilter: {
+                visible: true
+            },
+            rowAlternationEnabled: true,
+            onEditingStart: (e) => {
+                $log.info('onEditingStart');
+                let keys = this.grid().getSelectedRowKeys();
+                if (keys[0] !== e.key) {
+                    this.saveGridRowChanges();
+                }
+                if (e.key && keys[0] !== e.key) {
+                    this.grid().selectRows(e.key);
+                }
+            },
+            selection: { mode: 'single' },
+            paging: {
+                pageSize: 4
+            },
+            editing: {
+                mode: 'batch'
+            },
+            onCellPrepared: (e) => { this.cellPrepared(e) },
+            onEditorPreparing: (e) => { this.editorPreparing(e) },
+            onEditorPrepared: (e) => { this.editorPrepared(e) },
+            /*     stateStoring: {
+                     enabled: true,
+                     savingTimeout: 5000,
+                     type: 'custom',
+                     customLoad: () => {
+                         return this.dataService.getGridLayout(super.getUser(), 'testinspectcreate');
+                     },
+                     customSave: (e) => {
+                         return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
+                     }
+                 },*/
+            wordWrapEnabled: false
+        };
+        return gridConfiguration;
+    }
+    cellPrepared(e){
+        e.cellElement.mousemove( () => {
+            if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
+                let found = false;
+                let tooltip = "";
+                // first Item in the list is an empty object. 
+                for (let i = 1; i < e.column.lookup.dataSource.length && !found; i++) {
+                    found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
+                    if (found) {
+                        tooltip = e.column.lookup.dataSource[i].defLongDesc;
+                    }
+                }
+                if (found) {
+                    e.cellElement.attr('title', tooltip);
+            }
+            }
+        });
+    }
+    editorPreparing(e) {
+        if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
+            e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
+                $('<div>')
+                .appendTo(itemElement)
+                .text(itemData['defectCode'])
+                .attr('title', itemData['defLongDesc']);
+            };
+        }
+    }
+    editorPrepared(e) {
+        if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
+            e.editorElement.dxSelectBox('instance').option('onValueChanged', (e) => {
+                let key = this.grid().getSelectedRowKeys()[0];
+                key.failChainRequired = e.selectedItem.forceFailChain === "T";
+                key.ncRequired = e.selectedItem.forceNcCreation === "T";
+                key.defectCode = e.selectedItem.defectCode;
+            });
+        }
+        // if user enters a part number and leaves the refDesignator field blank,
+        // a modal dialog will prompt the user to select one from a list.
+        if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
+            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+                let key = this.grid().getSelectedRowKeys()[0];
+                key.partNumber = evt.value;
+                if ((!e.row.data.refDesignator) && (evt.value)) {                    
+                    this.setGridRefDesFromBOM(e);                    
+                }
+            });
+        }
+        // if user enters a refDesignator and leaves the part number field blank,
+        // a modal dialog will prompt the user to select one from a list.
+        if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
+            e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
+                let key = this.grid().getSelectedRowKeys()[0];
+                key.refDesignator = evt.value;
+                if ((!e.row.data.partNumber) && (evt.value)) {                    
+                    this.setGridPartFromBOM(e);                    
+                }
+            });
+        }
+    }
+    grid() {
+        return $("#gridContainer").dxDataGrid('instance');
+    }
+
+    newCopiedItem(toCopy) {
+        this.uniqueId += 1;
+        let newCopy = angular.copy(toCopy);
+        newCopy.uniqueId = this.uniqueId;
+        return newCopy;
+    }
+    addRowToGrid(item) {
+        this.dataObject.component.push(item);
+        this.grid().clearSelection();
+        let pageNum = Math.ceil(this.dataObject.component.length / this.grid().pageSize()) - 1;
+        this.grid().pageIndex(pageNum);
+        this.grid().selectRows(this.grid().keyOf(item));
+    }
+    
+    saveResultAttachments(attachmentGrp) {
+        $log.info('saveResultAttachments');
+        this.dataObject.resultAttachmentGrp = attachmentGrp;
+    }
+    saveGridRowChanges() {
+        //First save puts the data into the grid object 2nd save happens after any case changes are made.
+        this.grid().saveEditData();
+        let keys = this.grid().getSelectedRowKeys();
+        if (keys[0]) {
+            this.service.defectToCase(keys[0])
+            this.grid().saveEditData();
+        }
+    }
+
+    // Standard Remarks functions
+    renderStandardRemarkGrid() {
+        var gridConfig = {
+            bindingOptions: {
+                dataSource: 'vm.dataObject.standardRemarksList'
+            },
+            columns: this.service.getStandardRemarkColumns(),
+            allowColumnReordering: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            editing: {
+                mode: 'cell',
+                allowUpdating: false
+            },
+            onContentReady: (e) => {
+                 e.component.selectRowsByIndexes(0);
+            },
+            paging: { pageSize: 3 },
+            wordWrapEnabled: true,
+            selection: { mode: 'single' },
+            stateStoring: {
+                enabled: true,
+                savingTimeout: 5000,
+                type: 'custom',
+                customLoad: () => {
+                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionstandardremarks');
+                },
+                customSave: (e) => {
+                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionstandardremarks', e);
+                }
+            },
+            onSelectionChanged: (e) => {
+                if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                    this.getStandardRemarkMemo(e.selectedRowsData[0]);
+                }
+            }
+        };
+        return gridConfig;
+    }
+    getStandardRemarkMemo(selectedRowData) {
+        $log.info('TestInspectCreateController::getStandardRemarkMemo()', angular.toJson(selectedRowData));
+        this.service.getStandardRemarkMemo(selectedRowData)
+        .then(data => {
+           this.standardRemarkModalValue = (data.text || '');
+        });
+        this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    }
+    appendStandardRemarkModalValue() {
+        this.dataObject.resultRemarks = (this.dataObject.resultRemarks ||'') + '\n' + (this.standardRemarkModalValue || '');
+        if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
+            this.service.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
+        }
+    }
+    getStandardRemarkGridAndData() {
+        $log.info('TestInspectCreateController::getStandardRemarkGridAndData()');
+        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
+        return this.standardRemarkGridConfiguration;
+    }
+
+    //settings that need the selected defect for correct calculations
+    setVisibleComponent(selectedDefect) {
+        let compDefect = false;
+        if (selectedDefect) {
+            compDefect = selectedDefect.componentDefect === "F";
+        }
+        this.hideSingle = this.dataObject.snSetup.disableCompDetails === "T" && this.dataObject.snSetup.forceCompDetailsByDefect === "F" &&
+                        this.dataObject.snSetup.reqCnfmDfctInfo === "F" && compDefect;
+    }
+    setStandardButton(selectedDefect) {
+        let compDefect = false;
+        if (selectedDefect) {
+            compDefect = selectedDefect.defectCode === "0";
+        }
+        this.disableStandardRemarkButton = this.dataObject.snSetup.allowCommentWithZeroDefect  === "F" && compDefect;
+    }
+    setupRedborders(selectedDefect) {
+        this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T";
+        this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V";
+        this.validations.defCode.required = this.dataObject.snSetup.defectValidate === "V";
+        this.validations.reqTool.required = this.dataObject.snSetup.gageValidate === "V";
+
+        if (selectedDefect) {
+            this.validations.comPartNumber.required = (this.dataObject.snSetup.componentValidate === "V" || (selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T"));
+            this.validations.comRefDes.required = selectedDefect.componentDefect === "T" && selectedDefect.forceCompDetails === "T";
+        } else {
+            this.validations.comPartNumber.required = this.dataObject.snSetup.componentValidate === "V";
+            this.validations.comRefDes.required = false;
+        }
+    }
+
+    launchTcDetail() {
+        if (this.isMultiple) this.grid().saveEditData();
+        let params = {
+            fromState: 'app.testinspect.testinspectcreate',
+            serials: this.dataObject.selectedSerials
+        };
+        $log.info('navigateToTCList');
+        this.$state.go('app.traceableconfiguration.tclist', { data: params });
+    }
+    navToTCDetail() {
+        $log.info("navToTCDetail");
+        this.launchTcDetail();
+    }
+    getDefectsForceFailChain(){
+        if (this.isMultiple){
+            return this.dataObject.component.some(item => item.failChainRequired);
+        } else {
+            let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+            return tempCode.forceFailChain === 'T';
+        }
+    }
+
+    //******************************************************************************************
+    // NC Create Functions
+    getDefectsForceNC(){
+        if (this.isMultiple){
+            return this.dataObject.component.some(item => item.ncRequired);
+        } else {
+            let tempCode =  angular.fromJson(this.dataObject.selectedDefectCode);
+            return tempCode.forceNcCreation === 'T';
+        }
+    }
+    navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState){
+            var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
+            $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
+            this.$state.go('app.nonconformance.nccreate', params);
+    }
+    navigateToQtySelect(nonconformanceListDto, ipStateData, fromState) {
+            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
+            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
+    }
+    doCreateNC(){
+        var traceableElements = [];
+        if (this.isSerialized){
+            this.dataObject.selectedSerials.forEach( serial => {
+                traceableElements.push({
+                businessUnit: this.userData.businessUnit,
+                transactSn: 0,
+                serialNumber: serial,
+                dateCode: null,
+                heatCode: null,
+                lotCode: null,
+                traceCode: null,
+                quantity: 1,
+                modLinkTransactSn: 0,
+                modLinkFrom: "SN"
+                })  
+            });
+        }
+
+        let defects = [];
+        let serials = [];
+        if (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length == 1)
+            serials.push(this.dataObject.selectedSerials[0]);  //Auto allocate a single serials number to each defect.
+        if (this.isMultiple){
+            this.dataObject.component.forEach(row =>{
+                let param = {
+                    serials: serials,
+                    defectCode: row.defectCode,
+                    defectQty: row.defectQty,
+                    snSpecialInstructionText: this.dataObject.snSpecialInstructionHtmlText,
+                    resultRemarks: this.dataObject.resultRemarks,
+                    loginId: this.dataService.getUser().getLoginId(),
+                    partNumber: row.partNumber,
+                    serialNumber: row.serialNumber,
+                    refDesignator: row.refDesignator
+                }
+                defects.push(this.service.createNCDefectRecord(param));
+            });
+        } else {
+            let param = {
+                serials: serials,
+                defectCode: JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+                defectQty: this.dataObject.defectQty,
+                snSpecialInstructionText: this.dataObject.snSpecialInstructionHtmlText,
+                resultRemarks: this.dataObject.resultRemarks,
+                loginId: this.dataService.getUser().getLoginId(),
+                partNumber: this.componentDetails.partNumber,
+                serialNumber: this.componentDetails.serialNumber,
+                refDesignator: this.componentDetails.refDesignator
+            }
+            defects.push(this.service.createNCDefectRecord(param));
+        }
+
+        let nonconformanceListDto = {
+                modLinkSn: null,
+                modLinkFrom: "SN",
+                isSerialized: this.isSerialized,
+                lotQty: this.inspQty,
+                ncQtyNc: this.inspQty,
+                ncQtyInsp: this.inspQty,
+                traceableElements: traceableElements,
+                defects: defects
+        }
+        if (this.isSerialized){
+            setTimeout(()=>{
+                this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            }, 250);
+        } else {
+            setTimeout(()=>{
+            this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
+            }, 250);
+        }
+    }
+    createNC(){      
+        let params = this.setBaseParams();
+
+        this.service.validateTestInspect(params).then(validRtn => {
+            if (!validRtn.data.validated) {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message + "\r Do you wish to continue?";
+                this.modalYesEvent = this.doCreateNC;
+                angular.element('#warningMessYesNo').modal('show');
+            } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');                
+            } else {
+                this.doCreateNC();
+            }
+        });
+    }
+    createNCButtonClick() {
+        $log.info("createNCButtonClick");
+        if (this.isMultiple) this.grid().saveEditData();
+        this.createNC();
+    }
+    // End NC Create Functions
+    //******************************************************************************************
+    getOperationCustomPopupUserData(){
+        let decimalFields = [];
+        let stringFields = [];
+        let decimalFieldsEnableStatus = [];
+        let stringFieldsEnableStatus = [];
+        if (this.dataObject.operationCustomPopup) {
+            if (this.dataObject.operationCustomPopup.numericFields) {
+                decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {return item.value;});
+                decimalFieldsEnableStatus = this.dataObject.operationCustomPopup.numericFields.map(item => {return item.enableStatus;});
+            }
+            if (this.dataObject.operationCustomPopup.textFields) {
+                stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {return item.value;});
+                stringFieldsEnableStatus = this.dataObject.operationCustomPopup.textFields.map(item => {return item.enableStatus;});
+            }
+        }
+        return {
+            decimalFields: decimalFields,
+            decimalFieldsEnableStatus: decimalFieldsEnableStatus,
+            stringFields: stringFields,
+            stringFieldsEnableStatus: stringFieldsEnableStatus
+        };
+    }
+    setBaseParams(){
+        let componentArr = this.dataObject.component;
+        if (!this.isMultiple){
+            this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            this.componentDetails.defectQty = this.dataObject.defectQty;
+            componentArr = [this.componentDetails];
+        }
+        componentArr.forEach(row => {
+            row.partNumber = row.partNumber ? row.partNumber.toUpperCase() : row.partNumber; 
+            row.serialNumber = row.serialNumber ? row.serialNumber.toUpperCase() : row.serialNumber; 
+            row.refDesignator = row.refDesignator ? row.refDesignator.toUpperCase() : row.refDesignator; 
+            row.dateCode = row.dateCode ? row.dateCode.toUpperCase() : row.dateCode; 
+            row.heatCode = row.heatCode ? row.heatCode.toUpperCase() : row.heatCode; 
+            row.lotCode = row.lotCode ? row.lotCode.toUpperCase() : row.lotCode; 
+            row.traceCode = row.traceCode ? row.traceCode.toUpperCase() : row.traceCode; 
+            row.supplier = row.supplier ? row.supplier.toUpperCase() : row.supplier; 
+            row.siteCode = row.siteCode ? row.siteCode.toUpperCase() : row.siteCode; 
+        })
+        let temp = [];
+        this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); })
+
+        this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
+        
+        let customPopupData = this.getOperationCustomPopupUserData();
+
+        return {
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit,
+            workOrder: this.dataObject.orderNum,
+            operationCode: this.userData.operation,
+            stepOrder: this.userData.stepOrder,
+            stepOrderSub: this.userData.subStepOrder,
+            selectedSerials: this.dataObject.selectedSerials,
+            components: componentArr,
+            retestInsp: this.isRetest,
+            partNumber: this.dataObject.partNumber,
+            isPass: this.dataObject.isPass,
+            inspectionPartRev: this.dataObject.inspPartRevision,
+            toolNums: temp,
+            operationCustomPopupDTO: customPopupData
+        };
+    }
+    isNeedsFailChain() {
+        return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain());
+    }
+    warnAboutMultipleSerialsForFailChain(){
+        return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 1 && this.getDefectsForceFailChain());
+    }
+    isMissingCompSNPNForFailChain(){
+        let missing = false;
+        if (this.isNeedsFailChain()) {
+            let componentArr = this.dataObject.component;
+            if (!this.isMultiple){
+                componentArr = [this.componentDetails];
+            }
+            missing = componentArr.some(row => !row.partNumber || !row.serialNumber);
+        }
+        return missing;
+    }        
+    doTestInspectComplete(){       
+        this.needsFailChain = this.isNeedsFailChain();
+        let customPopupRevision = 0;
+        if (this.dataObject.operationCustomPopup) {
+            customPopupRevision = this.dataObject.operationCustomPopup.revision ? this.dataObject.operationCustomPopup.revision : 0;
+        }
+        let params = this.setBaseParams();
+        let extendParms = {
+            loginId: this.dataService.getUser().getLoginId(),
+            ncsn: this.dataObject.ncsn,
+            workCenter: "",
+            specialInstructions: this.dataObject.specialInstructions,
+            snDefectPopupDTO: this.dataObject.tIPopup,
+            isFailChain: this.dataObject.isFailChain,
+            needsFailChain: this.needsFailChain,
+            failureSn: this.dataObject.failureSn,
+            failureGrouping: this.dataObject.failureGrouping,
+            failureParent: this.dataObject.failureParent,
+            attachmentGrp: this.dataObject.resultAttachmentGrp,
+            isAttachmentRevised: (this.dataObject.resultAttachmentGrp > 0),
+            resultsMemo: this.dataObject.resultRemarks,
+            inspectionQty: this.inspQty,
+            snPopupType: this.dataObject.operation.snPopupType,
+            customPopupRevision: customPopupRevision,
+            itemMasterPartRev:this.dataObject.itemMasterPartRev
+        };
+        let fullParams = angular.merge(params, extendParms);
+        this.saveTestInspect(fullParams);
+    }
+    okButtonClick() {
+        $log.info("okButtonClick");
+        if (this.isMultiple) {
+            this.grid().saveEditData();
+        }
+        if (this.isMissingCompSNPNForFailChain()){
+            this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
+            angular.element('#warningMess').modal('show');
+        } else if (this.warnAboutMultipleSerialsForFailChain()) {
+            this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
+            angular.element('#warningMess').modal('show');
+        } else {
+            this.preDoTestInspectComplete();
+        }
+    }
+    preDoTestInspectComplete() {
+        let params = this.setBaseParams();
+        this.service.validateTestInspect(params).then(validRtn => {
+            this.validRtn = validRtn;
+            if (validRtn.data.validated && validRtn.data.askToContinue) {
+                this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
+                this.modalYesEvent = this.pre2DoTestInspectComplete;
+                angular.element('#warningMessYesNo').modal('show');  
+            } else if (!validRtn.data.validated) {      
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.message && validRtn.data.messageType =='ERROR') {
+                this.warningMessage = validRtn.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.pre2DoTestInspectComplete();
+            }
+        });
+    }
+    pre2DoTestInspectComplete() {
+        if (this.validRtn.data.createNc || this.getDefectsForceNC()) {
+            if (this.validRtn.data.message && !this.validRtn.data.askToContinue) {  //A message about Class K / Excessive Rework / Delidding Nonconformance needed. 
+                this.warningMessage = this.validRtn.data.message;
+                this.warningMessOkEvent = this.doCreateNC;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.doCreateNC();
+            }
+        } else {
+            this.doTestInspectComplete();
+        }
+    }
+    clickGetSupplierFromReceiver() {
+        this.setSupplierFromReceiver();
+    }
+    clickSelectSite() {
+        if (this.componentDetails.supplier && this.componentDetails.supplier.length > 0 && this.componentDetails.supplier !== this.lastSupplier) {
+            this.setSiteCodes();
+        }
+    }
+    setSupplierFromReceiver() {
+        if (this.componentDetails.serialNumber && this.componentDetails.serialNumber.length > 0 && this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0) {
+            let params = {
+                serialnum: this.componentDetails.serialNumber.toUpperCase(),
+                partNumber: this.componentDetails.partNumber.toUpperCase(),
+                businessUnit: this.userData.businessUnit
+            }
+            this.service.getSupplierFromReceiver(params).then(results => {
+                this.componentDetails.supplier = results.supplier;
+                this.setSiteCodes(results.siteCode);
+            });
+        } else {
+            this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
+            angular.element('#warningMess').on('hidden.bs.modal', (e) => {
+                this.setPartNumberSerialFocus();
+            });
+            angular.element('#warningMess').modal('show');
+        }
+    }
+    setSiteCodes(selectSiteCode) {
+        this.lastSupplier = this.componentDetails.supplier;
+        let parms = {
+            supplier: this.componentDetails.supplier,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit
+        };
+        this.service.getSupplierSiteCodes(parms).then((results) => {
+            this.siteCodesList = results.siteCodes;
+            if (selectSiteCode) {
+                if (this.siteCodesList.indexOf(selectSiteCode) === -1) {
+                    this.siteCodesList.push(selectSiteCode);
+                }
+                this.componentDetails.siteCode = selectSiteCode;
+            }
+        });
+    }
+    setPartNumberSerialFocus() {
+        if (!this.componentDetails.partNumber || this.componentDetails.partNumber.length === 0) {
+            $('#partNumber').focus();
+        } else {
+            $('#serialNumber').focus();
+        }
+    }
+    copyDefectButtonClick() {
+        $log.info("copyDefectButtonClick");
+        this.saveGridRowChanges();
+        let keys = this.grid().getSelectedRowKeys();
+        if (keys[0]) {
+            this.addRowToGrid(this.newCopiedItem(keys[0]));
+        }
+    }
+    clickDefectPlus() {
+        $log.info("clickDefectPlus");
+        this.saveGridRowChanges();
+        this.addRowToGrid(this.newCopiedItem(this.componentItem));
+    }
+    clickDefectMinus() {
+        $log.info("clickDefectMinus");
+
+        let keys = this.grid().getSelectedRowKeys();
+        if (keys[0]) {
+            this.grid().deleteRow(this.grid().getRowIndexByKey(keys[0]));
+        }
+        this.grid().saveEditData();
+    }
+    resultToggle(selected) {
+        $log.info("resultToggle::selected", selected);
+        if (selected === "Pass") {
+            this.dataObject.selectedDefectCode = JSON.stringify({ defectCode: '0', defLongDesc: 'No Defect' });
+            this.dataObject.defectCodeDesc = 'No Defect';
+            this.isMultiple = false;
+            this.dataObject.defectQty = null;
+            this.disabledNCCreate = true;
+        } else {
+            this.dataObject.defectQty = this.inspQty;
+            this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T"; 
+        }
+    }
+
+    defectToggle(e) {
+        this.dataObject.isSingleOrMultipleDefect = e;
+        $log.info("defectToggle::e", e);
+    }
+    modalContinue() {
+        this.modalYesEvent();
+        this.modalYesEvent = null;
+    }
+    defaultWarningOkEvent() {}
+    warningMessOkClick() {
+        this.warningMessOkEvent();
+        this.warningMessOkEvent = this.defaultWarningOkEvent;
+    }
+    navBack() {
+        this.domain.clearData();  //Going back to the test inspect list, clear any saved domain data. 
+        this.$state.go('app.testinspect.testinspectlist');
+    }
+    selectDefectCode() {
+        $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
+        let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
+        this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+
+        this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
+        this.setupRedborders(tempCode);
+        if (tempCode) { this.setVisibleComponent(tempCode); }
+        this.setStandardButton(tempCode);
+    }
+
+    cleanup(eventType) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (eventType === "messageHandler") {
+            super.cleanup();
+        }
+        if (eventType === "unloadHandler") {
+            if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
+                this.instructionAttachSettings.viewingDoc = false;
+                this.resultAttachSettings.viewingDoc = false;
+                this.standardRemarkAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            else {
+                super.cleanup();
+            }
+        }
+        return doLogout;
+    }
+    saveTestInspect(params){
+        this.service.saveTestInspect(params).then( response => {
+            this.dataObject.ncsn = null;  //Clear out any saved nonconformance.
+            if (this.needsFailChain){  //TI record needs to generate a Fail Chain (FC)
+                if (this.isMultiple && !this.dataObject.isMultipleDefectFC){  //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
+                    this.dataObject.isMultipleDefectFC = true;
+                    this.dataObject.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => item.failChainRequired));
+                    this.dataObject.multipleDefectFailureParentSN = response.data.failureSn;
+                    this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+                    this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0];  //Only 1 serial number in a Fail Chain.
+                    this.dataObject.multipleDefectFailureParentPartNumber = this.dataObject.partNumber;
+                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0];  //Only 1 serial number in a Fail Chain. 
+                    this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                    this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                    this.dataObject.selectedSerials.length = 0;
+                    this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                    this.dataObject.defectFCChildNum++;
+                } else {  //TI record is a single defect, thus only one FC child per parent. 
+                    this.dataObject.parentSerialNumber = this.dataObject.selectedSerials[0];  //Only 1 serial number in a Fail Chain. 
+                    this.dataObject.parentPartNumber = this.dataObject.partNumber;
+                    this.dataObject.partNumber = this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "";
+                    this.dataObject.selectedSerials.length = 0;
+                    this.dataObject.selectedSerials.push(this.componentDetails.serialNumber ? this.componentDetails.serialNumber.toUpperCase() : "");
+                    this.dataObject.failureParent = response.data.failureSn;
+                }
+                this.dataObject.failureSn = response.data.failureSn;
+                this.dataObject.failureGrouping = response.data.failureGrouping;
+
+                this.dataObject.isFailChain = true;
+                this.dataObject.resultAttachmentGrp = 0;
+                this.dataObject.resultRemarks = '';
+                this.dataObject.orderNum = null;
+                this.dataObject.inspPartRevision = '';
+                this.dataObject.isPass = true;                
+                this.isMultiple = false;
+                this.dataObject.isSingleOrMultipleDefect = "single";
+                this.showSingleMultiple = false;
+                this.resultToggle("Pass");                
+                this.clearComponents();
+                this.clearPopups();
+                this.setRetestReinspect(this.dataObject.selectedSerials);
+                this.dataObject.toolUsageData = [];
+                this.hidePartRevision = true;
+                this.hideWorkOrderPartRev = true;
+                this.initSerialNumbersPopup(this.dataObject);
+                //clear serial list used to select on the modal screen. 
+            } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
+                if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length){
+                    this.dataObject.parentSerialNumber = this.dataObject.multipleDefectFailureParentSerialNumber;
+                    this.dataObject.parentPartNumber = this.dataObject.multipleDefectFailureParentPartNumber;
+                    this.dataObject.partNumber = this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].partNumber.toUpperCase();
+                    this.dataObject.selectedSerials.length = 0;
+                    this.dataObject.selectedSerials.push(this.dataObject.multipleDefectFCList[this.dataObject.defectFCChildNum].serialNumber.toUpperCase());
+                    this.dataObject.defectFCChildNum++;
+                    this.dataObject.failureSn = response.data.failureSn;
+                    this.dataObject.failureGrouping = response.data.failureGrouping;
+                    this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
+
+                    this.dataObject.isFailChain = true;
+                    this.dataObject.resultAttachmentGrp = 0;
+                    this.dataObject.resultRemarks = '';
+                    this.dataObject.orderNum = null;
+                    this.dataObject.inspPartRevision = '';
+                    this.dataObject.isPass = true;
+                    this.isMultiple = false;
+                    this.dataObject.isSingleOrMultipleDefect = "single";
+                    this.showSingleMultiple = false;
+                    this.resultToggle("Pass");
+                    this.clearComponents();
+                    this.clearPopups();
+                    this.setRetestReinspect(this.dataObject.selectedSerials);
+                    this.dataObject.toolUsageData = [];
+                    this.hidePartRevision = true;
+                    this.hideWorkOrderPartRev = true;                    
+                    this.initSerialNumbersPopup(this.dataObject);
+                } else {  //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view. 
+                    this.navBack();
+                }
+            }
+        });
+    }
+    clearComponents(){
+        this.componentDetails.partNumber = null;
+        this.componentDetails.serialNumber = null;
+        this.componentDetails.refDesignator = null;
+        this.componentDetails.dateCode = null;
+        this.componentDetails.heatCode = null;
+        this.componentDetails.lotCode = null;
+        this.componentDetails.traceCode = null;
+        this.componentDetails.supplier = null;
+        this.componentDetails.siteCode = null;
+        this.componentDetails.operatorResponsible = null;
+
+        this.dataObject.selectedDefectCode = JSON.stringify({ defectCode: '0', defLongDesc: 'No Defect' });
+        this.dataObject.defectCodeDesc = 'No Defect';
+        this.dataObject.defectQty = null;
+
+        this.dataObject.component = [];
+    }
+    clearPopups(){
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
+            this.dataObject.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; })
+        }
+        if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
+            this.dataObject.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
+        }
+        this.dataObject.tIPopup = {
+                    chamber: null,
+                    station: null,
+                    temp: null,
+                    testSet: null,
+                    channel: null,
+                    voltage: null,
+                    system: null,
+                    cycle: null,
+                    vib: null,
+                    notes: null
+                };
+    }
+    createTimeStamp(){
+        $log.info('createTimeStamp()');
+        let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
+
+        let userData = super.getUser().getUserData();
+        var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        var input = document.getElementById("resultsMemo");
+
+        if (input == undefined) { return; }
+        var scrollPos = input.scrollTop;
+        var pos = 0; // holds current cursor position
+        var browser = ((input.selectionStart || input.selectionStart == "0") ? 
+                   "ff" : (document.selection ? "ie" : false ) );
+         if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            pos = range.text.length;
+         }
+         else  { pos = input.selectionStart };
+
+         // if the text in this.resultRemarks does not have a line break 
+         // at the end, put one there.
+         let remarks = this.dataObject.resultRemarks;
+         if (remarks && remarks.indexOf('\n') < remarks.length - 1) {
+             remarks = remarks + '\n';
+             if (pos != 0) {
+                 pos++; // add 1 to the cursor position for the line break
+             }
+         }
+        var front = remarks ? remarks.substring(0, pos) : '';  // text before the cursor (plus \n)
+        var back = remarks ? remarks.substring(pos, remarks.length) : '';  // text after the cursor
+        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+
+        pos = pos + timeStamp.length;
+        if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart ("character", -input.value.length);
+            range.moveStart ("character", pos);
+            range.moveEnd ("character", 0);
+            range.select();
+        }
+        else {
+            // put cursor at next position after time stamp
+            input.selectionStart = pos + 1;
+            input.selectionEnd = pos + 1;
+            input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info(angular.element(input).val());
+        this.dataObject.resultRemarks = input.value || ''
+    }
+    // Serials Screen events  
+    showSerials(){
+        this.tempSerialListSelection = angular.copy(this.serialNumberList);
+    }
+    clickCancelSN(){
+        this.serialNumberList = this.tempSerialListSelection;
+        this.tempSerialListSelection = null;
+    }
+    onclickAllSerialNumbers() {
+        $log.info('Select All Numbers Onclick');
+        var toggle = !this.allSelected;
+        $("#selectAllSerialsBtn").blur();
+        this.allSelected = toggle;
+        this.allowSubmit = toggle;
+        this.serialNumberList.forEach(function (element) {
+            element.Selected = toggle;
+        }, this);
+    }
+    setSNSelectControls() {
+        this.allowSubmit = this.serialNumberList.some(element => element.Selected);
+        this.allSelected = this.serialNumberList.every(element => element.Selected);
+    }
+    clickSNSelected() {
+        this.setSNSelectControls();
+    }
+    setRetestReinspect(serials) {
+        if (this.dataObject.snSetup) {
+            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.partNumber).then(result => {
+                this.isRetest = result;
+            });
+        } else {
+            this.isRetest = false;
+        }
+    }
+    selectedSerialNumberListUpdate(selectedSerialNumbers) {
+        this.inspQty = selectedSerialNumbers.length;
+        this.dataObject.selectedSerials = [];
+        selectedSerialNumbers.forEach(serial => {
+            this.dataObject.selectedSerials.push(serial.SerialNumber);
+        });
+        this.setRetestReinspect(this.dataObject.selectedSerials);
+        angular.element('#selectSerials').modal('hide');
+    }
+    clickSubmitSN() {
+        $log.info("clickSubmitSN");
+        if (this.serialNumberList.some(element => element.Selected)) {
+            const selectedSerialNumbers = lodash.filter(
+                this.serialNumberList,
+                (serialNumber) => { return serialNumber.Selected });
+            this.selectedSerialNumberListUpdate(selectedSerialNumbers);
+        }
+    }
+    // end serial number screen events
+
+    // start BOM events
+    partNumberExit() {
+        $log.info("partNumberExit");
+        this.setComponentRefDesFromBOM();
+    }
+    refDesGrid() {
+        return $('#tiBOMGridContainer').dxDataGrid('instance');
+    }
+    componentRefDesModalSubmit() {
+        $log.info("componentRefDesModalSubmit");
+        let keys = this.refDesGrid().getSelectedRowKeys();        
+        if (keys[0]) {
+            let selectedRow = this.refDesGrid().getRowIndexByKey(keys[0]);
+            this.componentDetails.refDesignator = this.refDesGrid().cellValue(selectedRow, 'llRefDesignator');
+        }        
+        angular.element('#tiBomRefDes').modal('hide');
+    }
+    gridRefDesModalSubmit() {
+        $log.info("gridRefDesModalSubmit");
+        angular.element('#tiBomRefDes').modal('hide');
+        let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
+        if(keys[0]) {
+            this.setGridRefDesignator(keys[0].llRefDesignator)
+        }
+    }
+    setGridRefDesignator(refDes){
+        let gridKeys = this.grid().getSelectedRowKeys();  // selected keys from primary grid     
+        if (refDes && gridKeys[0]) {           
+            gridKeys[0].refDesignator = refDes;
+        }        
+    }
+    setComponentRefDesFromBOM() {
+        if ((this.componentDetails.partNumber) 
+            && (!this.componentDetails.refDesignator)
+            && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
+            let qryParams = {
+                partNumber: this.dataObject.partNumber,
+                component: this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "",
+                businessUnit: this.dataService.getUser().getUserData().businessUnit
+            };
+            this.fromGridRefDes = 'false';
+            return this.service.getComponentRefDesFromBOM(qryParams).then(data => {
+                if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
+                    if (data.snRefDesignators.length == 1) {
+                       this.componentDetails.refDesignator = data.snRefDesignators[0].llRefDesignator;
+                    } else {
+                        this.initializeRefDesModal(this.componentDetails.partNumber);
+                        this.BOMRefDesList = data.snRefDesignators;
+                        this.refDesGrid().option('dataSource', this.BOMRefDesList);
+                        angular.element("#tiBomRefDes").modal("show");
+                    }
+                }
+            });                                   
+        }
+    }
+    initializeRefDesModal(partNumber) {
+        this.BOMRefDesList = [];
+        this.tiRefDesRowSelected = 'false';
+        this.BOMPartNumber = partNumber;
+    }
+    clickCancelBOMRef() {
+        $log.info("clickCancelBOMRef");
+        angular.element('#tiBomRefDes').modal('hide');
+    }    
+    refDesignatorExit() {
+        $log.info("refDesignatorExit");
+        this.setComponentPartFromBOM();
+    }
+    partRevGrid() {
+        $log.info("partRevGrid");
+        return $('#tiBOMPartRevGridContainer').dxDataGrid('instance');
+    }
+    componentPartRevModalSubmit() {
+        $log.info("componentPartRevModalSubmit");
+        let keys = this.partRevGrid().getSelectedRowKeys();
+        if (keys[0]) {
+            let selectedRow = this.partRevGrid().getRowIndexByKey(keys[0]);
+            this.componentDetails.partNumber = this.partRevGrid().cellValue(selectedRow, 'partNumber');
+        }
+        // this.service.componentPartRevModalSubmit(this.partRevGrid(), this.dataObject.partNumber, this.componentDetails.refDesignator).then( data => {
+        //     this.componentDetails.partNumber = data;
+        // });
+        angular.element('#tiBomPartRevision').modal('hide');         
+    }
+    gridPartRevModalSubmit() {
+        $log.info("gridPartRevModalSubmit");
+        let keys = this.partRevGrid().getSelectedRowKeys();  
+        let gridKeys = this.grid().getSelectedRowKeys(); 
+        angular.element('#tiBomPartRevision').modal('hide');  
+        if (keys[0] && gridKeys[0]) {
+            gridKeys[0].partNumber = keys[0].partNumber;
+        }        
+    }
+    setComponentPartFromBOM() {
+        $log.info("setComponentPartFromBOM");
+        if ((this.componentDetails.refDesignator) &&
+            (!this.componentDetails.partNumber) &&
+            (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
+            let qryParams = {
+                serialnum: this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                partNumber: this.dataObject.partNumber,
+                partRev: '',
+                businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                refDesignator: this.componentDetails.refDesignator.toUpperCase()
+            };
+            this.service.getComponentPartFromBOM(qryParams).then(data => {
+                if (data && data.componentParts && data.componentParts.length !== 0)  {
+                    if (data.componentParts.length === 1) {
+                        this.componentDetails.partNumber = data.componentParts[0].partNumber;
+                    } else {
+                        this.initializePartRevision();
+                        this.fromGridPartRev = 'false'; 
+                        this.BOMPartRevList = data.componentParts;                      
+                        angular.element("#tiBOMPartRevGridContainer").dxDataGrid('instance').option('dataSource', this.BOMPartRevList);                              
+                        angular.element("#tiBomPartRevision").modal('show');                     
+                     }
+                }                    
+            });
+        }
+    }
+    initializePartRevision() {
+        this.BOMPartRevList = [];
+        this.tiPartRevSelected = 'false';
+
+    }
+    setGridRefDesFromBOM(e) {
+        let qryParams = {
+            partNumber: this.dataObject.partNumber,
+            component: e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
+            businessUnit: this.dataService.getUser().getUserData().businessUnit
+        }
+        this.fromGridRefDes = 'true';
+        this.service.getComponentRefDesFromBOM(qryParams).then(data => {
+            if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
+                if (data.snRefDesignators.length == 1) {
+                    this.setGridRefDesignator(qryParams.component);
+                } else {
+                    this.initializeRefDesModal(qryParams.component);
+                    this.BOMRefDesList = data.snRefDesignators;     
+                    this.refDesGrid().option('dataSource', this.BOMRefDesList);           
+                    angular.element("#tiBomRefDes").modal("show");
+                }
+            }
+        });
+    }  
+    clickCancelBOMRevision() {
+        $log.info("clickCancelBOMRevision");
+        angular.element('#tiBomPartRevision').modal('hide');
+    }
+    setGridPartFromBOM(e) {
+        if (e.row.data.refDesignator) {
+            let qryParams = {
+                serialnum: this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                partNumber: this.dataObject.partNumber,
+                partRev: '',
+                businessUnit: this.dataService.getUser().getUserData().businessUnit,
+                refDesignator: e.row.data.refDesignator ? e.row.data.refDesignator.toUpperCase() : ""
+            };
+            this.service.getComponentPartFromBOM(qryParams).then(data => {
+                if (data && data.componentParts && data.componentParts.length != 0) {
+                    if (data.componentParts.length == 1) {
+                        let keys = this.grid().getSelectedRowKeys();
+                        if (keys[0]) {
+                            keys[0].partNumber = data.componentParts[0].partNumber;
+                        }
+                    } else {
+                        this.fromGridPartRev = 'true';
+                        this.initializePartRevision();
+                        this.BOMPartRevList = data.componentParts;                    
+                        angular.element("#tiBOMPartRevGridContainer").dxDataGrid('instance').option('dataSource', this.BOMPartRevList); 
+                        angular.element("#tiBomPartRevision").modal('show');
+                    }
+                }            
+            });
+        }
+    }
+    rowUpdating(e) {
+        if (this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
+            if((e.newdata.partNumber) && (!e.newdata.refDesignator) && (!e.olddata.refDesignator)) {
+                this.setGridRefDesFromBOM(e);
+            }
+            if ((e.newdata.refDesignator) && (!e.newdata.partNumber) && (!e.olddata.partNumber)) {
+                this.setGridPartFromBOM(e);
+            }
+        }
+    }
+    // end of BOM
+
+    //******************************************************************************
+    // Record Tools events/functions
+    toolGrid() {
+        return $("#tiToolUsageGridContainer").dxDataGrid('instance');
+    }
+    deleteTool() {
+        let grid = this.toolGrid();
+        let keys = grid.getSelectedRowKeys();
+        if (keys[0]) {
+            grid.deleteRow(grid.getRowIndexByKey(keys[0]));
+        }
+        grid.saveEditData();
+    }
+    addTool() { //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.validateToolNumber();
+        }
+    }
+    getTIRecordToolsGridSettings() {
+        $log.info('TestInspectCreateController.getTIRecordToolsGridSettings()');
+
+        this.tiToolUsageGridConfiguration = this.service.renderTIRecordToolsGrid(super.getUser());
+        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $('#ipRecordTools').on('shown.bs.modal', function () {
+           $('#txtToolNumber').focus();
+            $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height', 300);
+        });
+        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
+        //keys to process the tool number entered in the text box
+        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault(); //stops the tab key from moving to the next field
+                this.addTool();
+            }
+        });
+    }
+    saveToolNumEntered() {
+        let newTool = angular.copy(this.toolNumEntry);
+        this.dataObject.toolUsageData.push(newTool);
+        this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
+    }
+    validateToolNumber() {
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        this.service.validateToolNumber(this.toolNumEntry.toolNum, this.dataObject.toolUsageData, this.dataObject.skillsToEmpList, this.dataObject.snSetup.gageValidate).then(validation => {
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#warningMess').modal('show');
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                }
+            } else {
+                this.saveToolNumEntered();
+            }
+        });
+    }
+
+     stripMetaTitleTag(textHTML){
+        let htmlText = textHTML;
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
+        return wrapped.html();
+    }
+    // END Record Tool functions
+    //************************************************************************************
+}
+
+export default SfeTestInspectCreateController;

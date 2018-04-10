@@ -3,9 +3,11 @@ import $log from 'hlog';
 import Enums from '../common/enums'
 
 const SFE = new WeakMap();
+const TIC =  new WeakMap();
 class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
+        TIC.set(this, {});
         $log.info("shopFloorDomain");
         this.isOperationAccesible = true
         this.fullScreenDisable = true
@@ -54,6 +56,39 @@ class ShopFloorExecutionDomain {
         this.opResIndex;
 
         this.QEChoices = [];
+    }
+
+    clearData() {
+        TIC.set(this, {});
+        //this.setTiCreateObj(null);
+    }
+    addData(tiData) {
+        TIC.set(this, angular.merge(TIC.get(this), tiData));
+        this.dumpToLog();
+    }
+    getData() {
+        return TIC.get(this);
+    }
+
+    get tiCreateObj() {
+        let val = this.getData()['tiCreateObj'];
+        if (!val) {
+            this.addData({ tiCreateObj: null });
+            val = this.getData()['tiCreateObj'];
+        }
+        return val;
+    }
+    setTiCreateObj(dto) {
+        this.addData({ tiCreateObj: null });
+        this.addData({ tiCreateObj: dto });
+        $log.info('ticDomain::tiCreateObj', dto);
+    }
+
+    dumpToLog() {
+        $log.info('testInspectCreate', TIC.get(this));
+    }
+    static factory () {
+        return new SfeTestInspectCreateDomain();
     }
 
     clearDomain(){
