@@ -2033,10 +2033,12 @@ public class AuditService {
                 auditDAO.updateAmResult(amResult, true);
             }
             AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+            Date now = dateUtils.getCurrentDBDate();
             amRecord.setAuditStatus("S");
             amRecord.setStartedBy(userInfo.getLoginId());
             amRecord.setWhoModified(userInfo.getLoginId());
-            amRecord.setDateModified(dateUtils.getCurrentDBDate());
+            amRecord.setDateModified( now );
+            amRecord.setDateStarted( now );
             amRecord.setRevision(amRecord.getRevision() + 1);
             if(!isNullorEmpty(request.getFactoryCode())){
                 amRecord.setFactoryCode(request.getFactoryCode());
