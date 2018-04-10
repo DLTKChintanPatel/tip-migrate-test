@@ -30,7 +30,7 @@ class CodeMaintenanceController extends ComponentController {
                 this.springlogout();
             }
         });
-	}
+    }
 }
 
 export default CodeMaintenanceController;

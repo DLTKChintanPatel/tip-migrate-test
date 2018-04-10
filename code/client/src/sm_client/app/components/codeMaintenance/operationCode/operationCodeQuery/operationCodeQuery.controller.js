@@ -67,7 +67,9 @@ class OperationCodeQueryController extends OperationCodeController {
                 else{
                     this.domain.operationCodeGridData = []
                 }
+                this.domain.firstLoad = true
                 this.$state.go("app.operationcode.operationcodelist");
+
             }
         })
     }

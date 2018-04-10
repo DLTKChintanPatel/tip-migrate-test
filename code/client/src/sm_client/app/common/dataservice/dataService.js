@@ -2469,6 +2469,16 @@ class DataService {
         return this.doPut('/getOperationCodeQueryResult', params);
     }
 
+    getOperationCodeAuditTrail(params){
+        return this.doPut('/getOperationCodeAuditTrail', params);
+    }
+
+    getOperationSkillRelationList(params){
+        return this.doPut('getOperationSkillRelationList', params);
+    }
+    getOperationDefectRelationList(params){
+        return this.doPut('getOperationDefectRelationList', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
