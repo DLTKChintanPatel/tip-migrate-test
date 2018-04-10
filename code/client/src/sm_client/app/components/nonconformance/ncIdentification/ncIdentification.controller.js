@@ -222,7 +222,7 @@ class NcIdentificationController extends NonconformanceController {
         $log.info('updateViews');
         this.lookUpUIElementById["ncSupplier"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput"
         this.formatDate();
-        this.populateCodes();
+        this.populateCodes(this.lookUpUIElementById);
         this.ncRecordOrig = angular.copy(this.ncRecord);
         this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }
@@ -886,6 +886,10 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Disable and enable field based on NC type */
     enableDisableField(){
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        //Enable all fields first then disable fields based on setup
+        super.enableAllFields(combinedArrayOfAllSection);
+
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType) {
             this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' && !this.isNcCreating? true : false;
@@ -1344,15 +1348,26 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncDateCreat = this.ncRecord.ncDateCreat? this.frmtDateToDate(this.ncRecord.ncDateCreat) : null;
     }
 
-    populateCodes(){
+    populateCodes(lookUpArrayIsReady){
         this.ncRecord.supplierList = [];
         if(this.userData.suppliers){
             for(var i=0; i < this.userData.suppliers.length; i++){
                 this.ncRecord.supplierList.push(this.userData.suppliers[i]);
             }
+            if(lookUpArrayIsReady){
+                //Auto select the supplier if there is only one to select and then lock the field
+                if(this.ncRecord.supplierList.length == 1 && !this.ncRecord.ncSupplier){
+                    this.ncRecord.ncSupplier = this.ncRecord.supplierList[0];
+                    this.lookUpUIElementById["ncSupplier"].isReadOnly = true;
+                }else if(!this.ncRecord.ncSupplier){
+                    //Auto select default supplier if there is multiple available in list
+                    if(this.ncRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1){
+                        this.ncRecord.ncSupplier = this.userData.restrictSupplier;
+                    }
+                }
+            }
         }
-
-        this.updateSiteCode();
+        this.updateSiteCode(lookUpArrayIsReady);
     }
 
     getCurrentDate(){
@@ -1664,12 +1679,28 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    updateSiteCode(){
+    updateSiteCode(lookUpArrayIsReady){
         if(this.userData.restrictSupplier){
             this.ncRecord.siteCodeList = [];
             let ncSupplier =  this.ncRecord.ncSupplier;
             for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
                 this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+            if(lookUpArrayIsReady){
+                //Auto select the supplier if there is only one to select and then lock the field
+                if(this.ncRecord.supplierList.length == 1 && this.ncRecord.siteCodeList.length == 1){
+                    this.ncRecord.siteCode = this.ncRecord.siteCodeList[0];
+                    this.lookUpUIElementById["siteCode"].isReadOnly = true;
+                }else{
+                    //Auto select default site code if there is multiple available in list
+                    if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && this.ncRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1){
+                        this.ncRecord.siteCode  = this.userData.restrictSupplierSite;
+                    }
+                }
+            }
+            //Clear the sitecode on supplier number change
+            if(this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0){
+                this.ncRecord.siteCode = "";
             }
         }
         else{
