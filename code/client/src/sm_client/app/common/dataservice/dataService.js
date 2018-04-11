@@ -1957,6 +1957,9 @@ class DataService {
         return this.doPut('sm/createOrUpdate', params);
     }
 
+    reactivateSupplier(params){
+        return this.doPut('sm/reactivateSupplier', params);
+    }
 
     saveSmAddress(params){
         return this.doPut('/sm/createOrUpdateSiteDetails', params);

@@ -288,6 +288,34 @@ class SupplierMasterController extends ComponentController{
         }
     }
 
+    viewReactivateButton() {
+        let canReactivate = false;
+        if (this.domain.getCurrentSupplier() && this.domain.getCurrentSupplier().businessUnit == this.userData.businessUnit && this.domain.getCurrentSupplier().rstatus == 'I') {
+            canReactivate = true;
+        }
+        return canReactivate;
+    }
+
+    reactivateSupplier(confirmed) {
+        if(confirmed){
+            let params = {
+                supplierNumber: this.domain.getCurrentSupplier().supplier,
+                businessUnit: this.domain.getCurrentSupplier().businessUnit
+            }
+            this.dataService.reactivateSupplier(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.$state.go('error', { data: this.warningMessage });     
+                } else {
+                    this.domain.getCurrentSupplier().rstatus = 'A';
+                    this.scope.$broadcast('SUPPLIER_CHANGED');
+                }            
+            })
+        }else{
+            angular.element('#confirmMess').modal('show');
+        }
+    }
+
 }
 
 export default SupplierMasterController;
