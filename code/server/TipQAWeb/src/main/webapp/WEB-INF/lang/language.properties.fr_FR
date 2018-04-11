@@ -1690,3 +1690,4 @@ CLAUSE_ID=ID de la clause
 NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD=Nouveau mot de passe ne correspond pas confirmer le mot de passe
 WHICH_IS_BLANK=Lequel est vide
 DUNS_NUMBER=Numéro DUNS
+SUPPLIER_REACTIVATE_CONFIRM = \FR This supplier is currently inactive. Would you like to reactivate?

@@ -2018,3 +2018,4 @@ DATE_HELD = Date Held
 RELEASED_BY = Released By
 CONTENT = Content
 FIELD_CHOOSER = Field Chooser
+SUPPLIER_REACTIVATE_CONFIRM = This supplier is currently inactive. Would you like to reactivate?
