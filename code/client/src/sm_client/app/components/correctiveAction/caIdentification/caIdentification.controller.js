@@ -13,8 +13,6 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
-import { openAlternatePartForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
-
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('caIdentification', dataService, correctiveactiondomain,caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location);
@@ -314,7 +312,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 id: "caSupPn",
-                elementType: "searchableinput",
+                elementType: "input",
                 displayLabelID: "SUPPLIER_PART_NUMBER",
                 isVisible: true,
                 isReadOnly: false,
@@ -322,7 +320,6 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caSupPn",
-                ngClickEventName: "openCaAlternatePartFindForm"
             },
             {
                 id: "caCommodity",
@@ -1376,15 +1373,6 @@ class CaIdentificationController extends CorrectiveActionController {
     locationFindFormGridClickOK(RowData){
         angular.element('#locationQuery').modal('hide');
         this.caRecord.caLocation = RowData[0].locateCode;
-    }
-
-    openCaAlternatePartFindForm(){
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartForm(this);
-    }
-
-    alternatePartFindFormGridClickOK(RowData){
-        angular.element('#alternatePartQuery').modal('hide');
     }
 
 
