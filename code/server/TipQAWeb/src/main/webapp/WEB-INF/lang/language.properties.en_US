@@ -2037,6 +2037,11 @@ RELEASED_BY = Released By
 SFE_TEST_INSPECTION = Test / Inspection
 T_I_LISTING = Test / Inspection Listing
 CREATE_TEST_INSPECTION = Create Test / Inspection
+SERIALIZED = Serialized
+NON_SERIALIZED = Non-Serialized
+WORK_ORDER_PART_REV = Work Order Part Revision
+INSPECTION_PART_REV = Inspection Part Revision
+RESULT_COMMENTS = Result Comments
 
 
 #Operation Code
