@@ -34,7 +34,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.defaultContacts = [];
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.setIsStatusViewOnly(false);
-        this.domain.setReassignEnabled(false);
 
         if (!this.directLoad) {
             this.ncIdentificationData = this.domain.getNcData();

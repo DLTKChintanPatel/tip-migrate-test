@@ -19,7 +19,6 @@ class NcListController extends NonconformanceController {
         // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled(false);
-        this.domain.setReassignEnabled(false);
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder
@@ -168,12 +167,12 @@ class NcListController extends NonconformanceController {
                     e.component.selectRowsByIndexes(0);
                     self.ncRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.ncRowData);
-                    if (self.ncRowData) {
-                        super.setHeaderInfo(self.ncRowData, self.parentScope);
-                    }
+                    // if (self.ncRowData) {
+                    //     super.setHeaderInfo(self.ncRowData, self.parentScope);
+                    // }
                 } else if ( lastSelectedRow ){
                     this.changeSelectedRow();
-                    super.setHeaderInfo(lastSelectedRow, self.parentScope);
+                    // super.setHeaderInfo(lastSelectedRow, self.parentScope);
                 }
 
                 self.mapSource.filter(filter ? filter: null);
@@ -219,7 +218,6 @@ class NcListController extends NonconformanceController {
                 this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
                 self.domain.setSelectedListRow(rowData);
                 self.changeSelectedRow();
-                super.setHeaderInfo(rowData, self.parentScope);
                 self.domain.setNcType({});
 
                 let request = {
@@ -236,6 +234,7 @@ class NcListController extends NonconformanceController {
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         self.domain.setNcData(data.data);
+                        super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         self.navigateToIdentificationTab(rowData);
                     }});
                 }
@@ -350,6 +349,7 @@ class NcListController extends NonconformanceController {
         .then(data => {
             if (!data.message || data.messageType === 'INFO') {
                 this.domain.setNcData(data.data);
+                super.setHeaderInfo(data.data.ncRecord, this.parentScope);
             }
         });
     }

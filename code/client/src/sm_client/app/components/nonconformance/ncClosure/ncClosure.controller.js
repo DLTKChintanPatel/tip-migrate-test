@@ -39,7 +39,6 @@ class ncClosureController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData =[];
         this.domain.setProcessEnabled(false);
-        this.domain.setReassignEnabled(false);
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncClosure tip:logout");

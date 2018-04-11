@@ -65,7 +65,6 @@ class ncDiscrepancyController extends NonconformanceController {
         }
 
         this.setIsStatusViewOnly(false);
-        this.domain.setReassignEnabled(false);
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncDiscrepancy tip:logout");
@@ -132,7 +131,6 @@ class ncDiscrepancyController extends NonconformanceController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadNCDiscrepancyData();
-        this.domain.setReassignEnabled(true);
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
