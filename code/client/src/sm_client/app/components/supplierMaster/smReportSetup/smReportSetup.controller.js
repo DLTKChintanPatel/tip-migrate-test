@@ -27,7 +27,7 @@ class SmReportSetupController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.setReportViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.setReportViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.domain.getSupplierBusinessUnit() != this.userData.businessUnit);
         this.lookupCodes = {};
 
         if (this.vari) {
@@ -51,9 +51,15 @@ class SmReportSetupController extends SupplierMasterController {
             };
             this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
                 .then(data => {
+                    $log.info("reportSetup: ", data);
                     this.smRecord = data.data;
-                    this.smRecord.isSmUpdating = "T";
-                    this.smRecord.isSmCreating = "F";
+                    if (this.smRecord && this.smRecord.gvendorReportSetupPk > 0) {
+                        this.smRecord.isSmUpdating = "T";
+                        this.smRecord.isSmCreating = "F";
+                    } else {
+                        this.smRecord.isSmUpdating = "F";
+                        this.smRecord.isSmCreating = "T";
+                    }
                     this.smRecord.isCommentsRevised = "F";
                     this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
                     this.loadUILayout();
@@ -89,6 +95,7 @@ class SmReportSetupController extends SupplierMasterController {
             };
             self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
                 .then(data => {
+                    $log.info("reportSetup: ", data);
                     self.smRecord = data.data;
                     self.smRecord.isSmUpdating = "T";
                     self.smRecord.isSmCreating = "F";
@@ -121,6 +128,7 @@ class SmReportSetupController extends SupplierMasterController {
             };
             self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
                 .then(data => {
+                    $log.info("reportSetup: ", data);
                     self.smRecord = data.data;
                     self.smRecord.isSmUpdating = "T";
                     self.smRecord.isSmCreating = "F";
@@ -194,6 +202,7 @@ class SmReportSetupController extends SupplierMasterController {
     }
 
     defaultUiFields() {
+        $log.info("defaultUiFields");
         this.adminDrawerView = [];
         this.criticalView = [
             {
@@ -205,7 +214,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "vqualFirst"
+                bindValue: "vqualFirst",
+                maxlength: "20"
             },
             {
                 id: "vqualLast",
@@ -216,7 +226,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "vqualLast"
+                bindValue: "vqualLast",
+                maxlength: "30"
             },
             {
                 id: "vqualEmail",
@@ -227,7 +238,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "vqualEmail"
+                bindValue: "vqualEmail",
+                maxlength: "100"
             },
             {
                 id: "dlvrPrfmTrgt",
@@ -291,12 +303,11 @@ class SmReportSetupController extends SupplierMasterController {
                 displayLabelID: "NOTIFICATION_RATING",
                 isVisible: true,
                 isReadOnly: false,
-                isRequired: false,
+                isRequired: true,
                 drawRedBorder: false,
                 bindValue: "alertUseRate",
                 dataSourceName: "lookupCodes",
-                dropdownselection: "alertUseRateOptions",
-                ngChangeEventName: "onNotificationRatingChange"
+                dropdownselection: "alertUseRateOptions"
             },
             {
                 id: "alertRatingPercnt",
@@ -334,8 +345,21 @@ class SmReportSetupController extends SupplierMasterController {
     saveData() {
         if (this.validateRequiredField()) {
             this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
+            this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.domain.getSupplierBusinessUnit();
             let smRecordParams = angular.copy(this.smRecord);
+            smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
+            smRecordParams.siteCode = this.domain.getCurrentSiteCode();
+            if ( smRecordParams.vqualEmail ) {
+                smRecordParams.destByEmail = 'T';
+            } else {
+                smRecordParams.destByEmail = 'F';
+            }
+            smRecordParams.destByFax = 'F';
+            smRecordParams.destByPrinter = 'F';
+            if ( smRecordParams.useAlertRating !== 'T' ) {
+                smRecordParams.useAlertRating = 'F';
+            }
+            smRecordParams.rstatus = 'A';
             this.dataService.saveReportSetupRecord(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -371,6 +395,9 @@ class SmReportSetupController extends SupplierMasterController {
             if(!this.smRecord.ratingAlertUser || !this.smRecord.alertRatingPercnt){
                 isValid = false;
             } 
+        }
+        if ( !this.lookupCodes.alertUseRate ) {
+            isValid = false;
         }
 
         // if (this.lookUpUIElementById["useAlertRating"].isRequired && !this.smRecord.useAlertRating) {
@@ -512,32 +539,36 @@ class SmReportSetupController extends SupplierMasterController {
         //private String letterGroup;
         //private String ratingAlertUser;
 
-        let srConfigurationReRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            srCategory: 'DEFAULT'
-        };
-        this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
-            .then(data => {
-                this.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1;
-                this.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;
-                this.setHeaderInfo(this.smRecord);
-            });
+        let params = {
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "supplierCategory": this.domain.currentSupplier.srCategory
+            };
+        this.dataService.getSrSetup(params).then(data => {
+            $log.info("getSrSetup result", data);
+            this.smRecord.defaultInternalContact1 = data.data.supplierCategory.defaultInternalContact1; 
+            this.smRecord.defaultInternalContact2 = data.data.supplierCategory.defaultInternalContact2;
+            this.smRecord.alertUseRate = data.data.supplierCategory.alertUseRate;
+            this.smRecord.ratingAlertUser = data.data.supplierCategory.ratingAlertUser;
+            this.smRecord.dlvrPrfmTrgt = data.data.supplierCategory.gblDlvrPrfmTrgt;
+            this.smRecord.qltyPrfmTrgt = data.data.supplierCategory.gblQltyPrfmTrgt;
+            this.setHeaderInfo(this.smRecord);    
+        });      
 
-        let srCategoryReRequestDTO = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            supplierCategory: this.domain.smRecords.smResults ? this.domain.smRecords.smResults.srCategory : null
-        };
-        this.dataService.getSrCategoryData(srCategoryReRequestDTO)
-            .then(data => {
-                if (data.data.supplierCategory) {
-                    this.smRecord.alertUseRate = data.data.supplierCategory.alertUseRate;
-                    this.smRecord.ratingAlertUser = data.data.supplierCategory.ratingAlertUser;
-                    this.smRecord.dlvrPrfmTrgt = data.data.supplierCategory.gblDlvrPrfmTrgt;
-                    this.smRecord.qltyPrfmTrgt = data.data.supplierCategory.gblQltyPrfmTrgt;
-                    this.setHeaderInfo(this.smRecord);
-                }
-            });
+        // let srCategoryReRequestDTO = {
+        //     loginId: this.userData.loginId,
+        //     businessUnit: this.userData.businessUnit,
+        //     supplierCategory: this.domain.smRecords.smResults ? this.domain.smRecords.smResults.srCategory : null
+        // };
+        // this.dataService.getSrCategoryData(srCategoryReRequestDTO)
+        //     .then(data => {
+        //         if (data.data.supplierCategory) {
+        //             this.smRecord.alertUseRate = data.data.supplierCategory.alertUseRate;
+        //             this.smRecord.ratingAlertUser = data.data.supplierCategory.ratingAlertUser;
+        //             this.smRecord.dlvrPrfmTrgt = data.data.supplierCategory.gblDlvrPrfmTrgt;
+        //             this.smRecord.qltyPrfmTrgt = data.data.supplierCategory.gblQltyPrfmTrgt;
+        //             this.setHeaderInfo(this.smRecord);
+        //         }
+        //     });
     }
     getSrCategoryData(params) {
         return this.doPut('configuration/suppliercategory/get', params);
@@ -571,18 +602,18 @@ class SmReportSetupController extends SupplierMasterController {
         }
     }
 
-    onNotificationRatingChange(bindValue, id) {
+    // onNotificationRatingChange(bindValue, id) {
 
-        this.smLineItem.src = 2;
-        $log.info('we are here');
-        this.getSupplierSubtiers()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.subtierSuppliers.length > 0) {
-                    this.warningMessage = "Warning: Supplier Number " + this.smRecord.supplier + " " + this.vari[0]["SM_SUBTIER_WARNING"];
-                    angular.element('#warningMess').modal('show');
-                }
-            });
-    }
+    //     this.smLineItem.src = 2;
+    //     $log.info('we are here');
+    //     this.getSupplierSubtiers()
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.subtierSuppliers.length > 0) {
+    //                 this.warningMessage = "Warning: Supplier Number " + this.smRecord.supplier + " " + this.vari[0]["SM_SUBTIER_WARNING"];
+    //                 angular.element('#warningMess').modal('show');
+    //             }
+    //         });
+    // }
 }
 export default SmReportSetupController;
