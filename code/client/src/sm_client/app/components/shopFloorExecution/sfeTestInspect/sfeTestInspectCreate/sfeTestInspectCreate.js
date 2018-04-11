@@ -3,7 +3,6 @@ import angular from 'angular';
 import 'angular-ui-router';
 import sfeTestInspectCreateComponent from './sfetestinspectcreate.component';
 import sfeTestInspectCreateService from './sfetestinspectcreate.svc';
-import sfeTestInspectDomain from './sfeTestInspectCreate.domain';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -26,7 +25,6 @@ let sfeTestInspectCreateModule = angular.module('sfetestinspectcreate', [
                 })
     })
     .directive('sfetestinspectcreate', sfeTestInspectCreateComponent)
-    .factory('sfeTestInspectDomain', sfeTestInspectDomain.factory)
     .factory('sfeTestInspectCreateService',sfeTestInspectCreateService.factory);
 
 export default sfeTestInspectCreateModule;

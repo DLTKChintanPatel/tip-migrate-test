@@ -33,6 +33,7 @@
                 <button class="btn btn-default btn-block" type="submit" ng-click="vm.okButtonClick()">OK</button>
             </div>
         </div>
+    <hr>
         <!-- Failure box -->
         <div class="row  form-horizontal panel panel-default" ng-show="vm.dataObject.isFailChain">
             <div class="row">
@@ -53,6 +54,61 @@
                         <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentPartNumber"></input>
                     </div>
                 </div>
+            </div>
+        </div>
+        <!-- expand/collapse state -->
+        <div class="panel-group" id="accordion">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse1"><i class="glyphicon glyphicon-menu-up noMargin"></i></a>
+                </h4>
+                </div>
+                <div id="collapse1" class="panel-collapse collapse">
+                        <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div>
+                                <label>{{vm.vari[0].OPERATOR}}</label>
+                                <input type="text" class="form-control input-sm">
+                            </div>
+                            <div>
+                                <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div>
+                                <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div>
+                                <label>{{vm.vari[0].PASSWORD}}</label>
+                                <input type="text" class="form-control input-sm">
+                            </div>
+                            <div>
+                                <label>{{vm.vari[0].STEP_ORDER}}</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div>
+                                <label>{{vm.vari[0].ENDING_SN}}</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div>
+                                <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                <input type="text" class="form-control input-sm">
+                            </div>
+                            <div>
+                                <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div>
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                    </div>
             </div>
         </div>
         <!--image and text boxes-->
