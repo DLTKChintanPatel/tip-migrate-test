@@ -389,6 +389,15 @@ public class SupplierMasterService {
         return response;
     }
     
+    public SmCreateOrUpdateResponseDTO reactivateSupplier(BaseSupplierRequestDTO request) throws Exception {
+        SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
+        GVendor smRecord = gVendorDAO.getGVendor(request.getSupplierNumber(), request.getBusinessUnit());
+        smRecord.setRStatus("A");
+        boolean isSuccess = gVendorDAO.updateSmRecord(smRecord);//
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
+    
     private void createDefaultSite(SmCreateOrUpdateResponseDTO response, SmCreateOrUpdateRequestDTO request) throws Exception{
         SiteDetailsCreateOrUpdateRequestDTO siteCreateReq = new SiteDetailsCreateOrUpdateRequestDTO();
         siteCreateReq.setVNumber(request.getVNumber());
@@ -416,6 +425,8 @@ public class SupplierMasterService {
         SiteDetailsCreateOrUpdateResponseDTO result = this.createOrUpdateSiteDetails(siteCreateReq);
         if(!StringHelper.isNullorEmpty(result.getMessage())){
             response.setMessage(result.getMessage());
+        }else{
+            response.setDefualtSiteCreated(true);
         }
     }
     
