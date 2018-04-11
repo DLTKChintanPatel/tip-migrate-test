@@ -229,7 +229,7 @@ class SourceInspectionController extends ComponentController{
                     this.shipmentList = data.shipmentList;
                     this.createdQty = data.createdQty;
                     this.domain.setShipmentList(this.shipmentList);
-                    //this.siScheduleDate = this.siPoRecord.scheduleDate;
+                    this.siScheduleDate = this.siScheduleDate? this.siScheduleDate : this.siPoRecord.scheduleDate;
                     this.formatDate();
                     if (this.siPoRecord.partRevision) {
                         this.siPoPartRevision = this.siPoRecord.partRevision;

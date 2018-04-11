@@ -267,29 +267,6 @@ class SupplierMasterController extends ComponentController{
     }
 
     //TODO remove supplier site retrieval
-    getCurrentSupplierSites(supplier,businessUnit){
-        let params = {
-            supplierNumber: supplier,
-            businessUnit: businessUnit,
-            loginId: this.userData.loginId,
-        }
-        return this.dataService.getSupplierSites(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
-                    this.domain.setSiteCodeList(data.data.siteCodeList);
-                    // this.domain.setCurrentSiteCode(data.data.siteCodeList[0]); 
-                    // this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                        
-                }
-                else{
-                    this.domain.setSiteCodeList([])
-                    this.domain.setCurrentSiteCode(null)
-                    this.domain.currentSiteCode = "";
-                }
-            });
-    }
-
-    //TODO remove supplier site retrieval
     getSupplierSites(){
         if(this.domain.smRecords){
             let selectedRows = this.domain.getSmRecord();
@@ -303,16 +280,9 @@ class SupplierMasterController extends ComponentController{
                 this.dataService.getSupplierSites(params)
                     .then(data => {
                         $log.info('Received: ', data);
-                        if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
-                            this.domain.setSiteCodeList(data.data.siteCodeList);
-                            this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                            this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                    
-                        }
-                        else{
-                            this.domain.setSiteCodeList([])
-                            this.domain.setCurrentSiteCode(null)
-                            this.domain.currentSiteCode = "";
-                        }
+                        this.domain.setSiteCodeList(data.data.siteCodeList);
+                        this.domain.setCurrentSiteCode(selectedRows.siteCode);
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode() : "";                    
                     });
             }
         }

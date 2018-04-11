@@ -466,7 +466,9 @@ class SmGeneralController extends SupplierMasterController {
                 fromHost: this.smRecord.fromHost,
                 rstatus: this.smRecord.rstatus,
                 supplierStatus: this.smRecord.supplierStatus,
-                comments: this.smRecord.comments       
+                comments: this.smRecord.comments,
+                manageSupplierBySiteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false,
+                defaultSiteCode: this.userData.businessUnitObj.defaultSiteCode       
                }
             
                 if (this.smRecord.isSmCreating == 'T'){
@@ -497,6 +499,10 @@ class SmGeneralController extends SupplierMasterController {
                        // this.eraseRedBorders();
                        // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         // this.domain.setSMList(this.caListGridData);
+                    }
+                    if(data.defualtSiteCreated){
+                        this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
+                        this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
                     }
                     this.domain.setCurrentSupplier(this.smRecord);
                     this.loadGVendor();

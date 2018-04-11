@@ -638,18 +638,29 @@ class CaIdentificationController extends CorrectiveActionController {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
 
-    populateCodes(){
+    populateCodes(lookUpArrayIsReady){
         if(this.caRecord) {
             this.caRecord.supplierList = [];
             if(this.userData.suppliers){
                 for(var i=0; i < this.userData.suppliers.length; i++){
                     this.caRecord.supplierList.push(this.userData.suppliers[i]);
                 }
-                if(this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier){
-                    this.caRecord.caSupplier = this.caRecord.supplierList[0];
+                // if(this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier){
+                //     this.caRecord.caSupplier = this.caRecord.supplierList[0];
+                // }
+                if(lookUpArrayIsReady){
+                    //Auto select the supplier if there is only one to select and then lock the field
+                    if(this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier){
+                        this.caRecord.caSupplier = this.caRecord.supplierList[0];
+                        this.lookUpUIElementById["caSupplier"].isReadOnly = true;
+                    }else{
+                        //Auto select default supplier if there is multiple available in list
+                        if(this.caRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1){
+                            this.caRecord.ncSupplier = this.userData.restrictSupplier;
+                        }
+                    }
                 }
             }
-
             this.updateFactoryList();
             this.updateSiteCode();
             this.updateLocationCode();
@@ -694,7 +705,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.updateSiteCode();
     }
 
-    updateSiteCode(){
+    updateSiteCode(lookUpArrayIsReady){
         if(this.caRecord) {
             if(this.userData.restrictSupplier){
                 this.caRecord.siteCodeList = [];
@@ -702,9 +713,19 @@ class CaIdentificationController extends CorrectiveActionController {
                 for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
                     this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
                 }
-                if(this.caRecord.siteCodeList.length == 1 && !this.caRecord.siteCode){
-                    this.caRecord.siteCode = this.caRecord.siteCodeList[0]
+                if(lookUpArrayIsReady){
+                    //Auto select the supplier if there is only one to select and then lock the field
+                    if(this.caRecord.supplierList.length == 1 && this.caRecord.siteCodeList.length == 1){
+                        this.caRecord.siteCode = this.caRecord.siteCodeList[0];
+                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
+                    }else{
+                        //Auto select default site code if there is multiple available in list
+                        if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
+                            this.caRecord.siteCode  = this.userData.restrictSupplierSite;
+                        }
+                    }
                 }
+                //Clear the sitecode on supplier number change
                 if(this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0){
                     this.caRecord.siteCode = "";
                 }
@@ -801,7 +822,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.lookUpUIElementById["caSupplier"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput";
         this.lookUpUIElementById["factoryCode"].elementType = this.caIdentificationData.caTypes.useCaTypeToFactory == "T"? "dropdown": "searchableinput";
         this.formatDate();
-        this.populateCodes();
+        this.populateCodes(this.lookUpUIElementById);
         if(this.caRecord) {
             this.caRecordOrig = angular.copy(this.caRecord);
         }
