@@ -419,9 +419,12 @@ class DataService {
 
         return this.doPut('memoAudit', memoRequestDto, true);
     }
-    getNonConformanceReassignPersonOrApprovalGroup(queryData) {
-        return this.doPut('findPersonOrApprGrp', queryData);
-    }
+
+    // rjw : Unused
+    // getNonConformanceReassignPersonOrApprovalGroup(queryData) {
+    //     return this.doPut('findPersonOrApprGrp', queryData);
+    // }
+
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
@@ -2476,7 +2479,7 @@ class DataService {
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
     }
-
+    
     getOperationCodeAuditTrail(params){
         return this.doPut('/getOperationCodeAuditTrail', params);
     }
@@ -2484,9 +2487,15 @@ class DataService {
     getOperationSkillRelationList(params){
         return this.doPut('getOperationSkillRelationList', params);
     }
+    
     getOperationDefectRelationList(params){
         return this.doPut('getOperationDefectRelationList', params);
     }
+
+    getInfoDrilldownData(params) {
+        return this.doPut('find/getInfoDrilldown', params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

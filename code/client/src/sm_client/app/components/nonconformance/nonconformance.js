@@ -8,6 +8,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import ReassigneeFindForm from '../common/reassigneeFindForm/reassigneeFindForm';
+import InfoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import ncList from './ncList/ncList';
 import ncIdentification from './ncIdentification/ncIdentification';
 import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
@@ -48,7 +49,8 @@ let nonconformance = angular.module('app.nonconformance', [
      ncDisposition.name,
      ncClosure.name,
      ncTypeList.name,
-     'reassigneefindform'
+     'reassigneefindform',
+     'infodrilldownform'
     //  caDiscrepancy.name,
     //  caFollowUp.name
 ])
