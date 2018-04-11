@@ -52,21 +52,21 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append("AND (UPPER(AC.FIRSTNAME) like UPPER(:firstName)) \n");
             } else {
                 sql.append("AND (UPPER(AC.FIRSTNAME) = UPPER(:firstName)) \n");
-            }            
+            }
         }
         if (lastName != null){
             if (lastName.contains("%")) {
                 sql.append("AND (UPPER(AC.LASTNAME) like UPPER(:lastName)) \n");
             } else {
                 sql.append("AND (UPPER(AC.LASTNAME) = UPPER(:lastName)) \n");
-            }       
+            }
         }
         if (email != null){
              if (email.contains("%")) {
                 sql.append("AND (UPPER(AC.EMAIL) like UPPER(:email)) \n");
             } else {
                 sql.append("AND (UPPER(AC.EMAIL) = UPPER(:email)) \n");
-            }     
+            }
         }
         if (approvalGroup != null){
             sql.append("AND AC.LOGINID IN (SELECT DISTINCT LOGINID FROM AC_ID_SECGRP_REL WHERE (BUSINESS_UNIT = :businessUnit) AND LOGINID IN (SELECT LOGINID FROM AC_IDS WHERE R_STATUS = 'A' AND SECURITY_GROUP IN (SELECT SECURITY_GROUP FROM G_SEC_TO_APPR_GRP WHERE APPROVAL_GROUP = :approvalGroup AND BUSINESS_UNIT = :businessUnit)))");
@@ -92,7 +92,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             query.setParameter("email", email);
         }
         if (approvalGroup != null){
-            query.setParameter("approvalGroup", approvalGroup);            
+            query.setParameter("approvalGroup", approvalGroup);
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -103,7 +103,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
         return response;
     }
-    
+
     public List<FindApprGrpResponseDTO> getApprovals(String moduleType, List<String> businessUnits, String approvalGroup, String description) throws Exception{
         if (businessUnits == null){
             return null;//Malformed input.
@@ -113,7 +113,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         if ("AM".equals(moduleType) || "CA".equals(moduleType) || "CH".equals(moduleType) || "DM".equals(moduleType) || "NC".equals(moduleType) || "SPR".equals(moduleType) || "TM".equals(moduleType)){
             sql.append("SELECT G_APPR_GROUPS.APPROVAL_GROUP, G_APPR_GROUPS.GROUP_NAME, G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, G_APPR_GROUPS.BUSINESS_UNIT,  G_APPR_GROUPS.FORCE_LOGINID_USE \n");
             sql.append("FROM G_APPR_GROUPS LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL ON (G_APPR_GROUPS.APPROVAL_GROUP = G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP) \n");
-            sql.append("AND (G_APPR_GROUPS.BUSINESS_UNIT = G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT) \n"); 
+            sql.append("AND (G_APPR_GROUPS.BUSINESS_UNIT = G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT) \n");
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T') \n");
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :moduleType) \n");
             sql.append("WHERE (G_APPR_GROUPS.BUSINESS_UNIT in :businessUnits) \n");
@@ -127,14 +127,14 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append("AND (G_APPR_GROUPS.APPROVAL_GROUP like :approvalGroup) \n");
             } else {
                 sql.append("AND (G_APPR_GROUPS.APPROVAL_GROUP = :approvalGroup) \n");
-            }  
+            }
         }
         if (description != null){
             if (description.contains("%")) {
                 sql.append("AND (UPPER(G_APPR_GROUPS.GROUP_NAME) like UPPER(:description)) \n");
             } else {
                 sql.append("AND (UPPER(G_APPR_GROUPS.GROUP_NAME) = UPPER(:description)) \n");
-            }     
+            }
         }
         sql.append("ORDER BY G_APPR_GROUPS.APPROVAL_GROUP \n");
         //Get current session and create query:
@@ -161,10 +161,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
         return response;
     }
-    
-    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(String approvalGroup, String module, String businessUnit) {
+
+    public List<ApprovalGroupToLoginDTO> getApprovalGroupToLogins(String approvalGroup, String module, String businessUnit, Boolean receiveEmail, Boolean useAsPrimary) {
         StringBuilder sql = new StringBuilder(2048);
-        
+
         sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
         sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, ");
         sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY ");
@@ -173,18 +173,22 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(" WHERE (G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP = :APPROVAL_GROUP) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-         
-        if (!StringHelper.isNullorEmpty(module)) {
+
+        if (receiveEmail && !StringHelper.isNullorEmpty(module)) {
             sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
         }
-        
+
+        if (useAsPrimary) {
+            sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY = 'T')");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
         query.setParameter("APPROVAL_GROUP", approvalGroup);
         query.setParameter("APPLIES_TO_MODULE", module);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        
+
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<ApprovalGroupToLoginDTO> response = new ArrayList();
@@ -194,7 +198,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
         return response;
     }
-    
+
     public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
         sql.append("  SELECT DISTINCT ab.Dept_num,\n" +
@@ -213,57 +217,57 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             if(req.getLoginId().contains("%")){
                 sql.append(" AND (AC.LOGINID like :loginid) \n" );
             }
-            else{   
+            else{
                 sql.append(" AND (AC.LOGINID = :loginid) \n" );
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
             if(req.getDepartmentNumber().contains("%")){
                 sql.append(" AND (AB.DEPT_NUM like :dept) \n"  );
             }
-            else{   
+            else{
                 sql.append(" AND (AB.DEPT_NUM = :dept) \n" );
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getFirstName())){
             if(req.getFirstName().contains("%")){
                 sql.append(" AND ( UPPER(AC.FIRSTNAME) like UPPER(:firstName)) \n");
             }
-            else{   
+            else{
                 sql.append(" AND ( UPPER(AC.FIRSTNAME) = UPPER(:firstName)) \n" );
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getLastName())){
             if(req.getLastName().contains("%")){
                 sql.append(" AND ( UPPER(AC.LASTNAME) like UPPER(:lastName))\n" );
             }
-            else{   
+            else{
                 sql.append(" AND ( UPPER(AC.LASTNAME) = UPPER(:lastName))\n"  );
             }
         }
-          
+
         if(!StringHelper.isNullorEmpty(req.getEmail())){
             if(req.getEmail().contains("%")){
                 sql.append(" AND ( UPPER(AC.EMAIL) like UPPER(:email)) \n" );
             }
-            else{   
+            else{
                 sql.append(" AND ( UPPER(AC.EMAIL) = UPPER(:email)) \n"  );
             }
         }
-          
+
 
             sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
                 " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
                 " AND AC.R_STATUS = 'A'\n " +
                 " ORDER BY ab.dept_num  ");
 
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getLoginId())){
             query.setParameter("loginid", req.getLoginId());
@@ -280,11 +284,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         if(!isNullorEmpty(req.getEmail())){
             query.setParameter("email", req.getEmail());
         }
-        
+
         List<Object[]> queryResponseList = query.list();
         return queryResponseList;
     }
-    
+
     public List<Object[]> findAssigneeByApprGroup(FindAssigneeRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(200);
         sql.append("   SELECT G_APPR_GROUPS.APPROVAL_GROUP,\n" +
@@ -301,7 +305,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T')\n " +
             " AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = 'NC')\n " +
             "   WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n ");
-        
+
         if(!isNullorEmpty(req.getApprGrp())){
             if(req.getApprGrp().contains("%")){
                 sql.append("   AND (G_APPR_GROUPS.APPROVAL_GROUP like :apprGrp)\n ");
@@ -310,7 +314,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append("   AND (G_APPR_GROUPS.APPROVAL_GROUP = :apprGrp)\n ");
             }
         }
-        
+
         if(!isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("%")){
                 sql.append(" AND ( (G_APPR_GROUPS.GROUP_NAME) like :description)\n " );
@@ -319,32 +323,29 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append(" AND ( (G_APPR_GROUPS.GROUP_NAME) = :description)\n " );
             }
         }
-             
+
          sql.append("   AND (G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList))\n " +
             " ORDER BY G_APPR_GROUPS.APPROVAL_GROUP");
 
-         
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(req.getApprGrp())){
             query.setParameter("apprGrp", req.getApprGrp());
         }
-        
+
         if(!isNullorEmpty(req.getDescription())){
             query.setParameter("description", req.getDescription());
         }
-        
+
         List<Object[]> queryResponseList = query.list();
-        
+
         return queryResponseList;
-            
+
     }
-    
-    
-    
-    
+
     public List<Object[]> findAssigneeByEndUserPartOrModelNum(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
         sql.append("    SELECT G_MODEL_TO_LOGINID_REL.MODEL_NUMBER, G_MODEL_TO_LOGINID_REL.LOGINID, G_MODEL_TO_LOGINID_REL.EMAIL_RECIPIENT ,\n" +
@@ -369,7 +370,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM = :endUserPartModelNum)\n ");
             }
         }
-        
+
          if(!isNullorEmpty(req.getTitle())){
             if(req.getTitle().contains("%")){
                 sql.append(" AND (AC_IDS_BUM.PERSONNEL_TITLE like :title ) \n" );
@@ -378,12 +379,12 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append(" AND (AC_IDS_BUM.PERSONNEL_TITLE = :title ) \n" );
             }
         }
-        
+
         sql.append("ORDER BY G_MODEL_TO_LOGINID_REL.MODEL_NUMBER");
-         
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getTitle())){
             query.setParameter("title", req.getTitle());
@@ -391,18 +392,18 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         if(!isNullorEmpty(req.getEndUsePartNum())){
             query.setParameter("endUserPartModelNum", req.getEndUsePartNum());
         }
-        
+
         List<Object[]> queryResponseList = query.list();
-        
+
         return queryResponseList;
-            
+
     }
-    
+
     public List<Object[]> findAssigneeByCommodityCode(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
         sql.append("  SELECT G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM, G_COMM_CODE_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.PHONE ,AC_IDS_BUM.PERSONNEL_TITLE, G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n" +
                 "        FROM G_COMM_CODE_TO_LOGIN_REL LEFT JOIN AC_IDS ON AC_IDS.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID LEFT JOIN AC_IDS_BUM ON AC_IDS_BUM.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n" +
-                "   WHERE (AC_IDS.R_STATUS = 'A')\n");   
+                "   WHERE (AC_IDS.R_STATUS = 'A')\n");
         if(!isNullorEmpty(req.getCommodityCode())){
             if(req.getCommodityCode().contains("%")){
                 sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM like :commodityCode)\n");
@@ -413,18 +414,76 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         }
             sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT = :businessUnit)\n" +
                 "ORDER BY G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM ");
-         
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!isNullorEmpty(req.getCommodityCode())){
             query.setParameter("commodityCode", req.getCommodityCode());
         }
+
+        List<Object[]> queryResponseList = query.list();
+
+        return queryResponseList;
+
+    }
+
+    public Object[] getDrilldownByLogin(FindAssigneeRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+
+        sql.append("  select ac.loginid,\n" +
+                " ac.firstname,\n" +
+                " ac.lastname,\n" +
+                " ac.email,\n" +
+                " ac.insp_stamp_id,\n" +
+                " ac.part_buyer,\n" +
+                " ac.part_planner,\n" +
+                " ac.phone,\n" +
+                " ac.phone_extension,\n" +
+                " acb.work_shift,\n" +
+                " acb.supervisor,\n" +
+                " gd.dept_name\n " +
+                " from ac_ids ac\n" +
+                " left join ac_ids_bum acb on acb.loginid = ac.loginid and acb.business_unit = :businessUnit\n " +
+                " left join g_departments gd on gd.dept_number = acb.dept_num and gd.business_Unit = :businessUnit\n " +
+                " where ac.loginid = :loginid" );
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameter("loginid", req.getLoginId());
+        
+        Object[] response = (Object[]) query.uniqueResult();
+        return response;
+    }
+    
+    public List<Object[]> getDrilldownByApprGrp(FindAssigneeRequestDTO req, List<String> businessUnitList){
+        StringBuilder sql = new StringBuilder(200);
+
+        sql.append("SELECT GAG.APPROVAL_GROUP,\n" + 
+                " GAG.GROUP_NAME,\n" +
+                " GREL.LOGINID,\n" +
+                " GREL.APPLIES_TO_MODULE,\n" +
+                " AC.FIRSTNAME, \n" +
+                " AC.LASTNAME\n" +
+                " FROM G_APPR_GROUPS GAG\n" +
+                " LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL GREL ON GREL.APPROVAL_GROUP = GAG.APPROVAL_GROUP AND GREL.BUSINESS_UNIT = :business_unit\n" +
+                " LEFT JOIN AC_IDS AC ON AC.LOGINID = GREL.LOGINID\n" +
+                " WHERE GAG.APPROVAL_GROUP = :approval_group\n" +
+                " AND GAG.BUSINESS_UNIT  IN (:businessunitlist)\n" +
+                " and grel.use_as_primary = 'T'" +
+                " ORDER BY GREL.APPLIES_TO_MODULE, GREL.LOGINID");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("businessunitlist", businessUnitList);
+        query.setParameter("approval_group", req.getApprGrp());
         
         List<Object[]> queryResponseList = query.list();
-        
         return queryResponseList;
-            
     }
+    
 }

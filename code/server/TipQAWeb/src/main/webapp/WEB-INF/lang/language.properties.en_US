@@ -2090,3 +2090,15 @@ ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER = Allow Process with Open NC's Seria
 LIMIT_ACCESS_TO_CONFIGURATION_RECORDS = Limit Access to COnfiguration Records
 AUDIT_TRAIL = Audit Trail
 PART_MODIFICATION_POP_UP = Part Modification Pop Up
+
+#InfoDrilldown
+LOGIN_NAME = Name
+PHONE_NUMBER = Phone Number
+PHONE_EXTENSION = Phone Extension
+WORK_SHIFT = Work Shift
+TITLE_OCCUPATION = Title/Occupation
+PRIMARY_EMAIL_RECIPIENTS = Primary Email Recipients
+AM_EMAIL = AM Email
+CA_EMAIL = CA Email
+CH_EMAIL = CH Email
+NC_EMAIL = NC Email
