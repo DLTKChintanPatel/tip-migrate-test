@@ -1727,6 +1727,12 @@ FIND_PO_NUMBER = Find PO Number
 FIND_Project_CODE = Find Project
 FIND_WORK_ORDER = Find Work Order
 FIND_OPERATION = Find Operation
+FIND_ALTERNATE_PART = Find Alternate Part
+PREFERRED = Preferred
+SUPPLIER_PART_REVISION = Supplier Part Revision
+MANUFACTURER_PART_NUMBER = Manufacturer Part Number
+MANUFACTURER_PART_REVISION = Manufacturer Part Revision
+SN = SN
 
 #Dashboard
 DASHBOARD = Dashboard
@@ -1911,7 +1917,7 @@ WORK_ORDER_DATE_RELEASED = Work Order Date Released
 WORK_ORDER_DATE_COMPLETION_SCHEDULED = Work Order Date Completion Scheduled
 WORK_ORDER_STATUS = Work Order Status
 WORK_ORDER_PRIORITY = Work Order Priority
-OPERATION_CODE_REVISION = Operation Code Revision\
+OPERATION_CODE_REVISION = Operation Code Revision
 INSPECTION = Inspection
 MANUFACTURING = Manufacturing
 OSP = OSP
