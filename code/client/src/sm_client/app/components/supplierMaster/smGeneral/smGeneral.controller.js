@@ -500,6 +500,10 @@ class SmGeneralController extends SupplierMasterController {
                        // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         // this.domain.setSMList(this.caListGridData);
                     }
+                    if(data.defualtSiteCreated){
+                        this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
+                        this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                    }
                     this.domain.setCurrentSupplier(this.smRecord);
                     this.loadGVendor();
                     this.formatDate();
