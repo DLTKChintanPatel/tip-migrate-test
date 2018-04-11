@@ -64,7 +64,7 @@ export function bindChart(thisGrid, pageScope, pivotConfig) {
     var test = {
         aa: {
             onInitialized: function (e) {
-                console.log("here");   
+                 
             }
         }
     }

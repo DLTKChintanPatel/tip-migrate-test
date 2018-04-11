@@ -29,12 +29,17 @@ class SfeTransactionsController extends ShopFloorExecutionController {
 
     activate(){
         this.currentRow = 0;
-        this.getTransactionsData();     
         this.transGridConfig = this.listGetGridConfig(this);
         this.selectedGridRow = {};
-
+        if(this.domain.currentOperationInfo.isOperationEditable == true || this.domain.currentOperationInfo.isOperationReadOnly == true){
+            this.getTransactionsData(this.domain.currentOperationInfo);       
+        }else{
+            this.warningMessage = "Need Required Skills to See Transactions"
+            angular.element('#warningMess').modal('show');
+        }
         this.defaultUiFields();
         this.updateViews()
+       
     }
 
     getTransactionsData(){

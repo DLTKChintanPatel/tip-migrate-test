@@ -2468,6 +2468,10 @@ class DataService {
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
     }
+
+    findAlternatePartList(params) {
+        return this.doPut('find/getAlternatePart', params)
+    }
 	// Opearation Code Maintenance
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
