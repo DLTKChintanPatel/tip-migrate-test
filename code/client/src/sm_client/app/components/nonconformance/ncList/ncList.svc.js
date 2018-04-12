@@ -59,6 +59,11 @@ class ncListService {
                 dataField: 'ncNumber',
                 caption: lang.NC_NUMBER
             }, 
+            {            
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME
+            },
             {
                 alignment: 'center',
                 dataField: 'ncType',
@@ -76,12 +81,19 @@ class ncListService {
             },
             {            
                 alignment: 'center',
+                dataField: 'partDescription',
+                caption: lang.PART_DESCRIPTION
+            },
+            {            
+                alignment: 'center',
                 dataField: 'ncDateCreated',
+                dataType: "date",
                 caption: lang.DATE_CREATED
             },
             {            
                 alignment: 'center',
                 dataField: 'ncDateClosed',
+                dataType: "date",
                 caption: lang.NC_DATE_CLOSED
             },
             {            
@@ -104,16 +116,167 @@ class ncListService {
                 dataField: 'releaseNum',
                 caption: lang.RELEASE_NUM
             },
-            //{            
-             //   alignment: 'center',
-             //   dataField: 'ncTypeRev',
-            //    visible: false
-            //},
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'isNcViewOnly',
-            //     visible: false
-            // },
+            {            
+                alignment: 'center',
+                dataField: 'ncLotQty',
+                caption: lang.LOT_QUANTITY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY_NC
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncWhoResp',
+                caption: lang.ASSIGNED_TO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'assignedToName',
+                caption: lang.ASSIGNED_TO_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncInspector',
+                caption: lang.AUTHOR
+            },
+            {            
+                alignment: 'center',
+                dataField: 'authorName',
+                caption: lang.AUTHOR_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncPnRev',
+                caption: lang.PART_REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncBuyer',
+                caption: lang.Buyer
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncRecNum',
+                caption: lang.RECEIVER_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncCommodity',
+                caption: lang.COMMODITY_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncFactoryCode',
+                caption: lang.FACTORY_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncLocation',
+                caption: lang.LOCATION_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncContract',
+                caption: lang.CONTRACT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncProject',
+                caption: lang.PROJECT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncPriority',
+                caption: lang.PRIORITY_RATING
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncProgramcode',
+                caption: lang.PROGRAM_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncRev',
+                caption: lang.REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'manufacturer',
+                caption: lang.MANUFACTURER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'lastEscLoginid',
+                caption: lang.LAST_ESC_ID
+            },
+            {            
+                alignment: 'center',
+                dataField: 'nextEscDate',
+                dataType: "date",
+                caption: lang.DATE_NEXT_ESC_DUE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'customerNumber',
+                caption: lang.CUSTOMER_NUM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'customerName',
+                caption: lang.CUSTOMER_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncDateCca',
+                dataType: "date",
+                caption: lang.DATE_NC_CCA
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncDatePre',
+                dataType: "date",
+                caption: lang.DATE_NC_PRE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncDateAppr',
+                dataType: "date",
+                caption: lang.DATE_APPROVED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                dataType: "date",
+                caption: lang.DATE_MODIFIED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dueDate',
+                dataType: "date",
+                caption: lang.DUE_DATE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncDocumentPriority',
+                caption: lang.NC_DOCUMENT_PRIORITY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'customerNcnumber',
+                caption: lang.CUSTOMER_NC_NUMBER
+            },
         ];
         return columns;
     }
