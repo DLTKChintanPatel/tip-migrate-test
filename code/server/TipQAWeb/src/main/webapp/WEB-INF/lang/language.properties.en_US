@@ -1128,6 +1128,8 @@ VIEW_PERSON_APPR_GRP = View Person/Approval Group
 DOC_REASSIGNMENTS =  Documents Reassignments
 INVALID_ASSIGNEE = Entered Login Id/Approval Group is Invalid
 NC_APPROVALS =  Approvals
+INVESTIGATION = Investigation
+INVESTIGATION_REQUIRED = Investigation Description required and found empty for letter
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

@@ -2239,7 +2239,9 @@ public class NonconformanceService {
                 String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation"};
                 canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
-                        ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())));
+                        ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) || 
+                        ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
                 nclineUpdate = fetchedNcline;
             }
             if (!canSave) {
@@ -2257,7 +2259,7 @@ public class NonconformanceService {
                 if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
                     nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
                 }
-                nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), "");
+                nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
             } else {
 //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
                 String[] excludedProperties = {"ndate", "nclinePk"};
@@ -2269,7 +2271,7 @@ public class NonconformanceService {
                 if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
                     nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
                 }
-                nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), "");
+                nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
             }
             nclineListResponse.add(nclineUpdate);
         }
