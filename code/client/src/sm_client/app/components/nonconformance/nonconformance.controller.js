@@ -389,6 +389,10 @@ class NonconformanceController extends ComponentController {
         this.scope.$broadcast('NC_RECORD_SAVE');
     }
 
+    process(){
+        this.scope.$broadcast('NC_RECORD_PROCESS');
+    }
+
     setRecord(record, scope){
 
         this.domain.setSelectedListRow(record);
