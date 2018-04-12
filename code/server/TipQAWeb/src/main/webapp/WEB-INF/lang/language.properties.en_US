@@ -1019,7 +1019,6 @@ SERIALIZED_REC = Serialized Receipt
 ASSI_INT_CONT = Assign to Internal Contact
 CREATE_SI = Create SI
 SEQENCE = Sequence
-INSPECTION_QTY = Inspection
 PASS = Pass
 FAIL = Fail
 INSTRUCTIONS = Instructions
