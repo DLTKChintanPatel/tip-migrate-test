@@ -205,8 +205,21 @@ class ncDiscrepancyController extends NonconformanceController {
             viewingDoc: false
         };
 
+        this.investigationAttachSettings = {
+            isViewOnly: false,
+            moduleType: "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
         this.setupAttachBars(this.discrepancyAttachSettings);
         this.setupAttachBars(this.standardDispoAttachSettings);
+        this.setupAttachBars(this.investigationAttachSettings);
 
     }
 
@@ -409,6 +422,21 @@ class ncDiscrepancyController extends NonconformanceController {
                 drawRedBorder: false,
                 zoomMemoEventName: "openZoomMemoForm"
             },
+             {
+                id: "ncInvestigation",
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "INVESTIGATION",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                dataSourceName: "ncLineItem",
+                bindValue: "ncInvestigation",
+                attachmentSettingsName: "investigationAttachSettings",
+                attachmentSaveEventName: "saveInvestigationAttachments",
+                ngChangeEventName: "updateInvestigationText",
+                drawRedBorder: false,
+                zoomMemoEventName: "openZoomMemoForm"
+            },
         ];
     }
 
@@ -457,8 +485,6 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
     }
-
-
 
     loadNCDiscrepancyData() {
         this.bindDataToScreen();
@@ -629,7 +655,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     enableDisableFields(){
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-        let ncPwdAdmin = this.ncIdentificationData.ncPwadminObject
+        let ncPwdAdmin = this.domain.getPwadmin();
         if(ncType){
             if(ncType.defLocValidate == 'D'){
                 this.lookUpUIElementById["defectLocation"].isVisible = false;
@@ -647,7 +673,24 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById["dispPn"].isVisible = ncType.dispPnValidate === 'D'? false : true;
             this.lookUpUIElementById["dispPnSn"].isVisible = ncType.dispSnValidate === 'D'? false : true;
             this.lookUpUIElementById["referenceDesignator"].isVisible = ncType.dispRefDesigValidate === 'D'? false : true;
+
+
+            switch(ncPwdAdmin.allowEditInvestigation) {
+                case "0": // No access
+                    this.lookUpUIElementById["ncInvestigation"].isVisible = false;
+                    break;
+                case "1": // View Only
+                    this.lookUpUIElementById["ncInvestigation"].isVisible = true;
+                    this.lookUpUIElementById["ncInvestigation"].isReadOnly = true;
+                    break;
+                case "2": // Editable
+                    this.lookUpUIElementById["ncInvestigation"].isVisible = true;
+                    this.lookUpUIElementById["ncInvestigation"].isReadOnly = this.getIsStatusViewOnly() ? true : false;
+                default:
+                    break;
+            }
         }
+
         this.isNcNonTraceable = false
         if(this.isFromNcUIConfig == false){
             if(this.ncRecord){
@@ -684,6 +727,11 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById["ncDesc"].isRequired = false;
             if(ncType.mustEnterNonconformDesc == "P"){
                 this.lookUpUIElementById["ncDesc"].isRequired = true;
+            }
+
+            this.lookUpUIElementById["ncInvestigation"].isRequired = false;
+            if(ncType.mustEnterInvestigation == "P" && this.lookUpUIElementById["ncInvestigation"].isVisible){
+                this.lookUpUIElementById["ncInvestigation"].isRequired = true;
             }
 
             this.lookUpUIElementById["causeCode"].isRequired = false;
@@ -892,6 +940,25 @@ class ncDiscrepancyController extends NonconformanceController {
                     return false;
                 }
             }
+
+            if (this.lookUpUIElementById["ncInvestigation"].isVisible) {
+                if(this.lookUpUIElementById["ncInvestigation"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].investigationMtsn) ){
+                    this.lookUpUIElementById["ncInvestigation"].drawRedBorder = true;
+                    this.warningMessage = this.vari[0].INVESTIGATION_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                    angular.element('#warningMess').modal('show');
+                    return false;
+                }
+                else if( this.ncType.mustEnterInvestigation == "M" && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].investigationMtsn)){
+                    if(!this.userClikedOkayForNcDescWarning.includes(i)){
+                        this.lookUpUIElementById["ncInvestigation"].drawRedBorder = true;
+                        this.warningMessForNcDesc = this.vari[0].INVESTIGATION_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                        this.currentLineIndex = i;
+                        angular.element('#warningMessForNcDesc').modal('show');
+                        return false;
+                    }
+                }
+            }
+
             if(this.lookUpUIElementById["causeCode"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].causeCode)){
                 this.lookUpUIElementById["causeCode"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
@@ -940,16 +1007,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return false;
             }
-            if( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].nclineMtsn)){
-                if(!this.userClikedOkayForNcDescWarning.includes(i)){
-                    this.lookUpUIElementById["ncDesc"].drawRedBorder = true;
-                    this.warningMessForNcDesc = this.vari[0].NC_DESC_REQUIRED + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
-                    this.currentLineIndex = i;
-                    angular.element('#warningMessForNcDesc').modal('show');
-                    return false;
-                }
-            }
         }
+
         let nclinesQtyTotal = 0;
         if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials != 'T'){
             for(let i =0; i<this.ncDiscrepancyData.nclines.length;i++){
@@ -1293,14 +1352,14 @@ class ncDiscrepancyController extends NonconformanceController {
                     "childDocNcsn":0,
                     "processCode":'',
                     "isPopupRevised":'F',
-                    "isAttachmentRevised":'F',
+                    "isDescAttachRevised":'F',
                     "detailTaskPlanReq":this.ncType.activateDis == 'F'? this.ncType.activateTaskPlanningDis:'F',
                     "isLetterDeleted":'F',
                     "referenceDesignator":null,
                     "investigationMtsn":0,
                     "attachmentGrpInvestigation":0,
                     "isInvestTextRevised":'F',
-                    "isInvestAttachmentRevised":'F',
+                    "isInvestAttachRevised":'F',
                     "modLinkFrom":null,
                     "modLinkSn":0
                 };
@@ -1426,7 +1485,9 @@ class ncDiscrepancyController extends NonconformanceController {
         this.updateCauseCodeDescription();
         this.updateProcessCodeDescription();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.loadMemoTextForLetter();
+        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
+        this.loadDescMemoTextForLetter();
+        this.loadInvestMemoTextForLetter();
         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
     }
 
@@ -1434,26 +1495,30 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.ncLineItem.isTextRevised == 'T') {
             this.domain.setMemoText(this.ncLineItem.nclineMtsn, this.ncLineItem.ncDesc);
         }
+        if (this.ncLineItem.isInvestTextRevised == 'T') {
+            this.domain.setMemoText(this.ncLineItem.investigationMtsn, this.ncLineItem.ncInvestigation);
+        }
     }
 
-    loadMemoTextForLetter(){
-        let descriptionMemoReqDto = {
+    loadDescMemoTextForLetter(){
+        // Nonconformance Description
+        let memoTextReqDto = {
             moduleType: "NC",
             rStatus: "A",
             mtsn: this.ncLineItem.nclineMtsn,
             businessUnit: this.userData.businessUnit
         };
 
-        if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-            let memoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
 
             if (memoText != null) {
                 this.ncLineItem.ncDesc = memoText;
             } else {
-                return this.ncDiscrepancyService.getMemoText(descriptionMemoReqDto)
+                return this.ncDiscrepancyService.getMemoText(memoTextReqDto)
                     .then(data => {
                         this.ncLineItem.ncDesc = data.text;
-                        this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
+                        this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
                     });
             }
         } else {
@@ -1463,9 +1528,42 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    loadInvestMemoTextForLetter(){
+        // Investigation Description
+        let memoTextReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: this.ncLineItem.investigationMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
+
+            if (memoText != null) {
+                this.ncLineItem.ncInvestigation = memoText;
+            } else {
+                return this.ncDiscrepancyService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        this.ncLineItem.ncInvestigation = data.text;
+                        this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                    });
+            }
+        } else {
+            if(!this.creatingNC){
+                this.ncLineItem.ncInvestigation = '';
+            }
+        }
+    }
+
     saveDiscrepancyAttachments(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
-        this.ncLineItem.isAttachmentRevised = 'T';
+        this.ncLineItem.isDescAttachRevised = 'T';
+    }
+
+    saveInvestigationAttachments(attachmentGrp) {
+        this.ncLineItem.attachmentGrpInvestigation = attachmentGrp;
+        this.ncLineItem.isInvestAttachRevised = 'T';
     }
 
     updateDiscrepancyText() {
@@ -1473,20 +1571,28 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncLineItem.isTextRevised = 'T';
     }
 
+    updateInvestigationText() {
+        console.log("updateInvestigationText");
+        this.ncLineItem.isInvestTextRevised = 'T';
+    }
+
     resetMemoTextFlags() {
         if(this.ncDiscrepancyData.nclines){
             for (let i = 0; i < this.ncDiscrepancyData.nclines.length; i++) {
                 this.ncDiscrepancyData.nclines[i].isTextRevised = 'F';
-                this.ncDiscrepancyData.nclines[i].isAttachmentRevised = 'F';
+                this.ncDiscrepancyData.nclines[i].isDescAttachRevised = 'F';
+                this.ncDiscrepancyData.nclines[i].isInvestTextRevised = 'F';
+                this.ncDiscrepancyData.nclines[i].isInvestAttachRevised = 'F';
             }
         }
     }
 
-    /**Set scrren in view only mode */
+    /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
+        this.investigationAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -1964,7 +2070,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.dataService.copyAttachments(copyAttachmentsDTO)
                 .then(result => {
                     this.ncLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
-                    this.ncLineItem.isAttachmentRevised = 'T';
+                    this.ncLineItem.isDescAttachRevised = 'T';
                 });
         }
     }
@@ -2025,9 +2131,10 @@ class ncDiscrepancyController extends NonconformanceController {
                     doLogout = false;
                     break;
                 case "tip:download":
-                    if (this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc) {
+                    if (this.discrepancyAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc || this.investigationAttachSettings.viewingDoc) {
                         this.discrepancyAttachSettings.viewingDoc = false;
                         this.standardDispoAttachSettings.viewingDoc = false;
+                        this.investigationAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
                     break;
