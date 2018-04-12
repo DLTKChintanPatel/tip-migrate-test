@@ -36,12 +36,10 @@
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="Serialized" ng-model="vm.dataObject.isSerialized" ng-disabled="vm.isOperationFail"
-                            ng-value="true" ng-click=""> {{vm.vari[0].SERIALIZED}}
+                        <input type="radio" name="radioOptions" id="Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-disabled="!vm.dataObject.isTraceBySerialNumber" ng-value="true"> {{vm.vari[0].SERIALIZED}}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="Non-Serialized" ng-model="vm.dataObject.isSerialized" ng-disabled="vm.isOperationFail"
-                            ng-value="false" ng-click=""> {{vm.vari[0].NON_SERIALIZED}}
+                        <input type="radio" name="radioOptions" ng-disabled="vm.dataObject.isTraceBySerialNumber" id="Non-Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-value="false"> {{vm.vari[0].NON_SERIALIZED}}
                     </label>
                 </div>
             </div>
@@ -61,13 +59,13 @@
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">Parent Serial Number</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentSerialNumber"></input>
+                        <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentSerialNumber">
                     </div>
                 </div>
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">Part Number</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentPartNumber"></input>
+                        <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentPartNumber">
                     </div>
                 </div>
             </div>
@@ -154,7 +152,7 @@
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
-                        <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.inspQty || vm.inspQty > 0"
+                        <input type="number" id="inspQty" class="form-control input-sm" min="0" max="{{vm.inspQtyMax}}" ng-readonly="vm.recordIsViewOnly || vm.dataObject.isTraceBySerialNumber"
                             ng-model="vm.inspQty">
                     </div>
                 </div>
@@ -492,7 +490,7 @@
 
     <!-- Serials pop up  -->
     <div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottonm: 5px;width:900px;">
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px;width:900px;">
             <div class="modal-content">
                 <div class="modal-body" style="background-color:whitesmoke">
                     <div class="row">
