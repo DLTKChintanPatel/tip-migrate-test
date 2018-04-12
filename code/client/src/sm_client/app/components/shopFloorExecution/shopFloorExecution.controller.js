@@ -704,13 +704,12 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.operation = {};
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
-        self.performValidationForSelectedRow(selectedRow, self);
-
+        self.performValidationForSelectedRow(selectedRow, self)
+         
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
 
-        self.scope.$broadcast('OPERATION_CHANGED');
-        $log.info("setCurrentOperation exit");
+        
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope){
@@ -783,6 +782,8 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
                 }
             }
+            self.scope.$broadcast('OPERATION_CHANGED');
+            $log.info("setCurrentOperation exit");
         })
     }
 
