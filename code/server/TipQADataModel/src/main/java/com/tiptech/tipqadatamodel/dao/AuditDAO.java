@@ -627,10 +627,10 @@ public class AuditDAO extends BaseDAO{
             audit.setContract((String) item[28]);
             audit.setPriorityRating((String) item[29]);
             
-            audit.setAssignedToName(getConcatenatedString((String)item[30], (String)item[31]));
-            audit.setAuditperformedByName(getConcatenatedString((String)item[32], (String)item[33]));
-            audit.setToBeAuditedName(getConcatenatedString((String)item[34], (String)item[35]));
-            audit.setInspByName(getConcatenatedString((String)item[36], (String)item[37]));
+            audit.setAssignedToName(StringHelper.getConcatenatedString((String)item[30], (String)item[31]));
+            audit.setAuditperformedByName(StringHelper.getConcatenatedString((String)item[32], (String)item[33]));
+            audit.setToBeAuditedName(StringHelper.getConcatenatedString((String)item[34], (String)item[35]));
+            audit.setInspByName(StringHelper.getConcatenatedString((String)item[36], (String)item[37]));
             
             response.add(audit);
         }
@@ -638,17 +638,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    private String getConcatenatedString(String string1, String string2) {
-        StringBuilder resultString = new StringBuilder(25);
-        if(string1 != null) {
-            resultString.append(string1);
-            resultString.append(" ");
-        }
-        if(string2 != null) {
-            resultString.append(string2);
-        }
-        return (resultString.toString().trim());
-    }
+    
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes) {
         List<AuditListResultDTO> response = new ArrayList<>();
@@ -729,10 +719,10 @@ public class AuditDAO extends BaseDAO{
                 audit.setContract((String) item[28]);
                 audit.setPriorityRating((String) item[29]);
                 
-                audit.setAssignedToName(getConcatenatedString((String) item[30], (String) item[31]));
-                audit.setAuditperformedByName(getConcatenatedString((String) item[32], (String) item[33]));
-                audit.setToBeAuditedName(getConcatenatedString((String) item[34], (String) item[35]));
-                audit.setInspByName(getConcatenatedString((String) item[36], (String) item[37]));
+                audit.setAssignedToName(StringHelper.getConcatenatedString((String) item[30], (String) item[31]));
+                audit.setAuditperformedByName(StringHelper.getConcatenatedString((String) item[32], (String) item[33]));
+                audit.setToBeAuditedName(StringHelper.getConcatenatedString((String) item[34], (String) item[35]));
+                audit.setInspByName(StringHelper.getConcatenatedString((String) item[36], (String) item[37]));
                 
                 response.add(audit);
             }
