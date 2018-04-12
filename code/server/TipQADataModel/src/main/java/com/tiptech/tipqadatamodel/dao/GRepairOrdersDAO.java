@@ -28,15 +28,11 @@ public class GRepairOrdersDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GRepairOrders> findRepairOrderList ( String bu, List<String> criteria, List<String> joins) {
+    public List<GRepairOrders> findRepairOrderList ( String bu, List<String> criteria) {
         List<GRepairOrders> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
-        if ( joins.size() > 0 ) {
-            sb.append( "SELECT DISTINCT G_REPAIR_ORDERS.REPAIR_NUMBER, \n" );
-        } else {
-            sb.append( "SELECT G_REPAIR_ORDERS.REPAIR_NUMBER, \n" );
-        }
+        sb.append( "SELECT G_REPAIR_ORDERS.REPAIR_NUMBER, \n" );
         sb.append( "G_REPAIR_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_REPAIR_ORDERS.PART_REVISION, \n" );
         sb.append( "G_REPAIR_ORDERS.SERIAL_NUMBER, \n" );
@@ -55,10 +51,7 @@ public class GRepairOrdersDAO extends BaseDAO {
         sb.append( "G_REPAIR_ORDERS.DATE_MODIFIED, \n" );
         sb.append( "G_REPAIR_ORDERS.WHO_MODIFIED \n" );
         sb.append( "FROM G_REPAIR_ORDERS \n" );
-        for ( String join : joins ) {
-            sb.append( join );
-            sb.append( " \n" );
-        }
+
         sb.append( "WHERE G_REPAIR_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_REPAIR_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
         for ( String line : criteria ) {
