@@ -1,39 +1,55 @@
-<div class="container-fluid white-bk" id="test-inspect-create-container" style="overflow-y:auto;">
+<div class="container-fluid white-bk" id="test-inspect-create-container">
     <div ng-hide="vm.upper">
         <!-- top row -->
         <div class="row" style="min-height: 35px;">
-            <div class="col-sm-4 zeroLeftPadding">
-                <button class="btn btn-default btn-sm" type="submit" ng-hide="vm.hideSerialBtn" data-toggle="modal" data-target="#selectSerials" ng-click="vm.showSerials()" id="serialButton">Serial Numbers</button>
-                <button class="btn btn-default btn-sm" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
+            <div class="col-sm-3 zeroLeftPadding">
+                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn" data-toggle="modal" data-target="#selectSerials"
+                    ng-click="vm.showSerials()" id="serialButton">Serial Numbers</button>
+                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
             </div>
             <div class="col-sm-2">
                 <div id="resultFilter">
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail" ng-value="true" ng-click="vm.resultToggle('Pass')" > Pass
+                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail"
+                            ng-value="true" ng-click="vm.resultToggle('Pass')"> Pass
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail" ng-value="false" ng-click="vm.resultToggle('Fail')" > Fail
+                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail"
+                            ng-value="false" ng-click="vm.resultToggle('Fail')"> Fail
                     </label>
                 </div>
             </div>
-            <div class="col-sm-5">
+            <div class="col-sm-4">
                 <label class="radio-inline" ng-show="vm.showSingleMultiple">
-                        <input type="radio"  name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="single" ng-value="false" ng-model="vm.isMultiple" ng-click="vm.defectToggle('single')"> Single Defect
-                    </label>
+                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="single" ng-value="false" ng-model="vm.isMultiple"
+                        ng-click="vm.defectToggle('single')"> Single Defect
+                </label>
                 <label class="radio-inline" ng-show="vm.showSingleMultiple">
-                        <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple" ng-click="vm.defectToggle('multiple')"> Multiple Defects
-                    </label>
+                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple"
+                        ng-click="vm.defectToggle('multiple')"> Multiple Defects
+                </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox">
-                    Retest/Reinspection
+                    <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox"> Retest/Reinspection
                 </label>
             </div>
+            <div class="col-sm-2">
+                <div id="Serial-NonSerial">
+                    <label class="radio-inline">
+                        <input type="radio" name="inlineRadioOptions" id="Serialized" ng-model="vm.dataObject.isSerialized" ng-disabled="vm.isOperationFail"
+                            ng-value="true" ng-click=""> {{vm.vari[0].SERIALIZED}}
+                    </label>
+                    <label class="radio-inline">
+                        <input type="radio" name="inlineRadioOptions" id="Non-Serialized" ng-model="vm.dataObject.isSerialized" ng-disabled="vm.isOperationFail"
+                            ng-value="false" ng-click=""> {{vm.vari[0].NON_SERIALIZED}}
+                    </label>
+                </div>
+            </div>
             <div class="col-sm-1 zeroRightPadding zeroLeftPadding">
-                <button class="btn btn-default btn-block" type="submit" ng-click="vm.okButtonClick()">OK</button>
+                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
-    <hr>
+        <hr>
         <!-- Failure box -->
         <div class="row  form-horizontal panel panel-default" ng-show="vm.dataObject.isFailChain">
             <div class="row">
@@ -60,12 +76,14 @@
         <div class="panel-group" id="accordion">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse1"><i class="glyphicon glyphicon-menu-up noMargin"></i></a>
-                </h4>
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" data-parent="#accordion" href="#collapse1">
+                            <i class="glyphicon glyphicon-menu-up noMargin"></i>
+                        </a>
+                    </h4>
                 </div>
                 <div id="collapse1" class="panel-collapse collapse">
-                        <div class="row">
+                    <div class="row">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].OPERATOR}}</label>
@@ -109,315 +127,298 @@
                             </div>
                         </div>
                     </div>
+                </div>
             </div>
-        </div>
-        <!--image and text boxes-->
-        <div class="row" ng-show="vm.showImgPlus">
-            <!-- left column-->
-            <div class="col-sm-6 zeroLeftPadding">
-                <img ng-src="data:image/*;base64,{{vm.inpsectImage}}" id="test-inspect-image" ng-show="vm.inpsectImage" />
-            </div>
-            <!-- right column-->
-            <div class="col-sm-6 zeroRightPadding">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <span>Specific Instructions</span>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <!--<textarea id="instructsMemo" class="textarea-smaller form-control form-control-static" rows="3" readonly ng-model="vm.dataObject.snSpecialInstructionText"></textarea>-->
-                        <div id="instructionsMemo" contenteditable="false" style="overflow:auto;background-color:#EEEEEE;resize:both"></div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <attachmentbar settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
-                    </div>
-                </div>
-                <div class="row">
+            <br/>
+            <!--Result attachment and text input-->
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
                     <div class="col-sm-12" ng-class="{'invalid-label': vm.validations.resultRemarks.invalid}">
-                        <span>Result Comments</span>
+                        <label>{{vm.vari[0].RESULT_COMMENTS}}</label>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-9" id="resultRemarksContainer">
-                        <div class="row">
-                            <div class"col-sm-12" style="padding-left:15px">
-                                <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
-                                    ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly"
-                                    ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
-                            </div>
+                    <div class="col-sm-12" id="resultRemarksContainer">
+                        <div>
+                            <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
+                                ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly"
+                                ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-12 zeroRightPadding">
-                                <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly"></attachmentbar>
-                            </div>
+                        <div>
+                            <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly"></attachmentbar>
                         </div>
                     </div>
-                    <div class="col-sm-3 zeroRightPadding text-right">
-                        <span>
-                        <button class="btn btn-default btn-sm "  data-toggle="modal" data-target="#standardRemark" style="width:98px"
-                            ng-click="vm.setupFirstRowHighlightClick()" ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Std Remark</button>
-                        <button class="btn btn-default btn-sm" style="width:98px" 
-                            ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly"> Timestamp</button>
-                        <button class="btn btn-default btn-sm" data-toggle="modal" style="width: 98px" data-target="#tiRecordTools" 
-                            ng-disabled="vm.recordIsViewOnly" ng-hide="vm.isRecordToolsHidden">Record Tools</button>
-                    </span>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div>
+                        <label for="" ng-hide="vm.hidePartRevision">{{vm.vari[0].PART_REVISION}}</label>
+                        <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision">
                     </div>
-                </div>                
+                    <div>
+                        <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
+                        <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.inspQty || vm.inspQty > 0"
+                            ng-model="vm.inspQty">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div>
+                        <label for="" ng-hide="vm.hideWorkOrderPartRev">{{vm.vari[0].WORK_ORDER_PART_REV}}</label>
+                        <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev">
+                    </div>
+                    <div>
+                        <label for="" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">{{vm.vari[0].INSPECTION_PART_REV}}</label>
+                        <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
+                            ng-class="{'required-field': vm.validations.inspPartRev.required}">
+                    </div>
+                </div>
             </div>
-        </div>
-        <!-- Revision Section -->
-        <div class="row form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
-            <div class="col-sm-12">
-                <label for="" ng-hide="vm.hidePartRevision">Part Revision</label>
-                <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision"
-                    style="width: 100px;"></input>
-                <label for="" style="padding-left: 10px" ng-hide="vm.hideWorkOrderPartRev">Work Order Part Rev.</label>
-                <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev"
-                    style="width: 100px;x"></input>
-                <label for="" style="padding-left: 10px">Inspection Qty</label>
-                <input type="number" id="inspQty" class="form-control input-sm" ng-readonly="vm.recordIsViewOnly || !vm.inspQty || vm.inspQty > 0"
-                    ng-model="vm.inspQty" style="width:100px;"></input>
-                <label for="" style="padding-left: 10px" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">Inspection Part Rev.</label>
-                <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
-                    style="width: 100px"  ng-class="{'required-field': vm.validations.inspPartRev.required}"></input>
-            </div>
-        </div>
-        <!-- Custom Popup -->
-        <div class="row form-horizontal panel panel-default" style="border:1px solid black; margin-bottom: 3px" ng-show="vm.showCustom"
-            id="custumPopupDiv">
-            <div class="col-sm-12"><span>{{vm.dataObject.operationCustomPopup.popupDescription}}</span></div>
-            <div ng-repeat="nums in vm.dataObject.operationCustomPopup.numericFields" ng-if="nums.enableStatus !== 'F'">
+            <!-- Revision Section -->
+            <div class="row form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
                 <div class="col-sm-12">
-                    <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
-                    <div class="col-sm-6">
-                        <input type="number" class="form-control" ng-class="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" ng-model="nums.value"
-                            ng-readonly="vm.recordIsViewOnly">
-                    </div>
+                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" ng-click="vm.setupFirstRowHighlightClick()"
+                        ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Std Remark</button>
+                    <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly">
+                        Timestamp</button>
+                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" style="width: 98px" data-target="#tiRecordTools" ng-disabled="vm.recordIsViewOnly"
+                        ng-hide="vm.isRecordToolsHidden">Record Tools</button>
                 </div>
             </div>
-            <div ng-repeat="str in vm.dataObject.operationCustomPopup.textFields" ng-if="str.enableStatus !== 'F'">
+            <!-- Custom Popup -->
+            <div class="row form-horizontal panel panel-default" style="border:1px solid black; margin-bottom: 3px" ng-show="vm.showCustom"
+                id="custumPopupDiv">
                 <div class="col-sm-12">
-                    <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
-                    <div class="col-sm-6">
-                        <input class="form-control" ng-class="{'required-field': str.enableStatus === 'R'}" maxlength=40 size="39" ng-model="str.value"
-                            ng-readonly="vm.recordIsViewOnly">
+                    <span>{{vm.dataObject.operationCustomPopup.popupDescription}}</span>
+                </div>
+                <div ng-repeat="nums in vm.dataObject.operationCustomPopup.numericFields" ng-if="nums.enableStatus !== 'F'">
+                    <div class="col-sm-12">
+                        <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
+                        <div class="col-sm-6">
+                            <input type="number" class="form-control" ng-class="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" ng-model="nums.value"
+                                ng-readonly="vm.recordIsViewOnly">
+                        </div>
+                    </div>
+                </div>
+                <div ng-repeat="str in vm.dataObject.operationCustomPopup.textFields" ng-if="str.enableStatus !== 'F'">
+                    <div class="col-sm-12">
+                        <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
+                        <div class="col-sm-6">
+                            <input class="form-control" ng-class="{'required-field': str.enableStatus === 'R'}" maxlength=40 size="39" ng-model="str.value"
+                                ng-readonly="vm.recordIsViewOnly">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- Test/Inspection Popup -->
-        <div class="row form-horizontal" style="border:1px solid black;padding:10px" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
-            <div class="col-sm-12"><label>Test / Inspection Popup</label></div>
-            <div class="row form-group">
-                <label for="chamber" class="control-label col-sm-2 text-right">Chamber</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="chamber" ng-model="vm.dataObject.tIPopup.chamber"></input>
+            <!-- Test/Inspection Popup -->
+            <div class="row form-horizontal" style="border:1px solid black;padding:10px" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
+                <div class="col-sm-12">
+                    <label>Test / Inspection Popup</label>
                 </div>
-                <label for="station" class="control-label col-sm-1 text-right">Station</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="station" ng-model="vm.dataObject.tIPopup.station"></input>
-                </div>
-                <label for="temp" class="control-label col-sm-1 text-right">Temp</label>
-                <div class="col-sm-1">
-                    <input type="number" id="temp" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.temp"></input>
-                </div>
-                <label for="testset" class="control-label col-sm-1 text-right">Test Set</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="testset" ng-model="vm.dataObject.tIPopup.testSet"></input>
-                </div>
-                <label for="channel" class="control-label col-sm-1 text-right">Channel</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="channel" ng-model="vm.dataObject.tIPopup.channel"></input>
-                </div>
-                <div class="col-sm-1">
-                </div>
-            </div>
-            <div class="row form-group">
-                <label for="voltage" class="control-label col-sm-2 text-right">Voltage</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="voltage" ng-model="vm.dataObject.tIPopup.voltage"></input>
-                </div>
-                <label for="system" class="control-label col-sm-1 text-right">System</label>
-                <div class="col-sm-1">
-                    <input type="number" id="system" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.system"></input>
-                </div>
-                <label for="cycle" class="control-label col-sm-1 text-right">Cycle</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="cycle" ng-model="vm.dataObject.tIPopup.cycle"></input>
-                </div>
-                <label for="vib" class="control-label col-sm-1 text-right">VIB</label>
-                <div class="col-sm-1">
-                    <input class="form-control input-sm" id="vib" ng-model="vm.dataObject.tIPopup.vib"></input>
-                </div>
-                <div class="col-sm-3">
-                </div>
-            </div>
-            <div class="row form-group" style="padding-top: 5px">
-                <label for="testNotes" class="control-label col-sm-2 text-right">Notes</label>
-                <div class="col-sm-10" style="margin-bottom: 3px">
-                    <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.tIPopup.notes"></textarea>
-                </div>
-            </div>
-        </div>
-        <!-- Defect Header -->
-        <div class="row form-horizontal" style="height: 40px;">
-            <div class="row form-horizontal" style="height: 40px;padding:10px">
-                <div class="form-group">
-                    <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
-                    <div class="col-sm-1 form-group">
-                        <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty"></input>
+                <div class="row form-group">
+                    <label for="chamber" class="control-label col-sm-2 text-right">Chamber</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="chamber" ng-model="vm.dataObject.tIPopup.chamber">
                     </div>
-                    <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
-                    <div class="col-sm-2">
-                        <select class="form-control input-sm" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-change="vm.selectDefectCode()"
-                            ng-readonly="vm.recordIsViewOnly || (vm.dataObject.snSetup.skipDefectNoPF === 'T' && vm.isOperationFail)"
-                            ng-disabled="vm.dataObject.isPass || vm.isMultiple" ng-class="{'required-field': vm.validations.defCode.required}">
+                    <label for="station" class="control-label col-sm-1 text-right">Station</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="station" ng-model="vm.dataObject.tIPopup.station">
+                    </div>
+                    <label for="temp" class="control-label col-sm-1 text-right">Temp</label>
+                    <div class="col-sm-1">
+                        <input type="number" id="temp" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.temp">
+                    </div>
+                    <label for="testset" class="control-label col-sm-1 text-right">Test Set</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="testset" ng-model="vm.dataObject.tIPopup.testSet">
+                    </div>
+                    <label for="channel" class="control-label col-sm-1 text-right">Channel</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="channel" ng-model="vm.dataObject.tIPopup.channel">
+                    </div>
+                    <div class="col-sm-1">
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label for="voltage" class="control-label col-sm-2 text-right">Voltage</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="voltage" ng-model="vm.dataObject.tIPopup.voltage">
+                    </div>
+                    <label for="system" class="control-label col-sm-1 text-right">System</label>
+                    <div class="col-sm-1">
+                        <input type="number" id="system" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.system">
+                    </div>
+                    <label for="cycle" class="control-label col-sm-1 text-right">Cycle</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="cycle" ng-model="vm.dataObject.tIPopup.cycle">
+                    </div>
+                    <label for="vib" class="control-label col-sm-1 text-right">VIB</label>
+                    <div class="col-sm-1">
+                        <input class="form-control input-sm" id="vib" ng-model="vm.dataObject.tIPopup.vib">
+                    </div>
+                    <div class="col-sm-3">
+                    </div>
+                </div>
+                <div class="row form-group" style="padding-top: 5px">
+                    <label for="testNotes" class="control-label col-sm-2 text-right">Notes</label>
+                    <div class="col-sm-10" style="margin-bottom: 3px">
+                        <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.tIPopup.notes"></textarea>
+                    </div>
+                </div>
+            </div>
+            <!-- Defect Header -->
+            <div class="row form-horizontal" style="height: 40px;">
+                <div class="row form-horizontal" style="height: 40px;padding:10px">
+                    <div class="form-group">
+                        <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
+                        <div class="col-sm-1 form-group">
+                            <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty">
+                        </div>
+                        <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
+                        <div class="col-sm-2">
+                            <select class="form-control input-sm" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-change="vm.selectDefectCode()"
+                                ng-readonly="vm.recordIsViewOnly || (vm.dataObject.snSetup.skipDefectNoPF === 'T' && vm.isOperationFail)"
+                                ng-disabled="vm.dataObject.isPass || vm.isMultiple" ng-class="{'required-field': vm.validations.defCode.required}">
                                 <option ng-repeat="option in vm.dataObject.defectCodeList" value="{{option}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
-                    </div>
-                    <div class="col-sm-3 form-group">
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.dataObject.defectCodeDesc">
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="col-sm-3" style="width: 23px"><label>&nbsp;</label></div>
-                        <div class="col-sm-9"><button class="btn btn-default btn-sm" type="submit" ng-disabled="vm.disabledNCCreate" ng-click="vm.createNCButtonClick()">Create NC</button></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <!-- Single Defect -->
-            <div class="row form-horizontal" id="singleDefect" ng-show="!vm.isMultiple && !vm.hideSingle">
-                <div class="row form-group">
-                    <label class="col-sm-12 text-left" style="padding-left: 30px;font-size:12pt;">Component Details</label>
-                </div>
-                <div class="row">
-                    <label for="partNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">Part Number</label>
-                    <div class="col-sm-4">
-                        <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-class="{'required-field': vm.validations.comPartNumber.required}"
-                            ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()"></input>
-                    </div>
-                    <label for="serialNumber" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">Serial Number</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'"></input>
-                    </div>
-                </div>
-                <div class="row">
-                    <label for="refDes" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">Ref Designator</label>
-                    <div class="col-sm-10 ">
-                        <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
-                            ng-class="{'required-field': vm.validations.comRefDes.required}" ng-blur="vm.refDesignatorExit()"></input>
-                    </div>
-                </div>
-                <div class="row">
-                    <label for="dateCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">Date Code</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase input-sm" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'"></input>
-                    </div>
-                    <label for="heatCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">Heat Code</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase input-sm" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'"></input>
-                    </div>
-                </div>
-                <div class="row">
-                    <label for="lotCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">Lot Code</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase input-sm" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'"></input>
-                    </div>
-                    <label for="traceCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">Trace Code</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase input-sm" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'"></input>
-                    </div>
-                </div>
-                <div class="row">
-                    <label for="supplier" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">Supplier</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" 
-                            ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()"
-                            ng-class="{'required-field': vm.validations.comSupplier.required}"></input>
-                    </div>
-                    <label for="siteCode" class="control-label col-sm-2 text-right" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
-                    <div class="col-sm-2 zeroRightPadding">
-                        <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" 
-                            ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
-                            <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="row ">
-                    <div class="col-sm-2">
-                    </div>
-                    <div class="col-sm-3 "  style="padding-top: 1px">
-                        <button class="btn btn-default btn-sm" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
-                    </div>
-                    <label for="operatorResp" class="control-label col-sm-3 text-right">Operator Responsible</label>
-                    <div class="col-sm-4 ">
-                        <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible"></input>
-                    </div>
-                </div>
-            </div>
-            <!-- Multiple Defect -->
-            <div class="row form-horizontal" id="multipleDefects" ng-show="vm.isMultiple">
-                <div class="row">
-                    <div class="col-sm-4 text-right">
-                        <label>Multiple Defect Entry</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <div class="col-sm-8">
-                            <button class="btn btn-default btn-sm" type="submit" ng-click="vm.copyDefectButtonClick()">Copy Defect</button>
                         </div>
-                        <div class="col-sm-4">
-                            <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
-                            <span class='glyphicon glyphicon-plus'></span>
-                        </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
-                            <span class='glyphicon glyphicon-minus'></span>
-                        </button>
+                        <div class="col-sm-3 form-group">
+                            <input type="text" class="form-control input-sm" readonly ng-model="vm.dataObject.defectCodeDesc">
+                        </div>
+                        <div class="col-sm-2">
+                            <div class="col-sm-3" style="width: 23px">
+                                <label>&nbsp;</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate" ng-click="vm.createNCButtonClick()">Create NC</button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="">
-                    <div class='col-sm-12'>
-                        <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+            </div>
+                <!-- Single Defect -->
+                <div class="form-horizontal" id="singleDefect" ng-show="!vm.isMultiple && !vm.hideSingle">
+                    <div class="row form-group">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label style="font-size:12pt;">Component Details</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">Part Number</label>
+                            <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-class="{'required-field': vm.validations.comPartNumber.required}"
+                                ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">Serial Number</label>
+                            <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="operatorResp">Operator Responsible</label>
+                            <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8 col-lg-8">
+                            <label for="refDes" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">Ref Designator</label>
+                            <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
+                                ng-class="{'required-field': vm.validations.comRefDes.required}" ng-blur="vm.refDesignatorExit()">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">Date Code</label>
+                            <input class="form-control text-uppercase input-sm" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">Heat Code</label>
+                            <input class="form-control text-uppercase input-sm" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">Lot Code</label>
+                            <input class="form-control text-uppercase input-sm" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">Trace Code</label>
+                            <input class="form-control text-uppercase input-sm" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">Supplier</label>
+                            <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'"
+                                ng-blur="vm.clickSelectSite()" ng-class="{'required-field': vm.validations.comSupplier.required}">
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
+                            <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
+                                <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
+                        </div>
                     </div>
                 </div>
-            </div>
+                <!-- Multiple Defect -->
+                <div class="row form-horizontal" id="multipleDefects" ng-show="vm.isMultiple">
+                    <div class="row">
+                        <div class="col-sm-4 text-right">
+                            <label>Multiple Defect Entry</label>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="col-sm-8">
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-click="vm.copyDefectButtonClick()">Copy Defect</button>
+                            </div>
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
+                                    <span class='glyphicon glyphicon-plus'></span>
+                                </button>
+                                <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
+                                    <span class='glyphicon glyphicon-minus'></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="">
+                        <div class='col-sm-12'>
+                            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+                        </div>
+                    </div>
+                </div>
         </div>
     </div>
-</div>
-<!-- end of container-->
-<!-- Record Tools Modal -->
-<div class="modal fade" id="tiRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="row">
-                    <div class="col-sm-5">
-                        <h5 class="modal-title text-left">Tool Usage Entry</h5>
-                    </div>
-                    <div class="col-sm-7">
-                        <button type="button" class="btn-sm" ng-click="vm.deleteTool()">Delete Selected Tools</button>
-                        <button type="button" class="btn-sm" data-dismiss="modal">Test / Inspection</button>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label for="txtToolNumber">Tool Number:</label>
-                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" 
-                        ng-class="{'required-field': vm.validations.reqTool.required}" ng-readonly="vm.toolNumEntry.toolBeingValidated">
-                        <button type="button" class="btn-sm" ng-click="vm.addTool()">Add</button>
+    <!-- end of container-->
+    <!-- Record Tools Modal -->
+    <div class="modal fade" id="tiRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <h5 class="modal-title text-left">Tool Usage Entry</h5>
+                        </div>
+                        <div class="col-sm-7">
+                            <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.deleteTool()">Delete Selected Tools</button>
+                            <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">Test / Inspection</button>
+                        </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12" style="height: 300px">
-                                <div id="tiToolUsageGridContainer" style="height: 300px" dx-data-grid="vm.tiToolUsageGridConfiguration"></div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label for="txtToolNumber">Tool Number:</label>
+                            <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-class="{'required-field': vm.validations.reqTool.required}"
+                                ng-readonly="vm.toolNumEntry.toolBeingValidated">
+                            <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.addTool()">Add</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12" style="height: 300px">
+                                    <div id="tiToolUsageGridContainer" style="height: 300px" dx-data-grid="vm.tiToolUsageGridConfiguration"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -425,163 +426,164 @@
             </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">OK</button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">Yes</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
+    <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">OK</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
+    <div class="modal fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">Yes</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<!-- Standard Remark Modal -->
-<div class="modal fade" id="standardRemark" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">Standard Remark</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>
+    <!-- Standard Remark Modal -->
+    <div class="modal fade" id="standardRemark" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">Standard Remark</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="row">
-                    <div class="col-sm-12">
-                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardRemarkModalValue"></textarea>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardRemarkModalValue"></textarea>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <attachmentbar class="dropup" settings="vm.standardRemarkAttachSettings"></attachmentbar>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar class="dropup" settings="vm.standardRemarkAttachSettings"></attachmentbar>
+                        </div>
                     </div>
-                </div>
 
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()">OK</button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clearStandardRemarkModalValue()">Cancel</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardRemarkModalValue()">OK</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Serials pop up  -->
-<div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottonm: 5px;width:900px;">
-        <div class="modal-content">
-            <div class="modal-body" style="background-color:whitesmoke">
-                <div class="row">
-                    <div class="col-xs-8 h3">Test / Inspection - Serial Numbers</div>
-                    <div class="col-xs-4 text-right" style="margin-bottom:0">
-                        <button id="selectAllSerialsBtn" class="btn btn-default" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
-                        All Serial Numbers
-                        </button>
+    <!-- Serials pop up  -->
+    <div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottonm: 5px;width:900px;">
+            <div class="modal-content">
+                <div class="modal-body" style="background-color:whitesmoke">
+                    <div class="row">
+                        <div class="col-xs-8 h3">Test / Inspection - Serial Numbers</div>
+                        <div class="col-xs-4 text-right" style="margin-bottom:0">
+                            <button id="selectAllSerialsBtn" class="btn btn-md btn-sm btn-primary" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
+                                All Serial Numbers
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class='col-xs-12'>
-                        <hr>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <hr>
+                        </div>
                     </div>
-                </div>
-                <div class='row'>
-                    <div class='col-xs-12 form-height'>
-                        <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber" ">
-                            <span ng-click="n.Selected=! n.Selected; vm.allSelected=false; vm.clickSNSelected() ">
-                                <label ng-class="{ 'selectedserial': n.Selected } " class="trace-span-format clickable ">{{n.SerialNumber}}</label>
+                    <div class="row">
+                        <div class="col-xs-12 form-height">
+                            <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
+                                <span ng-click="n.Selected=! n.Selected; vm.allSelected=false; vm.clickSNSelected() ">
+                                    <label ng-class="{ 'selectedserial': n.Selected } " class="trace-span-format clickable ">{{n.SerialNumber}}</label>
+                                </span>
                             </span>
-                        </span>
+                        </div>
                     </div>
-                </div>
-                <div class='row'>
-                    <div class='col-xs-12 text-right'>
-                        <button ng-disabled="vm.currentPage==0 " ng-click="vm.currentPage=vm.currentPage-1 ">Previous</button>
-                        &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPages}} &nbsp;
-                        <button ng-disabled="vm.currentPage>= vm.serialNumberList.length/vm.pageSize
-                        - 1" ng-click="vm.currentPage=vm.currentPage+1"> Next
-                        </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
-                            data-dismiss="modal" ng-click="vm.clickCancelSN()">Cancel</button>
-                        <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
-                            ng-click="vm.clickSubmitSN()">Submit</button>
+                    <div class="row">
+                        <div class="col-xs-12 text-right">
+                            <button ng-disabled="vm.currentPage==0 " ng-click="vm.currentPage=vm.currentPage-1 ">Previous</button>
+                            &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPages}} &nbsp;
+                            <button ng-disabled="vm.currentPage>= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+                                Next
+                            </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
+                                data-dismiss="modal" ng-click="vm.clickCancelSN()">Cancel</button>
+                            <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
+                                ng-click="vm.clickSubmitSN()">Submit</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- BOM Ref Designator -->
-<div class="modal fade" id="tiBomRefDes" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <h5 class="modal-title text-left">Select BOM Reference Designator </h5>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-7">
-                        <label for="txtPartNumber">Component Part Number:</label>
-                        <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.BOMPartNumber" readonly>
-                    </div>
-                    <div class="col-sm-5">
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="vm.clickCancelBOMRef()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
-                        <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="vm.componentRefDesModalSubmit()" ng-hide="vm.fromGridRefDes == 'true'" ng-disabled="vm.tiRefDesRowSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">Submit</div>
-                        </button>
-                        <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="vm.gridRefDesModalSubmit()" ng-hide="vm.fromGridRefDes == 'false'" ng-disabled="vm.tiRefDesRowSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">Submit</div>
-                        </button>
-                    </div>
-                </div>
-                <div class="row">
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div id="lblBOMRefDes">The Component Part Number selected has multiple BOM Reference Designators <br>Please select
-                                    the correct BOM Reference Designator from the list below. </div>
-                            </div>
+    <!-- BOM Ref Designator -->
+    <div class="modal fade" id="tiBomRefDes" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h5 class="modal-title text-left">Select BOM Reference Designator </h5>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12" style="height: 300px">
-                                <div id="tiBOMGridContainer" dx-data-grid="vm.tiBOMRefDesGridConfiguration"></div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <label for="txtPartNumber">Component Part Number:</label>
+                            <input type="text" class="text-uppercase" id="txtPartNumber" ng-model="vm.BOMPartNumber" readonly>
+                        </div>
+                        <div class="col-sm-5">
+                            <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.clickCancelBOMRef()">
+                                <div class="fixed-length" style="width: 60px;">Cancel</div>
+                            </button>
+                            <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.componentRefDesModalSubmit()"
+                                ng-hide="vm.fromGridRefDes == 'true'" ng-disabled="vm.tiRefDesRowSelected == 'false'">
+                                <div class="fixed-length" style="width: 70px;">Submit</div>
+                            </button>
+                            <button type="button" class="btn input-sm" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.gridRefDesModalSubmit()"
+                                ng-hide="vm.fromGridRefDes == 'false'" ng-disabled="vm.tiRefDesRowSelected == 'false'">
+                                <div class="fixed-length" style="width: 70px;">Submit</div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="lblBOMRefDes">The Component Part Number selected has multiple BOM Reference Designators
+                                        <br>Please select the correct BOM Reference Designator from the list below. </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12" style="height: 300px">
+                                    <div id="tiBOMGridContainer" dx-data-grid="vm.tiBOMRefDesGridConfiguration"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -589,56 +591,57 @@
             </div>
         </div>
     </div>
-</div>
 
-<!-- Select BOM Part Revision -->
-<div class="modal fade" id="tiBomPartRevision" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <h5 class="modal-title text-left">Select BOM Part Revision </h5>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-7">
-                        <label for="”txtulPartRev">Upper Level Part Revision:</label>
-                        <input type="text" class="text-uppercase" id="”txtulPartRev" ng-model="vm.BOMulPartRev" ng-readonly="true">
-                    </div>
-                    <div class="col-sm-5">
-                        <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="vm.clickCancelBOMRevision()"><div class="fixed-length" style="width: 60px;">Cancel</div></button>
-                        <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'true'" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="vm.componentPartRevModalSubmit()" ng-disabled="vm.tiPartRevSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">Submit</div>
-                        </button>
-                        <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'false'" ng-class="{true: 'btn-primary', false: 'btn-default'}"
-                            ng-click="vm.gridPartRevModalSubmit()" ng-disabled="vm.tiPartRevSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">Submit</div>
-                        </button>
-                    </div>
-                </div>
-                <div class="row">
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div id="lblBOMPartRev">The Component Part Number selected has multiple BOM Part Revisions or doesn't match the Upper
-                                    Level Part Revistion shown above. <br>Please select the correct BOM Part Revision from
-                                    the list below. </div>
-                            </div>
+    <!-- Select BOM Part Revision -->
+    <div class="modal fade" id="tiBomPartRevision" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h5 class="modal-title text-left">Select BOM Part Revision </h5>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12" style="height: 300px">
-                                <div id="tiBOMPartRevGridContainer" dx-data-grid="vm.tiBOMPartRevGridConfiguration"></div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <label for="”txtulPartRev">Upper Level Part Revision:</label>
+                            <input type="text" class="text-uppercase" id="”txtulPartRev" ng-model="vm.BOMulPartRev" ng-readonly="true">
+                        </div>
+                        <div class="col-sm-5">
+                            <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.clickCancelBOMRevision()">
+                                <div class="fixed-length" style="width: 60px;">Cancel</div>
+                            </button>
+                            <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'true'" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                                ng-click="vm.componentPartRevModalSubmit()" ng-disabled="vm.tiPartRevSelected == 'false'">
+                                <div class="fixed-length" style="width: 70px;">Submit</div>
+                            </button>
+                            <button type="button" class="btn input-sm" ng-hide="vm.fromGridPartRev == 'false'" ng-class="{true: 'btn-primary', false: 'btn-default'}"
+                                ng-click="vm.gridPartRevModalSubmit()" ng-disabled="vm.tiPartRevSelected == 'false'">
+                                <div class="fixed-length" style="width: 70px;">Submit</div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div id="lblBOMPartRev">The Component Part Number selected has multiple BOM Part Revisions or doesn't match the
+                                        Upper Level Part Revistion shown above.
+                                        <br>Please select the correct BOM Part Revision from the list below. </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12" style="height: 300px">
+                                    <div id="tiBOMPartRevGridContainer" dx-data-grid="vm.tiBOMPartRevGridConfiguration"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -646,4 +649,3 @@
             </div>
         </div>
     </div>
-</div>
