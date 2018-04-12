@@ -91,16 +91,16 @@ public class GVendorSurveyDAO {
             tx.setTimeout(1000); 
             session.saveOrUpdate(vendorSurvey); 
             tx.commit(); 
-            session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
             } 
-            session.close(); 
             isSuccess = false;
             throw e; 
-        } 
+        } finally {
+            session.close(); 
+        }
         return isSuccess;
     }
     
