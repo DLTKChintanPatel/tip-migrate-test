@@ -1743,10 +1743,6 @@ class DataService {
     }
 
      //Source Inspection
-     // TODO Remove
-    getSIList(params){
-        return this.doPut('Si/list', params);
-    }
 
     querySIList(params) {
         return this.doPut('Si/querySIList', params);
