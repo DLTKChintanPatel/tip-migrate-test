@@ -41,6 +41,8 @@ public class ProcessCapabilityDTO {
     private String processIntS;
     private String processIntSRev;
     
+    private String hostOrganization;
+    
     //For temporory use in server
     private boolean isExistInDb;
     private int listIndex; 
@@ -235,6 +237,14 @@ public class ProcessCapabilityDTO {
 
     public void setProcessIntSRev(String processIntSRev) {
         this.processIntSRev = processIntSRev;
+    }
+
+    public String getHostOrganization () {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization ( String hostOrganization ) {
+        this.hostOrganization = hostOrganization;
     }
     
 }
