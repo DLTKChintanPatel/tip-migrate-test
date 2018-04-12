@@ -325,7 +325,10 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('list onContentReady', e);
-            e.component.selectRowsByIndexes(0);
+            var keys = e.component.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+            }
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('list onSelectionChanged', e);
@@ -541,7 +544,8 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = "";
         this.lowRatingDisableSkipLot = "F";
         this.lowRatingResetQualLots = "F";
-
+        this.defaultInternalContact1 = "";
+        this.defaultInternalContact2 = "";
 
         // caTab
         this.caPoints = "";
