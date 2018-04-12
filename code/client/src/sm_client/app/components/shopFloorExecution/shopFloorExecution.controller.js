@@ -17,6 +17,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
 
         let someDate = new Date();
         $log.info("someDate:", someDate.toJSON());
@@ -102,6 +103,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeOperationQuickGridData = [];
         this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
 
+        /*
+        // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
+        // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
+        // seems to have solved the issue. 13 being "enter" and 9 being "tab"
+        // ng-keyup was used previous, but that does not work with keycode 9 since tab removes focus on press
         $(document).delegate('#qeInput', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
@@ -109,7 +115,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.qeQueryBegin();
             }
         });
-
+*/
     }
 
     woIsEditable(parentScope) {
@@ -178,7 +184,9 @@ class ShopFloorExecutionController extends ComponentController {
     qeQueryBegin() {
         $log.info("qeQueryBegin");
         this.QEValue = this.QEValue.trim();
-
+        //clearing originalOperationGridData list to fix a bug. 
+        //operations list would not clear when selecting a query with no operations
+        this.domain.originalOperationGridData = []; 
         if (this.QEValue) {
             // add item to the MRU list
             this.addToArray(this.mruValues, this.QEValue, 10);
@@ -948,7 +956,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     warningClickOk() {
-        angular.element("#warningModalParent").modal("hide");
+        angular.element("#warningModalParent").modal("hide");        
         if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
             angular.element("#supervisorOverride").modal("show");
         }
@@ -957,6 +965,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
         else if(this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)){
             angular.element("#nonSerializedCompletionModal").modal("show");
+        }
+        else if (this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER){
+            angular.element('#qeInput').focus();
         }
     }
 
@@ -1669,7 +1680,14 @@ class ShopFloorExecutionController extends ComponentController {
             this.focusId = "";
         }
     }
+    noRoutingModal(thisScope){        
 
+        thisScope.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER;
+        
+        angular.element('#warningModalParent').modal('show');
+        
+    
+    }
     sideBar() {
 
         $('body').addClass("page-sidebar-closed");
