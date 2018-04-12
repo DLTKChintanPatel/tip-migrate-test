@@ -825,7 +825,7 @@ public class AuditService {
             if ( ((String) temp[65]) == null || ((String) temp[65]).equals(" ") ) {
                 amRecordAndDesc.setAssignedToName(utilService.loginOrGroup((String)temp[24], (String)temp[31]));
             } else {
-            amRecordAndDesc.setAssignedToName((String) temp[65]);
+                amRecordAndDesc.setAssignedToName((String) temp[65]);
             }
             amRecordAndDesc.setCompletedByName((String) temp[66]);
             amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
