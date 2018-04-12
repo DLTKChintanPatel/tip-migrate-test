@@ -515,13 +515,18 @@ class SmAddressController extends SupplierMasterController {
                         if ( this.smRecord.isSmCreating === "T" ) {
                             this.domain.currentSupplier.siteCode = this.smRecord.siteCode;
                             this.domain.setCurrentSiteCode(this.smRecord.siteCode);
+                            this.smRecord.isSmCreating = "F";
+                            this.smRecord.isSmUpdating = "T";
                         }
                         this.formatDate();
                         this.eraseRedBorders();
+                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
                         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+                        
                         if(data.smRecord.useForReports == "T"){
                             this.loadUILayout();
                         }
+                        
                     }
                     //this.domain.siteCodes = null;
                     //super.getSupplierSites();

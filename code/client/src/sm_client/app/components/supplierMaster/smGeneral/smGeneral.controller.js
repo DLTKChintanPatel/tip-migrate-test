@@ -29,14 +29,13 @@ class SmGeneralController extends SupplierMasterController {
             this.userCanEdit = false;
         }
         this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        // this.smGeneralData = this.domain.getDomainData();
-        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
 
         this.activate();
         this.loadGVendor();        
         this.populateCodes();
         this.initUISortingOptions();
+        this.loadUILayout();
         this.loadSMGeneralData();
         this.subtierTypeTransform();
         this.onSupplierTypeChange(null,null);
@@ -96,28 +95,26 @@ class SmGeneralController extends SupplierMasterController {
         this.idMaker = 4;
         this.smLineItem.srList = [];
         this.getSRCategoryList().then(data => {
-        
-        this.smLineItem.srList = data.srCategoryList;
-        this.smLineItem.src = [];
-        for(var i=0; i < this.smLineItem.srList.length; i++){
-            this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
+            this.smLineItem.srList = data.srCategoryList;
+            this.smLineItem.src = [];
+            for(var i=0; i < this.smLineItem.srList.length; i++){
+                this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
             }
-    
-    })
+        });
 
         this.smLineItem.stList = [];
         this.getSupplierTypeList().then(data => {
         
-        this.smLineItem.stList = data.srVendorTypeList;
-        this.smLineItem.smSupplierType = [];
-        for(var j=0; j < this.smLineItem.stList.length; j++){
-            this.smLineItem.smSupplierType.push(this.smLineItem.stList[j].vendorType);
-        }
+            this.smLineItem.stList = data.srVendorTypeList;
+            this.smLineItem.smSupplierType = [];
+            for(var j=0; j < this.smLineItem.stList.length; j++){
+                this.smLineItem.smSupplierType.push(this.smLineItem.stList[j].vendorType);
+            }
 
-    })
+        });
+    }
 
-}
-     activate() {
+    activate() {
         super.activate();
         this.lookUp = {};
         this.smRecord = {};
@@ -409,7 +406,6 @@ class SmGeneralController extends SupplierMasterController {
 
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
-        //this.smGeneralData = this.domain.getDomainData();
         
         this.smRecord = this.smGeneralData.smResults? this.smGeneralData.smResults : this.smRecord;
         if ( this.smGeneralData.smResults){
@@ -420,7 +416,7 @@ class SmGeneralController extends SupplierMasterController {
             this.smRecord.isSmCreating = "T";
         }
         this.smRecord.isCommentsRevised = "F";
-        this.loadMemoText();
+        //this.loadMemoText();
         this.smLineItem.smResults = this.smRecord;
         this.formatDate();
         this.loadUILayout();
@@ -608,9 +604,7 @@ class SmGeneralController extends SupplierMasterController {
     formatDate(){
         this.smLineItem.supplierType = this.smRecord.supplierType;
         this.smLineItem.srCategory = this.smRecord.srCategory;
-        //this.smLineItem.dateLastLogin = this.smRecord.dateLastLogin? this.dateToFrmtDate(this.smRecord.dateLastLogin) : null;
-        //this.smLineItem.lastReceipt = this.smRecord.lastReceipt ? this.dateToFrmtDate(this.smRecord.lastReceipt) : null;
-        if ( this.smLineItem.subtierType == 'Primary') {
+         if ( this.smLineItem.subtierType == 'Primary') {
             this.smRecord.subtierType = 'P';
         } else if ( this.smLineItem.subtierType == 'Both') {
             this.smRecord.subtierType = 'B';
@@ -790,18 +784,16 @@ getSupplierSubtiers(){
         $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
-        //this.commentsAttachSettings.attachmentGrp = this.smLineItem.attachmentGrp;
         this.loadMemoText();
         this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
     }
 
     loadMemoText(){
-        let userData = this.dataService.getUser().getUserData();
         let memoRequestDto = {
             moduleType: "SR",
             rStatus: "A",
             mtsn: this.smRecord.supplierMtsn,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.dataService.getMemo(memoRequestDto)
@@ -931,14 +923,18 @@ getSupplierSubtiers(){
         this.smRecord.rstatus = data.data.rstatus;
         this.smRecord.supplierStatus = data.data.supplierStatus;
         this.smRecord.businessUnit = data.data.businessUnit;
-        this.smRecord.isSupplierSubtier = data.data.isVendorSubtier
+        this.smRecord.isSupplierSubtier = data.data.isVendorSubtier;
         
+        this.smRecord.isSmUpdating = "T";
+        this.smRecord.isSmCreating = "F";
+        this.smRecord.isCommentsRevised = "F"; 
+
         this.subtierTypeTransform(data.data.subtierType);
         this.smRecord.dateLastLogin = data.data.dateLastLogin ? this.frmtDateToDate(data.data.dateLastLogin) : null;
         this.smRecord.lastReceipt = data.data.vlastRec ? this.frmtDateToDate(data.data.vlastRec) : null;         
+        
         this.initAttachmentBars();
         this.loadMemoText();
-        // super.setHeaderInfo(data.data);
     }
 
 
