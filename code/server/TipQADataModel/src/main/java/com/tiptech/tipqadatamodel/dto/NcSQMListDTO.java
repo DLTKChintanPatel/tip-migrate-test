@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -36,7 +37,52 @@ public class NcSQMListDTO {
     private String ncWhoResp;
     private Long releaseNum;
     private String ncSupplier;
-
+    private BigDecimal ncLotQty;
+    private BigDecimal ncQtyNc;
+    private String ncInspector;
+    private String ncPnRev;
+    private String ncBuyer;
+    private String ncRecNum;
+    private String workOrder;
+    private String ncCommodity;
+    private String ncFactoryCode;
+    private String ncLocation;
+    private String ncContract;
+    private String ncProject;
+    private String ncPriority;
+    private String ncProgramcode;
+    private String ncRev;
+    private String planner;
+    private String manufacturer;
+    private String lastEscLoginid;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date nextEscDate;
+    private String customerNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date ncDateCca;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date ncDatePre;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date ncDateAppr;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date dateModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date dueDate;
+    private String ncDocumentPriority;
+    private String customerNcnumber;
+    private String partDescription;
+    private String assignedToName;
+    private String authorName;
+    private String supplierName;
+    private String customerName;
+    private String partOnHold;
+    
     public String getNcSupplier() {
         return ncSupplier;
     }
@@ -164,8 +210,268 @@ public class NcSQMListDTO {
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
     }
-    
-    
-    
-     
+
+    public BigDecimal getNcLotQty() {
+        return ncLotQty;
+    }
+
+    public void setNcLotQty(BigDecimal ncLotQty) {
+        this.ncLotQty = ncLotQty;
+    }
+
+    public BigDecimal getNcQtyNc() {
+        return ncQtyNc;
+    }
+
+    public void setNcQtyNc(BigDecimal ncQtyNc) {
+        this.ncQtyNc = ncQtyNc;
+    }
+
+    public String getNcInspector() {
+        return ncInspector;
+    }
+
+    public void setNcInspector(String ncInspector) {
+        this.ncInspector = ncInspector;
+    }
+
+    public String getNcPnRev() {
+        return ncPnRev;
+    }
+
+    public void setNcPnRev(String ncPnRev) {
+        this.ncPnRev = ncPnRev;
+    }
+
+    public String getNcBuyer() {
+        return ncBuyer;
+    }
+
+    public void setNcBuyer(String ncBuyer) {
+        this.ncBuyer = ncBuyer;
+    }
+
+    public String getNcRecNum() {
+        return ncRecNum;
+    }
+
+    public void setNcRecNum(String ncRecNum) {
+        this.ncRecNum = ncRecNum;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getNcCommodity() {
+        return ncCommodity;
+    }
+
+    public void setNcCommodity(String ncCommodity) {
+        this.ncCommodity = ncCommodity;
+    }
+
+    public String getNcFactoryCode() {
+        return ncFactoryCode;
+    }
+
+    public void setNcFactoryCode(String ncFactoryCode) {
+        this.ncFactoryCode = ncFactoryCode;
+    }
+
+    public String getNcLocation() {
+        return ncLocation;
+    }
+
+    public void setNcLocation(String ncLocation) {
+        this.ncLocation = ncLocation;
+    }
+
+    public String getNcContract() {
+        return ncContract;
+    }
+
+    public void setNcContract(String ncContract) {
+        this.ncContract = ncContract;
+    }
+
+    public String getNcProject() {
+        return ncProject;
+    }
+
+    public void setNcProject(String ncProject) {
+        this.ncProject = ncProject;
+    }
+
+    public String getNcPriority() {
+        return ncPriority;
+    }
+
+    public void setNcPriority(String ncPriority) {
+        this.ncPriority = ncPriority;
+    }
+
+    public String getNcProgramcode() {
+        return ncProgramcode;
+    }
+
+    public void setNcProgramcode(String ncProgramcode) {
+        this.ncProgramcode = ncProgramcode;
+    }
+
+    public String getNcRev() {
+        return ncRev;
+    }
+
+    public void setNcRev(String ncRev) {
+        this.ncRev = ncRev;
+    }
+
+    public String getPlanner() {
+        return planner;
+    }
+
+    public void setPlanner(String planner) {
+        this.planner = planner;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public String getLastEscLoginid() {
+        return lastEscLoginid;
+    }
+
+    public void setLastEscLoginid(String lastEscLoginid) {
+        this.lastEscLoginid = lastEscLoginid;
+    }
+
+    public Date getNextEscDate() {
+        return nextEscDate;
+    }
+
+    public void setNextEscDate(Date nextEscDate) {
+        this.nextEscDate = nextEscDate;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public Date getNcDateCca() {
+        return ncDateCca;
+    }
+
+    public void setNcDateCca(Date ncDateCca) {
+        this.ncDateCca = ncDateCca;
+    }
+
+    public Date getNcDatePre() {
+        return ncDatePre;
+    }
+
+    public void setNcDatePre(Date ncDatePre) {
+        this.ncDatePre = ncDatePre;
+    }
+
+    public Date getNcDateAppr() {
+        return ncDateAppr;
+    }
+
+    public void setNcDateAppr(Date ncDateAppr) {
+        this.ncDateAppr = ncDateAppr;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public Date getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public String getNcDocumentPriority() {
+        return ncDocumentPriority;
+    }
+
+    public void setNcDocumentPriority(String ncDocumentPriority) {
+        this.ncDocumentPriority = ncDocumentPriority;
+    }
+
+    public String getCustomerNcnumber() {
+        return customerNcnumber;
+    }
+
+    public void setCustomerNcnumber(String customerNcnumber) {
+        this.customerNcnumber = customerNcnumber;
+    }
+
+    public String getPartDescription() {
+        return partDescription;
+    }
+
+    public void setPartDescription(String partDescription) {
+        this.partDescription = partDescription;
+    }
+
+    public String getAssignedToName() {
+        return assignedToName;
+    }
+
+    public void setAssignedToName(String assignedToName) {
+        this.assignedToName = assignedToName;
+    }
+
+    public String getAuthorName() {
+        return authorName;
+    }
+
+    public void setAuthorName(String authorName) {
+        this.authorName = authorName;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getPartOnHold() {
+        return partOnHold;
+    }
+
+    public void setPartOnHold(String partOnHold) {
+        this.partOnHold = partOnHold;
+    }
 }

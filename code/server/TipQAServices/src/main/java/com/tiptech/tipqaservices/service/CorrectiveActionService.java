@@ -257,10 +257,11 @@ public class CorrectiveActionService {
     public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception{
         CaListResponseDTO response = new CaListResponseDTO();
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
@@ -270,7 +271,6 @@ public class CorrectiveActionService {
                 caRecordsWithCauseCode.add(caRecord);
             }
         }
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(CAListResultDTO caRecord : caRecordsWithCauseCode){
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
@@ -321,14 +321,14 @@ public class CorrectiveActionService {
 
     public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Exception {
         CaListResponseDTO response = new CaListResponseDTO();
-        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
@@ -338,7 +338,6 @@ public class CorrectiveActionService {
                 caRecordsWithCauseCode.add(caRecord);
             }
         }
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(CAListResultDTO caRecord : caRecordsWithCauseCode){
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());

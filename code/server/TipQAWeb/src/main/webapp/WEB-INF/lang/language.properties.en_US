@@ -1994,7 +1994,6 @@ DEFECT_CODE_RELATION = Defect Code Relation
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control
-PART_ON_HOLD = [Part On Hold]
 HOLD_OP_PART_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
 HOLD_USE_PART_WARNING = The Part Number (%1%) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
 HOLD_IS_ACTIVE = Hold is Active
@@ -2019,3 +2018,16 @@ RELEASED_BY = Released By
 CONTENT = Content
 FIELD_CHOOSER = Field Chooser
 SUPPLIER_REACTIVATE_CONFIRM = This supplier is currently inactive. Would you like to reactivate?
+MANUFACTURER_CAGE_CODE = Manufacturer Cage Code
+COUNTRY_OF_ORIGIN = Country of Origin
+QUANTITY_NC = Quantity NC
+LAST_ESC_ID = Last Escalation ID
+DATE_NEXT_ESC_DUE = Date Next Escalation Due
+DATE_NC_CCA = Date Cause / CA
+DATE_NC_PRE = Date Predispositioned
+NC_DOCUMENT_PRIORITY = NC Document Priority
+CUSTOMER_NC_NUMBER = Customer NC Number 
+REPEAT_DISCREPANCY = Repeat Discrepancy
+FLW_WHO_MODIFIED = Follow up Revised By
+FLW_DATE_MODIFIED = Follow up Date Revised
+INSPECTED_BY_NAME = Inspected By Name

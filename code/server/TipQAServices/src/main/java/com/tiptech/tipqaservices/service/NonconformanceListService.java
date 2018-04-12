@@ -130,10 +130,11 @@ public class NonconformanceListService {
     
    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions) throws Exception {
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), ncTypesToView, qOptions);
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
@@ -144,7 +145,6 @@ public class NonconformanceListService {
             }
         }
        
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
