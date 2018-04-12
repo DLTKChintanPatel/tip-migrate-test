@@ -518,10 +518,13 @@ class SmAddressController extends SupplierMasterController {
                         }
                         this.formatDate();
                         this.eraseRedBorders();
+                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
                         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+                        
                         if(data.smRecord.useForReports == "T"){
                             this.loadUILayout();
                         }
+                        
                     }
                     //this.domain.siteCodes = null;
                     //super.getSupplierSites();
