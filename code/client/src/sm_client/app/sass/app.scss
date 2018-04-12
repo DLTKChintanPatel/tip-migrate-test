@@ -3655,10 +3655,13 @@ div[dx-chart] {
   font-size: 18px;
 }
 
-.table.table-borderless td, .table.table-borderless th {
-    border: 0 !important;
+.table.table-borderless {
+  margin-bottom: 0px;
 }
 
-.table.table-borderless {
-    margin-bottom: 0px;
+.table.table-borderless td, .table.table-borderless th {
+  border-collapse: collapse;
+  padding: 4px;
+  border: 0 !important;
 }
+
