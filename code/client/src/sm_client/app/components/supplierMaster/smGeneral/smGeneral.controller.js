@@ -40,7 +40,7 @@ class SmGeneralController extends SupplierMasterController {
         this.subtierTypeTransform();
         this.onSupplierTypeChange(null,null);
         this.onSrCategoryChange(null,null);
-        this.initAttachmentBars();
+        //this.initAttachmentBars();
         
         //this.smRecord.isSmUpdating = "T";
         //this.smRecord.isSmCreating = "F";
@@ -171,7 +171,7 @@ class SmGeneralController extends SupplierMasterController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: this.smRecord.attachmentGrp,
+            attachmentGrp: 0,
             viewingDoc: false
         };
         this.standardTextAttachSettings = {
@@ -891,6 +891,7 @@ getSupplierSubtiers(){
             vnumber: this.domain.currentSupplierNumber,
             businessUnit: this.domain.supplierBusinessUnit
         };
+        this.initAttachmentBars();
         this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
                     //this.smRecord = {};
@@ -933,7 +934,7 @@ getSupplierSubtiers(){
         this.smRecord.dateLastLogin = data.data.dateLastLogin ? this.frmtDateToDate(data.data.dateLastLogin) : null;
         this.smRecord.lastReceipt = data.data.vlastRec ? this.frmtDateToDate(data.data.vlastRec) : null;         
         
-        this.initAttachmentBars();
+        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
         this.loadMemoText();
     }
 
@@ -978,7 +979,7 @@ getSupplierSubtiers(){
     setDefaultValues(){
         this.smRecord.supplier = 'NEW';
         this.smRecord.vstatus = 'U';
-        this.smRecord.rstatus = 'I';
+        this.smRecord.rstatus = 'A';
         this.smRecord.businessUnit = this.userData.businessUnit;
         this.smRecord.attachmentGrp = 0;
         this.smRecord.appliesToFracas = 'F';  
