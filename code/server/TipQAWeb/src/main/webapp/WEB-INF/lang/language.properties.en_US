@@ -2115,6 +2115,7 @@ ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER = Allow Process with Open NC's Seria
 LIMIT_ACCESS_TO_CONFIGURATION_RECORDS = Limit Access to COnfiguration Records
 AUDIT_TRAIL = Audit Trail
 PART_MODIFICATION_POP_UP = Part Modification Pop Up
+NO_ROUTING_EXISTS_FOR_WORK_ORDER = No Routing exists for this Work Order.
 
 #InfoDrilldown
 LOGIN_NAME = Name
