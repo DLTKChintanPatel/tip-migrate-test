@@ -949,6 +949,9 @@ class SourceResultsController extends SourceInspectionController {
                 rowData.isBlankInstRevised = false;
             if (!rowData.isSuppressedCriteriaClearing)
                 rowData.isSuppressedCriteriaClearing = false;
+            if (rowData.attribute === "PASS" && !rowData.operationStatus && this.domain.getSiConfig().dfltCritStatus) {
+                rowData.operationStatus = this.domain.getSiConfig().dfltCritStatus;
+            }
 
             this.processResultsRemarks(rowData);
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
