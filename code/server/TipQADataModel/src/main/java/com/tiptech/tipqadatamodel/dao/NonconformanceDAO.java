@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -324,7 +325,7 @@ public class NonconformanceDAO extends BaseDAO {
         try {
             long tempMtsn;
             long mtsn;
-
+            
             tempMtsn = (anNcline.getNclineMtsn() == null) ? 0 : anNcline.getNclineMtsn();          
             if ("T".equals(anNcline.getIsTextRevised())) {
                 mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
@@ -340,7 +341,6 @@ public class NonconformanceDAO extends BaseDAO {
                 mtsn = tempMtsn;
             }
             anNcline.setInvestigationMtsn(mtsn);
-
             
             if (isNewRecord) {
                 session.save(anNcline);

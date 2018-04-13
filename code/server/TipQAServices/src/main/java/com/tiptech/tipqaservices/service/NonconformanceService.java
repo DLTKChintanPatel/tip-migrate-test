@@ -2236,7 +2236,7 @@ public class NonconformanceService {
                 setDeafultNclineFields(nclineUpdate);
             } else {
                 updatesNcline.setRevision(fetchedNcline.getRevision());
-                String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation"};
+                String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation","ncInvestigation"};
                 canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
                         ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
@@ -2291,6 +2291,8 @@ public class NonconformanceService {
         nclineUpdate.setIsLetterDeleted("F");
         nclineUpdate.setAttachmentGrpInvestigation(0);
         nclineUpdate.setInvestigationMtsn(0L);
+        nclineUpdate.setIsAttachmentRevised("F");
+        nclineUpdate.setIsInvestAttachmentRevised("F");
      }
 
      public ValidatePartNumberResponseDTO validatePartNumber(ValidatePartNumberRequestDTO req){
