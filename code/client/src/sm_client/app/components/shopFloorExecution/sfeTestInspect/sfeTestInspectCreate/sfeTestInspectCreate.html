@@ -85,7 +85,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].OPERATOR}}</label>
-                                <input type="text" class="form-control input-sm" readonly>
+                                <input type="text" class="form-control input-sm" ng-model="vm.userData.loginId">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].OPERATION_CODE}}</label>
@@ -107,7 +107,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control">
+                                <input type="text" class="form-control" readonly>
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -162,9 +162,8 @@
                         <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev">
                     </div>
                     <div>
-                        <label for="" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">{{vm.vari[0].INSPECTION_PART_REV}}</label>
-                        <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'"
-                            ng-class="{'required-field': vm.validations.inspPartRev.required}">
+                        <label for="" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">{{vm.vari[0].INSPECTION_PART_REV}}</label><span ng-show="vm.validations.inspPartRev.required" class="required">*</span>
+                        <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">
                     </div>
                 </div>
             </div>

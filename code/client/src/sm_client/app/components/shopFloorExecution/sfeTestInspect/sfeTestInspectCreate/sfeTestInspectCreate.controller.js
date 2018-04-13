@@ -138,12 +138,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.inspQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
-        this.inspQtyMax = this.inspQty;
-        if(this.dataObject.isTraceBySerialNumber){
-            this.hideSerialBtn = false;
-        }else{
-            this.hideSerialBtn = true;
-        }
 
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
@@ -179,6 +173,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
             if (this.dataObject.ncsn > 0) {
                 this.doTestInspectComplete();
+            }
+        }
+        this.inspQtyMax = this.inspQty;
+        if(this.dataObject.isTraceBySerialNumber){
+            this.hideSerialBtn = false;
+        }else{
+            this.hideSerialBtn = true;
+            if(data.snSetup.showWoInfoOnInspection === 'T'){
+                this.hideWorkOrderPartRev = true;
             }
         }
     }
