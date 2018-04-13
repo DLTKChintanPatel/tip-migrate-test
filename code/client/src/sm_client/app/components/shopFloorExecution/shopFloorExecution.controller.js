@@ -17,7 +17,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
-        this.timeout = $timeout;
 
         let someDate = new Date();
         $log.info("someDate:", someDate.toJSON());
@@ -66,6 +65,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
 
         this.domain.fullScreenDisable = true
+        this.isQuickQueryEntry = false;
 
         let self = this;
         if (this.vari) {
@@ -183,6 +183,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
+        this.isQuickQueryEntry = true;
         this.QEValue = this.QEValue.trim();
         //clearing originalOperationGridData list to fix a bug. 
         //operations list would not clear when selecting a query with no operations
@@ -966,9 +967,10 @@ class ShopFloorExecutionController extends ComponentController {
         else if(this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)){
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
-        else if (this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER){
-            angular.element('#qeInput').focus();
+        else if (this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.isQuickQueryEntry && (this.domain.current.gridData.length == 1)){
+            angular.element('#qeInput').focus();            
         }
+        this.isQuickQueryEntry = false;
     }
 
     openSerialNumbersModal() {
@@ -1680,14 +1682,12 @@ class ShopFloorExecutionController extends ComponentController {
             this.focusId = "";
         }
     }
-    noRoutingModal(thisScope){        
 
+    noRoutingModal(thisScope){
         thisScope.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER;
-        
         angular.element('#warningModalParent').modal('show');
-        
-    
     }
+
     sideBar() {
 
         $('body').addClass("page-sidebar-closed");
