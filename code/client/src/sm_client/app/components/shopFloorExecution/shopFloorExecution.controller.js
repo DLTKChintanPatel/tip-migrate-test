@@ -714,11 +714,11 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo.woOperationStepRecord = selectedRow;
         self.domain.setSfeInstructionData(null);
         self.performValidationForSelectedRow(selectedRow, self)
-         
+
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord, false);
 
-        
+
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope){
