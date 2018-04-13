@@ -8,7 +8,9 @@ class OperationCodeDomain {
         OC.set(this, {});
         this.operationCodeGridData = []
         this.currentSelectedOperationRecord = {}
-
+        this.currentRecordIndex = 0
+        this.currentOperationCodeGridResults = [];
+        this.firstLoad = true
     }
 
     dumpToLog() {

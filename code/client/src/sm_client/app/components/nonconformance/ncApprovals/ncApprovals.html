@@ -1,10 +1,12 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
     <div id="ncApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
+            <div class="pull-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.ncPwadmin.apprOverride == 'F' || vm.selectedRowData.markNoNaAppr == 'T'" ng-click="vm.markNotApplicable()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
+            </div>
         </div>
 
         <div>

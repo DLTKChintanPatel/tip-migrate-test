@@ -57,7 +57,6 @@ class NcApprovalsController extends NonconformanceController {
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updatecommentsAttachSettings);
         this.setIsStatusViewOnly(false);
-        this.domain.setReassignEnabled(false);
 
         if ( !this.directLoad ) {
             this.ncIdentificationData = this.domain.getNcData();

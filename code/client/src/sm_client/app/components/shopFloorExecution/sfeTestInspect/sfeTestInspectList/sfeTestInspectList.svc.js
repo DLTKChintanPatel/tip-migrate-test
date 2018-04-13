@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 
-class sfeTestInspectionService {
+class sfeTestInspectListService {
     constructor(dataService) {
         this.dataService = dataService;
     }
@@ -64,9 +64,9 @@ class sfeTestInspectionService {
     }
     
     static factory(dataService) {
-        return new sfeTestInspectionService(dataService);
+        return new sfeTestInspectListService(dataService);
     }
 }
 
-sfeTestInspectionService.factory.$inject = ['dataService'];
-export default sfeTestInspectionService;
+sfeTestInspectListService.factory.$inject = ['dataService'];
+export default sfeTestInspectListService;

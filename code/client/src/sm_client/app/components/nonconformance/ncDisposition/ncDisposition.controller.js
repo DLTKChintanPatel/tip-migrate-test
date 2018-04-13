@@ -44,7 +44,6 @@ class ncDispositionController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData =[];
         this.setIsStatusViewOnly(false);
-        this.domain.setReassignEnabled(false);
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncDisposition tip:logout");

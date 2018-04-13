@@ -7,6 +7,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import sfeTransactionsComponent from './sfeTransactions.component';
 import sfeTransactionsService from './sfeTransactions.svc';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let sfeTransactions = angular.module('sfetransactions', [
 	'ui.router','dx','ngSanitize','app.common', 

@@ -145,6 +145,11 @@ class Enums {
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation";
         this.OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer"
         this.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME =  "operationCodeDetails"
+
+        this.INFO_DRILLDOWN_TYPE = {
+            ASSIGNTO:0,
+            ITEMMASTER:1
+        }
     }
 }
 

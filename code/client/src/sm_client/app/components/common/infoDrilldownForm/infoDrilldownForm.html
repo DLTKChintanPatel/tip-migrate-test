@@ -1,0 +1,38 @@
+<div class="modal" id="infoDrilldownModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
+        <div class="modal-content" ng-disabled="vm.getDisabled()">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.formCaption}}</h5>
+            </div>
+            <div class="modal-body">
+                <table class="table table-borderless">
+                    <tr ng-repeat="items in vm.infoDrilldownData">
+                        <th scope="row">{{vm.getLangTrans(items.key)}}</th>
+                        <td ng-bind="items.value"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" ng-click="vm.btnOkClick()" ng-attr-title="{{vm.lang.OK}}">{{vm.lang.OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.getWarning()}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -6,6 +6,8 @@ class OperationCodeController extends ComponentController{
     constructor(name, dataService, operationcodedomain, operationcodeservice, $state, $stateParams, $q, $scope) {
         super(name, dataService, $state, $q, $scope);
         this.domain = operationcodedomain
+        this.opCodeScope = $scope;
+        this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
         //     this.gridCanEdit = false;
@@ -53,6 +55,43 @@ class OperationCodeController extends ComponentController{
         var year = pad.substring(0, pad.length - str.length) + str;
         let frmtDate = (month + '/' + day + '/' +  year);
         return frmtDate;
+    }
+
+        
+    setRecord(record, scope){
+        this.domain.currentSelectedOperationRecord = record;
+        this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
+    }
+
+    // Navigation
+    prevRecord() {
+        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
+            this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
+        };
     }
 
 

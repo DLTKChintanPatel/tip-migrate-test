@@ -37,7 +37,6 @@ class NcIdentificationController extends NonconformanceController {
         this.defaultContacts = [];
         this.scope = $scope;
         this.setIsStatusViewOnly(false);
-        this.domain.setReassignEnabled(true);
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");

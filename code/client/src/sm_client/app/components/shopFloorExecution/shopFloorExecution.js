@@ -12,7 +12,7 @@ import sfeList from './sfeList/sfeList';
 import sfeOperations from './sfeOperations/sfeOperations';
 import sfeOperationNotes from './sfeOperationNotes/sfeOperationNotes';
 import sfeInstructions from './sfeInstructions/sfeInstructions';
-import sfeTestInspection from './sfeTestInspection/sfeTestInspection';
+import sfeTestInspect from './sfeTestInspect/sfeTestInspect';
 import shopFloorExecutionDomain from './shopFloorExecution.domain';
 import WorkOrderFindForm from '../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
@@ -30,7 +30,7 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     sfeOperations.name,
     sfeOperationNotes.name,
     sfeInstructions.name,
-    sfeTestInspection.name,
+    sfeTestInspect.name,
     'workorderfindform',
     'partnumberfindform',
     'operationfindform',

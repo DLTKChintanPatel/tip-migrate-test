@@ -11,6 +11,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;
         this.warningMessage = "";
+        this.qyeryButton = false
+        this.domain.firstLoad = false
         this.operationCodeSkillLevelRelationListGridContainer = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER;
         this.operationCodeSkillLevelRelationListGenericName = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
         this.operationCodeSkillRelationListData = [];
@@ -63,27 +65,26 @@ class OperationCodeSkillLevelController extends OperationCodeController {
     }
 
     loadSkillLevelRelationList(){
-        let params ={
-            operationCode: this.domain.currentSelectedOperationRecord.operationCode,
-            businessUnit: this.domain.currentSelectedOperationRecord.businessUnit,
-        }
-        this.operationCodeSkillLevelRelationService.getOperationSkillRelationList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message;
-                angular.element("#operationCodeSkillRelationWarningModal").modal("show");
+        if(this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode){
+            let params ={
+                operationCode: this.domain.currentSelectedOperationRecord.operationCode,
+                businessUnit: this.domain.currentSelectedOperationRecord.businessUnit,
             }
-            else{
-                if(data.opSkillRelationList){
-                    this.operationCodeSkillRelationListData = data.opSkillRelationList;
+            this.operationCodeSkillLevelRelationService.getOperationSkillRelationList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#operationCodeSkillRelationWarningModal").modal("show");
                 }
                 else{
-                    this.operationCodeSkillRelationListData = [];
+                    if(data.opSkillRelationList){
+                        this.operationCodeSkillRelationListData = data.opSkillRelationList;
+                    }
+                    else{
+                        this.operationCodeSkillRelationListData = [];
+                    }
                 }
-            }
-        })
-            
-        
-
+            })
+        }
     }
 }
 
