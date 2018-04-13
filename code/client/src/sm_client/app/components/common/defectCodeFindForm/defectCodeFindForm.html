@@ -1,0 +1,129 @@
+<!-- defect Code Find Form -->
+<div class="modal" id="defectCodeQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FIND_DEFECT_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findDefectCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDefectCodeQuery')">
+                        <a id="defectCodeQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.QUERY}}
+                        </a>
+                    </li>
+                    <li id="findDefectCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDefectCodeQueryResult')">
+                        <a id="defectCodeListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findDefectCodeQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findDefectCode()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                        </div>
+                    </div>
+                    </br> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="DefectCode">{{vm.lang.DEFECT_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.defectCode" />
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="DefectCode">{{vm.lang.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
+                        </div>
+                    </div> 
+                    <div id="findNcValues" >
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.appliesToFracas" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.APPLIES_TO_FRACAS}}</label>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.defectFromCalculations" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                            </div>
+                        </div> 
+                    </div> 
+                    <div id="findSnValues" >
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.failureTrainTransaction" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.forceNcCreation" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.FORCE_NC_CREATION}}</label>
+                            </div>
+                        </div>  
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.excessiveRework" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.excessiveDelidding" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.findForm.partForDefects" ng-true-value="'T'" ng-false-value="'F'" />
+                                <label for="DefectCode">{{vm.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label for="DefectCode">{{vm.lang.DEFECT_TYPE}}</label>
+                                <div style="margin-left: 40px;">
+                                    <div class="row">
+                                        <label for="DefectCode">{{vm.lang.COMPONENT}}</label>
+                                        <input type="checkbox" ng-model="vm.findForm.component" ng-true-value="'T'" ng-false-value="'F'" />
+                                    </div> 
+                                    <div class="row">
+                                        <label for="DefectCode">{{vm.lang.ASSEMBLY}}</label>
+                                        <input type="checkbox" ng-model="vm.findForm.assembly" ng-true-value="'T'" ng-false-value="'F'" />
+                                    </div> 
+                                    <div class="row">
+                                        <label for="DefectCode">{{vm.lang.OPERATOR}}</label>
+                                        <input type="checkbox" ng-model="vm.findForm.operator" ng-true-value="'T'" ng-false-value="'F'" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>        
+                </div>
+                <div id="findDefectCodeQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-8 col-sm-4">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.defectCodeGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.defectCodeGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.defectCodeListGridContainer" gridconfig="vm.defectCodeListGridConfig" results="vm.defectCodeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
