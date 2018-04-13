@@ -122,6 +122,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data;
+        this.dataObject.isTraceBySerialNumber = data.traceBySerialNumber == "T";
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
         if (data.componentDetails === null) {
@@ -135,6 +136,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.initSerialNumbersPopup(data);
         } else {
             this.inspQty = data.gWorkOrders.orderQty;
+            this.hideSerialBtn = true;
+        }
+        this.inspQtyMax = this.inspQty;
+        if(this.dataObject.isTraceBySerialNumber){
+            this.hideSerialBtn = false;
+        }else{
             this.hideSerialBtn = true;
         }
 

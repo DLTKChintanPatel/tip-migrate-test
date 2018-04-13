@@ -5,7 +5,7 @@
                 <h5 class="modal-title text-center">{{vm.formCaption}}</h5>
             </div>
             <div class="modal-body">
-                <table class="table table-sm table-borderless">
+                <table class="table table-borderless">
                     <tr ng-repeat="items in vm.infoDrilldownData">
                         <th scope="row">{{vm.getLangTrans(items.key)}}</th>
                         <td ng-bind="items.value"></td>
