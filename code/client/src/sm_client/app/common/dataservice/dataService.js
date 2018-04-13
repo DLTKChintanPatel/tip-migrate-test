@@ -2475,6 +2475,15 @@ class DataService {
     findAlternatePartList(params) {
         return this.doPut('find/getAlternatePart', params)
     }
+
+    findCauseCodeList(params){
+        return this.doPut('find/getCauseCode', params);
+    }
+
+    findDefectCodeList(params){
+        return this.doPut('find/getDefectCode',params);
+    }
+
 	// Opearation Code Maintenance
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);

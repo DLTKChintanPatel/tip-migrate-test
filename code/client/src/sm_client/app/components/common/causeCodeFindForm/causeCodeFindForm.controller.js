@@ -1,0 +1,141 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var mouduleType = "";
+
+//Possible module Types (NC, NC_Cause, CA, CH, SPR)
+
+class CauseCodeFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'causeCodeFindForm';
+        this.dataService = dataService
+        this.causeCodeListGridContainer = 'causeCodeListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.causeCodeListGridConfig = this.getCauseCodeListGridConfig();
+        this.causeCodeListGridData = [];
+        this.findForm = {};
+        this.findForm.routingReleased = true;
+
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findCauseCode(){
+        angular.element('#causeCodeListTab').trigger('click');
+
+        this.causeCodeListGridData = [];
+        let params ={
+            causeCode: this.findForm.causeCode,
+            causeLongDesc: this.findForm.description,
+            moduleType: mouduleType,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findCauseCodeList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.causeCodeListGridData = data.data.causeCodeList;
+            }
+        });
+    }
+
+    getCauseCodeListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getCauseCodeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.causeCodeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.causeCodeRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.causeCodeRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getCauseCodeListGridColumns(lang){
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'causeCode',
+                caption: lang.CAUSE_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'causeLongDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'chargeV',
+                caption: lang.CHARGE_SUPPLIER_WITH_FAILURE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'resetSkipLot',
+                caption: lang.RESET_RI_SKIP_LOT_VALUES,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSampling',
+                caption: lang.APPLIES_TO_AUTO,
+            },
+           
+        ]
+
+        return this.columns;
+    }
+
+    causeCodeGridClickOK(){
+        parentScope.causeCodeFindFormGridClickOK(this.causeCodeRowData);;
+    }
+
+    causeCodeGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.findForm.routingReleased = true;
+        this.causeCodeRowData = {}
+    }
+}
+
+export function openCauseCodeFindForm(pageScope, type){
+    angular.element('#causeCodeQueryTab').trigger('click');
+    parentScope = pageScope;
+    moduleType = type;
+}
+
+export default CauseCodeFindFormController;
