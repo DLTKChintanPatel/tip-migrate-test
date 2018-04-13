@@ -809,10 +809,14 @@ public class SupplierMasterService {
 
     public VendorReportSetupResponseDTO getReportSetupRecord(VendorReportSetupRequestDTO req) {
         GVendorReportSetup vendorReportSetup = null;
+        VendorReportSetupResponseDTO vendorReportSetupDTO = null;
         boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
         vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getrStatus(), manageBySiteCode);
-        VendorReportSetupResponseDTO vendorReportSetupDTO = new VendorReportSetupResponseDTO(vendorReportSetup);
-
+        if ( vendorReportSetup != null ) {
+            vendorReportSetupDTO = new VendorReportSetupResponseDTO(vendorReportSetup);
+        } else {
+            vendorReportSetupDTO = new VendorReportSetupResponseDTO();
+        }
         return vendorReportSetupDTO;
 
     }
