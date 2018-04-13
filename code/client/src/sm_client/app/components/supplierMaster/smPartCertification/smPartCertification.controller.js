@@ -175,6 +175,7 @@ class SmListController extends SupplierMasterController {
             var keys = this.gridInstance.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
+                this.updateViews();       
                 this.selectedRowIndex = 0;
             }
         }
@@ -441,9 +442,11 @@ class SmListController extends SupplierMasterController {
 
     updateViews() {
         let row = this.getSelectedRow();
-        this.updateMemoText(row);
-        this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
-        // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row); 
+        if(row){
+            this.updateMemoText(row);
+            this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
+            // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row); 
+        }
     }
     
     updateMemoText(rowData) {
@@ -757,7 +760,7 @@ class SmListController extends SupplierMasterController {
     }
 
     clickCancel(){
-        // Don't know what this is canceling.
+        this.$state.go(this.stateName, {}, {reload: this.stateName});
     }
 }
 
