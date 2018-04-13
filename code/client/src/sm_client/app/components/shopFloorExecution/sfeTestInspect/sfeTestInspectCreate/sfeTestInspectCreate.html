@@ -85,7 +85,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].OPERATOR}}</label>
-                                <input type="text" class="form-control input-sm" ng-model="vm.userData.loginId">
+                                <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-model="vm.dataObject.loginId">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].OPERATION_CODE}}</label>
@@ -99,7 +99,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].PASSWORD}}</label>
-                                <input type="text" class="form-control input-sm">
+                                <input type="text" class="form-control input-sm" ng-readonly="vm.readOnlyPasswordField" ng-model="vm.dataObject.password" ng-blur="vm.validateLoginPwd()">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STEP_ORDER}}</label>
@@ -197,7 +197,7 @@
                     <div class="col-sm-12">
                         <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
                         <div class="col-sm-6">
-                            <input class="form-control" ng-class="{'required-field': str.enableStatus === 'R'}" maxlength=40 size="39" ng-model="str.value"
+                            <input class="form-control" ng-class="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" ng-model="str.value"
                                 ng-readonly="vm.recordIsViewOnly">
                         </div>
                     </div>
@@ -369,16 +369,16 @@
                             </div>
                             <div class="col-sm-4">
                                 <button type="button" class="btn btn-default btn-sm" ng-click="vm.clickDefectPlus()">
-                                    <span class='glyphicon glyphicon-plus'></span>
+                                    <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                                 <button class="btn btn-default btn-sm" ng-click="vm.clickDefectMinus()">
-                                    <span class='glyphicon glyphicon-minus'></span>
+                                    <span class="glyphicon glyphicon-minus"></span>
                                 </button>
                             </div>
                         </div>
                     </div>
                     <div class="">
-                        <div class='col-sm-12'>
+                        <div class="col-sm-12">
                             <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
                         </div>
                     </div>
@@ -423,6 +423,7 @@
             </div>
         </div>
     </div>
+    <!-- warring message model -->
     <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
