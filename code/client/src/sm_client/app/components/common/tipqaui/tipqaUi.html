@@ -159,16 +159,16 @@
 <div ng-if="vm.element.elementType == 'dropdownOper'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label>
-			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
+			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'dropdownMulti'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label>
-			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
+			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
