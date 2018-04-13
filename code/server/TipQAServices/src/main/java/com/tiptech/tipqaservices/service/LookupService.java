@@ -470,9 +470,8 @@ public class LookupService {
             String str = "G_REPAIR_ORDERS.QTY_IN_WIP = '" + req.getQtyInWip() + "'";
             criteria.add( str );
         }
-        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria, joins );
-                
-        
+        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria);
+
         response.setRepairOrderList(repairOrderList);
 
         return response;
@@ -521,5 +520,3 @@ public class LookupService {
     }
       
 }
-
-
