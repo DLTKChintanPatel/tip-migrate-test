@@ -1333,8 +1333,8 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
-    donotUpdateSrCat() {
-        angular.element('#lstTab').trigger('click');
+    donotUpdateSrCat(event) {
+        //angular.element('#lstTab').trigger('click');
         this.setUpdatingFlagsToFalse()
         if (this.goingToState){
             angular.element('#SrCatUpdateWarningMess').modal('hide');
@@ -1343,6 +1343,7 @@ class SupplierCategoryController extends ComponentController {
         else{
             this.srCategorySpecificData = this.domain.srCategorySpecificData
             this.updateCategoryInfo()
+            openTab(event, 'list');
         }
     }
 
