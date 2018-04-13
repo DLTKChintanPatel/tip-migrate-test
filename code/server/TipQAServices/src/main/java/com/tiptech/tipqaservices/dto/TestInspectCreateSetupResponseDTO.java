@@ -16,6 +16,7 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     private OperationCustomPopup operationCustomPopup;
     private GWorkOrders gWorkOrders;
     private String itemMasterPartRev;
+    private String traceBySerialNumber;
     private List<GDefectCodes> defectCodeList;
     private List<StandardRemarkDTO> standardRemarksList;
     private List<SpecInstructionsDTO> specialInstructions;
@@ -153,6 +154,13 @@ public class TestInspectCreateSetupResponseDTO extends BaseDTO {
     public void setSnSpecialInstructionHtmlText(String snSpecialInstructionHtmlText) {
         this.snSpecialInstructionHtmlText = snSpecialInstructionHtmlText;
     }
-    
-    
+
+    public String getTraceBySerialNumber() {
+        return traceBySerialNumber;
+    }
+
+    public void setTraceBySerialNumber(String traceBySerialNumber) {
+        this.traceBySerialNumber = traceBySerialNumber;
+    }
+
 }

@@ -310,6 +310,71 @@ public class ItemDAO extends BaseDAO {
         List<GAltItem> gAtlItem = cr.list();
         return gAtlItem;
     }
+    
+    public List<GAltItem> getAltItemList(List<String> businessUnits, String partNumber, String preferredPart, String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAltItem.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(partNumber)){
+           if(partNumber.contains("%") || partNumber.contains("_")){
+               cr.add(Restrictions.like("partNumber", partNumber));
+           }else{
+               cr.add(Restrictions.eq("partNumber", partNumber));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(preferredPart)){
+           if(preferredPart.contains("%") || preferredPart.contains("_")){
+               cr.add(Restrictions.like("preferredPart", preferredPart));
+           }else{
+               cr.add(Restrictions.eq("preferredPart", preferredPart));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(supplier)){
+           if(supplier.contains("%") || supplier.contains("_")){
+               cr.add(Restrictions.like("supplier", supplier));
+           }else{
+               cr.add(Restrictions.eq("supplier", supplier));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(supplierPartNumber)){
+           if(supplierPartNumber.contains("%") || supplierPartNumber.contains("_")){
+               cr.add(Restrictions.like("supplierPartNumber", supplierPartNumber));
+           }else{
+               cr.add(Restrictions.eq("supplierPartNumber", supplierPartNumber));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(supplierPartRev)){
+           if(supplierPartRev.contains("%") || supplierPartRev.contains("_")){
+               cr.add(Restrictions.like("supplierPartRev", supplierPartRev));
+           }else{
+               cr.add(Restrictions.eq("supplierPartRev", supplierPartRev));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(manufacturer)){
+           if(manufacturer.contains("%") || manufacturer.contains("_")){
+               cr.add(Restrictions.like("manufacturer", manufacturer));
+           }else{
+               cr.add(Restrictions.eq("manufacturer", manufacturer));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(mfgPartNumber)){
+           if(mfgPartNumber.contains("%") || mfgPartNumber.contains("_")){
+               cr.add(Restrictions.like("mfgPartNumber", mfgPartNumber));
+           }else{
+               cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(mfgPartRev)){
+           if(mfgPartRev.contains("%") || mfgPartRev.contains("_")){
+               cr.add(Restrictions.like("mfgPartRev", mfgPartRev));
+           }else{
+               cr.add(Restrictions.eq("mfgPartRev", mfgPartRev));
+           }
+        }
+        List<GAltItem> gAtlItem = cr.list();
+        return gAtlItem;
+    }
 
     public BigDecimal getSnUpperLevelSumUlQuantity(String workOrder, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
