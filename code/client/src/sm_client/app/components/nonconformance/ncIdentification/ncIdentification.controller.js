@@ -37,6 +37,7 @@ class NcIdentificationController extends NonconformanceController {
         this.defaultContacts = [];
         this.scope = $scope;
         this.setIsStatusViewOnly(false);
+        this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
@@ -401,7 +402,7 @@ class NcIdentificationController extends NonconformanceController {
 
     setIsStatusViewOnly(disabled) {
         this.isStatusViewOnly = disabled;
-        this.domain.setProcessEnabled(!disabled);
+        // this.domain.setProcessEnabled(!disabled);
     }
 
     getIsStatusViewOnly() {
