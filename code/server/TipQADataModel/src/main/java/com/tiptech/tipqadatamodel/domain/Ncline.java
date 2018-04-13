@@ -55,6 +55,7 @@ public class Ncline  implements java.io.Serializable {
      private String modLinkFrom;
      private Long modLinkSn;
      private String ncDesc;
+     private String ncInvestigation;
      private List<NcSerialCreateDTO> ncSerialCreateFromNcline;
 
     public Ncline() {
@@ -367,6 +368,14 @@ public class Ncline  implements java.io.Serializable {
 
     public void setNcDesc(String ncDesc) {
         this.ncDesc = ncDesc;
+    }
+
+    public String getNcInvestigation() {
+        return ncInvestigation;
+    }
+
+    public void setNcInvestigation(String ncInvestigation) {
+        this.ncInvestigation = ncInvestigation;
     }
 
     public List<NcSerialCreateDTO> getNcSerialCreateFromNcline() {

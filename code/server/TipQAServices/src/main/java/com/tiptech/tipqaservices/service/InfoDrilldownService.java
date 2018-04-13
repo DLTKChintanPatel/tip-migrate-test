@@ -66,7 +66,9 @@ public class InfoDrilldownService {
             req.setLoginId(request.getDrilldownValue());
             Object[] temp = findpersonOrApprGrpDAO.getDrilldownByLogin(req);
             
-            if (temp != null) {
+            if (temp == null) {
+                response.put("RECORD_NOT_FOUND", "");
+            } else {
                 response.put("LOGIN_ID", (String) temp[0]);
                 response.put("LOGIN_NAME", (String) temp[1] + " " + (String) temp[2]);
                 response.put("EMAIL", (String) temp[3]);
@@ -82,12 +84,14 @@ public class InfoDrilldownService {
         } else {
             req.setApprGrp(request.getDrilldownValue());
             GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, req.getApprGrp());
-            List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
             
-            if ( gApprGroups != null ) {
+            if ( gApprGroups == null ) {
+                response.put("RECORD_NOT_FOUND", "");
+            } else {
                 response.put("APPROVAL_GROUP", gApprGroups.getApprovalGroup());
                 response.put("DESCRIPTION", gApprGroups.getGroupName());
                 response.put(String.valueOf(response.size()), ""); // key needs to be unique, will not be translated on client side so shows up as blank
+                List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
                 
                 for (APPROVAL_GROUP_LOGIN_REL module : APPROVAL_GROUP_LOGIN_REL.values()) {
                     response.put(module.getValue() + "_EMAIL", "");
@@ -98,8 +102,7 @@ public class InfoDrilldownService {
                         }   
                     }   
                     
-                }
-                
+                }                
             }
         }
         
