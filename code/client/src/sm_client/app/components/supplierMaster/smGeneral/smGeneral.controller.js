@@ -163,6 +163,7 @@ class SmGeneralController extends SupplierMasterController {
     }
     
     initAttachmentBars() {
+        $log.info("initAttachmentBars");
         this.commentsAttachSettings = {
             isViewOnly: false,
             moduleType: "SR",
@@ -397,6 +398,7 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     loadSMGeneralData() {   
+        $log.info("loadSMGeneralData");
         this.bindDataToScreen();         
     }
 
@@ -627,7 +629,7 @@ class SmGeneralController extends SupplierMasterController {
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
-            $log.info("loadUILayout received: " + result);
+            $log.info("loadUILayout received: ", result);
             if(result && angular.isString(result.layoutObject)){
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
@@ -717,7 +719,7 @@ class SmGeneralController extends SupplierMasterController {
         });
     }
 
-getSRCategory(id) {
+    getSRCategory(id) {
         var i;
         for (i in this.smLineItem.src) {
             if (this.smLineItem.src[i].id == id) {
@@ -726,7 +728,7 @@ getSRCategory(id) {
         }
     }
 
-getSRCategoryList(){
+    getSRCategoryList(){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
@@ -735,7 +737,7 @@ getSRCategoryList(){
         return this.dataService.getSupplierList(request).then(result => result.data);
     }
 
-getSupplierTypeList(){
+    getSupplierTypeList(){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             loginId : this.userData.loginId,
@@ -746,7 +748,7 @@ getSupplierTypeList(){
         //return this.dataService.getSupplierType(request).then(result => result.data);
     }
 
-getSupplierSubtiers(){
+    getSupplierSubtiers(){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             siteCode : this.smRecord.siteCode,
@@ -789,6 +791,7 @@ getSupplierSubtiers(){
     }
 
     loadMemoText(){
+        $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto = {
             moduleType: "SR",
             rStatus: "A",
@@ -907,6 +910,7 @@ getSupplierSubtiers(){
     }
 
     assignDataTosmRecord(data){
+        $log.info("assignDataTosmRecord");
         this.smRecord.supplier = data.data.vnumber;
         this.smRecord.supplierName = data.data.vname;
         this.smRecord.mrp_Status = data.data.mrp_Status;
@@ -943,8 +947,10 @@ getSupplierSubtiers(){
     clickAdd() {
         $log.info('clickAdd');
         this.clearFields();
+        this.loadUILayout();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
+        $log.info('clickAdd: ', this.commentsAttachSettings);
     }
     
     emptySiteInfo(){
@@ -995,7 +1001,6 @@ getSupplierSubtiers(){
     clearFields(){
         this.emptySiteInfo();
         this.setDefaultValues();
-        this.updateViews();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
         this.smRecord.isCommentsRevised = "F";            
