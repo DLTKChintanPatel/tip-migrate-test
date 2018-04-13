@@ -8,8 +8,10 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
@@ -35,6 +37,8 @@ import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
@@ -464,6 +468,38 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormAltItemResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getCauseCode", method = RequestMethod.PUT)
+    public FindFormCauseCodeResponseDTO getCauseCode(@RequestBody FindFormCauseCodeRequestDTO req) {
+        FindFormCauseCodeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getCauseCodeList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormCauseCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getDefectCode", method = RequestMethod.PUT)
+    public FindFormDefectCodeResponseDTO getDefectCode(@RequestBody FindFormDefectCodeRequestDTO req) {
+        FindFormDefectCodeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getDefectCodeList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormDefectCodeResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

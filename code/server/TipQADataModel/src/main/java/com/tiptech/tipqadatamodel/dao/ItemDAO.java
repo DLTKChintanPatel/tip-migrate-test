@@ -315,6 +315,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAltItem.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
         if(!StringHelper.isNullorEmpty(partNumber)){
            if(partNumber.contains("%") || partNumber.contains("_")){
                cr.add(Restrictions.like("partNumber", partNumber));

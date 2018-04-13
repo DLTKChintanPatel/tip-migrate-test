@@ -1733,6 +1733,22 @@ SUPPLIER_PART_REVISION = Supplier Part Revision
 MANUFACTURER_PART_NUMBER = Manufacturer Part Number
 MANUFACTURER_PART_REVISION = Manufacturer Part Revision
 SN = SN
+FIND_CAUSE_CODE = Find Cause Code
+CHARGE_SUPPLIER_WITH_FAILURE = Charge Supplier With Failure
+RESET_RI_SKIP_LOT_VALUES = Reset RI Skip Lot Values
+APPLIES_TO_AUTO = Applies To Auto, Mil-Std-1916 and Z1.4 Sampling
+ASSEMBLY = Assembly
+DEFECT_TYPE = Defect Type
+FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS = Force entry of Component Parts for Component Type Defects used in SN Test/Inspection
+DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Rework" Control
+DEFECT_TOWARDS_EXCESSIVE_REWORK = Use of this defect counts towards "Excessive Delidding" Control
+FORCE_NC_CREATION = Force NC Creation
+FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION = Force Creation of Failure Chain Transaction
+EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS = Exclude this Defect from DPM Calculations
+FIND_DEFECT_CODE = Find Defect Codes
+APPLIES_TO_SPR = Applies To SPR
+APPLIES_TO_CH = Applies To CH
+
 
 #Dashboard
 DASHBOARD = Dashboard
