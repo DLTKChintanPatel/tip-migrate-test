@@ -1773,6 +1773,13 @@ DESTROYED_IN_TEST = Destroyed In Test
 ACCEPT = Accept
 PREVENT_CLOSURE = Prevent Closure
 TEMPORARY = Temporary
+MODEL_NUMBER = Model Number
+FIND_END_USE_PART_MODEL_NUMBER = Find End Use Part / Model Number
+FIND_SKILL_LEVEL = Find Skill Level
+OPTIONAL = Optional
+MANDATORY = Mandatory
+TRAINING_TYPE = Training Type
+SKILL_CLASSIFICATION = Skill Classification
 
 #Dashboard
 DASHBOARD = Dashboard
