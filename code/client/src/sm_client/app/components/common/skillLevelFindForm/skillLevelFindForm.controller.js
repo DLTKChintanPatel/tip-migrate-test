@@ -5,6 +5,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var moduleType = "";
 
+//possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
+
 class SkillLevelFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'skillLevelFindForm';
