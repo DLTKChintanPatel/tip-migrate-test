@@ -70,6 +70,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String isSmUpdating;
      private String isReportsUpdating;
      private String isOnlySite;
+     private String srCategory;
      
     public SiteDetailsCreateOrUpdateRequestDTO() {
     }
@@ -548,6 +549,14 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
 
     public void setIsOnlySite(String isOnlySite) {
         this.isOnlySite = isOnlySite;
+    }
+
+    public String getSrCategory() {
+        return srCategory;
+    }
+
+    public void setSrCategory(String srCategory) {
+        this.srCategory = srCategory;
     }
     
     public boolean validate() throws Exception {

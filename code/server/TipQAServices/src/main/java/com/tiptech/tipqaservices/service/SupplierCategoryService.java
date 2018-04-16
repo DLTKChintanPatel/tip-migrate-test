@@ -342,6 +342,37 @@ public class SupplierCategoryService {
         return isSuccess;
     }
     
+    public void addQicInSupplierMaster(String supplier, String siteCode, String srCategory, String businessUnit){
+        
+        List<SrQicWeights> newSrQicWeights = srSetupDao.getQicWeights(srCategory, businessUnit);
+        Map<String, Long> newWeights = new HashMap<>();
+        for (SrQicWeights scale : newSrQicWeights) {
+            newWeights.put(scale.getQicCode(), scale.getQicWeight());
+        }
+        for(String qicCode : newWeights.keySet()){
+            //Add new QIC in supplier master record
+            GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(businessUnit);
+            if(buObj.getActivateSupplierBySiteCode().equals("T")){
+                if(!siteCode.equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
+                    qicRanksDao.addQicOnCategoryUpdate(supplier, srCategory, qicCode, businessUnit, newWeights.get(qicCode), siteCode);
+                }
+            }
+            else {
+                String defaultSiteCode = buObj.getDefaultSiteCode();
+                qicRanksDao.addQicOnCategoryUpdate(supplier, srCategory, qicCode, businessUnit, newWeights.get(qicCode), defaultSiteCode);
+            }
+        }
+    }
+    
+    /**Unused since we don't have ability to delete site code from SQM. This will be needed when we have ability to delete site**/
+    public void removeQicFromSupplierMaster(String supplier, String siteCode, String srCategory, String businessUnit, Map<String, Long> ranksToDelete){
+        for(String qicCode : ranksToDelete.keySet()){
+            //Delete QIC in supplier master record
+            GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(businessUnit);
+            qicRanksDao.deleteQicOnSupplierUpdate(supplier, siteCode, srCategory, qicCode, businessUnit, buObj.getActivateSupplierBySiteCode().equals("T"));
+        }
+    }
+    
     private boolean validateNewSupplierCategory(SrCategoryUpdateRequestDTO request, SrCategoryUpdateResponseDTO response){
         boolean isSrCategoryValid;
         if(request.getSrCategory() == null || request.getBusinessUnit() == null){

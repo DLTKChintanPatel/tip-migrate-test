@@ -247,6 +247,9 @@ public class SupplierMasterService {
 
     @Autowired
     UserInfo userInfo;
+    
+    @Autowired
+    SupplierCategoryService supplierCategoryService;
 
     @Autowired
     private UtilService utilService;
@@ -403,6 +406,7 @@ public class SupplierMasterService {
         siteCreateReq.setVNumber(request.getVNumber());
         siteCreateReq.setSiteCode(request.getDefaultSiteCode());
         siteCreateReq.setBusinessUnit(request.getBusinessUnit());
+        siteCreateReq.setSrCategory(request.getSrCategory());
         siteCreateReq.setIsSmCreating("T");
         siteCreateReq.setUseForReports("F");
         siteCreateReq.setRStatus("A");
@@ -622,6 +626,10 @@ public class SupplierMasterService {
                 isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
                 if (isSuccess) {
                     response.setSmRecord(smRecord);
+                    //Create supplier master data for Qalitative Tab
+                    if("T".equals(request.getIsSmCreating())){
+                        supplierCategoryService.addQicInSupplierMaster(smRecord.getVNumber(), smRecord.getSiteCode(), request.getSrCategory(), smRecord.getBusinessUnit());
+                    }
                 }
             } else {
                 response.setSmRecord(originalSmRecord);

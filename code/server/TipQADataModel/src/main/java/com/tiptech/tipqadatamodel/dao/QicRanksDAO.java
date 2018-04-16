@@ -67,6 +67,29 @@ public class QicRanksDAO extends BaseDAO{
         return true;
     }
     
+    public Boolean deleteQicOnSupplierUpdate(String supplier, String siteCode, String srCategory, String qicCode, String businessUnit, boolean manageSupplierBySiteCode){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("delete from SR_QIC_RANKS \n");
+        sql.append(" where BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" and SR_CATEGORY = :srCategory \n");
+        sql.append(" and SUPPLIER_NUMBER = :supplier \n");
+        sql.append(" and QIC_CODE = :qicCode \n");
+        if(manageSupplierBySiteCode){
+            sql.append(" and SITE_CODE = :siteCode \n");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        if(manageSupplierBySiteCode){
+            query.setParameter("siteCode", siteCode);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("srCategory", srCategory);
+        query.setParameter("qicCode", qicCode);
+        query.executeUpdate();
+        return true;
+    }
+    
     public Boolean changeQicOnCategoryUpdate(String srCategory, String qicCode, String businessUnit, long qicWeight){
         String sql = "update SR_QIC_RANKS\n" +
                     " set \n" +
