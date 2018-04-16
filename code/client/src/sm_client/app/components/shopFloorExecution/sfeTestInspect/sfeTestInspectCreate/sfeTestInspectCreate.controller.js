@@ -138,12 +138,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.inspQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
-        this.inspQtyMax = this.inspQty;
-        if(this.dataObject.isTraceBySerialNumber){
-            this.hideSerialBtn = false;
-        }else{
-            this.hideSerialBtn = true;
-        }
 
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
@@ -179,6 +173,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
             if (this.dataObject.ncsn > 0) {
                 this.doTestInspectComplete();
+            }
+        }
+        this.inspQtyMax = this.inspQty;
+        this.dataObject.loginId = this.userData.loginId;
+        this.readOnlyPasswordField = true;
+        if(this.dataObject.isTraceBySerialNumber){
+            this.hideSerialBtn = false;
+        }else{
+            this.hideSerialBtn = true;
+            if(data.snSetup.showWoInfoOnInspection === 'T'){
+                this.hideWorkOrderPartRev = true;
             }
         }
     }
@@ -1363,6 +1368,50 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     // END Record Tool functions
     //************************************************************************************
+
+    loginIdFieldChange(){
+        if(this.dataObject.loginId == ""){
+            this.dataObject.password = "";
+        }
+        if(this.dataObject.loginId != this.userData.loginId){
+            this.readOnlyPasswordField = false;
+        }else{
+            this.readOnlyPasswordField = true;
+        }
+    }
+
+    validateLoginPwd() {
+        if (this.dataObject.loginId && this.dataObject.password) {
+            let params = {
+                loginId: this.dataObject.loginId,
+                password: this.dataObject.password
+            }
+            this.dataService.supervisorAuthenticate(params).then(data => {
+                if (data.data.message == "INVALID_LOGIN_PASS") {
+                    this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
+                    angular.element('#warningMess').modal('show');
+                }
+                else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    this.warningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    angular.element('#warningMess').modal('show');
+                }
+                else if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else {
+                    this.readOnlyPasswordField = true;
+                }
+            })
+        }
+        else {
+            if(!this.readOnlyPasswordField){
+                this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
+                angular.element('#warningMess').modal('show');
+            }
+        }
+
+    }
 }
 
 export default SfeTestInspectCreateController;
