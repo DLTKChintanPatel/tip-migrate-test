@@ -2492,6 +2492,14 @@ class DataService {
         return this.doPut('find/getDispositionCode',params)
     }
 
+    findModelNumberList(params){
+        return this.doPut('find/getModelNumber',params)
+    }
+
+    findSkillLevelList(params){
+        return this.doPut('find/getSkillLevel',params)
+    }
+
 	// Opearation Code Maintenance
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
