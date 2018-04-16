@@ -578,6 +578,9 @@ public class AuditDAO extends BaseDAO{
           query.setParameterList("supplier", suppliers);
         }
         query.setParameter("businessUnitList", businessUnitList);
+        if(auditTypes.isEmpty()){
+            auditTypes.add("");
+        }
         query.setParameterList("auditTypes", auditTypes);
         
         if(!StringHelper.isNullorEmpty(rStatus)){
@@ -682,8 +685,14 @@ public class AuditDAO extends BaseDAO{
             Session session = sessionFactory.getCurrentSession();
             System.out.println(sql.toString());
             SQLQuery query = session.createSQLQuery(sql.toString());
+            if(suppliers.isEmpty()){
+                suppliers.add("");
+            }
             query.setParameterList("supplier", suppliers);
             query.setParameter("businessUnit", businessUnit);
+            if(auditTypes.isEmpty()){
+                auditTypes.add("");
+            }
             query.setParameterList("auditTypes", auditTypes);
             List<Object[]> queryResponse = query.list();
             for (Object item[] : queryResponse) {

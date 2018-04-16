@@ -277,6 +277,9 @@ public class NonconformanceListDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty()) {
                 query.setParameterList("supplier", suppliers);
             }
+            if(ncTypes.isEmpty()) {
+                ncTypes.add("");
+            }
             query.setParameterList("ncTypes", ncTypes);
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("businessUnitList", businessUnitList);

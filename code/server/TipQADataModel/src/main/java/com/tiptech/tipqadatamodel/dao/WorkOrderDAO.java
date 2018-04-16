@@ -575,6 +575,9 @@ public class WorkOrderDAO extends BaseDAO {
      
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
+        if(workOrderList.isEmpty()) {
+            workOrderList.add("");
+        }
         query.setParameterList("WORK_ORDER_LIST", workOrderList);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List<String> workOrders = query.list();
