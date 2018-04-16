@@ -779,7 +779,7 @@ class SupplierCategoryController extends ComponentController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'qicCode') {
                     col.lookup = {
-                        dataSource: scope.qualitativeQicCode,
+                        dataSource: self.qualitativeQicCode,
                         valueExpr: 'qicCode',
                         displayExpr: 'qicCode'
                     }
@@ -830,6 +830,8 @@ class SupplierCategoryController extends ComponentController {
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isQicWeightsUpdating = true;
+            this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
         }
 
         return qualitativeGridConfig;
@@ -893,7 +895,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     saveSrCategory() {
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated ? true : this.isCategoryUpdating;
+        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated ? true : this.isCategoryUpdating || this.commentOriginal != this.comment ? true : false;
         this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
         let params = {
             businessUnit: this.userData.businessUnit,

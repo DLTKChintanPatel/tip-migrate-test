@@ -495,6 +495,7 @@ class SmAddressController extends SupplierMasterController {
         if(this.validateRequiredField()){
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
+            smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
             if(this.useForReports != this.originalReportsValue){
                 smRecordParams.isReportsUpdating = "T";
             }else{
