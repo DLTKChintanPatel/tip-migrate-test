@@ -1,0 +1,177 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var moduleType = "";
+
+class SkillLevelFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'skillLevelFindForm';
+        this.dataService = dataService
+        this.skillLevelListGridContainer = 'skillLevelListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.skillLevelListGridConfig = this.getSkillLevelListGridConfig();
+        this.skillLevelListGridData = [];
+        this.findForm = {};
+        this.findForm.routingReleased = true;
+
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findSkillLevel(){
+        angular.element('#skillLevelListTab').trigger('click');
+
+        this.skillLevelListGridData = [];
+        let params ={
+            skillLevel: this.findForm.skillLevel,
+            skillDesc: this.findForm.skillDesc,
+            trainingTypeCode: this.findForm.trainingTypeCode,
+            trainingType: this.findForm.trainingType,
+            skillClass: this.findForm.skillClass,
+            moduleType: moduleType,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findSkillLevelList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.skillLevelListGridData = data.data.skillLevelList;
+            }
+        });
+    }
+
+    getSkillLevelListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getSkillLevelListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.skillLevelListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.skillLevelRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.skillLevelRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getSkillLevelListGridColumns(lang){
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.SKILL_LEVEL,
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: lang.APPLIES_TO_AM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: lang.APPLIES_TO_CA,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToGt',
+                caption: lang.APPLIES_TO_GT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: lang.APPLIES_TO_NC,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption: lang.APPLIES_TO_RI,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSn',
+                caption: lang.APPLIES_TO_SN,
+            },
+            {
+                alignment: 'center',
+                dataField: 'trainingTypeCode',
+                caption: lang.TRAINING_TYPE_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'trainingType',
+                caption: lang.TRAINING_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillClass',
+                caption: lang.SKILL_CLASSIFICATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+           
+        ]
+
+        return this.columns;
+    }
+
+    skillLevelGridClickOK(){
+        parentScope.skillLevelFindFormGridClickOK(this.skillLevelRowData);;
+    }
+
+    skillLevelGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.findForm.routingReleased = true;
+        this.skillLevelRowData = {}
+    }
+}
+
+export function openSkillLevelFindForm(pageScope, type){
+    angular.element('#skillLevelQueryTab').trigger('click');
+    parentScope = pageScope;
+    moduleType = type;
+}
+
+export default SkillLevelFindFormController;
