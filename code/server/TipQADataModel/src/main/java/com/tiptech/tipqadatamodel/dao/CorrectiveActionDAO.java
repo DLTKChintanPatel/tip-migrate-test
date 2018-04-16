@@ -248,6 +248,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
             }
+            if(caTypes.isEmpty()){
+                caTypes.add("");
+            }
             query.setParameterList("caTypes", caTypes);
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("businessUnitList", businessUnitList);
