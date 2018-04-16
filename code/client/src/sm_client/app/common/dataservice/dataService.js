@@ -2484,6 +2484,14 @@ class DataService {
         return this.doPut('find/getDefectCode',params);
     }
 
+    findDefectLocationList(params){
+        return this.doPut('find/getDefectLocation',params)
+    }
+
+    findDispositionCodeList(params){
+        return this.doPut('find/getDispositionCode',params)
+    }
+
 	// Opearation Code Maintenance
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
