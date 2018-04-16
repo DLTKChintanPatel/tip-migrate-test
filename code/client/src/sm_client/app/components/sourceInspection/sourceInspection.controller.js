@@ -288,6 +288,7 @@ class SourceInspectionController extends ComponentController{
     }
 
     validateInspQty(inspQty) {
+        this.invalidInput = false;
         this.countAvailableQty();
         if (this.availableQty <= 0) {
             this.zeroQty = true;
@@ -304,8 +305,10 @@ class SourceInspectionController extends ComponentController{
 
     countPOQty() {
         let poQty = [];
-        for (let i = 0; i < this.shipmentList.length; i++) {
-            poQty.push(this.shipmentList[i].shipmentQty);
+        if ( this.shipmentList ) {
+            for (let i = 0; i < this.shipmentList.length; i++) {
+                poQty.push(this.shipmentList[i].shipmentQty);
+            }
         }
         let shipmentQty = 0;
         for (let j = 0; j < poQty.length; j++) {
@@ -340,48 +343,72 @@ class SourceInspectionController extends ComponentController{
     }
 
     siCreate() {
-            if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V") {
-                this.manufactureReq = true;
-            } else if (!this.siPoLineLock && (this.poNumber == null || this.poLineNumber == null)) {
-                this.invalidPO = true;
+        if ( this.siValidate() ) {
+            let params = {
+                supplier: this.supplier,
+                siteCode: this.siteCode,
+                poNumber: angular.uppercase(this.poNumber),
+                lineNumber: this.poLineNumber,
+                partNumber: this.siPoPartNumber,
+                dueDate: this.siScheduleDate,
+                partRevision: this.siPoPartRevision,
+                lotQty: this.inspQty,
+                manufacturer: this.siPomfgPartNumber,
+                isSerialized: this.siPartTraceBySerialNumber,
+                whoResp: this.internalContact,
+                releaseNum: this.releaseNum
             }
-            else if (this.siPoLineLock && this.poNumber == null) {
-                this.invalidPO = true;
-            } else if (this.inspQty == null) {
-                this.requiredInspQty = true;
-            } else {
-                let params = {
-                    supplier: this.supplier,
-                    siteCode: this.siteCode,
-                    poNumber: angular.uppercase(this.poNumber),
-                    lineNumber: this.poLineNumber,
-                    partNumber: this.siPoPartNumber,
-                    dueDate: this.siScheduleDate,
-                    partRevision: this.siPoPartRevision,
-                    lotQty: this.inspQty,
-                    manufacturer: this.siPomfgPartNumber,
-                    isSerialized: this.siPartTraceBySerialNumber,
-                    whoResp: this.internalContact,
-                    releaseNum: this.releaseNum
-                }
-                this.siCreated = this.sourceInspectionService.setSICreateData(params)
-                    .then(data => {
-                        $log.info('Received: ', data);
-                        if (data.message) {
-                            this.warningMessage = data.message;
-                            angular.element("#warnMess").modal('show');             
-                        } else {
-                            if (data.isSuccess) {
-                                angular.element("#siCreate").modal('hide');
-                                this.domain.setSIRecord(data);
-                                this.clearModelFields();
-                                this.identificationOnCreate();
-                            }
+            this.siCreated = this.sourceInspectionService.setSICreateData(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        angular.element("#warnMess").modal('show');             
+                    } else {
+                        if (data.isSuccess) {
+                            angular.element("#siCreate").modal('hide');
+                            this.domain.setSIRecord(data);
+                            this.clearModelFields();
+                            this.identificationOnCreate();
                         }
-                        $log.info('SI CREATE RESULTS: ', this.successCreate);
-                    });
-            }
-       
+                    }
+                    $log.info('SI CREATE RESULTS: ', this.successCreate);
+                });
+        }
+    }
+
+    siValidate() {
+        let isValid = true;
+        if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
+            this.manufactureReq = true;
+            isValid = false;
+        } else {
+            this.manufactureReq = false;
+        }
+        this.invalidPO = false;
+        if (this.poNumber == null) {
+            this.invalidPO = true;
+            isValid = false;
+        } 
+        if (!this.siPoLineLock && this.poLineNumber == null) {
+            this.invalidPO = true;
+            isValid = false;
+        }
+        if ( this.releaseNum == null || this.releaseNum === '' ) {
+            this.invalidPO = true;
+            isValid = false;
+        }
+        if (this.inspQty == null || this.inspQty === '') {
+            this.requiredInspQty = true;
+            isValid = false;
+        } else {
+            this.requiredInspQty = false;
+        }
+        this.validateInspQty();
+        if ( this.invalidInput ) {
+            isValid = false;
+        }
+        return(isValid);
     }
 
     clearModelFields() {
