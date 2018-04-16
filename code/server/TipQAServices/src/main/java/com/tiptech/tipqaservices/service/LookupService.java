@@ -486,7 +486,6 @@ public class LookupService {
         }
         List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria);
                 
-        
         response.setRepairOrderList(repairOrderList);
 
         return response;
