@@ -11,11 +11,11 @@
                 <div id="resultFilter">
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail"
-                            ng-value="true" ng-click="vm.resultToggle('Pass')"> Pass
+                            ng-value="true" ng-click="vm.resultToggle('Pass')"> {{vm.vari[0].PASS}}
                     </label>
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail"
-                            ng-value="false" ng-click="vm.resultToggle('Fail')"> Fail
+                            ng-value="false" ng-click="vm.resultToggle('Fail')"> {{vm.vari[0].FAIL}}
                     </label>
                 </div>
             </div>
@@ -141,7 +141,7 @@
                                 ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                         <div>
-                            <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly"></attachmentbar>
+                            <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly || vm.disallowDefectFreeComments"></attachmentbar>
                         </div>
                     </div>
                 </div>

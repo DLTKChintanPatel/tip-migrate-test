@@ -151,7 +151,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             data.snSetup.reqCnfmDfctInfo === "F";
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
-        this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
+        // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
@@ -822,9 +822,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.isMultiple = false;
             this.dataObject.defectQty = null;
             this.disabledNCCreate = true;
+            this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F"
         } else {
             this.dataObject.defectQty = this.inspQty;
-            this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T"; 
+            this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
+            this.disallowDefectFreeComments = false; 
         }
     }
 
