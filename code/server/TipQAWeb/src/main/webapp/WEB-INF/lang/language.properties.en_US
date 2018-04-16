@@ -2088,6 +2088,10 @@ NON_SERIALIZED = Non-Serialized
 WORK_ORDER_PART_REV = Work Order Part Revision
 INSPECTION_PART_REV = Inspection Part Revision
 RESULT_COMMENTS = Result Comments
+GET_SUPP_FROM_REC= Get Supplier from Receiver
+COMPONENT_DETAILS = Component Details
+ENTER_VALID_PART_NUMBER = Please enter a valid Part Number before continuing
+YES_NO_PART_NUMBER = The Part Number entered is not valid. Do you wish to continue?
 
 
 #Operation Code

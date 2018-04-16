@@ -2,6 +2,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
@@ -13,9 +14,11 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
@@ -26,6 +29,7 @@ import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -66,7 +70,10 @@ public class TraceableConfigurationController {
     
     @Autowired
     private RecordLockingService recordLockingService;
-      
+    
+    @Autowired
+    private UserInfo userInfo;
+    
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         TraceableConfigurationListResponseDTO response = null;
@@ -342,6 +349,22 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DeviceApprovalResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/validatePartNumber", method = RequestMethod.PUT)
+    public @ResponseBody
+    PartNumberValidationResponseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req) {
+        PartNumberValidationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = validationService.validatePartNumber(req.getPartNumber(),userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PartNumberValidationResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
