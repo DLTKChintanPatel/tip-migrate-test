@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -71,6 +73,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
@@ -102,6 +105,7 @@ import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -192,6 +196,9 @@ public class LookupService {
     
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private WarehouseDAO warehouseDAO;
     
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
@@ -576,6 +583,14 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getSkillLevelList(businessUnits, req.getModuleType(), req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass());
         response.setSkillLevelList(skillLevelList);
+        return response;
+    }
+    
+    public FindFormWarehouseResponseDTO getWarehouseList(FindFormWarehouseRequestDTO req){
+        FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GWarehouse> warehouseList = warehouseDAO.getWarehouseList(businessUnits, req.getWarehouse(), req.getLocation(), req.getCountry(), req.getReqBaanAutomation(), req.getAutoCompleteReceiver());
+        response.setWarehouseList(warehouseList);
         return response;
     }
       

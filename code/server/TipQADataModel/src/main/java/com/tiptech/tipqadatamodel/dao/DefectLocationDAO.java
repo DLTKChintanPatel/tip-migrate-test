@@ -70,7 +70,8 @@ public class DefectLocationDAO {
         Criteria cr = session.createCriteria(GDefectLocation.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-        switch (moduleType){
+        if(!StringHelper.isNullorEmpty(moduleType)){
+            switch (moduleType){
             case "CA":
                 cr.add(Restrictions.eq("appliesToCa", "T"));
                 break;
@@ -88,7 +89,9 @@ public class DefectLocationDAO {
                 break;
             default:
                 break;
+            }
         }
+        
         if(!StringHelper.isNullorEmpty(defectLocation)){
            if(defectLocation.contains("%") || defectLocation.contains("_")){
                cr.add(Restrictions.like("defectLocation", defectLocation));

@@ -227,24 +227,26 @@ public class DefectCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         
-        switch (req.getModuleType()){
-            case "NC":
-                cr.add(Restrictions.eq("appliesToNc", "T"));
-                break;
-            case "SPR":
-                cr.add(Restrictions.eq("appliesToSpr", "T"));
-                break;
-            case "IP":
-                cr.add(Restrictions.eq("appliesToIp", "T"));
-                break;
-            case "CH":
-                cr.add(Restrictions.eq("appliesToCh", "T"));
-                break;
-            case "SN":
-                cr.add(Restrictions.eq("appliesToSn", "T"));
-                break;
-            default:
-                break;
+        if(!StringHelper.isNullorEmpty(req.getDefectCode())){
+            switch (req.getModuleType()){
+                case "NC":
+                    cr.add(Restrictions.eq("appliesToNc", "T"));
+                    break;
+                case "SPR":
+                    cr.add(Restrictions.eq("appliesToSpr", "T"));
+                    break;
+                case "IP":
+                    cr.add(Restrictions.eq("appliesToIp", "T"));
+                    break;
+                case "CH":
+                    cr.add(Restrictions.eq("appliesToCh", "T"));
+                    break;
+                case "SN":
+                    cr.add(Restrictions.eq("appliesToSn", "T"));
+                    break;
+                default:
+                    break;
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getDefectCode())){
