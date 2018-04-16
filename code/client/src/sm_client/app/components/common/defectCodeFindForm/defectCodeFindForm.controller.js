@@ -41,17 +41,88 @@ class DefectCodeFindFormController{
             moduleType: moduleType,
             defectCode: this.findForm.defectCode,
             defLongDesc: this.findForm.description,
-            appliesToFracas: this.findForm.appliesToFracas,
-            excludeFromDpm: this.findForm.defectFromCalculations,
-            forceFailChain: this.findForm.failureTrainTransaction,
-            forceNcCreation: this.findForm.forceNcCreation,
-            useForExcessiveRework: this.findForm.excessiveRework,
-            useForExcessiveDelidding: this.findForm.excessiveDelidding,
-            forceCompDetails: this.findForm.partForDefects,
-            componentDefect: this.findForm.COMPONENT,
-            assembly: this.findForm.ASSEMBLY,
-            operErrorDefect: this.findForm.OPERATOR,
+            // appliesToFracas: this.findForm.appliesToFracas,
+            // excludeFromDpm: this.findForm.defectFromCalculations,
+            // forceFailChain: this.findForm.failureTrainTransaction,
+            // forceNcCreation: this.findForm.forceNcCreation,
+            // useForExcessiveRework: this.findForm.excessiveRework,
+            // useForExcessiveDelidding: this.findForm.excessiveDelidding,
+            // forceCompDetails: this.findForm.partForDefects,
+            // componentDefect: this.findForm.COMPONENT,
+            // assembly: this.findForm.ASSEMBLY,
+            // operErrorDefect: this.findForm.OPERATOR,
             businessUnit: this.userData.businessUnit
+        }
+
+        if(this.findForm.appliesToFracas != undefined){
+            if(this.findForm.appliesToFracas == true){
+                params.appliesToFracas = "T";
+            }else{
+                params.appliesToFracas = "F";
+            }
+        }
+        if(this.findForm.defectFromCalculations != undefined){
+            if(this.findForm.defectFromCalculations == true){
+                params.excludeFromDpm = "T";
+            }else{
+                params.excludeFromDpm = "F";
+            }
+        }
+        if(this.findForm.failureTrainTransaction != undefined){
+            if(this.findForm.failureTrainTransaction == true){
+                params.forceFailChain = "T";
+            }else{
+                params.forceFailChain = "F";
+            }
+        }
+        if(this.findForm.forceNcCreation != undefined){
+            if(this.findForm.forceNcCreation == true){
+                params.forceNcCreation = "T";
+            }else{
+                params.forceNcCreation = "F";
+            }
+        }
+        if(this.findForm.excessiveRework != undefined){
+            if(this.findForm.excessiveRework == true){
+                params.useForExcessiveRework = "T";
+            }else{
+                params.useForExcessiveRework = "F";
+            }
+        }
+        if(this.findForm.excessiveDelidding != undefined){
+            if(this.findForm.excessiveDelidding == true){
+                params.useForExcessiveDelidding = "T";
+            }else{
+                params.useForExcessiveDelidding = "F";
+            }
+        }
+        if(this.findForm.partForDefects != undefined){
+            if(this.findForm.partForDefects == true){
+                params.forceCompDetails = "T";
+            }else{
+                params.forceCompDetails = "F";
+            }
+        }
+        if(this.findForm.component != undefined){
+            if(this.findForm.component == true){
+                params.componentDefect = "T";
+            }else{
+                params.componentDefect = "F";
+            }
+        }
+        if(this.findForm.assembly != undefined){
+            if(this.findForm.assembly == true){
+                params.assembly = "T";
+            }else{
+                params.assembly = "F";
+            }
+        }
+        if(this.findForm.operator != undefined){
+            if(this.findForm.operator == true){
+                params.operErrorDefect = "T";
+            }else{
+                params.operErrorDefect = "F";
+            }
         }
 
         this.dataService.findDefectCodeList(params).then(data =>{
