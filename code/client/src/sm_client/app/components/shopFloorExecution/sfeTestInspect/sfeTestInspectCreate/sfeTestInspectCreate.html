@@ -291,69 +291,70 @@
             </div>
                 <!-- Single Defect -->
                 <div class="form-horizontal" id="singleDefect" ng-show="!vm.isMultiple && !vm.hideSingle">
-                    <div class="row form-group">
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label style="font-size:12pt;">Component Details</label>
+                    <div ng-class="form-group" ng-hide="vm.hideComponentdetail">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label style="font-size:12pt;">{{vm.vari[0].COMPONENT_DETAILS}}</label> 
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">Part Number</label>
-                            <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-class="{'required-field': vm.validations.comPartNumber.required}"
-                                ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">{{vm.vari[0].PART_NUMBER}}</label><span ng-show="vm.validations.comPartNumber.required" class="required">*</span>
+                                <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label>
+                                <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="operatorResp">{{vm.vari[0].OPERATOR_RESPONSIBLE}}</label>
+                                <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible">
+                            </div>
                         </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">Serial Number</label>
-                            <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-8 col-lg-8">
+                                <label for="refDes" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">{{vm.vari[0].REF_DESIGNATOR}}</label>
+                                <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
+                                    ng-class="{'required-field': vm.validations.comRefDes.required}" ng-blur="vm.refDesignatorExit()">
+                            </div>
                         </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="operatorResp">Operator Responsible</label>
-                            <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">{{vm.vari[0].DATE_CODE}}</label>
+                                <input class="form-control text-uppercase input-sm" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">{{vm.vari[0].HEAT_CODE}}</label>
+                                <input class="form-control text-uppercase input-sm" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4"></div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 col-md-8 col-lg-8">
-                            <label for="refDes" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">Ref Designator</label>
-                            <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
-                                ng-class="{'required-field': vm.validations.comRefDes.required}" ng-blur="vm.refDesignatorExit()">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">{{vm.vari[0].LOT_CODE}}</label>
+                                <input class="form-control text-uppercase input-sm" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">{{vm.vari[0].TRACE_CODE}}</label>
+                                <input class="form-control text-uppercase input-sm" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4"></div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">Date Code</label>
-                            <input class="form-control text-uppercase input-sm" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">Heat Code</label>
-                            <input class="form-control text-uppercase input-sm" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">Lot Code</label>
-                            <input class="form-control text-uppercase input-sm" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">Trace Code</label>
-                            <input class="form-control text-uppercase input-sm" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4"></div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">Supplier</label>
-                            <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'"
-                                ng-blur="vm.clickSelectSite()" ng-class="{'required-field': vm.validations.comSupplier.required}">
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">Site Code</label>
-                            <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
-                                <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
-                            </select>
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">Get Supplier from Receiver</button>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">{{vm.vari[0].SUPPLIER}}</label>
+                                <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'"
+                                    ng-blur="vm.clickSelectSite()" ng-class="{'required-field': vm.validations.comSupplier.required}">
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{vm.vari[0].SITE_CODE}}</label>
+                                <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
+                                    <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">{{vm.vari[0].GET_SUPP_FROM_REC}}</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -444,7 +445,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">Yes</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">No</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modelNo()">No</button>
                 </div>
             </div>
         </div>
