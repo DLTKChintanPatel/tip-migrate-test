@@ -234,6 +234,8 @@ class SfeListController extends ShopFloorExecutionController {
                             }
                         });
                 }
+            }else{
+                e.component.selectRowsByIndexes(lastSelectedRow);
             }
             //if there is only 1 work order, and that work order does not have any operations
             if(self.domain.current.gridData.length == 1 && !(this.domain.originalOperationGridData.length > 0))
@@ -241,6 +243,11 @@ class SfeListController extends ShopFloorExecutionController {
                 $log.info('noRoutingModal');
                 super.noRoutingModal(this.parentScope);    
             }
+                //logic value for focusing quickQuery box. is only relevant in the 'if' portion.
+                //is used only during quickEntry query. is set to false after in noRoutingModal in shopFloorExecution.Controller
+                else{
+                    this.parentScope.isQuickQueryEntry = false;
+        }
         }
 
         gridConfig['onSelectionChanged'] = (e) => {
