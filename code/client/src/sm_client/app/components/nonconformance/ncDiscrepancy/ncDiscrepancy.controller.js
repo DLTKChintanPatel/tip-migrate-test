@@ -891,7 +891,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     validateNclinesData(){
-        $log.info("validateNclinesData");
+        // $log.info("validateNclinesData");
         this.origIdx = this.scope.currentNumber;
         let promise1 = this.preloadAllMemos();
         promise1.then(data => {
@@ -1236,7 +1236,7 @@ class ncDiscrepancyController extends NonconformanceController {
     };
 
     clickPrevious() {
-        $log.info('clickPrevious');
+        // $log.info('clickPrevious');
         if (this.scope.currentNumber <= 0) {
             return;
         }
@@ -1246,7 +1246,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     clickNext() {
-        $log.info('clickNext');
+        // $log.info('clickNext');
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
             return;
         }
@@ -1255,7 +1255,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     clickFirst() {
-        $log.info('clickFirst');
+        // $log.info('clickFirst');
         if (this.scope.currentNumber <= 0) {
             return;
         }
