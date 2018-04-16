@@ -1750,7 +1750,26 @@ EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS = Exclude this Defect from DPM Calculation
 FIND_DEFECT_CODE = Find Defect Codes
 APPLIES_TO_SPR = Applies To SPR
 APPLIES_TO_CH = Applies To CH
-
+FIND_DEFECT_LOCATION = Find Defect Location
+DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA = Do Not allow NC Approval to be marked N/A
+USE_FOR_QUANTIFYING_EXCESSIVE_REWORK = Use Quantifying Excessive Rework
+DEVICE_HISTORY_EXCEPTION_ACCEPTED_RECEIVER = Acceptable for "Device History Exception" checking with a subsequent "Accepted" Receiver
+PROMPT_USER_FOR_TRAC_CONFIG = Prompt user for Traceable Configuration Update
+FORCE_POP_UP_COMP_ASSOCIATED_TO_NC = Force Pop Up to be Completed if Associated with NC Line Item at Status WD
+FORCE_FAIL_CHAIN_ON_DISPOSITION = Force Creation of Failure Chain on New Disposition
+FIND_DISPOSITION_CODE = Find Disposition Code
+MRP_DISPOSITION_CODE = MRP Disposition Code
+FORCE_FAILURE_CHAIN = Force Failure Chain
+FORCE_POPUP_COMPLETE = Force Popup Complete
+PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE = Prompt User For Traceable Configuration Update
+DEVICE_HISTORY_EXCEPTION_CHECKING = Device History Exception Checking
+USED_FOR_QUALIFYING_EXCESSIVE_REWORK = Used For Qualifying Excessive Rework
+MRB_NCR = MRB/NCR
+RTV = RTV
+DESTROYED_IN_TEST = Destroyed In Test
+ACCEPT = Accept
+PREVENT_CLOSURE = Prevent Closure
+TEMPORARY = Temporary
 
 #Dashboard
 DASHBOARD = Dashboard

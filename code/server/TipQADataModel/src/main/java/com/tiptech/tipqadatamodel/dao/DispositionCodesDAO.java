@@ -9,6 +9,7 @@ import static com.tiptech.tipqadatamodel.dao.NonconformanceListDAO.logger;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GSecToDisCdRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDisCdRel;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -145,5 +146,77 @@ public class DispositionCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
         return gDispositionCode;
+    }
+    
+    public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework, String markNoNaAppr){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDispCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(disCode)){
+           if(disCode.contains("%") || disCode.contains("_")){
+               cr.add(Restrictions.like("disCode", disCode));
+           }else{
+               cr.add(Restrictions.eq("disCode", disCode));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(disLongDesc)){
+           if(disLongDesc.contains("%") || disLongDesc.contains("_")){
+               cr.add(Restrictions.like("disLongDesc", disLongDesc));
+           }else{
+               cr.add(Restrictions.eq("disLongDesc", disLongDesc));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(mrpDisCode)){
+           if(mrpDisCode.contains("%") || mrpDisCode.contains("_")){
+               cr.add(Restrictions.like("mrpDisCode", mrpDisCode));
+           }else{
+               cr.add(Restrictions.eq("mrpDisCode", mrpDisCode));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(forceFailChain)){
+           if(forceFailChain.contains("%") || forceFailChain.contains("_")){
+               cr.add(Restrictions.like("forceFailChain", forceFailChain));
+           }else{
+               cr.add(Restrictions.eq("forceFailChain", forceFailChain));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(forcePopupComplete)){
+           if(forcePopupComplete.contains("%") || forcePopupComplete.contains("_")){
+               cr.add(Restrictions.like("forcePopupComplete", forcePopupComplete));
+           }else{
+               cr.add(Restrictions.eq("forcePopupComplete", forcePopupComplete));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(promptForConfigUpdate)){
+           if(promptForConfigUpdate.contains("%") || promptForConfigUpdate.contains("_")){
+               cr.add(Restrictions.like("promptForConfigUpdate", promptForConfigUpdate));
+           }else{
+               cr.add(Restrictions.eq("promptForConfigUpdate", promptForConfigUpdate));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(deviceHistoryCheck)){
+           if(deviceHistoryCheck.contains("%") || deviceHistoryCheck.contains("_")){
+               cr.add(Restrictions.like("deviceHistoryCheck", deviceHistoryCheck));
+           }else{
+               cr.add(Restrictions.eq("deviceHistoryCheck", deviceHistoryCheck));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(useForRework)){
+           if(useForRework.contains("%") || useForRework.contains("_")){
+               cr.add(Restrictions.like("useForRework", useForRework));
+           }else{
+               cr.add(Restrictions.eq("useForRework", useForRework));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(markNoNaAppr)){
+           if(markNoNaAppr.contains("%") || markNoNaAppr.contains("_")){
+               cr.add(Restrictions.like("markNoNaAppr", markNoNaAppr));
+           }else{
+               cr.add(Restrictions.eq("markNoNaAppr", markNoNaAppr));
+           }
+        }
+        List<GDispCodes> dispositionCodeList = cr.list();
+        return dispositionCodeList;
     }
 }
