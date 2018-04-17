@@ -2955,10 +2955,12 @@ public class NonconformanceService {
 //                setDeafultNclineFields(nclineUpdate);
             } else {
                 updatesNclineD.setRevision(fetchedNclineD.getRevision());
-                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete"};
+                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete", "ncInvestigation"};
                 canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))  ||
-                        ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())));
+                        ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised())) || 
+                        ("T".equalsIgnoreCase(nclineD.getIsInvestAttachmentRevised())));
                 nclineDUpdate = fetchedNclineD;
             }
             if (!canSave) {
@@ -3060,6 +3062,10 @@ public class NonconformanceService {
         if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
             nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), nclineD.getDispMtsn()));
         }
+        if(nclineD.getIsInvestTextRevised().equalsIgnoreCase("T")){
+            nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), nclineD.getInvestigationMtsn()));
+        }
+        
     }
 
     private void updateNclineClsMemoText(NclineCls nclineCls) {

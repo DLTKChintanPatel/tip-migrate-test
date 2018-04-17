@@ -52,6 +52,7 @@ public class NclineD  implements java.io.Serializable {
      private String subtierSupplier;
      private String letterAndLine;
      private String dispDescription;
+     private String ncInvestigation;
 
     public NclineD() {
     }
@@ -75,7 +76,7 @@ public class NclineD  implements java.io.Serializable {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public NclineD(long nclineDPk, long ncsn, String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber, String subtierSupplier, String letterAndLine, String dispDescription) {
+    public NclineD(long nclineDPk, long ncsn, String ncLetter, long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber, String subtierSupplier, String letterAndLine, String dispDescription, String ncInvestigation) {
        this.nclineDPk = nclineDPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -111,6 +112,7 @@ public class NclineD  implements java.io.Serializable {
        this.subtierSupplier = subtierSupplier;
        this.letterAndLine = letterAndLine;
        this.dispDescription = dispDescription;
+       this.ncInvestigation = ncInvestigation;
     }
    
     public long getNclineDPk() {
@@ -362,10 +364,13 @@ public class NclineD  implements java.io.Serializable {
         this.dispDescription = dispDescription;
     }
     
-    
+    public String getNcInvestigation() {
+        return ncInvestigation;
+    }
 
-
-
+    public void setNcInvestigation(String ncInvestigation) {
+        this.ncInvestigation = ncInvestigation;
+    }
 }
 
 
