@@ -152,10 +152,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
-        this.hideComponentdetail = data.snSetup.disableCompDetails === "T";
+        this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F");
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
-        this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
-            this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
+        this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
         this.gridConfiguration = this.getGridConfiguration();
         if (this.dataObject.selectedDefectCode) {
@@ -432,6 +431,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     setupRedborders(selectedDefect) {
         this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T";
         this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V";
+        this.validations.comSiteCode.required = (this.dataObject.snSetup.supplierValidate === "V" && this.userData.businessUnitObj.activateSupplierBySiteCode === 'T');
         this.validations.defCode.required = this.dataObject.snSetup.defectValidate === "V";
         this.validations.reqTool.required = this.dataObject.snSetup.gageValidate === "V";
 
@@ -778,12 +778,30 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         };
         this.service.getSupplierSiteCodes(parms).then((results) => {
             this.siteCodesList = results.siteCodes;
-            if (selectSiteCode) {
-                if (this.siteCodesList.indexOf(selectSiteCode) === -1) {
-                    this.siteCodesList.push(selectSiteCode);
+            if(results.message){
+                if(results.message == "Invalid Supplier"){
+                    if(this.dataObject.snSetup.supplierValidate === 'V' || this.dataObject.snSetup.supplierValidate === 'N'){
+                        this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER_SITECODE;
+                        this.componentDetails.supplier = "";
+                        angular.element('#warningMess').modal('show');
+                    }
+                    if(this.dataObject.snSetup.supplierValidate === 'L'){
+                        this.warningMessage = this.vari[0].YES_NO_SUPPLIER_SITECODE;
+                        angular.element('#warningMessYesNo').modal('show');            
+                    }
+                }else{ 
+                    this.warningMessage = results.message;
+                    angular.element('#warningMess').modal('show');
                 }
-                this.componentDetails.siteCode = selectSiteCode;
+            }else{
+                if (selectSiteCode) {
+                    if (this.siteCodesList.indexOf(selectSiteCode) === -1) {
+                        this.siteCodesList.push(selectSiteCode);
+                    }
+                    this.componentDetails.siteCode = selectSiteCode;
+                }
             }
+
         });
     }
     setPartNumberSerialFocus() {
@@ -1437,6 +1455,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
 
     }
+
 }
 
 export default SfeTestInspectCreateController;

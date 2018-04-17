@@ -313,9 +313,8 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-8 col-lg-8">
-                                <label for="refDes" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">{{vm.vari[0].REF_DESIGNATOR}}</label>
-                                <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'"
-                                    ng-class="{'required-field': vm.validations.comRefDes.required}" ng-blur="vm.refDesignatorExit()">
+                                <label for="refDes" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">{{vm.vari[0].REF_DESIGNATOR}}</label><span ng-show="vm.validations.comRefDes.required" class="required">*</span>
+                                <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'" ng-blur="vm.refDesignatorExit()">
                             </div>
                         </div>
                         <div class="row">
@@ -342,13 +341,12 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">{{vm.vari[0].SUPPLIER}}</label>
-                                <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'"
-                                    ng-blur="vm.clickSelectSite()" ng-class="{'required-field': vm.validations.comSupplier.required}">
+                                <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">{{vm.vari[0].SUPPLIER}}</label><span ng-show="vm.validations.comSupplier.required" class="required">*</span>
+                                <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()">
                             </div>
-                            <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{vm.vari[0].SITE_CODE}}</label>
-                                <select class="form-control text-uppercase input-sm" id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
+                            <div class="col-sm-12 col-md-4 col-lg-4 dropup">
+                                <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{vm.vari[0].SITE_CODE}}</label><span ng-show="vm.validations.comSiteCode.required" class="required">*</span>
+                                <select class="form-control text-uppercase input-sm " id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
                                     <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
                                 </select>
                             </div>
