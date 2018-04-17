@@ -1,0 +1,146 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var moduleType = "";
+
+//Currently supported module types (IP) From web release II
+
+class CommonCriteriaFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'commonCriteriaFindForm';
+        this.dataService = dataService
+        this.commonCriteriaListGridContainer = 'commonCriteriaListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.addedColumns = false;
+        this.initialize();
+    }
+    
+    initialize(){
+        this.commonCriteriaListGridConfig = this.getCommonCriteriaListGridConfig();
+        this.commonCriteriaListGridData = [];
+        this.findForm = {};
+
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findCommonCriteria(){
+        angular.element('#commonCriteriaListTab').trigger('click');
+        this.updateColumns();
+        this.commonCriteriaListGridData = [];
+        if(moduleType == "IP"){
+            let params ={
+                critCode: this.findForm.critCode,
+                critDesc: this.findForm.critDesc,
+                classification: this.findForm.classification,
+                businessUnit: this.userData.businessUnit
+            }
+
+            this.dataService.findCommonCriteriaIpList(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.commonCriteriaListGridData = data.data.commonCriteriaList;
+                }
+            });
+        }
+    }
+
+    getCommonCriteriaListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getCommonCriteriaListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.commonCriteriaRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.commonCriteriaRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    updateColumns(){
+        if(moduleType == "IP" && !this.addedColumns){
+            this.addedColumns = true;
+            var dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
+            dataGrid.addColumn(
+                {
+                    alignment: 'center',
+                    dataField: 'classification',
+                    caption: this.vari[0].CLASSIFICATION_CODE,
+                }
+            );
+        }
+    }
+
+    getCommonCriteriaListGridColumns(lang){
+
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'critCode',
+                caption: lang.COMMON_CRITERIA,
+            },
+            {
+                alignment: 'center',
+                dataField: 'critDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        
+        ]
+
+        return this.columns;
+    }
+
+    commonCriteriaGridClickOK(){
+        parentScope.commonCriteriaFindFormGridClickOK(this.commonCriteriaRowData);;
+    }
+
+    commonCriteriaGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.commonCriteriaRowData = {}
+    }
+}
+
+export function openCommonCriteriaFindForm(pageScope, type){
+    angular.element('#commonCriteriaQueryTab').trigger('click');
+    if(type == "IP"){
+        angular.element('#ipCriteria').show();
+    }
+    
+    parentScope = pageScope;
+    moduleType = type;
+}
+
+export default CommonCriteriaFindFormController;
