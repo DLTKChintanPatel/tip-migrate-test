@@ -95,9 +95,9 @@ class NcIdentificationController extends NonconformanceController {
             .then(data => {
                 if (!data.message || data.messageType === 'INFO') {
                     this.domain.setNcData(data.data);
-                    this.ncIdentificationData = this.domain.getNcData();
-                    this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-                    this.ncRecord = this.ncIdentificationData.ncRecord
+                    this.ncData = this.domain.getNcData();
+                    this.ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
+                    this.ncRecord = this.ncData.ncRecord
                     super.setHeaderInfo(this.ncRecord, this.parentScope);
                     let row = {
                         ncSupplier: this.ncRecord.ncSupplier,
@@ -124,8 +124,8 @@ class NcIdentificationController extends NonconformanceController {
                 }});
         }
         else{
-            this.ncIdentificationData = this.domain.getNcData();
-            this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+            this.ncData = this.domain.getNcData();
+            this.ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
             this.initUISortingOptions();
             this.loadNcIdentificationData();
         }
@@ -354,7 +354,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     cancelData() {
-        this.ncRecord = this.ncIdentificationData.ncRecord = angular.copy(this.ncRecordOrig);
+        this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         this.isNcUpdating = false;
         this.isNcCreating = false;
         this.updateViews();
@@ -395,8 +395,8 @@ class NcIdentificationController extends NonconformanceController {
         this.setIsStatusViewOnly(true);
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
-        if(this.ncIdentificationData.message){
-            this.warningMessage = this.ncIdentificationData.message;
+        if(this.ncData.message){
+            this.warningMessage = this.ncData.message;
             angular.element('#warningMess').modal('show');
         }
     }
@@ -437,7 +437,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /**Validate required fields */
     validateRequiredFields() {
-        let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+        let ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
         let isValid = false;
         if(this.ncRecord.ncSupplier || !this.lookUpUIElementById["ncSupplier"].isRequired){
             if(this.ncRecord.ncSummary || !this.lookUpUIElementById["ncSummary"].isRequired ){
@@ -474,7 +474,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
-        let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+        let ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
 
         if(this.lookUpUIElementById["ncSupplier"].isRequired && !this.ncRecord.ncSupplier){
             this.lookUpUIElementById["ncSupplier"].drawRedBorder = true;
@@ -802,7 +802,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true ){
+                    if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -811,7 +811,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
+                    if((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
                         this.setScreenViewOnly();
                     }
                 }
@@ -823,7 +823,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Disable and enable field based on NC type */
     enableDisableField(){
-        let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+        let ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
         if(ncType) {
             this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' && !this.isNcCreating? true : false;
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
@@ -866,7 +866,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     drawAsterisks() {
-        let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+        let ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
         if(ncType.forceNcSummary === 'T'){
             this.lookUpUIElementById["ncSummary"].isRequired = true;
         }else{
@@ -1259,7 +1259,7 @@ class NcIdentificationController extends NonconformanceController {
 
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen() {
-        this.ncRecord = this.ncIdentificationData.ncRecord? this.ncIdentificationData.ncRecord : this.ncRecord;
+        this.ncRecord = this.ncData.ncRecord? this.ncData.ncRecord : this.ncRecord;
         this.populateCodes();
         // getDefaultContacts
         if(this.userData.restrictSupplier) {

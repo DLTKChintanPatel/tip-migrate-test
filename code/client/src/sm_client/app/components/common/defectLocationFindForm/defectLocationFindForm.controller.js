@@ -21,8 +21,6 @@ class DefectLocationFindFormController{
         this.defectLocationListGridConfig = this.getDefectLocationListGridConfig();
         this.defectLocationListGridData = [];
         this.findForm = {};
-        this.findForm.routingReleased = true;
-
     }
 
     isNullOrEmpty(field){
@@ -112,7 +110,6 @@ class DefectLocationFindFormController{
 
     clearFields(){
         this.findForm ={}
-        this.findForm.routingReleased = true;
         this.defectLocationRowData = {}
     }
 }

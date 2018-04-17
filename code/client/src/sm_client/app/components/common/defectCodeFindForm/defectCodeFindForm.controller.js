@@ -20,9 +20,7 @@ class DefectCodeFindFormController{
     initialize(){
         this.defectCodeListGridConfig = this.getDefectCodeListGridConfig();
         this.defectCodeListGridData = [];
-        this.findForm = {};
-        this.findForm.routingReleased = true;
-        
+        this.findForm = {};       
 
     }
 
@@ -269,7 +267,6 @@ class DefectCodeFindFormController{
 
     clearFields(){
         this.findForm ={}
-        this.findForm.routingReleased = true;
         this.defectCodeRowData = {}
     }
 }
@@ -281,6 +278,8 @@ export function openDefectCodeFindForm(pageScope, type){
         angular.element('#findSnValues').hide();
     }else if (type == "SN"){
         angular.element('#findNcValues').hide();
+    }else if (type == null){
+        //Global??
     }else{
         angular.element('#findSnValues').hide();
         angular.element('#findNcValues').hide();
