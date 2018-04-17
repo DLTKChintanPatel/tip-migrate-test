@@ -260,7 +260,7 @@ class DefectCodeFindFormController{
     }
 
     defectCodeGridClickOK(){
-        parentScope.defectCodeFindFormGridClickOK(this.defectCodeRowData);;
+        parentScope.defectCodeFindFormGridClickOK(this.defectCodeRowData);
     }
 
     defectCodeGridClickCancel(){
@@ -275,6 +275,7 @@ class DefectCodeFindFormController{
 }
 
 export function openDefectCodeFindForm(pageScope, type){
+    $log.info('openDefectQueryTab');
     angular.element('#defectCodeQueryTab').trigger('click');
     if(type == "NC"){
         angular.element('#findSnValues').hide();
