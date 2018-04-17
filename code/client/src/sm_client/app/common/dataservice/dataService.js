@@ -2500,6 +2500,14 @@ class DataService {
         return this.doPut('find/getSkillLevel',params)
     }
 
+    findWarehouseList(params){
+        return this.doPut('find/getWarehouse',params)
+    }
+
+    findCommonCriteriaIpList(params){
+        return this.doPut('find/getIpCommonCriteriaList',params)
+    }
+
 	// Opearation Code Maintenance
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);

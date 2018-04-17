@@ -10,7 +10,7 @@
             </div>
             <div class="col-sm-4">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].WORKFLOW}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                 </div>
             </div>
@@ -63,6 +63,87 @@
 <!-- Reassign and Find Assignee model -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
+<!-- workflow data modal -->
+<div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!-- replace with lang -->
+                <h3 class="modal-title text-center">{{vm.vari[0].NC_WORKFLOW}}</h3>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].FOUND}}</label>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                        <input class="col-sm-6 no-padding" type="text" ng-model="vm.currentWorkflow.stepOrder" />
+                    </div>
+                    <div class=" col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                        <input class="col-sm-6 no-padding no-padding"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div>
+                        <!-- replace with lang -->
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px;">{{vm.vari[0].HOLD}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                        <input class=" col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                        <input class="col-sm-6 no-padding" type="text" ng-model="vm.currentWorkflow.stepOrder" />
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                        <input class="col-sm-6 no-padding no-padding"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- replace with lang -->
+                    <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].REWORK_OR_REPAIR_BEFORE}}</label>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                        <input class="col-sm-6 no-padding" type="text" ng-model="vm.currentWorkflow.stepOrder" />
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- replace with lang -->
+                        <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                        <input class="col-sm-6 no-padding no-padding"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelWorkflow()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.saveWorkflow()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- For Serial warning model -->
 <div class="modal" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

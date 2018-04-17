@@ -20,9 +20,7 @@ class DefectCodeFindFormController{
     initialize(){
         this.defectCodeListGridConfig = this.getDefectCodeListGridConfig();
         this.defectCodeListGridData = [];
-        this.findForm = {};
-        this.findForm.routingReleased = true;
-        
+        this.findForm = {};       
 
     }
 
@@ -260,7 +258,7 @@ class DefectCodeFindFormController{
     }
 
     defectCodeGridClickOK(){
-        parentScope.defectCodeFindFormGridClickOK(this.defectCodeRowData);;
+        parentScope.defectCodeFindFormGridClickOK(this.defectCodeRowData);
     }
 
     defectCodeGridClickCancel(){
@@ -269,17 +267,19 @@ class DefectCodeFindFormController{
 
     clearFields(){
         this.findForm ={}
-        this.findForm.routingReleased = true;
         this.defectCodeRowData = {}
     }
 }
 
 export function openDefectCodeFindForm(pageScope, type){
+    $log.info('openDefectQueryTab');
     angular.element('#defectCodeQueryTab').trigger('click');
     if(type == "NC"){
         angular.element('#findSnValues').hide();
     }else if (type == "SN"){
         angular.element('#findNcValues').hide();
+    }else if (type == null){
+        //Global??
     }else{
         angular.element('#findSnValues').hide();
         angular.element('#findNcValues').hide();

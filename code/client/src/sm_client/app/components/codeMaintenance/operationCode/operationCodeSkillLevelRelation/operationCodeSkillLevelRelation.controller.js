@@ -3,6 +3,7 @@ import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
 
 class OperationCodeSkillLevelController extends OperationCodeController {
     constructor(operationCodeSkillLevelRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -29,7 +30,25 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.loadSkillLevelRelationList();
         this.operationCodeSkillLevelRelationListGridConfig = this.skillRelationSetGridConfig(this);
     }
-
+    clickAdd(){
+        $log.info("clickAdd");
+        this.openSkillLevelForm();
+    }
+    clickDelete(){
+        $log.info("clickDelete");
+        //TODO: complete delete with create/update function
+    }
+    clickCancel(){
+        this.loadData();
+    }
+    skillLevelFindFormGridClickOK(data){
+        $log.info('queryhit: ', data);
+        //TODO: take data from find form query and use create/update function
+    }
+    openSkillLevelForm(){
+        angular.element('#skillLevelQuery').modal('show');
+        openSkillLevelFindForm(this, 'SN');
+    }
     skillRelationSetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns(this.vari[0]);
