@@ -49,7 +49,7 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
         if(!isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("%")){
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
                 cr.add(Restrictions.like("operationCode", request.getOperationCode()));
             }
             else{
@@ -58,7 +58,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getOperationDesc())){
-            if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("%")){
+            if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("_")){
                 cr.add(Restrictions.like("operationDesc", request.getOperationDesc()));
             }
             else{
@@ -87,7 +87,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getRouteCode())){
-            if(request.getRouteCode().contains("%") || request.getRouteCode().contains("%")){
+            if(request.getRouteCode().contains("%") || request.getRouteCode().contains("_")){
                 cr.add(Restrictions.like("routeCode", request.getRouteCode()));
             }
             else{
@@ -137,8 +137,8 @@ public class OperationDAO extends BaseDAO {
                        + "G_OPERATION_TO_SKILL.BUSINESS_UNIT BUSINESS_UNIT,\n"
                        + "G_OPERATION_TO_SKILL.G_OPERATION_TO_SKILL_PK G_OPERATION_TO_SKILL_PK,\n"
                        + "G_OPERATION.OPERATION_DESC OPERATION_DESC\n");
-        sb.append(" FROM G_OPERATION_TO_SKILL\n");
-        sb.append("LEFT JOIN G_OPERATION\n");
+        sb.append("FROM G_OPERATION_TO_SKILL \n");
+        sb.append("LEFT JOIN G_OPERATION \n");
         sb.append("ON G_OPERATION_TO_SKILL.OPERATION_CODE = G_OPERATION.OPERATION_CODE \n");
         sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
         sb.append("AND G_OPERATION.BUSINESS_UNIT IN :businessUnitList \n");
