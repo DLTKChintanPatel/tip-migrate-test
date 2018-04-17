@@ -480,7 +480,7 @@ class DataService {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
     }
     checkPartNumber(qryParms) {
-        return this.doPut('traceableConfiguration/validatePartNumber ', qryParms);
+        return this.doPut('/validatePartNumber ', qryParms);
     }
     validateLowerLevel(qryParms) {
         return this.doPut('traceableConfiguration/validateLowerLevel', qryParms);

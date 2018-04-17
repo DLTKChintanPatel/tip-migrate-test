@@ -152,6 +152,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
+        this.hideComponentdetail = data.snSetup.disableCompDetails === "T";
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" ||
             this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
@@ -1106,6 +1107,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     // start BOM events
     partNumberExit() {
         $log.info("partNumberExit");
+        this.validatePartNumber();
         this.setComponentRefDesFromBOM();
     }
     refDesGrid() {
@@ -1134,6 +1136,27 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             gridKeys[0].refDesignator = refDes;
         }        
     }
+    validatePartNumber(){
+        if(!this.dataObject.snSetup.componentValidate === 'D' || !this.dataObject.snSetup.componentValidate === 'O' || this.componentDetails.partNumber){
+            let qryParams = {
+                partNumber: this.componentDetails.partNumber
+            };
+            return this.dataService.checkPartNumber(qryParams).then(data => {
+                if (data.data.message){
+                    this.warningMessage = data.data.message
+                    angular.element('#warningMess').modal('show');
+                } else if(!data.data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')){
+                    this.warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
+                    angular.element('#warningMess').modal('show');
+                    this.componentDetails.partNumber = "";
+                } else if(!data.data.isValid && this.dataObject.snSetup.componentValidate == 'L'){
+                    this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
+                    angular.element('#warningMessYesNo').modal('show');
+                }
+            });     
+        }
+    }
+
     setComponentRefDesFromBOM() {
         if ((this.componentDetails.partNumber) 
             && (!this.componentDetails.refDesignator)

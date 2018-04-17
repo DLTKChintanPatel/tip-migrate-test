@@ -16,15 +16,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.processClick = false;
         this.ncCaCoService = ncCauseCorrectiveActionService;
         this.lookUp = {};
-        this.fromState = this.$state.previousState.url;
-        if (this.fromState == "/nclist") {
-            this.directLoad = true;
-            this.loadData(this);
-        }
-
         this.parentScope = $scope.$parent.$parent.vm;
         this.loginIdContainer = 'loginIdContainer';
-        this.scope = {};
         this.location = $location;
         this.scope = {};
         this.ncLineItem = {};
@@ -34,79 +27,51 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.defaultContacts = [];
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.setIsStatusViewOnly(false);
+        this.loadData(this);
 
-        if (!this.directLoad) {
-            this.ncIdentificationData = this.domain.getNcData();
-            this.ncRecord = this.ncIdentificationData.ncRecord;
-            if (this.userData.restrictSupplier) {
-                this.getDefaultContacts();
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncCauseCorrective tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
             }
-            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
-            this.ncType = this.ncIdentificationData.ncTypeObject ? this.ncIdentificationData.ncTypeObject : this.domain.getNcType();
-            if ((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true) {
-                this.activate();
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
             }
+        });
 
-            if (!this.directLoad) {
-                this.ncIdentificationData = this.domain.getNcData();
-                this.ncRecord = this.ncIdentificationData.ncRecord;
-                if (this.userData.restrictSupplier) {
-                    this.getDefaultContacts();
-                }
-                this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
-                this.ncType = this.ncIdentificationData.ncTypeObject ? this.ncIdentificationData.ncTypeObject : this.domain.getNcType();
-                if ((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true) {
-                    this.activate();
-                }
-                else {
-                    this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
-                    angular.element('#warningMess').modal('show');
-                }
-            }
-
-            $scope.$on('tip:logout', (event) => {
-                $log.info("ncCauseCorrective tip:logout");
-                this.removeOrAddListeners(false);
-                var doLogout = this.cleanup("tip:logout");
-                if (angular.isUndefined(doLogout)) {
-                    doLogout = true;
-                }
-                if (doLogout) {
-                    this.logout(true);
-                } else {
-                    this.springlogout();
-                }
-            });
-
-            let self = this;
-            $scope.$on('NC_RECORD_CHANGED', function (event, arg) {
-                self.$state.go(self.stateName, {}, {reload: self.stateName});
-                self.activate();
-            });
-            $scope.$on('NC_RECORD_SAVE', function(event,arg){
-                self.saveData();
-            });
-            $scope.$on('NC_RECORD_PROCESS', function(event,arg){
-                self.process();
-            });
-        }
-
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function (event, arg) {
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            // self.activate();
+        });
+        $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
+        $scope.$on('NC_RECORD_PROCESS', function(event,arg){
+            self.process();
+        });
     }
 
     loadData(self) {
-        self.getNc(self.domain.getSelectedListRow()).then(data => {
-            $log.info("getNc data: " + data);
-            self.domain.setNcData(data.data);
-            self.ncIdentificationData = self.domain.getNcData();
-            self.ncRecord = self.ncIdentificationData.ncRecord;
-            if (self.userData.restrictSupplier) {
-                self.getDefaultContacts();
-            }
-            self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
-            self.ncType = self.ncIdentificationData.ncTypeObject ? self.ncIdentificationData.ncTypeObject : self.domain.getNcType();
+        // No need to check where it came from, ncList always loads current record
+        this.ncData = this.domain.getNcData();
+        this.ncRecord = this.ncData.ncRecord;
+        this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
+        this.ncPwAdmin = this.domain.getPwadmin();
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
+
+        if ((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
             self.activate();
-            $log.info("loadData");
-        });
+        } else {
+            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
+            angular.element('#warningMess').modal('show');
+        }
     }
 
     activate() {
@@ -175,7 +140,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setupAttachBars(this.correctiveActionAttachSettings);
     }
 
-    assingViewDataSources(generalView, adminDrawerView) {
+    assignViewDataSources(generalView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
@@ -417,45 +382,26 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     };
 
     clickPrevious() {
-        $log.info('clickPrevious');
         if (this.scope.currentNumber <= 0) {
             return;
         }
         let index = this.scope.currentNumber - 1;
         this.setActiveRecord(index);
-
-        // this.saveData().then(data => {
-        //     this.scope.currentNumber--;
-        //     this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-        //     this.updateViews();
-        // });
     }
 
     clickNext() {
-        $log.info('clickNext');
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
             return;
         }
         let index = this.scope.currentNumber + 1;
         this.setActiveRecord(index);
-
-        // this.saveData().then(data => {
-        //     this.scope.currentNumber++;
-        //     this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-        //     this.updateViews();
-        // });
     }
 
     clickFirst() {
-        $log.info('clickFirst');
         if (this.scope.currentNumber <= 0) {
             return;
         }
         this.setActiveRecord(0);
-
-        // this.scope.currentNumber = 0;
-        // this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-        // this.updateViews();
     }
 
     clickLast() {
@@ -465,10 +411,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
         let index = this.getNumberFromLetter(this.scope.letterHighest);
         this.setActiveRecord(index);
-
-        // this.scope.currentNumber = this.getNumberFromLetter(this.scope.letterHighest);
-        // this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.scope.letterHighest);
-        // this.updateViews();
     }
 
     clickCancel() {
@@ -488,7 +430,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.assingViewDataSources(this.generalView, this.adminDrawerView);
+        this.assignViewDataSources(this.generalView, this.adminDrawerView);
     }
 
     updateMemosTextForLetter() {
@@ -828,7 +770,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.generalView, this.adminDrawerView);
+            this.assignViewDataSources(this.generalView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             super.setHeaderInfo(this.ncRecord, this.parentScope);
@@ -839,7 +781,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             else if (!this.userData.restrictSupplier) {
                 if (this.ncRecord && this.ncRecord.ncStatus) {
-                    if ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V") || this.ncRecord.ncStatus != 'WCA' || this.ncIdentificationData.recordAlreadyLocked == true) {
+                    if ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V") || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -856,7 +798,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     // else if((this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCA'){
                     //     this.setScreenViewOnly();
                     // }
-                    if ((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == "V") || this.ncRecord.ncStatus != 'WCA' || this.ncIdentificationData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
+                    if ((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == "V") || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -982,11 +924,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
     }
 
-    // /** Convert all string date into javascript object to display in UI*/
-    // formatDate(){
-    //     this.caLineItem.actionDueDate = this.caLineItem.actionDueDate? this.frmtDateToDate(this.caLineItem.actionDueDate) : null;
-    // }
-
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
@@ -1052,7 +989,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     } else {
                         angular.element('#findAssigneeModel').modal('hide');
                         this.ncRecord = data.ncRecord;
-                        this.ncIdentificationData.ncRecord = data.ncRecord;
+                        this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncRecord, this.parentScope);
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                         super.navigateToPage('ncapprovals', {}, true);
