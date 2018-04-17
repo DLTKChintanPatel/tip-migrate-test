@@ -5,9 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -31,7 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "SrCommodityStatusDAO")
 @Transactional
-public class SrCommodityStatusDAO {
+public class SrCommodityStatusDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -59,20 +60,20 @@ public class SrCommodityStatusDAO {
             tx.setTimeout(1000); 
             session.saveOrUpdate(srCommodityStatus); 
             tx.commit(); 
-            session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
             } 
-            session.close(); 
             isSuccess = false;
             throw e; 
-        } 
+        } finally {
+            session.close(); 
+        }
         return isSuccess;
     }
 
-        public List<SrCommodityStatusResponseDTO> getCommodityStatusList(String businessUnit, String supplierNumber, String siteCode){
+    public List<SrCommodityStatusResponseDTO> getCommodityStatusList(String businessUnit, String supplierNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select s.supplier_number,  \n");
@@ -126,5 +127,90 @@ public class SrCommodityStatusDAO {
         
         return response;
     }
+    
+    private GHostVendorCommodityStatus getGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostVendorCommodityStatus.class);
+        cr.add(Restrictions.eq("commRefNum", commRef));
+        cr.add(Restrictions.eq("supplierNumber", supplier));
+        cr.add(Restrictions.eq("siteCode", site));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GHostVendorCommodityStatus gHost = (GHostVendorCommodityStatus) cr.uniqueResult();
+        return gHost;
+    }
+        
+    public Boolean deleteGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
+        Boolean isSuccess = false;
+        GHostVendorCommodityStatus gHost = getGHostVendorCommodityStatus(businessUnit, supplier, site, commRef);
+        if ( gHost != null ) {
+            gHost.setTransType("D");
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+
+            try { 
+                tx = session.beginTransaction(); 
+                tx.setTimeout(1000); 
+                session.saveOrUpdate(gHost); 
+                tx.commit(); 
+                isSuccess = true;
+            } catch (Exception e) { 
+                if (tx != null) { 
+                    tx.rollback(); 
+                } 
+                isSuccess = false;
+                throw e; 
+            } finally {
+                session.close(); 
+            }
+        }
+        return isSuccess;
+    }
+    
+    public Boolean updateGHostVendorCommodityStatus(String businessUnit, String supplier, String supStat, String site, String commRef) {
+        Boolean isSuccess = false;
+        
+        GHostVendorCommodityStatus gHost = getGHostVendorCommodityStatus(businessUnit, supplier, site, commRef);
+        
+        if ( gHost != null ) {
+            if ( gHost.getSupplierStatus() != null && gHost.getSupplierStatus().equals( supStat ) ) {
+                return true;
+            }
+            gHost.setTransType("U");
+        } else {
+            gHost = new GHostVendorCommodityStatus();
+            
+            ZNextId tId = getNext("G_HOST_VENDOR_COMMODITY_STATUS", businessUnit, "TRANS_ID");   
+            gHost.setTransId(tId.getNextId());
+            gHost.setBusinessUnit( businessUnit );
+            gHost.setSupplierNumber( supplier );
+            gHost.setSiteCode( site );
+            gHost.setCommRefNum( commRef );
+            gHost.setTransType( "A" );
+        }
+        gHost.setTranstat( "R" );
+        gHost.setSupplierStatus( supStat );
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(gHost); 
+            tx.commit(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            isSuccess = false;
+            throw e; 
+        } finally {
+            session.close(); 
+        }
+        
+        return isSuccess;
+    }
+    
     
 }
