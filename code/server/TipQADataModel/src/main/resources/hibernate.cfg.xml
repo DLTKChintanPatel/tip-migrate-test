@@ -283,5 +283,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GModelNumber.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GInspSkillLevel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GWarehouse.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

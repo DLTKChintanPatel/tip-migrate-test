@@ -1780,6 +1780,11 @@ OPTIONAL = Optional
 MANDATORY = Mandatory
 TRAINING_TYPE = Training Type
 SKILL_CLASSIFICATION = Skill Classification
+FIND_WAREHOUSE = Find Warehouse
+AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS = Automate Inspection for Certified and Source Inspected Receivers
+AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE = Automatically Complete all Receivers Accounted with this Warehouse
+FIND_COMMON_CRITERIA = Find Common Criteria
+CLASSIFICATION_CODE = Classification Code
 
 #Dashboard
 DASHBOARD = Dashboard

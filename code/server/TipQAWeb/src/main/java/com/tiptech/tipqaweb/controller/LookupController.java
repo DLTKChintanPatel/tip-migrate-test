@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
@@ -590,6 +592,22 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormWarehouseResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getIpCommonCriteriaList", method = RequestMethod.PUT)
+    public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(@RequestBody FindFormIpCommonCriteriaRequestDTO req) {
+        FindFormIpCommonCriteriaResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getIpCommonCriteriaList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormIpCommonCriteriaResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
