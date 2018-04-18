@@ -91,7 +91,7 @@ class sfeTestInspectCreateService {
             }
         ];
     }
-    getMultDefectColumns(data) {
+    getMultDefectColumns(lang, data) {
         return [
             {
                 alignment: "center",
