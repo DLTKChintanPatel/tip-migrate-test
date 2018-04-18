@@ -729,6 +729,7 @@ LIST = List
 #SRCAT QUALITATIVE SCREEN
 QUALITATIVE_ANALYSIS_SETUP = Qualitative Analysis Setup
 Qualitative_Indicator_Code = Qualitative Indicator Code
+QUALITATIVE_CODE = Qualitative Code
 WEIGHT = Weight
 
 #SRCAT PO SCREEN
@@ -747,7 +748,7 @@ BLENDING_RATING_DELIVERY_WARNING_MESSAGE = Blending Rating Delivery settings tot
 BLENDING_RATING_QUALITY_WARNING_MESSAGE  = Blending Rating Quality settings total should be 100
 BLENDING_RATING_OVERALL_WARNING_MESSAGE = Blending Rating Overall settings total to 100
 PO_DELIVERY_WEIGHTS_WARNING_MESSAGE = PO Delivery weights total should be 100
-QUALITATIVE_WEIGHTS_WARNING_MESSAGE = Qualitative weights total to 100
+QUALITATIVE_WEIGHTS_WARNING_MESSAGE = Qualitative weights total must equal 100
 SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do you want to save?
 NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
 SUBTIER_TYPE_CHILD_WARNING_MESSAGE = Warning: This supplier is currently associated as a sub-tier to other suppliers. The Association(s) must be removed before making this change.
@@ -2026,7 +2027,7 @@ DATE_NEXT_ESC_DUE = Date Next Escalation Due
 DATE_NC_CCA = Date Cause / CA
 DATE_NC_PRE = Date Predispositioned
 NC_DOCUMENT_PRIORITY = NC Document Priority
-CUSTOMER_NC_NUMBER = Customer NC Number 
+CUSTOMER_NC_NUMBER = Customer NC Number
 REPEAT_DISCREPANCY = Repeat Discrepancy
 FLW_WHO_MODIFIED = Follow up Revised By
 FLW_DATE_MODIFIED = Follow up Date Revised

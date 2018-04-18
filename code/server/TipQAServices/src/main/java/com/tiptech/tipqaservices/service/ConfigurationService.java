@@ -86,6 +86,9 @@ public class ConfigurationService {
 
     @Autowired
     AuditDAO auditDAO;
+    
+    @Autowired
+    UserInfo userInfo;
 
     public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request) {
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
@@ -119,7 +122,7 @@ public class ConfigurationService {
             capabilityCode.setStatusDesc(request.getDescription());
             capabilityCode.setRStatus("A");
             capabilityCode.setBusinessUnit(request.getBusinessUnit());
-            capabilityCode.setRevisedBy(request.getLoginId());
+            capabilityCode.setRevisedBy(userInfo.getLoginId());
             capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
         } else {//check if capability is in use
             boolean isCapabilityCodeUsed = false;
@@ -154,7 +157,7 @@ public class ConfigurationService {
                 capabilityCode.setStatusDesc(request.getDescription());
                 capabilityCode.setRStatus("A");
                 capabilityCode.setBusinessUnit(request.getBusinessUnit());
-                capabilityCode.setRevisedBy(request.getLoginId());
+                capabilityCode.setRevisedBy(userInfo.getLoginId());
                 capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
             }
         }
@@ -173,7 +176,7 @@ public class ConfigurationService {
         for (SrPCodeStatus capabilityCode : capabilities) {
             if (capabilityCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 capabilityCode.setRStatus("A");
-                capabilityCode.setRevisedBy(request.getLoginId());
+                capabilityCode.setRevisedBy(userInfo.getLoginId());
                 capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
                 boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
                 response.setIsSuccess(isSuccess);
@@ -208,7 +211,7 @@ public class ConfigurationService {
                 capabilityCode.setStatusDesc(request.getDescription());
             }
         }
-        capabilityCode.setRevisedBy(request.getLoginId());
+        capabilityCode.setRevisedBy(userInfo.getLoginId());
         capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
@@ -245,7 +248,6 @@ public class ConfigurationService {
             srVendorType.setRStatus("A");
             srVendorType.setVendorType(request.getCode());
             srVendorType.setVendorTypeDesc(request.getDescription());
-            srVendorType.setRevisedBy(request.getLoginId());
         } else {//check if SupplierType is in use
             boolean isSupplierTypeUsed = false;
             boolean wasSupplierTypeCreated = false;
@@ -277,9 +279,10 @@ public class ConfigurationService {
                 srVendorType.setRStatus("A");
                 srVendorType.setVendorType(request.getCode());
                 srVendorType.setVendorTypeDesc(request.getDescription());
-                srVendorType.setRevisedBy(request.getLoginId());
             }
         }
+        srVendorType.setRevisedBy( userInfo.getLoginId() );
+        srVendorType.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -292,8 +295,7 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO updateSupplierType(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), request.getBusinessUnit());
-        srVendorTypeObj.setRevisedBy(request.getLoginId());
-
+        
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
@@ -310,6 +312,9 @@ public class ConfigurationService {
                 srVendorTypeObj.setVendorTypeDesc(request.getDescription());
             }
         }
+        srVendorTypeObj.setRevisedBy( userInfo.getLoginId() );
+        srVendorTypeObj.setDateRevised(dateUtils.getCurrentDBDate());
+        
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorTypeObj);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -328,7 +333,7 @@ public class ConfigurationService {
         for (SrVendorType supplierType : vendorTypes) {
             if (supplierType.getBusinessUnit().equals(currentBusinessUnit)) {
                 supplierType.setRStatus("A");
-                supplierType.setRevisedBy(request.getLoginId());
+                supplierType.setRevisedBy(userInfo.getLoginId());
                 supplierType.setDateRevised(dateUtils.getCurrentDBDate());
                 boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(supplierType);
                 response.setIsSuccess(isSuccess);
@@ -369,7 +374,6 @@ public class ConfigurationService {
             gAppClass.setRStatus("A");
             gAppClass.setAppClass(request.getCode());
             gAppClass.setAppDescription(request.getDescription());
-            gAppClass.setRevisedBy(request.getLoginId());
         } else {//check if SurveyClass is in use
             boolean isSurveyApprovalUsed = false;
             boolean wasSurveyApprovalCreated = false;
@@ -395,15 +399,16 @@ public class ConfigurationService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("INACTIVE_SURVEY_APPROVAL_CLASS_ACCESSED");
                 return response;
-            } else//reaches if all are inactive
-            {
+            } else {
+                //reaches if all are inactive
                 gAppClass.setBusinessUnit(request.getBusinessUnit());
                 gAppClass.setRStatus("A");
                 gAppClass.setAppClass(request.getCode());
                 gAppClass.setAppDescription(request.getDescription());
-                gAppClass.setRevisedBy(request.getLoginId());
             }
         }
+        gAppClass.setRevisedBy(userInfo.getLoginId());
+        gAppClass.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -422,7 +427,7 @@ public class ConfigurationService {
         for (GAppClass surveyClass : surveyApprovalList) {
             if (surveyClass.getBusinessUnit().equals(currentBusinessUnit)) {
                 surveyClass.setRStatus("A");
-                surveyClass.setRevisedBy(request.getLoginId());
+                surveyClass.setRevisedBy(userInfo.getLoginId());
                 surveyClass.setDateRevised(dateUtils.getCurrentDBDate());
                 boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(surveyClass);
                 response.setIsSuccess(isSuccess);
@@ -437,7 +442,6 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO updateSurveyApprovalClass(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), request.getBusinessUnit());
-        gAppClass.setRevisedBy(request.getLoginId());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
@@ -454,6 +458,9 @@ public class ConfigurationService {
                 gAppClass.setAppDescription(request.getDescription());
             }
         }
+        gAppClass.setRevisedBy(userInfo.getLoginId());
+        gAppClass.setDateRevised(dateUtils.getCurrentDBDate());
+        
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -489,8 +496,6 @@ public class ConfigurationService {
             srQICCodes.setrStatus("A");
             srQICCodes.setQicCode(request.getCode());
             srQICCodes.setQicDesc(request.getDescription());
-            srQICCodes.setRevisedBy(request.getLoginId());
-            srQICCodes.setDateRevised(dateUtils.getCurrentDBDate());
         } else {//check if quality Indicator is in use
             boolean isQIndicatorUsed = false;
             boolean wasBusinessQIndicatorCreated = false;
@@ -522,11 +527,11 @@ public class ConfigurationService {
                 srQICCodes.setrStatus("A");
                 srQICCodes.setQicCode(request.getCode());
                 srQICCodes.setQicDesc(request.getDescription());
-                srQICCodes.setRevisedBy(request.getLoginId());
-                srQICCodes.setDateRevised(dateUtils.getCurrentDBDate());
             }
 
         }
+        srQICCodes.setRevisedBy(userInfo.getLoginId());
+        srQICCodes.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCodes);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -545,7 +550,7 @@ public class ConfigurationService {
         for (SrQICCodes QICCode : SrQICCodesList) {
             if (QICCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 QICCode.setrStatus("A");
-                QICCode.setRevisedBy(request.getLoginId());
+                QICCode.setRevisedBy(userInfo.getLoginId());
                 QICCode.setDateRevised(dateUtils.getCurrentDBDate());
                 boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(QICCode);
                 response.setIsSuccess(isSuccess);
@@ -561,7 +566,11 @@ public class ConfigurationService {
     public CodeUpdateResponseDTO updateSrQICCode(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), request.getBusinessUnit());
-        srQICCode.setRevisedBy(request.getLoginId());
+        if ( srQICCode == null ) {
+            response.setIsSuccess(false);
+            response.setMessage("QIC code not found for update.");
+            return response;
+        }
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
@@ -584,6 +593,9 @@ public class ConfigurationService {
                 srQICCode.setQicDesc(request.getDescription());
             }
         }
+        srQICCode.setRevisedBy(userInfo.getLoginId());
+        srQICCode.setDateRevised(dateUtils.getCurrentDBDate());
+                
         boolean isSuccess = srQICCodesDAO.createOrUpdateSrQICCode(srQICCode);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -622,7 +634,7 @@ public class ConfigurationService {
             supplierStatusCode.setStatusDesc(request.getStatusDesc());
             supplierStatusCode.setRStatus("A");
             supplierStatusCode.setTipDefault("F");
-            supplierStatusCode.setRevisedBy(request.getLoginId());
+            supplierStatusCode.setRevisedBy(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             supplierStatusCode.setDateRevised(currentDBDate);
             supplierStatusCode.setAppliesToSupplier(request.getAppliesToSupplier());
@@ -661,7 +673,7 @@ public class ConfigurationService {
                 supplierStatusCode.setStatusDesc(request.getStatusDesc());
                 supplierStatusCode.setRStatus("A");
                 supplierStatusCode.setTipDefault("F");
-                supplierStatusCode.setRevisedBy(request.getLoginId());
+                supplierStatusCode.setRevisedBy(userInfo.getLoginId());
                 Date currentDBDate = dateUtils.getCurrentDBDate();
                 supplierStatusCode.setDateRevised(currentDBDate);
                 supplierStatusCode.setAppliesToSupplier(request.getAppliesToSupplier());
@@ -684,7 +696,7 @@ public class ConfigurationService {
         for (SrValidStatus supplierStatusCode : SupplierStatusList) {
             if (supplierStatusCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 supplierStatusCode.setRStatus("A");
-                supplierStatusCode.setRevisedBy(request.getLoginId());
+                supplierStatusCode.setRevisedBy(userInfo.getLoginId());
                 supplierStatusCode.setDateRevised(dateUtils.getCurrentDBDate());
                 boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
                 response.setIsSuccess(isSuccess);
@@ -732,7 +744,7 @@ public class ConfigurationService {
                 statusCode.setAppliesToCommodity(request.getAppliesToCommodity());
             }
         }
-        statusCode.setRevisedBy(request.getLoginId());
+        statusCode.setRevisedBy(userInfo.getLoginId());
         statusCode.setDateRevised(dateUtils.getCurrentDBDate());
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(statusCode);
         response.setIsSuccess(isSuccess);
