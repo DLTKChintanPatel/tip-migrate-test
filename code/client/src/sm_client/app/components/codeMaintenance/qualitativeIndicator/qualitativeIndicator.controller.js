@@ -39,7 +39,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns();
+        gridConfig['columns'] = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -150,7 +150,6 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
 
     loadQICCodeList(){
         let params = {
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit,
             allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
@@ -180,8 +179,10 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 if (data.message) {      
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show'); 
+                } else {
+                    this.loadQICCodeList();
                 }
-        });
+            });
     }
 
     deleteRow(row, defer){
@@ -226,6 +227,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                     }
                 }else{
                     defer.resolve();
+                    this.loadQICCodeList();
                 }
         });;
     }
@@ -240,6 +242,8 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         }
         this.qualitativeIndicatorService.reactivateQICCode(params).then(data =>{
             this.insertRowData.data.qicDesc = data.srQICCodes.qicDesc;
+            this.insertRowData.data.revisedBy = data.srQICCodes.revisedBy;
+            this.insertRowData.data.dateRevised = data.srQICCodes.dateRevised;
             $log.info('Received: ', data);
             this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 0, this.insertRowData.data);
             getGridInstance(this.gridContainer).refresh();

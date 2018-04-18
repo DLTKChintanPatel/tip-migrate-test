@@ -27,24 +27,36 @@ class SupplierApprovalService
       return this.dataService.deleteSurveyApprovalClass(request).then(result => result.data);
   }
 
-  getSurveyApprovalGridColumns() {
+  getSurveyApprovalGridColumns(lang) {
         let columns = [
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'appClass',
-                caption: 'Survey Approval Class'
+                caption: lang.SURVEY_APPROVAL_CLASS
             }, 
             {
                 alignment: 'center',
                 dataField: 'appDescription',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
             }
         ];
         return columns;

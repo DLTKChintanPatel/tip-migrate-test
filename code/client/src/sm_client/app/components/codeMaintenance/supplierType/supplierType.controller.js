@@ -35,7 +35,7 @@ class SupplierTypeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierTypeService.getSupplierTypeGridColumns();
+        gridConfig['columns'] = this.supplierTypeService.getSupplierTypeGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -146,7 +146,6 @@ class SupplierTypeController extends CodeMaintenanceController {
 
     loadSupplierTypeList(){
         let params = {
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit,
             allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
@@ -167,7 +166,6 @@ class SupplierTypeController extends CodeMaintenanceController {
             code : row.vendorType,
             description : row.vendorTypeDesc,
             isDescriptionChanged : true, 
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
         this.supplierTypeService.updateSupplierType(params)
@@ -176,6 +174,8 @@ class SupplierTypeController extends CodeMaintenanceController {
                 if (data.message) {      
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show'); 
+                } else {
+                    this.loadSupplierTypeList();
                 }
         });
     }
@@ -185,7 +185,6 @@ class SupplierTypeController extends CodeMaintenanceController {
             code : row.vendorType,
             description : row.vendorTypeDesc,
             doDeleteCode : true, 
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
         this.supplierTypeService.deleteSupplierType(params).then(data => {
@@ -204,7 +203,6 @@ class SupplierTypeController extends CodeMaintenanceController {
         let params = {
             code : row.vendorType,
             description : row.vendorTypeDesc,
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
         this.supplierTypeService.createSupplierType(params).then(data => {
@@ -222,24 +220,28 @@ class SupplierTypeController extends CodeMaintenanceController {
                     }
                 }else{
                     defer.resolve();
+                    this.loadSupplierTypeList();
                 }
         });;
     }
+
     reactivate(){
         $log.info('reactivating Supplier Type');
         let params = {
             code : this.insertRowData.data.vendorType,
             description : this.insertRowData.data.vendorTypeDesc,
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }     
         this.supplierTypeService.reactivateSupplierType(params).then(data =>{            
             this.insertRowData.data.vendorTypeDesc = data.srVendorType.vendorTypeDesc;
+            this.insertRowData.data.dateRevised = data.srVendorType.dateRevised;
+            this.insertRowData.data.revisedBy = data.srVendorType.revisedBy;
             $log.info('Received: ', data);
             this.supplierTypeListGridData.splice(this.supplierTypeListGridData.length-1, 0, this.insertRowData.data);
             getGridInstance(this.gridContainer).refresh();
         });        
     }
+
     refreshPage(){
         getGridInstance(this.gridContainer).refresh();
     }
