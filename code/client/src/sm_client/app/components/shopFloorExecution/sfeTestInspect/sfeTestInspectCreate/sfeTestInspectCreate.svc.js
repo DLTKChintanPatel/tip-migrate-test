@@ -549,6 +549,11 @@ class sfeTestInspectCreateService {
                 invalid: false,
                 tooltip: ""
             },
+            comSiteCode: {
+                required: false,
+                invalid: false,
+                tooltip: ""
+            },
             comRefDes: {
                 required: true,
                 invalid: false,

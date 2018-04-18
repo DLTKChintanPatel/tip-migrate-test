@@ -36,6 +36,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
         this.scope = $scope;
+        this.currentWorkflow = {};
         this.setIsStatusViewOnly(false);
         this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
 
@@ -1429,7 +1430,33 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
     }
-
+    openWorkflowModal(){
+        //set temp values for NC data for binding
+        this.currentWorkflow.ncPo = this.ncRecord.ncPo;
+        this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
+        this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
+        this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
+        this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
+        this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
+        this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
+        this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
+        this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
+        angular.element('#workflowModal').modal('show');
+    }
+    saveWorkflow(){
+        this.ncRecord.ncPo = this.currentWorkflow.ncPo;
+        this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
+        this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
+        this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
+        this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
+        this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
+        this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
+        this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+        angular.element('#workflowModal').modal('hide');
+    }
+    cancelWorkflow(){
+        angular.element('#workflowModal').modal('hide');
+    }
     getTraceByLotGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
             gridConfig['columns'] = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0],this.isTraceBySerial);
