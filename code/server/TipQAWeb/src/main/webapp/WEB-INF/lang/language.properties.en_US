@@ -381,6 +381,9 @@ NC_MODEL_NUMBER = End Use Part/Model Number
 RELEASE_NUM_REQUIRES_PO = Release Number requires a PO Number to be entered
 TRACEABILITY = Traceability
 PHYSICAL_ACCOUNTABILITY = Physical Accountability
+FAIL_CHAIN = Failure Chain
+FAIL_CHAIN_LEVEL = Failure Chain Level
+ORIGINATING_WORK_ORDER = Originating Work Order
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -1134,6 +1137,7 @@ INVALID_ASSIGNEE = Entered Login Id/Approval Group is Invalid
 NC_APPROVALS =  Approvals
 INVESTIGATION = Investigation
 INVESTIGATION_REQUIRED = Investigation Description required and found empty for letter
+ITEM_DETAILS = Item Details
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

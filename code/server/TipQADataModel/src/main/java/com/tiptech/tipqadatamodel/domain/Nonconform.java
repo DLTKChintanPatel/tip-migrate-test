@@ -154,6 +154,7 @@ public class Nonconform  implements java.io.Serializable {
      private Long reworkStepOrder;//Added for issue 31427.
      private Long reworkStepOrderSub;//Added for issue 31427.
      private String ncPnDesc;
+     private String binLocationCode;
 
     public Nonconform() {
     }
@@ -177,7 +178,7 @@ public class Nonconform  implements java.io.Serializable {
         this.assocWorkOrderAdded = assocWorkOrderAdded;
         this.assocReceiverAdded = assocReceiverAdded;
     }
-    public Nonconform(long nonconformPk, long ncsn, String ncPn, String ncStatus, String ncType, Long ncTypeRev, String ncSupplier, Date ncDateDis, String ncnumber, Long modLinkSn, String ncWhoResp, String ncDeptResp, String ncSummary, BigDecimal ncPnCost, BigDecimal ncQtyNc, BigDecimal ncLotQty, BigDecimal ncQtyInsp, Date ncDateCreat, String ncPo, Long ncLn, String ncRecNum, String ncInspector, String ncSupPn, String ncDrawNum, String ncDrawRev, Date ncDatePre, Date ncDateCls, String ncSerials, String ncBuyer, String ncCommodity, String ncContract, String ncProject, String ncPriority, String ncRev, String modLinkFrom, String ncProgramcode, String ncLocation, String patternFormat, Date ncDateCca, String ncFactoryCode, String ncPnRev, Long supplierRateQty, String typeSrClass, String ncFailChain, Long ncFailChainLvl, String ncReferenceDoc, String editSerials, Date ncDateAppr, String whoModified, Date dateModified, String operationCode, String manufacturer, String modLinkBroken, Date dueDate, String popupComplete, Date nextEscDate, String lastEscLoginid, String planner, String processCode, String workCenter, String businessUnit, String customerNumber, long revision, String ncEndItemSn, Long approvalMtsn, long attachGrpAppr, Long releaseNum, String lotNumber, String workOrder, String originatingWorkOrder, String ncModelNumber, String fracasIdentifier, String ncDocumentPriority, String isIdentPopupRevised, String isApprovalTextRevised, String isApprovalAttachmentRevised, String isKeyDataModified, String siteCode, String customerNcnumber, String heatCode, String traceCode, String taskPlanComplete, String dmDocRev, String ncLotControlled, String ncPartCriticality, String mfgPartNumber, String partFamily, String productGroup, String productSubgroup, Long escsn, String workSupervisor, Date dateCheckedIn, Date dateCheckedOut, Date dateReleased, String checkedInBy, String checkedOutBy, String releasedBy, Long physAccountMtsn, String checkedStatus, String salesOrderNumber, String salesOrderLineNumber, String ncToolNum, String gtCommRefNum, String assocWorkOrderAdded, String assocReceiverAdded, Long stepOrder, Long stepOrderSub, BigDecimal partExtendedCost, String holdOperationCode, Long holdStepOrder, Long holdStepOrderSub, String reworkOperationCode, Long reworkStepOrder, Long reworkStepOrderSub) {
+    public Nonconform(long nonconformPk, long ncsn, String ncPn, String ncStatus, String ncType, Long ncTypeRev, String ncSupplier, Date ncDateDis, String ncnumber, Long modLinkSn, String ncWhoResp, String ncDeptResp, String ncSummary, BigDecimal ncPnCost, BigDecimal ncQtyNc, BigDecimal ncLotQty, BigDecimal ncQtyInsp, Date ncDateCreat, String ncPo, Long ncLn, String ncRecNum, String ncInspector, String ncSupPn, String ncDrawNum, String ncDrawRev, Date ncDatePre, Date ncDateCls, String ncSerials, String ncBuyer, String ncCommodity, String ncContract, String ncProject, String ncPriority, String ncRev, String modLinkFrom, String ncProgramcode, String ncLocation, String patternFormat, Date ncDateCca, String ncFactoryCode, String ncPnRev, Long supplierRateQty, String typeSrClass, String ncFailChain, Long ncFailChainLvl, String ncReferenceDoc, String editSerials, Date ncDateAppr, String whoModified, Date dateModified, String operationCode, String manufacturer, String modLinkBroken, Date dueDate, String popupComplete, Date nextEscDate, String lastEscLoginid, String planner, String processCode, String workCenter, String businessUnit, String customerNumber, long revision, String ncEndItemSn, Long approvalMtsn, long attachGrpAppr, Long releaseNum, String lotNumber, String workOrder, String originatingWorkOrder, String ncModelNumber, String fracasIdentifier, String ncDocumentPriority, String isIdentPopupRevised, String isApprovalTextRevised, String isApprovalAttachmentRevised, String isKeyDataModified, String siteCode, String customerNcnumber, String heatCode, String traceCode, String taskPlanComplete, String dmDocRev, String ncLotControlled, String ncPartCriticality, String mfgPartNumber, String partFamily, String productGroup, String productSubgroup, Long escsn, String workSupervisor, Date dateCheckedIn, Date dateCheckedOut, Date dateReleased, String checkedInBy, String checkedOutBy, String releasedBy, Long physAccountMtsn, String checkedStatus, String salesOrderNumber, String salesOrderLineNumber, String ncToolNum, String gtCommRefNum, String assocWorkOrderAdded, String assocReceiverAdded, Long stepOrder, Long stepOrderSub, BigDecimal partExtendedCost, String holdOperationCode, Long holdStepOrder, Long holdStepOrderSub, String reworkOperationCode, Long reworkStepOrder, Long reworkStepOrderSub, String binLocationCode) {
        this.nonconformPk = nonconformPk;
        this.ncsn = ncsn;
        this.ncPn = ncPn;
@@ -292,6 +293,7 @@ public class Nonconform  implements java.io.Serializable {
        this.reworkOperationCode = reworkOperationCode;
        this.reworkStepOrder = reworkStepOrder;
        this.reworkStepOrderSub = reworkStepOrderSub;
+       this.binLocationCode = binLocationCode;
     }
    
     public long getNonconformPk() {
@@ -1106,7 +1108,15 @@ public class Nonconform  implements java.io.Serializable {
     public void setNcPnDesc(String ncPnDesc) {
         this.ncPnDesc = ncPnDesc;
     }
-    
+
+    public String getBinLocationCode() {
+        return binLocationCode;
+    }
+
+    public void setBinLocationCode(String binLocationCode) {
+        this.binLocationCode = binLocationCode;
+    }
+
 }
 
 
