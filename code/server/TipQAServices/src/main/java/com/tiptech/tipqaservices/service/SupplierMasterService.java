@@ -741,7 +741,7 @@ public class SupplierMasterService {
 
             this.updateProcessCapabilityMemoText(supplierCapability);
             if (isNew) {
-                srPCode = new SrPCodes();
+                //srPCode = new SrPCodes();
                 BeanUtils.copyProperties(supplierCapability, srPCode);
                 List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
                 for (int i = 0; i < processCodes.size(); i++) {
@@ -767,11 +767,12 @@ public class SupplierMasterService {
             if (canSave) {
                 this.updateSrPCode(srPCode, req);
                 boolean success = supplierProcessCapabilityDAO.updateSupplierProcessCapability(srPCode);
-                if (success && (supplierCapability.getBusinessUnit().equals(supplierCapability.getOrigBusinessUnit()))) {
-                    //Don't do anything on delete
-                    //Don't do anything when process code is coming from MBU
-                    this.updateGHostVendorProcess(supplierCapability, req);
-                }
+//                if (success && (supplierCapability.getBusinessUnit().equals(supplierCapability.getOrigBusinessUnit()))) {
+//                    //Don't do anything on delete
+//                    //Don't do anything when process code is coming from MBU
+//                    this.updateGHostVendorProcess(supplierCapability, req);
+//                }
+                this.updateGHostVendorProcess(supplierCapability, req);
                 response.setSuccess(success);
             }
         }
@@ -1154,16 +1155,23 @@ public class SupplierMasterService {
         SrCommodityStatus partStatus = null;
         SrCommodityStatusSaveResponseDTO partStatusResponse = null;
         for (SrCommodityStatusSaveRequestDTO record : commodityRecords) {
+            boolean isNew;
             partStatus = srCommodityStatusDAO.getCommodityStatus(record.getCommRefNum(), record.getSupplierNumber(), record.getSiteCode(), record.getBusinessUnit());
             if (partStatus == null) {
                 record.setSrCommodityStatusPk(0L);
+                isNew = true;
             } else {
                 record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+                isNew = false;
             }
             SrCommodityStatus commodityStatus = new SrCommodityStatus();
             BeanUtils.copyProperties(record, commodityStatus, "");
 
             boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus);
+            
+            if ( success ) {
+                success = srCommodityStatusDAO.updateGHostVendorCommodityStatus( record.getBusinessUnit(), record.getSupplierNumber(), record.getSupplierStatus(), record.getSiteCode(), record.getCommRefNum() );
+            }
 
             //responseRecords.add(partStatusResponse);
         }
@@ -1256,7 +1264,7 @@ public class SupplierMasterService {
     }
 
     public Boolean deleteCommodityStatus(SrCommodityStatusSaveRequestDTO req) {
-
+        Boolean result = false;
         SrCommodityStatus commodityStatus = srCommodityStatusDAO.getCommodityStatus(req.getCommRefNum(),
                 req.getSupplierNumber(),
                 req.getSiteCode(),
@@ -1264,9 +1272,13 @@ public class SupplierMasterService {
         if (commodityStatus == null) {
             return false;
         } else {
-            return supplierMasterDAO.deleteCommodityStatus(commodityStatus.getSrCommodityStatusPk());
+            result = supplierMasterDAO.deleteCommodityStatus(commodityStatus.getSrCommodityStatusPk());
         }
-
+        // mark G_HOST record deleted
+        if ( result ) {
+            result = srCommodityStatusDAO.deleteGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getCommRefNum() );
+        }
+        return result;
     }
 
     public CommCodeListResponseDTO getCommCodeList(CodeRequestDTO req) {
