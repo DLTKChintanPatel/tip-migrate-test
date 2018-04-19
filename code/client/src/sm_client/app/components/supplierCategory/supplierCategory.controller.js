@@ -743,7 +743,6 @@ class SupplierCategoryController extends ComponentController {
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
-            "rStatus": "A",
             "mtsn": histInfo.commentsMtsn,
             "businessUnit": histInfo.businessUnit
         }
