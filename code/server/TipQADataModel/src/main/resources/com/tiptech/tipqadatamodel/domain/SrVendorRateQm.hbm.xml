@@ -46,77 +46,77 @@
       </column>
     </property>
     <property name="ncOverall" type="big_decimal">
-      <column name="NC_OVERALL" precision="12">
+      <column name="NC_OVERALL" precision="12" scale="2">
         <comment>NC True Rating Current Month Overall</comment>
       </column>
     </property>
     <property name="poOverall" type="big_decimal">
-      <column name="PO_OVERALL" precision="12">
+      <column name="PO_OVERALL" precision="12" scale="2">
         <comment>PO Rating Current Month Overall</comment>
       </column>
     </property>
     <property name="qmiOverall" type="big_decimal">
-      <column name="QMI_OVERALL" precision="12">
+      <column name="QMI_OVERALL" precision="12" scale="2">
         <comment>QMI Rating Current Month Overall</comment>
       </column>
     </property>
     <property name="delivery1Month" type="big_decimal">
-      <column name="DELIVERY_1_MONTH" precision="12">
+      <column name="DELIVERY_1_MONTH" precision="12" scale="2">
         <comment>One Month PO Delivery and Receiving Delivery Blended Ratings</comment>
       </column>
     </property>
     <property name="delivery3Month" type="big_decimal">
-      <column name="DELIVERY_3_MONTH" precision="12">
+      <column name="DELIVERY_3_MONTH" precision="12" scale="2">
         <comment>Three Months PO Delivery and Receiving Delivery Blended Ratings</comment>
       </column>
     </property>
     <property name="delivery6Month" type="big_decimal">
-      <column name="DELIVERY_6_MONTH" precision="12">
+      <column name="DELIVERY_6_MONTH" precision="12" scale="2">
         <comment>Six Months PO Delivery and Receiving Delivery Blended Ratings</comment>
       </column>
     </property>
     <property name="delivery12Month" type="big_decimal">
-      <column name="DELIVERY_12_MONTH" precision="12">
+      <column name="DELIVERY_12_MONTH" precision="12" scale="2">
         <comment>Twelve Months PO Delivery and Receiving Delivery Blended Ratings</comment>
       </column>
     </property>
     <property name="dpmo" type="big_decimal">
-      <column name="DPMO" precision="12">
+      <column name="DPMO" precision="12" scale="2">
         <comment>DPMO Rating Current Month Overall</comment>
       </column>
     </property>
     <property name="yieldPercent" type="big_decimal">
-      <column name="YIELD_PERCENT" precision="12">
+      <column name="YIELD_PERCENT" precision="12" scale="2">
         <comment>DPMO Percent Rating Current Month</comment>
       </column>
     </property>
     <property name="totalDefectQty" type="big_decimal">
-      <column name="TOTAL_DEFECT_QTY" precision="14">
+      <column name="TOTAL_DEFECT_QTY" precision="14" scale="4">
         <comment>Total Defect Quantity for DPMO rating</comment>
       </column>
     </property>
     <property name="totalOpportunityCount" type="big_decimal">
-      <column name="TOTAL_OPPORTUNITY_COUNT" precision="14">
+      <column name="TOTAL_OPPORTUNITY_COUNT" precision="14" scale="0">
         <comment>Total Opportunity Count for DPMO rating</comment>
       </column>
     </property>
     <property name="totalReceivingQty" type="big_decimal">
-      <column name="TOTAL_RECEIVING_QTY" precision="14">
+      <column name="TOTAL_RECEIVING_QTY" precision="14" scale="4">
         <comment>Total Receiving Quantity for DPMO rating</comment>
       </column>
     </property>
     <property name="ncOverallLots" type="big_decimal">
-      <column name="NC_OVERALL_LOTS" precision="12">
+      <column name="NC_OVERALL_LOTS" precision="12" scale="2">
         <comment>Lots Rated for NC Rating</comment>
       </column>
     </property>
     <property name="ncOverallPieces" type="big_decimal">
-      <column name="NC_OVERALL_PIECES" precision="14">
+      <column name="NC_OVERALL_PIECES" precision="14" scale="4">
         <comment>Pieces Rated for NC Rating</comment>
       </column>
     </property>
     <property name="ncOverallFinal" type="big_decimal">
-      <column name="NC_OVERALL_FINAL" precision="12">
+      <column name="NC_OVERALL_FINAL" precision="12" scale="2">
         <comment>NC Final Rating Current Month Overall</comment>
       </column>
     </property>
@@ -146,27 +146,27 @@
       </column>
     </property>
     <property name="poPercentOutstanding" type="big_decimal">
-      <column name="PO_PERCENT_OUTSTANDING" precision="12">
+      <column name="PO_PERCENT_OUTSTANDING" precision="14" scale="4">
         <comment>Percent of Total Outstanding Quantity</comment>
       </column>
     </property>
     <property name="poPercentEarly" type="big_decimal">
-      <column name="PO_PERCENT_EARLY" precision="12">
+      <column name="PO_PERCENT_EARLY" precision="14" scale="4">
         <comment>Percent of Number of Parts Delivered Before Allowable Days Early</comment>
       </column>
     </property>
     <property name="poPercentLate" type="big_decimal">
-      <column name="PO_PERCENT_LATE" precision="12">
+      <column name="PO_PERCENT_LATE" precision="14" scale="4">
         <comment>Percentage of Number of Parts Delivered After Allowable Days Late</comment>
       </column>
     </property>
     <property name="poDelivery" type="big_decimal">
-      <column name="PO_DELIVERY" precision="12">
+      <column name="PO_DELIVERY" precision="14" scale="4">
         <comment>Weighted PO Delivery</comment>
       </column>
     </property>
     <property name="caTaskPlanLateAction" type="big_decimal">
-      <column name="CA_TASK_PLAN_LATE_ACTION" precision="12">
+      <column name="CA_TASK_PLAN_LATE_ACTION" precision="12" scale="2">
         <comment>Corrective Action Task Plan Late Actions: The number of Corrective Action Documents chargeable against a Supplier with a Task Plan Action Due Date that has not been met by
                 the Supplier.</comment>
       </column>
