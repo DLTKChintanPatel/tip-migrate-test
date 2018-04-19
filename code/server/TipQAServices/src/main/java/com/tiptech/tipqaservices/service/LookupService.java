@@ -7,7 +7,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -24,6 +26,8 @@ import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
@@ -33,6 +37,8 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
@@ -61,6 +67,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
@@ -75,6 +82,7 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -144,6 +152,12 @@ public class LookupService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
+        
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
     
     @Autowired
     private RiRecordDAO riRecordDAO;
@@ -477,7 +491,23 @@ public class LookupService {
         response.setReceiverList(receiverList);
         return response;
     }
-      
+    
+    public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(FindFormInspectionSkillLevelRequestDTO req){
+        InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), businessUnits);
+        response.setgInspSkillLevel(skillLevelList);
+        return response;
+    }
+    
+    public DefectCodeListResponseDTO getDefectCodesList(DefectCodeFindFormRequestDTO req){
+        DefectCodeListResponseDTO response = new DefectCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(req, businessUnits);
+        response.setgDefectCodes(defectCodes);
+        return response;
+    }
+    
 }
 
 

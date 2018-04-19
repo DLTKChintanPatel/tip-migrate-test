@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -23,6 +25,8 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
+import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
@@ -326,6 +330,48 @@ public class ShopFloorController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new BaseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting", method = RequestMethod.PUT)
+    public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(@RequestBody OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO req) {
+        RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO resp = null;
+        try {
+                resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/updateRouteCodeTemplateList", method = RequestMethod.PUT)
+    public RouteCodeTemplateListUpdateDTO updateRouteCodeTemplateList(@RequestBody RouteCodeTemplateListUpdateDTO req) {
+        RouteCodeTemplateListUpdateDTO resp = null;
+        try {
+                resp = shopFloorService.updateRouteCodeTemplateList(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new RouteCodeTemplateListUpdateDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/updateOpenWOWithOperationRoutingRecords", method = RequestMethod.PUT)
+    public OpenWOWithWaitingOperationRoutingRecordsUpdateDTO updateOpenWOWithOperationRoutingRecords(@RequestBody OpenWOWithWaitingOperationRoutingRecordsUpdateDTO req) {
+        OpenWOWithWaitingOperationRoutingRecordsUpdateDTO resp = null;
+        try {
+                resp = shopFloorService.updateOpenWOWithWaitingOperationRoutingRecords(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
             resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

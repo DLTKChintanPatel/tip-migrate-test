@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import com.tiptech.tipqaservices.service.OperationCodeService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -94,6 +96,20 @@ public class OperationCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveOrUpdateOperationCodeData", method = RequestMethod.PUT)
+    public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveOperationCodeDataRequestDTO request){
+        SaveOperationCodeResponseDTO response = null;
+        try {
+            response = operationCodeService.saveOrUpdateOpeartionCodeData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOperationCodeResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

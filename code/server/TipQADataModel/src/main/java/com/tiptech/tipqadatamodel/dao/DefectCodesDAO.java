@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -216,5 +218,29 @@ public class DefectCodesDAO {
         }
 
         return response;
+    }
+    
+    public List<GDefectCodes> getDefectCodesList(DefectCodeFindFormRequestDTO request, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!StringHelper.isNullorEmpty(request.getDefectCode())){
+            if(request.getDefectCode().contains("%") || request.getDefectCode().contains("_")){
+                cr.add(Restrictions.like("defectCode", request.getDefectCode()));
+            }else{
+                cr.add(Restrictions.eq("defectCode", request.getDefectCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getDefLongDesc())){
+            if(request.getDefLongDesc().contains("%") || request.getDefLongDesc().contains("_")){
+                cr.add(Restrictions.like("defLongDesc", request.getDefLongDesc()));
+            }else{
+                cr.add(Restrictions.eq("defLongDesc", request.getDefLongDesc()));
+            }
+        }
+//        cr.add(Restrictions.eq("RStatus", "A")); 
+        
+        List<GDefectCodes> result = cr.list();
+        return result;
     }
 }
