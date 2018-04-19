@@ -533,5 +533,9 @@
     <property name="reworkStepOrderSub" type="java.lang.Long">
       <column name="REWORK_STEP_ORDER_SUB" precision="10" scale="0"/>
     </property>
+    <property name="binLocationCode" type="string">
+      <column length="60" name="BIN_LOCATION_CODE">
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

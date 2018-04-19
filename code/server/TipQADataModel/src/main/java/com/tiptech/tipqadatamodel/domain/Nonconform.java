@@ -154,7 +154,9 @@ public class Nonconform  implements java.io.Serializable {
      private Long reworkStepOrder;//Added for issue 31427.
      private Long reworkStepOrderSub;//Added for issue 31427.
      private String ncPnDesc;
-     private String binLocationCode;
+     private String binLocationCode; // WR-II-35481-0160
+     private String unitOfMeasure;   // WR-II-35481-0155
+     private String mslLevel;        // WR-II-35481-0154
 
     public Nonconform() {
     }
@@ -1115,6 +1117,22 @@ public class Nonconform  implements java.io.Serializable {
 
     public void setBinLocationCode(String binLocationCode) {
         this.binLocationCode = binLocationCode;
+    }
+
+    public String getUnitOfMeasure() {
+        return unitOfMeasure;
+    }
+
+    public void setUnitOfMeasure(String unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
+    }
+
+    public String getMslLevel() {
+        return mslLevel;
+    }
+
+    public void setMslLevel(String mslLevel) {
+        this.mslLevel = mslLevel;
     }
 
 }

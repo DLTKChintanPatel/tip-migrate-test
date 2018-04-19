@@ -384,6 +384,10 @@ PHYSICAL_ACCOUNTABILITY = Physical Accountability
 FAIL_CHAIN = Failure Chain
 FAIL_CHAIN_LEVEL = Failure Chain Level
 ORIGINATING_WORK_ORDER = Originating Work Order
+UNIT_OF_MEASURE = Unit Of Measure
+ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
+ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
+YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
