@@ -626,6 +626,7 @@ OVERRIDE_NUMBER_OF_DAYS = Override number of days
 WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
 RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = Reset Qualified Lots to Zero for supplier's parts
 DATE_SI_DUE = Date Source Inspection Due
+TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = Turn off Skip Lot for the Supplier's parts
 
 #SRCAT CA screen
 CORRECTIVE_ACTIONS_POINTS =  Corrective Actions Points
@@ -646,10 +647,16 @@ RECEIVERS_WITH_NO_DATE = Receivers with no Date
 IGNORE_BLANK_DATES = Ignore Blank Dates
 TREAT_BLANK_DATES_AS_ON_TIME = Treat Blank Dates as on Time
 DELIVERY_WEIGHTING = Delivery Weighting
+DELIVERY_WEIGHTING_PIECES = Delivery Weighting Pieces
+DELIVERY_WEIGHTING_LOTS = Delivery Weighting Lots
 PIECES = Pieces
 LOTS = Lots
 QUALITY_WEIGHTING = Quality Weighting
+QUALITY_WEIGHTING_PIECES = Quality Weighting Pieces
+QUALITY_WEIGHTING_LOTS = Quality Weighting Lots
 DELIVERY_WINDOW = Delivery Window
+DELIVERY_WINDOW_ALLOW_EARLY = Delivery Window Allowable days early
+DELIVERY_WINDOW_ALLOW_LATE = Delivery Window Allowable days late
 ALLOWABLE_DAYS_EARLY = Allowable days early
 ALLOWABLE_LATE = Allowable days late
 DAYS_EARLY_LATE = Days (Early/Late)
@@ -662,6 +669,8 @@ USE_NC_DISPOSITION_SCALE_FACTORS = Use NC Disposition Scale Factors
 NC_DISPOSITION = NC Disposition
 NC_SCALE_FACTOR = Scale Factor
 NONCONFORMANCE_WEIGHT = NonConformance Weight
+NONCONFORMANCE_WEIGHT_PIECES = NonConformance Weight Pieces
+NONCONFORMANCE_WEIGHT_LOTS = NonConformance Weight Lots
 
 #SRCAT Blended Rating screen
 DELIVERY_SETTINGS = Delivery Settings
@@ -687,6 +696,11 @@ CAPABILITY = Capability
 SUPPLIER_TYPE = Supplier Type
 PART_STATUS_EFFECTIVE_FROM = PART Status Effective From
 PART_STATUS_EFFECTIVE_TO = PART Status Effective To
+VALIDATE_PART_NUMBER = Part Number Validate
+VALIDATE_CAPABILITY = Capability Validate
+VALIDATE_VENDOR = Supplier Type Validate
+VALIDATE_COMMODITY = Commodity Code Validate
+ALERT_USE_RATE = Alert Use Rate
 
 #SRCAT Reporting screen
 DEFAULT_RATING_ALERT_NOTIFICATION = Default Rating Alert Notification
@@ -713,6 +727,56 @@ Receiving_Date_MRP_Needed = Receiving Date MRP Needed
 PO_Date_Scheduled = PO Date Scheduled
 PO_Date_Originally_Promised = PO Date Originally Promised
 PO_Date_MRP_Needed = PO Date MRP Needed
+ADJ_FACTOR_BUS_CODE = Adjust Factor Business Code
+ADJ_FACTOR_LABOR_TYPE = Adjust Factor Labor Type
+ADJ_FACTOR_QUAL_RATING = Adjust Factor Quality Rating
+ADJ_FACTOR_DELIVERY_RATING = Adjust Factor Delivery Rating
+ADJ_FACTOR_PRICE_RATING = Adjust Factor Price Rating
+ADJ_FACTOR_OTHER_RATING = Adjust Factor Other Rating
+OVR_SET_BUS_CODE = Overall Setting Business Code
+OVR_SET_LABOR_TYPE = Overall Setting Labor Type
+OVR_SET_QUAL_RATING = Overall Setting Quality Rating
+OVR_SET_DELIVERY_RATING = Overall Setting Delivery Rating
+OVR_SET_PRICE_RATING = Overall Setting Price Rating
+OVR_SET_OTHER_RATING = Overall Setting Other Rating
+OVR_SET_RECEIVE_NC_WEIGHT = Overall Setting Receiving Final NC Rating Weight
+OVR_SET_PROC_NC_WEIGHT = Overall Setting Production Final NC Rating Weight
+QUAL_SET_BUS_CODE = Quality Setting Business Code
+QUAL_SET_LABOR_TYPE = Quality Setting Labor Type
+QUAL_SET_QUAL_RATING = Quality Setting Quality Rating
+QUAL_SET_DELIVERY_RATING = Quality Setting Delivery Rating
+QUAL_SET_PRICE_RATING = Quality Setting Price Rating
+QUAL_SET_OTHER_RATING = Quality Setting Other Rating
+QUAL_SET_RI_DELIVER_WEIGHT = Quality Setting RI Delivery Rating Weight
+QUAL_SET_RECEIVE_NC_WEIGHT = Quality Setting Receiving Final NC Rating Weight
+QUAL_SET_PROD_NC_WEIGHT = Quality Setting Production Final NC Rating Weight
+CA_ALLOW_NEGATIVE = Treat Negative True CA Rating as '0' When Performina Final CA Rating Calculation
+NC_PROD_LOTS = NC Production Lots
+NC_PROD_PIECES = NC Production Pieces
+NC_RECEIVE_LOTS = NC Receiving Lots
+NC_RECEIVE_PIECES = NC Receiving Pieces
+NC_DETAIL_ON_LETT = NC Detail on Letter
+VALUE_FOR_NO_ACTIVE = Value for no Active
+VALUE_FOR_NO_RECPT = Value for no Receipt
+MENUCOPYRIGHT = Menu Copyright
+RTNG_TYPE_ON_LETT = Rating Type on Letter
+SUPL_STAT_FOR_CALC = Supplier Status for Calculation
+RI_DELIVERY_DATE = RI Delivery Date
+QUAL_USES_RECEIVED_DATE = Base Quality Ratings on Received Date
+CA_STATUS_RATE = Base Rating on When Each CA was Assigned Status
+USE_WORK_DAYS = Use Work Days for Calculations
+USE_CAUSE_CODE_FOR_COUNT = Use Cause Code (from Cause / Corrective Action Tab) for Counting
+VAL_FOR_NO_MONTH = Initial Rating Applied to a New Supplier Prior to Any Activity
+RECALC_CA_DUE_ON_STAT = Recalculate the CA Response Due Date Based on the Above Status
+NC_ALLOW_NEG = Allow NC Negative Rating
+NC_ALLOW_LINE_QTY_EXCEED = Allow Total NC Line Quantity to Exceed the NC Quantity Nonconforming
+VAL_FOR_DORMANT = Rating Applied if Rating Period is Dormant
+COMMENTS_MTSN = Comments MTSN
+ATTACH_GROUP = Attachment Group
+EX_RECEIVER_WITH_BUYER = Exclude Receivers with this Part Buyer
+USE_IN_SKIP_LOT = Category used in Skip Lot processing
+SKIP_LOT_REQ_RATING = Rating Required to be eligible for Supplier Skip Lot Processing
+SKIP_LOT_USE_RATING = Use Rating Of
 
 #SRCAT Tab names
 GENERAL = General
@@ -734,6 +798,13 @@ WEIGHT = Weight
 
 #SRCAT PO SCREEN
 PO_WITH_NO_DATE= PO with no Date
+PO_RATE_METHOD = PO Rate Method
+ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type
+PO_DELIVERY_PIECES = PO Delivery Pieces
+PO_DELIVERY_LOTS = PO Delivery Lots
+PO_TREAT_BLANK_DATES_AS_ON_TIME = PO Treat Blank Dates as on Time
+PO_DELIVERY_WINDOW_ALLOW_EARLY = PO Delivery Window Allowable days early
+PO_DELIVERY_WINDOW_ALLOW_LATE = PO Delivery Window Allowable days late
 
 #SRCAT WARNING MESSAGE
 GENERAL_SR_CATEGORY_WARNING_MESSAGE = SR Category is required.
