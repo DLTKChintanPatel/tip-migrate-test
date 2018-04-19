@@ -796,6 +796,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
             this.isQicWeightsUpdating = true;
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
@@ -804,6 +808,10 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
         } 
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
@@ -826,7 +834,12 @@ class SupplierCategoryController extends ComponentController {
                 this.qiTotal = 0;
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
-            this.isQicWeightsUpdating = true;     
+            this.isQicWeightsUpdating = true; 
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
+                
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -1333,6 +1346,14 @@ class SupplierCategoryController extends ComponentController {
         } else {
             openTab(event1, 'list');
         }
+    }
+
+    openHistoryTab(event2) {
+        this.historyGridData = [];
+        var dataGrid = getGridInstance(this.historyGridContainer);
+        dataGrid.refresh();
+        this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;
+        openTab(event2, 'history');
     }
 
     donotUpdateSrCat(event) {
