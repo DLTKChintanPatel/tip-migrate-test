@@ -217,16 +217,16 @@ activate() {
                     //     }
                     // ];
                 }
-                // if (col.dataField === 'commDesc') {
-                //     col.calculateCellValue = function(rowData) {
-                //         for(let i=0;i<self1.comodityCodeList.length; i++){
-                //             if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
-                //             {
-                //                 return self1.comodityCodeList[i].commDesc;
-                //             }
-                //         }
-                //     }
-                // }
+                if (col.dataField === 'commDesc') {
+                    col.calculateCellValue = function(rowData) {
+                        for(let i=0;i<self1.comodityCodeList.length; i++){
+                            if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
+                            {
+                                return self1.comodityCodeList[i].commDesc;
+                            }
+                        }
+                    }
+                }
             });
         } 
         gridConfig['onRowRemoving'] = (e) => {
@@ -418,34 +418,34 @@ activate() {
         return true;
     }
 
-    saveData(){
-        this.gridInstance.saveEditData();
+    // saveData(){
+    //     this.gridInstance.saveEditData();
 
-        let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
+    //     let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
      
-        if (!this.newRow.commRefNum){
-            this.warningMessage = this.vari[0].ENTER_COMM_CODE;
-            angular.element('#warningMess').modal('show');
-        } else if (obj) {
-            this.warningMessage = this.vari[0].DUPLICATE;
-            angular.element('#warningMess').modal('show');
-        } else if (!this.newRow.supplierStatus){
-            this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
-            angular.element('#warningMess').modal('show');
-        } else {
-            this.smCommodityGridData = this.dataService.saveCommodityStatus(this.newRow)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message
-                    angular.element("#warningMess").modal("show")   
-                }   
-            this.loadSMCommodityGrid();
-            }); 
+    //     if (!this.newRow.commRefNum){
+    //         this.warningMessage = this.vari[0].ENTER_COMM_CODE;
+    //         angular.element('#warningMess').modal('show');
+    //     } else if (obj) {
+    //         this.warningMessage = this.vari[0].DUPLICATE;
+    //         angular.element('#warningMess').modal('show');
+    //     } else if (!this.newRow.supplierStatus){
+    //         this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
+    //         angular.element('#warningMess').modal('show');
+    //     } else {
+    //         this.smCommodityGridData = this.dataService.saveCommodityStatus(this.newRow)
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.data.message) {
+    //                 this.warningMessage = data.data.message
+    //                 angular.element("#warningMess").modal("show")   
+    //             }   
+    //         this.loadSMCommodityGrid();
+    //         }); 
             
-        }   
+    //     }   
                 
-    }
+    // }
 
     clickDelete(){
         $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
@@ -474,8 +474,10 @@ activate() {
     //ddd: Need to change this whole saving method, and make consistant with Part Certification
     processMassUpdate(){
         this.massUpdateRecords = [];
-            let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        dataGrid.saveEditData().then( data => {
             let keys = this.smCommodityGridData;
+            let nr = this.newrow;
             if (keys.length > 0) {
                 for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
                     let massUpdateRecord = 
@@ -497,7 +499,7 @@ activate() {
                         this.warningMessage = this.vari[0].WARNING_FOR_COMMODITY_CODE_OR_SUPPLIER_STATUS
                         angular.element('#massUpdate').modal('hide');
                         angular.element('#warningMess').modal('show');
-                        return
+                        return;
                     }
                     
                 }
@@ -514,7 +516,9 @@ activate() {
                     this.loadSMCommodityGrid();
                 })
             }
-        angular.element('#massUpdate').modal('hide');   
+            angular.element('#massUpdate').modal('hide');   
+        });
+        
     }
 
     applyMenuItemAccess() {
