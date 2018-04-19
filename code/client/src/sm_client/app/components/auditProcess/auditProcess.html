@@ -26,17 +26,17 @@
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div>
     <div class="pull-right">
-        <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="New" ng-disabled="!vm.canEditAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('AM', vm.sequenceNumber)"><i class="fa fa-history"></i></button>
-        <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
-        <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
+        <button class="btn btn-primary btn-md" ng-attr-title="{{vm.vari[0].REACTIVATE}}" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
     </div>
 </h4>
 <div style="clear:both;">
