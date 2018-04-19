@@ -12,6 +12,10 @@ class OperationCodeQueryController extends OperationCodeController {
         this.domain = operationcodedomain;
         this.warningMessage = ""
         this.initializeVariables();
+        let self1= this;
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self1.vari = self.dataService.returnLanguage();
+        });
 
     }
 

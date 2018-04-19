@@ -10,11 +10,12 @@ import * as dx from 'DevExpress';
 import operationCodeSkillLevelRelationService from './operationCodeSkillLevelRelation.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
+import InspectionSkillLevelFindForm from '../../../common/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let operationcodeskilllevelrelation = angular.module('operationcodeskilllevelrelation', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable','inspectionskilllevelfindform'
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

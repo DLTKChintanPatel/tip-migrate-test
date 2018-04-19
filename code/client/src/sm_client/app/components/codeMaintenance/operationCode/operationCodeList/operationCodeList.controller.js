@@ -19,6 +19,9 @@ class OperationCodeListController extends OperationCodeController {
         this.warningMessage = "";
         this.loadData();
         let self1 = this
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self1.vari = self.dataService.returnLanguage();
+        });
         $scope.$on('OPERATION_RECORD_CHANGED', function(event,arg){
             self1.changeSelectedRow();
          });
@@ -49,8 +52,8 @@ class OperationCodeListController extends OperationCodeController {
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 0
+        gridConfig['scrolling'] = {
+            mode: 'virtual'
         }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
@@ -108,7 +111,7 @@ class OperationCodeListController extends OperationCodeController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedOperationRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
-            this.state.go("app.operationcode.operationcodedetails")
+            this.$state.go("app.operationcode.operationcodedetails")
         }
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {

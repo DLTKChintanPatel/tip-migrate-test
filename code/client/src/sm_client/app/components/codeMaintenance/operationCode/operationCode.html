@@ -11,10 +11,10 @@
             <button class="btn" title="Back"  ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward"  ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New"   ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="New"   ng-click="vm.createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete"   ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save"   ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel"  ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="Save"   ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel"  ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
         </div>
     </div>
     <div class="row margin-btn-rows">

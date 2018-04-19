@@ -1,0 +1,64 @@
+<!-- Factory Find Form -->
+<div class="modal" id="defectCodeFindForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FIND_SKILL_LEVEL}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findDefectCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDefectCodeQuery')">
+                        <a id="defectCodeQuery" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.QUERY}}
+                        </a>
+                    </li>
+                    <li id="defectCodeResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDefectCodeResult')">
+                        <a id="defectCodeResult" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findDefectCodeQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findDefectCodes()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.SKILL_LEVEL}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.defectCode" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.defLongDesc" />
+                        </div>
+                    </div>        
+                </div>
+                <div id="findDefectCodeResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-8 col-sm-4">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.defectCodeGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickDefectCodeOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.defectCodeListGridContainer" gridconfig="vm.defectCodeListGridConfig" results="vm.defectCodeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

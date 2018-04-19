@@ -94,6 +94,19 @@ class OperationCodeController extends ComponentController{
         };
     }
 
+    // save data
+    saveData(){
+        this.opCodeScope.$broadcast('SAVE_DATA');
+    }
+
+    cancelData(){
+        this.opCodeScope.$broadcast('CANCEL_DATA');
+    }
+
+    createNewOperationCode(){
+        this.opCodeScope.$broadcast('CREATE_OPERATION_CODE');
+    }
+
 
 }
 
