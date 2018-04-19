@@ -1085,30 +1085,18 @@ class ncDispositionController extends NonconformanceController {
     };
 
     clickPrevious() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.ncData.nclinesD[0].letterAndLine) {
-        //     return;
-        // }
         this.setActiveRecord(this.scope.currentNumber - 1);
     }
 
     clickNext() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.scope.highestLine) {
-        //     return;
-        // }
         this.setActiveRecord(this.scope.currentNumber + 1);
     }
 
     clickFirst() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.ncData.nclinesD[0].letterAndLine) {
-        //     return;
-        // }
         this.setActiveRecord(0);
     }
 
     clickLast() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesD) || this.ncLineItem.letterAndLine == this.scope.highestLine) {
-        //     return;
-        // }
         this.setActiveRecord(this.ncData.nclinesD.length - 1);
     }
 
