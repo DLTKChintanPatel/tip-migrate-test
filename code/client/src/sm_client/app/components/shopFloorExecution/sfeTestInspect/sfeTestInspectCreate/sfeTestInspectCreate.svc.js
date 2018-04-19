@@ -199,17 +199,6 @@ class sfeTestInspectCreateService {
                 showNavigationButtons: false,
                 visible: true
             },
-            stateStoring: {
-                enabled: true,
-                savingTimeout: 5000,
-                type: 'custom',
-                customLoad: () => {
-                    return this.dataService.getGridLayout(user, 'tirecordtools');
-                },
-                customSave: (e) => {
-                    return this.dataService.setGridLayout(user, 'tirecordtools', e);
-                }
-            },
             wordWrapEnabled: true,
             selection: { mode: 'single' }
         };
@@ -234,17 +223,6 @@ class sfeTestInspectCreateService {
             }],       
             onSelectionChanged: (e) => {
                me.tiRefDesRowSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
-            },     
-            stateStoring: {   
-                 enabled: true,
-                 savingTimeout: 5000,
-                 type: 'custom',
-                 customLoad: () => {
-                     return this.dataService.getGridLayout(this.dataService.getUser(), 'tiBOMRefDes')
-                 },
-                 customSave: (e) => {
-                     return this.dataService.setGridLayout(this.dataService.getUser(), 'tiBOMRefDes',e)
-                 }
             },
             wordWrapEnabled: false
         };
@@ -275,17 +253,6 @@ class sfeTestInspectCreateService {
             }],
             onSelectionChanged: (e) => {
                 me.tiPartRevSelected = angular.isObject(e) && angular.isObject(e.selectedRowsData[0])
-            },
-            stateStoring: {
-                 enabled: true,
-                 savingTimeout: 5000,
-                 type: 'custom',
-                 customLoad: () => {
-                     return this.dataService.getGridLayout(this.dataService.getUser(), 'tiBOMPartRev')
-                 },
-                 customSave: (e) => {
-                     return this.dataService.setGridLayout(this.dataService.getUser(), 'tiBOMPartRev',e)
-                 }
             },
             wordWrapEnabled: false
         };

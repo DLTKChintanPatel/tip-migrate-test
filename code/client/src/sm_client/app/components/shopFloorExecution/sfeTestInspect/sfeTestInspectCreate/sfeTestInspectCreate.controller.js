@@ -20,7 +20,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.service = sfeTestInspectCreateService;
 
         this.multiDefectGridContainer = 'multiDefectGridContainer';
-        this.multiDefectGridCanEdit = false;
+        this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
         this.initEnableDisableFlags();
         this.initAttachSettingsObjects();
@@ -64,8 +64,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
     }
     initMiscProperties() {
-        this.dataObject = null;
-        this.userData = null;
+        this.dataObject = {};
+        this.dataObject.component = [];
+        this.userData = {};
         this.isMultiple = false;
         this.isSerialized = false;
         this.inspQty = null;
@@ -160,14 +161,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
-        if (this.vari) {
-            this.multiDefectGridConfig = this.getGridConfiguration(this);
-        } else {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
-                self.vari = self.dataService.returnLanguage();
-                self.multiDefectGridConfig = self.getGridConfiguration(self);
-            });
-        }
+        this.multiDefectGridConfig = this.getGridConfiguration();
         // this.gridConfiguration = this.getGridConfiguration();
         if (this.dataObject.selectedDefectCode) {
             this.selectDefectCode();
@@ -221,60 +215,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // };
     }
 
-    // getGridConfiguration() {
-    //     $log.info('getGridConfiguration');
-    //     let data = this.dataObject.defectCodeList;
-
-    //     let gridConfiguration = {
-    //         bindingOptions: {
-    //             dataSource: 'vm.dataObject.component',
-    //             'editing.allowUpdating': 'true'
-    //         },
-    //         allowColumnReordering: true,
-    //         allowColumnResizing: true,
-    //         columnAutoWidth: false,
-    //         columns: this.service.getMultDefectColumns(data),
-    //         headerFilter: {
-    //             visible: true
-    //         },
-    //         rowAlternationEnabled: true,
-    //         onEditingStart: (e) => {
-    //             $log.info('onEditingStart');
-    //             let keys = this.grid().getSelectedRowKeys();
-    //             if (keys[0] !== e.key) {
-    //                 this.saveGridRowChanges();
-    //             }
-    //             if (e.key && keys[0] !== e.key) {
-    //                 this.grid().selectRows(e.key);
-    //             }
-    //         },
-    //         selection: { mode: 'single' },
-    //         paging: {
-    //             pageSize: 4
-    //         },
-    //         editing: {
-    //             mode: 'batch'
-    //         },
-    //         onCellPrepared: (e) => { this.cellPrepared(e) },
-    //         onEditorPreparing: (e) => { this.editorPreparing(e) },
-    //         onEditorPrepared: (e) => { this.editorPrepared(e) },
-    //         /*     stateStoring: {
-    //                  enabled: true,
-    //                  savingTimeout: 5000,
-    //                  type: 'custom',
-    //                  customLoad: () => {
-    //                      return this.dataService.getGridLayout(super.getUser(), 'testinspectcreate');
-    //                  },
-    //                  customSave: (e) => {
-    //                      return this.dataService.setGridLayout(super.getUser(), 'testinspectcreate',e)                    ;
-    //                  }
-    //              },*/
-    //         wordWrapEnabled: false
-    //     };
-    //     return gridConfiguration;
-    // }
-
-    getGridConfiguration(self) {
+    getGridConfiguration() {
         $log.info('getGridConfiguration');
         let data = this.dataObject.defectCodeList;
 
@@ -283,7 +224,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = {
-            mode: 'row'
+            //mode: 'row',
+            mode: 'batch',
+            allowColumnResizing: true,
+            allowColumnReordering: true,
+            columnAutoWidth: false,
+            rowAlternationEnabled: true,
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        }
+        gridConfig['selection'] = {
+            mode: 'single'
         }
         gridConfig['export'] = {
             enabled: true
@@ -291,40 +244,27 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         gridConfig['paging'] = {
             pageSize: 5
         }
-        gridConfig['height'] = 500
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding': 'vm.gridcanedit',
+        gridConfig['onCellPrepared'] = (e) => { 
+            this.cellPrepared(e) 
         }
+        gridConfig['onEditorPreparing'] = (e) => { 
+            this.editorPreparing(e) 
+        }
+        gridConfig['onEditorPrepared'] = (e) => { 
+            this.editorPrepared(e)
+        }
+        gridConfig['height'] = 250;
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
-            let keys = e.component.getSelectedRowKeys();
+            let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
             if (keys[0] !== e.key) {
                 this.saveGridRowChanges();
             }
             if (e.key && keys[0] !== e.key) {
-                e.component.selectRows(e.key);
+                getGridInstance(this.multiDefectGridContainer).selectRows(e.key);
             }
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        }
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
-        }
-        gridConfig['onToolbarPreparing'] = (e) => {
-        }
+
         return gridConfig;
     }
 
@@ -358,18 +298,24 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     editorPrepared(e) {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
-            e.editorElement.dxSelectBox('instance').option('onValueChanged', (e) => {
-                let key = e.component.getSelectedRowKeys()[0];
-                key.failChainRequired = e.selectedItem.forceFailChain === "T";
-                key.ncRequired = e.selectedItem.forceNcCreation === "T";
-                key.defectCode = e.selectedItem.defectCode;
+            e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
+                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
+                for(var i=0; i<this.dataObject.defectCodeList.length; i++){
+                    if(this.dataObject.defectCodeList[i].defectCode == evt.value){
+                        key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
+                        key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
+                        key.defectCode = evt.value;
+                    }
+                }
+                
+                
             });
         }
         // if user enters a part number and leaves the refDesignator field blank,
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
-                let key = e.component.getSelectedRowKeys()[0];
+                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
                 key.partNumber = evt.value;
                 if ((!e.row.data.refDesignator) && (evt.value)) {                    
                     this.setGridRefDesFromBOM(e);                    
@@ -380,16 +326,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
-                let key = e.component.getSelectedRowKeys()[0];
+                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
                 key.refDesignator = evt.value;
                 if ((!e.row.data.partNumber) && (evt.value)) {                    
                     this.setGridPartFromBOM(e);                    
                 }
             });
         }
-    }
-    grid() {
-        return $("#gridContainer").dxDataGrid('instance');
     }
 
     newCopiedItem(toCopy) {
@@ -439,17 +382,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             paging: { pageSize: 3 },
             wordWrapEnabled: true,
             selection: { mode: 'single' },
-            stateStoring: {
-                enabled: true,
-                savingTimeout: 5000,
-                type: 'custom',
-                customLoad: () => {
-                    return this.dataService.getGridLayout(super.getUser(), 'ipinspectionstandardremarks');
-                },
-                customSave: (e) => {
-                    return this.dataService.setGridLayout(super.getUser(), 'ipinspectionstandardremarks', e);
-                }
-            },
             onSelectionChanged: (e) => {
                 if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                     this.getStandardRemarkMemo(e.selectedRowsData[0]);
@@ -1371,7 +1303,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.service.getComponentPartFromBOM(qryParams).then(data => {
                 if (data && data.componentParts && data.componentParts.length != 0) {
                     if (data.componentParts.length == 1) {
-                        let keys = e.component.getSelectedRowKeys();
+                        let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
                         if (keys[0]) {
                             keys[0].partNumber = data.componentParts[0].partNumber;
                         }

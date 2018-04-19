@@ -394,7 +394,7 @@ class sourceResultsService {
                         container.addClass('readonly'); 
                     }
                     container[0].innerText = options.data.piece;
-                } ,
+                },
                 caption: lang.PIECES
             },
             {
