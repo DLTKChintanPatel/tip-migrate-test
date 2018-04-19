@@ -24,7 +24,7 @@ public class MemoController {
     }
 
     @RequestMapping(value = "/memo", method = RequestMethod.PUT)
-    public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
+    public @ResponseBody MemoResponseDTO getMemo(@RequestBody MemoRequestDTO req) {
         MemoResponseDTO resp = null;
         try {
             if (req != null && req.validate()) {

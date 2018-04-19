@@ -55,7 +55,7 @@ public class MemoControllerTest {
             MemoResponseDTO expResult = null;
 
             //Act
-            MemoResponseDTO result = instance.receivingCorrectiveAction(req);
+            MemoResponseDTO result = instance.getMemo(req);
 
             //Assert
             assertEquals(expResult, result);
@@ -77,7 +77,7 @@ public class MemoControllerTest {
             MemoController instance = new MemoController();
 
             //Act
-            MemoResponseDTO result = instance.receivingCorrectiveAction(req);
+            MemoResponseDTO result = instance.getMemo(req);
             resultValue = result.getMessage();
 
             //Assert
