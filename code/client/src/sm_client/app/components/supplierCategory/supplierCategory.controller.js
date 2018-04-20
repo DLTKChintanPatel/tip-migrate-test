@@ -129,11 +129,7 @@ class SupplierCategoryController extends ComponentController {
         // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
-        this.isRecScaleUpdating = false;
-        this.isNcScaleUpdating = false;
-        this.isPoScaleUpdating = false;
-        this.isQicWeightsUpdating = false;
-        this.isCommentsUpdating = false;
+        this.setUpdatingFlagsToFalse();
         this.loadListGrid();
 
         this.commentAttachSettings = {
@@ -738,6 +734,7 @@ class SupplierCategoryController extends ComponentController {
 
     saveCommentAttachments(attachmentGrp) {
         this.commentAttachSettings.attachmentGrp = attachmentGrp;
+        this.isAttachmentUpdating = true;
     }
 
     getHistoryComments(histInfo) {
@@ -907,7 +904,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     saveSrCategory() {
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated ? true : this.isCategoryUpdating || this.commentOriginal != this.comment ? true : false;
+        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating;
         this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
         let params = {
             businessUnit: this.userData.businessUnit,
@@ -1027,7 +1024,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 }
                 else if (this.goingToState){
-                    this.setUpdatingFlagsToFalse()
+                    this.setUpdatingFlagsToFalse();
                     this.$state.go(this.goingToState);
                 } 
                 else {
@@ -1334,7 +1331,7 @@ class SupplierCategoryController extends ComponentController {
     openListTab(event1) {
         $log.info("openListTab event:", event1);
         this.UpdateWarningMessage = "";
-        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating) ? true : this.isSrCategroyUpdated;
+        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
         if (this.isSrCategroyUpdated) {
             if(event1){
@@ -1348,10 +1345,8 @@ class SupplierCategoryController extends ComponentController {
     }
 
     openHistoryTab(event2) {
-        this.historyGridData = [];
         var dataGrid = getGridInstance(this.historyGridContainer);
         dataGrid.refresh();
-        this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;
         openTab(event2, 'history');
     }
 
@@ -1376,6 +1371,7 @@ class SupplierCategoryController extends ComponentController {
         this.isPoScaleUpdating = false;
         this.isQicWeightsUpdating = false;
         this.isCommentsUpdating = false;
+        this.isAttachmentUpdating = false;
     }
 
     commentUpdated(){
