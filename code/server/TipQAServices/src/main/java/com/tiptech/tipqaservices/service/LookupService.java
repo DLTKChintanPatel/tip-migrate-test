@@ -6,9 +6,13 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
@@ -16,34 +20,50 @@ import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
+import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
@@ -57,6 +77,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
@@ -68,6 +90,11 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormNCResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
@@ -81,8 +108,11 @@ import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+
+import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -161,6 +191,31 @@ public class LookupService {
     
     @Autowired
     private RiRecordDAO riRecordDAO;
+    
+    @Autowired
+    private GCauseCodesDAO causeCodeDAO;
+    
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
+    private DefectLocationDAO defectLocationDAO;
+    
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
+    
+    @Autowired
+    private ModelNumberDAO modelNumberDAO;
+    
+    @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private WarehouseDAO warehouseDAO;
+    
+    @Autowired
+    private CriteriaDAO critieraDAO;
+    
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -466,9 +521,8 @@ public class LookupService {
             String str = "G_REPAIR_ORDERS.QTY_IN_WIP = '" + req.getQtyInWip() + "'";
             criteria.add( str );
         }
-        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria, joins );
+        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList( bu, criteria);
                 
-        
         response.setRepairOrderList(repairOrderList);
 
         return response;
@@ -505,6 +559,79 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(req, businessUnits);
         response.setgDefectCodes(defectCodes);
+        return response;
+    }
+    
+    
+    public FindFormAltItemResponseDTO getAltItemList(FindFormAltItemRequestDTO req){
+        FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GAltItem> altItemList = itemDao.getAltItemList(businessUnits, req.getPartNumber(), req.getPreferredPart(), req.getSupplier(), req.getSupplierPartNumber(), req.getSupplierPartRev(), req.getManufacturer(), req.getMfgPartNumber(), req.getMfgPartRev());
+        response.setAltItemList(altItemList);
+        return response;
+    }
+    
+    public FindFormCauseCodeResponseDTO getCauseCodeList(FindFormCauseCodeRequestDTO req){
+        FindFormCauseCodeResponseDTO response = new FindFormCauseCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GCauseCodes> causeCodeList = causeCodeDAO.getCauseCodeList(businessUnits, req.getCauseCode(), req.getCauseLongDesc(), req.getModuleType());
+        response.setCauseCodeList(causeCodeList);
+        return response;
+    }
+    
+ //   public FindFormDefectCodeResponseDTO getDefectCodeList(FindFormDefectCodeRequestDTO req){
+ //       FindFormDefectCodeResponseDTO response = new FindFormDefectCodeResponseDTO();
+  //      List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+  //      List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(businessUnits, req);
+  //      response.setDefectCodeList(defectCodeList);
+  //      return response;
+  //  }
+    
+    public FindFormDefectLocationResponseDTO getDefectLocationList(FindFormDefectLocationRequestDTO req){
+        FindFormDefectLocationResponseDTO response = new FindFormDefectLocationResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDefectLocation> defectLocationList = defectLocationDAO.getDefectLocationList(businessUnits, req.getModuleType(), req.getDefectLocation(), req.getDefectLocDesc());
+        response.setDefectLocationList(defectLocationList);
+        return response;
+    }
+    
+    public FindFormDispositionResponseDTO getDispositionCodeList(FindFormDispositionCodeRequestDTO req){
+        FindFormDispositionResponseDTO response = new FindFormDispositionResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDispCodes> dispositionCodeList = dispositionCodesDAO.getDispositionCodeList(businessUnits, req.getDisCode(), req.getDisLongDesc(),req.getMrpDisCode(), req.getForceFailChain(), req.getForcePopupComplete(), req.getPromptForConfigUpdate(), req.getDeviceHistoryCheck(), req.getUseForRework(), req.getMarkNoNaAppr());
+        response.setDispositionCodeList(dispositionCodeList);
+        return response;
+    }
+    
+    public FindFormModelNumberResponseDTO getModelNumberList(FindFormModelNumberRequestDTO req){
+        FindFormModelNumberResponseDTO response = new FindFormModelNumberResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GModelNumber> modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+        response.setModelNumberList(modelNumberList);
+        return response;
+    }
+    
+    //public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
+    //    FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
+    //    List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+    //    List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getSkillLevelList(businessUnits, req.getModuleType(), req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass());
+    //    response.setSkillLevelList(skillLevelList);
+    //    return response;
+    //}
+    
+    public FindFormWarehouseResponseDTO getWarehouseList(FindFormWarehouseRequestDTO req){
+        FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GWarehouse> warehouseList = warehouseDAO.getWarehouseList(businessUnits, req.getWarehouse(), req.getLocation(), req.getCountry(), req.getReqBaanAutomation(), req.getAutoCompleteReceiver());
+        response.setWarehouseList(warehouseList);
+        return response;
+    }
+    
+    public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(FindFormIpCommonCriteriaRequestDTO req){
+        FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<IpCommCrit> commCritList = critieraDAO.getIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc(), req.getClassification());
+        response.setCommonCriteriaList(commCritList);
         return response;
     }
     

@@ -305,8 +305,17 @@ public class NonconformanceService {
 
         setupNcType(ncResponse);
         setupNcPwadmin(ncResponse);
-
-        ncResponse.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+        
+        GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
+        if (nonNull(part)) {
+            ncResponse.setNcPnDesc(part.getPartDesc());
+            ncResponse.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+            ncResponse.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            ncResponse.setNcPnDesc("");
+            ncResponse.setUnitOfMeasure("");
+            ncResponse.setMslLevel("");
+        }
 
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
@@ -317,16 +326,17 @@ public class NonconformanceService {
         return ncResponse;
     }
 
-    public String getPartDescription(String partNumber, String businessUnit) {
+    public GItemMaster getItemMaster(String partNumber, String businessUnit) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         GItemMaster part = itemDAO.getItemMaster(partNumber, businessUnits);
-        String description = "";
-
-        if (nonNull(part)) {
-            description = part.getPartDesc();
-        }
-
-        return description;
+        return part;
+//        String description = "";
+//
+//        if (nonNull(part)) {
+//            description = part.getPartDesc();
+//        }
+//
+//        return description;
     }
 
     private List<TraceableElementDTO> getTraceableElements(long ncsn, String businessUnit) {
@@ -710,7 +720,16 @@ public class NonconformanceService {
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId(), aRequest.getBusinessUnit());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
 
-        aRequest.setNcPnDesc(getPartDescription(aRequest.getNcPn(), aRequest.getBusinessUnit()));
+        GItemMaster part = getItemMaster(aRequest.getNcPn(), aRequest.getBusinessUnit());
+        if (nonNull(part)) {
+            aRequest.setNcPnDesc(part.getPartDesc());
+            aRequest.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+            aRequest.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            aRequest.setNcPnDesc("");
+            aRequest.setUnitOfMeasure("");
+            aRequest.setMslLevel("");
+        }
 
         return aRequest;
     }
@@ -1920,7 +1939,20 @@ public class NonconformanceService {
         ncResponse.setSubtierSuppliers(subtierSuppliers);
         ncResponse.setNcCaCodes(ncCaCodes);
         ncResponse.setNcTaskCodeList(ncTaskCodeList);
-        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+
+        GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
+        if (nonNull(part)) {
+            nonconformance.setNcPnDesc(part.getPartDesc());
+            nonconformance.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+            nonconformance.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            nonconformance.setNcPnDesc("");
+            nonconformance.setUnitOfMeasure("");
+            nonconformance.setMslLevel("");
+        }
+        
+//        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+
         ncResponse.setNcRecord(nonconformance);
         if(!aRequest.isIsNcViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
@@ -2236,10 +2268,12 @@ public class NonconformanceService {
                 setDeafultNclineFields(nclineUpdate);
             } else {
                 updatesNcline.setRevision(fetchedNcline.getRevision());
-                String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation"};
+                String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation","ncInvestigation"};
                 canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
-                        ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())));
+                        ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) || 
+                        ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
                 nclineUpdate = fetchedNcline;
             }
             if (!canSave) {
@@ -2257,7 +2291,7 @@ public class NonconformanceService {
                 if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
                     nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
                 }
-                nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), "");
+                nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
             } else {
 //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
                 String[] excludedProperties = {"ndate", "nclinePk"};
@@ -2269,7 +2303,7 @@ public class NonconformanceService {
                 if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
                     nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
                 }
-                nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), "");
+                nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
             }
             nclineListResponse.add(nclineUpdate);
         }
@@ -2289,6 +2323,8 @@ public class NonconformanceService {
         nclineUpdate.setIsLetterDeleted("F");
         nclineUpdate.setAttachmentGrpInvestigation(0);
         nclineUpdate.setInvestigationMtsn(0L);
+        nclineUpdate.setIsAttachmentRevised("F");
+        nclineUpdate.setIsInvestAttachmentRevised("F");
      }
 
      public ValidatePartNumberResponseDTO validatePartNumber(ValidatePartNumberRequestDTO req){
@@ -2951,10 +2987,12 @@ public class NonconformanceService {
 //                setDeafultNclineFields(nclineUpdate);
             } else {
                 updatesNclineD.setRevision(fetchedNclineD.getRevision());
-                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete"};
+                String[] excludedProperties = {"ndate", "dispDescription", "letterAndLine","isInvestAttachmentRevised", "isAttachmentRevised", "isTextRevised", "isInvestTextRevised", "nclineDPk", "isPopupRevised","popupComplete", "ncInvestigation"};
                 canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))  ||
-                        ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())));
+                        ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())) ||
+                        ("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised())) || 
+                        ("T".equalsIgnoreCase(nclineD.getIsInvestAttachmentRevised())));
                 nclineDUpdate = fetchedNclineD;
             }
             if (!canSave) {
@@ -3056,6 +3094,10 @@ public class NonconformanceService {
         if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
             nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), nclineD.getDispMtsn()));
         }
+        if(nclineD.getIsInvestTextRevised().equalsIgnoreCase("T")){
+            nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), nclineD.getInvestigationMtsn()));
+        }
+        
     }
 
     private void updateNclineClsMemoText(NclineCls nclineCls) {

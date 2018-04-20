@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
@@ -34,6 +35,7 @@ import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
@@ -372,6 +374,22 @@ public class ShopFloorController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/getTransactionsHistory", method = RequestMethod.PUT)
+    public SnTransactionsResponseDTO getTransactionsHistory(@RequestBody SnTransactionsRequestDTO req) {
+        SnTransactionsResponseDTO resp = null;
+        try {
+            if (req.validate()) {
+               resp = shopFloorService.getTransactionsHistory(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new SnTransactionsResponseDTO();
             resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

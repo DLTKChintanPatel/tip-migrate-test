@@ -120,6 +120,7 @@ public class TestInspectService {
                 throw new IllegalArgumentException(objToString(itemMaster, GItemMaster.class));
             }
             responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
+            responseDTO.setTraceBySerialNumber(itemMaster.getTraceBySerialNumber());
         }
 
         if("T".equals(responseDTO.getSnSetup().getUsingSpecInstructions())){

@@ -14,7 +14,7 @@
                 recorded.</comment>
       </column>
     </property>
-    <property name="defectcode" type="string">
+    <property name="defectCode" type="string">
       <column length="8" name="DEFECTCODE" not-null="true">
         <comment>Defect Code (SN) (note that allows the association of the Defect Codes within the SN Module to a specific type of defect. It is also used within SN for
                 reporting purposes and to provide the data for user-defined ad-hoc reporting.</comment>

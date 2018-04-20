@@ -1,7 +1,10 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -19,16 +22,31 @@ public class SupplierService {
 
     @Autowired
     SupplierDAO supplierDAO;
-
+    
+    @Autowired
+    GVendorDAO gVendorDAO;
+    
     final static Logger logger = LogManager.getLogger(TestInspectService.class);  
     
     public SupplierSiteCodesResponseDTO getSupplierSiteCodes(SupplierSiteCodesRequestDTO requestDTO) {
+        SupplierSiteCodesResponseDTO response = new SupplierSiteCodesResponseDTO();
         if(isNull(requestDTO)){
             throw new IllegalArgumentException(objToString(requestDTO, SupplierSiteCodesRequestDTO.class));            
         }
-        List<String> resultList = supplierDAO.getSupplierSiteCodes(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-        SupplierSiteCodesResponseDTO responseList = new SupplierSiteCodesResponseDTO();
-        responseList.setSiteCodes(resultList);
-        return responseList;
+         GVendor gVendor = null;
+        if (!requestDTO.getSupplier().contentEquals("%")) {
+            gVendor = gVendorDAO.getGVendor(requestDTO.getSupplier(), requestDTO.getBusinessUnit());
+        }
+        if (requestDTO.getSupplier().contentEquals("%") || !isNull(gVendor)) {
+            List<String> resultList = supplierDAO.getSupplierSiteCodes(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            response.setSiteCodes(resultList);
+        }
+        else {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Invalid Supplier");
+        }
+        
+        return response;
     }
+    
 }

@@ -655,11 +655,11 @@ public class InspectionDAO extends BaseDAO {
         return riRecords;
     }
 
-    public List getIPInspectionListingRecords(List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
+    public List getIPInspectionListingRecords(List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, List<String> serials) {
         try {
-            boolean isSeralized = !StringHelper.isNullorEmpty(serials);
+            boolean isSerialized = ( serials.size() > 0 );
             StringBuilder sql = new StringBuilder(2048);
-            if (isSeralized) {
+            if ( isSerialized ) {
                 sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN :BUSINESS_UNITS) AS PART_DESC ");
                 sql.append("FROM IP_RECORD IP, IP_TRANSACT T ");
                 sql.append("WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT AND IP.IS_SERIALIZED = 'T' ");
@@ -683,10 +683,8 @@ public class InspectionDAO extends BaseDAO {
             }
 //            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
-            if (isSeralized) {
-                sql.append("AND T.SERIAL_NUM IN (");
-                sql.append(serials);
-                sql.append(") ");
+            if ( isSerialized ) {
+                sql.append("AND T.SERIAL_NUM IN (:Serials) ");
             }
             sql.append("AND IP.BUSINESS_UNIT = :BUSINESS_UNIT ");  //JPC 12/15/15
             sql.append("AND IP.R_STATUS = 'A'");  
@@ -709,6 +707,9 @@ public class InspectionDAO extends BaseDAO {
             }
             if (ipType != null) {
                 query.setParameter("IpType", ipType);
+            }
+            if ( isSerialized ) {
+                query.setParameterList("Serials", serials);
             }
             //Get the query:
             List inspectionListings = query.list();

@@ -68,6 +68,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
@@ -79,6 +81,7 @@ import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
@@ -979,6 +982,14 @@ public class ShopFloorService {
         businessUnits =  businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
         List<OpenWOWaitingOperationRoutingRecordResponseDTO> openWOWaitingOperationRoutingRecords = workOrderOperationStepsDAO.getOpenWOWithWaitingRoutingRecords(request.getOperationRecord().getOperationCode(), businessUnits);
         response.setOpenWOWaitingOperationRoutingList(openWOWaitingOperationRoutingRecords);
+        return response;
+    }
+    
+    public SnTransactionsResponseDTO getTransactionsHistory(SnTransactionsRequestDTO req){
+        SnTransactionsResponseDTO response = new SnTransactionsResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SnTransactionsDTO> transactionList = shopFloorDAO.getTransactionsHistory(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getStepOrder(), req.getSubStepOrder(), req.getWorkOrder());
+        response.setSnTransHist(transactionList);
         return response;
     }
 

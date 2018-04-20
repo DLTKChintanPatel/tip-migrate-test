@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -52,6 +53,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -387,8 +389,17 @@ public class NonconformanceClosureService {
         }
         
         PropertyHelper.copyProperties(nonconform, response, PropertyHelper.getNullPropertyNames(nonconform));
-        
-        response.setNcPnDesc(nonconformanceService.getPartDescription(response.getNcPn(), response.getBusinessUnit()));
+  
+        GItemMaster part = nonconformanceService.getItemMaster(response.getNcPn(), response.getBusinessUnit());
+        if (nonNull(part)) {
+            response.setNcPnDesc(part.getPartDesc());
+//            response.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+//            response.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            response.setNcPnDesc("");
+//            response.setUnitOfMeasure("");
+//            response.setMslLevel("");
+        }
     }
 
     public boolean nonconformanceCheckTaskIsComplete(NonconformProcessToCloseRequestDTO params) throws Exception {

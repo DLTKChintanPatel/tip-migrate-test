@@ -90,7 +90,7 @@ public class EmailService {
                 }
             }
         } else {
-            approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(whoResp, module, businessUnit);
+            approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(whoResp, module, businessUnit, true, false);
             String comma = "";
             if (Objects.nonNull(approvalGroupToLogins)) { 
                 canSendPrimaryEmail = true;
@@ -141,7 +141,7 @@ public class EmailService {
                             canSendCCEmail = true;
                         }  
                     } else {
-                        approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(ccUser, module, businessUnit);
+                        approvalGroupToLogins = findPersonOrApprGrpDAO.getApprovalGroupToLogins(ccUser, module, businessUnit, true, false);
 
                         if (Objects.nonNull(approvalGroupToLogins)) {
                             canSendCCEmail = true;

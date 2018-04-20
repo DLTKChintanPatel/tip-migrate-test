@@ -51,7 +51,7 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
         if(!isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("%")){
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
                 cr.add(Restrictions.like("operationCode", request.getOperationCode()));
             }
             else{
@@ -60,7 +60,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getOperationDesc())){
-            if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("%")){
+            if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("_")){
                 cr.add(Restrictions.like("operationDesc", request.getOperationDesc()));
             }
             else{
@@ -89,7 +89,7 @@ public class OperationDAO extends BaseDAO {
         }
         
         if(!isNullorEmpty(request.getRouteCode())){
-            if(request.getRouteCode().contains("%") || request.getRouteCode().contains("%")){
+            if(request.getRouteCode().contains("%") || request.getRouteCode().contains("_")){
                 cr.add(Restrictions.like("routeCode", request.getRouteCode()));
             }
             else{
@@ -197,7 +197,7 @@ public class OperationDAO extends BaseDAO {
             GOperationToSnDefect defect = new GOperationToSnDefect();
             defect.setGOperationToSnDefectPk(((BigDecimal)result[0]).longValue());
             defect.setOperationCode((String)result[1]);
-            defect.setDefectcode((String)result[2]);
+            defect.setDefectCode((String)result[2]);
             defect.setBusinessUnit((String)result[3]);
             
             temp.setgOperationDefect(defect);
@@ -205,7 +205,7 @@ public class OperationDAO extends BaseDAO {
             
             gOpRelList.add(temp);
         }
-        response.setDefectList(gOpRelList);
+        response.setDefectRelationList(gOpRelList);
         return response;
     }
     

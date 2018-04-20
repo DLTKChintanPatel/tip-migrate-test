@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -323,16 +324,23 @@ public class NonconformanceDAO extends BaseDAO {
         
         try {
             long tempMtsn;
-
-            if (anNcline.getNclineMtsn() == null) {
-                tempMtsn = 0;
+            long mtsn;
+            
+            tempMtsn = (anNcline.getNclineMtsn() == null) ? 0 : anNcline.getNclineMtsn();          
+            if ("T".equals(anNcline.getIsTextRevised())) {
+                mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
             } else {
-                tempMtsn = anNcline.getNclineMtsn();
-            }
-            //TODO lgh: check to see if memo text is already the same?
-            long mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
+                mtsn = tempMtsn;
+            }            
             anNcline.setNclineMtsn(mtsn);
-            nclineHist.setNclineMtsn(mtsn); //TODO lgh: check how history memos are handled.    
+
+            tempMtsn = (anNcline.getInvestigationMtsn() == null) ? 0 : anNcline.getInvestigationMtsn();
+            if ("T".equals(anNcline.getIsInvestTextRevised())) {
+                mtsn = memosDAO.updateMemo("NC", investigationText, anNcline.getBusinessUnit(), tempMtsn);
+            } else {
+                mtsn = tempMtsn;
+            }
+            anNcline.setInvestigationMtsn(mtsn);
             
             if (isNewRecord) {
                 session.save(anNcline);

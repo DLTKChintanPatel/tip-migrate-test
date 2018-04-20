@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -63,5 +64,51 @@ public class DefectLocationDAO {
         List<GDefectLocation> caDefectLocation = cr.list();   
         return caDefectLocation;
       }
+     
+     public List<GDefectLocation> getDefectLocationList(List<String> businessUnits, String moduleType, String defectLocation, String defectLocDesc){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectLocation.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(moduleType)){
+            switch (moduleType){
+            case "CA":
+                cr.add(Restrictions.eq("appliesToCa", "T"));
+                break;
+            case "IP":
+                cr.add(Restrictions.eq("appliesToIp", "T"));
+                break;
+            case "NC":
+                cr.add(Restrictions.eq("appliesToNc", "T"));
+                break;
+            case "RI":
+                cr.add(Restrictions.eq("appliesToRi", "T"));
+                break;
+            case "SFE":
+                cr.add(Restrictions.eq("appliesToSfe", "T"));
+                break;
+            default:
+                break;
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(defectLocation)){
+           if(defectLocation.contains("%") || defectLocation.contains("_")){
+               cr.add(Restrictions.like("defectLocation", defectLocation));
+           }else{
+               cr.add(Restrictions.eq("defectLocation", defectLocation));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(defectLocDesc)){
+           if(defectLocDesc.contains("%") || defectLocDesc.contains("_")){
+               cr.add(Restrictions.like("defectLocDesc", defectLocDesc));
+           }else{
+               cr.add(Restrictions.eq("defectLocDesc", defectLocDesc));
+           }
+        }
+        
+        List<GDefectLocation> caDefectLocation = cr.list();   
+        return caDefectLocation;
+     }
     
 }
