@@ -90,9 +90,9 @@ public class OperationCodeService {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             if(request.isIsOperationCodeDetailUpdated()){
                 if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0){
-                    List<String> businessUnitsList = new ArrayList<>();
-                    businessUnitsList.add(request.getOperationRecord().getBusinessUnit());
-                    GOperation fetchedOperationRecord = operationDAO.getOperation(request.getOperationRecord().getOperationCode(), businessUnitsList);
+                    OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
+                    requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
+                    GOperation fetchedOperationRecord = operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().get(0);
                     String[] excludedProperties = {"isAttachmentGrpTemplateRevised","attachmentGrpTemplate","dateModified"};
                     boolean canSave =  false; 
                     canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) );

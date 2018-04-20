@@ -2083,3 +2083,4 @@ NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE = No changes have been applied
 YOU_HAVE_UPDATED_ROUTE_CODE_TEMPLATE_RECORDS = You have updated %1% Route Code Template Records with the Operation Code Changes.
 OPERATION_CODE_OPERATION_CONTROL_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD = An Operation Code with Operation Control not set to Inspection must have an Operation Method of 'N'.
 DUPLICATE_OPERATION_CODE = A duplicate Operation Code already exists. Please review and re-enter
+ENTER_OPERATION_CODE = Please enter Operation Code.

@@ -233,7 +233,7 @@ public class OperationDAO extends BaseDAO {
             else{
                 session.update(operationRecord);
             }
-            session.save(operationRecord);
+            session.save(gOperationHist);
             tx.commit(); 
             session.close(); 
             isSuccess = true;
