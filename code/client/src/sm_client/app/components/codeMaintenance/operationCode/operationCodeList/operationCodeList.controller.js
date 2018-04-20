@@ -17,6 +17,7 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridCanEdit = false
         this.operationCodeListGridData =[]
         this.warningMessage = "";
+        this.domain.createNewDisable = true
         this.loadData();
         let self1 = this
         $scope.$on('LANGUAGE_READY', function (event, arg) {
@@ -70,7 +71,7 @@ class OperationCodeListController extends OperationCodeController {
 
                 let lastSelectedRow = self.domain.currentSelectedOperationRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
+                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
                     e.component.selectRowsByIndexes(0);
                     self.operationCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if(self.operationCodeRowData){

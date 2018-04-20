@@ -18,6 +18,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillLevelRelationListGridContainer = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER;
         this.operationCodeSkillLevelRelationListGenericName = this.enums.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
         this.operationCodeSkillRelationListData = [];
+        this.domain.deleteDisable = true
+        this.domain.saveDataDisable = true
 
         //this.gridConfig = this.getGridConfig();
                 
@@ -77,8 +79,10 @@ class OperationCodeSkillLevelController extends OperationCodeController {
 
     loadSkillLevelRelationList(){
         this.screenIsViewOnly = false
-        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.RStatus == "I"){
+        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit){
             this.screenIsViewOnly = true
+            this.domain.deleteDisable = true
+            this.domain.saveDataDisable = true
         }
         if(this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode){
             let params ={
@@ -146,6 +150,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
                     this.operationCodeSkillRelationListData.push(element)
                 }
                 this.isDataModified = true
+                this.domain.saveDataDisable = false
             }
         }
     }
@@ -174,6 +179,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
                     }
                     this.originalSkillRelationData = angular.copy(this.operationCodeSkillRelationListData)
                     this.isDataModified = false
+                    this.domain.saveDataDisable = true
                 }
             })
         }
@@ -187,6 +193,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
             let rowKeys = dataGrid.getSelectedRowKeys();
             if(rowKeys && rowKeys.length >0){
                 this.isDataModified = true
+                this.domain.saveDataDisable = false
             }
             let self = this;
             angular.forEach(rowKeys, (row, key) => {
@@ -201,6 +208,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
     cancelData(){
         this.operationCodeSkillRelationListData = this.originalSkillRelationData
         this.isDataModified = false
+        this.domain.saveDataDisable = true
     }
 
     cleanup(eventType, event) {

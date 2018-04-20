@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly">
+                    <input type="text" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0">
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
@@ -64,7 +64,7 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.warnOfOpenNc" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.warnOfOpenNc" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.allowProWOpennc" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
@@ -193,14 +193,14 @@
 
 <!-- Audit Trail Modal -->
 <div class="modal fade" id="operationCodeAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].OPERATION_CODE_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row">
-                    <div class="col-sm-12">
+                    <div class="col-lg-12 col-sm-12">
                         <tipgrid 
                             gridcontainer="vm.operationCodeAuditTrailListGridContainer" 
                             gridconfig="vm.operationCodeAuditTrailListGridConfig" 

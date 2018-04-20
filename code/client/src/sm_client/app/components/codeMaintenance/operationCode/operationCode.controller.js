@@ -107,6 +107,48 @@ class OperationCodeController extends ComponentController{
         this.opCodeScope.$broadcast('CREATE_OPERATION_CODE');
     }
 
+    deleteOperationCode(){
+        this.opCodeScope.$broadcast('DELETE_OPERATION_CODE');
+    }
+
+    reactiveOperationCode(){
+        this.domain.currentSelectedOperationRecord.rstatus ="A";
+        let params ={
+            isOperationCodeDetailUpdated : true,
+            isOpCodeToSkillLevelRelUpdated: false,
+            isOpCodeToDefectCodeRelUpdated: false,
+            operationRecord: this.domain.currentSelectedOperationRecord,
+            opeartionCodeToSkillLevelList: [],
+            operationCodeToDefectCodeList:[]
+        }
+        this.dataService.saveOrUpdateOperationCodeData(params).then(data =>{
+            if(data.data.message == "DUPLICATE_OPERATION_CODE"){
+                this.warningMessage = this.vari[0][data.data.message]
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else if(data.data.message ){
+                this.warningMessage = data.data.message
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else{
+                if(this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0){
+                    let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
+                    if(rowIndex > -1){
+                        this.domain.operationCodeGridData.splice(rowIndex, 1)
+                    }
+                }
+                if(this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0){
+                    let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
+                    if(rowIndex > -1){
+                        this.domain.currentOperationCodeGridResults.splice(rowIndex, 1)
+                    }
+                }
+                this.domain.currentSelectedOperationRecord = {}
+                this.$state.go("app.operationcode.operationcodelist")
+            }
+        })
+    }
+
 
 }
 

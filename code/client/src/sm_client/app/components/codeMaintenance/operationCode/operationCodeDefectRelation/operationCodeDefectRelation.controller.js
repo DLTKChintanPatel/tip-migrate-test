@@ -18,6 +18,9 @@ class OperationCodeDefectController extends OperationCodeController {
         this.operationCodeDefectRelationListGenericName = this.enums.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME;
         this.operationCodeDefectRelationListData = [];
         //this.gridConfig = this.getGridConfig();
+        this.domain.deleteDisable = true
+        this.domain.saveDataDisable = true
+        this.isDataModified = false
                 
         this.loadData();
         let self_ = this
@@ -76,8 +79,10 @@ class OperationCodeDefectController extends OperationCodeController {
 
     loadDefectRelationList(){
         this.screenIsViewOnly = false
-        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.RStatus == "I"){
+        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit){
             this.screenIsViewOnly = true
+            this.domain.deleteDisable = true
+            this.domain.saveDataDisable = true
         }
         if(this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode){
             let params ={
@@ -145,6 +150,7 @@ class OperationCodeDefectController extends OperationCodeController {
                     this.operationCodeDefectRelationListData.push(element)
                 }
                 this.isDataModified = true
+                this.domain.saveDataDisable = false
             }
         }
     }
@@ -173,6 +179,7 @@ class OperationCodeDefectController extends OperationCodeController {
                     }
                     this.originalDefectRelationData = angular.copy(this.operationCodeDefectRelationListData)
                     this.isDataModified = false
+                    this.domain.saveDataDisable = true
                 }
             })
         }
@@ -186,6 +193,7 @@ class OperationCodeDefectController extends OperationCodeController {
             let rowKeys = dataGrid.getSelectedRowKeys();
             if(rowKeys && rowKeys.length >0){
                 this.isDataModified = true
+                this.domain.saveDataDisable = false
             }
             let self = this;
             angular.forEach(rowKeys, (row, key) => {
@@ -200,6 +208,7 @@ class OperationCodeDefectController extends OperationCodeController {
     cancelData(){
         this.operationCodeDefectRelationListData = this.originalDefectRelationData
         this.isDataModified = false
+        this.domain.saveDataDisable = true
     }
 
     cleanup(eventType, event) {

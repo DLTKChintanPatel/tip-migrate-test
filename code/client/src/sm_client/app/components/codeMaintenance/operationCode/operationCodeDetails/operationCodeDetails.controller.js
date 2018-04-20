@@ -22,6 +22,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.routeCodeTemplateListGridCanEdit = true
         this.openWorkOrderListGridCanEdit = true
         this.routeCodeOrOpenWOUpdated = false
+        this.domain.createNewDisable = false
         // this.openWorkOrderListGridConfig ={}
         // this.routeCodeTemplateListGridConfig ={}
 
@@ -43,13 +44,18 @@ class OperationCodeDetailsController extends OperationCodeController {
         $scope.$on('CREATE_OPERATION_CODE', function(event,arg){
             self1.createNewOperationCode();
         });
+        $scope.$on('DELETE_OPERATION_CODE', function(event,arg){
+            self1.deleteOperationCode();
+        });
         this.initializeVariables();
 
     }
 
     initializeVariables(){
         this.routeCodeOrOpenWOUpdated = false
+        this.domain.deleteDisable = false
         this.isDataModified = false
+        this.domain.saveDataDisable = true
         this.warningMessage = ""
         this.operationMethodList ={
             "": this.vari[0].BLANK,
@@ -61,8 +67,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate(this.operationRecord.dateModified) : null;
         this.originalOperationRecord = angular.copy(this.operationRecord);
         this.screenIsViewOnly = false
-        if(this.operationRecord.RStatus == "I"){
+        if(this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit){
             this.screenIsViewOnly = true
+            this.domain.deleteDisable = true
         }
     }
 
@@ -79,7 +86,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.allowModsByUsr = "T"
         this.operationRecord.operationOffset = null
         this.operationRecord.operationOrder = null
-        this.operationRecord.RStatus = "A"
+        this.operationRecord.rstatus = "A"
         this.operationRecord.defectPopupSn = 0
         this.operationRecord.appliesToIp = "F"
         this.operationRecord.appliesToRouting = "F"
@@ -112,6 +119,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.dateModified =""
 
         this.routeCodeOrOpenWOUpdated = false
+        this.domain.deleteDisable = true
+        this.domain.saveDataDisable = false
         this.isDataModified = false
         this.warningMessage = ""
         this.operationMethodList ={
@@ -170,16 +179,19 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     dataModified(){
         this.isDataModified = true
+        this.domain.saveDataDisable = false
     }
 
     cancelChanges(){
         this.operationRecord = this.originalOperationRecord
         this.domain.currentSelectedOperationRecord = this.operationRecord
         this.isDataModified = false
+        this.domain.saveDataDisable = true
+        this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate(this.operationRecord.dateModified) : null;
     }
 
     saveData(){
-        if(this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode){
+        if((this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) || ( this.operationRecord && this.operationRecord.operationCode)){
             if((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S") && this.operationRecord.opControlInspection != "T"){
                 this.warningMessage = this.vari[0].OPERATION_CODE_OPERATION_CONTROL_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD
                 angular.element("#operationCodeDetailsWarningModal").modal("show")
@@ -209,6 +221,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.domain.currentSelectedOperationRecord = this.operationRecord
                             this.originalOperationRecord = angular.copy(this.operationRecord)
                             this.isDataModified = false
+                            this.domain.saveDataDisable = true
                             this.routeCodeOrOpenWOUpdated = false
                             this.getRouteCodeRemplateAndOpenWOWaitingOperationRouting();
                         }
@@ -216,6 +229,50 @@ class OperationCodeDetailsController extends OperationCodeController {
                 }
             }
         }
+        else{
+            if(!this.operationRecord || !this.operationRecord.operationCode){
+                this.warningMessage = this.vari[0].ENTER_OPERATION_CODE
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+        }
+    }
+
+    deleteOperationCode(){
+        this.operationRecord.rstatus = "I"
+        let params ={
+            isOperationCodeDetailUpdated : true,
+            isOpCodeToSkillLevelRelUpdated: false,
+            isOpCodeToDefectCodeRelUpdated: false,
+            operationRecord: this.operationRecord,
+            opeartionCodeToSkillLevelList: [],
+            operationCodeToDefectCodeList:[]
+        }
+        this.operationCodeDetailsService.saveOrUpdateOperationCodeData(params).then(data =>{
+            if(data.message == "DUPLICATE_OPERATION_CODE"){
+                this.warningMessage = this.vari[0][data.message]
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else if(data.message ){
+                this.warningMessage = data.message
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else{
+                if(this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0){
+                    let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
+                    if(rowIndex > -1){
+                        this.domain.operationCodeGridData.splice(rowIndex, 1)
+                    }
+                }
+                if(this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0){
+                    let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
+                    if(rowIndex > -1){
+                        this.domain.currentOperationCodeGridResults.splice(rowIndex, 1)
+                    }
+                }
+                this.domain.currentSelectedOperationRecord = {}
+                this.$state.go("app.operationcode.operationcodelist")
+            }
+        })
     }
 
     updateOperationCodeGridData(){

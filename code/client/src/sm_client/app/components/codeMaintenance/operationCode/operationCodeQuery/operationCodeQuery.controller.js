@@ -38,26 +38,29 @@ class OperationCodeQueryController extends OperationCodeController {
         this.opControlManufacturing = "F"
         this.opControlOsp = "F"
         this.reworkStep = "F"
+
+        this.domain.deleteDisable = true
+        this.domain.createNewDisable = true
     }
 
     performQuery(){
         let params ={
-             operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
-             operationDesc: this.operationDesc,
-             rStatus: this.activeRecords,
-             appliesToIp: this.appliesToIp,
-             appliesToRouting: this.appliesToRouting,
-             appliesToNc: this.appliesToNc,
-             appliesToSpc: this.appliesToSpc,
-             businessUnit: this.userData.businessUnit,
-             useAsDevhistRec: this.useAsDevhistRec,
-             routeCode: this.routeCode,
-             launchExternalType: this.launchExternalType,
-             opControlFromHost: this.opControlFromHost,
-             opControlInspection: this.opControlInspection,
-             opControlManufacturing: this.opControlManufacturing,
-             opControlOsp: this.opControlOsp,
-             reworkStep: this.reworkStep
+            operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
+            operationDesc: this.operationDesc,
+            rStatus: this.activeRecords,
+            appliesToIp: this.appliesToIp,
+            appliesToRouting: this.appliesToRouting,
+            appliesToNc: this.appliesToNc,
+            appliesToSpc: this.appliesToSpc,
+            businessUnit: this.userData.businessUnit,
+            useAsDevhistRec: this.useAsDevhistRec,
+            routeCode: this.routeCode,
+            launchExternalType: this.launchExternalType,
+            opControlFromHost: this.opControlFromHost,
+            opControlInspection: this.opControlInspection,
+            opControlManufacturing: this.opControlManufacturing,
+            opControlOsp: this.opControlOsp,
+            reworkStep: this.reworkStep
         }
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if(data.message){
@@ -72,6 +75,7 @@ class OperationCodeQueryController extends OperationCodeController {
                     this.domain.operationCodeGridData = []
                 }
                 this.domain.firstLoad = true
+                this.domain.currentSelectedOperationRecord = {}
                 this.$state.go("app.operationcode.operationcodelist");
 
             }

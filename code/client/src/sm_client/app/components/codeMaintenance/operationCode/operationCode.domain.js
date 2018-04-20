@@ -11,6 +11,8 @@ class OperationCodeDomain {
         this.currentRecordIndex = 0
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true
+        this.deleteDisable = false
+        this.saveDataDisable = true
     }
 
     dumpToLog() {
