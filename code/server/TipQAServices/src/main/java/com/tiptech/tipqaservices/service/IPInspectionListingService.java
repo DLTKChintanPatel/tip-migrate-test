@@ -39,23 +39,11 @@ public class IPInspectionListingService {
     private BusinessUnitService businessUnitService;
     
     public InspectionListingResponseDTO getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String[] serials) throws Exception{
-        StringBuilder serialsStr = new StringBuilder();
-        if (serials != null && serials.length > 0){
-            for (int i=0; i<serials.length; i++) {
-                serialsStr.append("'");
-                serialsStr.append(serials[i]);
-                if (i<serials.length-1){
-                    serialsStr.append("', ");
-                }
-                else{
-                    serialsStr.append("' ");
-                }
-            }
-        }
-
-        List<String> availableSerials = new LinkedList<>();  
-        if (serials != null) {
-            availableSerials.addAll( Arrays.asList(serials)); //JPC 12/27/15 List of all serials from Host.
+        List<String> availableSerials = null;
+        if ( serials == null || serials.length == 0 ) {
+            availableSerials = new ArrayList<>();
+        } else {
+            availableSerials = Arrays.asList(serials);
         }
         List<String> usedSerials = new ArrayList();
 
@@ -65,7 +53,7 @@ public class IPInspectionListingService {
             }
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit); 
-        List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnits, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
+        List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnits, OrderNum, operation, stepOrder, subStepOrder, ipType, availableSerials);
         List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
         for (Object[] inspection: receivingInspectionListings){
             IPInspectionListDTO ipInspectionListDTO = new IPInspectionListDTO();

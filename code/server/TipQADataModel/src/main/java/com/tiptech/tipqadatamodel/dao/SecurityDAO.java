@@ -114,7 +114,7 @@ public class SecurityDAO extends BaseDAO {
         sb.append("AND MNU.MENU_TYPE in ('T','F') ");
         sb.append("AND (MA.ACCESS_TYPE in ('E','V')) ");
         //Add new modules as we go long in WEB
-        sb.append("AND (MA.MODULE_TYPE in ('SR', 'PS', 'AM', 'CA', 'NC', 'RI','SFE')) ");
+        sb.append("AND (MA.MODULE_TYPE in ('SR', 'PS', 'AM', 'IP', 'CA', 'NC', 'RI','SFE')) ");
         sb.append("AND (MNU.MENU_ITEM IS NOT NULL) ");
         sb.append("ORDER BY MNU.MODULE_TYPE, MNU.MENU_ITEM ");
         
