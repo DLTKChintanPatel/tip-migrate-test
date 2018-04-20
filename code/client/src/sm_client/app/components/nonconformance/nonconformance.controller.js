@@ -4,6 +4,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { showInfoDrilldown } from '../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $timeout) {
@@ -34,6 +35,8 @@ class NonconformanceController extends ComponentController {
         } else {
             this.domain.isShopFloorNc = false;
         }
+
+        this.setReassignButton();
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
@@ -70,6 +73,10 @@ class NonconformanceController extends ComponentController {
         thisScope.modLinkFrom = "";
         thisScope.ncnumber = "";
         thisScope.ncsn = "";
+    }
+
+    setReassignButton() {
+        this.domain.setReassignEnabled(this.Scope.name.indexOf('nclist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS');
     }
 
     getPwadmin(){
@@ -382,10 +389,14 @@ class NonconformanceController extends ComponentController {
         this.scope.$broadcast('NC_RECORD_SAVE');
     }
 
+    process(){
+        this.scope.$broadcast('NC_RECORD_PROCESS');
+    }
+
     setRecord(record, scope){
 
-        this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
+        this.setReassignButton();
 
         let request = {
             loginId: this.userData.loginId,
@@ -401,6 +412,7 @@ class NonconformanceController extends ComponentController {
         .then(data => {
             if (!data.message || data.messageType === 'INFO') {
                 this.domain.setNcData(data.data);
+                this.setHeaderInfo(data.data.ncRecord, scope);
                 this.ncscope.$broadcast('NC_RECORD_CHANGED');
             }});
 
@@ -556,6 +568,46 @@ class NonconformanceController extends ComponentController {
             angular.element('#warningMess').modal('show');
         }
     }
+
+    viewInfoDrilldown(value, caption, type) {
+        let params = {
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit,
+            drilldownType: type
+        }
+
+        // let params = {
+        //     drilldownValue: this.userData.loginId,
+        //     businessUnit: this.userData.businessUnit,
+        //     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
+        // }
+
+        showInfoDrilldown(this, caption, params);
+    }
+
+    // showAssignToDetailsModal() {
+    //     if (this.domain.getNcData().ncRecord && !this.isNullOrEmpty(this.domain.getNcData().ncRecord.ncWhoResp)) {
+    //         let whoResp = this.domain.getNcData().ncRecord.ncWhoResp;
+    //         let params = {
+    //             isSearchByPerson: true,
+    //             isSearchByCommCode: false,
+    //             isSearchByEndUsePartModelNumber: false,
+    //             loginId: whoResp == whoResp.toLowerCase()? whoResp: null,
+    //             apprGrp: whoResp == whoResp.toUpperCase()? whoResp: null,
+    //             businessUnit: this.userData.businessUnit,
+    //         }
+    //         this.dataService.findAssigneeList(params).then(data => {
+    //             if(data.data.message){
+    //                 this.warningMessage = data.message;
+    //                 angular.element('#warningMess').modal('show');
+    //             }
+    //             else{
+    //                 // this.assigneeListGridData = data.data.assigneeRecordList;
+
+    //             }
+    //         })
+    //     }
+    // }
 
     // updateNcRecordFieldAfterReassign(ncRecord){
     //     this.ncRecord.whoModified = ncRecord.whoModified

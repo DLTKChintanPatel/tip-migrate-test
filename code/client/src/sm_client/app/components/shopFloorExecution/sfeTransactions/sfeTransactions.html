@@ -1,13 +1,25 @@
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" id="panelTest">
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+        <div class="row">
+            <div class="col-md-10">
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" style="border:none !important;margin-top:0px !important">
+                    <div class="form-group col-xs-10 col-sm-5 col-md-3" ng-repeat="element in vm.standardView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
             </div>
-            <div style="clear: both;"></div>
+            <div class="col-md-2">
+                <div class="pull-right">
+                    <button class="btn" title="Beginning" ng-click="vm.firstSn()" ng-disabled="vm.currentRow <= 0"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
+                    <button class="btn" title="Back" ng-click="vm.prevSn()" ng-disabled="vm.currentRow <= 0"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" ng-click="vm.nextSn()" ng-disabled="vm.currentRow >= vm.transDataGridResults.length - 1"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" ng-click="vm.lastSn()" ng-disabled="vm.currentRow >= vm.transDataGridResults.length - 1"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> 
+                </div>
+            </div>
         </div>
         <tipgrid 
-            gridcontainer="vm.transGridController" 
+            gridcontainer="vm.transGridContainer" 
             gridconfig="vm.transGridConfig" 
             results="vm.transGridData" 
             gridcanedit="false"
@@ -19,6 +31,20 @@
             deletestate="vm.onGridConfigDeleteClick"
             pagescope="vm">
         </tipgrid> 
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="white-bk" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
     </div>
 </div>
 

@@ -1,0 +1,123 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var moduleType = "";
+
+//possible moudleTypes (CA, IP, NC, RI, SFE)
+
+class DefectLocationFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'defectLocationFindForm';
+        this.dataService = dataService
+        this.defectLocationListGridContainer = 'defectLocationListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.defectLocationListGridConfig = this.getDefectLocationListGridConfig();
+        this.defectLocationListGridData = [];
+        this.findForm = {};
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findDefectLocation(){
+        angular.element('#defectLocationListTab').trigger('click');
+
+        this.defectLocationListGridData = [];
+        let params ={
+            moduleType: moduleType,
+            defectLocation: this.findForm.defectLocation,
+            defectLocDesc: this.findForm.description,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findDefectLocationList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.defectLocationListGridData = data.data.defectLocationList;
+            }
+        });
+    }
+
+    getDefectLocationListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getDefectLocationListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.defectLocationListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.defectLocationRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.defectLocationRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getDefectLocationListGridColumns(lang){
+        this.columns = [
+            {
+                alignment: 'center',
+                dataField: 'defectLocation',
+                caption: lang.DEFECT_LOCATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'defectLocDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+           
+        ]
+
+        return this.columns;
+    }
+
+    defectLocationGridClickOK(){
+        parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);;
+    }
+
+    defectLocationGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.defectLocationRowData = {}
+    }
+}
+
+export function openDefectLocationFindForm(pageScope, type){
+    angular.element('#defectLocationQueryTab').trigger('click');
+    parentScope = pageScope;
+    moduleType = type;
+}
+
+export default DefectLocationFindFormController;

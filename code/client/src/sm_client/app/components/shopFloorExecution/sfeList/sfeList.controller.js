@@ -12,6 +12,8 @@ class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location);
         $log.info("sfeList");
+        this.myScope = $scope;
+        this.timeout = $timeout;
         this.hideSideBar();
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -232,7 +234,20 @@ class SfeListController extends ShopFloorExecutionController {
                             }
                         });
                 }
+            }else{
+                e.component.selectRowsByIndexes(lastSelectedRow);
             }
+            //if there is only 1 work order, and that work order does not have any operations
+            if(self.domain.current.gridData.length == 1 && !(this.domain.originalOperationGridData.length > 0))
+            {
+                $log.info('noRoutingModal');
+                super.noRoutingModal(this.parentScope);    
+            }
+                //logic value for focusing quickQuery box. is only relevant in the 'if' portion.
+                //is used only during quickEntry query. is set to false after in noRoutingModal in shopFloorExecution.Controller
+                else{
+                    this.parentScope.isQuickQueryEntry = false;
+        }
         }
 
         gridConfig['onSelectionChanged'] = (e) => {
@@ -316,6 +331,7 @@ class SfeListController extends ShopFloorExecutionController {
     executeQuery(params) {
         this.domain.current.lastQuery = params;
         this.domain.current.recordIndex = 0;
+        this.domain.originalOperationGridData = [];
         let queryType = this.domain.getQueryType();
         super.subMenuDisableAll(this.parentScope);
         $log.info("executeQuery: " + queryType);
@@ -334,10 +350,11 @@ class SfeListController extends ShopFloorExecutionController {
                 });
                 self.domain.current.recordIndex = 0;
                 $log.info("recordIndex: ", self.domain.current.recordIndex)
-                // var dataGrid = getGridInstance(self.domain.current.gridController);
-                // dataGrid.refresh();
-                // let dgst = dataGrid.state();
-                // $log.info("dgst", dgst);
+                
+                let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
+                var dataGrid = getGridInstance(gridContainer);
+                dataGrid.refresh();
+
             }
         });
     }
@@ -353,10 +370,17 @@ class SfeListController extends ShopFloorExecutionController {
             "rowData": rowData,
             "fromState": this.fromState
         };
-        $log.info('navigateToInstructions', params);
-        this.navigateToInstruction(params);
+        var hasOriginalOperationSteps = (this.domain.originalOperationGridData.length > 0);
+        if(hasOriginalOperationSteps){
+            $log.info('navigateToInstructions', params);
+            this.navigateToInstruction(params);
+        }
+        else{
+            $log.info('noRoutingExistsMesssage', params);
+            super.noRoutingModal(this.parentScope);            
+        }
     }
-
+    
     navigateToInstruction(params) {
         this.$state.go('app.shopfloorexecution.sfeinstructions', params);
     }

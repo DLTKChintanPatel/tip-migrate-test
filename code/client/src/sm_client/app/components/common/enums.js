@@ -149,6 +149,11 @@ class Enums {
         this.ROUTE_CODE_TEMPLATE_CONTAINER =  "routeCodeContainer";
         this.OPEN_WORK_ORDER_CONTAINER =  "openWorkOrderContainer";
         this.OPEN_WORK_ORDER_GENERIC_NAME=  "openWorkOrder";
+
+        this.INFO_DRILLDOWN_TYPE = {
+            ASSIGNTO:0,
+            ITEMMASTER:1
+        }
     }
 }
 

@@ -88,7 +88,7 @@ body, h1, h2, h3, h4, h5, h6 {
 
 // Common  -----------------------------------------------------------------------------------------
 .header-contents > div {
-  display: inline-block; 
+  display: inline-block;
   line-height: 28px;
   white-space: nowrap;
   overflow: hidden;
@@ -637,7 +637,7 @@ input[type="button"].btn-block {
   left: 0;
   z-index: 1060;
   background-color: #000000; }
-  
+
 .modal3 {
   display: none;
   overflow: hidden;
@@ -658,7 +658,7 @@ input[type="button"].btn-block {
   left: 0;
   z-index: 1080;
   background-color: #000000; }
-  
+
 // header.html ----------------------------------------------------------------------------------------------
 .collapse {
   position: relative;
@@ -925,7 +925,7 @@ a {
 }
 
 .header-menu p{
-  margin: 20px 0px  !important;  
+  margin: 20px 0px  !important;
 }
 .detail-wrapper {
   padding: 0px 20px;
@@ -1045,7 +1045,7 @@ a {
 
 .reorder-panel .form-group input,
 .reorder-panel .form-group textarea {
-  
+
 }
 
 .drop-area {
@@ -1097,7 +1097,7 @@ a {
  }
 
 .margin-around{
-  margin: 50px 0; 
+  margin: 50px 0;
 }
 
 
@@ -1229,14 +1229,14 @@ li [class*=" fa-"], li [class*=" glyphicon-"], li [class*=" icon-"], li [class^=
   .page-header.navbar {
     padding: 0 20px 0 20px;
     position: relative;
-    clear: both;}    
+    clear: both;}
     .page-header.navbar .page-logo {
       width: auto;
       margin-right: 10px;
       margin-left: 0px !important;
       padding-left: 0px !important; }
       .page-header.navbar .page-logo img {
-        margin-left: 4px !important; }  
+        margin-left: 4px !important; }
     .page-header.navbar .menu-toggler.responsive-toggler {
       display: block; }
 }
@@ -1338,7 +1338,7 @@ $screen-md-min: 992px !default;
     }
 }
 
-.inner-scroll 
+.inner-scroll
 {
   overflow-x:hidden;
   overflow-y:scroll;
@@ -1346,11 +1346,11 @@ $screen-md-min: 992px !default;
 }
 
 .navbar-fixed-bottom {
-    position: static; 
+    position: static;
     bottom: 0;
     height: 35px;
     background-color: #364150 !important;
-    
+
 }
 // main section --------------------------------------------------------
 .clearfix {
@@ -1379,15 +1379,15 @@ $screen-md-min: 992px !default;
     clear: both; }
   .page-header-fixed .page-container {
     margin-top: 50px; }
-  
+
 @media (max-width: 991px) {
   /* Page container */
   .page-container {
     margin: 0 !important;
     padding: 0 !important; }
 }
-  
-//page-content 
+
+//page-content
 .page-content {
   margin-top: 0px;
   padding: 0px;
@@ -1403,7 +1403,7 @@ $screen-md-min: 992px !default;
     margin-left: 0px !important; }
   .page-content.gray {
     background-color: #e1e5ec !important; }
-  
+
 //page-content-wrapper
 @media (min-width: 992px) {
   /* 992px */
@@ -1444,7 +1444,7 @@ $screen-md-min: 992px !default;
       .page-sidebar-closed.page-sidebar-reversed.page-sidebar-hide .page-content-wrapper .page-content {
         margin-right: 0 !important; }
       .page-full-width .page-content-wrapper .page-content {
-        margin-left: 0px !important; } 
+        margin-left: 0px !important; }
 
 }
 
@@ -2075,10 +2075,10 @@ $screen-md-min: 992px !default;
 
 .page-sidebar-wrapper .page-sidebar-menu > li.sidebar-mobile-offcanvas-toggler {
   display: none; }
-  
+
 //adding scrollbar for sidebar
 .main-page-sidebar-wrapper{
-  overflow-y: auto; 
+  overflow-y: auto;
   overflow-x: hidden;
   height: calc(100vh - 15vh);
  }
@@ -2167,13 +2167,13 @@ $screen-md-min: 992px !default;
 		> li.sidebar-mobile-offcanvas-toggler {
 			display: none;
 		}
-	}		
+	}
 }
 //sidebar-toggler
 //start
 //nav-item
 // Start FontAwsome font ------------------------------------------------------
-//fa 
+//fa
 @font-face {
   font-family: 'FontAwesome';
   src: url('../fonts/fontawesome-webfont.eot?v=4.4.0');
@@ -2207,7 +2207,7 @@ $screen-md-min: 992px !default;
   content: "\f00e";
 }
 
-//glyphicon 
+//glyphicon
 //glyphicon-floppy-disk
 //fa-thumbs-o-down
 .fa-thumbs-o-down:before {
@@ -2564,7 +2564,7 @@ $screen-md-min: 992px !default;
     background: #a7b5c6; }
     .page-header.navbar .menu-toggler > span:hover:before, .page-header.navbar .menu-toggler > span:hover:after {
       background: #a7b5c6; }
-    
+
 @media (max-width: 480px) {
   /* 480px */
   .page-header.navbar {
@@ -2584,12 +2584,12 @@ $screen-md-min: 992px !default;
 
 /* red boarder and validation styles.*/
 .required {
-  color: red;   
+  color: red;
 }
 
 .required-field {
   border-color: red !important;
-  border-width: 1px !important;    
+  border-width: 1px !important;
 }
 // auditIdentification.html -------------------
 .panel-heading a:after {
@@ -2603,15 +2603,15 @@ $screen-md-min: 992px !default;
 }
 
 .tipitem.margin-betn-divs{
-  border: 2px solid #ebebe0;  
-  margin: 20px 0; 
+  border: 2px solid #ebebe0;
+  margin: 20px 0;
   padding: 5px;
   min-height: 60px;
 }
 
 .tipitem.margin-betn-divs-dashed{
-  border: 2px dashed #ebebe0;  
-  margin: 20px 0; 
+  border: 2px dashed #ebebe0;
+  margin: 20px 0;
   padding: 5px;
   min-height: 60px;
 }
@@ -2626,7 +2626,7 @@ $screen-md-min: 992px !default;
 }
 
 .panel-border{
-    
+
 }
 
 .audit-result-accordian-internal-margin{
@@ -2654,7 +2654,7 @@ $screen-md-min: 992px !default;
 .tip-blue-background{
     background-color: $tipweb-bg-clr !important;
     border-bottom: 1px solid $tipweb-bg-clr !important;
-    border-top: 1px solid $tipweb-bg-clr !important;    
+    border-top: 1px solid $tipweb-bg-clr !important;
 }
 
 .div-display-inline{
@@ -2693,7 +2693,7 @@ tipadminuidrawer .show-on-top{
 }
 
 tipadminuidrawer .admin-drawer-container{
-    max-height:100%; 
+    max-height:100%;
     overflow:auto;
 }
 
@@ -2906,8 +2906,8 @@ tipadminuidrawer .admin-drawer-container{
 }
 
 .grid-save-dialog {
-  border: 2px solid #CCCCCC; 
-  padding:4px; 
+  border: 2px solid #CCCCCC;
+  padding:4px;
   background-color: #f7f7f7;
   min-height: 50px;
 }
@@ -2956,24 +2956,24 @@ attachmentbar th + th  {
     border-left: 1px solid $tipweb-attach-enabled-clr;
 }
 
-attachmentbar tr + tr { 
-    border-top: 1px solid $tipweb-attach-enabled-clr; 
+attachmentbar tr + tr {
+    border-top: 1px solid $tipweb-attach-enabled-clr;
 }
 
 attachmentbar .smallPadding {
-   padding: 5px; 
+   padding: 5px;
 }
 
 attachmentbar .smallText {
-    font-size: 9pt;  
+    font-size: 9pt;
 }
 
 attachmentbar .mediumText {
-    font-size: 10pt;  
+    font-size: 10pt;
 }
 
 attachmentbar .largeText {
-    font-size: 11pt;  
+    font-size: 11pt;
 }
 
 attachmentbar .padLeft {
@@ -2982,7 +2982,7 @@ attachmentbar .padLeft {
 
 attachmentbar .noOutline {
     background:none!important;
-    border:none; 
+    border:none;
     padding-top: 0px;
 }
 
@@ -3051,17 +3051,17 @@ attachmentbar .noMargin {
     -moz-column-width: 19em;
     -webkit-column-width: 19em;
     -moz-column-gap: 1em;
-    -webkit-column-gap:1em; 
+    -webkit-column-gap:1em;
 }
 
 .make-columns > div {
     display: inline-block;
     padding:  .5rem;
-    width:  100%; 
+    width:  100%;
 }
 
 .input-width{
-  
+
   display: inline-block;
 }
 
@@ -3122,7 +3122,7 @@ attachmentbar .noMargin {
 
 //-------------Supplier Management - Query Builder--------------
 #SMSurveyResultsParentId {
-  
+
   .margin-top-left-twentypx {
     margin: 20px 0px 0px 20px;
   }
@@ -3134,43 +3134,43 @@ attachmentbar .noMargin {
 
   .query-builder-action-controls {
     margin-left: 100px;
-  
+
     a.link-with-no-after-text {
       margin: 0px 2px;
-      
+
       &:after {
         content: "" !important;
         display: none;
       }
-  
+
       &:hover {
         text-decoration: none !important;
       }
-      
+
       icon {
         color: grey;
         font-size: 20px;
       }
     }
-  
+
     select.current-query {
       width: 300px;
       display: inline-block;
       margin-left: 4px;
     }
-  
+
     .fa-trash-o{
       &:before {
         content: "\f014";
       }
     }
-  
+
     .fa-edit, .fa-pencil-square-o{
       &:before {
         content:"\f044"
       }
     }
-  
+
     .fa-save, .fa-floppy-o {
       &:before {
         content:"\f0c7"
@@ -3445,7 +3445,7 @@ a.refresh-chart-control {
   }
   form.datasetDetails, form.chartDetails {
 
-    height: 60px !important; 
+    height: 60px !important;
 
     .form-group {
       padding: 0px 15px 0px 0px !important;
@@ -3598,37 +3598,37 @@ div[dx-chart] {
  .tip-light-blue-background{
   background-color: $tipweb-light-blue-clr !important;
   border-bottom: 1px solid $tipweb-light-blue-clr !important;
-  border-top: 1px solid $tipweb-light-blue-clr !important;    
-} 
+  border-top: 1px solid $tipweb-light-blue-clr !important;
+}
 
 .tip-red-background{
   background-color: $tipweb-red-clr !important;
   border-bottom: 1px solid $tipweb-red-clr !important;
-  border-top: 1px solid $tipweb-red-clr !important;    
-} 
+  border-top: 1px solid $tipweb-red-clr !important;
+}
 
 .tip-green-background{
   background-color: $tipweb-green-clr !important;
   border-bottom: 1px solid $tipweb-green-clr !important;
-  border-top: 1px solid $tipweb-green-clr !important;    
-} 
+  border-top: 1px solid $tipweb-green-clr !important;
+}
 
 .tip-yellow-background{
   background-color: $tipweb-yellow-clr !important;
   border-bottom: 1px solid $tipweb-yellow-clr !important;
-  border-top: 1px solid $tipweb-yellow-clr !important;    
+  border-top: 1px solid $tipweb-yellow-clr !important;
 }
 
 .tip-purple-background{
   background-color: $tipweb-purple-clr !important;
   border-bottom: 1px solid $tipweb-purple-clr !important;
-  border-top: 1px solid $tipweb-purple-clr !important;    
+  border-top: 1px solid $tipweb-purple-clr !important;
 }
 
 .tip-orange-background{
   background-color: $tipweb-orange-clr !important;
   border-bottom: 1px solid $tipweb-orange-clr !important;
-  border-top: 1px solid $tipweb-orange-clr !important;    
+  border-top: 1px solid $tipweb-orange-clr !important;
 }
 
 .blue-clr{
@@ -3654,3 +3654,14 @@ div[dx-chart] {
   content:"\f1da";
   font-size: 18px;
 }
+
+.table.table-borderless {
+  margin-bottom: 0px;
+}
+
+.table.table-borderless td, .table.table-borderless th {
+  border-collapse: collapse;
+  padding: 4px;
+  border: 0 !important;
+}
+

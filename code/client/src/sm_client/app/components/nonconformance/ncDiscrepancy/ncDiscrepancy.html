@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCDiscrepancyParentId" class="white-bk">
          <div class="row">
-            <div class="col-sm-3">
+            <div class="col-sm-4">
                 <button class="btn btn-default" ng-click="vm.clickFirst()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
@@ -25,12 +25,14 @@
                 </button>
             </div>
 
-            <div class="col-sm-9">
-                <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].AUDIT_TRAIL}}</button>
-                    <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isStatusViewOnly" ng-hide="vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                    <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
-                    <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+            <div class="col-sm-8">
+                <div class="pull-right">
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                    </div>
                 </div>
             </div>
 
@@ -79,16 +81,16 @@
     </div>
 </div>
 
-<!-- NcDesc warning model -->
-<div class="modal" id="warningMessForNcDesc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Yes/No Warning Model -->
+<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessForNcDesc}}
+                {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.clickCancelNcDescWarnModal()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickOkNcDescWarnModal()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

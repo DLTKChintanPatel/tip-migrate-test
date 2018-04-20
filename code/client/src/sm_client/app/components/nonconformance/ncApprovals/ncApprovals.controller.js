@@ -21,6 +21,9 @@ class NcApprovalsController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.ncApprovalsgridCanEdit = false;
+        this.setIsStatusViewOnly(false);
+        this.loadData(this);
+
         if (this.vari){
             this.ncApprovalsGridConfig = this.getApprovalsGridConfig(this.vari);
         } else {
@@ -30,6 +33,74 @@ class NcApprovalsController extends NonconformanceController {
                 self.ncApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
             });
         }
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            // self.activate();
+         });
+         $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
+        $scope.$on('NC_RECORD_PROCESS', function(event,arg){
+            self.process();
+        });
+    }
+
+    loadData(self) {
+        // No need to check where it came from, ncList always loads current record
+        this.ncData = this.domain.getNcData();
+        this.ncRecord = this.ncData.ncRecord;
+        this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
+        this.ncPwAdmin = this.domain.getPwadmin();
+
+        if (this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
+
+        if ((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
+            self.activate();
+        } else {
+            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    activate() {
+        super.activate();
+        this.initAttachmentBars();
+        // this.userData = this.dataService.getUser().getUserData();
+        this.ApprUserName = this.userData.loginId;
+        if(this.ncRecord){
+            this.loadNCApprovalsGrid();
+            this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        }
+        this.addApprovalGrp = false;
+        if(this.ncRecord){
+            this.allowAccess();
+            if(this.ncRecord.approvalMtsn){
+                this.loadCommentMemoText();
+            }
+
+            super.lockNc(this.ncRecord.ncsn);
+        }
+    }
+
+    initAttachmentBars() {
         this.commentsAttachSettings = {
             isViewOnly: true,
             moduleType: "NC",
@@ -56,87 +127,7 @@ class NcApprovalsController extends NonconformanceController {
 
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.updatecommentsAttachSettings);
-        this.setIsStatusViewOnly(false);
-        this.domain.setReassignEnabled(false);
-
-        if ( !this.directLoad ) {
-            this.ncIdentificationData = this.domain.getNcData();
-            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
-            this.ncRecord = this.ncIdentificationData.ncRecord;
-            if(this.userData.restrictSupplier) {
-                this.getDefaultContacts();
-            }
-            this.ncIdentificationData.descriptionText= "";
-            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
-            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
-                this.activate();
-            }
-            else{
-                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
-                angular.element('#warningMess').modal('show');
-            }
-        }
-
-        $scope.$on('tip:logout', (event) => {
-            $log.info("ncClosure tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-
-        let self = this;
-        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.$state.go(self.stateName, {}, {reload: self.stateName});
-            self.activate();
-         });
-
-         $scope.$on('NC_RECORD_SAVE', function(event,arg){
-            self.saveData();
-        });
-
-    }
-
-    loadData(self) {
-        self.getNc(self.domain.getSelectedListRow()).then(data => {
-            $log.info("getNc data: " + data);
-            self.domain.setNcData(data.data);
-            self.ncIdentificationData = self.domain.getNcData();
-            self.ncRecord = self.ncIdentificationData.ncRecord;
-            if(self.userData.restrictSupplier) {
-                self.getDefaultContacts();
-            }
-            self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
-            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
-            self.activate();
-        });
-    }
-
-    activate() {
-        super.activate();
-        this.userData = this.dataService.getUser().getUserData();
-        this.ApprUserName = this.userData.loginId;
-        this.ncApprovalsData = this.domain.getNcData();
-        if(this.ncApprovalsData.ncRecord){
-            this.loadNCApprovalsGrid();
-            this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
-        }
-        this.addApprovalGrp = false;
-        if(this.ncRecord){
-            this.allowAccess();
-            if(this.ncRecord.approvalMtsn){
-                this.loadCommentMemoText();
-            }
-
-            super.lockNc(this.ncRecord.ncsn);
-        }
-    }
+    };
 
     allowAccess(){
         if(this.userData.menuAccessMap.NCtsApprovals349){
@@ -144,7 +135,7 @@ class NcApprovalsController extends NonconformanceController {
                 this.setIsStatusViewOnly(false);
             }
         }
-        if((this.ncRecord.ncStatus != "WA") || (this.ncIdentificationData.recordAlreadyLocked)){
+        if((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)){
             this.setIsStatusViewOnly(true);
         }
     }
@@ -190,7 +181,7 @@ class NcApprovalsController extends NonconformanceController {
                     this.selectedRowData = this.ncRowData;
                 }
             }
-            if((this.ncPwadmin.alwApprGroupAdd == "T") || (this.ncIdentificationData.recordAlreadyLocked)){
+            if((this.ncPwAdmin.alwApprGroupAdd == "T") || (this.ncData.recordAlreadyLocked)){
                 this.initDragging(e.element, this);
             }
 
@@ -216,7 +207,7 @@ class NcApprovalsController extends NonconformanceController {
 
     loadNCApprovalsGrid() {
         let param = {
-            "ncsn": this.ncApprovalsData.ncRecord.ncsn,
+            "ncsn": this.ncData.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
         }
         this.ncApprovalsService.getNCApprovalsData(param)
@@ -251,10 +242,10 @@ class NcApprovalsController extends NonconformanceController {
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
             this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
                 .then(data => {
-                    this.ncIdentificationData.descriptionText = data.text;
+                    this.ncData.descriptionText = data.text;
                 });
         } else {
-            this.ncIdentificationData.descriptionText = '';
+            this.ncData.descriptionText = '';
         }
     }
 
@@ -269,7 +260,7 @@ class NcApprovalsController extends NonconformanceController {
         coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate(coRecordParams.ncDateReq) : null;
         let descriptionMemoReqDto = {
             ncsn: this.ncRecord.ncsn,
-            approvalDescription: this.ncIdentificationData.descriptionText,
+            approvalDescription: this.ncData.descriptionText,
             approvalMtsn: this.ncRecord.approvalMtsn,
             businessUnit: this.userData.businessUnit,
             ncRecord: coRecordParams
@@ -433,8 +424,8 @@ class NcApprovalsController extends NonconformanceController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     angular.element('#findAssigneeModel').modal('hide');
-                    this.ncIdentificationData.ncRecord = data.ncRecord;
-                    super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
+                    this.ncData.ncRecord = data.ncRecord;
+                    super.setHeaderInfo(this.ncData.ncRecord, this.parentScope);
                     super.navigateToPage('ncapprovals', {}, true);
                     // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                 }
@@ -543,8 +534,8 @@ class NcApprovalsController extends NonconformanceController {
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
                     }else{
-                        this.ncIdentificationData.ncRecord = data.ncRecord;
-                        super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
+                        this.ncData.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncData.ncRecord, this.parentScope);
                         super.navigateToPage('ncapprovals', {}, true);
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                         angular.element('#findAssigneeModel').modal('hide');
@@ -605,8 +596,8 @@ class NcApprovalsController extends NonconformanceController {
                         angular.element('#warningMess').modal('show');
                     }else{
                         this.apprModelClear();
-                        this.ncIdentificationData.ncRecord = data.ncRecord;
-                        super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
+                        this.ncData.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncData.ncRecord, this.parentScope);
                         super.navigateToPage('ncapprovals', {}, true);
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     }

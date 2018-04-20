@@ -1,0 +1,140 @@
+<!-- dispositionCode Code Find Form -->
+<div class="modal" id="dispositionCodeQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FIND_DISPOSITION_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findDispositionCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDispositionCodeQuery')">
+                        <a id="dispositionCodeQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.QUERY}}
+                        </a>
+                    </li>
+                    <li id="findDispositionCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDispositionCodeQueryResult')">
+                        <a id="dispositionCodeListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findDispositionCodeQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findDispositionCode()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                        </div>
+                    </div>
+                    </br> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="DispositionCode">{{vm.lang.DISPOSITION_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.disCode" />
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="DispositionCode">{{vm.lang.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.disLongDesc" />
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label>{{vm.lang.MRP_DISPOSITION_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.findForm.mrpDisCode" class="form-control">
+                                <option value=""></option>
+                                <option value="A">{{vm.lang.ACCEPT}}</option>
+                                <option value="D">{{vm.lang.DESTROYED_IN_TEST}}</option>
+                                <option value="M">{{vm.lang.MRB_NCR}}</option>
+                                <option value="P">{{vm.lang.PREVENT_CLOSURE}}</option>
+                                <option value="R">{{vm.lang.RTV}}</option>
+                                <option value="T">{{vm.lang.TEMPORARY}}</option>
+                            </select>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-11">
+                            <div class="pull-right">
+                                <label style="text-align: right" for="DispositionCode">{{vm.lang.FORCE_FAIL_CHAIN_ON_DISPOSITION}}</label> 
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceFailChain"></div>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-11">
+                            <div class="pull-right">
+                                <label style="text-align: right" for="DispositionCode">{{vm.lang.FORCE_POP_UP_COMP_ASSOCIATED_TO_NC}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forcePopupComplete"></div>
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-sm-11">
+                            <div class="pull-right">
+                                <label style="text-align: right" for="DispositionCode">{{vm.lang.PROMPT_USER_FOR_TRAC_CONFIG}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.promptForConfigUpdate"></div>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-11">
+                            <div class="pull-right">
+                                <label style="text-align: right" for="DispositionCode">{{vm.lang.DEVICE_HISTORY_EXCEPTION_ACCEPTED_RECEIVER}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.deviceHistoryCheck"></div>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-11">
+                            <div class="pull-right">
+                                <label style="text-align: right" for="DispositionCode">{{vm.lang.USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.useForRework"></div>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-sm-11">
+                            <div class="pull-right">
+                                <label style="text-align: right" for="DispositionCode">{{vm.lang.DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.markNoNaAppr"></div>
+                        </div>
+                    </div>           
+                </div>
+                <div id="findDispositionCodeQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-8 col-sm-4">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.dispositionCodeGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.dispositionCodeGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.dispositionCodeListGridContainer" gridconfig="vm.dispositionCodeListGridConfig" results="vm.dispositionCodeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

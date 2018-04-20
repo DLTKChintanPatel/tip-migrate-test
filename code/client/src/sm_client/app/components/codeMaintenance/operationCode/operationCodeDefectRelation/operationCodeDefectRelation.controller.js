@@ -4,6 +4,7 @@ import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { openDefectCodeFindForm } from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow  } from '../../../grid/grid.controller';
+//import {openDefectCodeFindForm} from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 class OperationCodeDefectController extends OperationCodeController {
     constructor(operationCodeDefectRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -42,7 +43,28 @@ class OperationCodeDefectController extends OperationCodeController {
         this.loadDefectRelationList();
         this.operationCodeDefectRelationListGridConfig = this.defectRelationSetGridConfig(this);
     }
-
+    clickAdd(){
+        $log.info("clickAdd");
+        this.openDefectFindForm();
+        //TODO: complete add with create/update function
+    }
+    openDefectFindForm(){
+        $log.info('OPEN_DEFECT_POPUP');
+        angular.element('#defectCodeQuery').modal('show');
+        openDefectCodeFindForm(this, 'SN');
+    }
+    clickDelete(){
+        $log.info("clickDelete");
+        //TODO: complete delete with create/update function
+    }
+    clickCancel(){
+        //simply refreshes the page, should remove temporary rows.
+        this.loadData();
+    }
+    defectCodeFindFormGridClickOK(data){
+        $log.info('queryhit: ', data);
+        //TODO: take data from find form query and use create/update function
+    }
     defectRelationSetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.operationCodeDefectRelationService.getDefectRelationGridColumns(this.vari[0]);
