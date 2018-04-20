@@ -509,7 +509,9 @@ class NcIdentificationController extends NonconformanceController {
                             if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
                                 if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
                                     if(this.ncRecord.ncQtyInsp  || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
-                                        isValid = true;
+                                        if(this.ncRecord.ncReferenceDoc  || !this.lookUpUIElementById["ncReferenceDoc"].isRequired){
+                                            isValid = true;
+                                        }
                                     }
                                 }
                             }
@@ -563,7 +565,11 @@ class NcIdentificationController extends NonconformanceController {
         }else{
             this.lookUpUIElementById["ncDrawRev"].drawRedBorder = false;
         }
-
+        if(this.lookUpUIElementById["ncReferenceDoc"].isVisible && this.lookUpUIElementById["ncReferenceDoc"].isRequired && !this.ncRecord.ncReferenceDoc){
+            this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = false;
+        }
         if(this.lookUpUIElementById["ncQtyInsp"].isRequired && !this.ncRecord.ncQtyInsp){
             this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = true;
         }else{
@@ -577,7 +583,7 @@ class NcIdentificationController extends NonconformanceController {
         }
 
         if(this.lookUpUIElementById["ncLotQty"].isRequired && !this.ncRecord.ncLotQty){
-            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = true;
+            this.lookUpUIElementById["ncLotQty"].drawRedBorder = true;
         }else{
             this.lookUpUIElementById["ncLotQty"].drawRedBorder = false;
         }
@@ -589,6 +595,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById["ncSummary"].drawRedBorder = false;
         this.lookUpUIElementById["ncDrawNum"].drawRedBorder = false;
         this.lookUpUIElementById["ncDrawRev"].drawRedBorder = false;
+        this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = false;
         this.lookUpUIElementById["ncSupplier"].drawRedBorder = false;
@@ -886,9 +893,6 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Disable and enable field based on NC type */
     enableDisableField(){
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        //Enable all fields first then disable fields based on setup
-        super.enableAllFields(combinedArrayOfAllSection);
 
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType) {
@@ -954,6 +958,12 @@ class NcIdentificationController extends NonconformanceController {
         }
         else{
             this.lookUpUIElementById["ncDrawNum"].isRequired = false;
+        }
+        if( this.lookUpUIElementById["ncReferenceDoc"].isVisible == true){
+            this.lookUpUIElementById["ncReferenceDoc"].isRequired = ncType.forceReferenceDoc == 'T'? true: false;
+        }
+        else{
+            this.lookUpUIElementById["ncReferenceDoc"].isRequired = false;
         }
         if( this.lookUpUIElementById["ncDrawRev"].isVisible == true){
             this.lookUpUIElementById["ncDrawRev"].isRequired = ncType.forceDrawingRev == 'T'? true: false;
