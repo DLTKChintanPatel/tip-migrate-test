@@ -259,8 +259,9 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton(){
         if( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'T'){
              this.taskPlanEnable = true;
+        }else{
+            this.taskPlanEnable = false;
         }
-
     }
 
     defaultUiFields() {
@@ -510,20 +511,22 @@ class ncDispositionController extends NonconformanceController {
                 this.isNcNonTraceable = true;
             }
         }
-
         this.isProcessVisible = true;
         if(this.ncData.ncPwadminObject.allowProcDis == 'F' && this.ncRecord.ncStatus == 'WD'){
             this.isProcessVisible = false;
         }
-
-        this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
-        if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
-            this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+        if(this.ncType.activateDispositionManager == 'T'){
+            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+            this.taskPlanHide = true;
+        }else{
+            this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
+            if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
+                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+            }
+            else{
+                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
+            }    
         }
-        else{
-            this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
-        }
-
         this.lookUpUIElementById["dispPn"].isVisible = this.ncType.dispPnValidate === 'D'? false : true;
         this.lookUpUIElementById["dispPnSn"].isVisible = this.ncType.dispSnValidate === 'D'? false : true;
         this.lookUpUIElementById["referenceDesignator"].isVisible = this.ncType.dispRefDesigValidate === 'D'? false : true;
@@ -613,7 +616,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
                 if(nclinesDQtyTotal != this.ncData.nclines[i].lineQty){
-                    this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + this.ncData.nclines[i].ncLetter
+                    this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + ' ' +this.ncData.nclines[i].ncLetter
                     angular.element('#warningMess').modal('show');
                     return false;
                 }
@@ -1146,7 +1149,7 @@ class ncDispositionController extends NonconformanceController {
                     "causeCode":causeCode,
                     "childDocNcsn":0,
                     "costOfQuality":0,
-                    "detailTaskPlanReq":this.ncType.activateTaskPlanningDis,
+                    "detailTaskPlanReq": this.ncType.activateDispositionManager == 'T'? "F" : this.ncType.activateTaskPlanningDis,
                     "disposition":this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                     "dispMtsn":0,
                     "dispPn":this.getNcLineForInsertingLine(this.selectedLetter).dispPn,

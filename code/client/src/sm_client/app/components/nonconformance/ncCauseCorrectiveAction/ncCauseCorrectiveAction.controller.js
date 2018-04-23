@@ -716,8 +716,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if (this.ncRecord.ncStatus == 'WPD') {
                 this.$state.go('app.nonconformance.ncdiscrepancy');
             }
-            else if (this.ncRecord.ncStatus == 'WD') {
-                this.$state.go('app.nonconformance.ncdisposition');
+            else if (this.ncRecord.ncStatus == 'WD' && this.ncPwadmin.allowViewWdPriorToWcl == 'F') {
+                this.$state.go('app.nonconformance.ncidentification');
             }
             else if (this.ncRecord.ncStatus == 'WA') {
                 this.$state.go('app.nonconformance.ncapprovals');

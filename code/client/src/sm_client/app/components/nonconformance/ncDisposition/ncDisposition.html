@@ -54,7 +54,7 @@
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                 </div>
                 <div class="div-display-inline">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.taskPlanEnable" ng-hide="vm.taskPlanHide">{{vm.vari[0].TASK_PLANNING}}</button>
                 </div>
                 <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>

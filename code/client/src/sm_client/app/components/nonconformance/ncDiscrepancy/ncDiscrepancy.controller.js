@@ -625,7 +625,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             else{
                 this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = ncType.activateTaskPlanningDis
-                if(ncPwdAdmin.allowEditTaskPlanReq == 'F' || this.isNcViewOnly == true){
+                if((ncPwdAdmin && ncPwdAdmin.allowEditTaskPlanReq == 'F') || this.isNcViewOnly == true){
                     this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
                 }
             }
@@ -654,7 +654,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.isNcNonTraceable = true;
                 }
             }
-            if(ncPwdAdmin.allowProcPre == 'F' && this.ncRecord.ncStatus == 'WPD'){
+            if((ncPwdAdmin && ncPwdAdmin.allowProcPre == 'F') && this.ncRecord.ncStatus == 'WPD'){
                 this.isProcessVisible = false;
             }
         }
@@ -1230,6 +1230,9 @@ class ncDiscrepancyController extends NonconformanceController {
         if(this.ncRecord.ncStatus == 'WCA'){
             this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
+        else if(this.ncRecord.ncStatus == 'WD' && this.ncIdentificationData.ncPwadminObject.allowViewWdPriorToWcl == 'F'){
+            this.$state.go('app.nonconformance.ncidentification');
+        }
         else if(this.ncRecord.ncStatus == 'WD'){
             this.$state.go('app.nonconformance.ncdisposition');
         }
@@ -1575,6 +1578,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
             let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.enableDisableFields();
             super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
@@ -1621,7 +1625,6 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
             }
-            this.enableDisableFields();
             // this.updateViews();
             this.drawAsterisks();
         });

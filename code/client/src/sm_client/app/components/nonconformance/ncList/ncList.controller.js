@@ -139,6 +139,11 @@ class NcListController extends NonconformanceController {
                 self.domain.setSelectedListRow(self.ncRowData);
                 if (self.ncRowData) {
                     super.setHeaderInfo(self.ncRowData, self.parentScope);
+                    if(self.ncPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.ncRowData)){
+                        $('#ncDisposition').hide();
+                    }else{
+                        $('#ncDisposition').show();
+                    }
                 }
             } else if ( lastSelectedRow ){
                 this.changeSelectedRow();
@@ -350,6 +355,8 @@ class NcListController extends NonconformanceController {
     navigateToIdentificationTab(rowData) {
         if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData)){
             $('#ncDisposition').hide();
+        }else{
+            $('#ncDisposition').show();
         }
         let params = { ncDTO: rowData, fromState: this.fromState };
         $log.info('navigateToCaIdentification', params);
@@ -364,6 +371,11 @@ class NcListController extends NonconformanceController {
     }
 
     changeSelectedRow(){
+        if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow)){
+            $('#ncDisposition').hide();
+        }else{
+            $('#ncDisposition').show();
+        }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
     }
