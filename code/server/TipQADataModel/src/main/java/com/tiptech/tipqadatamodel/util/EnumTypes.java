@@ -46,7 +46,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {

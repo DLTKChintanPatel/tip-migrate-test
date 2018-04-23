@@ -1575,7 +1575,7 @@ public class InspectionService {
                 req.setProject(ipRecord.getProject());
                 req.setStepOrder(ipRecord.getStepOrder());
                 req.setStepOrderSub(ipRecord.getStepOrderSub());                
-                GContract contract = contractDAO.getContract(ipRecord.getProject(), businessUnits);
+                GContract contract = contractDAO.getContractByProject(ipRecord.getProject(), businessUnits);
                 if(!isNull(contract)) {
                     req.setContract(contract.getContract());
                 }

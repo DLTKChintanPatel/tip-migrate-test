@@ -390,6 +390,15 @@ NC_MODEL_NUMBER = End Use Part/Model Number
 RELEASE_NUM_REQUIRES_PO = Release Number requires a PO Number to be entered
 TRACEABILITY = Traceability
 PHYSICAL_ACCOUNTABILITY = Physical Accountability
+FAIL_CHAIN = Failure Chain
+FAIL_CHAIN_LEVEL = Failure Chain Level
+ORIGINATING_WORK_ORDER = Originating Work Order
+UNIT_OF_MEASURE = Unit Of Measure
+ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
+ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
+YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
+PROCEDURE_CODE = Procedure Code
+DM_DOC_REV = DM Document Rev
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -1072,7 +1081,7 @@ LOT_CODE = Lot Code
 DATE_CODE = Date Code
 HEAT_CODE = Heat Code
 DEFAULT_ALL = Default All
-NC_DESC_REQUIRED = A Nonconformance Description is required before continuing
+NC_DESC_REQUIRED = A Nonconformance Description is required and found empty for letter
 CAUSE_CODE_REQUIRED = Cause Code required and found empty for letter
 DEFECT_CODE_REQUIRED = Defect Code required and found empty for letter
 DEFECT_QTY_REQUIRED = Defect quantity required and found empty for letter
@@ -1082,6 +1091,7 @@ DEFECT_LOC_REQUIRED = Defect Location required and found empty for letter
 CORRECTIVE_ACTION_REQUIRED = Corrective Action required and found empty for letter
 QUANTITY_REQUIRED = Quantity required and found empty for letter
 REFERENCE_DESIGNATOR_REQUIRED = Reference Designator required and found empty for letter
+COST_OF_QUALITY_REQUIRED = Cost of Quantity required and found empty for letter
 NC_DESC_NOT_ENTERED = A Nonconformance Description has not been entered. Do you wish to continue?
 NC_INVEST_NOT_ENTERED = An Investigation has not been entered. Do you wish to continue?
 STANDARD_DISPOSITION = Standard Disposition
@@ -1142,6 +1152,7 @@ INVALID_ASSIGNEE = Entered Login Id/Approval Group is Invalid
 NC_APPROVALS =  Approvals
 INVESTIGATION = Investigation
 INVESTIGATION_REQUIRED = Investigation Description required and found empty for letter
+ITEM_DETAILS = Item Details
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -1789,6 +1800,11 @@ OPTIONAL = Optional
 MANDATORY = Mandatory
 TRAINING_TYPE = Training Type
 SKILL_CLASSIFICATION = Skill Classification
+FIND_WAREHOUSE = Find Warehouse
+AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS = Automate Inspection for Certified and Source Inspected Receivers
+AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE = Automatically Complete all Receivers Accounted with this Warehouse
+FIND_COMMON_CRITERIA = Find Common Criteria
+CLASSIFICATION_CODE = Classification Code
 
 #Dashboard
 DASHBOARD = Dashboard
@@ -2108,6 +2124,9 @@ GET_SUPP_FROM_REC= Get Supplier from Receiver
 COMPONENT_DETAILS = Component Details
 ENTER_VALID_PART_NUMBER = Please enter a valid Part Number before continuing
 YES_NO_PART_NUMBER = The Part Number entered is not valid. Do you wish to continue?
+ENTER_VALID_SUPPLIER_SITECODE = Please enter a valid Supplier / Site Code Combination before continuing
+YES_NO_SUPPLIER_SITECODE = The Supplier / Site Code entered is not valid. Do you wish to continue?
+
 
 
 #Operation Code
