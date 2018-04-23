@@ -49,6 +49,8 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
+        this.sfeIPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        $log.info("sfeIPAccess: ", this.sfeIPAccess);
 
         this.domain.sfeOperationsgridCanEdit = false;
 
