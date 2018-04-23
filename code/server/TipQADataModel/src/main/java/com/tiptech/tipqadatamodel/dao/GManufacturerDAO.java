@@ -26,7 +26,7 @@ public class GManufacturerDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public List<GManufacturer> getManufacturer(List<String> businessUnits){
+    public List<GManufacturer> getManufacturerList(List<String> businessUnits){
        Session session = sessionFactory.getCurrentSession();
                
        Criteria cr = session.createCriteria(GManufacturer.class);
@@ -36,5 +36,17 @@ public class GManufacturerDAO {
        List<GManufacturer> manufacturerRecord = cr.list();
        return manufacturerRecord;
     }
-      
+
+    public GManufacturer getManufacturer(String manufacturer, List<String> businessUnits){
+       Session session = sessionFactory.getCurrentSession();
+               
+       Criteria cr = session.createCriteria(GManufacturer.class);
+       cr.add(Restrictions.eq("manufacturer", manufacturer));
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       
+       GManufacturer gManufacturer = (GManufacturer) cr.uniqueResult();
+       
+       return gManufacturer;
+    }
+    
 }

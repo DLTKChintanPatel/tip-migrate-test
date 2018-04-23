@@ -296,7 +296,7 @@ public class SourceInspectionService {
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        List<GManufacturer> gManufacturer = gManufacturerDAO.getManufacturer(businessUnits);
+        List<GManufacturer> gManufacturer = gManufacturerDAO.getManufacturerList(businessUnits);
 
         response.setgManufacturer(gManufacturer);
         response.setRiSetup(siConfig);

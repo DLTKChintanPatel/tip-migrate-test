@@ -1179,7 +1179,8 @@ public class NonconformanceService {
 //        boolean pass = true;
 //        String tempMessage = "";
         Map<String, String> fails = new HashMap();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
+        String businessUnit = aNonconformance.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
         // rjw - Much is incorrect here, some major rewrite in addition to adding
         //  additional validations as part of WR-II requirements.
@@ -1197,60 +1198,103 @@ public class NonconformanceService {
         
         ValidationType validation = ValidationType.Off;
 
+        validation = ValidationType.fromString(aType.getWoValidate());
+        resultPair = validationService.validateWorkOrder(aNonconformance.getWorkOrder(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workOrder", aType.getWoValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getRNmbrValidate());
+        resultPair = validationService.validateReceiver(aNonconformance.getNcRecNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncRecNum", aType.getRNmbrValidate());
+        }
+
         validation = ValidationType.fromString(aType.getPnValidate());
-        resultPair = validationService.validatePart(aNonconformance.getNcPn(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validatePart(aNonconformance.getNcPn(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncPn", aType.getPnValidate());
         }            
 
         validation = ValidationType.fromString(aType.getFactryCdValidate());
-        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncFactoryCode", aType.getFactryCdValidate());
         }
 
         //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
         validation = ValidationType.fromString(aType.getLocationValidate());
-        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncLocation", aType.getLocationValidate());
         }
 
         validation = ValidationType.fromString(aType.getProgramValidate());
-        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncProgramcode", aType.getProgramValidate());
         }
 
         validation = ValidationType.fromString(aType.getPartCriticalityValidate());
-        resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncPartCriticality", aType.getPartCriticalityValidate());
         }
 
         validation = ValidationType.fromString(aType.getWcValidate());
-        resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), businessUnit, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("workCenter", aType.getWcValidate());
         }
 
-        validation = ValidationType.fromString(aType.getRNmbrValidate());
-        resultPair = validationService.validateReceiver(aNonconformance.getNcRecNum(), aNonconformance.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("ncRecNum", aType.getRNmbrValidate());
-        }
-
-        validation = ValidationType.fromString(aType.getWoValidate());
-        resultPair = validationService.validateWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("workOrder", aType.getWoValidate());
-        }
-
         validation = ValidationType.fromString(aType.getContractValidate());
-        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnits, validation);
+        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncContract", aType.getContractValidate());
         }
+
+        validation = ValidationType.fromString(aType.getMfgValidate());
+        resultPair = validationService.validateManufacturer(aNonconformance.getManufacturer(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("manufacturer", aType.getMfgValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(aNonconformance.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("customerNumber", aType.getCustomerNumberValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
+        resultPair = validationService.validateLoginidBum(aNonconformance.getWorkSupervisor(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workSupervisor", aType.getWorkSupervisorValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getProcessValidate());
+        resultPair = validationService.validateProcessCode(aNonconformance.getProcessCode(), businessUnitList, validation, EnumTypes.MODULE_NAME.NC, true);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("processCode", aType.getProcessValidate());
+        }
+
+        // A part family is really a part number, but we need a part family message instead.
+        validation = ValidationType.fromString(aType.getPartFamilyValidate());
+        resultPair = validationService.validatePart(aNonconformance.getPartFamily(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("partFamily", aType.getPartFamilyValidate());
+        }            
+
+        validation = ValidationType.fromString(aType.getGageValidate());
+        resultPair = validationService.validateToolNumber(aNonconformance.getNcToolNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncToolNum", aType.getGageValidate());
+        }            
+        
+        validation = ValidationType.fromString(aType.getBinLocationValidate());
+        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("binLocationCode", aType.getBinLocationValidate());
+        }            
         
         String tempMessage = "";
         if (fails.size() > 0) {
