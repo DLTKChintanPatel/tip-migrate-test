@@ -67,6 +67,21 @@
     </div>
 </div>
 
+<!-- Yes/No Warning Model -->
+<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Reassign and Find Assignee model -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
@@ -86,7 +101,7 @@
                     <div class="col-sm-4">
                         <!-- replace with lang -->
                         <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
-                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />
                     </div>
                     <div class="col-sm-4">
                         <!-- replace with lang -->
@@ -109,7 +124,7 @@
                     <div class="col-sm-4">
                         <!-- replace with lang -->
                         <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
-                        <input class=" col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                        <input class=" col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />
                     </div>
                     <div class="col-sm-4">
                         <!-- replace with lang -->
@@ -130,7 +145,7 @@
                     <div class="col-sm-4">
                         <!-- replace with lang -->
                         <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
-                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />
                     </div>
                     <div class="col-sm-4">
                         <!-- replace with lang -->
