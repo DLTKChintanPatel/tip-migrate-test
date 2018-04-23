@@ -1303,7 +1303,7 @@ class NcIdentificationController extends NonconformanceController {
                 dataSourceName: "ncRecord",
                 bindValue: "ncPn",
                 ngClickEventName: "insertPartNumber",
-                ngBlurEventName: "lookUpPO",
+                // ngBlurEventName: "lookUpPO",
                 ngChangeEventName: "dataModified"
             },
             {
