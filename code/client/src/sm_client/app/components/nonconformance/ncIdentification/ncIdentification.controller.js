@@ -656,13 +656,16 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     traceByLotOk(){
-        if(this.validateTraceByLot()){
-            if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
-                angular.element('#traceByLot').modal('hide');
-                this.populateNcSerialMaster(this.traceByLotGridData);
-                this.saveNcDataToDb();
+        let dataGrid = getGridInstance(this.traceByLotGridContainer); 
+        dataGrid.saveEditData().then(data=> {
+            if(this.validateTraceByLot()){
+                if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
+                    angular.element('#traceByLot').modal('hide');
+                    this.populateNcSerialMaster(this.traceByLotGridData);
+                    this.saveNcDataToDb();
+                }
             }
-        }
+        })
     }
 
     traceBySerialOk(){
@@ -772,7 +775,7 @@ class NcIdentificationController extends NonconformanceController {
             for(let i =0; i<this.traceByLotGridData.length;i++){
                 quantity = quantity + this.traceByLotGridData[i].quantity;
             }
-            if(this.ncRecord.ncQtyNc != quantity){
+            if(quantity > this.ncRecord.ncQtyNc){
                 this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
                 angular.element('#traceByLot').modal('hide');
                 angular.element('#warningMessForLot').modal('show');

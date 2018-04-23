@@ -613,7 +613,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
                 if(nclinesDQtyTotal != this.ncData.nclines[i].lineQty){
-                    this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + this.ncData.nclines[i].ncLetter + this.vari[0].DO_NOT_MACTH_CREATE_QTY
+                    this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + this.ncData.nclines[i].ncLetter
                     angular.element('#warningMess').modal('show');
                     return false;
                 }

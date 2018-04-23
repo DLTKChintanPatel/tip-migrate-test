@@ -632,6 +632,17 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById["dispPn"].isVisible = ncType.dispPnValidate === 'D'? false : true;
             this.lookUpUIElementById["dispPnSn"].isVisible = ncType.dispSnValidate === 'D'? false : true;
             this.lookUpUIElementById["referenceDesignator"].isVisible = ncType.dispRefDesigValidate === 'D'? false : true;
+            this.lookUpUIElementById["processCode"].isVisible = ncType.processValidate === 'D'? false : true;
+            this.lookUpUIElementById["processCode"].isReadOnly = ncType.lockProcessFld === 'T'? true : false;
+            if(ncType.forceCcPre){
+                this.lookUpUIElementById["disposition"].isReadOnly = true;
+            }
+            if(ncType.forceDisPre){
+                this.lookUpUIElementById["causeCode"].isReadOnly = true;
+            }
+            if(ncType.forceProcessPre){
+                this.lookUpUIElementById["processCode"].isReadOnly = true;
+            }
         }
         this.isNcNonTraceable = false
         if(this.isFromNcUIConfig == false){
@@ -647,16 +658,6 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.isProcessVisible = false;
             }
         }
-        if(this.ncType.forceCcPre){
-            this.lookUpUIElementById["disposition"].isReadOnly = true;
-        }
-        if(this.ncType.forceDisPre){
-            this.lookUpUIElementById["causeCode"].isReadOnly = true;
-        }
-        if(this.ncType.forceProcessPre){
-            this.lookUpUIElementById["processCode"].isReadOnly = true;
-        }
-
     }
 
     drawAsterisks() {
@@ -1363,7 +1364,8 @@ class ncDiscrepancyController extends NonconformanceController {
     clickDelete() {
         $log.info('clickDelete');
         if (this.scope.currentNumber != this.getNumberFromLetter(this.scope.letterHighest)) {
-            //display warning
+            this.warningMessage = this.vari[0].LETTER_DELETE_WARNING
+            angular.element('#warningMess').modal('show');
             return;
         }
         const index = this.getNCLineIndex(this.getHighestNCLine().ncLetter);
