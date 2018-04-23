@@ -10,6 +10,8 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -28,6 +30,7 @@ class NcIdentificationController extends NonconformanceController {
         this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.supplierListGridData = [];
         this.parentScope = $scope.$parent.$parent.vm;
+        this.ncPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
@@ -37,9 +40,11 @@ class NcIdentificationController extends NonconformanceController {
         this.defaultContacts = [];
         this.scope = $scope;
         this.currentWorkflow = {};
+        this.currentPhysAccountability = {};
         this.setIsStatusViewOnly(false);
         this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
-
+        this.physicalAccountLoginIdCaller="";
+        
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
             this.removeOrAddListeners(false);
@@ -64,6 +69,11 @@ class NcIdentificationController extends NonconformanceController {
         });
 
          this.activate();
+
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+        
     }
 
      activate() {
@@ -1430,6 +1440,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
     }
+
     openWorkflowModal(){
         //set temp values for NC data for binding
         this.currentWorkflow.ncPo = this.ncRecord.ncPo;
@@ -1443,6 +1454,7 @@ class NcIdentificationController extends NonconformanceController {
         this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
         angular.element('#workflowModal').modal('show');
     }
+
     saveWorkflow(){
         this.ncRecord.ncPo = this.currentWorkflow.ncPo;
         this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
@@ -1454,9 +1466,73 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
         angular.element('#workflowModal').modal('hide');
     }
+
     cancelWorkflow(){
         angular.element('#workflowModal').modal('hide');
     }
+
+    openPhysicalAccountability(){
+        this.currentPhysAccountability.dateCheckedOut = (this.ncRecord.dateCheckedOut) ? this.frmtDateToDate(this.ncRecord.dateCheckedOut) : null;        
+        this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
+        this.currentPhysAccountability.dateCheckedIn = (this.ncRecord.dateCheckedIn) ? this.frmtDateToDate(this.ncRecord.dateCheckedIn) : null;
+        this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
+        this.currentPhysAccountability.dateReleased = (this.ncRecord.dateReleased) ?this.frmtDateToDate(this.ncRecord.dateReleased) : null;
+        this.currentPhysAccountability.releasedBy = this.ncRecord.releasedBy;
+        this.currentPhysAccountability.ncLocation = this.ncRecord.ncLocation;
+        this.currentPhysAccountability.checkStatus = this.ncRecord.checkedStatus ? ((this.ncRecord.checkedStatus == "o") ? "O" : this.ncRecord.checkedStatus) : "O";
+        this.currentPhysAccountability.paComments/*???*/ = null;
+
+        //frmtDateToDate(strDate);  //convert string date into javascript object
+        //dateToFrmtDate(dateObj);  //convert date object into mmm/dd/yyyy format
+        angular.element('#physicalAccountabilityModal').modal('show');
+    }
+
+    setCheckedOutStatus(){
+        this.currentPhysAccountability.checkStatus = "O";
+        this.currentPhysAccountability.dateCheckedOut = this.frmtDateToDate(Date.now());
+        this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
+        this.currentPhysAccountability.dateCheckedIn = null;
+        this.currentPhysAccountability.checkedInBy = null;        
+    }
+    setCheckedInStatus(){
+        this.currentPhysAccountability.checkStatus = "I";
+        this.currentPhysAccountability.dateCheckedIn = this.frmtDateToDate(Date.now());
+        this.currentPhysAccountability.checkedInBy = this.userData.loginId;
+        this.currentPhysAccountability.dateCheckedOut = null;
+        this.currentPhysAccountability.checkedOutBy = null;
+    }
+    setReleasedStatus(){
+        this.currentPhysAccountability.checkStatus = "R"
+        this.currentPhysAccountability.dateReleased = this.frmtDateToDate(Date.now());
+        this.currentPhysAccountability.releasedBy = this.userData.loginId;
+        this.currentPhysAccountability.dateCheckedOut = null;
+        this.currentPhysAccountability.checkedOutBy = null;
+        this.currentPhysAccountability.dateCheckedIn = null;
+        this.currentPhysAccountability.checkedInBy = null;   
+    }
+    setUnRelease(){
+        this.currentPhysAccountability.dateReleased = null;
+        this.currentPhysAccountability.releasedBy = null;
+        this.physUnReleaseButton = false;
+        this.setCheckedOutStatus();
+    }
+    
+    closePhysicalAccountability(){
+        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.dateToFrmtDate(this.currentPhysAccountability.dateCheckedOut) : null;        
+        this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
+        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.dateToFrmtDate(this.currentPhysAccountability.dateCheckedIn) : null;
+        this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
+        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased ? this.dateToFrmtDate(this.currentPhysAccountability.dateReleased) : null;
+        this.ncRecord.ncLocation = this.currentPhysAccountability.ncLocation;
+        this.currentPhysAccountability = {};
+        angular.element('#physicalAccountabilityModal').modal('hide');
+    }
+
+    cancelPhysicalAccountability(){
+        this.currentPhysAccountability = {};
+        angular.element('#physicalAccountabilityModal').modal('hide');
+    }
+    
     getTraceByLotGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
             gridConfig['columns'] = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0],this.isTraceBySerial);
@@ -1753,7 +1829,48 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#receiverQuery').modal('hide');
         this.ncRecord.ncRecNum = selectedRow.receiverNum;
     }
+    //loginId find form
+    //3 separate buttons open the same find form.
+    //setting a value to determine which button is pressed
+    openCheckedOutLoginFindForm(){
+        this.physicalAccountLoginIdCaller = "checkedOutBy";
+        this.openPhysicalAccountabilityLoginFindForm();
+    }
+    openCheckedInLoginFindForm(){
+        this.physicalAccountLoginIdCaller = "checkedInBy";
+        this.openPhysicalAccountabilityLoginFindForm();
+    }
+    openReleasedByLoginFindForm(){
+        this.physicalAccountLoginIdCaller = "releasedBy";
+        this.openPhysicalAccountabilityLoginFindForm();
+    }
 
+    showLoginInfoDrilldown(){
+        $log.info('infoDrillDown');
+        angular.element('#infoDrilldownModal').modal('show');        
+        showLoginDrilldown(this);
+    }
+
+    viewInfoDrilldown(value, caption, type) {
+        //caption is the title for said drilldown
+        let params = {
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit,
+            drilldownType: type
+        }
+        showInfoDrilldown(this, caption, params);
+    }
+        
+    //location find form
+    openLocationForm(){//(pageScope, type) pageScope = this, type = module type.
+                       // AM,CA,CH,DM,GT,IP,NC,RI,SN,TM are the types. which one are we using?
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, enums.MODULE_NAME_NC);
+    }
+    locationFindFormGridClickOK(selectedRow){
+        this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
+        angular.element('#locationQuery').modal('hide');
+    }
 }
 
 export default NcIdentificationController;

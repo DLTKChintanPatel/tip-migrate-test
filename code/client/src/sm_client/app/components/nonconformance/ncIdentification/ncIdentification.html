@@ -10,8 +10,8 @@
             </div>
             <div class="col-sm-4">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="false" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!vm.ncPwAdmin.allowPhysicalAccountProcess" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                 </div>
             </div>
         </div>
@@ -64,76 +64,84 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <!-- workflow data modal -->
-<div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <!-- replace with lang -->
                 <h3 class="modal-title text-center">{{vm.vari[0].NC_WORKFLOW}}</h3>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].FOUND}}</label>
-                </div>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
-                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                <div class="tipitem margin-betn-divs">
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].FOUND}}</label>
                     </div>
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
-                        <input class="col-sm-6 no-padding" type="text" ng-model="vm.currentWorkflow.stepOrder" />
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.ncPo" />                        
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder" />
+                            </div>                            
+                        </div>
+                        <div class=" col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                            </div>
+                        </div>
                     </div>
-                    <div class=" col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
-                        <input class="col-sm-6 no-padding no-padding"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                    <div class="row">
+                        <div>
+                            <label style="font-weight: bold; margin-top:20px; margin-left:10px;">{{vm.vari[0].HOLD}}</label>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div>
-                        <!-- replace with lang -->
-                        <label style="font-weight: bold; margin-top:20px; margin-left:10px;">{{vm.vari[0].HOLD}}</label>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdOperationCode" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder" />
+                            </div>                            
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub" />
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
-                        <input class=" col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
+                    <div class="row">
+                        <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].REWORK_OR_REPAIR_BEFORE}}</label>
                     </div>
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
-                        <input class="col-sm-6 no-padding" type="text" ng-model="vm.currentWorkflow.stepOrder" />
-                    </div>
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
-                        <input class="col-sm-6 no-padding no-padding"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
-                    </div>
-                </div>
-                <div class="row">
-                    <!-- replace with lang -->
-                    <label style="font-weight: bold; margin-top:20px; margin-left:10px">{{vm.vari[0].REWORK_OR_REPAIR_BEFORE}}</label>
-                </div>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
-                        <input class="col-sm-6 no-padding" type="text" class="form-control input-sm uppercase" ng-model="vm.currentWorkflow.ncPo" />                        
-                    </div>
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
-                        <input class="col-sm-6 no-padding" type="text" ng-model="vm.currentWorkflow.stepOrder" />
-                    </div>
-                    <div class="col-sm-4">
-                        <!-- replace with lang -->
-                        <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
-                        <input class="col-sm-6 no-padding no-padding"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkOperationCode" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
+                            <div class="col-sm-6 no-padding">
+                                <input class="no-padding form-control input-sm uppercase"type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -144,6 +152,101 @@
         </div>
     </div>
 </div>
+<!-- Physical Accountability data modal -->
+<div class="modal fade" id="physicalAccountabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</h3>                    
+                </div>
+                <div class="modal-body">
+                    <div class="tipitem margin-betn-divs">
+                        <div class="text-center">
+                            <div class="row center-block" Style="width:75%;" aria-label="...">
+                                <div class="col-sm-3 col-xs-12">
+                                    <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkStatus=='I')" ng-click="vm.setCheckedOutStatus()">{{vm.vari[0].CHECK_OUT}}</button>
+                                </div>
+                                <div class="col-sm-3 col-xs-12">
+                                    <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkStatus=='O')" ng-click="vm.setCheckedInStatus()">{{vm.vari[0].CHECK_IN}}</button> 
+                                </div>
+                                <div class="col-sm-3 col-xs-12">
+                                    <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkStatus=='O')" ng-click="vm.setReleasedStatus()">{{vm.vari[0].RELEASE}}</button>
+                                </div>
+                                <div class="col-sm-3 col-xs-12">
+                                    <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkStatus=='R')" ng-click="vm.setUnRelease()">{{vm.vari[0].UNRELEASE}}</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:10px; margin-left:0px">
+                            <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
+                            <div class="col-sm-4 col-md-3 col-xs-6">
+                                <input class="form-control" id="checkoutDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut">
+                            </div>
+                            <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
+                            <div class="col-sm-4 col-xs-6">
+                                <input type="text"  class="form-control" ng-disabled="true"ng-model="vm.currentPhysAccountability.checkedOutBy">
+                                <san class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:10px; margin-left:0px">
+                            <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_IN}}</label>
+                            <div class="col-sm-4 col-md-3 col-xs-6">
+                                <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedIn">
+                            </div>
+                            <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
+                            <div class="col-sm-4 col-xs-6">
+                                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy">
+                                <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkStatus=='I') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:10px; margin-left:0px">
+                            <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_RELEASED}}</label>
+                            <div class="col-sm-4 col-md-3 col-xs-6">
+                                <input class="form-control" id="checkoutDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased">
+                            </div>
+                            <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
+                            <div class="col-sm-4 col-xs-6">
+                                <input type="text"  class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy">
+                                <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkStatus=='R') || vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:10px; margin-left:0px">
+                            <label class="col-sm-3 col-xs-12">{{vm.vari[0].LOCATION_CODE}}</label>
+                            <div class=" col-xs-6">
+                                <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.ncLocation">
+                                <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"  ng-click="vm.openLocationForm()"></span>
+                            </div>                        
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 col-xs-offset-3 panel panel-default" style="text-align:center; margin-top:10px;">
+                                <label class="row">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS}}</label>            
+                                <div class="form-inline">
+                                    <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkStatus" value="O">Out</input>
+                                    <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkStatus" value="I">In</input>
+                                    <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkStatus" value="R">Rel</input>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tipitem margin-betn-divs ng-pristine ng-untouched ng-valid ng-isolate-scope ng-not-empty">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <label>{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
+                                    <textarea id="paComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength" ng-model="vm.currentPhysAccountability.paComments"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                        <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelPhysicalAccountability()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>
+                    <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.closePhysicalAccountability()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- For Serial warning model -->
 <div class="modal" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -345,6 +448,12 @@
         </div>
     </div>
 </div>
+
+<!-- LoginId Find Form -->
+<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>
+
+<!-- Location Find Form -->
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
 
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
