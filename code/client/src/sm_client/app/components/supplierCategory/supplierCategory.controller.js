@@ -129,11 +129,7 @@ class SupplierCategoryController extends ComponentController {
         // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
-        this.isRecScaleUpdating = false;
-        this.isNcScaleUpdating = false;
-        this.isPoScaleUpdating = false;
-        this.isQicWeightsUpdating = false;
-        this.isCommentsUpdating = false;
+        this.setUpdatingFlagsToFalse();
         this.loadListGrid();
 
         this.commentAttachSettings = {
@@ -738,12 +734,12 @@ class SupplierCategoryController extends ComponentController {
 
     saveCommentAttachments(attachmentGrp) {
         this.commentAttachSettings.attachmentGrp = attachmentGrp;
+        this.isAttachmentUpdating = true;
     }
 
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
-            "rStatus": "A",
             "mtsn": histInfo.commentsMtsn,
             "businessUnit": histInfo.businessUnit
         }
@@ -796,6 +792,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
             this.isQicWeightsUpdating = true;
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
@@ -804,6 +804,10 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
         } 
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
@@ -826,7 +830,12 @@ class SupplierCategoryController extends ComponentController {
                 this.qiTotal = 0;
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
-            this.isQicWeightsUpdating = true;     
+            this.isQicWeightsUpdating = true; 
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
+                
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -895,7 +904,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     saveSrCategory() {
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated ? true : this.isCategoryUpdating || this.commentOriginal != this.comment ? true : false;
+        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating;
         this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
         let params = {
             businessUnit: this.userData.businessUnit,
@@ -1015,7 +1024,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 }
                 else if (this.goingToState){
-                    this.setUpdatingFlagsToFalse()
+                    this.setUpdatingFlagsToFalse();
                     this.$state.go(this.goingToState);
                 } 
                 else {
@@ -1322,7 +1331,7 @@ class SupplierCategoryController extends ComponentController {
     openListTab(event1) {
         $log.info("openListTab event:", event1);
         this.UpdateWarningMessage = "";
-        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating) ? true : this.isSrCategroyUpdated;
+        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
         if (this.isSrCategroyUpdated) {
             if(event1){
@@ -1333,6 +1342,12 @@ class SupplierCategoryController extends ComponentController {
         } else {
             openTab(event1, 'list');
         }
+    }
+
+    openHistoryTab(event2) {
+        var dataGrid = getGridInstance(this.historyGridContainer);
+        dataGrid.refresh();
+        openTab(event2, 'history');
     }
 
     donotUpdateSrCat(event) {
@@ -1356,6 +1371,7 @@ class SupplierCategoryController extends ComponentController {
         this.isPoScaleUpdating = false;
         this.isQicWeightsUpdating = false;
         this.isCommentsUpdating = false;
+        this.isAttachmentUpdating = false;
     }
 
     commentUpdated(){

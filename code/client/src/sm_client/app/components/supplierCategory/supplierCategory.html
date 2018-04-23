@@ -58,7 +58,7 @@
                         {{vm.vari[0].COMMENTS}}
                     </a>
             </li>
-            <li id="historyTab" role="presentation" class="tablinks" onclick="openTab(event, 'history')">
+            <li id="historyTab" role="presentation" class="tablinks" ng-click="vm.openHistoryTab($event)">
                 <a id="histTab" ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].HISTORY}}
                     </a>
