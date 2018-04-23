@@ -585,7 +585,7 @@ public class NonconformanceClosureService {
             req.setProject(ipInspection.getProject());
             req.setStepOrder(ipInspection.getStepOrder());
             req.setStepOrderSub(ipInspection.getStepOrderSub());
-            GContract contract = contractDAO.getContract(ipInspection.getProject(), businessUnits);
+            GContract contract = contractDAO.getContractByProject(ipInspection.getProject(), businessUnits);
             if(!isNull(contract)) {
                 req.setContract(contract.getContract());
             }

@@ -388,6 +388,8 @@ UNIT_OF_MEASURE = Unit Of Measure
 ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
 ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
+PROCEDURE_CODE = Procedure Code
+DM_DOC_REV = DM Document Rev
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities

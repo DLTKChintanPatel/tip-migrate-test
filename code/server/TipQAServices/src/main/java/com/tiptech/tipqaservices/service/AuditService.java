@@ -437,7 +437,7 @@ public class AuditService {
         //validate project  
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
         if(amType.getProjectValidate().equals("V") && isValid){
-            GContract project = contractDAO.getContract(amRecord.getProject(), businessUnits);
+            GContract project = contractDAO.getContractByProject(amRecord.getProject(), businessUnits);
             if(project == null){
                 isValid = false;
                 response.setMessage("INVALID_PROJECT");
