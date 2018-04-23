@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -77,14 +78,32 @@ public class GProcessCodesDAO {
       return processCodes;
     }
     
-    public GProcessCodes getProcessCodeForAM (String processCode, List<String> businessUnitList){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(GProcessCodes.class);
-      cr.add(Restrictions.in("businessUnit", businessUnitList));
-      cr.add(Restrictions.eq("processCode", processCode));
-      cr.add(Restrictions.eq("appliesToAm", "T"));
-      GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();   
-      return gProcessCode;
+    public GProcessCodes getProcessCode(String processCode, List<String> businessUnitList, MODULE_NAME moduleName, boolean isNcIdent){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("processCode", processCode));
+        switch (moduleName) {
+            case AM:
+                cr.add(Restrictions.eq("appliesToAm", "T"));
+                break;
+            case CA:
+                cr.add(Restrictions.eq("appliesToCa", "T"));
+                break;
+            case IP:
+                cr.add(Restrictions.eq("appliesToIp", "T"));
+                break;
+            case NC:
+                if (isNcIdent) {
+                    cr.add(Restrictions.eq("appliesToNcIdent", "T"));
+                } else {
+                    cr.add(Restrictions.eq("appliesToCreate", "T"));
+                }
+                
+                break;                
+        }
+        GProcessCodes gProcessCode = (GProcessCodes) cr.uniqueResult();   
+        return gProcessCode;
     }
     
     

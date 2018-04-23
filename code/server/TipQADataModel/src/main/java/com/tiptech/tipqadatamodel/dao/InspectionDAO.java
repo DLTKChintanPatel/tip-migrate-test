@@ -108,57 +108,8 @@ public class InspectionDAO extends BaseDAO {
         }
         
     }
-    
-    public void saveRiRecord ( RiRecord riRecord ) throws Exception {
-        Transaction tx = null;
-        ZNextId zNextIdIpRecord = null;
-        
-        if ( riRecord.getRisn() == 0 ) {
-            zNextIdIpRecord = getNext( "RI_RECORD", riRecord.getBusinessUnit(), "RISN" );
-            riRecord.setRisn( zNextIdIpRecord.getNextId() );
-        }
-        
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
-            session.saveOrUpdate( riRecord );
-            tx.commit();
-            session.close();
-        } catch ( Exception e ) {
-            if ( tx != null ) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-        RiRecordAudit riRecordAudit = new RiRecordAudit();
-        BeanUtils.copyProperties( riRecordAudit, riRecord );
-        RiRecordAudit auditCheck = getRiRecordAudit( riRecord.getBusinessUnit(), riRecord.getRisn(), riRecord.getRevision() );
-        boolean saveAuditTrail = auditCheck == null;
-        if ( !saveAuditTrail ) {
-            logger.error( "RI Audit Trail revision " + riRecord.getRevision() + " for risn " + riRecord.getRisn() + " BU: " + riRecord.getBusinessUnit() + " already exists in the database." );
-        } else {
-            session = sessionFactory.openSession();
-            try {
-                tx = session.beginTransaction();
-                tx.setTimeout( 1000 );
-                session.save( riRecordAudit );
-                
-                tx.commit();
-                session.close();
-            } catch ( Exception e ) {
-                if ( tx != null ) {
-                    tx.rollback();
-                }
-                session.close();
-                logger.error( "Error saving RI Record Audit trail.", e );
-            }
-        }
-        
-    }
-    
-    public void saveIpRecordToProc ( IpRecord ipRecord, List<String> processCodeList ) throws Exception {
+
+    public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {  //This list should never be so big we need to commit in batches. 
@@ -209,31 +160,8 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-    
-    public void saveRiResult ( RiSrcResult riResult ) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
-            
-            RiSrcResultAudit riResultAudit = new RiSrcResultAudit();
-            BeanUtils.copyProperties( riResultAudit, riResult );
-            session.saveOrUpdate( riResult );
-            session.save( riResultAudit );
-            tx.commit();
-            session.close();
-            
-        } catch ( Exception e ) {
-            if ( tx != null ) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-    }
-    
-    public void deleteIpResult ( IpResult ipResult, List<IpResultAudit> ipResultAudit ) throws Exception {
+
+    public void deleteIpResult(IpResult ipResult, List<IpResultAudit> ipResultAudit) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -277,20 +205,7 @@ public class InspectionDAO extends BaseDAO {
         return ipResult;
     }
     
-    public RiSrcResult getRiResult ( String businessUnit, long risn, String critCode, long critSn, String critType ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiSrcResult.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "srcsn", risn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        
-        RiSrcResult riResult = (RiSrcResult) cr.uniqueResult();
-        return riResult;
-    }
-    
-    public List<IpResultAudit> getIpResultAudit ( String businessUnit, long ipsn, String critCode, long critRev, long critSn, String critType ) {
+    public List<IpResultAudit> getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn, String critType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpResultAudit.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
@@ -386,39 +301,9 @@ public class InspectionDAO extends BaseDAO {
         }
         return ipNumResult.getNumResultSn();
     }
-    
-    public long saveRiNumResult ( RiNumResult riNumResult ) throws Exception {
-        Transaction tx = null;
-        ZNextId ipNumResultNext = null;
-        boolean newIpNumResult = riNumResult.getNumResultSn() == 0;
-        if ( riNumResult.getNumResultSn() == 0 ) {
-            ipNumResultNext = getNext( "RI_NUM_RESULT", riNumResult.getBusinessUnit(), "NUM_RESULT_SN" );
-            riNumResult.setNumResultSn( ipNumResultNext.getNextId() );
-            logger.info( "NEXT ID=" + ipNumResultNext.getNextId() + " PEICE=" + riNumResult.getPiece() );
-        }
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
-            if ( newIpNumResult ) {
-                session.save( riNumResult );
-            } else {
-                session.update( riNumResult );
-            }
-            tx.commit();
-            session.close();
-        } catch ( Exception iae ) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception( iae );
-            throw exception;
             
-        }
-        return riNumResult.getNumResultSn();
-    }
-    
-    public void deleteIpNumResult ( IpNumResult ipNumResult ) throws Exception {
-        if ( ipNumResult != null ) {
+    public void deleteIpNumResult(IpNumResult ipNumResult) throws Exception {
+        if (ipNumResult != null) {
             Transaction tx = null;
             Session session = sessionFactory.openSession();
             try {
@@ -528,17 +413,7 @@ public class InspectionDAO extends BaseDAO {
         return ipRecordAudit;
     }
     
-    public RiRecordAudit getRiRecordAudit ( String businessUnit, long risn, long revision ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiRecordAudit.class );
-        cr.add( Restrictions.eq( "risn", risn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "revision", revision ) );
-        RiRecordAudit riRecordAudit = (RiRecordAudit) cr.uniqueResult();
-        return riRecordAudit;
-    }
-    
-    public List<IpResult> getIpResultList ( String businessUnit, long ipsn ) {
+    public List<IpResult> getIpResultList(String businessUnit, long ipsn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpResult.class );
         cr.add( Restrictions.eq( "ipsn", ipsn ) );
@@ -616,47 +491,8 @@ public class InspectionDAO extends BaseDAO {
         
         return defectCodeList;
     }
-    
-    public List<RiRecord> getReceivingInspections ( String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiRecord.class );
-        
-        cr.add( Restrictions.eq( "supplier", supplier ) );
-        cr.add( Restrictions.eq( "inspOrigin", "S" ) );
-        
-        switch ( recordStatus ) {
-            case Open:
-                String inspStatuses[] = { "W", "S" };
-                cr.add( Restrictions.in( "inspStatus", inspStatuses ) );
-                break;
-            case ClosedInLast365:
-                LocalDate date = LocalDate.now();
-                date = date.minusDays( 365 );
-                Date saveDate = new Date( date.toEpochDay() );
-                cr.add( Restrictions.eq( "inspStatus", "C" ) );
-                cr.add( Restrictions.ge( "dateCompleted", saveDate ) );
-                break;
-            default:
-                // Do nothing
-                break;
-        }
-        
-        if ( activateSupplierBySiteCode ) {
-            if ( siteCode == null ) {
-                Disjunction disjunction = Restrictions.disjunction();
-                disjunction.add( Restrictions.isNull( "siteCode" ) );
-                cr.add( disjunction );
-            } else {
-                cr.add( Restrictions.eq( "siteCode", siteCode ) );
-            }
-            cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        }
-        
-        List riRecords = cr.list();
-        return riRecords;
-    }
-    
-    public List getIPInspectionListingRecords ( List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, List<String> serials ) {
+
+    public List getIPInspectionListingRecords(List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, List<String> serials) {
         try {
             boolean isSerialized = ( serials.size() > 0 );
             StringBuilder sql = new StringBuilder( 2048 );

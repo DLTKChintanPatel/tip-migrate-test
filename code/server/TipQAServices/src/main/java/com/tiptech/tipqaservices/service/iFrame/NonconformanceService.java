@@ -562,7 +562,7 @@ public class NonconformanceService {
                 }
             }
 
-            GContract contract = contractDAO.getContract(nonconformance.getNcProject(), businessUnits);
+            GContract contract = contractDAO.getContractByProject(nonconformance.getNcProject(), businessUnits);
             if (nonNull(contract)) {
                 if (isNullorEmpty(nonconformance.getNcPriority()) && nonNull(contract.getPriorityRating())) {
                     nonconformance.setNcPriority(contract.getPriorityRating());

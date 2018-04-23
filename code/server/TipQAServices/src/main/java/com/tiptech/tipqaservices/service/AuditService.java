@@ -437,7 +437,7 @@ public class AuditService {
         //validate project  
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
         if(amType.getProjectValidate().equals("V") && isValid){
-            GContract project = contractDAO.getContract(amRecord.getProject(), businessUnits);
+            GContract project = contractDAO.getContractByProject(amRecord.getProject(), businessUnits);
             if(project == null){
                 isValid = false;
                 response.setMessage("INVALID_PROJECT");
@@ -1802,7 +1802,7 @@ public class AuditService {
         AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
         for(AmAuditToProc amAuditToProc : amAuditToProcList){
             if(amType.getProcessValidate().equals("V")){
-                GProcessCodes processCode = gprocessCodesDAO.getProcessCodeForAM(amAuditToProc.getProcessCode(), businessUnits);
+                GProcessCodes processCode = gprocessCodesDAO.getProcessCode(amAuditToProc.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.AM, false);
                 if(processCode == null){
                     response.setMessage("PROCESS_CODE_NOT_FOUND");
                     return response;
