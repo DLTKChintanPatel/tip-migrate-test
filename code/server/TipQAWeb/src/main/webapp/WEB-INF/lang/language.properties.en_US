@@ -355,6 +355,7 @@ FOUND = Found
 HOLD = Hold
 SUB_STEP_ORDER = Sub Step Order
 REWORK_OR_REPAIR = Rework/Repair
+REWORK_OR_REPAIR_BEFORE = Rework/Repair Before
 REASSIGN = Reassign
 PROCESS = Process
 AUDIT_TRAIL = Audit Trail
@@ -374,7 +375,15 @@ CUSTOMER_NC_NUM = Customer NC Number
 CHECK_IN = Check In
 CHECK_OUT = Check Out
 RELEASE = Release
-
+DATE_CHECKED_IN = Date Checked In
+DATE_CHECKED_OUT = Date Checked Out
+DATE_RELEASED = Date Released
+CHECKED_IN_BY = Checked In by
+CHECKED_OUT_BY = Checked Out by
+RELEASED_BY = Released by
+PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
+PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
+UNRELEASE = Unrelease
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
