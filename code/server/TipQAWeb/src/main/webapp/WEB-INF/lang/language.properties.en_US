@@ -2039,3 +2039,4 @@ END = End
 DOWNLOAD_REPORT = Download Report
 USER_GUIDE = User Guide
 ACTIVATE = Activate
+LETTER_DELETE_WARNING = Cannot delete this line item as there are other line items with higher letter. You must first delete all line items with a higher letter before you can delete this one.
