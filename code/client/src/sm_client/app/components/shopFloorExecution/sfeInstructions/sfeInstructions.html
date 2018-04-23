@@ -24,14 +24,14 @@
                 <div style='display:inline-block' ng-attr-title="{{vm.vari[0].SCRAP_QTY}}">{{vm.vari[0].SCRAP_QTY}} : &nbsp;</div>
                 <div style='display:inline-block' ng-attr-title="{{vm.scrapQty}}">{{vm.scrapQty}}</div>
             </div>
-            <div style='display:inline-block; margin-right:10px' class="btn; pull-right">
-                <button class="btn" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1"><i class="fa fa-search-minus noMargin"></i></button> 
-                <button class="btn" style='margin-right:10px' title="" ng-click="vm.zoomIn()"><i class="fa fa-search-plus noMargin"></i></button>
-                <button class="btn" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
-                <button class="btn" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-click="vm.nextSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> 
-                <button class="btn" ng-click="vm.fullScreenModal()" ng-disabled="vm.domain.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>            
+            <div style='display:inline-block; margin-right:15px; margin-bottom:3px' class="btn; pull-right">
+                <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1"><i class="fa fa-search-minus noMargin"></i></button> 
+                <button class="btn btn-md btn-sm btn-default" style='margin-right:10px' title="" ng-click="vm.zoomIn()"><i class="fa fa-search-plus noMargin"></i></button>
+                <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
+                <button class="btn btn-md btn-sm btn-default" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn btn-md btn-sm btn-default" title="Forward" ng-click="vm.nextSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn btn-md btn-sm btn-default" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1 || vm.instructionData.instructionData.length == 0"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> 
+                <button class="btn btn-md btn-sm btn-default" ng-click="vm.fullScreenModal()" ng-disabled="vm.domain.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>            
             </div>
             
         </div>
