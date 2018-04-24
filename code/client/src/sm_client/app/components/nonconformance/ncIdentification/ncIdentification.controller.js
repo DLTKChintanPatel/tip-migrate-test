@@ -1935,15 +1935,18 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openPhysicalAccountability(){
-        this.currentPhysAccountability.dateCheckedOut = (this.ncRecord.dateCheckedOut) ? this.frmtDateToDate(this.ncRecord.dateCheckedOut) : null;        
+        this.currentPhysAccountability.dateCheckedOut = (this.ncRecord.dateCheckedOut) ? this.ncRecord.dateCheckedOut : null;
+        this.currentPhysAccountability.displayedDateCheckedOut = (this.currentPhysAccountability.dateCheckedOut) ? this.frmtDateToDate(this.currentPhysAccountability.dateCheckedOut) : null
         this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
-        this.currentPhysAccountability.dateCheckedIn = (this.ncRecord.dateCheckedIn) ? this.frmtDateToDate(this.ncRecord.dateCheckedIn) : null;
+        this.currentPhysAccountability.dateCheckedIn = (this.ncRecord.dateCheckedIn) ? this.ncRecord.dateCheckedIn : null;
+        this.currentPhysAccountability.displayedDateCheckedIn = (this.currentPhysAccountability.dateCheckedOut) ? this.frmtDateToDate(this.currentPhysAccountability.dateCheckedOut) : null
         this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
-        this.currentPhysAccountability.dateReleased = (this.ncRecord.dateReleased) ?this.frmtDateToDate(this.ncRecord.dateReleased) : null;
+        this.currentPhysAccountability.dateReleased = (this.ncRecord.dateReleased) ? this.ncRecord.dateReleased : null;
+        this.currentPhysAccountability.displayedDateReleased = (this.currentPhysAccountability.dateCheckedOut) ? this.frmtDateToDate(this.currentPhysAccountability.dateCheckedOut) : null
         this.currentPhysAccountability.releasedBy = this.ncRecord.releasedBy;
         this.currentPhysAccountability.ncLocation = this.ncRecord.ncLocation;
         this.currentPhysAccountability.checkStatus = this.ncRecord.checkedStatus ? ((this.ncRecord.checkedStatus == "o") ? "O" : this.ncRecord.checkedStatus) : "O";
-        this.currentPhysAccountability.paComments/*???*/ = null;
+        this.currentPhysAccountability.paComments/*???*/ = null; //TODO
 
         //frmtDateToDate(strDate);  //convert string date into javascript object
         //dateToFrmtDate(dateObj);  //convert date object into mmm/dd/yyyy format
@@ -1952,40 +1955,48 @@ class NcIdentificationController extends NonconformanceController {
 
     setCheckedOutStatus(){
         this.currentPhysAccountability.checkStatus = "O";
-        this.currentPhysAccountability.dateCheckedOut = this.frmtDateToDate(Date.now());
+        this.currentPhysAccountability.dateCheckedOut = Date.now();
+        this.currentPhysAccountability.displayedDateCheckedOut = (this.currentPhysAccountability.dateCheckedOut) ? this.frmtDateToDate(this.currentPhysAccountability.dateCheckedOut) : null
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedIn = null;
+        this.currentPhysAccountability.displayedDateCheckedIn = null;
         this.currentPhysAccountability.checkedInBy = null;        
     }
     setCheckedInStatus(){
         this.currentPhysAccountability.checkStatus = "I";
-        this.currentPhysAccountability.dateCheckedIn = this.frmtDateToDate(Date.now());
+        this.currentPhysAccountability.dateCheckedIn = Date.now();
+        this.currentPhysAccountability.displayedDateCheckedIn = (this.currentPhysAccountability.dateCheckedIn) ? this.frmtDateToDate(this.currentPhysAccountability.dateCheckedIn) : null
         this.currentPhysAccountability.checkedInBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedOut = null;
+        this.currentPhysAccountability.displayedDateCheckedOut = null;
         this.currentPhysAccountability.checkedOutBy = null;
     }
     setReleasedStatus(){
         this.currentPhysAccountability.checkStatus = "R"
-        this.currentPhysAccountability.dateReleased = this.frmtDateToDate(Date.now());
+        this.currentPhysAccountability.dateReleased = Date.now();
         this.currentPhysAccountability.releasedBy = this.userData.loginId;
+        this.currentPhysAccountability.displayedDateReleased = (this.currentPhysAccountability.dateReleased) ? this.frmtDateToDate(this.currentPhysAccountability.dateReleased) : null
         this.currentPhysAccountability.dateCheckedOut = null;
+        this.currentPhysAccountability.displayedDateCheckedOut = null;
         this.currentPhysAccountability.checkedOutBy = null;
         this.currentPhysAccountability.dateCheckedIn = null;
+        this.currentPhysAccountability.displayedDateCheckedIn = null;
         this.currentPhysAccountability.checkedInBy = null;   
     }
     setUnRelease(){
         this.currentPhysAccountability.dateReleased = null;
+        this.currentPhysAccountability.displayedDateReleased = null;
         this.currentPhysAccountability.releasedBy = null;
         this.physUnReleaseButton = false;
         this.setCheckedOutStatus();
     }
     
     closePhysicalAccountability(){
-        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.dateToFrmtDate(this.currentPhysAccountability.dateCheckedOut) : null;        
+        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.currentPhysAccountability.dateCheckedOut : null;        
         this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
-        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.dateToFrmtDate(this.currentPhysAccountability.dateCheckedIn) : null;
+        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.currentPhysAccountability.dateCheckedIn : null;
         this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
-        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased ? this.dateToFrmtDate(this.currentPhysAccountability.dateReleased) : null;
+        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased ? this.currentPhysAccountability.dateReleased : null;
         this.ncRecord.ncLocation = this.currentPhysAccountability.ncLocation;
         this.currentPhysAccountability = {};
         angular.element('#physicalAccountabilityModal').modal('hide');

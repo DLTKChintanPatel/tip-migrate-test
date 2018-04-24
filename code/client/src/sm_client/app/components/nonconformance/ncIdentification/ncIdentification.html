@@ -11,7 +11,8 @@
             <div class="col-sm-4">
                 <div class="pull-right">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="false" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="false" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <!-- physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T') -->
                 </div>
             </div>
         </div>
@@ -202,7 +203,7 @@
                         <div class="row" style="margin-top:10px; margin-left:0px">
                             <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
                             <div class="col-sm-4 col-md-3 col-xs-6">
-                                <input class="form-control" id="checkoutDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut">
+                                <input class="form-control" id="checkoutDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.displayedDateCheckedOut">
                             </div>
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
@@ -213,7 +214,7 @@
                         <div class="row" style="margin-top:10px; margin-left:0px">
                             <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_IN}}</label>
                             <div class="col-sm-4 col-md-3 col-xs-6">
-                                <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedIn">
+                                <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.displayedDateCheckedIn">
                             </div>
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
@@ -224,7 +225,7 @@
                         <div class="row" style="margin-top:10px; margin-left:0px">
                             <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_RELEASED}}</label>
                             <div class="col-sm-4 col-md-3 col-xs-6">
-                                <input class="form-control" id="checkoutDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased">
+                                <input class="form-control" id="checkoutDate" type="date" ng-disabled="true" ng-model="vm.currentPhysAccountability.displayedDateReleased">
                             </div>
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
