@@ -282,6 +282,7 @@ CREATE_IP_INSPECTION = Create IP Inspection
 PART_NUMBER = Part Number
 IP_INSPECT_REQUIRE =  request expects a value for the Workorder and Operation.
 DATE_INSP_COMPLETE = Date Inspection Completed
+IP_TYPE = IP Type
 
 #ipnccriteriaselect.html
 SELECT_TRANSACTIONS_TO_ASSIGN_TO_NC = Select Transactions to Assign to NC
@@ -1514,6 +1515,7 @@ PROCESS_INTERNAL_SPECIFICATION = Internal Specification
 PROCESS_INTERNAL_SPECIFICATION_REV = Revision
 SELECT_PROCESS_CODES = Please select process codes
 PROCESS_CODE_NOT_FOUND = Process code does not found in database.
+PROCESS_CODES = Process Codes
 
 #smAssociatedDocuments.html
 FILE_UPLOAD = File Upload
