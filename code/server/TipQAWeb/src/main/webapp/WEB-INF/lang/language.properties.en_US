@@ -2180,8 +2180,17 @@ NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE = No changes have been applied
 YOU_HAVE_UPDATED_ROUTE_CODE_TEMPLATE_RECORDS = You have updated %1% Route Code Template Records with the Operation Code Changes.
 OPERATION_CODE_OPERATION_CONTROL_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD = An Operation Code with Operation Control not set to Inspection must have an Operation Method of 'N'.
 DUPLICATE_OPERATION_CODE = A duplicate Operation Code already exists. Please review and re-enter
-ENTER_OPERATION_CODE = Please enter Operation Code.PART_MODIFICATION_POP_UP = Part Modification Pop Up
+ENTER_OPERATION_CODE = Please enter Operation Code before continuing.
+PART_MODIFICATION_POP_UP = Part Modification Pop Up
 NO_ROUTING_EXISTS_FOR_WORK_ORDER = No Routing exists for this Work Order.
+NO_DATA_SELECTED_TO_UPDATE = There is no selected rows to perform updates.
+COPY_OPERATION_CODE = Copy Operation Code
+COPY_FROM = Copy From
+OLD_OPERATION = Old Operation
+OLD_DESCRIPTION = Old Description
+COPY_TO = Copy To
+NEW_OPERATION = New Operation
+NEW_DESCRIPTION = New Description
 
 #InfoDrilldown
 LOGIN_NAME = Name

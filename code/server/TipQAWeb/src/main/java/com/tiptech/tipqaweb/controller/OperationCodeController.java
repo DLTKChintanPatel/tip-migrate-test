@@ -1,6 +1,7 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
@@ -107,6 +108,20 @@ public class OperationCodeController {
         SaveOperationCodeResponseDTO response = null;
         try {
             response = operationCodeService.saveOrUpdateOpeartionCodeData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOperationCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/copyOperationCode", method = RequestMethod.PUT)
+    public SaveOperationCodeResponseDTO copyOperationCodeData(@RequestBody CopyOperationCodeRequestDTO request){
+        SaveOperationCodeResponseDTO response = null;
+        try {
+            response = operationCodeService.copyOpeartionCodeData(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOperationCodeResponseDTO();

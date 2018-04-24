@@ -196,9 +196,6 @@ public class LookupService {
     private GCauseCodesDAO causeCodeDAO;
     
     @Autowired
-    private DefectCodesDAO defectCodesDAO;
-    
-    @Autowired
     private DefectLocationDAO defectLocationDAO;
     
     @Autowired
@@ -206,9 +203,6 @@ public class LookupService {
     
     @Autowired
     private ModelNumberDAO modelNumberDAO;
-    
-    @Autowired
-    private GInspSkillLevelDAO gInspSkillLevelDAO;
     
     @Autowired
     private WarehouseDAO warehouseDAO;

@@ -178,7 +178,7 @@ public class OperationDAO extends BaseDAO {
                     +"G_OPERATION_TO_SN_DEFECT.OPERATION_CODE OPERATION_CODE,\n"
                     +"G_OPERATION_TO_SN_DEFECT.DEFECTCODE DEFECTCODE,\n"
                     +"G_OPERATION_TO_SN_DEFECT.BUSINESS_UNIT BUSINESS_UNIT,\n"
-                    +"G_DEFECT_CODES.DEF_LONG_DESC DEFLONG_DESC\n");        
+                    +"G_DEFECT_CODES.DEF_LONG_DESC DEF_LONG_DESC\n");        
         sb.append("FROM G_OPERATION_TO_SN_DEFECT\n");
         sb.append("LEFT JOIN G_DEFECT_CODES\n");
         sb.append("ON G_OPERATION_TO_SN_DEFECT.DEFECTCODE = G_DEFECT_CODES.DEFECT_CODE\n");
@@ -201,7 +201,7 @@ public class OperationDAO extends BaseDAO {
             defect.setBusinessUnit((String)result[3]);
             
             temp.setgOperationDefect(defect);
-            temp.setDefectCodeDesc(operationCode);
+            temp.setDefectCodeDesc((String)result[4]);
             
             gOpRelList.add(temp);
         }
