@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -37,7 +39,9 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -253,6 +257,12 @@ public class NonconformanceService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private FracasIdentifierDAO fracasIdentifierDAO;
+    
+    @Autowired 
+    private PartCriticalityDAO partCriticalityDAO;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -1182,7 +1192,7 @@ public class NonconformanceService {
         String businessUnit = aNonconformance.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
-        // rjw - Much is incorrect here, some major rewrite in addition to adding
+        // rjw - Much was incorrect here, some major rewrite in addition to adding
         //  additional validations as part of WR-II requirements.
         //  
         //  We shouldn't be returning a static message as it won't be translated 
@@ -1295,7 +1305,13 @@ public class NonconformanceService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("binLocationCode", aType.getBinLocationValidate());
         }            
-        
+
+        validation = ValidationType.fromString(aType.getPoNumberValidate());
+        resultPair = validationService.validatePO(aNonconformance.getNcPo(), aNonconformance.getNcLn(), aNonconformance.getReleaseNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncPo", aType.getPoNumberValidate());
+        }            
+
         String tempMessage = "";
         if (fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
@@ -2040,6 +2056,10 @@ public class NonconformanceService {
         }
 
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
+        
+        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, "A");
+        List<GPartCriticality> partCriticalityList = partCriticalityDAO.getPartCriticalityList(businessUnits);
+        
         ncResponse.setProcessCodes(ncProcessCodes);
         ncResponse.setNcCauseCodes(ncCauseCodes);
         ncResponse.setNcDefectCodes(ncDefectCodes);
@@ -2048,6 +2068,8 @@ public class NonconformanceService {
         ncResponse.setSubtierSuppliers(subtierSuppliers);
         ncResponse.setNcCaCodes(ncCaCodes);
         ncResponse.setNcTaskCodeList(ncTaskCodeList);
+        ncResponse.setGFracasIdentifierList(fracasIdentifierList);
+        ncResponse.setGPartCriticalityList(partCriticalityList);
 
         GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
         if (nonNull(part)) {
