@@ -11,7 +11,7 @@
             <div class="col-sm-4">
                 <div class="pull-right">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="false" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!vm.ncPwAdmin.allowPhysicalAccountProcess" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                 </div>
             </div>
         </div>
