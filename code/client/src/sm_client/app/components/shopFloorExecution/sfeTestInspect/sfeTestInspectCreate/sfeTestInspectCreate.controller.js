@@ -255,13 +255,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
         gridConfig['height'] = 250;
         gridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart', e);
-            let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
+            $log.info('onEditingStart');
+            let keys =  e.component.getSelectedRowKeys();
             if (keys[0] !== e.key) {
                 this.saveGridRowChanges();
             }
             if (e.key && keys[0] !== e.key) {
-                getGridInstance(this.multiDefectGridContainer).selectRows(e.key);
+                e.component.selectRows(e.key);
             }
         }
 
@@ -304,11 +304,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     if(this.dataObject.defectCodeList[i].defectCode == evt.value){
                         key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
                         key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
+                        key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
                         key.defectCode = evt.value;
                     }
                 }
-                
-                
             });
         }
         // if user enters a part number and leaves the refDesignator field blank,
@@ -333,6 +332,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
             });
         }
+
+        if(e.row){
+            if (e.row.data.ncRequired == true) {
+                e.component.columnOption("isNcRequired", "allowEditing", false);
+                //e.row.data.isNcRequired = true;
+            }else{
+                e.component.columnOption("isNcRequired", "allowEditing", true);
+            }
+        }
     }
 
     newCopiedItem(toCopy) {
@@ -343,6 +351,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     addRowToGrid(item) {
         this.dataObject.component.push(item);
+        if(item){
+            if (item.ncRequired == true) {
+                getGridInstance(this.multiDefectGridContainer).columnOption("isNcRequired", "allowEditing", false);
+            }else{
+                getGridInstance(this.multiDefectGridContainer).columnOption("isNcRequired", "allowEditing", true);
+            }
+        }
         getGridInstance(this.multiDefectGridContainer).clearSelection();
         let pageNum = Math.ceil(this.dataObject.component.length / getGridInstance(this.multiDefectGridContainer).pageSize()) - 1;
         getGridInstance(this.multiDefectGridContainer).pageIndex(pageNum);
@@ -354,7 +369,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     saveGridRowChanges() {
         //First save puts the data into the grid object 2nd save happens after any case changes are made.
-        getGridInstance(this.multiDefectGridContainer).saveEditData();
+        //getGridInstance(this.multiDefectGridContainer).saveEditData();
         let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
         if (keys[0]) {
             this.service.defectToCase(keys[0])

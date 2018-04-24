@@ -124,14 +124,20 @@ class sfeTestInspectCreateService {
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
                 }
-            }, {
+            },{
                 alignment: "center",
                 dataField: 'ncRequired',
-                caption: 'NC Required',
+                caption: 'Defect Code NC Required',
                 allowEditing: false,
                 cssClass: 'readonly',
                 dataType: 'boolean'
-            }, {
+            },{
+                alignment: "center",
+                dataField: 'isNcRequired',
+                caption: 'NC Required',
+                allowEditing: false,
+                dataType: 'boolean',
+            },{
                 alignment: "center",
                 dataField: 'failChainRequired',
                 caption: 'Require Fail Chain',

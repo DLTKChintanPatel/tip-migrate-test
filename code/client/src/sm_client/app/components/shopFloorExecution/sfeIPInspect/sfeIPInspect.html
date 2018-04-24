@@ -1,1 +1,30 @@
-<ui-view></ui-view>
+<ui-view>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="sfeIPListing" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="sfeiplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LISTING}}
+                    </a>
+            </li>
+            <li id="sfeIPIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="sfeIPIdent" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectident"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].IDENTIFICATION}}
+                    </a>
+            </li>
+            <li id="sfeIPInspection" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="sfeIPInspect" ng-attr-title="{{vm.vari[0].INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectinspect"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].INSPECTION}}
+                    </a>
+            </li>
+            <li id="sfeIPResult" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="sfeIPRes" ng-attr-title="{{vm.vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectresult"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].RESULT}}
+                    </a>
+            </li>
+        </ul> 
+    </div>
+</ui-view>
