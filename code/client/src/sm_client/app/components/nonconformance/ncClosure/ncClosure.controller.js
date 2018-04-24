@@ -707,7 +707,7 @@ class ncClosureController extends NonconformanceController {
             let clMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
 
             if (clMemoText != null) {
-                this.ncLineItem.causeDescription = clMemoText;
+                this.ncLineItem.clsCommentsText = clMemoText;
             } else {
                 return this.ncClosureService.getMemoText(descriptionMemoReqDto)
                     .then(data => {
