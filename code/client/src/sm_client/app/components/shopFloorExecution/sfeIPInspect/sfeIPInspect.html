@@ -1,4 +1,4 @@
-<ui-view>
+<div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="sfeIPListing" role="presentation" ui-sref-active="active" style="max-width:12em">
@@ -25,6 +25,149 @@
                         {{vm.vari[0].RESULT}}
                     </a>
             </li>
+            <li style="float:right">
+                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.sfeIPAccess != 'E'" ng-click="vm.createIPInspect()" align="right">{{vm.vari[0].CREATE_IP_INSPECTION}}</button>
+            </li>
         </ul> 
     </div>
-</ui-view>
+    <ui-view></ui-view>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.vari[0].ipInspectMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- IP Create Modal -->
+<div class="modal" id="ipCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 170px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                    </div>
+                    <div class="col-sm-2"></div>
+                    <div class="col-sm-2">
+                        <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveIPRecord()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                <div class="col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].IP_TYPE}}IP Type</label><br />
+                                <select ng-model="vm.newRec.typeCode" ng-options="type.typeCode as type.typeDesc for type in vm.ipTypes" class="form-control" style="margin: -15px 0px -15px 0px"></select>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].INSPQTY}}</label><br />
+                                <input type="text" ng-model="vm.newRec.lotQty" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].INSPECTION_TYPE}}</label><br />
+                                <select  ng-model="vm.newRec.iptype" ng-options="item for item in vm.enums.iptype" class="form-control" style="margin: -15px 0px -15px 0px"></select>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].PART_NUMBER}}</label><br />
+                                <input type="text" ng-model="vm.newRec.partNumber" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].PART_DESCRIPTION}}</label><br />
+                                <input type="text" ng-model="vm.newRec.partDesc" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].PART_REVISION}}</label><br />
+                                <input type="text" ng-model="vm.newRec.partRevision" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].LOCATION_CODE}}</label><br />
+                                <input type="text" ng-model="vm.newRec.location" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].FACTORY_CODE}}</label><br />
+                                <input type="text" ng-model="vm.newRec.factoryCode" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].WAREHOUSE}}</label><br />
+                                <input type="text" ng-model="vm.newRec.warehouse" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].PROJECT}}</label><br />
+                                <input type="text" ng-model="vm.newRec.project" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            
+                        </div>
+                        <div class="col-sm-6"  style="margin: -20px 0px -20px 0px">
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].WORK_ORDER}}IP Type</label><br />
+                                <input type="text" ng-model="vm.newRec.workOrder" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].OPERATION_CODE}}</label><br />
+                                <input type="text" ng-model="vm.newRec.operationCode" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].STEP_ORDER}}</label><br />
+                                <input type="text" ng-model="vm.newRec.stepOrder" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].SUB_STEP_ORDER}}</label><br />
+                                <input type="text" ng-model="vm.newRec.stepOrderSub" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].WORK_CENTER}}</label><br />
+                                <input type="text" ng-model="vm.newRec.workCenter" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].DRAWING_REVISION}}</label><br />
+                                <input type="text" ng-model="vm.newRec.drawingRev" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].PROGRAM_CODE}}</label><br />
+                                <input type="text" ng-model="vm.newRec.programCode" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].SALES_ORDER_NUM}}</label><br />
+                                <input type="text" ng-model="vm.newRec.salesOrderNumber" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].SALES_ORDER_LINE}}</label><br />
+                                <input type="text" ng-model="vm.newRec.salesOrderLineNumber" class="form-control" style="margin: -15px 0px -15px 0px">
+                            </div >
+                            <div class="row" style="margin: -15px 0px -15px 0px">
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].CONTRACT}}</label><br />
+                                <input type="text" ng-model="vm.newRec.contract" class="form-control" style="margin: -15px 0px -15px 0px" readonly>
+                            </div >
+        
+                        </div>
+                   </div>
+                   <div class="col-sm-12" style="margin: -15px 0px -15px 0px">
+                        <input type="checkbox" ng-model="vm.newRec.reinspect" /> <label>{{ vm.vari[0].REINSPECTION}}</label>
+                    </div>
+                
+                </div>
+            </div>
+            <div class="modal-footer">Bugus Text</div>
+        </div>
+    </div>
+</div>

@@ -117,6 +117,16 @@ class Enums {
             }
         ];
 
+        this.iptype = [
+            '',
+            'L',
+            'F',
+            'R',
+            'E',
+            'S',
+            'D'
+        ]
+
         /**Module Names*/
         this.ITEM_MASTER_HOLD = {
             CLOSEWORKORDER:0,
