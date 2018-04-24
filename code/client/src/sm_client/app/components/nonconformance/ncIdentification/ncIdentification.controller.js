@@ -25,6 +25,7 @@ class NcIdentificationController extends NonconformanceController {
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.supplierListGridData = [];
+        this.continueWithoutSaving = false;
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
@@ -1749,12 +1750,31 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncSupplier = supplierRowData.supplierNumber
     }
 
+    changeState(){
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if(this.goingToStateWithoutSaving){
+            this.$state.go(this.goingToStateWithoutSaving, {});
+        }
+    }
+
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {
             switch(eventType) {
                 case "stateChange":
+                    if(event){
+                        //Need to show warning when user wants to navigate to different screen without creating a NC
+                        if(!this.isFromNcUIConfig && !this.ncRecord.ncsn && !this.continueWithoutSaving){
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION
+                            angular.element('#warnOnUnSavedData').modal('show');
+                            break;
+                        }
+                    }
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();

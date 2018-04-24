@@ -70,10 +70,6 @@ class NcApprovalsController extends NonconformanceController {
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
                 this.activate();
             }
-            else{
-                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
-                angular.element('#warningMess').modal('show');
-            }
         }
 
         $scope.$on('tip:logout', (event) => {

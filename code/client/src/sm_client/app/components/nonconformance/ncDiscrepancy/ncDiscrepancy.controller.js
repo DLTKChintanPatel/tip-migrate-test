@@ -50,6 +50,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier? false:true;
+        this.initAttachmentBars();
         if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
             this.domain.setNcData(this.dataService.getNcData());
             this.domain.setSiStateData(this.siState);
@@ -90,9 +91,6 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( !this.directLoad ) {
             if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
                 self.activate();
-            } else {
-                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
-                angular.element('#warningMess').modal('show');
             }
         }
 
@@ -113,26 +111,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 self.getDefaultContacts();
             }
             self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
-            if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
-                self.activate();
-            }
-        else{
-                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
-            angular.element('#warningMess').modal('show');
-        }
+            self.activate();
         });
-    }
-
-    clickOkWarnModal(){
-        angular.element('#warningMess').modal('hide');
-        if(this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST){
-            this.$state.go('app.nonconformance.ncidentification');
-        }
     }
 
     activate() {
         super.activate();
-        this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadNCDiscrepancyData();
     }
