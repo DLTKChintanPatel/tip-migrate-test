@@ -424,6 +424,9 @@ class DataService {
     // getNonConformanceReassignPersonOrApprovalGroup(queryData) {
     //     return this.doPut('findPersonOrApprGrp', queryData);
     // }
+    getIpInspectList(params) {
+        return this.doPut('IPInspectList', params);
+    }
 
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());

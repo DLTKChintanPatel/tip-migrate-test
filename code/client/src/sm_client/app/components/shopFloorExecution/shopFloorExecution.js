@@ -20,6 +20,7 @@ import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterControlForm';
 import sfeTransactions from './sfeTransactions/sfeTransactions';
 import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
+import sfeIPInspect from './sfeIPInspect/sfeIPInspect';
 
 import 'angular-ui-sortable';
 
@@ -36,7 +37,8 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     'operationfindform',
     itemMasterControlForm.name,
     sfeNonconformance.name,
-    sfeTransactions.name
+    sfeTransactions.name,
+    sfeIPInspect.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

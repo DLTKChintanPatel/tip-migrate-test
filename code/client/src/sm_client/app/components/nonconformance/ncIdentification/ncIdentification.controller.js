@@ -10,6 +10,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 
@@ -1346,16 +1347,16 @@ class NcIdentificationController extends NonconformanceController {
                 dataSourceName: "ncRecord",
                 bindValue: "ncModelNumber",
             },
-            // ToDo: make ncPartCriticality dropdown
             {
                 id: "ncPartCriticality",
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "PART_CRITICALITY",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncPartCriticality",
+                dropdownselection: "partCriticalityList",
                 ngChangeEventName: "dataModified"
             },
             {
@@ -1577,16 +1578,16 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "processCode",
                 ngChangeEventName: "dataModified"
             },
-            // ToDo: make fracasIdentifier dropdown
             {
                 id: "fracasIdentifier",
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "fracasIdentifier",
+                dropdownselection: "fracasIdentifierList",
                 ngChangeEventName: "dataModified"
             },
             {
@@ -1602,14 +1603,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncLocation",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "LOCATION_CODE",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncLocation",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openLocationFindForm",
             },
             {
                 id: "ncFactoryCode",
@@ -1764,6 +1766,17 @@ class NcIdentificationController extends NonconformanceController {
         this.updateSiteCode();
 
         this.ncRecord.docPriorityList = ["","1","2","3","4","5","6","7","8","9"];
+
+        self = this;
+        this.ncRecord.fracasIdentifierList = [""];
+        this.ncData.gfracasIdentifierList.forEach(function(code) {
+            self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
+        });
+
+        this.ncRecord.partCriticalityList = [""];
+        this.ncData.gpartCriticalityList.forEach(function(code) {
+            self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
+        });
     }
 
     getCurrentDate(){
@@ -2269,8 +2282,6 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPn = selectedRow[0].partNumber;
     }
 
-    // PO Number tab
-
     insertPoNumber(){
         angular.element('#poNumberQuery').modal('show');
         openPoNumberFindForm(this, true);
@@ -2282,11 +2293,6 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPo = selectedRow[0].poNumber;
     }
 
-    // changeSelectedRow(){
-    //     this.loadData();
-    // }
-
-    //customer find form
     openNcCustomerFindForm(){
         angular.element('#customerQuery').modal('show');
         openCustomerFindForm(this);
@@ -2297,7 +2303,6 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.customerNumber = selectedRow[0].customer;
     }
 
-    //receiver find form
     openNcReceiverFindForm(){
         angular.element('#receiverQuery').modal('show');
         openReceiverFindForm(this);
@@ -2348,6 +2353,25 @@ class NcIdentificationController extends NonconformanceController {
     locationFindFormGridClickOK(selectedRow){
         this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
         angular.element('#locationQuery').modal('hide');
+    }
+    openWorkOrderFindForm(){
+        angular.element('#workOrderQuery').modal('show');
+        openWorkOrderFindForm(this, true);
+    }
+
+    workOrderFindFormGridClickOK(rowData){
+        angular.element('#workOrderQuery').modal('hide');
+        this.ncRecord.workOrder = rowData[0].workOrder;
+    }
+
+    openLocationFindForm(){
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, "NC");
+    }
+
+    locationFindFormGridClickOK(RowData){
+        angular.element('#locationQuery').modal('hide');
+        this.ncRecord.ncLocation = RowData[0].locateCode;
     }
 }
 
