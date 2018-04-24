@@ -71,8 +71,8 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 0
+        gridConfig['scrolling'] = {
+            mode: 'infinite'
         }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] =  {
@@ -98,7 +98,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
 
     loadSkillLevelRelationList(){
         this.screenIsViewOnly = false
-        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit){
+        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
             this.screenIsViewOnly = true
             this.domain.deleteDisable = true
             this.domain.saveDataDisable = true

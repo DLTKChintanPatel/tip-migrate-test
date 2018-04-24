@@ -3,6 +3,7 @@ import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class OperationCodeQueryController extends OperationCodeController {
     constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -38,6 +39,12 @@ class OperationCodeQueryController extends OperationCodeController {
         this.opControlManufacturing = "F"
         this.opControlOsp = "F"
         this.reworkStep = "F"
+
+        this.operationCode = ""
+        this.operationDesc = ""
+        this.routeCode = ""
+        this.useForFAIProcessing = "F"
+
 
         this.domain.deleteDisable = true
         this.domain.createNewDisable = true
@@ -84,6 +91,15 @@ class OperationCodeQueryController extends OperationCodeController {
 
     clear(){
         this.initializeVariables();
+    }
+
+    openRouteCode(){
+        angular.element("#routeCodeQuery").modal("show")
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow){
+        this.routeCode = routeCodeSelectedRow.routeCode
     }
 
 }

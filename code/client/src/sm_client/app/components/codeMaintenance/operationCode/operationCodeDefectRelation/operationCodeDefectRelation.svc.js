@@ -20,7 +20,7 @@ class OperationCodeDefectRelationService
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'gOperationDefect.defectcode',
+                dataField: 'gOperationDefect.defectCode',
                 caption: lang.DEFECT_CODE
             }, 
             {

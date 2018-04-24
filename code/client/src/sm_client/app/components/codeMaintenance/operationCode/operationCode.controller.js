@@ -9,15 +9,14 @@ class OperationCodeController extends ComponentController{
         this.opCodeScope = $scope;
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
-        // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
-        //     this.gridCanEdit = false;
-        //     this.warningMessage = "You are not authorized to access operation Codes";
-        //     this.$state.go('error', {data: this.warningMessage });
-        // } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
-        //     this.gridCanEdit = true;
-        // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
-        //     this.gridCanEdit = false;
-        // }
+        if(!this.userData.menuAccessMap.SFEfrmGOperation828){
+            this.warningMessage = "You are not authorized to access operation Codes";
+            this.$state.go('error', {data: this.warningMessage });
+        } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
+            this.gridCanEdit = true;
+        } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
+            this.gridCanEdit = false;
+        }
          this.vari = this.dataService.returnLanguage();
         // if (!this.vari) {
         //     this.initLanguage($timeout);

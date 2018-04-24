@@ -2,9 +2,9 @@
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
-import { openDefectCodeFindForm } from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow  } from '../../../grid/grid.controller';
-//import {openDefectCodeFindForm} from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
+import {openDefectCodeFindForm} from '../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 class OperationCodeDefectController extends OperationCodeController {
     constructor(operationCodeDefectRelationService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -68,13 +68,14 @@ class OperationCodeDefectController extends OperationCodeController {
     defectRelationSetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.operationCodeDefectRelationService.getDefectRelationGridColumns(this.vari[0]);
+        // gridConfig['selection'] = { mode: "multiple" };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 0
+        gridConfig['scrolling'] = {
+            mode: 'infinite'
         }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] =  {
@@ -82,15 +83,14 @@ class OperationCodeDefectController extends OperationCodeController {
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        gridConfig['onRowPrepared'] = (e) => {
-            $log.info('onRowPrepared', e);
+            let dataGrid = getGridInstance(this.operationCodeDefectRelationListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if(selectedRows && selectedRows.length > 0){
+                dataGrid.selectRows(selectedRows[0], false);
+            }
+            else{
+                e.component.selectRowsByIndexes(0);
+            }
         }  
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeDefectRelationListGridContainer, self.operationCodeDefectRelationListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
@@ -101,7 +101,7 @@ class OperationCodeDefectController extends OperationCodeController {
 
     loadDefectRelationList(){
         this.screenIsViewOnly = false
-        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit){
+        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
             this.screenIsViewOnly = true
             this.domain.deleteDisable = true
             this.domain.saveDataDisable = true
@@ -117,8 +117,8 @@ class OperationCodeDefectController extends OperationCodeController {
                     angular.element("#operationCodeDefectRelationWarningModal").modal("show");
                 }
                 else{
-                    if(data.defectList){
-                        this.operationCodeDefectRelationListData = data.defectList;
+                    if(data.defectRelationList){
+                        this.operationCodeDefectRelationListData = data.defectRelationList;
                     }
                     else{
                         this.operationCodeDefectRelationListData = [];
@@ -159,7 +159,7 @@ class OperationCodeDefectController extends OperationCodeController {
                 //save grid data
                 for(let i=0;i<selectedRows.length;i++){
                     let opCodeToDefectRel = {
-                        defectcode: selectedRows[i].defectCode,
+                        defectCode: selectedRows[i].defectCode,
                         operationCode: this.domain.currentSelectedOperationRecord.operationCode,
                         businessUnit:selectedRows[i].businessUnit,
                         GOperationToSnDefectPk:0

@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0">
+                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0">
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
@@ -170,7 +170,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -284,9 +284,9 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8">
-                            <button class="btn btn-md btn-default" ng-click="vm.openWOSelectAll()">{{ vm.vari[0].SELECT_ALL}}</button>
+                            <button class="btn btn-md btn-default" ng-click="vm.openWOSelectAll()" >{{ vm.vari[0].SELECT_ALL}}</button>
                             <button class="btn btn-md btn-default" ng-click="vm.openWOUnselectAll()">{{ vm.vari[0].UNSELECT_ALL}}</button>
-                            <button class="btn btn-md btn-default" ng-click="vm.updateOpenWOWithOperationRoutingRecords()">{{ vm.vari[0].APPLY_UPDATES}}</button>
+                            <button class="btn btn-md btn-default" ng-click="vm.updateOpenWOWithOperationRoutingRecords()" >{{ vm.vari[0].APPLY_UPDATES}}</button>
                     </div>
                 </div>
             </div>

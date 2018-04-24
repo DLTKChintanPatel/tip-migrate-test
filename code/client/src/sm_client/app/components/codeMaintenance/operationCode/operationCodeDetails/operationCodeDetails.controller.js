@@ -67,9 +67,12 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate(this.operationRecord.dateModified) : null;
         this.originalOperationRecord = angular.copy(this.operationRecord);
         this.screenIsViewOnly = false
-        if(this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit){
+        if(this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
             this.screenIsViewOnly = true
             this.domain.deleteDisable = true
+            if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
+                this.domain.createNewDisable = true
+            }
         }
     }
 
@@ -163,8 +166,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         gridConfig['export'] = {
             enabled: true
         }
-        gridConfig['paging'] = {
-            pageSize: 0
+        gridConfig['scrolling'] = {
+            mode: 'virtual'
         }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {
@@ -191,7 +194,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     saveData(){
-        if((this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) || ( this.operationRecord && this.operationRecord.operationCode)){
+        if( this.operationRecord && this.operationRecord.operationCode){
             if((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S") && this.operationRecord.opControlInspection != "T"){
                 this.warningMessage = this.vari[0].OPERATION_CODE_OPERATION_CONTROL_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD
                 angular.element("#operationCodeDetailsWarningModal").modal("show")
@@ -210,6 +213,9 @@ class OperationCodeDetailsController extends OperationCodeController {
                         if(data.message == "DUPLICATE_OPERATION_CODE"){
                             this.warningMessage = this.vari[0][data.message]
                             angular.element("#operationCodeDetailsWarningModal").modal("show")
+                        }
+                        else if(data.message == "NO_DATA_CHANGES"){
+                            this.isDataModified = false
                         }
                         else if(data.message ){
                             this.warningMessage = data.message
@@ -366,7 +372,26 @@ class OperationCodeDetailsController extends OperationCodeController {
             if(e.data.updated == "F" || e.data.updated == false){
                 e.cancel = false
             }
+
+            // if(this.routeCodeTemplateSelectedData == e.data){
+                
+            //     if(e.data.updated == "T" || e.data.updated == true){
+            //         e.cancel = true
+            //     }
+            // }
+            // else{
+            //     //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called.
+            //     //Hence selected row data would be different then actual selected data in grid
+            //     // if(e.column.dataField == 'selected'){
+            //         e.cancel = true;
+            //     // }
+            // }
         }
+        // gridConfig['onCellClick'] = (e) =>{
+        //     $log.info('onCellClick ', e);
+        //     this.routeCodeTemplateSelectedData = e.key;
+        //     e.component.selectRows(e.key, false);
+        // }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         }
@@ -467,6 +492,11 @@ class OperationCodeDetailsController extends OperationCodeController {
                 }
             })
         }
+        else{
+            angular.element("#updateOperationCodeModal").modal("hide")
+            this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE
+            angular.element("#operationCodeDetailsWarningModal").modal("show")
+        }
     }
 
     //Open WO updating
@@ -512,9 +542,13 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T"
                         }
                     }
-
                 }
             })
+        }
+        else{
+            angular.element("#updateOperationCodeModal").modal("hide")
+            this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE
+            angular.element("#operationCodeDetailsWarningModal").modal("show")
         }
     }
 
@@ -529,6 +563,16 @@ class OperationCodeDetailsController extends OperationCodeController {
     noChangesWarningModalClickNo(){
         angular.element("#operationCodeNoChangesWarningModal").modal("hide")
         angular.element("#updateOperationCodeModal").modal("show")
+    }
+
+    warningModalClickOk(){
+        if(this.warningMessage == this.vari[0].NO_DATA_SELECTED_TO_UPDATE){
+            angular.element("#operationCodeNoChangesWarningModal").modal("hide")
+            angular.element("#updateOperationCodeModal").modal("show")
+        }
+        else if(this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE){
+            $("#operationCodeField").focus()
+        }
     }
 
 

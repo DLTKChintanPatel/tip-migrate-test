@@ -254,6 +254,10 @@ class OperationCodeDetailsService
                     let cellvalue = (data.selected == 'T' || data.selected == true)? true: false;
                     return cellvalue;
                 },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
                 allowEditing: true
             },
             {            
