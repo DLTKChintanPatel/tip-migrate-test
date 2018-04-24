@@ -280,7 +280,8 @@ TOOL_NUMBER = Tool Number
 IP_INSPECTION_LISTING = IP Inspection Listing
 CREATE_IP_INSPECTION = Create IP Inspection
 PART_NUMBER = Part Number
-
+IP_INSPECT_REQUIRE =  request expects a value for the Workorder and Operation.
+DATE_INSP_COMPLETE = Date Inspection Completed
 
 #ipnccriteriaselect.html
 SELECT_TRANSACTIONS_TO_ASSIGN_TO_NC = Select Transactions to Assign to NC
@@ -300,10 +301,18 @@ OPERATION_CODE = Operation Code
 INSPECTION_STYLE = Inspection Style
 INSPECTION_TYPE = Inspection Type
 PART_CRITICALITY_CODE = Part Criticality Code
+PART_CRITICALITY_DESC = Part Criticality Description
 DATE_INSPECTION_STARTED = Date Inspection Started
 STARTED_BY = Started By
 WAREHOUSE = Warehouse
 REINSPECTION = Reinspection
+COUNTRY_ORIGIN = Country of Origin
+IPSN = IPSN
+KEY_DATA_MOD = Key Data Modified
+CHECKED_OUT = Checked Out
+CHECKED_OUT_BY = Checked Out By
+COPIED_OFFLINE = Copied Offline
+SFE_IP_INSPECTION = IP Inspection
 
 #iptracebilty.html
 IP_INSPECTION_SERIAL_NUMBERS = IP Inspection - Serial Numbers
@@ -355,6 +364,7 @@ FOUND = Found
 HOLD = Hold
 SUB_STEP_ORDER = Sub Step Order
 REWORK_OR_REPAIR = Rework/Repair
+REWORK_OR_REPAIR_BEFORE = Rework/Repair Before
 REASSIGN = Reassign
 PROCESS = Process
 AUDIT_TRAIL = Audit Trail
@@ -374,7 +384,15 @@ CUSTOMER_NC_NUM = Customer NC Number
 CHECK_IN = Check In
 CHECK_OUT = Check Out
 RELEASE = Release
-
+DATE_CHECKED_IN = Date Checked In
+DATE_CHECKED_OUT = Date Checked Out
+DATE_RELEASED = Date Released
+CHECKED_IN_BY = Checked In by
+CHECKED_OUT_BY = Checked Out by
+RELEASED_BY = Released by
+PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
+PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
+UNRELEASE = Unrelease
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
@@ -388,6 +406,8 @@ UNIT_OF_MEASURE = Unit Of Measure
 ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
 ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
+PROCEDURE_CODE = Procedure Code
+DM_DOC_REV = DM Document Rev
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -906,6 +926,7 @@ PART_DESCRIPTION = Part Description
 PO_LINE_NUMBER = PO Line Number
 MFG_PART_NUMBER = Mfg Part Number
 SUPPLIER_PART_NUMBER = Supplier Part Number
+MFG_PROCESS_REF = Manufacturing Process Ref
 LOT = Lot
 INSPECTED = Inspected
 NONCONFORMING = Nonconforming
@@ -2123,7 +2144,7 @@ COPY_OPERATION = Copy Operation
 DATA_CAPTURE = Data Capture
 SKILL_LEVEL_RELATION = Skill Level Relation
 DEFECT_CODE_RELATION = Defect Code Relation
-BLANK = 
+BLANK =
 IN_PROCESS_INSPECTION = I - In-Process Inspection
 SIMPLE_TEST_INSPECTION =  S - Simple Test/Inspection
 NORMAL_MANUFACTURING = N - Normal Manufacturing

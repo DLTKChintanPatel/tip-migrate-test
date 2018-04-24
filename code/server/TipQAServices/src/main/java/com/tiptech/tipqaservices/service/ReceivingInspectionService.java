@@ -6,6 +6,7 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 //import java.util.Map;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -27,6 +28,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private InspectionDAO inspectionDAO;
+
+    @Autowired
+    private ReceivingDAO receivingDAO;
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -46,7 +50,7 @@ public class ReceivingInspectionService {
         RecordStatus recordStatus = dto.getRecordStatus();
         Boolean activateSupplierBySiteCode = dto.getActivateSupplierBySiteCode().equals("T");
 
-        List<RiRecord> receivingInspection = inspectionDAO.getReceivingInspections(
+        List<RiRecord> receivingInspection = receivingDAO.getReceivingInspections(
                 supplier,
                 businessUnit,
                 activateSupplierBySiteCode,
@@ -62,4 +66,5 @@ public class ReceivingInspectionService {
         }
         return receivingInspectionDTOList;
     }
+
 }

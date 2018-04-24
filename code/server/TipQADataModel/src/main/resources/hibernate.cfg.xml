@@ -286,5 +286,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GRouteOperationSteps.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GModelNumber.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWarehouse.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GBinLocationCodes.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

@@ -32,4 +32,16 @@ public class PartCriticalityDAO extends BaseDAO {
         
         return (GPartCriticality) cr.uniqueResult();
     }
+    
+    public List<GPartCriticality> getPartCriticalityList(List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+                
+        Criteria cr = session.createCriteria(GPartCriticality.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        List<GPartCriticality> partCriticalityList = cr.list();
+        return partCriticalityList;
+    }
+    
 }

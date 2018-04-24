@@ -1,0 +1,63 @@
+package com.tiptech.tipqadatamodel.domain;
+
+public class GBinLocationCodes implements java.io.Serializable {
+    private long gBinLocationCodesPk;
+    private String binLocationCode;
+    private String binLocationCodeDesc;
+    private String RStatus;
+    private String businessUnit;
+    private String fieldName;
+    
+    public GBinLocationCodes() {
+        
+    }
+    
+    public long getgBinLocationCodesPk() {
+        return gBinLocationCodesPk;
+    }
+
+    public void setgBinLocationCodesPk(long gBinLocationCodesPk) {
+        this.gBinLocationCodesPk = gBinLocationCodesPk;
+    }
+
+    public String getBinLocationCode() {
+        return binLocationCode;
+    }
+
+    public void setBinLocationCode(String binLocationCode) {
+        this.binLocationCode = binLocationCode;
+    }
+
+    public String getBinLocationCodeDesc() {
+        return binLocationCodeDesc;
+    }
+
+    public void setBinLocationCodeDesc(String binLocationCodeDesc) {
+        this.binLocationCodeDesc = binLocationCodeDesc;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getFieldName() {
+        return fieldName;
+    }
+
+    public void setFieldName(String fieldName) {
+        this.fieldName = fieldName;
+    }
+
+}

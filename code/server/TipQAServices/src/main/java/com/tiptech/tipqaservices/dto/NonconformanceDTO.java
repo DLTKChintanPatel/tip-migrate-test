@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -50,6 +52,8 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     private List<GCaCode> ncCaCodes;
     private List<NcTaskCode> ncTaskCodeList;
     private boolean recordAlreadyLocked;
+    private List<GFracasIdentifier> gFracasIdentifierList;
+    private List<GPartCriticality> gPartCriticalityList;    
 
     public List<TraceableElementDTO> getSerialMaster() {
         return serialMaster;
@@ -211,6 +215,22 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.recordAlreadyLocked = recordAlreadyLocked;
     }
 
+    public List<GFracasIdentifier> getGFracasIdentifierList() {
+        return gFracasIdentifierList;
+    }
+
+    public void setGFracasIdentifierList(List<GFracasIdentifier> gFracasIdentifierList) {
+        this.gFracasIdentifierList = gFracasIdentifierList;
+    }
+
+    public List<GPartCriticality> getGPartCriticalityList() {
+        return gPartCriticalityList;
+    }
+
+    public void setGPartCriticalityList(List<GPartCriticality> gPartCriticalityList) {
+        this.gPartCriticalityList = gPartCriticalityList;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
