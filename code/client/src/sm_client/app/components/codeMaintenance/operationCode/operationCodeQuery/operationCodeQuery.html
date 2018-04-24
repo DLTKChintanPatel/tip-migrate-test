@@ -13,7 +13,7 @@
             </div>
             <div class=" equal-margin has-feedback">
                 <label>{{vm.vari[0].ROUTE_CODE }}</label>
-                <input type="text" ng-model="vm.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                <input type="text" ng-model="vm.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
             </div>
             <div class="equal-margin">
                 <label>{{vm.vari[0].OPERATION_METHOD }}</label>
@@ -79,6 +79,9 @@
         </div>
     </div>
 </div>
+
+<!-- Route Code Level model -->
+<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="operationCodeQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -153,8 +153,12 @@ class Enums {
         this.OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList";
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer";
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation";
-        this.OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer"
-        this.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME =  "operationCodeDetails"
+        this.OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer";
+        this.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME =  "operationCodeDetails";
+        this.ROUTE_CODE_TEMPLATE_GENERIC_NAME =  "routeCodeTemplate";
+        this.ROUTE_CODE_TEMPLATE_CONTAINER =  "routeCodeContainer";
+        this.OPEN_WORK_ORDER_CONTAINER =  "openWorkOrderContainer";
+        this.OPEN_WORK_ORDER_GENERIC_NAME=  "openWorkOrder";
 
         this.INFO_DRILLDOWN_TYPE = {
             ASSIGNTO:0,

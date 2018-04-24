@@ -2342,7 +2342,17 @@ class DataService {
 
 	findRepairOrderList(params){
         return this.doPut('find/getRepairOrder', params);
-    }    //PwAdmins
+    }    
+
+    getInspectionSkillLevelList(params){
+        return this.doPut('/find/getInspectionSkillLevelList', params);
+    }
+
+    getDefectCodesList(params){
+        return this.doPut('/find/getDefectCodesList', params);
+    }
+    
+    //PwAdmins
 
     getNcPwAdmin(params){
         return this.doPut('nc/pwAdmin', params);
@@ -2531,6 +2541,27 @@ class DataService {
     getOperationDefectRelationList(params){
         return this.doPut('getOperationDefectRelationList', params);
     }
+
+    saveOrUpdateOperationCodeData(params){
+        return this.doPut('saveOrUpdateOperationCodeData', params);
+    }
+
+    getRouteCodeRemplateAndOpenWOWaitingOperationRouting(params){
+        return this.doPut('sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params);
+    }
+
+    updateRouteCodeTemplateList(params){
+        return this.doPut('sf/updateRouteCodeTemplateList', params);
+    }
+
+    updateOpenWOWithOperationRoutingRecords(params){
+        return this.doPut('sf/updateOpenWOWithOperationRoutingRecords', params);
+    }
+
+    copyOperationCode(params){
+        return this.doPut('/copyOperationCode', params);
+    }
+
 
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);

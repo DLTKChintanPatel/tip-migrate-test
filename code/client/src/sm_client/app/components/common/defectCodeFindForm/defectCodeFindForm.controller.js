@@ -5,12 +5,11 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var moduleType = "";
 
-//possible module types (NC, SPR, IP, CH, SN)
-
 class DefectCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'defectCodeFindForm';
         this.dataService = dataService
+        this.scope = $scope;
         this.defectCodeListGridContainer = 'defectCodeListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -18,10 +17,10 @@ class DefectCodeFindFormController{
     }
     
     initialize(){
-        this.defectCodeListGridConfig = this.getDefectCodeListGridConfig();
+        
         this.defectCodeListGridData = [];
-        this.findForm = {};       
-
+        this.findForm ={}
+        this.isOKDisabled = false
     }
 
     isNullOrEmpty(field){
@@ -31,114 +30,42 @@ class DefectCodeFindFormController{
         return false
     }
 
-    findDefectCode(){
-        angular.element('#defectCodeListTab').trigger('click');
-
+    findDefectCodes(){
+        angular.element('#defectCodeResult').trigger('click');
         this.defectCodeListGridData = [];
+        this.defectCodeListGridConfig = this.getDefectCodeListGridConfig();
         let params ={
-            moduleType: moduleType,
-            defectCode: this.findForm.defectCode,
-            defLongDesc: this.findForm.description,
-            // appliesToFracas: this.findForm.appliesToFracas,
-            // excludeFromDpm: this.findForm.defectFromCalculations,
-            // forceFailChain: this.findForm.failureTrainTransaction,
-            // forceNcCreation: this.findForm.forceNcCreation,
-            // useForExcessiveRework: this.findForm.excessiveRework,
-            // useForExcessiveDelidding: this.findForm.excessiveDelidding,
-            // forceCompDetails: this.findForm.partForDefects,
-            // componentDefect: this.findForm.COMPONENT,
-            // assembly: this.findForm.ASSEMBLY,
-            // operErrorDefect: this.findForm.OPERATOR,
-            businessUnit: this.userData.businessUnit
-        }
+            defectCode: this.findForm.defectCode? this.findForm.skillLevel.toUpperCase(): "",
+            defLongDesc: this.findForm.defLongDesc,
 
-        if(this.findForm.appliesToFracas != undefined){
-            if(this.findForm.appliesToFracas == true){
-                params.appliesToFracas = "T";
-            }else{
-                params.appliesToFracas = "F";
-            }
+            businessUnit: this.userData.businessUnit,
         }
-        if(this.findForm.defectFromCalculations != undefined){
-            if(this.findForm.defectFromCalculations == true){
-                params.excludeFromDpm = "T";
-            }else{
-                params.excludeFromDpm = "F";
-            }
-        }
-        if(this.findForm.failureTrainTransaction != undefined){
-            if(this.findForm.failureTrainTransaction == true){
-                params.forceFailChain = "T";
-            }else{
-                params.forceFailChain = "F";
-            }
-        }
-        if(this.findForm.forceNcCreation != undefined){
-            if(this.findForm.forceNcCreation == true){
-                params.forceNcCreation = "T";
-            }else{
-                params.forceNcCreation = "F";
-            }
-        }
-        if(this.findForm.excessiveRework != undefined){
-            if(this.findForm.excessiveRework == true){
-                params.useForExcessiveRework = "T";
-            }else{
-                params.useForExcessiveRework = "F";
-            }
-        }
-        if(this.findForm.excessiveDelidding != undefined){
-            if(this.findForm.excessiveDelidding == true){
-                params.useForExcessiveDelidding = "T";
-            }else{
-                params.useForExcessiveDelidding = "F";
-            }
-        }
-        if(this.findForm.partForDefects != undefined){
-            if(this.findForm.partForDefects == true){
-                params.forceCompDetails = "T";
-            }else{
-                params.forceCompDetails = "F";
-            }
-        }
-        if(this.findForm.component != undefined){
-            if(this.findForm.component == true){
-                params.componentDefect = "T";
-            }else{
-                params.componentDefect = "F";
-            }
-        }
-        if(this.findForm.assembly != undefined){
-            if(this.findForm.assembly == true){
-                params.assembly = "T";
-            }else{
-                params.assembly = "F";
-            }
-        }
-        if(this.findForm.operator != undefined){
-            if(this.findForm.operator == true){
-                params.operErrorDefect = "T";
-            }else{
-                params.operErrorDefect = "F";
-            }
-        }
-
-        this.dataService.findDefectCodeList(params).then(data =>{
+        this.dataService.getDefectCodesList(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                parentScope.warningMessage = data.data.message;
+                angular.element('#defectCodeFindForm').modal('hide');
+                angular.element('#warningMessage').modal('show');
             }
             else{
-                this.defectCodeListGridData = data.data.defectCodeList;
+                if(data.data.gDefectCodes){
+                    this.defectCodeListGridData = data.data.gDefectCodes;
+                }
+                else{
+                    this.defectCodeListGridData = []
+                }
+                if(!this.defectCodeListGridData || !(this.defectCodeListGridData.length > 0) ){
+                    this.isOKDisabled = true
+                }
             }
         });
     }
 
     getDefectCodeListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getDefectCodeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.defectCodeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
+        gridConfig['selection'] = { mode: "multiple" };
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
@@ -159,106 +86,118 @@ class DefectCodeFindFormController{
         return gridConfig; 
     }
 
-    getDefectCodeListGridColumns(lang){
-        this.columns = [
+    defectCodeListGridColumns(lang){
+        let columns = [
             {
                 alignment: 'center',
                 dataField: 'defectCode',
-                caption: lang.DEFECT_CODE,
-            },
+                caption: lang.DEFECT_CODE
+            }, 
             {
                 alignment: 'center',
                 dataField: 'defLongDesc',
-                caption: lang.DESCRIPTION,
+                caption: lang.DESCRIPTION
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC,
-            },
-            {
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                caption: lang.APPLIES_TO_FRACAS,
-            },
-            {
-                alignment: 'center',
-                dataField: 'excludeFromDpm',
-                caption: lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
-            },
-            {
-                alignment: 'center',
-                dataField: 'appliesToSpr',
-                caption: lang.APPLIES_TO_SPR,
+                dataField: 'appliesToAm',
+                caption: lang.APPLIES_TO_AM,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToIp',
                 caption: lang.APPLIES_TO_IP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: 'center',
-                dataField: 'appliesToCh',
-                caption: lang.APPLIES_TO_CH,
+                dataField: 'appliesToRi',
+                caption: lang.APPLIES_TO_RI,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: lang.APPLIES_TO_NC,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: lang.APPLIES_TO_CA,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToGt',
+                caption: lang.APPLIES_TO_GT,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToSn',
                 caption: lang.APPLIES_TO_SN,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
                 alignment: 'center',
-                dataField: 'forceFailChain',
-                caption: lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION,
+                dataField: 'trainingType',
+                caption: lang.TRAINING_TYPE
             },
             {
                 alignment: 'center',
-                dataField: 'forceNcCreation',
-                caption: lang.FORCE_NC_CREATION,
+                dataField: 'trainingTypeCode',
+                caption: lang.TRAINING_TYPE_CODE
             },
             {
                 alignment: 'center',
-                dataField: 'componentDefect',
-                caption: lang.COMPONENT,
+                dataField: 'skillClass',
+                caption: lang.SKILL_CLASSIFICATION
             },
-            {
-                alignment: 'center',
-                dataField: 'assembly',
-                caption: lang.ASSEMBLY,
-            },
-            {
-                alignment: 'center',
-                dataField: 'operErrorDefect',
-                caption: lang.OPERATOR,
-            },
-            {
-                alignment: 'center',
-                dataField: 'useForExcessiveRework',
-                caption: lang.DEFECT_TOWARDS_EXCESSIVE_REWORK,
-            },
-            {
-                alignment: 'center',
-                dataField: 'useForExcessiveDelidding',
-                caption: lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING,
-            },
-            {
-                alignment: 'center',
-                dataField: 'forceCompDetails',
-                caption: lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS,
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-            },
-           
-        ]
-
-        return this.columns;
+            
+        ];
+        return columns;
     }
 
-    defectCodeGridClickOK(){
-        parentScope.defectCodeFindFormGridClickOK(this.defectCodeRowData);
+    clickDefectCodeOkFunction(){
+        let dataGrid = getGridInstance(this.defectCodeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.defectCodeFindFormGridClickOK(selectedRows)
+        
     }
 
     defectCodeGridClickCancel(){
@@ -269,24 +208,14 @@ class DefectCodeFindFormController{
         this.findForm ={}
         this.defectCodeRowData = {}
     }
+
 }
 
 export function openDefectCodeFindForm(pageScope, type){
-    $log.info('openDefectQueryTab');
-    angular.element('#defectCodeQueryTab').trigger('click');
-    if(type == "NC"){
-        angular.element('#findSnValues').hide();
-    }else if (type == "SN"){
-        angular.element('#findNcValues').hide();
-    }else if (type == null){
-        //Global??
-    }else{
-        angular.element('#findSnValues').hide();
-        angular.element('#findNcValues').hide();
-    }
-    moduleType = type;
+    angular.element('#defectCodeFindForm').modal("show")
     parentScope = pageScope;
-    
+    moduleType = type;
+    angular.element('#defectCodeQuery').trigger('click');
 }
 
 export default DefectCodeFindFormController;
