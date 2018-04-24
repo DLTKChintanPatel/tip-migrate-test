@@ -1969,7 +1969,7 @@ public class NonconformanceService {
 
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn) throws IllegalAccessException, InvocationTargetException{
         for (TraceableElementDTO element: elements) {
-            if(!isNull(element.getSerialNumber())){
+            if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                 boolean isNew = false;
                 NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
 
@@ -2811,6 +2811,18 @@ public class NonconformanceService {
                 nonconformanceDAO.saveNcLineD(nclineD);
                 nclineDList.add(nclineD);
             }
+            //Insert into NcSerialCreate
+            List<NcSerialCreate> ncSerialCreateList = nonconformanceDAO.getNcSerialCreates(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            for(NcSerialCreate tempObj: ncSerialCreateList){
+                NcSerialDisp record = new NcSerialDisp();
+                record.setBusinessUnit(tempObj.getBusinessUnit());
+                record.setNcLetter(tempObj.getNcLetter());
+                record.setNcsn(tempObj.getNcsn());
+                record.setNcTransactSn(tempObj.getNcTransactSn());
+                record.setQuantity(tempObj.getQuantity());
+                record.setLineNumber(1);    //Alsways 1 if WD status is not enabled
+                nonconformanceDAO.saveNcSerialDisp(record);
+            }
         }
 
         List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
@@ -2828,10 +2840,30 @@ public class NonconformanceService {
     }
 
     private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList) throws SQLException, IllegalAccessException, InvocationTargetException{
+        boolean hasDisposition = false;
+        long ncsn = 0;
+        String businessUnit = null;
         for(NclineD nclineD: nclineDList){
             NclineCls nclineCls = new NclineCls();
             setFildsInNclineCls(nclineCls, nclineD);
             nonconformanceDAO.saveNcLineCls(nclineCls);
+            hasDisposition = true;
+            ncsn = nclineD.getNcsn();
+            businessUnit = nclineD.getBusinessUnit();
+        }
+        //Insert into NcSerialCls
+        if(hasDisposition){
+            List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncsn, businessUnit);
+            for(NcSerialDisp ncSerialDisp: ncSerialDispList){
+                NcSerialCls record = new NcSerialCls();
+                record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
+                record.setLineNumber(ncSerialDisp.getLineNumber());
+                record.setNcLetter(ncSerialDisp.getNcLetter());
+                record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
+                record.setNcsn(ncSerialDisp.getNcsn());
+                record.setQuantity(ncSerialDisp.getQuantity());
+                nonconformanceDAO.saveNcSerialCls(record);
+            }
         }
     }
 
@@ -2839,7 +2871,7 @@ public class NonconformanceService {
         nclineClsObj.setNcsn(nclineDObj.getNcsn());
         nclineClsObj.setNcLetter(nclineDObj.getNcLetter());
         nclineClsObj.setNcLetterOrd(nclineDObj.getNcLetterOrd());
-        nclineClsObj.setPhysicalQty(BigDecimal.ZERO);
+        nclineClsObj.setPhysicalQty(nclineDObj.getLineQty());
         nclineClsObj.setAttachmentGrp(0);
         nclineClsObj.setCloseMtsn(Long.valueOf(0));
         nclineClsObj.setIsAttachmentRevised("F");
