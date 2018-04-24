@@ -136,6 +136,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     openAuditTrailModal(){
+        angular.element("#operationCodeAuditTrailWarningModal").modal("show");
         let params={
             businessUnit: this.operationRecord.businessUnit,
             operationCode: this.operationRecord.operationCode
@@ -146,7 +147,6 @@ class OperationCodeDetailsController extends OperationCodeController {
                 angular.element("#operationCodeDetailsWarningModal").modal("show")
             }
             else{
-                angular.element("#operationCodeAuditTrailWarningModal").modal("show");
                 this.operationCodeAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this)
                 if(data.gOperationHistList){
                     this.operationCodeAuditTrailListGridData = data.gOperationHistList
@@ -161,6 +161,9 @@ class OperationCodeDetailsController extends OperationCodeController {
     listAuditTrailGetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.operationCodeDetailsService.getAuditTrailListGridColumns(this.vari[0]);
+        gridConfig['bindingOptions'] = {
+            dataSource: 'vm.results',
+        }
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['export'] = {
@@ -170,9 +173,6 @@ class OperationCodeDetailsController extends OperationCodeController {
             mode: 'virtual'
         }
         gridConfig['height'] = 500
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-        }
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeAuditTrailListGridContainer, self.operationCodeAuditTrailListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, self, self.operationCodeAuditTrailListGridContainer, self.operationCodeAuditTrailListGenericName, self.operationCodeAuditTrailListGridConfig, self.vari[0], self.qyeryButton);

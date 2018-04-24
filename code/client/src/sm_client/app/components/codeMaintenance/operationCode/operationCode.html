@@ -4,7 +4,7 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-primary">{{vm.vari[0].COPY_OPERATION}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -82,4 +82,73 @@
         </li>
     </ul>
     <ui-view></ui-view>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="operationCodeWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Operation Code Modal -->
+<div class="modal fade" id="copyOperationCodeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog mode-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].COPY_OPERATION_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="margin-btn-rows">
+                    <label>{{ vm.vari[0].COPY_FROM }}</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].OLD_OPERATION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationCode">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].OLD_DESCRIPTION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationDesc">
+                    </div>
+                </div>
+                <div class="margin-btn-rows">
+                    <label>{{ vm.vari[0].COPY_TO }}</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].NEW_OPERATION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control uppercase"   ng-model="vm.newOperationCode">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].NEW_DESCRIPTION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control"  ng-model="vm.newOperationCodeDesc">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.copyOperation()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
 </div>

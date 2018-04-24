@@ -2551,6 +2551,10 @@ class DataService {
         return this.doPut('sf/updateOpenWOWithOperationRoutingRecords', params);
     }
 
+    copyOperationCode(params){
+        return this.doPut('/copyOperationCode', params);
+    }
+
 
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);
