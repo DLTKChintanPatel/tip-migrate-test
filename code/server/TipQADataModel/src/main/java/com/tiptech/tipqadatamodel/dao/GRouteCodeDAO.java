@@ -9,9 +9,11 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -51,6 +53,9 @@ public class GRouteCodeDAO {
                 cr.add(Restrictions.eq("alternate", req.getAlternate()));
             }
         }
+        
+        
+        
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
                 cr.add(Restrictions.like("routeDesc", req.getDescription()));
@@ -107,13 +112,42 @@ public class GRouteCodeDAO {
                 cr.add(Restrictions.eq("routeReleased", req.getRoutingReleased()));
             }
         }
-         if(req.getRoutingNumber() != null){
-          cr.add(Restrictions.eq("routeNumber", req.getRoutingNumber()));
-            
+        if(req.getRoutingNumber() != null){
+          cr.add(Restrictions.eq("routeNumber", req.getRoutingNumber()));  
+        }
+        if( !isNull(req.getRouteRev()) && req.getRouteRev() != 0){
+          cr.add(Restrictions.eq("routeRev", req.getRouteRev()));  
         }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GRouteCode> response = cr.list();
         return response;
+    }
+    
+    public Boolean saveOrUpdateRouteCode(GRouteCode gRouteCode, boolean isNew) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isNew){
+                session.save(gRouteCode);
+            }
+            else{
+                session.update(gRouteCode);
+            }
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
     }
 }

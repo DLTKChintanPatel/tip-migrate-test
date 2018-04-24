@@ -810,5 +810,25 @@ public class WorkOrderDAO extends BaseDAO {
         return success;
     }
     
+    public boolean updateWORouteRev(String workOrder, long routeRev, String businessUnit){
+        String sql = " UPDATE G_WORK_ORDERS\n" +
+                        "   SET ROUTE_REV = :newRouteRev \n" +
+                        " WHERE     (WORK_ORDER = :workOrder )\n" +
+                        "       AND (ROUTE_REV = :routeRev)\n" +
+                        "       AND (BUSINESS_UNIT = :businessUnit )\n" +
+                        "       AND (R_STATUS = 'A')";
+           
+                
+        boolean success = false;
+        long newRouteRev = routeRev + 1;
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        query.setParameter("newRouteRev", newRouteRev);
+        success = query.executeUpdate() > 0;
+        return success;
+    }
 
 }

@@ -6,6 +6,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectCodeResponseDTO;
@@ -65,6 +68,7 @@ import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.service.FactoryService;
@@ -470,6 +474,34 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/getInspectionSkillLevelList", method = RequestMethod.PUT)
+    public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(@RequestBody FindFormInspectionSkillLevelRequestDTO req) {
+        InspectionSkillLevelResponseDTO response = null;
+        try {
+            response = lookupService.getInspectionSkillLevelList(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new InspectionSkillLevelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getDefectCodesList", method = RequestMethod.PUT)
+    public DefectCodeListResponseDTO getDefectCodesList(@RequestBody DefectCodeFindFormRequestDTO req) {
+        DefectCodeListResponseDTO response = null;
+        try {
+            response = lookupService.getDefectCodesList(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new DefectCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/find/getAlternatePart", method = RequestMethod.PUT)
     public FindFormAltItemResponseDTO getAltItem(@RequestBody FindFormAltItemRequestDTO req) {
         FindFormAltItemResponseDTO response = null;
@@ -502,21 +534,21 @@ public class LookupController {
         return response;
     }
     
-    @RequestMapping(value = "/find/getDefectCode", method = RequestMethod.PUT)
-    public FindFormDefectCodeResponseDTO getDefectCode(@RequestBody FindFormDefectCodeRequestDTO req) {
-        FindFormDefectCodeResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = lookupService.getDefectCodeList(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new FindFormDefectCodeResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+    //@RequestMapping(value = "/find/getDefectCode", method = RequestMethod.PUT)
+    //public FindFormDefectCodeResponseDTO getDefectCode(@RequestBody FindFormDefectCodeRequestDTO req) {
+     //   FindFormDefectCodeResponseDTO response = null;
+     //   try {
+     //       if (req != null && req.validate()) {
+     //           response = lookupService.getDefectCodeList(req);
+     //       }
+     //   } catch (Exception e) {
+     //       logger.error("Exception Occured : " + e.getMessage(), e);
+     //       response = new FindFormDefectCodeResponseDTO();
+      //      response.setMessage(e.getMessage());
+     //       response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+      //  }
+      //  return response;
+    //}
     
     @RequestMapping(value = "/find/getDefectLocation", method = RequestMethod.PUT)
     public FindFormDefectLocationResponseDTO getDefectLocation(@RequestBody FindFormDefectLocationRequestDTO req) {
@@ -566,21 +598,21 @@ public class LookupController {
         return response;
     }
     
-    @RequestMapping(value = "/find/getSkillLevel", method = RequestMethod.PUT)
-    public FindFormSkillLevelResponseDTO getSkillLevel(@RequestBody FindFormSkillLevelRequestDTO req) {
-        FindFormSkillLevelResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = lookupService.getSkillLevelList(req);
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new FindFormSkillLevelResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+    //@RequestMapping(value = "/find/getSkillLevel", method = RequestMethod.PUT)
+    //public FindFormSkillLevelResponseDTO getSkillLevel(@RequestBody FindFormSkillLevelRequestDTO req) {
+    //    FindFormSkillLevelResponseDTO response = null;
+    //    try {
+    //        if (req != null && req.validate()) {
+    //            response = lookupService.getSkillLevelList(req);
+     //       }
+      //  } catch (Exception e) {
+       //     logger.error("Exception Occured : " + e.getMessage(), e);
+      //      response = new FindFormSkillLevelResponseDTO();
+       //     response.setMessage(e.getMessage());
+       //     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+       // }
+       // return response;
+    //}
     
     @RequestMapping(value = "/find/getWarehouse", method = RequestMethod.PUT)
     public FindFormWarehouseResponseDTO getWarehouse(@RequestBody FindFormWarehouseRequestDTO req) {

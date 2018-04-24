@@ -13,8 +13,16 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
  */
 public class OperationSkillRelationDTO {
     private GOperationToSkill gOperationToSkill;
-    private String operationDescription;
+    private String skillDesc;
 
+    public OperationSkillRelationDTO() {
+    }
+
+    public OperationSkillRelationDTO(GOperationToSkill gOperationToSkill, String skillDesc) {
+        this.gOperationToSkill = gOperationToSkill;
+        this.skillDesc = skillDesc;
+    }
+    
     public GOperationToSkill getgOperationToSkill() {
         return gOperationToSkill;
     }
@@ -23,12 +31,12 @@ public class OperationSkillRelationDTO {
         this.gOperationToSkill = gOperationToSkill;
     }
 
-    public String getOperationDescription() {
-        return operationDescription;
+    public String getSkillDesc() {
+        return skillDesc;
     }
 
-    public void setOperationDescription(String operationDescription) {
-        this.operationDescription = operationDescription;
+    public void setSkillDesc(String skillDesc) {
+        this.skillDesc = skillDesc;
     }
         
 }

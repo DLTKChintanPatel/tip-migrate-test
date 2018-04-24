@@ -1,0 +1,255 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingTemplateListResponseDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Repository(value = "WorkOrderOperationStepsDAO")
+@Transactional
+public class WorkOrderOperationStepsDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(WorkOrderOperationStepsDAO.class);
+    
+    public List<OpenWOWaitingOperationRoutingRecordResponseDTO> getOpenWOWithWaitingRoutingRecords(String operationCode, List<String> businessUnitList){
+        List<OpenWOWaitingOperationRoutingRecordResponseDTO>  response = new ArrayList<>();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("  SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER,\n" +
+                    "                  G_WORK_ORDERS.PART_NUMBER,\n" +
+                    "                  G_WORK_ORDERS.ROUTE_REV,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP,\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP,\n" +
+                    "                  CAST ('F' AS VARCHAR2 (1)) AS SELECTED,\n" +
+                    "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED\n" +
+                    "    FROM G_WORK_ORDERS\n" +
+                    "         LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n" +
+                    "             ON     (G_WORK_ORDERS.WORK_ORDER =\n" +
+                    "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER)\n" +
+                    "                AND (G_WORK_ORDERS.BUSINESS_UNIT =\n" +
+                    "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT)\n" +
+                    "   WHERE     (G_WORK_ORDERS.WORK_ORDER_STATUS IN ('WIP', 'REL'))\n" +
+                    "         AND G_WORK_ORDERS.R_STATUS = 'A'\n" +
+                    "         AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "         AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN\n" +
+                    "                 (  SELECT MAX (STEP_SN)\n" +
+                    "                      FROM G_WORK_ORDER_OPERATION_STEPS GWOS \n" +
+                    "                     WHERE     OPERATION_CODE = :operationCode \n" +
+                    "                           AND (BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "                           AND ROUTE_REV <=\n" +
+                    "                                   (SELECT ROUTE_REV\n" +
+                    "                                      FROM G_WORK_ORDERS\n" +
+                    "                                     WHERE     WORK_ORDER = GWOS.WORK_ORDER\n" +
+                    "                                           AND BUSINESS_UNIT = GWOS.BUSINESS_UNIT)\n" +
+                    "                  GROUP BY GROUP_ID)\n" +
+                    "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS = 'W'\n" +
+                    "         AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'\n" +
+                    "ORDER BY G_WORK_ORDERS.WORK_ORDER");
+                
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("operationCode", operationCode);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResult = query.list();
+        for(Object[] element: queryResult){
+            OpenWOWaitingOperationRoutingRecordResponseDTO record = new OpenWOWaitingOperationRoutingRecordResponseDTO(element);
+            response.add(record);
+        }
+        return response;
+    }
+    
+    public List<RouteCodeTemplateResponseDTO> getRoutingCodeTemplateRecordsList(String operationCode, List<String> businessUnitList){
+        List<RouteCodeTemplateResponseDTO>  response = new ArrayList<>();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("  SELECT DISTINCT CAST ('T' AS VARCHAR2 (1)) AS SELECTED,\n" +
+                    "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED,\n" +
+                    "                  G_ROUTE_CODE.ROUTE_CODE,\n" +
+                    "                  G_ROUTE_CODE.ROUTE_DESC,\n" +
+                    "                  G_ROUTE_CODE.ROUTE_REV,\n" +
+                    "                  G_ROUTE_CODE.ROUTE_NUMBER,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.OPERATION_CODE,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.OP_CONTROL_INSPECTION,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.OP_CONTROL_MANUFACTURING,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.OP_CONTROL_OSP,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.STEP_ORDER,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.STEP_ORDER_DESC,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.STEP_ORDER_SUB,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.REWORK_STEP,\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT\n" +
+                    "    FROM G_ROUTE_CODE\n" +
+                    "         LEFT JOIN G_ROUTE_OPERATION_STEPS\n" +
+                    "             ON     (G_ROUTE_CODE.ROUTE_CODE = \n" +
+                    "                         G_ROUTE_OPERATION_STEPS.ROUTE_CODE)\n" +
+                    "                AND (G_ROUTE_CODE.ROUTE_REV = G_ROUTE_OPERATION_STEPS.ROUTE_REV)\n" +
+                    "                AND (G_ROUTE_CODE.BUSINESS_UNIT =\n" +
+                    "                         G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT)\n" +
+                    "   WHERE G_ROUTE_OPERATION_STEPS.OPERATION_CODE = :operationCode \n" +
+                    "         AND (G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "         AND G_ROUTE_CODE.R_STATUS = 'A'\n" +
+                    "ORDER BY G_ROUTE_CODE.ROUTE_CODE");
+                
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("operationCode", operationCode);
+        query.setParameterList("businessUnitList", businessUnitList);
+        List<Object[]> queryResult = query.list();
+        for(Object[] element: queryResult){
+            RouteCodeTemplateResponseDTO record = new RouteCodeTemplateResponseDTO(element);
+            response.add(record);
+        }
+        return response;
+    }
+    
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteOperationSteps.class);
+        cr.add(Restrictions.eq("businessUnit", busniessUnit));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("routeRev", routeRev));
+        List<GRouteOperationSteps> record = cr.list(); 
+        return record;
+    }
+    
+    public void updateGRouteOperationStepsRecordsPerOperation(RouteCodeTemplateListUpdateDTO request){
+        for(RouteCodeTemplateResponseDTO routeCodeTemplate : request.getRouteCodeTemplateList()){
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append("  UPDATE G_ROUTE_OPERATION_STEPS\n" +
+                        "   SET LAUNCH_EXTERNAL_TYPE = :launchExternalType,\n" +
+                        "       OP_CONTROL_INSPECTION = :opControlInspection,\n" +
+                        "       OP_CONTROL_MANUFACTURING = :opControlManufacturing,\n" +
+                        "       OP_CONTROL_OSP = :opControlOsp ,\n" +
+                        "       OPCODE_REVISION = :operationCodeRevision,\n" +
+                        "       REWORK_STEP = :reworkStep \n" +
+                        " WHERE     (ROUTE_CODE = :routeCode)\n" +
+                        "       AND (ROUTE_NUMBER = :routeNumber)\n" +
+                        "       AND (ROUTE_REV = :routeRev)\n" +
+                        "       AND (OPERATION_CODE = :operationCode)\n" +
+                        "       AND (STEP_ORDER = :stepOrder)\n" +
+                        "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
+                        "       AND (BUSINESS_UNIT = :businessUnit)");
+
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
+            query.setParameter("businessUnit", routeCodeTemplate.getBusinessUnit());
+            query.setParameter("launchExternalType", request.getOperationRecord().getLaunchExternalType());
+            query.setParameter("opControlManufacturing", request.getOperationRecord().getOpControlManufacturing());
+            query.setParameter("opControlOsp", request.getOperationRecord().getOpControlOsp());
+            query.setParameter("opControlInspection", request.getOperationRecord().getOpControlInspection());
+            query.setParameter("operationCodeRevision", request.getOperationRecord().getRevision());
+            query.setParameter("reworkStep", request.getOperationRecord().getReworkStep());
+            query.setParameter("routeCode", routeCodeTemplate.getRouteCode());
+            query.setParameter("routeNumber", routeCodeTemplate.getRouteNumber());
+            query.setParameter("routeRev", routeCodeTemplate.getRouteRev());
+            query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
+            query.setParameter("stepOrder", routeCodeTemplate.getStepOrder());
+            query.setParameter("stepOrderSub", routeCodeTemplate.getStepOrderSub());
+            int queryResult = query.executeUpdate();
+        }
+    }
+    
+    
+    public GWorkOrderOperationSteps getWOOperationStepsRecord(String workOrder, long routeRev, String operationCode, long stepOrder, long stepOrderSub, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder SQL_QUERY = new StringBuilder(1024); 
+        SQL_QUERY.append("SELECT MAX (ROUTE_REV)\n" +
+                                "                  FROM G_WORK_ORDER_OPERATION_STEPS\n" +
+                                "                 WHERE     (WORK_ORDER = :workOrder)\n" +
+                                "                       AND (ROUTE_REV <= :routeRev)\n" +
+                                "                       AND (OPERATION_CODE = :operationCode)\n" +
+                                "                       AND (STEP_ORDER = :stepOrder)\n" +
+                                "                       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
+                                "                       AND (BUSINESS_UNIT = :businessUnit)\n" +
+                                "                       AND (R_STATUS = 'A')");
+        SQLQuery query = session.createSQLQuery(SQL_QUERY.toString());
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("businessUnit", businessUnit);
+        List maxRouteRev = query.list();
+        
+        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.lt("routeRev", routeRev+1));
+        cr.add(Restrictions.eq("routeRev", ((Number)maxRouteRev.get(0)).longValue()));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GWorkOrderOperationSteps record = (GWorkOrderOperationSteps) cr.uniqueResult(); 
+        return record;
+    }
+    
+    public Boolean saveOrUpdateWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        ZNextId zNextIdStepSN = null;
+        if(gWorkOrderOperationSteps.getStepSn() == 0 && isNew){
+            zNextIdStepSN = getNext("G_WORK_ORDER_OPERATION_STEPS", gWorkOrderOperationSteps.getBusinessUnit(), "STEP_SN");
+            gWorkOrderOperationSteps.setStepSn(zNextIdStepSN.getNextId());
+        }
+        
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isNew){
+                session.save(gWorkOrderOperationSteps);
+            }
+            else{
+                session.update(gWorkOrderOperationSteps);
+            }
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+}

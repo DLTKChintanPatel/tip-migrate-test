@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -90,6 +92,7 @@ import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Optional;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -206,6 +209,9 @@ public class ValidationService {
 
     @Autowired
     private GBinLocationCodesDAO gBinLocationCodesDAO;
+    
+    @Autowired
+    private RiPoLineItemDAO riPoLineItemDAO;
         
     private String constructFailMessage(ValidationType aValidationType, String aField, String aValue) {
         String result;
@@ -713,6 +719,39 @@ public class ValidationService {
        return resultPair;
     }
     
+    public ResultAndMessage validatePO(String poNumber, long poLine, long releaseNum, String businessUnit, ValidationType aValidationType){
+        ResultAndMessage resultPair = new ResultAndMessage();                        
+        if (commonValidate(poNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            RiPoLineItem aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnit, poNumber, poLine, "T", releaseNum);
+            resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
+            
+            if (resultPair.isSuccessful) {
+                if(userInfo.isSupplierLogin()){
+                    boolean hasAccessToPo = false;
+                    Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
+                    Set<String> supplierList = siteCodesBySupplierNum.keySet();
+                    if(!StringHelper.isNullorEmpty(aRecord.getSupplier()) && supplierList.contains(aRecord.getSupplier())){
+                        if(!userInfo.isActivateSupplierBySiteCode()){
+                            hasAccessToPo = true;
+                        }else{
+                            Set<String> siteCodes = siteCodesBySupplierNum.get(aRecord.getSupplier());
+                            if(!StringHelper.isNullorEmpty(aRecord.getSiteCode()) && siteCodes.contains(aRecord.getSiteCode())){
+                                hasAccessToPo = true;
+                            }
+                        }
+                    }
+                    resultPair.isSuccessful = hasAccessToPo;
+                }
+            }
+            
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "PO Number", poNumber);
+            }
+        }         
+       return resultPair;
+    }
     
     //mob 11/1/2016 #30249
     public String validateAsset(AssetRequestDTO asset, GtMaster tool) throws InstantiationException, IllegalAccessException, SQLException, Exception {
