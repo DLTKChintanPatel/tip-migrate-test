@@ -2414,6 +2414,10 @@ class DataService {
         return this.doPut('sf/getTransactionsHistory',params);
     }
 
+    clockOnValidation(params){
+        return this.doPut('sf/clockOnValidation',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
