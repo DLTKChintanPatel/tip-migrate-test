@@ -1095,6 +1095,7 @@ class ncDiscrepancyController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.ncRecord.ncLocation,
             isCreateApprovalGroup: false,
             loginId: this.userData.loginId
         }
@@ -1157,6 +1158,7 @@ class ncDiscrepancyController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.ncRecord.ncLocation,
             loginId: this.userData.loginId,
             ncWhoResp: this.ncRecord.ncWhoResp
         }

@@ -1641,6 +1641,10 @@ class DataService {
     validatePartNum(params){
         return this.doPut('validatePn',params);
     }
+    
+    getPartDetail(params){
+        return this.doPut('getPartDetail',params);
+    }
 
 	getDefectCodesBasedOnProcCodeForNc(params){
         return this.doPut('nc/getDefectCodesFromProcessCode', params);

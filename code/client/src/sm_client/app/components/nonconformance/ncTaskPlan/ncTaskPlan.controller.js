@@ -743,34 +743,28 @@ class NcTaskPlanController extends NonconformanceController {
     decideRowEditOrNot(nctaskPlans){
         if(this.ncPwadmin.allowTaskEditOutOfSeq == 'F' && nctaskPlans){
             this.sortTaskPlansBySequence(nctaskPlans);
-            let foundIncomplete = false;
-            let thisIsComplete = false;
-
+            let priorTasksCompleted = true;     //First task always will be editable
             for(let i=0; i<nctaskPlans.length; i++){
-
-                thisIsComplete = false;
-                if (nctaskPlans[i].taskPlanType.toLowerCase() == 'b' && nctaskPlans[i].taskComplete == 'T' && nctaskPlans[i].inspectComplete == 'T') {
-                    thisIsComplete = true;
-                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 't' && nctaskPlans[i].taskComplete == 'T') {
-                    thisIsComplete = true;
-                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 'i' &&  nctaskPlans[i].inspectComplete == 'T') {
-                    thisIsComplete = true;
-                }
-
+                //Pwadmin parameter will take precedence over preventPriorTaskEditSeq parameter of task code
                 if (nctaskPlans[i].preventPriorTaskEditSeq == 'B' || (nctaskPlans[i].preventPriorTaskEditSeq == 'D' && this.ncRecord.ncStatus == 'WD') || (nctaskPlans[i].preventPriorTaskEditSeq == 'W' && this.ncRecord.ncStatus == 'WCL')) {
-                    if (foundIncomplete) {
-                        nctaskPlans[i].isEditable = false;
-                    } else {
+                    if (priorTasksCompleted) {
                         nctaskPlans[i].isEditable = true;
+                    } else {
+                        nctaskPlans[i].isEditable = false;
                     }
                 } else {
                     nctaskPlans[i].isEditable = true;
                 }
 
-                if (!foundIncomplete && !thisIsComplete) {
-                    foundIncomplete = true;
+                priorTasksCompleted = false;    //Prepare for next iteration
+                if (nctaskPlans[i].taskPlanType.toLowerCase() == 'b' && nctaskPlans[i].taskComplete == 'T' && nctaskPlans[i].inspectComplete == 'T') {
+                    priorTasksCompleted = true;
+                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 't' && nctaskPlans[i].taskComplete == 'T') {
+                    priorTasksCompleted = true;
+                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 'i' &&  nctaskPlans[i].inspectComplete == 'T') {
+                    priorTasksCompleted = true;
                 }
-            }
+            }            
         }
         return nctaskPlans;
     }

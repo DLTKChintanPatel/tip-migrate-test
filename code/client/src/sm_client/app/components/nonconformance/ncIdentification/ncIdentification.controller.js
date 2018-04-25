@@ -36,7 +36,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
         this.scope = $scope;
-
+        this.partInfo = {};
 
         //this.loadData(this);
 
@@ -207,12 +207,19 @@ class NcIdentificationController extends NonconformanceController {
     saveData() {
         if(this.validateRequiredFields()){
             if(this.validateQtyInfo()){
-                 if(this.isNcCreating){
-                    this.popUpTracebilityModal()
-                 }
-                 else{
+                let params = {
+                    partNumber: this.ncRecord.ncPn,
+                    businessUnit: this.userData.businessUnit
+                }
+                this.ncIdentificationService.getPartDetail(params).then(data => {
+                    this.partInfo = data;
+                });
+                if(this.isNcCreating){
+                this.popUpTracebilityModal()
+                }
+                else{
                     this.saveNcDataToDb();
-                 }
+                }
             }
         }else{
             this.drawRedBorders();
@@ -782,9 +789,29 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element('#warningMessForLot').modal('show');
                 return false;
             }
-            else{
-                return true;
+            if(this.partInfo.isValid){
+                for(let i =0; i<this.traceByLotGridData.length;i++){
+                    if(this.partInfo.traceByLotCode == 'T' && !this.traceByLotGridData[i].lotCode){
+                        this.warningMessForLot = this.vari[0].LOT_CODE_BLANK_WARN;
+                        angular.element('#traceByLot').modal('hide');
+                        angular.element('#warningMessForLot').modal('show');
+                        return false;
+                    }
+                    if(this.partInfo.traceByHeatCode == 'T' && !this.traceByLotGridData[i].heatCode){
+                        this.warningMessForLot = this.vari[0].HEAT_CODE_BLANK_WARN;
+                        angular.element('#traceByLot').modal('hide');
+                        angular.element('#warningMessForLot').modal('show');
+                        return false;
+                    }
+                    if(this.partInfo.traceByDateCode == 'T' && !this.traceByLotGridData[i].dateCode){
+                        this.warningMessForLot = this.vari[0].LOT_CODE_BLANK_WARN;
+                        angular.element('#traceByLot').modal('hide');
+                        angular.element('#warningMessForLot').modal('show');
+                        return false;
+                    }
+                }
             }
+            return true
         }
         else{
             this.warningMessForLot = this.vari[0].REQUIRE_LOT_TRACEABILITY;
