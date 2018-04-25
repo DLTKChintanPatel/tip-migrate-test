@@ -1232,6 +1232,12 @@ public class NonconformanceService {
             fails.put("ncFactoryCode", aType.getFactryCdValidate());
         }
 
+        validation = ValidationType.fromString(aType.getOperValidate());
+        resultPair = validationService.validateOperation(aNonconformance.getOperationCode(), businessUnit, validation, EnumTypes.MODULE_NAME.NC, aType.getUseFactoryToOperation(), aNonconformance.getNcFactoryCode());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("operationCode", aType.getOperValidate());
+        }
+        
         //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
         validation = ValidationType.fromString(aType.getLocationValidate());
         resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.NC, aType.getUseContractToLocation(), aNonconformance.getNcContract());

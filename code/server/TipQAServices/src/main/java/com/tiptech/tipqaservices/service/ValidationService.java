@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -411,15 +412,35 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validateOperation(String value, String aBusinessUnit, ValidationType aValidationType) {
+    // EnumTypes.MODULE_NAME moduleName, String useFactoryToOperation, String factory) {
+    public ResultAndMessage validateOperation(String value, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName, String useFactoryToOperation, String factory) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
-            GOperation aRecord = operationDAO.getOperation(value, businessUnits);
-            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getOperationCode()) && "A".equals(aRecord.getRStatus()));
+            OperationCodeQueryRequestDTO request = new OperationCodeQueryRequestDTO();
+            request.setOperationCode(value);
+            request.setBusinessUnit(aBusinessUnit);
+            switch (moduleName) {
+                case NC:
+                    request.setAppliesToNc("T");
+                    break;
+                case IP:
+                    request.setAppliesToIp("T");
+                    break;
+//                case SN:
+//                    request.setAppliesRouting("T");
+//                    break;                    
+            }
+            request.setUseFactoryToOperation(useFactoryToOperation);
+            request.setFactory(factory);
+            List<GOperation> operations = operationDAO.getOperationCodes(request, businessUnits);
+  
+            resultPair.isSuccessful = (!operations.isEmpty());
+//            GOperation aRecord = operationDAO.getOperation(value, businessUnits);
+//            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getOperationCode()) && "A".equals(aRecord.getRStatus()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "operation code", value);
             }
