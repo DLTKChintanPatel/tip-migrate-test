@@ -21,10 +21,14 @@ import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm.controller';
+import ProgramFindForm from '../../common/programFindForm/programFindForm';
+import OperationFindForm from '../../common/operationFindForm/operationFindForm';
 
 let ncIdentification = angular.module('ncIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform', 'infodrilldownform', 'locationfindform'])
+    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
+    'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform'
+])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 

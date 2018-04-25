@@ -13,6 +13,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -1148,13 +1150,14 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "operationCode",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "OPERATION_CODE",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "operationCode",
+                ngClickEventName: "openOperationFindForm",
                 ngChangeEventName: "dataModified"
             },
             {
@@ -1592,14 +1595,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncProgramcode",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncProgramcode",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openProgramFindForm",
             },
             {
                 id: "ncLocation",
@@ -2269,8 +2273,6 @@ class NcIdentificationController extends NonconformanceController {
         return doLogout;
     }
 
-    // Part Number tab
-
     insertPartNumber(){
         angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
@@ -2280,6 +2282,7 @@ class NcIdentificationController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow){
         angular.element('#partNumberQuery').modal('hide');
         this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.dataModified();
     }
 
     insertPoNumber(){
@@ -2291,6 +2294,7 @@ class NcIdentificationController extends NonconformanceController {
     poNumberFindFormGridClickOK(selectedRow){
         angular.element('#poNumberQuery').modal('hide');
         this.ncRecord.ncPo = selectedRow[0].poNumber;
+        this.dataModified();
     }
 
     openNcCustomerFindForm(){
@@ -2301,6 +2305,7 @@ class NcIdentificationController extends NonconformanceController {
     customerFindFormGridClickOK(selectedRow){
         angular.element('#customerQuery').modal('hide');
         this.ncRecord.customerNumber = selectedRow[0].customer;
+        this.dataModified();
     }
 
     openNcReceiverFindForm(){
@@ -2311,6 +2316,7 @@ class NcIdentificationController extends NonconformanceController {
     receiverFindFormGridClickOK(selectedRow){
         angular.element('#receiverQuery').modal('hide');
         this.ncRecord.ncRecNum = selectedRow.receiverNum;
+        this.dataModified();
     }
     //loginId find form
     //3 separate buttons open the same find form.
@@ -2359,19 +2365,60 @@ class NcIdentificationController extends NonconformanceController {
         openWorkOrderFindForm(this, true);
     }
 
-    workOrderFindFormGridClickOK(rowData){
+    workOrderFindFormGridClickOK(selectedRow){
         angular.element('#workOrderQuery').modal('hide');
-        this.ncRecord.workOrder = rowData[0].workOrder;
+        this.ncRecord.workOrder = selectedRow[0].workOrder;
+        this.dataModified();
     }
 
     openLocationFindForm(){
+        let findFormParams = {};
+        findFormParams.moduleType = "NC";
+        findFormParams.useContractToLocation = this.ncType.useContractToLocation;
+        findFormParams.contract = this.ncRecord.ncContract;
+
+
         angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, "NC");
+        openLocationFindForm(this, findFormParams);
     }
 
-    locationFindFormGridClickOK(RowData){
+    locationFindFormGridClickOK(selectedRow){
         angular.element('#locationQuery').modal('hide');
-        this.ncRecord.ncLocation = RowData[0].locateCode;
+        this.ncRecord.ncLocation = selectedRow[0].locateCode;
+        this.dataModified();
+    }
+    openProgramFindForm(){
+        let findFormParams = {};
+        findFormParams.moduleType = "NC";
+        findFormParams.useContractToProgram = this.ncType.useContractToProgram;
+        findFormParams.contract = this.ncRecord.ncContract;
+        findFormParams.useProjectToProgram = this.ncType.useProjectToProgram;
+        findFormParams.project = this.ncRecord.ncProject;
+
+        angular.element('#programQuery').modal('show');
+        openProgramFindForm(this, findFormParams);
+    }
+
+    programFindFormGridClickOK(selectedRow){
+        angular.element('#programQuery').modal('hide');
+        this.ncRecord.ncProgramcode = selectedRow[0].programCode;
+        this.dataModified();
+    }
+
+    openOperationFindForm(){
+        let findFormParams = {};
+        findFormParams.appliesTo = ["APPLIES_TO_NC"];
+        findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
+        findFormParams.factory = this.ncRecord.ncFactoryCode;
+
+        angular.element('#OperationFind').modal('show');
+        openOperationFindForm(this, findFormParams);
+    }
+
+    selectOperationFind(selectedRow){
+        angular.element('#OperationFind').modal('hide');
+        this.ncRecord.operationCode = selectedRow.operationCode;
+        this.dataModified();
     }
 }
 
