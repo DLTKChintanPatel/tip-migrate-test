@@ -10,6 +10,11 @@ class OperationCodeSkillLevelRelationService
     getOperationSkillRelationList(params){
         return this.dataService.getOperationSkillRelationList(params).then(result => result.data);
     }
+
+    saveOrUpdateOperationCodeData(params){
+        return this.dataService.saveOrUpdateOperationCodeData(params).then(result => result.data);
+    }
+
     
     getSkillRelationGridColumns(lang) {
         let columns = [
@@ -22,7 +27,7 @@ class OperationCodeSkillLevelRelationService
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'operationDescription',
+                dataField: 'skillDesc',
                 caption: lang.DESCRIPTION
             }, 
             {

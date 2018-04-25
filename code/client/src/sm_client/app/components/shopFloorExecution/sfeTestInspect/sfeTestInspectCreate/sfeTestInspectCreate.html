@@ -378,7 +378,18 @@
                     </div>
                     <div class="">
                         <div class="col-sm-12">
-                            <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div>
+                            <tipgrid
+                                gridcontainer="vm.multiDefectGridContainer"
+                                gridconfig="vm.multiDefectGridConfig"
+                                results="vm.dataObject.component"
+                                gridcanedit="vm.multiDefectGridCanEdit"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.multiDefectGridContainer]"
+                                lang="vm.vari[0]"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                            <!-- <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div> -->
                         </div>
                     </div>
                 </div>

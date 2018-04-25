@@ -160,7 +160,6 @@ class LoginIdFindFormController{
 }
 
 export function openLoginIdFindForm(pageScope){
-    
     openTab(event, 'findLoginIdQuery')
     parentScope = pageScope;
     
