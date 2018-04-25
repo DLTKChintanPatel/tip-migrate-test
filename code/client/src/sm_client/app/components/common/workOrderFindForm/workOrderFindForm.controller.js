@@ -7,7 +7,6 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var woff;
 
-
 class WorkOrderFindFormController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         super('WorkOrderFindFormController', dataService, $state, $q, $scope);
@@ -35,7 +34,7 @@ class WorkOrderFindFormController extends ComponentController {
             this.isOKDisabled = true;
             this.woMRU = this.dataService.getMRUList("workOrderMRU");
             this.pnMRU = this.dataService.getMRUList("partNumberMRU");
-        
+
 
             let item = {
                 "id": "P",
@@ -60,7 +59,7 @@ class WorkOrderFindFormController extends ComponentController {
 
             this.setupDone = true;
         }
-        
+
     }
 
     isNullOrEmpty(field) {

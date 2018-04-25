@@ -15,6 +15,12 @@ import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownF
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -52,7 +58,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setIsStatusViewOnly(false);
         this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
         this.physicalAccountLoginIdCaller="";
-        
+
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
             this.removeOrAddListeners(false);
@@ -81,7 +87,7 @@ class NcIdentificationController extends NonconformanceController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
-        
+
     }
 
      activate() {
@@ -1128,25 +1134,27 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncSupPn",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "SUPPLIER_PART_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupPn",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openSupPartFindForm",
             },
             {
                 id: "mfgPartNumber",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "MFG_PART_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "mfgPartNumber",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openMfgPartFindForm",
             },
             {
                 id: "operationCode",
@@ -1184,14 +1192,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "workCenter",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "WORK_CENTER",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "workCenter",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openWorkCenterFindForm",
             },
             {
                 id: "ncInspector",
@@ -1395,23 +1404,27 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "productGroup",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PRODUCT_GROUP",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: true, // never editable
                 dataSourceName: "ncRecord",
                 bindValue: "productGroup",
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openProductGroupFindForm",
             },
             {
                 id: "productSubgroup",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PRODUCT_SUB_GROUP",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: true,  // never editable
                 dataSourceName: "ncRecord",
                 bindValue: "productSubgroup",
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openProductSubGroupFindForm",
             },
             {
                 id: "ncEndItemSn",
@@ -1513,7 +1526,7 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "manufacturer",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
             },
             {
                 id: "ncContract",
@@ -1619,14 +1632,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncFactoryCode",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncFactoryCode",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openFactoryFindForm",
             },
             {
                 id: "ncToolNum",
@@ -1977,7 +1991,7 @@ class NcIdentificationController extends NonconformanceController {
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedIn = null;
         this.currentPhysAccountability.displayedDateCheckedIn = null;
-        this.currentPhysAccountability.checkedInBy = null;        
+        this.currentPhysAccountability.checkedInBy = null;
     }
     setCheckedInStatus(){
         this.currentPhysAccountability.checkStatus = "I";
@@ -1998,7 +2012,7 @@ class NcIdentificationController extends NonconformanceController {
         this.currentPhysAccountability.checkedOutBy = null;
         this.currentPhysAccountability.dateCheckedIn = null;
         this.currentPhysAccountability.displayedDateCheckedIn = null;
-        this.currentPhysAccountability.checkedInBy = null;   
+        this.currentPhysAccountability.checkedInBy = null;
     }
     setUnRelease(){
         this.currentPhysAccountability.dateReleased = null;
@@ -2007,9 +2021,9 @@ class NcIdentificationController extends NonconformanceController {
         this.physUnReleaseButton = false;
         this.setCheckedOutStatus();
     }
-    
+
     closePhysicalAccountability(){
-        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.currentPhysAccountability.dateCheckedOut : null;        
+        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.currentPhysAccountability.dateCheckedOut : null;
         this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
         this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.currentPhysAccountability.dateCheckedIn : null;
         this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
@@ -2023,7 +2037,7 @@ class NcIdentificationController extends NonconformanceController {
         this.currentPhysAccountability = {};
         angular.element('#physicalAccountabilityModal').modal('hide');
     }
-    
+
     getTraceByLotGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
             gridConfig['columns'] = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0],this.isTraceBySerial);
@@ -2336,7 +2350,7 @@ class NcIdentificationController extends NonconformanceController {
 
     showLoginInfoDrilldown(){
         $log.info('infoDrillDown');
-        angular.element('#infoDrilldownModal').modal('show');        
+        angular.element('#infoDrilldownModal').modal('show');
         showLoginDrilldown(this);
     }
 
@@ -2349,25 +2363,25 @@ class NcIdentificationController extends NonconformanceController {
         }
         showInfoDrilldown(this, caption, params);
     }
-        
-    //location find form
-    openLocationForm(){//(pageScope, type) pageScope = this, type = module type.
-                       // AM,CA,CH,DM,GT,IP,NC,RI,SN,TM are the types. which one are we using?
+
+    openLocationForm(){
         angular.element('#locationQuery').modal('show');
         openLocationFindForm(this, enums.MODULE_NAME_NC);
     }
+
     locationFindFormGridClickOK(selectedRow){
         this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
         angular.element('#locationQuery').modal('hide');
     }
+
     openWorkOrderFindForm(){
-        angular.element('#workOrderQuery').modal('show');
+        angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this, true);
     }
 
-    workOrderFindFormGridClickOK(selectedRow){
-        angular.element('#workOrderQuery').modal('hide');
-        this.ncRecord.workOrder = selectedRow[0].workOrder;
+    selectWorkOrderFind(selectedRow){
+        angular.element('#WorkOrderFind').modal('hide');
+        this.ncRecord.workOrder = selectedRow.workOrder;
         this.dataModified();
     }
 
@@ -2376,7 +2390,6 @@ class NcIdentificationController extends NonconformanceController {
         findFormParams.moduleType = "NC";
         findFormParams.useContractToLocation = this.ncType.useContractToLocation;
         findFormParams.contract = this.ncRecord.ncContract;
-
 
         angular.element('#locationQuery').modal('show');
         openLocationFindForm(this, findFormParams);
@@ -2387,6 +2400,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncLocation = selectedRow[0].locateCode;
         this.dataModified();
     }
+
     openProgramFindForm(){
         let findFormParams = {};
         findFormParams.moduleType = "NC";
@@ -2420,6 +2434,73 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.operationCode = selectedRow.operationCode;
         this.dataModified();
     }
-}
 
+    openSupPartFindForm(){
+        this.focusId = 'ncSupPn';
+        angular.element('#alternatePartQuery').modal('show');
+        openAlternatePartFindForm(this, this.ncRecord.ncPn);
+    }
+
+    openMfgPartFindForm(){
+        this.focusId = 'mfgPartNumber';
+        angular.element('#alternatePartQuery').modal('show');
+        openAlternatePartFindForm(this, this.ncRecord.ncPn);
+    }
+
+    alternatePartFindFormGridClickOK(selectedRow) {
+        angular.element('#alternatePartQuery').modal('hide');
+        if (this.focusId == 'ncSupPn') {
+            this.ncRecord.ncSupPn = selectedRow.supplierPartNumber;
+            this.dataModified();
+        } else if (this.focusId == 'mfgPartNumber') {
+            this.ncRecord.mfgPartNumber = selectedRow.mfgPartNumber;
+            this.dataModified();
+        }
+    }
+
+    openFactoryFindForm(){
+        angular.element('#factoryQuery').modal('show');
+        openFactoryFindForm(this, "NC");
+    }
+
+    factoryFindFormGridClickOK(selectedRow){
+        angular.element('#factoryQuery').modal('hide');
+        this.ncRecord.ncFactoryCode = selectedRow[0].factoryCode;
+        this.dataModified();
+    }
+
+    openProductGroupFindForm(){
+        angular.element('#productGroupQuery').modal('show');
+        openProductGroupFindForm(this);
+    }
+
+    productGroupFindFormGridClickOK(selectedRow){
+        angular.element('#productGroupQuery').modal('hide');
+        this.ncRecord.productGroup = selectedRow[0].productGroup;
+        this.dataModified();
+    }
+
+    openProductSubGroupFindForm(){
+        angular.element('#productSubGroupQuery').modal('show');
+        openProductSubGroupFindForm(this);
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRow){
+        angular.element('#productSubGroupQuery').modal('hide');
+        this.ncRecord.productSubgroup = selectedRow[0].productSubgroup;
+        this.dataModified();
+    }
+
+    openWorkCenterFindForm(){
+        angular.element('#workCenterQuery').modal('show');
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(selectedRow){
+        angular.element('#workCenterQuery').modal('hide');
+        this.ncRecord.workCenter = selectedRow.workCenter;
+        this.dataModified();
+    }
+
+}
 export default NcIdentificationController;

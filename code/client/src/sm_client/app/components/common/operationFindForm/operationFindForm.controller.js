@@ -79,7 +79,7 @@ class OperationFindFormController extends ComponentController {
 
         this.dataService.findOperationList(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
+                parentScope.warningMessage = data.data.message;
                 angular.element('#OperationQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
@@ -219,4 +219,3 @@ export function openOperationFindForm(pageScope, params) {
 }
 
 export default OperationFindFormController;
-

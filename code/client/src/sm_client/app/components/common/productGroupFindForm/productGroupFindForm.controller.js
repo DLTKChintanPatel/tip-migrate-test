@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
 var parentScope = {};
 
 class ProductGroupFindFormController{
@@ -14,7 +15,7 @@ class ProductGroupFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.productGroupListGridConfig = this.getProductGroupListGridConfig();
         this.productGroupListGridData = [];
@@ -64,20 +65,20 @@ class ProductGroupFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.productGroupListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.productGroupRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.productGroupRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getProductGroupListGridColumns(lang){
@@ -86,18 +87,18 @@ class ProductGroupFindFormController{
                 alignment: 'center',
                 dataField: 'productGroup',
                 caption: 'Product Group'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'productGroupDesc',
                 caption: 'Description'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: 'Business Unit'
             }
-            
+
         ];
         return columns;
     }
@@ -106,7 +107,7 @@ class ProductGroupFindFormController{
         let dataGrid = getGridInstance(this.productGroupListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.productGroupFindFormGridClickOK(selectedRows)
-        
+
     }
 
     productGroupGridClickCancel(){
@@ -121,7 +122,7 @@ class ProductGroupFindFormController{
 }
 
 export function openProductGroupFindForm(pageScope){
-    
+
     openTab(event, 'findProductGroupQuery')
     parentScope = pageScope;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
