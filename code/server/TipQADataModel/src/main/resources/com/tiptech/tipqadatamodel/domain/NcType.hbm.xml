@@ -1942,5 +1942,29 @@
     <property name="dfltDispMngDispCode" type="string">
       <column length="3" name="DFLT_DISP_MNG_DISP_CODE"/>
     </property>
+    <property name="validateRouting" type="string">
+      <column length="1" name="VALIDATE_ROUTING" not-null="true"/>
+    </property>
+    <property name="requireStepOrder" type="string">
+      <column length="1" name="REQUIRE_STEP_ORDER" not-null="true"/>
+    </property>
+    <property name="requireStepOrderSub" type="string">
+      <column length="1" name="REQUIRE_STEP_ORDER_SUB" not-null="true"/>
+    </property>
+    <property name="filterOpcodeFindForm" type="string">
+      <column length="1" name="FILTER_OPCODE_FIND_FORM" not-null="true"/>
+    </property>
+    <property name="splitNcWithTaskPlan" type="string">
+      <column length="1" name="SPLIT_NC_WITH_TASK_PLAN" not-null="true"/>
+    </property>
+    <property name="binLocationValidate" type="string">
+      <column length="1" name="BIN_LOCATION_VALIDATE" not-null="true"/>
+    </property>
+    <property name="suppressMrpDispUpdates" type="string">
+      <column length="1" name="SUPPRESS_MRP_DISP_UPDATES" not-null="true"/>
+    </property>
+    <property name="validateOnSubassyAppliesTo" type="string">
+      <column length="1" name="VALIDATE_ON_SUBASSY_APPLIES_TO" not-null="true"/>
+    </property>    
   </class>
 </hibernate-mapping>

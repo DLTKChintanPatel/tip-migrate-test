@@ -280,7 +280,9 @@ TOOL_NUMBER = Tool Number
 IP_INSPECTION_LISTING = IP Inspection Listing
 CREATE_IP_INSPECTION = Create IP Inspection
 PART_NUMBER = Part Number
-
+IP_INSPECT_REQUIRE =  request expects a value for the Workorder and Operation.
+DATE_INSP_COMPLETE = Date Inspection Completed
+IP_TYPE = IP Type
 
 #ipnccriteriaselect.html
 SELECT_TRANSACTIONS_TO_ASSIGN_TO_NC = Select Transactions to Assign to NC
@@ -300,10 +302,18 @@ OPERATION_CODE = Operation Code
 INSPECTION_STYLE = Inspection Style
 INSPECTION_TYPE = Inspection Type
 PART_CRITICALITY_CODE = Part Criticality Code
+PART_CRITICALITY_DESC = Part Criticality Description
 DATE_INSPECTION_STARTED = Date Inspection Started
 STARTED_BY = Started By
 WAREHOUSE = Warehouse
 REINSPECTION = Reinspection
+COUNTRY_ORIGIN = Country of Origin
+IPSN = IPSN
+KEY_DATA_MOD = Key Data Modified
+CHECKED_OUT = Checked Out
+CHECKED_OUT_BY = Checked Out By
+COPIED_OFFLINE = Copied Offline
+SFE_IP_INSPECTION = IP Inspection
 
 #iptracebilty.html
 IP_INSPECTION_SERIAL_NUMBERS = IP Inspection - Serial Numbers
@@ -355,6 +365,7 @@ FOUND = Found
 HOLD = Hold
 SUB_STEP_ORDER = Sub Step Order
 REWORK_OR_REPAIR = Rework/Repair
+REWORK_OR_REPAIR_BEFORE = Rework/Repair Before
 REASSIGN = Reassign
 PROCESS = Process
 AUDIT_TRAIL = Audit Trail
@@ -374,13 +385,30 @@ CUSTOMER_NC_NUM = Customer NC Number
 CHECK_IN = Check In
 CHECK_OUT = Check Out
 RELEASE = Release
-
+DATE_CHECKED_IN = Date Checked In
+DATE_CHECKED_OUT = Date Checked Out
+DATE_RELEASED = Date Released
+CHECKED_IN_BY = Checked In by
+CHECKED_OUT_BY = Checked Out by
+RELEASED_BY = Released by
+PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
+PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
+UNRELEASE = Unrelease
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
 RELEASE_NUM_REQUIRES_PO = Release Number requires a PO Number to be entered
 TRACEABILITY = Traceability
 PHYSICAL_ACCOUNTABILITY = Physical Accountability
+FAIL_CHAIN = Failure Chain
+FAIL_CHAIN_LEVEL = Failure Chain Level
+ORIGINATING_WORK_ORDER = Originating Work Order
+UNIT_OF_MEASURE = Unit Of Measure
+ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
+ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
+YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
+PROCEDURE_CODE = Procedure Code
+DM_DOC_REV = DM Document Rev
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -899,6 +927,7 @@ PART_DESCRIPTION = Part Description
 PO_LINE_NUMBER = PO Line Number
 MFG_PART_NUMBER = Mfg Part Number
 SUPPLIER_PART_NUMBER = Supplier Part Number
+MFG_PROCESS_REF = Manufacturing Process Ref
 LOT = Lot
 INSPECTED = Inspected
 NONCONFORMING = Nonconforming
@@ -1134,6 +1163,7 @@ INVALID_ASSIGNEE = Entered Login Id/Approval Group is Invalid
 NC_APPROVALS =  Approvals
 INVESTIGATION = Investigation
 INVESTIGATION_REQUIRED = Investigation Description required and found empty for letter
+ITEM_DETAILS = Item Details
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -1485,6 +1515,7 @@ PROCESS_INTERNAL_SPECIFICATION = Internal Specification
 PROCESS_INTERNAL_SPECIFICATION_REV = Revision
 SELECT_PROCESS_CODES = Please select process codes
 PROCESS_CODE_NOT_FOUND = Process code does not found in database.
+PROCESS_CODES = Process Codes
 
 #smAssociatedDocuments.html
 FILE_UPLOAD = File Upload
@@ -2117,7 +2148,7 @@ COPY_OPERATION = Copy Operation
 DATA_CAPTURE = Data Capture
 SKILL_LEVEL_RELATION = Skill Level Relation
 DEFECT_CODE_RELATION = Defect Code Relation
-BLANK = 
+BLANK =
 IN_PROCESS_INSPECTION = I - In-Process Inspection
 SIMPLE_TEST_INSPECTION =  S - Simple Test/Inspection
 NORMAL_MANUFACTURING = N - Normal Manufacturing
@@ -2156,8 +2187,35 @@ OPERATION_TYPE = Operation Type
 ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER = Allow Process with Open NC's Serial Number
 LIMIT_ACCESS_TO_CONFIGURATION_RECORDS = Limit Access to COnfiguration Records
 AUDIT_TRAIL = Audit Trail
+PART_MODIFICATION_POP_UP = Part Modification Pop Up]
+TRAINING_TYPE_CODE = Training Type Code
+TRAINING_TYPE = Training Type
+SKILL_CLASSIFICATION = Skill Classification
+SAVE_DATA_WARNING = Please save or cancel your changes before continuing.
+YOU_ARE_CHANGING_PARAMS_FOR_THIS_OPERATION_CODE = You are changing paramters values for this Operation Code
+YOU_ARE_CHANGING_PARAMS_WARNINIG = You have changed paramter(s) for this Operation Code. There are routing Templates and/or Open Work Orders that use this Operation Code on a Routing Step.
+PRESS_APPLY_UPDATES_WILL_UPDATE = Pressing Apply Updates Selected Routing Step Records to match Your paramters changes
+SELECT_ALL = Select All
+UNSELECT_ALL = Unselect All
+APPLY_UPDATES = Apply Updates
+ROUTE_CODE_TEMPLATE_RECORDS = Route Code Template Records
+OPEN_WO_WITH_WAITING_OPERATION_ROUTING_RECORDS = Open Work Orders with Waiting Operation Routing Records
+UPDATE_OPERATION_CODE = Update Operation Code
+NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE = No changes have been applied, do you wish to leave?
+YOU_HAVE_UPDATED_ROUTE_CODE_TEMPLATE_RECORDS = You have updated %1% Route Code Template Records with the Operation Code Changes.
+OPERATION_CODE_OPERATION_CONTROL_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD = An Operation Code with Operation Control not set to Inspection must have an Operation Method of 'N'.
+DUPLICATE_OPERATION_CODE = A duplicate Operation Code already exists. Please review and re-enter
+ENTER_OPERATION_CODE = Please enter Operation Code before continuing.
 PART_MODIFICATION_POP_UP = Part Modification Pop Up
 NO_ROUTING_EXISTS_FOR_WORK_ORDER = No Routing exists for this Work Order.
+NO_DATA_SELECTED_TO_UPDATE = There is no selected rows to perform updates.
+COPY_OPERATION_CODE = Copy Operation Code
+COPY_FROM = Copy From
+OLD_OPERATION = Old Operation
+OLD_DESCRIPTION = Old Description
+COPY_TO = Copy To
+NEW_OPERATION = New Operation
+NEW_DESCRIPTION = New Description
 
 #InfoDrilldown
 LOGIN_NAME = Name

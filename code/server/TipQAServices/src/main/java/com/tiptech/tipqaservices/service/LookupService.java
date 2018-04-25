@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
@@ -87,9 +89,9 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormDefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
@@ -108,7 +110,8 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
+
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -181,13 +184,16 @@ public class LookupService {
     private NonconformanceDAO nonconformanceDAO;
     
     @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
+        
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
     private RiRecordDAO riRecordDAO;
     
     @Autowired
     private GCauseCodesDAO causeCodeDAO;
-    
-    @Autowired
-    private DefectCodesDAO defectCodesDAO;
     
     @Autowired
     private DefectLocationDAO defectLocationDAO;
@@ -197,9 +203,6 @@ public class LookupService {
     
     @Autowired
     private ModelNumberDAO modelNumberDAO;
-    
-    @Autowired
-    private GInspSkillLevelDAO gInspSkillLevelDAO;
     
     @Autowired
     private WarehouseDAO warehouseDAO;
@@ -537,6 +540,23 @@ public class LookupService {
         return response;
     }
     
+    public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(FindFormInspectionSkillLevelRequestDTO req){
+        InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), businessUnits);
+        response.setgInspSkillLevel(skillLevelList);
+        return response;
+    }
+    
+    public DefectCodeListResponseDTO getDefectCodesList(DefectCodeFindFormRequestDTO req){
+        DefectCodeListResponseDTO response = new DefectCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodesList(req, businessUnits);
+        response.setgDefectCodes(defectCodes);
+        return response;
+    }
+    
+    
     public FindFormAltItemResponseDTO getAltItemList(FindFormAltItemRequestDTO req){
         FindFormAltItemResponseDTO response = new FindFormAltItemResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -553,13 +573,13 @@ public class LookupService {
         return response;
     }
     
-    public FindFormDefectCodeResponseDTO getDefectCodeList(FindFormDefectCodeRequestDTO req){
-        FindFormDefectCodeResponseDTO response = new FindFormDefectCodeResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(businessUnits, req);
-        response.setDefectCodeList(defectCodeList);
-        return response;
-    }
+ //   public FindFormDefectCodeResponseDTO getDefectCodeList(FindFormDefectCodeRequestDTO req){
+ //       FindFormDefectCodeResponseDTO response = new FindFormDefectCodeResponseDTO();
+  //      List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+  //      List<GDefectCodes> defectCodeList = defectCodesDAO.getDefectCodeList(businessUnits, req);
+  //      response.setDefectCodeList(defectCodeList);
+  //      return response;
+  //  }
     
     public FindFormDefectLocationResponseDTO getDefectLocationList(FindFormDefectLocationRequestDTO req){
         FindFormDefectLocationResponseDTO response = new FindFormDefectLocationResponseDTO();
@@ -585,13 +605,13 @@ public class LookupService {
         return response;
     }
     
-    public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
-        FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getSkillLevelList(businessUnits, req.getModuleType(), req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass());
-        response.setSkillLevelList(skillLevelList);
-        return response;
-    }
+    //public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
+    //    FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
+    //    List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+    //    List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getSkillLevelList(businessUnits, req.getModuleType(), req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass());
+    //    response.setSkillLevelList(skillLevelList);
+    //    return response;
+    //}
     
     public FindFormWarehouseResponseDTO getWarehouseList(FindFormWarehouseRequestDTO req){
         FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();

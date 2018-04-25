@@ -1,12 +1,14 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
@@ -19,6 +21,8 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -35,7 +39,9 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -232,6 +238,9 @@ public class NonconformanceService {
     private InspectionDAO inspectionDAO;
 
     @Autowired
+    private ReceivingDAO receivingDAO;
+
+    @Autowired
     private SrSetupDAO srSetupDAO;
 
     @Autowired
@@ -248,6 +257,12 @@ public class NonconformanceService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private FracasIdentifierDAO fracasIdentifierDAO;
+    
+    @Autowired 
+    private PartCriticalityDAO partCriticalityDAO;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -306,7 +321,16 @@ public class NonconformanceService {
         setupNcType(ncResponse);
         setupNcPwadmin(ncResponse);
 
-        ncResponse.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+        GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
+        if (nonNull(part)) {
+            ncResponse.setNcPnDesc(part.getPartDesc());
+            ncResponse.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+            ncResponse.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            ncResponse.setNcPnDesc("");
+            ncResponse.setUnitOfMeasure("");
+            ncResponse.setMslLevel("");
+        }
 
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(ncResponse.getNcsn(), "NC", ncResponse.getLoginId(), ncResponse.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
@@ -317,16 +341,17 @@ public class NonconformanceService {
         return ncResponse;
     }
 
-    public String getPartDescription(String partNumber, String businessUnit) {
+    public GItemMaster getItemMaster(String partNumber, String businessUnit) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         GItemMaster part = itemDAO.getItemMaster(partNumber, businessUnits);
-        String description = "";
-
-        if (nonNull(part)) {
-            description = part.getPartDesc();
-        }
-
-        return description;
+        return part;
+//        String description = "";
+//
+//        if (nonNull(part)) {
+//            description = part.getPartDesc();
+//        }
+//
+//        return description;
     }
 
     private List<TraceableElementDTO> getTraceableElements(long ncsn, String businessUnit) {
@@ -562,10 +587,10 @@ public class NonconformanceService {
                     nonconformance.setNcPnCost(gWorkOrders.getPartStdCost());
                 }
             }
-            
+
             List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
 
-            GContract contract = contractDAO.getContract(nonconformance.getNcProject(), businessUnits);
+            GContract contract = contractDAO.getContractByProject(nonconformance.getNcProject(), businessUnits);
             if (nonNull(contract)) {
                 if (isNullorEmpty(nonconformance.getNcPriority()) && nonNull(contract.getPriorityRating())) {
                     nonconformance.setNcPriority(contract.getPriorityRating());
@@ -636,7 +661,7 @@ public class NonconformanceService {
                 }
 
                 //mob 3/31/16 #32187: Added validation
-                String resp = validateNonconformanceData(nonconformance, aRequest.getNcTypeObject());
+                String resp = validateNonconformanceData(nonconformance, aRequest.getNcTypeObject(), false);
                 if (!resp.equals("")) {
                     aRequest.setMessage(resp);
                     return aRequest;
@@ -710,7 +735,16 @@ public class NonconformanceService {
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId(), aRequest.getBusinessUnit());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
 
-        aRequest.setNcPnDesc(getPartDescription(aRequest.getNcPn(), aRequest.getBusinessUnit()));
+        GItemMaster part = getItemMaster(aRequest.getNcPn(), aRequest.getBusinessUnit());
+        if (nonNull(part)) {
+            aRequest.setNcPnDesc(part.getPartDesc());
+            aRequest.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+            aRequest.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            aRequest.setNcPnDesc("");
+            aRequest.setUnitOfMeasure("");
+            aRequest.setMslLevel("");
+        }
 
         return aRequest;
     }
@@ -1139,47 +1173,148 @@ public class NonconformanceService {
         return nonconformance;
     }
 
-    private String validateNonconformanceData(Nonconform aNonconformance, NcType aType) {
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        boolean fail = !resultPair.isSuccessful;
+        fail = fail && (validation != ValidationType.Lookup);
+        fail = fail && (validation == ValidationType.Lookup && !userAcceptedWarnings);
+        fail = (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings));
+        fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+
+        // return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
+    }
+
+    private String validateNonconformanceData(Nonconform aNonconformance, NcType aType, boolean userAcceptedWarnings) throws Exception {
         ResultAndMessage resultPair;
-        boolean pass = true;
-        String tempMessage = "";
+//        boolean pass = true;
+//        String tempMessage = "";
+        Map<String, String> fails = new HashMap();
+        String businessUnit = aNonconformance.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
 
-        //Validate part number
-        ValidationType validation = ValidationType.fromString(aType.getPnValidate());
-        resultPair = validationService.validatePart(aNonconformance.getNcPn(), aNonconformance.getBusinessUnit(), validation);
-        pass = resultPair.isSuccessful && pass;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        // rjw - Much was incorrect here, some major rewrite in addition to adding
+        //  additional validations as part of WR-II requirements.
+        //  
+        //  We shouldn't be returning a static message as it won't be translated 
+        //  correctly on client.  We want to return a key/value pair for each failure, 
+        //  and let the client construct the warning message according to it's needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory we should not do validation on those 
+        //  as the user can't edit them. However this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+        
+        ValidationType validation = ValidationType.Off;
 
-        //Validate factory code
+        validation = ValidationType.fromString(aType.getWoValidate());
+        resultPair = validationService.validateWorkOrder(aNonconformance.getWorkOrder(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workOrder", aType.getWoValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getRNmbrValidate());
+        resultPair = validationService.validateReceiver(aNonconformance.getNcRecNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncRecNum", aType.getRNmbrValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getPnValidate());
+        resultPair = validationService.validatePart(aNonconformance.getNcPn(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncPn", aType.getPnValidate());
+        }            
+
         validation = ValidationType.fromString(aType.getFactryCdValidate());
-        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), aNonconformance.getBusinessUnit(), validation);
-        pass = resultPair.isSuccessful && pass;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncFactoryCode", aType.getFactryCdValidate());
+        }
 
         //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
         validation = ValidationType.fromString(aType.getLocationValidate());
-        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation);
-        pass = resultPair.isSuccessful && pass;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncLocation", aType.getLocationValidate());
+        }
 
         validation = ValidationType.fromString(aType.getProgramValidate());
-        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation);
-        pass = resultPair.isSuccessful && pass;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncProgramcode", aType.getProgramValidate());
+        }
 
         validation = ValidationType.fromString(aType.getPartCriticalityValidate());
-        resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), aNonconformance.getBusinessUnit(), validation);
-        pass = resultPair.isSuccessful && pass;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncPartCriticality", aType.getPartCriticalityValidate());
+        }
 
         validation = ValidationType.fromString(aType.getWcValidate());
-        resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), aNonconformance.getBusinessUnit(), validation);
-        pass = resultPair.isSuccessful && pass;
-        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workCenter", aType.getWcValidate());
+        }
 
-        if (!pass) {
-           tempMessage = "Record not saved due to the following validation problems: "
-                   + System.lineSeparator() + tempMessage;
+        validation = ValidationType.fromString(aType.getContractValidate());
+        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncContract", aType.getContractValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getMfgValidate());
+        resultPair = validationService.validateManufacturer(aNonconformance.getManufacturer(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("manufacturer", aType.getMfgValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(aNonconformance.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("customerNumber", aType.getCustomerNumberValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
+        resultPair = validationService.validateLoginidBum(aNonconformance.getWorkSupervisor(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workSupervisor", aType.getWorkSupervisorValidate());
+        }
+
+        validation = ValidationType.fromString(aType.getProcessValidate());
+        resultPair = validationService.validateProcessCode(aNonconformance.getProcessCode(), businessUnitList, validation, EnumTypes.MODULE_NAME.NC, true);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("processCode", aType.getProcessValidate());
+        }
+
+        // A part family is really a part number, but we need a part family message instead.
+        validation = ValidationType.fromString(aType.getPartFamilyValidate());
+        resultPair = validationService.validatePart(aNonconformance.getPartFamily(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("partFamily", aType.getPartFamilyValidate());
+        }            
+
+        validation = ValidationType.fromString(aType.getGageValidate());
+        resultPair = validationService.validateToolNumber(aNonconformance.getNcToolNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncToolNum", aType.getGageValidate());
+        }            
+        
+        validation = ValidationType.fromString(aType.getBinLocationValidate());
+        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("binLocationCode", aType.getBinLocationValidate());
+        }            
+
+        validation = ValidationType.fromString(aType.getPoNumberValidate());
+        resultPair = validationService.validatePO(aNonconformance.getNcPo(), aNonconformance.getNcLn(), aNonconformance.getReleaseNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("ncPo", aType.getPoNumberValidate());
+        }            
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
         }
 
         return tempMessage.trim();
@@ -1685,7 +1820,8 @@ public class NonconformanceService {
 
     public NcCreateAndUpdateRequestDTO createOrUpdateNc(NcCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         Nonconform request = req.getNonconformance();
-        if(!StringHelper.isNullorEmpty(request.getNcType()) && !StringHelper.isNullorEmpty(request.getNcSupplier())){
+//        if(!StringHelper.isNullorEmpty(request.getNcType()) && !StringHelper.isNullorEmpty(request.getNcSupplier())){
+        if(!StringHelper.isNullorEmpty(request.getNcType())){
             Nonconform ncRecord = null;
             String previousResp ="";
             String previousStatus ="";
@@ -1706,6 +1842,14 @@ public class NonconformanceService {
                 ncRecord = new Nonconform();
             }
             if(StringHelper.isNullorEmpty(req.getMessage()) && (ncRecord != null)){
+                NcType ncType = ncTypeDAO.getNcType(request.getNcType(), request.getNcTypeRev(), request.getBusinessUnit());
+                String resp = validateNonconformanceData(request, ncType, req.getUserAcceptedAllWarnings());
+                if (!resp.equals("")) {
+                    req.setMessage(resp);
+                    req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return req;
+                }
+
                 BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
                 this.initializeOrUpdateNc(req, ncRecord);
                 if(ncPkTemp != 0){
@@ -1794,9 +1938,9 @@ public class NonconformanceService {
             }
         }
         for (DefectDTO row: siData.getDefects()) {
-            RiSrcResult riSrcResult = inspectionDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
+            RiSrcResult riSrcResult = receivingDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
             riSrcResult.setChildNcsn(ncRecord.getNcsn());
-            inspectionDAO.saveRiResult(riSrcResult);
+            receivingDAO.saveRiResult(riSrcResult);
         }
     }
 
@@ -1912,6 +2056,10 @@ public class NonconformanceService {
         }
 
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
+        
+        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, "A");
+        List<GPartCriticality> partCriticalityList = partCriticalityDAO.getPartCriticalityList(businessUnits);
+        
         ncResponse.setProcessCodes(ncProcessCodes);
         ncResponse.setNcCauseCodes(ncCauseCodes);
         ncResponse.setNcDefectCodes(ncDefectCodes);
@@ -1920,7 +2068,22 @@ public class NonconformanceService {
         ncResponse.setSubtierSuppliers(subtierSuppliers);
         ncResponse.setNcCaCodes(ncCaCodes);
         ncResponse.setNcTaskCodeList(ncTaskCodeList);
-        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+        ncResponse.setGFracasIdentifierList(fracasIdentifierList);
+        ncResponse.setGPartCriticalityList(partCriticalityList);
+
+        GItemMaster part = getItemMaster(ncResponse.getNcPn(), ncResponse.getBusinessUnit());
+        if (nonNull(part)) {
+            nonconformance.setNcPnDesc(part.getPartDesc());
+            nonconformance.setUnitOfMeasure(part.getUnitOfMeasure()); // WR-II-35481-0155
+            nonconformance.setMslLevel(part.getMslLevel()); // WR-II-35481-0154
+        } else {
+            nonconformance.setNcPnDesc("");
+            nonconformance.setUnitOfMeasure("");
+            nonconformance.setMslLevel("");
+        }
+
+//        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+
         ncResponse.setNcRecord(nonconformance);
         if(!aRequest.isIsNcViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit());
@@ -2240,7 +2403,7 @@ public class NonconformanceService {
                 canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
                         ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
-                        ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) || 
+                        ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) ||
                         ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
                 nclineUpdate = fetchedNcline;
             }
@@ -2959,7 +3122,7 @@ public class NonconformanceService {
                 canSave = (PropertyHelper.isModified(fetchedNclineD, updatesNclineD, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))  ||
                         ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised())) ||
-                        ("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised())) || 
+                        ("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised())) ||
                         ("T".equalsIgnoreCase(nclineD.getIsInvestAttachmentRevised())));
                 nclineDUpdate = fetchedNclineD;
             }
@@ -3065,7 +3228,7 @@ public class NonconformanceService {
         if(nclineD.getIsInvestTextRevised().equalsIgnoreCase("T")){
             nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), nclineD.getInvestigationMtsn()));
         }
-        
+
     }
 
     private void updateNclineClsMemoText(NclineCls nclineCls) {
@@ -3590,8 +3753,8 @@ public class NonconformanceService {
                 if("T".equals(ncTypeHistObj.getAutoAssignTaskplanWcl())){
                     approvalGroup = getNextTaskPlanAssignTo(nonconformObj, businessUnitList);
                 }
-                
-                if (isNullorEmpty(approvalGroup)) {                
+
+                if (isNullorEmpty(approvalGroup)) {
                     approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWcl(),
                             ncTypeHistObj.getAutoAssignBuyerWcl(), ncTypeHistObj.getAutoAssignPlannerWcl(),
                             ncTypeHistObj.getDfltApprGrpWcl());
@@ -3615,7 +3778,7 @@ public class NonconformanceService {
         response.setNcPwAdmin(ncPwadmin);
         return response;
     }
-    
+
     public String getConditionalAssignTo(Nonconform nonconformObj, String assignAuthor, String assignBuyer, String assignPlanner, String dfltSupvr) {
         String response = "";
 
@@ -3635,7 +3798,7 @@ public class NonconformanceService {
     public String getNextTaskPlanAssignTo(Nonconform nonconformance, List<String> businessUnits) throws Exception{
         String response = "";
         List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, nonconformance.getNcsn(), null, null, null);
-        
+
         for (TaskPlanDataDTO taskPlanData : taskplanList){
             if (isNull(taskPlanData.getDateCompleted()) && isNull(taskPlanData.getDateInspected()) && !isNull(taskPlanData.getAssignTo()) ){
                 response = taskPlanData.getAssignTo();
@@ -3644,5 +3807,5 @@ public class NonconformanceService {
         }
         return response;
     }
-    
+
 }

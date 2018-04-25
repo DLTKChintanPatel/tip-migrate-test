@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
@@ -220,119 +220,27 @@ public class DefectCodesDAO {
         return response;
     }
     
-    public List<GDefectCodes> getDefectCodeList(List<String> businessUnits, FindFormDefectCodeRequestDTO req){
+    public List<GDefectCodes> getDefectCodesList(DefectCodeFindFormRequestDTO request, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
-        
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
-        if(!StringHelper.isNullorEmpty(req.getDefectCode())){
-            switch (req.getModuleType()){
-                case "NC":
-                    cr.add(Restrictions.eq("appliesToNc", "T"));
-                    break;
-                case "SPR":
-                    cr.add(Restrictions.eq("appliesToSpr", "T"));
-                    break;
-                case "IP":
-                    cr.add(Restrictions.eq("appliesToIp", "T"));
-                    break;
-                case "CH":
-                    cr.add(Restrictions.eq("appliesToCh", "T"));
-                    break;
-                case "SN":
-                    cr.add(Restrictions.eq("appliesToSn", "T"));
-                    break;
-                default:
-                    break;
+        if(!StringHelper.isNullorEmpty(request.getDefectCode())){
+            if(request.getDefectCode().contains("%") || request.getDefectCode().contains("_")){
+                cr.add(Restrictions.like("defectCode", request.getDefectCode()));
+            }else{
+                cr.add(Restrictions.eq("defectCode", request.getDefectCode()));
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getDefLongDesc())){
+            if(request.getDefLongDesc().contains("%") || request.getDefLongDesc().contains("_")){
+                cr.add(Restrictions.like("defLongDesc", request.getDefLongDesc()));
+            }else{
+                cr.add(Restrictions.eq("defLongDesc", request.getDefLongDesc()));
+            }
+        }
+//        cr.add(Restrictions.eq("RStatus", "A")); 
         
-        if(!StringHelper.isNullorEmpty(req.getDefectCode())){
-           if(req.getDefectCode().contains("%") || req.getDefectCode().contains("_")){
-               cr.add(Restrictions.like("defectCode", req.getDefectCode()));
-           }else{
-               cr.add(Restrictions.eq("defectCode", req.getDefectCode()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getDefLongDesc())){
-           if(req.getDefLongDesc().contains("%") || req.getDefLongDesc().contains("_")){
-               cr.add(Restrictions.like("defLongDesc", req.getDefLongDesc()));
-           }else{
-               cr.add(Restrictions.eq("defLongDesc", req.getDefLongDesc()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
-           if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")){
-               cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
-           }else{
-               cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getExcludeFromDpm())){
-           if(req.getExcludeFromDpm().contains("%") || req.getExcludeFromDpm().contains("_")){
-               cr.add(Restrictions.like("excludeFromDpm", req.getExcludeFromDpm()));
-           }else{
-               cr.add(Restrictions.eq("excludeFromDpm", req.getExcludeFromDpm()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getForceFailChain())){
-           if(req.getForceFailChain().contains("%") || req.getForceFailChain().contains("_")){
-               cr.add(Restrictions.like("forceFailChain", req.getForceFailChain()));
-           }else{
-               cr.add(Restrictions.eq("forceFailChain", req.getForceFailChain()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getForceNcCreation())){
-           if(req.getForceNcCreation().contains("%") || req.getForceNcCreation().contains("_")){
-               cr.add(Restrictions.like("forceNcCreation", req.getForceNcCreation()));
-           }else{
-               cr.add(Restrictions.eq("forceNcCreation", req.getForceNcCreation()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getUseForExcessiveRework())){
-           if(req.getUseForExcessiveRework().contains("%") || req.getUseForExcessiveRework().contains("_")){
-               cr.add(Restrictions.like("useForExcessiveRework", req.getUseForExcessiveRework()));
-           }else{
-               cr.add(Restrictions.eq("useForExcessiveRework", req.getUseForExcessiveRework()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getUseForExcessiveDelidding())){
-           if(req.getUseForExcessiveDelidding().contains("%") || req.getUseForExcessiveDelidding().contains("_")){
-               cr.add(Restrictions.like("useForExcessiveDelidding", req.getUseForExcessiveDelidding()));
-           }else{
-               cr.add(Restrictions.eq("useForExcessiveDelidding", req.getUseForExcessiveDelidding()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getForceCompDetails())){
-           if(req.getForceCompDetails().contains("%") || req.getForceCompDetails().contains("_")){
-               cr.add(Restrictions.like("forceCompDetails", req.getForceCompDetails()));
-           }else{
-               cr.add(Restrictions.eq("forceCompDetails", req.getForceCompDetails()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getComponentDefect())){
-           if(req.getComponentDefect().contains("%") || req.getComponentDefect().contains("_")){
-               cr.add(Restrictions.like("componentDefect", req.getComponentDefect()));
-           }else{
-               cr.add(Restrictions.eq("componentDefect", req.getComponentDefect()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getAssembly())){
-           if(req.getAssembly().contains("%") || req.getAssembly().contains("_")){
-               cr.add(Restrictions.like("assembly", req.getAssembly()));
-           }else{
-               cr.add(Restrictions.eq("assembly", req.getAssembly()));
-           }
-        }
-        if(!StringHelper.isNullorEmpty(req.getOperErrorDefect())){
-           if(req.getOperErrorDefect().contains("%") || req.getOperErrorDefect().contains("_")){
-               cr.add(Restrictions.like("operErrorDefect", req.getOperErrorDefect()));
-           }else{
-               cr.add(Restrictions.eq("operErrorDefect", req.getOperErrorDefect()));
-           }
-        }
-        return (List<GDefectCodes>) cr.list();
+        List<GDefectCodes> result = cr.list();
+        return result;
     }
 }

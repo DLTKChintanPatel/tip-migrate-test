@@ -4,17 +4,29 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
+import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
+import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import java.util.List;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -25,6 +37,12 @@ public class OperationCodeService {
     
     @Autowired
     private OperationDAO operationDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -64,6 +82,245 @@ public class OperationCodeService {
         OperationCodeAuditTrailResponseDTO response = new OperationCodeAuditTrailResponseDTO();
         List<GOperationHist> historyList =  operationDAO.getOperationCodeAuditTrail(request.getOperationCode(), request.getBusinessUnit());
         response.setgOperationHistList(historyList);
+        return response;
+    }
+    
+    public SaveOperationCodeResponseDTO saveOrUpdateOpeartionCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException{
+        SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
+        if(!isNull(request)){
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+            if(request.isIsOperationCodeDetailUpdated()){
+                if(!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0){
+                    OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
+                    requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
+                    GOperation fetchedOperationRecord = operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().get(0);
+                    String[] excludedProperties = {"isAttachmentGrpTemplateRevised","attachmentGrpTemplate","dateModified"};
+                    boolean canSave =  false; 
+                    canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) );
+//                       || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
+                    if(canSave){
+                        request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
+                        request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                        request.getOperationRecord().setWhoModified(userInfo.getLoginId());
+                        operationDAO.saveOrUpdateOpearationCode(request.getOperationRecord(), false);
+                        response.setOperationRecord(request.getOperationRecord());
+                    }
+                    else{
+                        response.setMessage("NO_DATA_CHANGES");
+                    }
+                }
+                else{
+                    OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
+                    requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
+                    boolean operationCodeExist = false;
+                    operationCodeExist = (!isNull(operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList()) && !operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().isEmpty());
+                    if(!operationCodeExist){
+                        request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
+                        request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                        request.getOperationRecord().setWhoModified(userInfo.getLoginId());
+                        operationDAO.saveOrUpdateOpearationCode(request.getOperationRecord(), true);
+                        response.setOperationRecord(request.getOperationRecord());
+                    }
+                    else{
+                        response.setMessage("DUPLICATE_OPERATION_CODE");
+                    }
+
+                    
+                }
+            }
+            if(request.isIsOpCodeToSkillLevelRelUpdated() && !isNull(request.getOpeartionCodeToSkillLevelList())){
+                saveOpCodeToSkillLevelRel(request, businessUnits);
+                OperationSkillRelationListResponseDTO skillRelationList = null;
+                skillRelationList = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+                response.setOpSkillRelationList(skillRelationList.getOpSkillRelationList());
+            }
+            if(request.isIsOpCodeToDefectCodeRelUpdated() && !isNull(request.getOperationCodeToDefectCodeList())){
+                saveOpCodeToDefectCodeRel(request, businessUnits);
+                OperationDefectRelationListResponseDTO defectRelationList = null;
+                defectRelationList = operationDAO.getOperationDefectRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+                response.setOpDefectRelationList(defectRelationList.getDefectRelationList());
+            }
+        }   
+        return response;
+    }
+    
+    private void saveOpCodeToSkillLevelRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
+        OperationSkillRelationListResponseDTO opCodeToSkillFromDb = operationDAO.getOperationSkillRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+        List<OperationSkillRelationDTO> opCodeSkillRelationListFormDb = opCodeToSkillFromDb.getOpSkillRelationList();
+        if(!isNull(opCodeSkillRelationListFormDb)){
+            opCodeSkillRelationListFormDb.forEach((opCodeSkillRelRecordFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < request.getOpeartionCodeToSkillLevelList().size() && !found; i++) {
+                    found = request.getOpeartionCodeToSkillLevelList().get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelRecordFromDb.getgOperationToSkill().getSkillLevel());
+                }
+                if (!found) {
+                    operationDAO.deleteOpCodeToSkillLevelRecord(opCodeSkillRelRecordFromDb.getgOperationToSkill());
+                }
+            });
+        }
+
+        for(OperationSkillRelationDTO opCodeSkillRelation: request.getOpeartionCodeToSkillLevelList()){
+            OperationSkillRelationDTO opCodeSkillRelationUpdate = null;
+            OperationSkillRelationDTO fetchedOpCodeSkillRelation = null;
+
+            boolean found = false;
+            for(int i = 0; i < opCodeSkillRelationListFormDb.size() && !found; i++) {
+                if (opCodeSkillRelationListFormDb.get(i).getgOperationToSkill().getSkillLevel().equals(opCodeSkillRelation.getgOperationToSkill().getSkillLevel())) {
+                    fetchedOpCodeSkillRelation = opCodeSkillRelationListFormDb.get(i);
+                    found = true;
+                }
+            }
+
+            boolean isNew = isNull(fetchedOpCodeSkillRelation);
+            boolean canSave = false;
+
+            OperationSkillRelationDTO updatesOpCodeSkillRelation = new OperationSkillRelationDTO();
+            GOperationToSkill gOperationToSkill = new GOperationToSkill();
+            updatesOpCodeSkillRelation.setgOperationToSkill(gOperationToSkill);
+            BeanUtils.copyProperties(opCodeSkillRelation.getgOperationToSkill(), updatesOpCodeSkillRelation.getgOperationToSkill(),PropertyHelper.getNullPropertyNames(opCodeSkillRelation.getgOperationToSkill()));
+
+            if (isNew) {
+                canSave = true;
+                opCodeSkillRelationUpdate = updatesOpCodeSkillRelation;
+            } else {
+                String[] excludedProperties = {};
+                canSave = (PropertyHelper.isModified(fetchedOpCodeSkillRelation.getgOperationToSkill(), updatesOpCodeSkillRelation.getgOperationToSkill(), false, excludedProperties));
+                opCodeSkillRelationUpdate = fetchedOpCodeSkillRelation;
+            }
+            if (!canSave) {
+                continue;
+            }
+
+            if (isNew) {
+                operationDAO.saveOrUpdateOpCodeToSkill(opCodeSkillRelationUpdate.getgOperationToSkill(), true);
+            } else {
+                GOperationToSkill modifiedObject = new GOperationToSkill();
+                modifiedObject.setBusinessUnit(updatesOpCodeSkillRelation.getgOperationToSkill().getBusinessUnit());
+                modifiedObject.setGOperationToSkillPk(updatesOpCodeSkillRelation.getgOperationToSkill().getGOperationToSkillPk());
+                modifiedObject.setOperationCode(updatesOpCodeSkillRelation.getgOperationToSkill().getOperationCode());
+                modifiedObject.setSkillLevel(updatesOpCodeSkillRelation.getgOperationToSkill().getSkillLevel());
+                operationDAO.saveOrUpdateOpCodeToSkill(modifiedObject, false);
+            }
+        }
+    }
+    
+    
+    private void saveOpCodeToDefectCodeRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
+        OperationDefectRelationListResponseDTO opCodeToDefectFromDb = operationDAO.getOperationDefectRelationList(request.getOperationRecord().getOperationCode(), businessUnits);
+        List<OperationDefectRelationDTO> opCodeDefectRelationListFormDb = opCodeToDefectFromDb.getDefectRelationList();
+        if(!isNull(opCodeDefectRelationListFormDb)){
+            opCodeDefectRelationListFormDb.forEach((opCodeDefectRelRecordFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < request.getOperationCodeToDefectCodeList().size() && !found; i++) {
+                    found = request.getOperationCodeToDefectCodeList().get(i).getgOperationDefect().getDefectCode().equals(opCodeDefectRelRecordFromDb.getgOperationDefect().getDefectCode());
+                }
+                if (!found) {
+                    operationDAO.deleteOpCodeToDefectCodeRecord(opCodeDefectRelRecordFromDb.getgOperationDefect());
+                }
+            });
+        }
+
+        for(OperationDefectRelationDTO opCodeDefectRelation: request.getOperationCodeToDefectCodeList()){
+            OperationDefectRelationDTO opCodeDefectRelationUpdate = null;
+            OperationDefectRelationDTO fetchedOpCodeDefectRelation = null;
+
+            boolean found = false;
+            for(int i = 0; i < opCodeDefectRelationListFormDb.size() && !found; i++) {
+                if (opCodeDefectRelationListFormDb.get(i).getgOperationDefect().getDefectCode().equals(opCodeDefectRelation.getgOperationDefect().getDefectCode())) {
+                    fetchedOpCodeDefectRelation = opCodeDefectRelationListFormDb.get(i);
+                    found = true;
+                }
+            }
+
+            boolean isNew = isNull(fetchedOpCodeDefectRelation);
+            boolean canSave = false;
+
+            OperationDefectRelationDTO updatesOpCodeDefectRelation = new OperationDefectRelationDTO();
+            GOperationToSnDefect opCodeToDefectRel =  new GOperationToSnDefect();
+            updatesOpCodeDefectRelation.setgOperationDefect(opCodeToDefectRel);
+            BeanUtils.copyProperties(opCodeDefectRelation.getgOperationDefect(), updatesOpCodeDefectRelation.getgOperationDefect(),PropertyHelper.getNullPropertyNames(opCodeDefectRelation.getgOperationDefect()));
+
+            if (isNew) {
+                canSave = true;
+                opCodeDefectRelationUpdate = updatesOpCodeDefectRelation;
+            } else {
+                String[] excludedProperties = {};
+                canSave = (PropertyHelper.isModified(fetchedOpCodeDefectRelation.getgOperationDefect(), updatesOpCodeDefectRelation.getgOperationDefect(), false, excludedProperties));
+                opCodeDefectRelationUpdate = fetchedOpCodeDefectRelation;
+            }
+            if (!canSave) {
+                continue;
+            }
+
+            if (isNew) {
+                operationDAO.saveOrUpdateOpCodeToDefect(opCodeDefectRelationUpdate.getgOperationDefect(), true);
+            } else {
+                GOperationToSnDefect modifiedObject = new GOperationToSnDefect();
+                modifiedObject.setBusinessUnit(updatesOpCodeDefectRelation.getgOperationDefect().getBusinessUnit());
+                modifiedObject.setGOperationToSnDefectPk(updatesOpCodeDefectRelation.getgOperationDefect().getGOperationToSnDefectPk());
+                modifiedObject.setOperationCode(updatesOpCodeDefectRelation.getgOperationDefect().getOperationCode());
+                modifiedObject.setDefectCode(updatesOpCodeDefectRelation.getgOperationDefect().getDefectCode());
+                operationDAO.saveOrUpdateOpCodeToDefect(modifiedObject, false);
+            }
+        }
+    }
+    
+    public SaveOperationCodeResponseDTO copyOpeartionCodeData(CopyOperationCodeRequestDTO request) throws SQLException{
+        SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        OperationCodeQueryRequestDTO existingOperationRecordRequest = new OperationCodeQueryRequestDTO();
+        existingOperationRecordRequest.setOperationCode(request.getNewOperationCode());
+        OperationCodeQueryResponseDTO existingOpCodeRecordList = operationDAO.getOperationCodeQueryResult(existingOperationRecordRequest, businessUnitList);
+        if(!isNull(existingOpCodeRecordList.getOperationCodeList()) && !existingOpCodeRecordList.getOperationCodeList().isEmpty()){
+            response.setMessage("DUPLICATE_OPERATION_CODE");
+        }
+        else{
+            OperationCodeQueryRequestDTO oldOperationRecordRequest = new OperationCodeQueryRequestDTO();
+            oldOperationRecordRequest.setOperationCode(request.getOldOperationCode());
+            GOperation oldOperationRecord = operationDAO.getOperationCodeQueryResult(oldOperationRecordRequest, businessUnitList).getOperationCodeList().get(0);
+            GOperation newOperationRecord = new GOperation();
+            BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
+            newOperationRecord.setGOperationPk(0);
+            newOperationRecord.setDateModified(dateUtils.getCurrentDBDate());
+            newOperationRecord.setWhoModified(userInfo.getLoginId());
+            newOperationRecord.setHostLastImportDate(null);
+            newOperationRecord.setHostMrpType("");
+            newOperationRecord.setHostOrganization("");
+            newOperationRecord.setOperationCode(request.getNewOperationCode());
+            newOperationRecord.setOperationDesc(request.getNewOperationCodeDesc());
+            newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
+            newOperationRecord.setRStatus("A");
+            newOperationRecord.setRevision(1);
+            operationDAO.saveOrUpdateOpearationCode(newOperationRecord, true);
+
+            SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
+            operationRelationDataRequest.setOperationRecord(newOperationRecord);
+
+            OperationSkillRelationListResponseDTO skillLevelRelation = operationDAO.getOperationSkillRelationList(request.getOldOperationCode(), businessUnitList);
+            if(!isNull(skillLevelRelation) && !skillLevelRelation.getOpSkillRelationList().isEmpty()){
+                for(OperationSkillRelationDTO record : skillLevelRelation.getOpSkillRelationList()){
+                    record.getgOperationToSkill().setBusinessUnit(userInfo.getBusinessUnit());
+                    record.getgOperationToSkill().setGOperationToSkillPk(0);
+                    record.getgOperationToSkill().setOperationCode(newOperationRecord.getOperationCode());
+                }
+                operationRelationDataRequest.setOpeartionCodeToSkillLevelList(skillLevelRelation.getOpSkillRelationList());
+                saveOpCodeToSkillLevelRel(operationRelationDataRequest, businessUnitList);
+            }
+
+            OperationDefectRelationListResponseDTO defectCodeRelation = operationDAO.getOperationDefectRelationList(request.getOldOperationCode(), businessUnitList);
+            if(!isNull(defectCodeRelation) && !defectCodeRelation.getDefectRelationList().isEmpty()){
+                for(OperationDefectRelationDTO record : defectCodeRelation.getDefectRelationList()){
+                    record.getgOperationDefect().setBusinessUnit(userInfo.getBusinessUnit());
+                    record.getgOperationDefect().setGOperationToSnDefectPk(0);
+                    record.getgOperationDefect().setOperationCode(newOperationRecord.getOperationCode());
+                }
+                operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
+                saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
+            }
+            response.setOperationRecord(newOperationRecord);
+        }
+     
         return response;
     }
     
