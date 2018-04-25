@@ -1727,6 +1727,8 @@ public class NonconformanceService {
                     if(req.isCreateFromSi()){
 	                  createNcFromSi(req,ncRecord);
                     }
+					//create outboud record
+                    doMrbUpdloadCreate(ncRecord);
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
@@ -2635,7 +2637,7 @@ public class NonconformanceService {
         if(hastaskPlan(aNonconformance)){
 //            if(aNonconformance.getNcStatus().equals("NEW") || aNonconformance.getNcStatus().equals("SPR") || aNonconformance.getNcStatus().equals("WPD") || aNonconformance.getNcStatus().equals("WCA")){
                 // insertIntoNclineDFromNcline();
-                insertDataInIntermediateStatses(aNonconformance);
+                insertDataInIntermediateStatses(aNonconformance, false);
 //            }
         }else{
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
@@ -2678,18 +2680,22 @@ public class NonconformanceService {
         if(hastaskPlan(aNonconformance)){
             if(isTaskPlansCompleted(aNonconformance)){
                 if(ncTypeHistObj.getPventClsWOpnCa().equals("F")){
-                    insertDataInIntermediateStatses(aNonconformance);
+                    insertDataInIntermediateStatses(aNonconformance, true);
                     aNonconformance.setNcStatus("CLS");
                     //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
                     aNonconformance.setNextEscDate(null);
                     aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+                    //Create out bound record on close
+                    doMrbUploadClose(aNonconformance);
                 }else{
                     if(isCaClosed(aNonconformance)){
-                        insertDataInIntermediateStatses(aNonconformance);
+                        insertDataInIntermediateStatses(aNonconformance, true);
                         aNonconformance.setNcStatus("CLS");
                         aNonconformance.setNextEscDate(null);
                         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
                         aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+                        //Create out bound record on close
+                        doMrbUploadClose(aNonconformance);
                     }else{
                         response.setMessage("CLOSE_CA");
                     }
@@ -2704,9 +2710,6 @@ public class NonconformanceService {
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
-
-        doMrbUploadClose(aNonconformance);
-
         return aNonconformance;
     }
 
@@ -2793,7 +2796,7 @@ public class NonconformanceService {
     }
 
 
-    public void insertDataInIntermediateStatses(Nonconform aNonconformance) throws SQLException, IllegalAccessException, InvocationTargetException{
+    public void insertDataInIntermediateStatses(Nonconform aNonconformance, Boolean insertNcSerialClsIfBlank) throws SQLException, IllegalAccessException, InvocationTargetException{
         List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineCList == null || nclineCList.isEmpty()){
@@ -2827,7 +2830,7 @@ public class NonconformanceService {
 
         List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineClsList == null || nclineClsList.isEmpty()){
-            insertIntoNclineClsFromNclineD(nclineDList);
+            insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank);
         }
     }
 
@@ -2839,7 +2842,7 @@ public class NonconformanceService {
         }
     }
 
-    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList) throws SQLException, IllegalAccessException, InvocationTargetException{
+    private void insertIntoNclineClsFromNclineD(List<NclineD> nclineDList, boolean insertNcSerialCls) throws SQLException, IllegalAccessException, InvocationTargetException{
         boolean hasDisposition = false;
         long ncsn = 0;
         String businessUnit = null;
@@ -2852,7 +2855,7 @@ public class NonconformanceService {
             businessUnit = nclineD.getBusinessUnit();
         }
         //Insert into NcSerialCls
-        if(hasDisposition){
+        if(hasDisposition && insertNcSerialCls){
             List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncsn, businessUnit);
             for(NcSerialDisp ncSerialDisp: ncSerialDispList){
                 NcSerialCls record = new NcSerialCls();

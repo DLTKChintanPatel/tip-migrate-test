@@ -251,13 +251,13 @@ public class NonconformanceTaskService {
                 if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T")){
                     if( ncTypeHist.getPventClsWOpnCa().equals("T")){
                         if(nonconformanceService.isCaClosed(ncRecord)){
-                            nonconformanceService.insertDataInIntermediateStatses(ncRecord);
+                            nonconformanceService.insertDataInIntermediateStatses(ncRecord, false);
                             ncRecord.setNcStatus("CLS");
                             ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
                             ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
                         }
                     }else{  
-                        nonconformanceService.insertDataInIntermediateStatses(ncRecord);
+                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, false);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
