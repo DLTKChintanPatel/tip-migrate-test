@@ -44,6 +44,8 @@ import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -54,12 +56,14 @@ import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidatePartRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceReportService;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaservices.service.ValidationService;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -106,6 +110,9 @@ public class NonconformanceController {
 
     @Autowired
     private ServletContext context;
+    
+    @Autowired
+    private ValidationService validationService;
 
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody
@@ -1098,6 +1105,19 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new ncPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "getPartDetail", method = RequestMethod.PUT)
+    public @ResponseBody PartNumberValidationResponseDTO getPartDetails(@RequestBody ValidatePartRequestDTO req) {
+        PartNumberValidationResponseDTO response = null;
+        try {
+            response = validationService.validatePartNumber(req.getPartNumber(), req.getBusinessUnit());
+        } catch (Exception e) {
+            response = new PartNumberValidationResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
