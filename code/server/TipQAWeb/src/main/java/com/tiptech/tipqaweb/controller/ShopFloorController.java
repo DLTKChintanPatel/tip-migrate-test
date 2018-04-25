@@ -23,8 +23,10 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
+import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
@@ -344,6 +346,22 @@ public class ShopFloorController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new SnTransactionsResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/clockOnValidation", method = RequestMethod.PUT)
+    public SFEClockOnValidationsResponseDTO clockOnValidation(@RequestBody SFEClockOnValidationsRequestDTO req) {
+        SFEClockOnValidationsResponseDTO resp = null;
+        try {
+            if (req.validate()) {
+               resp = shopFloorService.clockOnValidation(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new SFEClockOnValidationsResponseDTO();
             resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

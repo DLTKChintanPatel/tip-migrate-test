@@ -7,7 +7,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
@@ -27,6 +29,7 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -838,5 +841,37 @@ public class ShopFloorDAO extends BaseDAO {
         
         return response;
     }
+    
+    public List<String> checkOpenNcPerSerialList(List<String> businessUnitList, List<String> serialNumbers, String workOrder){
+        StringBuilder sql = new StringBuilder( 4092 );
+         sql.append( "SELECT DISTINCT NC_SERIAL_MASTER.SN \n"
+                + "FROM NONCONFORM , NC_SERIAL_MASTER \n"
+                + "WHERE NONCONFORM.WORK_ORDER = :workOrder \n"
+                + "AND NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN \n"
+                + "AND NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT \n"
+                + "AND (NONCONFORM.NC_STATUS <> 'VD') \n"
+                + "AND (NONCONFORM.NC_STATUS <> 'CLS') \n"
+                + "AND (NONCONFORM.BUSINESS_UNIT IN (:businessUnitList)) \n"
+                + "AND NC_SERIAL_MASTER.SN IN (:serialNumbers) \n" );
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameterList( "businessUnitList",  businessUnitList);
+        query.setParameterList( "serialNumbers",  serialNumbers);
+        query.setParameter( "workOrder",  workOrder);
+        List<String> qlist = query.list();
+        return qlist;
+    }
+    
+    public List<SnTransCurr> checkSnNextStep(List<String> businessUnitList, List<String> serialNumbers, String workOrder){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransCurr.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.in( "serialnum", serialNumbers ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        List<SnTransCurr> snList = cr.list();
+        return snList;        
+    }
+   
+   
 
 }

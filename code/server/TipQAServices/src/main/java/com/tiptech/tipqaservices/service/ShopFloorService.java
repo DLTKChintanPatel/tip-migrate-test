@@ -57,11 +57,13 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
+import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 //import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
@@ -85,9 +87,11 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.commons.lang3.time.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -898,6 +902,22 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<SnTransactionsDTO> transactionList = shopFloorDAO.getTransactionsHistory(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getStepOrder(), req.getSubStepOrder(), req.getWorkOrder());
         response.setSnTransHist(transactionList);
+        return response;
+    }
+    
+    public SFEClockOnValidationsResponseDTO clockOnValidation(SFEClockOnValidationsRequestDTO req){
+        SFEClockOnValidationsResponseDTO response = new SFEClockOnValidationsResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> openNcList = shopFloorDAO.checkOpenNcPerSerialList(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        response.setOpenNcList(openNcList);
+        List<SnTransCurr> transCurrlist = shopFloorDAO.checkSnNextStep(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        Set<String> compPriorSerial = new HashSet<>();
+        for (SnTransCurr transCurrlist1 : transCurrlist) {
+            if(!transCurrlist1.getNextOperation().equals(req.getOperation())){
+                compPriorSerial.add(transCurrlist1.getNextOperation());
+            }
+        }
+        response.setCompPriorSerial(compPriorSerial);
         return response;
     }
 

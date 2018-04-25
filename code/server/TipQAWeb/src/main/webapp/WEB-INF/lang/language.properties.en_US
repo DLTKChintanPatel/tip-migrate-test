@@ -2038,8 +2038,8 @@ REWORK = Rework
 PART_ON_HOLD = Part On Hold
 OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
 USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
-WARN_MSG_WHEN_OPEN_NC = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order that may require review. Do you wish to Continue?
-ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers
+WARN_MSG_WHEN_OPEN_NC = One or more open Nonconformance exist for one or more Serial Numbers (%serialNumbers%) associated with this Work Order that may require review. Do you wish to Continue?
+ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one or more Serial Numbers (%serialNumbers%) associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers.
 CLOCK_OFF_WARNING_MSG = You are currently Clocked On to Operation (%1%). Do you wish to Clock Off?
 REWORK = Rework
 APPLIES_TO_IP = Applies to IP
@@ -2066,6 +2066,8 @@ INSERT_TIMER_ON_TRANSACTION = Insert Timer On Transaction
 INSERT_TIMER_OFF_TRANSACTION = Insert Timer Off Transaction
 AUTO_GENERATED_TRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM =  Auto-Generated Trace Codes if Activated, will be applied to Receivers for this Program
 USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM = Use Program to NCR Relation for Approving This Program
+WARN_PREVENT_PRIOR_NON_SERIALIZED = One or more prior operation steps (%opSteps%) have not been completed for this Non-Serialized Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete.
+WARN_PREVENT_PRIOR_SERIALIZED = One or more prior operation steps (%opSteps%) have not been completed for one or more Serial Numbers against this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete. Serial Number transactions are not allowed on Serial Numbers with incomplete prior operations.
 
 # Item Master Control (Hold)
 ITEM_MASTER_CONTROL = Item Master Control
