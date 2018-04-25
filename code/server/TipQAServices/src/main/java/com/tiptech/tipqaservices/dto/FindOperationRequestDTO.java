@@ -5,13 +5,14 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
 /**
  *
  * @author Paul
  */
-public class SFEFindOperationRequestDTO {
+public class FindOperationRequestDTO extends BaseRequestDTO{
 
     private String operationCode;
     private String operationDesc;
@@ -21,8 +22,10 @@ public class SFEFindOperationRequestDTO {
     private String opControlManufacturing;
     private String opControlOsp;
     private List<String> appliesTo;
+    private String useFactoryToOperation;
+    private String factory;
 
-    public SFEFindOperationRequestDTO () {
+    public FindOperationRequestDTO () {
     }
 
     public String getOperationCode () {
@@ -89,4 +92,19 @@ public class SFEFindOperationRequestDTO {
         this.appliesTo = appliesTo;
     }
 
+    public String getUseFactoryToOperation() {
+        return useFactoryToOperation;
+    }
+
+    public void setUseFactoryToOperation(String useFactoryToOperation) {
+        this.useFactoryToOperation = useFactoryToOperation;
+    }
+
+    public String getFactory() {
+        return factory;
+    }
+
+    public void setFactory(String factory) {
+        this.factory = factory;
+    }    
 }

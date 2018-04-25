@@ -10,13 +10,14 @@ package com.tiptech.tipqadatamodel.dto;
  * @author rs
  */
 public class FindFormLocationCodeRequestDTO extends BaseRequestDTO {
-
     private String description;
     private String locationCode;
     private String moduleType;
     private String primaryContact;
     private String secondaryContact;
     private String alternateContact;
+    private String useContractToLocation;
+    private String contract;
 
     public String getPrimaryContact() {
         return primaryContact;
@@ -66,6 +67,22 @@ public class FindFormLocationCodeRequestDTO extends BaseRequestDTO {
         this.moduleType = moduleType;
     }
 
+    public String getUseContractToLocation() {
+        return useContractToLocation;
+    }
+
+    public void setUseContractToLocation(String useContractToLocation) {
+        this.useContractToLocation = useContractToLocation;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

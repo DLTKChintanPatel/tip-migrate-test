@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
@@ -583,64 +582,6 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[21] != null ) {
                 dto.setTemplateRoutingSeqIdUsed( ( (BigDecimal) item[21] ).longValue() );
             }
-
-            response.add( dto );
-        }
-
-        return response;
-    }
-
-    public List<SFEOperationDTO> findOperationList ( List<String> buList, List<String> criteria ) {
-        List<SFEOperationDTO> response = new ArrayList<>();
-
-        StringBuilder sb = new StringBuilder( 4092 );
-
-        sb.append( "SELECT G_OPERATION.OPERATION_CODE, \n" );
-        sb.append( "G_OPERATION.OPERATION_DESC, \n" );
-        sb.append( "G_OPERATION.LAUNCH_EXTERNAL_TYPE, \n" );
-        sb.append( "G_OPERATION.REWORK_STEP, \n" );
-        sb.append( "G_OPERATION.OP_CONTROL_INSPECTION, \n" );
-        sb.append( "G_OPERATION.OP_CONTROL_MANUFACTURING, \n" );
-        sb.append( "G_OPERATION.OP_CONTROL_OSP, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_IP, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_ROUTING, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_SPC, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_NC, \n" );
-        sb.append( "G_OPERATION.USE_AS_DEVHIST_REC \n" );
-        sb.append( "FROM G_OPERATION \n" );
-        sb.append( "WHERE G_OPERATION.R_STATUS = 'A' \n" );
-        sb.append( "AND G_OPERATION.BUSINESS_UNIT IN (:bulist) \n" );
-        for ( String line : criteria ) {
-            sb.append( "AND " );
-            sb.append( line );
-            sb.append( " \n" );
-        }
-        sb.append( "ORDER BY G_OPERATION.OPERATION_ORDER, G_OPERATION.OPERATION_CODE \n" );
-
-        logger.debug( sb.toString() );
-
-        Session session = sessionFactory.getCurrentSession();
-
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-
-        query.setParameterList( "bulist", buList );
-
-        List<Object[]> qlist = query.list();
-
-        for ( Object item[] : qlist ) {
-            SFEOperationDTO dto = new SFEOperationDTO();
-            dto.setOperationCode( (String) item[0] );
-            dto.setOperationDesc( (String) item[1] );
-            dto.setLaunchExternalType( (String) item[2] );
-            dto.setReworkStep( (String) item[3] );
-            dto.setOpControlInspection( (String) item[4] );
-            dto.setOpControlManufacturing( (String) item[5] );
-            dto.setOpControlOsp( (String) item[6] );
-            dto.setAppliesToIp( (String) item[7] );
-            dto.setAppliesToRouting( (String) item[8] );
-            dto.setAppliesToSpc( (String) item[9] );
-            dto.setAppliesToNc( (String) item[10] );
-            dto.setUseAsDevhistRec( (String) item[11] );
 
             response.add( dto );
         }
