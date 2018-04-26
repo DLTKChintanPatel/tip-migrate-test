@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -343,6 +344,32 @@ public class ValidationService {
         return resultPair;
     }
 
+//resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
+    public ResultAndMessage validateProject(String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aProject, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+
+            FindFormProjectListRequestDTO req = new FindFormProjectListRequestDTO();
+            req.setProject(aProject);
+            req.setUseProgramToProject(useProgramToProject);
+            req.setProgramCode(programCode);
+            req.setBusinessUnit(aBusinessUnit);
+
+            List<GContract> projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
+            resultPair.isSuccessful = (!projects.isEmpty());
+
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "program code", aProject);
+            }
+        }
+
+        return resultPair;
+    }    
+    
     //mob 3/29/16 #32187
     public ResultAndMessage validatePartCriticality(String aPartCriticality, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
