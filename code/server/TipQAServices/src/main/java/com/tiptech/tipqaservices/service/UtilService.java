@@ -9,7 +9,11 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.dto.CurrentDateResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -34,6 +38,9 @@ public class UtilService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     public String loginOrGroup(String name, String bu) {
         if ( name == null ) {
@@ -89,4 +96,9 @@ public class UtilService {
         return hasAccess;
     }
     
+    public CurrentDateResponseDTO getCurrentDbDate() throws SQLException{
+        CurrentDateResponseDTO response = new CurrentDateResponseDTO();
+        response.setCurrentDate(dateUtils.getCurrentDBDate());
+        return response;
+    }
 }

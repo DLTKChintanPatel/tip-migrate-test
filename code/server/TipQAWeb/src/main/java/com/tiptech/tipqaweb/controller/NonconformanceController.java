@@ -450,7 +450,7 @@ public class NonconformanceController {
         NonconformanceDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                return nonconformanceService.getNcRecord(aRequest);
+                response = nonconformanceService.getNcRecord(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

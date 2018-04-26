@@ -1876,6 +1876,36 @@ public class NonconformanceService {
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
                 }
                 else if(req.isIsNcUpdating()){
+                    if(req.isIsPaCommentsUpdating()){
+                        long mtsn = memoService.saveMemo("NC", request.getBusinessUnit(), req.getPaComments(), request.getPhysAccountMtsn());
+                        ncRecord.setPhysAccountMtsn(mtsn);
+                    }
+                    //physical accountability checked in/out/released updating. setting exact server time.
+                    if(req.getPaDateCheckedStatus() != null){
+                        String checkedStatus = req.getPaDateCheckedStatus();
+                        if(checkedStatus.compareTo("I") == 0){
+                            ncRecord.setDateCheckedIn(dateUtils.getCurrentDBDate());
+                            ncRecord.setDateCheckedOut(null);
+                            ncRecord.setCheckedOutBy(null);
+                            ncRecord.setDateReleased(null);
+                            ncRecord.setReleasedBy(null);
+                        }
+                        else if(checkedStatus.compareTo("O") == 0){
+                            ncRecord.setDateCheckedOut(dateUtils.getCurrentDBDate());
+                            ncRecord.setDateCheckedIn(null);
+                            ncRecord.setCheckedInBy(null);
+                            ncRecord.setDateReleased(null);
+                            ncRecord.setReleasedBy(null);
+                        }
+                        else if(checkedStatus.compareTo("R") == 0){
+                            ncRecord.setDateReleased(dateUtils.getCurrentDBDate());
+                            ncRecord.setDateCheckedOut(null);
+                            ncRecord.setCheckedOutBy(null);
+                            ncRecord.setDateCheckedIn(null);
+                            ncRecord.setCheckedInBy(null);
+                        }
+                    }
+
                     nonconformanceDAO.updateNonconformance(ncRecord);
                     if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
                         agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(),
