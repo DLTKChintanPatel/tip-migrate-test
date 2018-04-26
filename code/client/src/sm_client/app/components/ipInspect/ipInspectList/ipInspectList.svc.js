@@ -1,16 +1,16 @@
 'use strict';
 import $log from 'hlog';
 
-class sfeIpInspectListService {
+class ipInspectListService {
     constructor(dataService) {
         this.dataService = dataService;
     }
 
-    getIPInspectionListing(params) {
+    getIpInspectionListing(params) {
         return this.dataService.getIpInspectList(params).then(result => result.data);
     }
 
-    getIPInspectListColumns(lang) {
+    getIpInspectListColumns(lang) {
         return [
             {
                 alignment: "center",
@@ -291,9 +291,9 @@ class sfeIpInspectListService {
     }
     
     static factory(dataService) {
-        return new sfeIpInspectListService(dataService);
+        return new ipInspectListService(dataService);
     }
 }
 
-sfeIpInspectListService.factory.$inject = ['dataService'];
-export default sfeIpInspectListService;
+ipInspectListService.factory.$inject = ['dataService'];
+export default ipInspectListService;
