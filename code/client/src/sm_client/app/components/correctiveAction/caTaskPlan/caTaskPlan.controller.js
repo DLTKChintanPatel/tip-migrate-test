@@ -166,6 +166,10 @@ class CaTaskPlanController extends CorrectiveActionController {
             }
             
         }
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            e.component.selectRows(e.key, false);
+        }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);  
             let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.key);
@@ -188,13 +192,19 @@ class CaTaskPlanController extends CorrectiveActionController {
             if(e.selectedRowsData.length > 0){
                 let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.selectedRowsData[0]);
                 if((this.selectedRowIndex !== currentRow) && (currentRow != -1)){
-                    gridSaveEditData(this.caTaskPlanGridContainer);
-                    this.saveTaskPlans(true);
+                    gridSaveEditData(this.caTaskPlanGridContainer).then(data => {
+                        this.saveTaskPlans(true);
+                    });
                 }
             }
-            if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
-                e.component.selectRowsByIndexes(this.selectedRowIndex);
-            }
+            // if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
+            //     e.component.selectRowsByIndexes(this.selectedRowIndex);
+            // }
+
+            // if(e.currentDeselectedRowKeys[0]){
+            //     this.saveTaskPlans(true);
+            // }
+            // this.updateViews();
         }
         gridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);    
@@ -225,7 +235,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                             angular.element('#warningMess').modal('show');
                         }
                         d.reject();
-                    }else{
+                    }else{               
                         e.key.assignTo = e.newData.assignTo;                            
                         d.resolve();
                     }

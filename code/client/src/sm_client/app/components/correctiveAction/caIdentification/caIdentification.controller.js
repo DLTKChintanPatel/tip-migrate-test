@@ -24,6 +24,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
         this.continueWithoutSaving = false;
+        this.isPoValid = true;
         this.parentScope = $scope.$parent.$parent.vm;
         $scope.$on('tip:logout', (event) => {
             $log.info("caIdent tip:logout");
@@ -768,8 +769,9 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     lookUpPO() {
-        if(this.caIdentificationData.caTypes.poNumberValidate === "O"){
-            return;
+        this.isPoValid = true;
+        if(this.caIdentificationData.caTypes.poNumberValidate === "O" || this.caIdentificationData.caTypes.poNumberValidate === "D"){
+            return this.isPoValid;
         }
         console.log('ngblur');
         let params = {
@@ -780,7 +782,7 @@ class CaIdentificationController extends CorrectiveActionController {
             releaseNum: this.caRecord.releaseNum
         }
         if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)){
-            this.caIdentificationService.validatePO(params)
+            return this.caIdentificationService.validatePO(params)
                 .then(data => {
                     let message = data.message;
                     if (message) {
@@ -796,6 +798,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.lookUpUIElementById["caSupplier"].isReadOnly = false;
                             this.lookUpUIElementById["siteCode"].isReadOnly =  false;
                         }
+                        this.isPoValid = false;
                     } else {
                         this.caRecord.caPn = data.partNumber;
                         this.caRecord.mfgPartNumber = data.mfgPartNumber;
@@ -813,6 +816,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.lookUpUIElementById["caSupplier"].isReadOnly = true;
                         this.lookUpUIElementById["siteCode"].isReadOnly =  true;
                     }
+                    return data;
                 });
         }
     }
@@ -831,89 +835,93 @@ class CaIdentificationController extends CorrectiveActionController {
 
     saveData(cleanup) {
         if(this.validateRequiredField()){
-            this.caRecord.caSupplier = this.caRecord.caSupplier;
-            this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
-            this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
-            this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
-            let coRecordParams = angular.copy(this.caRecord);
-            var siteCodeList = this.caRecord.siteCodeList;
-            var locationCodeList = this.caRecord.locationCodeList;
-            if(coRecordParams.dateIdentified){
-                coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
-            }else{
-                coRecordParams.dateIdentified = $('#dateIdentified').val()? $('#dateIdentified').val() : null;
-            }
-            coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
-            coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
-            coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
-            coRecordParams.loginId = this.userData.loginId;
-            coRecordParams.isCaCreating = coRecordParams.casn? false : true;
-            coRecordParams.isCaUpdating = coRecordParams.isCaCreating? false : true;
-            if(cleanup){
-                if(!coRecordParams.isCaCreating){
-                    super.saveAndCleanup(coRecordParams, cleanup);
+            if(this.isPoValid){
+                this.caRecord.caSupplier = this.caRecord.caSupplier;
+                this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
+                this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
+                this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
+                let coRecordParams = angular.copy(this.caRecord);
+                var siteCodeList = this.caRecord.siteCodeList;
+                var locationCodeList = this.caRecord.locationCodeList;
+                if(coRecordParams.dateIdentified){
+                    coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
+                }else{
+                    coRecordParams.dateIdentified = $('#dateIdentified').val()? $('#dateIdentified').val() : null;
+                }
+                coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
+                coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
+                coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
+                coRecordParams.loginId = this.userData.loginId;
+                coRecordParams.isCaCreating = coRecordParams.casn? false : true;
+                coRecordParams.isCaUpdating = coRecordParams.isCaCreating? false : true;
+                if(cleanup){
+                    if(!coRecordParams.isCaCreating){
+                        super.saveAndCleanup(coRecordParams, cleanup);
+                    }
+                }else{
+                    this.caIdentificationService.saveCaIdentification(coRecordParams)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            if(this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM){
+                                this.domain.isCAFromAM = false
+                                this.$state.go('app.auditprocess.auditresult', this.stateParams);
+                            }
+                            else{
+                                if(this.caRecord.casn){
+                                    this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                                    super.setHeaderInfo(this.caRecord, this.parentScope);
+                                    this.caRecord.siteCodeList = siteCodeList;
+                                    this.caRecord.locationCodeList = locationCodeList;
+                                    this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                                    this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                                    this.caIdentificationData.caCode = data.caCode;
+                                    this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                                    this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                    this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                                    this.caIdentificationData.caCategories = data.caCategories;
+                                    this.eraseRedBorders();
+                                    this.updateViews();
+                                }else{
+                                    this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                                    super.setHeaderInfo(this.caRecord, this.parentScope);
+                                    this.caRecord.siteCodeList = siteCodeList;
+                                    this.caRecord.locationCodeList = locationCodeList;
+                                    this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                                    this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                                    this.caIdentificationData.caCode = data.caCode;
+                                    this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                                    this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                    this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                                    this.caIdentificationData.caCategories = data.caCategories;
+                                    this.eraseRedBorders();
+                                    this.updateViews();
+                                    this.caRecord.isCaViewOnly = false;
+
+                                    let CaList = this.domain.getCaGridList();
+                                    CaList.push(this.caRecord);
+                                    this.domain.setCaGridList(CaList);
+                                    this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length);
+
+                                    this.domain.setSelectedListRow(this.caRecord);
+                                }
+                                this.drawRedBorders();
+
+                            }
+                        }
+                    });
                 }
             }else{
-                this.caIdentificationService.saveCaIdentification(coRecordParams)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        if(this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM){
-                            this.domain.isCAFromAM = false
-                            this.$state.go('app.auditprocess.auditresult', this.stateParams);
-                        }
-                        else{
-                            if(this.caRecord.casn){
-                                this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                                super.setHeaderInfo(this.caRecord, this.parentScope);
-                                this.caRecord.siteCodeList = siteCodeList;
-                                this.caRecord.locationCodeList = locationCodeList;
-                                this.caIdentificationData.caProcessCodes = data.caProcessCodes;
-                                this.caIdentificationData.caDefectLocation = data.caDefectLocation;
-                                this.caIdentificationData.caCode = data.caCode;
-                                this.caIdentificationData.caCauseCodes = data.caCauseCodes;
-                                this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
-                                this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
-                                this.caIdentificationData.caCategories = data.caCategories;
-                                this.eraseRedBorders();
-                                this.updateViews();
-                            }else{
-                                this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                                super.setHeaderInfo(this.caRecord, this.parentScope);
-                                this.caRecord.siteCodeList = siteCodeList;
-                                this.caRecord.locationCodeList = locationCodeList;
-                                this.caIdentificationData.caProcessCodes = data.caProcessCodes;
-                                this.caIdentificationData.caDefectLocation = data.caDefectLocation;
-                                this.caIdentificationData.caCode = data.caCode;
-                                this.caIdentificationData.caCauseCodes = data.caCauseCodes;
-                                this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
-                                this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
-                                this.caIdentificationData.caCategories = data.caCategories;
-                                this.eraseRedBorders();
-                                this.updateViews();
-                                this.caRecord.isCaViewOnly = false;
-
-                                let CaList = this.domain.getCaGridList();
-                                CaList.push(this.caRecord);
-                                this.domain.setCaGridList(CaList);
-                                this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length);
-
-                                this.domain.setSelectedListRow(this.caRecord);
-                            }
-                            this.drawRedBorders();
-
-                        }
-                        // this.domain.setCAList(this.caListGridData);
-                    }
-                });
+                this.warningMessage = this.vari[0].PART_NOT_FOUND;   
+                angular.element('#warningMess').modal('show');
             }
         }else{
             this.drawRedBorders();
@@ -981,6 +989,9 @@ class CaIdentificationController extends CorrectiveActionController {
             isValid = isValid ? false : isValid;
         }
         if(this.lookUpUIElementById["caSupplier"].isRequired && this.isNullOrEmpty(this.caRecord.caSupplier)){
+            isValid = isValid ? false : isValid;
+        }
+        if(this.lookUpUIElementById["caLocation"].isRequired && this.isNullOrEmpty(this.caRecord.caLocation)){
             isValid = isValid ? false : isValid;
         }
         if(!isValid){
