@@ -804,7 +804,7 @@ class NcIdentificationController extends NonconformanceController {
                         return false;
                     }
                     if(this.partInfo.traceByDateCode == 'T' && !this.traceByLotGridData[i].dateCode){
-                        this.warningMessForLot = this.vari[0].LOT_CODE_BLANK_WARN;
+                        this.warningMessForLot = this.vari[0].DATE_CODE_BLANK_WARN;
                         angular.element('#traceByLot').modal('hide');
                         angular.element('#warningMessForLot').modal('show');
                         return false;
