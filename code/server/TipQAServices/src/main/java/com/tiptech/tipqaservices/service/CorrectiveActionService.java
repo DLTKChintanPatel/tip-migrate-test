@@ -529,7 +529,7 @@ public class CorrectiveActionService {
             }else{
                 CaTaskPlan caTaskPlanOrig = caTaskPlansFromDb.get(caTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(caTaskPlanOrig, caTaskPlan);
-                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
+                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "dateVerified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
                 updateTaskPlan(caTaskPlanDTO, caTaskPlanOrig, request, response);
                 this.updateTaskPlanMemoText(caTaskPlanDTO);
                 BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);
@@ -599,18 +599,17 @@ public class CorrectiveActionService {
         CaTaskPlanTemplateResponseDTO temp;
         List<CaTaskPlanTemplateLowerDTO> TaskPlanLower;
         List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO;
-        
-        List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), request.getBusinessUnit());
+        //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), businessUnitList);
         
         List<CaTaskPlanTemplateResponseDTO> response = new ArrayList();
-        List<String> businessUnits;
          
         if (CaTypeTaskPlanTemplateDTO.size() > 0) {    
-            businessUnits = new ArrayList<>();
             
             for(CaTypeTaskPlanTemplateDTO CaTypeTaskPlanTemplateDTO1 : CaTypeTaskPlanTemplateDTO){
                 //lgh - 1/29/2018: We only need the specific business unit from the CA Type associated template we are currently working with.
-                businessUnits.clear();
+                List<String> businessUnits = new ArrayList<>();
                 businessUnits.add(CaTypeTaskPlanTemplateDTO1.getBusinessUnit()); 
                 
                 CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(CaTypeTaskPlanTemplateDTO1.getTemplateName(), businessUnits);
@@ -627,10 +626,7 @@ public class CorrectiveActionService {
                 }               
             }
         } else {
-            //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            
-            CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null, businessUnits);
+            CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null, businessUnitList);
             
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
                 temp = new CaTaskPlanTemplateResponseDTO();
