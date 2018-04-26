@@ -4,7 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controller'
 var parentScope = {};
-var moduleType = "";
+var lookupParams = {};
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 
@@ -19,7 +19,7 @@ class LocationFindFormController{
         this.loginIdType = null;
         this.initialize();
     }
-    
+
     initialize(){
         this.locationListGridConfig = this.getLocationListGridConfig();
         this.locationListGridData = [];
@@ -40,12 +40,15 @@ class LocationFindFormController{
         let params ={
             locationCode: this.findForm.locationCode,
             description: this.findForm.description,
-            moduleType: moduleType,
+            moduleType: lookupParams.moduleType,
             businessUnit: this.userData.businessUnit,
             primaryContact: this.findForm.primaryContact,
             alternateContact: this.findForm.alternateContact,
             secondaryContact: this.findForm.secondaryContact,
+            useContractToLocation: (lookupParams.useContractToLocation && lookupParams.useContractToLocation == "T")? "T": "F",
+            contract: (lookupParams.contract)? lookupParams.contract: "",
         }
+
         this.dataService.getLocationList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
@@ -70,20 +73,20 @@ class LocationFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.locationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.locationRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.locationRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getLocationListGridColumns(lang){
@@ -92,12 +95,12 @@ class LocationFindFormController{
                 alignment: 'center',
                 dataField: 'locateCode',
                 caption: 'Location Code'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'locateCodeDesc',
                 caption: 'Description'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'appliesToAm',
@@ -264,7 +267,7 @@ class LocationFindFormController{
                 dataField: 'businessUnit',
                 caption: 'Business Unit'
             },
-            
+
         ];
         return columns;
     }
@@ -273,7 +276,7 @@ class LocationFindFormController{
         let dataGrid = getGridInstance(this.locationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.locationFindFormGridClickOK(selectedRows)
-        
+
     }
 
     locationGridClickCancel(){
@@ -302,7 +305,7 @@ class LocationFindFormController{
         this.loginIdType = 'alternate';
         openLoginIdFindForm(this);
     }
-    
+
     loginIdFindFormGridClickOK(rowData){
         angular.element('#loginIdQuery').modal('hide');
         openTab(event, 'findLocationQuery');
@@ -315,17 +318,15 @@ class LocationFindFormController{
                 this.findForm.alternateContact = rowData[0].loginId
             }
             this.loginIdType = null;
-        } 
+        }
     }
 
 }
 
-export function openLocationFindForm(pageScope, type){
-    
+export function openLocationFindForm(pageScope, params){
     openTab(event, 'findLocationQuery')
     parentScope = pageScope;
-    moduleType = type;
-    
+    lookupParams = params;
 }
 
 export default LocationFindFormController;

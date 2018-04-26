@@ -9,15 +9,14 @@ class OperationCodeController extends ComponentController{
         this.opCodeScope = $scope;
         this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
-        // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
-        //     this.gridCanEdit = false;
-        //     this.warningMessage = "You are not authorized to access operation Codes";
-        //     this.$state.go('error', {data: this.warningMessage });
-        // } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
-        //     this.gridCanEdit = true;
-        // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
-        //     this.gridCanEdit = false;
-        // }
+        if(!this.userData.menuAccessMap.SFEfrmGOperation828){
+            this.warningMessage = "You are not authorized to access operation Codes";
+            this.$state.go('error', {data: this.warningMessage });
+        } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
+            this.gridCanEdit = true;
+        } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
+            this.gridCanEdit = false;
+        }
          this.vari = this.dataService.returnLanguage();
         // if (!this.vari) {
         //     this.initLanguage($timeout);
@@ -93,6 +92,121 @@ class OperationCodeController extends ComponentController{
             this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
         };
     }
+
+    // save data
+    saveData(){
+        this.opCodeScope.$broadcast('SAVE_DATA');
+    }
+
+    cancelData(){
+        this.opCodeScope.$broadcast('CANCEL_DATA');
+    }
+
+    createNewOperationCode(){
+        this.opCodeScope.$broadcast('CREATE_OPERATION_CODE');
+    }
+
+    deleteOperationCode(){
+        this.opCodeScope.$broadcast('DELETE_OPERATION_CODE');
+    }
+
+    reactiveOperationCode(){
+        this.domain.currentSelectedOperationRecord.rstatus ="A";
+        let params ={
+            isOperationCodeDetailUpdated : true,
+            isOpCodeToSkillLevelRelUpdated: false,
+            isOpCodeToDefectCodeRelUpdated: false,
+            operationRecord: this.domain.currentSelectedOperationRecord,
+            opeartionCodeToSkillLevelList: [],
+            operationCodeToDefectCodeList:[]
+        }
+        this.dataService.saveOrUpdateOperationCodeData(params).then(data =>{
+            if(data.data.message == "DUPLICATE_OPERATION_CODE"){
+                this.warningMessage = this.vari[0][data.data.message]
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else if(data.data.message ){
+                this.warningMessage = data.data.message
+                angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else{
+                if(this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0){
+                    let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
+                    if(rowIndex > -1){
+                        this.domain.operationCodeGridData.splice(rowIndex, 1)
+                    }
+                }
+                if(this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0){
+                    let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
+                    if(rowIndex > -1){
+                        this.domain.currentOperationCodeGridResults.splice(rowIndex, 1)
+                    }
+                }
+                this.domain.currentSelectedOperationRecord = {}
+                this.$state.go("app.operationcode.operationcodelist")
+            }
+        })
+    }
+
+    openCopyOperationModal(){
+        this.newOperationCode = ""
+        this.newOperationCodeDesc = ""
+        angular.element("#copyOperationCodeModal").modal("show")
+    }
+
+    copyOperation(){
+        if((this.domain.currentSelectedOperationRecord.operationCode != this.newOperationCode) &&  (this.newOperationCode != "")){
+            let params = {
+                businessUnit: this.domain.currentSelectedOperationRecord.businessUnit,
+                oldOperationCode: this.domain.currentSelectedOperationRecord.operationCode,
+                newOperationCode: this.newOperationCode?  this.newOperationCode.toUpperCase(): "",
+                newOperationCodeDesc: this.newOperationCodeDesc
+            }
+            this.dataService.copyOperationCode(params).then(data =>{
+                if(data.data.message == "DUPLICATE_OPERATION_CODE"){
+                    this.warningMessage = this.vari[0].DUPLICATE_OPERATION_CODE
+                    angular.element("#copyOperationCodeModal").modal("hide")
+                    angular.element("#operationCodeWarningModal").modal("show")
+                }
+                else if(data.data.message){
+                    this.warningMessage = data.data.message
+                    angular.element("#copyOperationCodeModal").modal("hide")
+                    angular.element("#operationCodeWarningModal").modal("show")
+                } 
+                else{
+                    if(data.data.operationRecord){
+                        this.domain.operationCodeGridData.push(data.data.operationRecord);
+                        this.domain.currentRecordIndex = this.domain.operationCodeGridData.indexOf(data.data.operationRecord)
+                        // this.domain.currentOperationCodeGridResults.push(data.data.operationRecord)
+                        this.domain.currentSelectedOperationRecord = data.data.operationRecord
+                        this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
+                    }
+                }
+            })
+
+        }
+        else{
+            if(this.domain.currentSelectedOperationRecord.operationCode == this.newOperationCode){
+                this.warningMessage = this.vari[0].DUPLICATE_OPERATION_CODE
+                angular.element("#copyOperationCodeModal").modal("hide")
+                angular.element("#operationCodeWarningModal").modal("show")
+            }
+            else if(!this.newOperationCode || this.newOperationCode == ""){
+                this.warningMessage = this.vari[0].ENTER_OPERATION_CODE
+                angular.element("#copyOperationCodeModal").modal("hide")
+                angular.element("#operationCodeWarningModal").modal("show")
+            }
+        }
+    }
+
+    warningModalClickOk(){
+        if(this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE || this.warningMessage == this.vari[0].ENTER_OPERATION_CODE){
+            angular.element("#operationCodeWarningModal").modal("hide")
+            angular.element("#copyOperationCodeModal").modal("show")
+        }
+    }
+
+
 
 
 }

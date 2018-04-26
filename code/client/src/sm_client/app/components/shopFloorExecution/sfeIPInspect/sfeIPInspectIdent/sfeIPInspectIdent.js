@@ -6,13 +6,24 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-import sfeIPInspectIdentComponent from './sfeIPInspectIdent.component';
-import sfeIPInspectIdentService from './sfeIPInspectIdent.svc';
-// import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
-// import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
-// import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import ipInspectIdentService from '../../../ipInspect/ipInspectIdent/ipInspectIdent.svc';
 
-let sfeIPInspectIdent = angular.module('sfeIPInspectIdent', [
+import controller from '../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
+import template from '../../../ipInspect/ipInspectIdent/ipInspectIdent.html!text';
+
+let ipInspectIdentComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+
+let ipInspectIdent = angular.module('sfeipinspectident', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -24,7 +35,7 @@ let sfeIPInspectIdent = angular.module('sfeIPInspectIdent', [
                 template: '<sfeipinspectident></sfeipinspectident>'
             });
     })
-.directive('sfeipinspectident', sfeIPInspectIdentComponent)
-.factory('sfeIPInspectIdentService', sfeIPInspectIdentService.factory);
+.directive('sfeipinspectident', ipInspectIdentComponent)
+.factory('ipInspectIdentService', ipInspectIdentService.factory);
 
-export default sfeIPInspectIdent;
+export default ipInspectIdent;

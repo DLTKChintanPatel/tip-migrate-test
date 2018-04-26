@@ -10,6 +10,10 @@ class OperationCodeDefectRelationService
     getOperationDefectRelationList(params){
         return this.dataService.getOperationDefectRelationList(params).then(result => result.data);
     }
+
+    saveOrUpdateOperationCodeData(params){
+        return this.dataService.saveOrUpdateOperationCodeData(params).then(result => result.data);
+    }
     
     getDefectRelationGridColumns(lang) {
         let columns = [
@@ -22,7 +26,7 @@ class OperationCodeDefectRelationService
             {
                 allowEditing: false,
                 alignment: 'center',
-                dataField: 'operationDescription',
+                dataField: 'defectCodeDesc',
                 caption: lang.DESCRIPTION
             }, 
             {

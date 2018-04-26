@@ -17,7 +17,7 @@ class FactoryFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.factoryListGridConfig = this.getFactoryListGridConfig();
         this.factoryListGridData = [];
@@ -65,20 +65,20 @@ class FactoryFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.factoryListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.factoryRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.factoryRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getFactoryListGridColumns(lang){
@@ -87,12 +87,12 @@ class FactoryFindFormController{
                 alignment: 'center',
                 dataField: 'factoryCode',
                 caption: 'Factory Code'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'factoryDesc',
                 caption: 'Description'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -128,7 +128,7 @@ class FactoryFindFormController{
                 dataField: 'appliesToDm',
                 caption: 'Applies to DM'
             },
-            
+
         ];
         return columns;
     }
@@ -137,7 +137,7 @@ class FactoryFindFormController{
         let dataGrid = getGridInstance(this.factoryListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.factoryFindFormGridClickOK(selectedRows)
-        
+
     }
 
     factoryGridClickCancel(){
@@ -152,11 +152,11 @@ class FactoryFindFormController{
 }
 
 export function openFactoryFindForm(pageScope, type){
-    
+
     openTab(event, 'findFactoryQuery')
     parentScope = pageScope;
     moduleType = type;
-    
+
 }
 
 export default FactoryFindFormController;

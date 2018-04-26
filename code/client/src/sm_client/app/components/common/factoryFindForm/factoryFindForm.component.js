@@ -19,7 +19,6 @@ let factoryFindFormComponent = function(){
             lang: '=',
             fieldname: '=',
             pagescope: '=',
-           
 		},
 		bindToController: true
 	};

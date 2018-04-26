@@ -428,6 +428,14 @@ class DataService {
     // getNonConformanceReassignPersonOrApprovalGroup(queryData) {
     //     return this.doPut('findPersonOrApprGrp', queryData);
     // }
+    getIPTypeList() {
+        return this.doPut('IPTypeList');
+    }
+
+    getIPPwAdmin() {
+        return this.doPut('ip/pwAdmin');
+    }
+
     getIpInspectList(params) {
         return this.doPut('IPInspectList', params);
     }
@@ -2342,7 +2350,21 @@ class DataService {
 
 	findRepairOrderList(params){
         return this.doPut('find/getRepairOrder', params);
-    }    //PwAdmins
+    }    
+
+    getInspectionSkillLevelList(params){
+        return this.doPut('/find/getInspectionSkillLevelList', params);
+    }
+
+    getDefectCodesList(params){
+        return this.doPut('/find/getDefectCodesList', params);
+    }
+    
+    //PwAdmins
+
+    findOperationList( params ) {
+        return this.doPut( 'find/findOperationList', params );
+    }
 
     getNcPwAdmin(params){
         return this.doPut('nc/pwAdmin', params);
@@ -2421,6 +2443,10 @@ class DataService {
         return this.doPut('sf/getTransactionsHistory',params);
     }
 
+    clockOnValidation(params){
+        return this.doPut('sf/clockOnValidation',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
@@ -2457,10 +2483,6 @@ class DataService {
     // Find Forms
     findWorkOrderList( params ) {
         return this.doPut( 'sf/findWorkOrderList', params );
-    }
-
-    findOperationList( params ) {
-        return this.doPut( 'sf/findOperationList', params );
     }
 
     getShopRecordToolsData(params){
@@ -2519,7 +2541,7 @@ class DataService {
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
     }
-    
+
     getOperationCodeAuditTrail(params){
         return this.doPut('/getOperationCodeAuditTrail', params);
     }
@@ -2527,15 +2549,36 @@ class DataService {
     getOperationSkillRelationList(params){
         return this.doPut('getOperationSkillRelationList', params);
     }
-    
+
     getOperationDefectRelationList(params){
         return this.doPut('getOperationDefectRelationList', params);
     }
 
+    saveOrUpdateOperationCodeData(params){
+        return this.doPut('saveOrUpdateOperationCodeData', params);
+    }
+
+    getRouteCodeRemplateAndOpenWOWaitingOperationRouting(params){
+        return this.doPut('sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params);
+    }
+
+    updateRouteCodeTemplateList(params){
+        return this.doPut('sf/updateRouteCodeTemplateList', params);
+    }
+
+    updateOpenWOWithOperationRoutingRecords(params){
+        return this.doPut('sf/updateOpenWOWithOperationRoutingRecords', params);
+    }
+
+    copyOperationCode(params){
+        return this.doPut('/copyOperationCode', params);
+    }
+
+
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);
     }
-    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

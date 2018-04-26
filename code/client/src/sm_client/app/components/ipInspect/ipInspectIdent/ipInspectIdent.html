@@ -1,0 +1,43 @@
+<div role="tabpanel" class="tab-pane active" id="tab_ipInspectIdent">
+    <div id="IPInspectIdent" class="white-bk">
+        <div>
+            <input type="date" readonly ng-model="vm.domain.selectRow.dateModified" />
+            <input type="text" readonly ng-model="vm.domain.selectRow.whoModified" />
+            <input type="number" readonly ng-model="vm.domain.selectRow.revision" />
+            <div class="div-display-inline">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.auditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+            </div>
+        </div>
+        <div>
+            <div class="div-display-inline">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+            </div>
+        </div>
+        <div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div class="fixed-footer-button">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFields()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].SAVE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.getSiteDetails()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+

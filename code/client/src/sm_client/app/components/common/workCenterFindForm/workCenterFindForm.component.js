@@ -18,7 +18,7 @@ let workCenterFindFormComponent = function(){
 		scope: {
             lang: '=',
             fieldname: '=',
-			pagescope: '='
+						pagescope: '='
 		},
 		bindToController: true
 	};
