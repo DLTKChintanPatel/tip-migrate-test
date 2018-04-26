@@ -4,23 +4,24 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
+import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
-import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
-import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
-import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
-import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
-
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -1530,25 +1531,27 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncContract",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "CONTRACT",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncContract",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openContractFindForm",
             },
             {
                 id: "ncProject",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROJECT",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncProject",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openProjectFindForm",
             },
             {
                 id: "ncPriority",
@@ -2500,6 +2503,30 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#workCenterQuery').modal('hide');
         this.ncRecord.workCenter = selectedRow.workCenter;
         this.dataModified();
+    }
+
+    openProjectFindForm(){
+        let findFormParams = {};
+        findFormParams.useProgramToProject = this.ncType.useProgramToProject;
+        findFormParams.programCode = this.ncRecord.ncProgramcode;
+
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this, findFormParams);
+    }
+
+    projectFindFormGridClickOK(selectedRow){
+        angular.element('#projectQuery').modal('hide');
+        this.ncRecord.ncProject = selectedRow[0].project;
+    }
+
+    openContractFindForm(){
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+
+    contractFindFormGridClickOK(selectedRow){
+        angular.element('#contractQuery').modal('hide');
+        this.ncRecord.ncContract = selectedRow[0].contract;
     }
 
 }
