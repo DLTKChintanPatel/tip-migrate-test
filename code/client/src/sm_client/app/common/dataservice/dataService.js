@@ -428,6 +428,10 @@ class DataService {
         return this.doPut('IPTypeList');
     }
 
+    getIPPwAdmin() {
+        return this.doPut('ip/pwAdmin');
+    }
+
     getIpInspectList(params) {
         return this.doPut('IPInspectList', params);
     }

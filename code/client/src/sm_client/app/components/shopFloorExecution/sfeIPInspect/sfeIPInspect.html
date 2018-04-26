@@ -2,7 +2,7 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="sfeIPListing" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="sfeiplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
+                <a id="sfeiplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist({ from: 'SFE', domain: this.domain})"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].LISTING}}
                     </a>
@@ -26,7 +26,7 @@
                     </a>
             </li>
             <li style="float:right">
-                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.sfeIPAccess != 'E'" ng-click="vm.createIPInspect()" align="right">{{vm.vari[0].CREATE_IP_INSPECTION}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.sfeIPAccess != 'E' || vm.domain.sfePwAdmin.shopFloorInspection === 'F'" ng-click="vm.createIPInspect()" align="right">{{vm.vari[0].CREATE_IP_INSPECTION}}</button>
             </li>
         </ul> 
     </div>
@@ -67,7 +67,7 @@
                         <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveIPRecord()">{{vm.vari[0].OK}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveIPRecord()" ng-disabled="!vm.newRec.lotQty">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -76,8 +76,8 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="row" style="margin: -15px 0px -15px 0px">
-                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].IP_TYPE}}IP Type</label><br />
-                                <select ng-model="vm.newRec.typeCode" ng-options="type.typeCode as type.typeDesc for type in vm.ipTypes" class="form-control" style="margin: -15px 0px -15px 0px"></select>
+                                <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].IP_TYPE}}</label><br />
+                                <select ng-model="vm.newRec.typeCode" ng-options="type.typeCode as type.typeDesc for type in vm.domain.ipTypes" class="form-control" style="margin: -15px 0px -15px 0px"></select>
                             </div >
                             <div class="row" style="margin: -15px 0px -15px 0px">
                                 <label style="margin: -15px 0px -15px 0px">{{ vm.vari[0].INSPQTY}}</label><br />

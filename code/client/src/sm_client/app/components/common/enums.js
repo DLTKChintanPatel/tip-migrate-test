@@ -118,13 +118,13 @@ class Enums {
         ];
 
         this.iptype = [
-            '',
             'L',
             'F',
             'R',
             'E',
             'S',
-            'D'
+            'D',
+            ''
         ]
 
         /**Module Names*/
