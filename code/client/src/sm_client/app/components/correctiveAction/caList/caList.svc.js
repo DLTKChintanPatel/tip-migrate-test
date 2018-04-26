@@ -94,7 +94,7 @@ class caListService {
                 alignment: 'center',
                 dataField: 'processDateCls',
                 dataType: "date",
-                caption: lang.DATE_CLOSED
+                caption: lang.DATE_COMPLETED
             },
             {            
                 alignment: 'center',
@@ -219,7 +219,12 @@ class caListService {
                 alignment: 'center',
                 dataField: 'typeRev',
                 dataType: "date",
-                caption: lang.DATE_ACTION_DUE
+                caption: lang.TYPE_REV
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caBuyer',
+                caption: lang.Buyer
             },
             {            
                 alignment: 'center',

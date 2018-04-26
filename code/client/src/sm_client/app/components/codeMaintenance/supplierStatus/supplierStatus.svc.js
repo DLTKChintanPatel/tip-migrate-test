@@ -105,6 +105,12 @@ class SupplierStatusService
                 dataType: 'date',
                 caption: lang.DATE_REVISED
             }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
         ];
         return columns;
   }
