@@ -1243,6 +1243,11 @@ public class NonconformanceService {
         pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 
+        validation = ValidationType.fromString(aType.getProjectValidate());
+        resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
+        pass = resultPair.isSuccessful && pass;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
         if (!pass) {
            tempMessage = "Record not saved due to the following validation problems: "
                    + System.lineSeparator() + tempMessage;
