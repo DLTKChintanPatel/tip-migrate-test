@@ -366,7 +366,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 dataSourceName: "caRecord",
                 bindValue: "caLocation",
                 dropdownselection: "locationCodeList",
-                ngClickEventName: "openCaLocationFindForm"
+                ngClickEventName: "openLocationFindForm"
             },
         ];
         this.quantityView = [
@@ -1365,9 +1365,12 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     //location find form
-    openCaLocationFindForm(){
+    openLocationFindForm(){
+        let findFormParams = {};
+        findFormParams.moduleType = "CA";
+
         angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, "CA");
+        openLocationFindForm(this, findFormParams);
     }
 
     locationFindFormGridClickOK(RowData){

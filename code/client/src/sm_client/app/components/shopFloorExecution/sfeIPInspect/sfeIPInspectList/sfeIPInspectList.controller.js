@@ -6,15 +6,15 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 
 
 class SfeIPInspectListController extends SfeIPInspectController{
-    constructor(sfeIPInspectListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sfeIPInspectList', dataService, shopfloorexecutiondomain, sfeIPInspectListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(sfeIpInspectListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('sfeIpInspectList', dataService, shopfloorexecutiondomain, sfeIpInspectListService, $state, $stateParams, $q, $scope, $timeout);
         
         this.$stateParams = $stateParams;
         $log.info("IPInspect Constructor for[",name,"]");
 
         this.parentScope = $scope.$parent.$parent.vm;
-        this.ipService = sfeIPInspectListService;
-        this.sfeIPInspectionGridContainer = 'sfeIPInspectionGridContainer';
+        this.ipService = sfeIpInspectListService;
+        this.sfeIPInspectListGridContainer = 'sfeIPInspectListGridContainer';
         this.sfeIPListgridCanEdit = false;
         this.partOnHold = false;
         this.selectedPartNumber = null;
@@ -34,6 +34,12 @@ class SfeIPInspectListController extends SfeIPInspectController{
                 this.getGridData(self.vari[0]);
             });       
         }
+
+        this.activate();
+    }
+
+    activate() {
+        super.activate();
     }
 
     getListGridConfig(lang) {
@@ -74,8 +80,8 @@ class SfeIPInspectListController extends SfeIPInspectController{
                 "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,                        
             };
-        return this.ipService.getIPInspectionListing(parms).then(data => {
-                $log.info('getGridData Received: ', data);
+            this.ipService.getIPInspectionListing(parms).then(data => {
+                $log.info('IPInspectList Received: ', data);
                 if ( data.message ) {
                     // error message
                     if ( lang[data.message] ) {

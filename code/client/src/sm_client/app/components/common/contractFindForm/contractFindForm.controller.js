@@ -15,7 +15,7 @@ class ContractFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.contractListGridConfig = this.getContractListGridConfig();
         this.contractListGridData = [];
@@ -50,9 +50,7 @@ class ContractFindFormController{
             }
             else{
                 this.contractListGridData = data.data.projectList;
-                if(!this.contractListGridData || !(this.contractListGridData.length > 0) ){
-                    this.isOKDisabled = true
-                }
+                this.isOKDisabled = (!this.contractListGridData || (this.contractListGridData.length == 0));
             }
         });
     }
@@ -66,20 +64,20 @@ class ContractFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.contractListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.contractRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.contractRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getContractListGridColumns(lang){
@@ -98,12 +96,12 @@ class ContractFindFormController{
                 alignment: 'center',
                 dataField: 'project',
                 caption: 'Project'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'projectDesc',
                 caption: 'Project Description'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'priorityRating',
@@ -127,7 +125,7 @@ class ContractFindFormController{
         let dataGrid = getGridInstance(this.contractListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.contractFindFormGridClickOK(selectedRows)
-        
+
     }
 
     contractGridClickCancel(){
@@ -142,10 +140,8 @@ class ContractFindFormController{
 }
 
 export function openContractFindForm(pageScope, type){
-    
-    openTab(event, 'findContractQuery')
     parentScope = pageScope;
-    
+    openTab(event, 'findContractQuery');
 }
 
 export default ContractFindFormController;

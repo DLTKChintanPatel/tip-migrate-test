@@ -2,7 +2,7 @@
 import template from './sfeIPInspectList.html!text';
 import controller from './sfeIPInspectList.controller';
 
-let sfeIPInspectListComponent = function(){
+let sfeIpInspectListComponent = function(){
 	return {
 		template,
 		controller,
@@ -13,4 +13,4 @@ let sfeIPInspectListComponent = function(){
 	};
 };
 
-export default sfeIPInspectListComponent;
+export default sfeIpInspectListComponent;

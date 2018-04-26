@@ -2,7 +2,10 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
 var parentScope = {};
+var params = {};
+var ffo;
 
 class AlternatePartFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -12,14 +15,14 @@ class AlternatePartFindFormController{
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        ffo = this;
     }
-    
+
     initialize(){
         this.alternatePartListGridConfig = this.getAlternatePartListGridConfig();
         this.alternatePartListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
     isNullOrEmpty(field){
@@ -27,6 +30,18 @@ class AlternatePartFindFormController{
             return true
         }
         return false
+    }
+
+    setup() {
+        if (this.isNullOrEmpty(params.partNumber)) {
+            parentScope.warningMessage = this.lang.ENTER_VALID_PART_NUMBER;
+            angular.element('#alternatePartQuery').modal('hide');
+            angular.element('#warningMess').modal('show');
+            return false;
+        } else {
+            this.findForm.partNumber = params.partNumber;
+            return true;
+        }
     }
 
     findAlternatePart(){
@@ -47,11 +62,13 @@ class AlternatePartFindFormController{
 
         this.dataService.findAlternatePartList(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message;
+                parentScope.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             }
             else{
                 this.alternatePartListGridData = data.data.altItemList;
+                var dataGrid = getGridInstance(this.alternatePartListGridContainer);
+                dataGrid.refresh();
             }
         });
     }
@@ -65,20 +82,20 @@ class AlternatePartFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.alternatePartListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.alternatePartRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.alternatePartRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getAlternatePartListGridColumns(lang){
@@ -148,7 +165,7 @@ class AlternatePartFindFormController{
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
             },
-           
+
         ]
 
         return this.columns;
@@ -165,13 +182,27 @@ class AlternatePartFindFormController{
     clearFields(){
         this.findForm ={}
         this.findForm.routingReleased = true;
-        this.alternatePartRowData = {}
+        this.alternatePartRowData = {};
     }
 }
 
-export function openAlternatePartFindForm(pageScope){
-    angular.element('#alternatePartQueryTab').trigger('click');
+export function openAlternatePartFindForm(pageScope, param){
     parentScope = pageScope;
+    params.partNumber = param;
+    ffo.setup();
+    // if () {
+        openTab(event, 'findAlternatePartQuery');
+    // }
+
+    // angular.element('#alternatePartQueryTab').trigger('click');
+    // if (isNullOrEmpty(partNumber)) {
+    //     this.warningMessage = data.data.message;
+    //     angular.element('#warningMess').modal('show');
+    // } else {
+    //     angular.element('#alternatePartQueryTab').trigger('click');
+    //     parentScope = pageScope;
+
+    // }
 }
 
 export default AlternatePartFindFormController;

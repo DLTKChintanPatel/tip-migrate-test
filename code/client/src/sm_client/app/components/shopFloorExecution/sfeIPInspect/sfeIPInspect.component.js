@@ -1,12 +1,16 @@
 'use strict';
 
 import template from './sfeipinspect.html!text';
+import controller from './sfeIpInspectState.controller';
 
 let sfeIPInspectComponent = function(){
     return {
         template,
-        restrict: 'E',
-        scope: {}
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
     };
 };
 

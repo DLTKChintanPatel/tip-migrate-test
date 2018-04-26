@@ -424,6 +424,10 @@ class DataService {
     // getNonConformanceReassignPersonOrApprovalGroup(queryData) {
     //     return this.doPut('findPersonOrApprGrp', queryData);
     // }
+    getIPTypeList() {
+        return this.doPut('IPTypeList');
+    }
+
     getIpInspectList(params) {
         return this.doPut('IPInspectList', params);
     }
@@ -2350,6 +2354,10 @@ class DataService {
     
     //PwAdmins
 
+    findOperationList( params ) {
+        return this.doPut( 'find/findOperationList', params );
+    }
+
     getNcPwAdmin(params){
         return this.doPut('nc/pwAdmin', params);
     }
@@ -2427,6 +2435,10 @@ class DataService {
         return this.doPut('sf/getTransactionsHistory',params);
     }
 
+    clockOnValidation(params){
+        return this.doPut('sf/clockOnValidation',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
@@ -2463,10 +2475,6 @@ class DataService {
     // Find Forms
     findWorkOrderList( params ) {
         return this.doPut( 'sf/findWorkOrderList', params );
-    }
-
-    findOperationList( params ) {
-        return this.doPut( 'sf/findOperationList', params );
     }
 
     getShopRecordToolsData(params){
@@ -2525,7 +2533,7 @@ class DataService {
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
     }
-    
+
     getOperationCodeAuditTrail(params){
         return this.doPut('/getOperationCodeAuditTrail', params);
     }
@@ -2533,7 +2541,7 @@ class DataService {
     getOperationSkillRelationList(params){
         return this.doPut('getOperationSkillRelationList', params);
     }
-    
+
     getOperationDefectRelationList(params){
         return this.doPut('getOperationDefectRelationList', params);
     }
@@ -2562,7 +2570,7 @@ class DataService {
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);
     }
-    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
