@@ -11,20 +11,33 @@ import ncIdentificationComponent from './ncIdentification.component';
 import ncIdentificationService from './ncIdentification.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
-// import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
-import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import AlternatePartFindForm from '../../common/alternatePartFindForm/alternatePartFindForm';
+import ContractFindForm from '../../common/contractFindForm/contractFindForm';
+import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import LocationFindForm from '../../common/locationFindForm/locationFindForm.controller';
+import OperationFindForm from '../../common/operationFindForm/operationFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
-import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import ProductGroupFindForm from '../../common/productGroupFindForm/productGroupFindForm';
+import ProductSubGroupFindForm from '../../common/productSubGroupFindForm/productSubGroupFindForm';
+import ProgramFindForm from '../../common/programFindForm/programFindForm';
+import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import RecieverFindForm from '../../common/receiverFindForm/receiverFindForm';
-import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import LocationFindForm from '../../common/locationFindForm/locationFindForm.controller';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+
 
 let ncIdentification = angular.module('ncIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform', 'infodrilldownform', 'locationfindform'])
+    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
+    'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
+    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', 'workcenterfindform',
+    'projectfindform', 'contractfindform',
+])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 

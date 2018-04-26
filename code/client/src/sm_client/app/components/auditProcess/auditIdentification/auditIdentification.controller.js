@@ -594,7 +594,7 @@ class AuditIdentificationController extends AuditProcessController {
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "locationCodeList",
                 bindValue: "location",
-                ngClickEventName: "openAmLocationFindForm",
+                ngClickEventName: "openLocationFindForm",
             },
             {
                 id: 11,
@@ -1931,10 +1931,14 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     //Location find form
-    openAmLocationFindForm(){
+    openLocationFindForm(){
+        let findFormParams = {};
+        findFormParams.moduleType = "AM";
+
         angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, "AM");
+        openLocationFindForm(this, findFormParams);
     }
+
     locationFindFormGridClickOK(RowData){
         angular.element('#locationQuery').modal('hide');
         this.auditIdentificationData.amRecord.location = RowData[0].locateCode;

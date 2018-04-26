@@ -2,8 +2,9 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-var parentScope = {};
 
+var parentScope = {};
+var lookupParams = {};
 
 class ProjectFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -15,7 +16,7 @@ class ProjectFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.projectListGridConfig = this.getProjectListGridConfig();
         this.projectListGridData = [];
@@ -41,18 +42,18 @@ class ProjectFindFormController{
             contract: this.findForm.contract,
             priorityRating: this.findForm.priorityRating,
             contractType: this.findForm.contractType,
+            useProgramToProject: (lookupParams.useProgramToProject && lookupParams.useProgramToProject == "T")? "T": "F",
+            programCode: (lookupParams.programCode)? lookupParams.programCode: "",
         }
         this.dataService.getProjectList(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message;
+                parentScope.warningMessage = data.data.message;
                 angular.element('#projectQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else{
                 this.projectListGridData = data.data.projectList;
-                if(!this.projectListGridData || !(this.projectListGridData.length > 0) ){
-                    this.isOKDisabled = true
-                }
+                this.isOKDisabled = (!this.projectListGridData || (this.projectListGridData.length == 0));
             }
         });
     }
@@ -66,20 +67,20 @@ class ProjectFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.projectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.projectRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.projectRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getProjectListGridColumns(lang){
@@ -88,12 +89,12 @@ class ProjectFindFormController{
                 alignment: 'center',
                 dataField: 'project',
                 caption: 'Project'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'projectDesc',
                 caption: 'Project Description'
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'contract',
@@ -127,7 +128,7 @@ class ProjectFindFormController{
         let dataGrid = getGridInstance(this.projectListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.projectFindFormGridClickOK(selectedRows)
-        
+
     }
 
     projectGridClickCancel(){
@@ -141,11 +142,14 @@ class ProjectFindFormController{
 
 }
 
-export function openProjectFindForm(pageScope, type){
-    
-    openTab(event, 'findProjectQuery')
+export function openProjectFindForm(pageScope, params){
     parentScope = pageScope;
-    
+    openTab(event, 'findProjectQuery');
+    if (params) {
+        lookupParams = params;
+    } else {
+        lookupParams ={};
+    }
 }
 
 export default ProjectFindFormController;

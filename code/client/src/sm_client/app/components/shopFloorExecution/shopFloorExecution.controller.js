@@ -186,9 +186,9 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("qeQueryBegin");
         this.isQuickQueryEntry = true;
         this.QEValue = this.QEValue.trim();
-        //clearing originalOperationGridData list to fix a bug. 
+        //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
-        this.domain.originalOperationGridData = []; 
+        this.domain.originalOperationGridData = [];
         if (this.QEValue) {
             // add item to the MRU list
             this.addToArray(this.mruValues, this.QEValue, 10);
@@ -444,6 +444,7 @@ class ShopFloorExecutionController extends ComponentController {
     openQEFind() {
         $log.info("openQEFind");
         // TODO
+        let findFormParams = {};
         switch (this.domain.QEChoice) {
             case "SN":
                 //
@@ -453,12 +454,16 @@ class ShopFloorExecutionController extends ComponentController {
                 openPartNumberFindForm(this);
                 break;
             case "LO":
+                findFormParams.appliesTo = ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"];
+
                 angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this, ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"]);
+                openOperationFindForm(this, findFormParams);
                 break;
             case "NO":
+                findFormParams.appliesTo = ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"];
+
                 angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this, ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"]);
+                openOperationFindForm(this, findFormParams);
                 break;
             case "WO":
                 angular.element('#WorkOrderFind').modal('show');
@@ -958,7 +963,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     warningClickOk() {
-        angular.element("#warningModalParent").modal("hide");        
+        angular.element("#warningModalParent").modal("hide");
         if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
             angular.element("#supervisorOverride").modal("show");
         }
@@ -969,7 +974,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
         else if (this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.isQuickQueryEntry && (this.domain.current.gridData.length == 1)){
-            angular.element('#qeInput').focus();            
+            angular.element('#qeInput').focus();
         }
         this.isQuickQueryEntry = false;
     }

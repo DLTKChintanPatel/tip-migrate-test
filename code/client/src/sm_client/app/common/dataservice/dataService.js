@@ -2358,6 +2358,10 @@ class DataService {
     
     //PwAdmins
 
+    findOperationList( params ) {
+        return this.doPut( 'find/findOperationList', params );
+    }
+
     getNcPwAdmin(params){
         return this.doPut('nc/pwAdmin', params);
     }
@@ -2477,10 +2481,6 @@ class DataService {
         return this.doPut( 'sf/findWorkOrderList', params );
     }
 
-    findOperationList( params ) {
-        return this.doPut( 'sf/findOperationList', params );
-    }
-
     getShopRecordToolsData(params){
         return this.doPut( 'sf/shopRecordTools', params );
     }
@@ -2537,7 +2537,7 @@ class DataService {
     getOperationCodeQueryResult(params){
         return this.doPut('/getOperationCodeQueryResult', params);
     }
-    
+
     getOperationCodeAuditTrail(params){
         return this.doPut('/getOperationCodeAuditTrail', params);
     }
@@ -2545,7 +2545,7 @@ class DataService {
     getOperationSkillRelationList(params){
         return this.doPut('getOperationSkillRelationList', params);
     }
-    
+
     getOperationDefectRelationList(params){
         return this.doPut('getOperationDefectRelationList', params);
     }
@@ -2574,7 +2574,7 @@ class DataService {
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);
     }
-    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
