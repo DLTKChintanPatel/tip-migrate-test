@@ -27,6 +27,7 @@ public class OperationCodeQueryRequestDTO {
     private String opControlManufacturing;
     private String opControlOsp;
     private String reworkStep;
+    private String useForFaiProcessing;
 
     public String getOperationCode() {
         return operationCode;
@@ -162,6 +163,14 @@ public class OperationCodeQueryRequestDTO {
 
     public void setReworkStep(String reworkStep) {
         this.reworkStep = reworkStep;
+    }
+
+    public String getUseForFaiProcessing() {
+        return useForFaiProcessing;
+    }
+
+    public void setUseForFaiProcessing(String useForFaiProcessing) {
+        this.useForFaiProcessing = useForFaiProcessing;
     }
     
     

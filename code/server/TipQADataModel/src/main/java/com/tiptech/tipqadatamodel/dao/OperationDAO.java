@@ -121,6 +121,11 @@ public class OperationDAO extends BaseDAO {
         if(!isNullorEmpty(request.getReworkStep())){
             cr.add(Restrictions.eq("reworkStep", request.getReworkStep()));
         }
+        
+        if(!isNullorEmpty(request.getUseForFaiProcessing())){
+            cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
+        }
+        
         List<GOperation> resultList = null;
         resultList = cr.list();
         response.setOperationCodeList(resultList);
