@@ -29,7 +29,6 @@ import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
-import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -87,6 +86,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -149,6 +149,9 @@ public class InspectionService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     final static Logger logger = LogManager.getLogger(InspectionService.class);
     long displayNum = 1;
@@ -1928,4 +1931,11 @@ public class InspectionService {
         return attachGrp;
     }
     //31945 ends
+    
+    public IpPwAdminResponseDTO getPwAdmin() throws Exception {
+        IpPwadmin pwa = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), IpPwadmin.class);
+        IpPwAdminResponseDTO response = new IpPwAdminResponseDTO();
+        response.setIpPwadmin( pwa );
+        return response;
+    }
 }
