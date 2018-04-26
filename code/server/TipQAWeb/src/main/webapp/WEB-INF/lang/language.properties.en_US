@@ -1882,6 +1882,7 @@ AM = Audit Management
 CA = Corrective Action
 SI = Source Inspection
 SM = Supplier Master
+IP = In-process Inspection
 
 ## Serial Number Range
 SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
@@ -2013,6 +2014,7 @@ OPERATION_STATUS = Operation Status
 STEP_ORDER = Step Order
 STEP_ORDER_DESC = Step Order Description
 OPERATION_CODE = Operation Code
+OPERATION_DESC = Operation Description
 OPERATION_METHOD = Operation Method
 SUB_STEP_ORDER = Sub Step Order
 MFG_COMPLETION_QTY = Mfg Completion Qty
