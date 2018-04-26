@@ -55,7 +55,6 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
@@ -68,15 +67,14 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
-//import com.tiptech.tipqaservices.dto.SFEClockDTO;
-import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
@@ -97,9 +95,11 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.commons.lang3.time.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -130,7 +130,7 @@ public class ShopFloorService {
 
     @Autowired
     private SfeClockDAO sfeClockDAO;
-    
+
     @Autowired
     private GRouteCodeDAO routeCodeDAO;
 
@@ -148,7 +148,7 @@ public class ShopFloorService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
 
@@ -190,7 +190,7 @@ public class ShopFloorService {
     
     @Autowired
     private ToolUsageService toolUsageService;
-    
+
     @Autowired
     private GRouteOperationStepsDAO gRouteOperationStepsDAO;
     
@@ -580,68 +580,6 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEFindOperationResponseDTO findOperationList ( SFEFindOperationRequestDTO req ) {
-
-        List<String> buList = new ArrayList<>();
-        buList.add( userInfo.getBusinessUnit() );
-        if ( userInfo.getMasterBusinessUnit() != null ) {
-            buList.add( userInfo.getMasterBusinessUnit() );
-        }
-        List<String> criteria = new ArrayList<>();
-
-        if ( req.getOperationCode() != null ) {
-            String str = "G_OPERATION.OPERATION_CODE LIKE '" + req.getOperationCode() + "'";
-            criteria.add( str );
-        }
-        if ( req.getOperationDesc() != null ) {
-            String str = "G_OPERATION.OPERATION_DESC LIKE '" + req.getOperationDesc() + "'";
-            criteria.add( str );
-        }
-        if ( req.getLaunchExternalType() != null ) {
-            String str = "G_OPERATION.LAUNCH_EXTERNAL_TYPE = '" + req.getLaunchExternalType() + "'";
-            criteria.add( str );
-        }
-        if ( req.getReworkStep() != null ) {
-            String str = "G_OPERATION.REWORK_STEP = '" + req.getReworkStep() + "'";
-            criteria.add( str );
-        }
-        if ( req.getOpControlInspection() != null ) {
-            String str = "G_OPERATION.OP_CONTROL_INSPECTION = '" + req.getOpControlInspection() + "'";
-            criteria.add( str );
-        }
-        if ( req.getOpControlManufacturing() != null ) {
-            String str = "G_OPERATION.OP_CONTROL_MANUFACTURING = '" + req.getOpControlManufacturing() + "'";
-            criteria.add( str );
-        }
-        if ( req.getOpControlOsp() != null ) {
-            String str = "G_OPERATION.OP_CONTROL_OSP = '" + req.getOpControlOsp() + "'";
-            criteria.add( str );
-        }
-        List<String> appliesTo = req.getAppliesTo();
-        if ( appliesTo != null && appliesTo.size() > 0 ) {
-            StringBuilder sb = new StringBuilder( 1024 );
-            sb.append( "(" );
-            for ( String apto : appliesTo ) {
-                if ( sb.length() > 4 ) {
-                    sb.append( " OR " );
-                }
-                sb.append( "G_OPERATION." );
-                sb.append( apto.toUpperCase() );
-                sb.append( " = 'T'" );
-            }
-            sb.append( ")" );
-            criteria.add( sb.toString() );
-        }
-
-        List<SFEOperationDTO> temp = shopFloorDAO.findOperationList( buList, criteria );
-
-        SFEFindOperationResponseDTO response = new SFEFindOperationResponseDTO();
-
-        response.setList( temp );
-
-        return response;
-    }
-
     public SFEOperationNotesResponseDTO getOperationNotes ( SFEOperationNotesRequestDTO req ) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
         GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps( req.getStepSn(), req.getBusinessUnit() );
@@ -990,6 +928,22 @@ public class ShopFloorService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<SnTransactionsDTO> transactionList = shopFloorDAO.getTransactionsHistory(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getStepOrder(), req.getSubStepOrder(), req.getWorkOrder());
         response.setSnTransHist(transactionList);
+        return response;
+    }
+    
+    public SFEClockOnValidationsResponseDTO clockOnValidation(SFEClockOnValidationsRequestDTO req){
+        SFEClockOnValidationsResponseDTO response = new SFEClockOnValidationsResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> openNcList = shopFloorDAO.checkOpenNcPerSerialList(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        response.setOpenNcList(openNcList);
+        List<SnTransCurr> transCurrlist = shopFloorDAO.checkSnNextStep(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        Set<String> compPriorSerial = new HashSet<>();
+        for (SnTransCurr transCurrlist1 : transCurrlist) {
+            if(!transCurrlist1.getNextOperation().equals(req.getOperation())){
+                compPriorSerial.add(transCurrlist1.getNextOperation());
+            }
+        }
+        response.setCompPriorSerial(compPriorSerial);
         return response;
     }
 

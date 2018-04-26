@@ -27,10 +27,12 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
-import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
+import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
@@ -222,22 +224,6 @@ public class ShopFloorController {
         return response;
     }
     
-    @RequestMapping( value = "sf/findOperationList", method = RequestMethod.PUT )
-    public SFEFindOperationResponseDTO findOperationList( @RequestBody SFEFindOperationRequestDTO req ) {
-        SFEFindOperationResponseDTO response;
-        
-         try {
-            response = shopFloorService.findOperationList( req );
-        } catch ( Exception e ) {
-            System.out.println( req.toString() );
-            logger.error( e.getMessage(), e );
-            response = new SFEFindOperationResponseDTO();
-            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
-        }
-
-        return response;
-    }
-    
     @RequestMapping( value = "sf/getOperationNotes", method = RequestMethod.PUT )
     public SFEOperationNotesResponseDTO getOperationNotes ( @RequestBody SFEOperationNotesRequestDTO req ) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
@@ -390,6 +376,22 @@ public class ShopFloorController {
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new SnTransactionsResponseDTO();
+            resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = "sf/clockOnValidation", method = RequestMethod.PUT)
+    public SFEClockOnValidationsResponseDTO clockOnValidation(@RequestBody SFEClockOnValidationsRequestDTO req) {
+        SFEClockOnValidationsResponseDTO resp = null;
+        try {
+            if (req.validate()) {
+               resp = shopFloorService.clockOnValidation(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            resp = new SFEClockOnValidationsResponseDTO();
             resp.setMessage("Service failed due to unexpected exception." + th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

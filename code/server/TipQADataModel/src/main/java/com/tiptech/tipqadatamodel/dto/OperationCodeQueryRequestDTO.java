@@ -28,6 +28,8 @@ public class OperationCodeQueryRequestDTO {
     private String opControlOsp;
     private String reworkStep;
     private String useForFaiProcessing;
+    private String useFactoryToOperation;
+    private String factory;
 
     public String getOperationCode() {
         return operationCode;
@@ -173,6 +175,20 @@ public class OperationCodeQueryRequestDTO {
         this.useForFaiProcessing = useForFaiProcessing;
     }
     
-    
+    public String getUseFactoryToOperation() {
+        return useFactoryToOperation;
+    }
+
+    public void setUseFactoryToOperation(String useFactoryToOperation) {
+        this.useFactoryToOperation = useFactoryToOperation;
+    }
+
+    public String getFactory() {
+        return factory;
+    }
+
+    public void setFactory(String factory) {
+        this.factory = factory;
+    }        
     
 }

@@ -635,6 +635,7 @@ public class InspectionDAO extends BaseDAO {
             sb.append( "AND IP_RECORD.STEP_ORDER_SUB = :sob \n" );
         }
         
+        logger.debug( "IP Inspect List Query is : " + sb.toString() );
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
         
@@ -1460,5 +1461,17 @@ public class InspectionDAO extends BaseDAO {
         }
         List<IpTransact> ipTransacts = cr.list();
         return ipTransacts;
+    }
+    
+    public List<IpType> getIpTypes(String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpType.class );
+        cr.add( Restrictions.eq( "businessUnit", busUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        List<IpType> ipTypes = cr.list();
+        if ( ipTypes == null ) {
+            ipTypes = new ArrayList<>();
+        }
+        return ipTypes;
     }
 }

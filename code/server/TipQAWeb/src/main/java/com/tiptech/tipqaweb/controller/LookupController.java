@@ -62,6 +62,8 @@ import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
+import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
@@ -75,6 +77,7 @@ import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
+import static com.tiptech.tipqaweb.controller.ShopFloorController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -645,4 +648,21 @@ public class LookupController {
         }
         return response;
     }
+    
+    @RequestMapping( value = "/find/findOperationList", method = RequestMethod.PUT )
+    public FindOperationResponseDTO findOperationList( @RequestBody FindOperationRequestDTO req ) {
+        FindOperationResponseDTO response;
+        
+         try {
+            response = lookupService.findOperationList( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new FindOperationResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+        return response;
+    }
+    
 }

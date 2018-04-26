@@ -9,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Paul
  */
-public class SFEOperationDTO {
+public class OperationDTO {
 
     private String operationCode;
     private String operationDesc;
@@ -24,7 +24,7 @@ public class SFEOperationDTO {
     private String appliesToNc;
     private String useAsDevhistRec;
 
-    public SFEOperationDTO () {
+    public OperationDTO () {
     }
 
     public String getOperationCode () {

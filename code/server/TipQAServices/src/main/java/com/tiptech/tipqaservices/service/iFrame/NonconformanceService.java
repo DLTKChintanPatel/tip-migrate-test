@@ -1224,12 +1224,12 @@ public class NonconformanceService {
 
         //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
         validation = ValidationType.fromString(aType.getLocationValidate());
-        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateLocation(aNonconformance.getNcLocation(), aNonconformance.getBusinessUnit(), validation, EnumTypes.MODULE_NAME.NC, aType.getUseContractToLocation(), aNonconformance.getNcContract()); 
         pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 
         validation = ValidationType.fromString(aType.getProgramValidate());
-        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateProgram(aNonconformance.getNcProgramcode(), aNonconformance.getBusinessUnit(), validation, aType.getUseContractToProgram(), aNonconformance.getNcContract(), aType.getUseProjectToProgram(), aNonconformance.getNcProject());
         pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 
@@ -1243,6 +1243,11 @@ public class NonconformanceService {
         pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 
+        validation = ValidationType.fromString(aType.getProjectValidate());
+        resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
+        pass = resultPair.isSuccessful && pass;
+        tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
+        
         if (!pass) {
            tempMessage = "Record not saved due to the following validation problems: "
                    + System.lineSeparator() + tempMessage;

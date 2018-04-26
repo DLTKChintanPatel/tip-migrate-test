@@ -5,27 +5,27 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import java.util.List;
 
 /**
  *
  * @author Paul
  */
-public class SFEFindOperationResponseDTO extends BaseDTO {
+public class InspectTypeListResponseDTO extends BaseDTO {
 
-    private List<SFEOperationDTO> list;
+    private List<IpType> types;
 
-    public SFEFindOperationResponseDTO () {
+    public InspectTypeListResponseDTO () {
     }
 
-    public List<SFEOperationDTO> getList () {
-        return list;
+    public List<IpType> getTypes () {
+        return types;
     }
 
-    public void setList ( List<SFEOperationDTO> list ) {
-        this.list = list;
+    public void setTypes ( List<IpType> types ) {
+        this.types = types;
     }
 
 }

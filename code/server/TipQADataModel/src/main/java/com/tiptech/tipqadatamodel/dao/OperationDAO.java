@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -18,7 +20,11 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,15 +47,13 @@ public class OperationDAO extends BaseDAO {
 
         return (GOperation) cr.uniqueResult();
     }
-    
-    public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
-        
-        OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
+
+    public List<GOperation> getOperationCodes(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+                
         if(!isNullorEmpty(request.getOperationCode())){
             if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
                 cr.add(Restrictions.like("operationCode", request.getOperationCode()));
@@ -70,22 +74,6 @@ public class OperationDAO extends BaseDAO {
         
         if(!isNullorEmpty(request.getrStatus())){
             cr.add(Restrictions.eq("RStatus", request.getrStatus()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToIp())){
-            cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToRouting())){
-            cr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToNc())){
-            cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToSpc())){
-            cr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
         }
         
         if(!isNullorEmpty(request.getRouteCode())){
@@ -126,13 +114,49 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
         }
         
-        List<GOperation> resultList = null;
-        resultList = cr.list();
-        response.setOperationCodeList(resultList);
+//        List<GOperation> resultList = null;
+//        resultList = cr.list();
+//        response.setOperationCodeList(resultList);
         
-        return response;
-    
+//        if(!isNullorEmpty(request.getAppliesToIp())){
+//            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToRouting())){
+//            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToNc())){
+//            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToSpc())){
+//            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
+//        }
+//        
+//        if (appliesToOr.conditions() != null) {
+//            cr.add(appliesToOr);
+//        }
+//
+//        if ("T".equals(request.getUseFactoryToOperation())) {
+//            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);
+//            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+//            detachedCr.add(Restrictions.eq("factoryCode", request.getFactory()));
+//            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("operationCode")));
+//            cr.add(Subqueries.propertyIn("operationCode", detachedCr));            
+//        }
+        
+        List<GOperation> operations = cr.list();
+        return operations;     
     }
+    
+    public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
+        OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
+        List<GOperation> operations = getOperationCodes(request, businessUnitList);        
+        response.setOperationCodeList(operations);        
+        return response;    
+    }
+    
     public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, List<String> businessUnitList){
         
         OperationSkillRelationListResponseDTO  response = new OperationSkillRelationListResponseDTO();
