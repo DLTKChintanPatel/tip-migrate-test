@@ -415,7 +415,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEventName,...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEventName, drilldownClickEventName, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -453,6 +453,9 @@ class ComponentController {
                 }
                 if (element.zoomMemoEventName) {
                     element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id) };
+                }
+                if (element.drilldownClickEventName) {
+                    element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id) };
                 }
             });
         }
