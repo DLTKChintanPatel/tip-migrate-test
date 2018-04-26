@@ -4,7 +4,7 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -68,13 +68,13 @@
                     {{vm.vari[0].DATA_CAPTURE}}
                 </a>
         </li>
-        <li id="ncCauseCorrectiveAction" role="presentation" ui-sref-active="active" style="max-width:19em">
+        <li id="skillLevelRelation" role="presentation" ui-sref-active="active" style="max-width:19em">
             <a id="tab_4" ng-attr-title="{{vm.vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodeskilllevelrelation"
                 aria-controls="" role="tab">
                     {{vm.vari[0].SKILL_LEVEL_RELATION}}
                 </a>
         </li>
-        <li id="ncDisposition" role="presentation" ui-sref-active="active"  style="max-width:19em">
+        <li id="defectCodeRelation" role="presentation" ui-sref-active="active"  style="max-width:19em">
             <a id="tab_5" ng-attr-title="{{vm.vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.operationcode.operationcodedefectrelation"
                 aria-controls="" role="tab">
                     {{vm.vari[0].DEFECT_CODE_RELATION}}

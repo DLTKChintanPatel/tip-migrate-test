@@ -12,11 +12,15 @@ class OperationCodeQueryController extends OperationCodeController {
         this.operationCodeQueryService = operationCodeQueryService;
         this.domain = operationcodedomain;
         this.warningMessage = ""
+        if(!this.$state.previousState.name.includes("app.operationcode")){
+            this.domain.clearDomain();
+        }
         this.initializeVariables();
         let self1= this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
+
 
     }
 
@@ -43,7 +47,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.operationCode = ""
         this.operationDesc = ""
         this.routeCode = ""
-        this.useForFAIProcessing = "F"
+        this.useForFaiProcessing = "F"
 
 
         this.domain.deleteDisable = true
@@ -67,7 +71,8 @@ class OperationCodeQueryController extends OperationCodeController {
             opControlInspection: this.opControlInspection,
             opControlManufacturing: this.opControlManufacturing,
             opControlOsp: this.opControlOsp,
-            reworkStep: this.reworkStep
+            reworkStep: this.reworkStep,
+            useForFaiProcessing: this.useForFaiProcessing
         }
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if(data.message){

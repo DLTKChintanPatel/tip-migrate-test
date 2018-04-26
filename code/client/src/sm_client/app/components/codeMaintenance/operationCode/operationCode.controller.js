@@ -149,9 +149,11 @@ class OperationCodeController extends ComponentController{
     }
 
     openCopyOperationModal(){
-        this.newOperationCode = ""
-        this.newOperationCodeDesc = ""
-        angular.element("#copyOperationCodeModal").modal("show")
+        if(this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode){
+            this.newOperationCode = ""
+            this.newOperationCodeDesc = ""
+            angular.element("#copyOperationCodeModal").modal("show")
+        }
     }
 
     copyOperation(){

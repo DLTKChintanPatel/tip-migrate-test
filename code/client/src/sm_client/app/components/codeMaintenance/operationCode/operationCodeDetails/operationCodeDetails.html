@@ -20,17 +20,17 @@
                 </div>
                 <div class=" equal-margin has-feedback">
                     <label>{{vm.vari[0].ROUTE_CODE }}</label>
-                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].OPERATION_METHOD }}</label>
-                    <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.dataModified()"></select>
+                    <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"></select>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.reworkStep" ng-change="vm.element.ngChangeEvent()" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-change="vm.element.ngChangeEvent()" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.useForFAIProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
                 </div>          
             </div>
             <div>
@@ -76,15 +76,15 @@
                     <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
                 </div>
             </div>
-            <div>
+            <!-- <div>
                 <div class="equal-margin">
                     <hr class="sqm-hr ">
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DM_TEMPLATE_TOOLBAR}}">{{vm.vari[0].DM_TEMPLATE_TOOLBAR}}</label>
                 </div>
                 <div>
-                    <!-- <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.attachmentBarSetting.isReadOnly"></attachmentbar> -->
+                    <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.attachmentSettings.isViewOnly"></attachmentbar>
                 </div>
-            </div>
+            </div> -->
 
             <div>
                 <div class="equal-margin">
@@ -176,7 +176,7 @@
     </div>
 </div>
 
-<!--No changse in Update Operation Code Modal Warning Modal -->
+<!--No changes in Update Operation Code Modal Warning Modal -->
 <div class="modal" id="operationCodeNoChangesWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -296,5 +296,8 @@
         </div>
     </div>
 </div>
+
+<!-- Route Code Level model -->
+<tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
 
     
