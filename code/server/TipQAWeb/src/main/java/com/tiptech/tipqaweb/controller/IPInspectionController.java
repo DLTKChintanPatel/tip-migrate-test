@@ -12,6 +12,7 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
@@ -239,4 +240,19 @@ public class IPInspectionController {
         }
         return resp;
     }
+    
+    @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    IpPwAdminResponseDTO getPwAdmin() {
+        IpPwAdminResponseDTO response = null;
+        try {
+            response = inspectionService.getPwAdmin();
+        } catch (Exception e) {
+            response = new IpPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

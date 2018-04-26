@@ -13,7 +13,19 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
  */
 public class OperationDefectRelationDTO {
     private GOperationToSnDefect gOperationDefect;
-    private String operationDescription;
+    private String defectCodeDesc;
+
+    public OperationDefectRelationDTO() {
+    }
+    
+    
+
+    public OperationDefectRelationDTO(GOperationToSnDefect gOperationDefect, String defectCodeDesc) {
+        this.gOperationDefect = gOperationDefect;
+        this.defectCodeDesc = defectCodeDesc;
+    }
+    
+    
 
     public GOperationToSnDefect getgOperationDefect() {
         return gOperationDefect;
@@ -23,12 +35,14 @@ public class OperationDefectRelationDTO {
         this.gOperationDefect = gOperationDefect;
     }
 
-    public String getOperationDescription() {
-        return operationDescription;
+    public String getDefectCodeDesc() {
+        return defectCodeDesc;
     }
 
-    public void setOperationDescription(String operationDescription) {
-        this.operationDescription = operationDescription;
+    public void setDefectCodeDesc(String defectCodeDesc) {
+        this.defectCodeDesc = defectCodeDesc;
     }
+
+
         
 }

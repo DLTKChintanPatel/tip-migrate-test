@@ -117,5 +117,8 @@
     <property name="customPopupRevision" type="java.lang.Long">
       <column name="CUSTOM_POPUP_REVISION" precision="10" scale="0"/>
     </property>
+    <property name="reworkStep" type="string">
+      <column length="1" name="REWORK_STEP" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

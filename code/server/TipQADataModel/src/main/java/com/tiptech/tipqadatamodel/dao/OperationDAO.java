@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -17,7 +19,13 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Disjunction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,15 +47,13 @@ public class OperationDAO extends BaseDAO {
 
         return (GOperation) cr.uniqueResult();
     }
-    
-    public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
-        
-        OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
+
+    public List<GOperation> getOperationCodes(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GOperation.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+                
         if(!isNullorEmpty(request.getOperationCode())){
             if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
                 cr.add(Restrictions.like("operationCode", request.getOperationCode()));
@@ -68,22 +74,6 @@ public class OperationDAO extends BaseDAO {
         
         if(!isNullorEmpty(request.getrStatus())){
             cr.add(Restrictions.eq("RStatus", request.getrStatus()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToIp())){
-            cr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToRouting())){
-            cr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToNc())){
-            cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToSpc())){
-            cr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
         }
         
         if(!isNullorEmpty(request.getRouteCode())){
@@ -120,13 +110,54 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("reworkStep", request.getReworkStep()));
         }
         
-        List<GOperation> resultList = cr.list();
-        response.setOperationCodeList(resultList);
+        if(!isNullorEmpty(request.getUseForFaiProcessing())){
+            cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
+        }
         
-        return response;
-    
+//        List<GOperation> resultList = null;
+//        resultList = cr.list();
+//        response.setOperationCodeList(resultList);
+        
+//        if(!isNullorEmpty(request.getAppliesToIp())){
+//            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToRouting())){
+//            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToNc())){
+//            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToSpc())){
+//            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
+//        }
+//        
+//        if (appliesToOr.conditions() != null) {
+//            cr.add(appliesToOr);
+//        }
+//
+//        if ("T".equals(request.getUseFactoryToOperation())) {
+//            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);
+//            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+//            detachedCr.add(Restrictions.eq("factoryCode", request.getFactory()));
+//            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("operationCode")));
+//            cr.add(Subqueries.propertyIn("operationCode", detachedCr));            
+//        }
+        
+        List<GOperation> operations = cr.list();
+        return operations;     
     }
-    public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, List<String>businessUnitList){
+    
+    public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
+        OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
+        List<GOperation> operations = getOperationCodes(request, businessUnitList);        
+        response.setOperationCodeList(operations);        
+        return response;    
+    }
+    
+    public OperationSkillRelationListResponseDTO getOperationSkillRelationList(String operationCode, List<String> businessUnitList){
         
         OperationSkillRelationListResponseDTO  response = new OperationSkillRelationListResponseDTO();
         List<OperationSkillRelationDTO> gOpRelList = new ArrayList();
@@ -136,19 +167,19 @@ public class OperationDAO extends BaseDAO {
                        + "G_OPERATION_TO_SKILL.SKILL_LEVEL SKILL_LEVEL,\n"
                        + "G_OPERATION_TO_SKILL.BUSINESS_UNIT BUSINESS_UNIT,\n"
                        + "G_OPERATION_TO_SKILL.G_OPERATION_TO_SKILL_PK G_OPERATION_TO_SKILL_PK,\n"
-                       + "G_OPERATION.OPERATION_DESC OPERATION_DESC\n");
-        sb.append("FROM G_OPERATION_TO_SKILL \n");
-        sb.append("LEFT JOIN G_OPERATION \n");
-        sb.append("ON G_OPERATION_TO_SKILL.OPERATION_CODE = G_OPERATION.OPERATION_CODE \n");
+                       + "G_INSP_SKILL_LEVEL.SKILL_DESC SKILL_DESC \n");
+        sb.append(" FROM G_OPERATION_TO_SKILL \n");
+        sb.append("LEFT JOIN G_INSP_SKILL_LEVEL \n");
+        sb.append("ON G_OPERATION_TO_SKILL.SKILL_LEVEL = G_INSP_SKILL_LEVEL.SKILL_LEVEL \n");
+        sb.append("AND G_INSP_SKILL_LEVEL.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("WHERE G_OPERATION_TO_SKILL.OPERATION_CODE = :operationCode \n" ) ;            
-        sb.append("AND G_OPERATION.BUSINESS_UNIT IN :businessUnitList \n");
+        sb.append("AND G_OPERATION_TO_SKILL.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("ORDER BY OPERATION_CODE\n");
                 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
-        query.setParameter("businessUnitList", businessUnitList);
-        
+        query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> results = query.list();        
         for(Object[] result : results){            
             OperationSkillRelationDTO temp = new OperationSkillRelationDTO();
@@ -159,14 +190,14 @@ public class OperationDAO extends BaseDAO {
             skill.setGOperationToSkillPk(((BigDecimal)result[3]).longValue());
             
             temp.setgOperationToSkill(skill);
-            temp.setOperationDescription((String)result[4]);
+            temp.setSkillDesc((String)result[4]);
             gOpRelList.add(temp);
         }
         response.setGOpSkillRelationList(gOpRelList);
         
         return response;    
     }
-    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode, List<String>businessUnitList)
+    public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode,List<String>businessUnitList)
     {
         OperationDefectRelationListResponseDTO  response = new OperationDefectRelationListResponseDTO();
         List<OperationDefectRelationDTO> gOpRelList = new ArrayList();
@@ -176,19 +207,19 @@ public class OperationDAO extends BaseDAO {
                     +"G_OPERATION_TO_SN_DEFECT.OPERATION_CODE OPERATION_CODE,\n"
                     +"G_OPERATION_TO_SN_DEFECT.DEFECTCODE DEFECTCODE,\n"
                     +"G_OPERATION_TO_SN_DEFECT.BUSINESS_UNIT BUSINESS_UNIT,\n"
-                    +"G_OPERATION.OPERATION_DESC OPERATION_DESC\n");        
+                    +"G_DEFECT_CODES.DEF_LONG_DESC DEF_LONG_DESC\n");        
         sb.append("FROM G_OPERATION_TO_SN_DEFECT\n");
-        sb.append("LEFT JOIN G_OPERATION\n");
-        sb.append("ON G_OPERATION_TO_SN_DEFECT.OPERATION_CODE = G_OPERATION.OPERATION_CODE\n");
+        sb.append("LEFT JOIN G_DEFECT_CODES\n");
+        sb.append("ON G_OPERATION_TO_SN_DEFECT.DEFECTCODE = G_DEFECT_CODES.DEFECT_CODE\n");
+        sb.append("AND G_DEFECT_CODES.BUSINESS_UNIT IN (:businessUnitList)\n");
         sb.append("WHERE G_OPERATION_TO_SN_DEFECT.OPERATION_CODE = :operationCode \n");
-        sb.append("AND G_OPERATION.BUSINESS_UNIT IN :businessUnitList \n");
+        sb.append("AND G_OPERATION_TO_SN_DEFECT.BUSINESS_UNIT IN (:businessUnitList) \n");
         sb.append("ORDER BY OPERATION_CODE\n");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
-        query.setParameter("businessUnitList", businessUnitList);
-        
+        query.setParameterList("businessUnitList", businessUnitList);
         List<Object[]> results = query.list();        
         for(Object[] result : results){        
             OperationDefectRelationDTO temp = new OperationDefectRelationDTO();
@@ -199,7 +230,7 @@ public class OperationDAO extends BaseDAO {
             defect.setBusinessUnit((String)result[3]);
             
             temp.setgOperationDefect(defect);
-            temp.setOperationDescription((String)result[4]);
+            temp.setDefectCodeDesc((String)result[4]);
             
             gOpRelList.add(temp);
         }
@@ -214,6 +245,120 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("operationCode", operationCode));
         List<GOperationHist> resultList = cr.list();
         return resultList;
+    }
+    
+    public Boolean saveOrUpdateOpearationCode(GOperation operationRecord, boolean isNew) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            GOperationHist gOperationHist = new GOperationHist();
+            BeanUtils.copyProperties(operationRecord, gOperationHist);
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isNew){
+                session.save(operationRecord);
+            }
+            else{
+                session.update(operationRecord);
+            }
+            session.save(gOperationHist);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public void deleteOpCodeToSkillLevelRecord(GOperationToSkill operationToSkillRecord) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {  
+            session.delete(operationToSkillRecord);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
+    }
+    
+    public Boolean saveOrUpdateOpCodeToSkill(GOperationToSkill operationToSkillRecord, boolean isNew){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isNew){
+                session.save(operationToSkillRecord);
+            }
+            else{
+                session.update(operationToSkillRecord);
+            }
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public void deleteOpCodeToDefectCodeRecord(GOperationToSnDefect operationToDefectRecord) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {  
+            session.delete(operationToDefectRecord);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
+    }
+    
+    public Boolean saveOrUpdateOpCodeToDefect(GOperationToSnDefect operationToDefectRecord, boolean isNew){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            if(isNew){
+                session.save(operationToDefectRecord);
+            }
+            else{
+                session.update(operationToDefectRecord);
+            }
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
     }
    
 }

@@ -82,6 +82,11 @@ public class IPInspectRecord {
     private String hostOrganization;
     private String typeCode;
     private String isSerialized;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
+    private Date dateModified;
+    private String whoModified;
+    private Long revision;
 
     public IPInspectRecord () {
     }
@@ -532,6 +537,30 @@ public class IPInspectRecord {
 
     public void setIsSerialized ( String isSerialized ) {
         this.isSerialized = isSerialized;
+    }
+
+    public Date getDateModified () {
+        return dateModified;
+    }
+
+    public void setDateModified ( Date dateModified ) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified () {
+        return whoModified;
+    }
+
+    public void setWhoModified ( String whoModified ) {
+        this.whoModified = whoModified;
+    }
+
+    public Long getRevision () {
+        return revision;
+    }
+
+    public void setRevision ( Long revision ) {
+        this.revision = revision;
     }
 
 }
