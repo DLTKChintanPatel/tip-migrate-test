@@ -1096,6 +1096,7 @@ LOT_CODE = Lot Code
 DATE_CODE = Date Code
 HEAT_CODE = Heat Code
 DEFAULT_ALL = Default All
+QUANTITY_REQUIRED = Defect quantity required and found empty for letter
 NC_DESC_REQUIRED = A Nonconformance Description is required and found empty for letter
 CAUSE_CODE_REQUIRED = Cause Code required and found empty for letter
 DEFECT_CODE_REQUIRED = Defect Code required and found empty for letter
