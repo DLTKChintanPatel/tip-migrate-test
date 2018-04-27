@@ -1568,8 +1568,14 @@ public class AuditDAO extends BaseDAO{
             sql.append("AM_OBJ_COMMENTS_PK \n");
             sql.append("FROM AM_OBJ_COMMENTS\n");
             sql.append("WHERE AM_OBJ_COMMENTS.BUSINESS_UNIT IN :businessUnit \n");
-            if(!isNull(description)){
-                sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
+            if(!StringHelper.isNullorEmpty(description)){
+                if(description.contains("_") || description.contains("%"))
+                {
+                    sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC LIKE :description)\n");
+                }
+                else{
+                    sql.append("AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
+                }
             }
             
             Session session = sessionFactory.getCurrentSession();
