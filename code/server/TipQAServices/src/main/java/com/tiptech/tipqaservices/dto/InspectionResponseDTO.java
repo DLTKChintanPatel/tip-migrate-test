@@ -94,6 +94,15 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private BigDecimal qtyAccepted;
     private IpPwadmin ipPwadmin;
     private List<IpToolUsageDTO> ipToolUsageData;
+    private String workOrder;
+    private String operationCode;
+    private String hostOrderNumber;
+    private Long stepOrderSub;
+    private String salesOrderNumber;
+    private String salesOrderLineNumber;
+    private String mfgProcessRef;
+    private String mfgPartNumber;
+    private String supplierPartNumber;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -639,4 +648,77 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     public void setIpToolUsageData(List<IpToolUsageDTO> ipToolUsageData) {
         this.ipToolUsageData = ipToolUsageData;
     }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getHostOrderNumber() {
+        return hostOrderNumber;
+    }
+
+    public void setHostOrderNumber(String hostOrderNumber) {
+        this.hostOrderNumber = hostOrderNumber;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getSalesOrderNumber() {
+        return salesOrderNumber;
+    }
+
+    public void setSalesOrderNumber(String salesOrderNumber) {
+        this.salesOrderNumber = salesOrderNumber;
+    }
+
+    public String getSalesOrderLineNumber() {
+        return salesOrderLineNumber;
+    }
+
+    public void setSalesOrderLineNumber(String salesOrderLineNumber) {
+        this.salesOrderLineNumber = salesOrderLineNumber;
+    }
+
+    public String getMfgProcessRef() {
+        return mfgProcessRef;
+    }
+
+    public void setMfgProcessRef(String mfgProcessRef) {
+        this.mfgProcessRef = mfgProcessRef;
+    }
+
+    public String getMfgPartNumber() {
+        return mfgPartNumber;
+    }
+
+    public void setMfgPartNumber(String mfgPartNumber) {
+        this.mfgPartNumber = mfgPartNumber;
+    }
+
+    public String getSupplierPartNumber() {
+        return supplierPartNumber;
+    }
+
+    public void setSupplierPartNumber(String supplierPartNumber) {
+        this.supplierPartNumber = supplierPartNumber;
+    }
+    
 }
