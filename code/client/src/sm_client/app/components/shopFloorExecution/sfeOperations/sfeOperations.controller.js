@@ -22,6 +22,7 @@ class SfeListController extends ShopFloorExecutionController {
         // }else{
         //     this.qyeryButton = false;
         // }
+        this.domain.tab = 'OP';
 
         var self = this;
 

@@ -1,22 +1,31 @@
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectIdent">
     <div id="IPInspectIdent" class="white-bk">
-        <div>
-            <input type="date" readonly ng-model="vm.domain.selectRow.dateModified" />
-            <input type="text" readonly ng-model="vm.domain.selectRow.whoModified" />
-            <input type="number" readonly ng-model="vm.domain.selectRow.revision" />
-            <div class="div-display-inline">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.auditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+        <div class="row col-sm-12">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" readonly ng-model="vm.domain.selectRow.dateModified" />
+            </div>
+            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" readonly ng-model="vm.domain.selectRow.whoModified" />
+            </div>
+            <div class="form-group col-xs-6 col-sm-2 col-md-2">
+                <label>{{vm.vari[0].REVISION}}</label>
+                <input type="number" class="form-control" readonly ng-model="vm.domain.selectRow.revision" />
+            </div>
+            <div class="form-group col-xs-6 col-sm-2 col-md-2">
+                <button class="btn btn-md btn-primary" ng-click="vm.auditTrail()" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" ng-disable="vm.fieldRO" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                <button class="btn btn-md btn-primary" ng-disable="vm.fieldRO" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                <button class="btn btn-md btn-primary" ng-disable="vm.fieldRO" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
         <div>
@@ -27,17 +36,19 @@
                 <div style="clear: both;"></div>
             </div>
         </div>
-        <div class="fixed-footer-button">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFields()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].warningMessage}}
             </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].SAVE}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.getSiteDetails()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].CANCEL}}</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
-
