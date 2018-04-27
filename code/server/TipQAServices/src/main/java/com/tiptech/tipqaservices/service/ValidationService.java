@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -247,7 +248,7 @@ public class ValidationService {
         if(isNull(aValidationType)){
             throw new IllegalArgumentException(objToString(aValidationType, ValidationType.class));
         }
-        return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
+        return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.Disabled)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
     }
 
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
@@ -343,6 +344,32 @@ public class ValidationService {
         return resultPair;
     }
 
+//resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
+    public ResultAndMessage validateProject(String aProject, String aBusinessUnit, ValidationType aValidationType, String useProgramToProject, String programCode) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(aProject, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+
+            FindFormProjectListRequestDTO req = new FindFormProjectListRequestDTO();
+            req.setProject(aProject);
+            req.setUseProgramToProject(useProgramToProject);
+            req.setProgramCode(programCode);
+            req.setBusinessUnit(aBusinessUnit);
+
+            List<GContract> projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
+            resultPair.isSuccessful = (!projects.isEmpty());
+
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "program code", aProject);
+            }
+        }
+
+        return resultPair;
+    }    
+    
     //mob 3/29/16 #32187
     public ResultAndMessage validatePartCriticality(String aPartCriticality, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
@@ -656,6 +683,23 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateSupplierSite(String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+            resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "SiteCode", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    
     public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 

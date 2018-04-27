@@ -17,6 +17,8 @@ public class FindFormProjectListRequestDTO extends BaseRequestDTO {
     private String priorityRating;
     private String appliesToFracas;
     private String contractType;
+    private String useProgramToProject;
+    private String programCode;
 
     public String getContractType() {
         return contractType;
@@ -66,6 +68,22 @@ public class FindFormProjectListRequestDTO extends BaseRequestDTO {
         this.appliesToFracas = appliesToFracas;
     }
 
+    public String getUseProgramToProject() {
+        return useProgramToProject;
+    }
+
+    public void setUseProgramToProject(String useProgramToProject) {
+        this.useProgramToProject = useProgramToProject;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -14,7 +14,6 @@ public class FindAssigneeRequestDTO {
     private boolean isSearchByPerson;
     private boolean isSearchByCommCode;
     private boolean isSearchByEndUsePartModelNumber;
-
     private String businessUnit;
     private String loginId;
     private String apprGrp;
@@ -23,11 +22,11 @@ public class FindAssigneeRequestDTO {
     private String lastName;
     private String email;
     private String departmentNumber;
-
     private String commodityCode;
-
     private String endUsePartNum;
     private String title;
+    private String buyer;
+    private String planner;
 
     public boolean isIsSearchByPerson() {
         return isSearchByPerson;
@@ -141,6 +140,22 @@ public class FindAssigneeRequestDTO {
         this.title = title;
     }
 
+    public String getBuyer() {
+        return buyer;
+    }
+
+    public void setBuyer(String buyer) {
+        this.buyer = buyer;
+    }
+
+    public String getPlanner() {
+        return planner;
+    }
+
+    public void setPlanner(String planner) {
+        this.planner = planner;
+    }
+    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

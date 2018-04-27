@@ -168,5 +168,8 @@
     <property name="reworkStep" type="string">
       <column length="1" name="REWORK_STEP" not-null="true"/>
     </property>
+    <property name="useForFaiProcessing" type="string">
+      <column length="1" name="USE_FOR_FAI_PROCESSING" not-null="true" default="T"/>
+    </property>
   </class>
 </hibernate-mapping>

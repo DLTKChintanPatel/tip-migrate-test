@@ -1242,7 +1242,7 @@ public class NonconformanceService {
         resultPair = validationService.validateWorkCenter(aNonconformance.getWorkCenter(), aNonconformance.getBusinessUnit(), validation);
         pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
-
+        
         if (!pass) {
            tempMessage = "Record not saved due to the following validation problems: "
                    + System.lineSeparator() + tempMessage;

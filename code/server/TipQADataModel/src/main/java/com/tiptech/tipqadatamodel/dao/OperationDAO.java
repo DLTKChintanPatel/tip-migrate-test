@@ -109,36 +109,42 @@ public class OperationDAO extends BaseDAO {
         if(!isNullorEmpty(request.getReworkStep())){
             cr.add(Restrictions.eq("reworkStep", request.getReworkStep()));
         }
-
-        Disjunction appliesToOr = Restrictions.disjunction();
         
-        if(!isNullorEmpty(request.getAppliesToIp())){
-            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+        if(!isNullorEmpty(request.getUseForFaiProcessing())){
+            cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
         }
         
-        if(!isNullorEmpty(request.getAppliesToRouting())){
-            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-        }
+//        List<GOperation> resultList = null;
+//        resultList = cr.list();
+//        response.setOperationCodeList(resultList);
         
-        if(!isNullorEmpty(request.getAppliesToNc())){
-            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-        }
-        
-        if(!isNullorEmpty(request.getAppliesToSpc())){
-            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
-        }
-        
-        if (appliesToOr.conditions() != null) {
-            cr.add(appliesToOr);
-        }
-
-        if ("T".equals(request.getUseFactoryToOperation())) {
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("factoryCode", request.getFactory()));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("operationCode")));
-            cr.add(Subqueries.propertyIn("operationCode", detachedCr));            
-        }
+//        if(!isNullorEmpty(request.getAppliesToIp())){
+//            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToRouting())){
+//            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToNc())){
+//            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+//        }
+//        
+//        if(!isNullorEmpty(request.getAppliesToSpc())){
+//            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
+//        }
+//        
+//        if (appliesToOr.conditions() != null) {
+//            cr.add(appliesToOr);
+//        }
+//
+//        if ("T".equals(request.getUseFactoryToOperation())) {
+//            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);
+//            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+//            detachedCr.add(Restrictions.eq("factoryCode", request.getFactory()));
+//            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("operationCode")));
+//            cr.add(Subqueries.propertyIn("operationCode", detachedCr));            
+//        }
         
         List<GOperation> operations = cr.list();
         return operations;     

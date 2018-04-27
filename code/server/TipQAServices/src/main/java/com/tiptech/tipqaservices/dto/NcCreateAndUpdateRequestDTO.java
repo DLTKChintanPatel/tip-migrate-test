@@ -21,6 +21,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean isNcCreating;
     private boolean isNcUpdating;
     private boolean isNcDeleting;
+    private boolean isPaCommentsUpdating;
     private boolean isSerialized;
     private boolean isLotControlled;
     private boolean createFromSi;
@@ -30,6 +31,8 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private List<TraceableElementDTO> serialMaster;
     private List<NcCreateRequestDTO> serialCreate;
     private List<DefectDTO> defects;
+    private String paDateCheckedStatus;
+    private String paComments;
 
     public boolean isIsNcCreating() {
         return isNcCreating;
@@ -53,6 +56,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
 
     public void setIsNcDeleting(boolean isNcDeleting) {
         this.isNcDeleting = isNcDeleting;
+    }
+
+    public boolean isIsPaCommentsUpdating() {
+        return isPaCommentsUpdating;
+    }
+
+    public void setIsPaCommentsUpdating(boolean isPaCommentsUpdating) {
+        this.isPaCommentsUpdating = isPaCommentsUpdating;
     }
 
     public boolean isIsSerialized() {
@@ -126,6 +137,23 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     public void setDefects(List<DefectDTO> defects) {
         this.defects = defects;
     }
+
+    public String getPaComments() {
+        return paComments;
+    }
+
+    public void setPaComments(String paComments) {
+        this.paComments = paComments;
+    }
+
+    public String getPaDateCheckedStatus() {
+        return paDateCheckedStatus;
+    }
+
+    public void setPaDateCheckedStatus(String paDateCheckedStatus) {
+        this.paDateCheckedStatus = paDateCheckedStatus;
+    }
+
 
     @Override
     public boolean validate() throws Exception {

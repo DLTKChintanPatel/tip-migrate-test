@@ -1,4 +1,4 @@
-#common
+pa#common
 HOME = Home
 BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
@@ -409,6 +409,10 @@ ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
 PROCEDURE_CODE = Procedure Code
 DM_DOC_REV = DM Document Rev
+RCVR_WO_PN_ERROR = The Part Numbers associated to the Receiver Number and Work Order values entered are not the same and cannot be different
+RCVR_WO_PN_WARN = The Part Numbers associated to the Receiver Number and Work Order values entered are not the same. Do you wish to continue?
+PART_BUYER = Part Buyer
+PART_PLANNER = Part Planner
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -1777,8 +1781,8 @@ APPLIES_TO_AUTO = Applies To Auto, Mil-Std-1916 and Z1.4 Sampling
 ASSEMBLY = Assembly
 DEFECT_TYPE = Defect Type
 FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS = Force entry of Component Parts for Component Type Defects used in SN Test/Inspection
-DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Rework" Control
-DEFECT_TOWARDS_EXCESSIVE_REWORK = Use of this defect counts towards "Excessive Delidding" Control
+DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Delidding" Control 
+DEFECT_TOWARDS_EXCESSIVE_REWORK = Use of this defect counts towards "Excessive Rework" Control
 FORCE_NC_CREATION = Force NC Creation
 FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION = Force Creation of Failure Chain Transaction
 EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS = Exclude this Defect from DPM Calculations
@@ -1882,6 +1886,7 @@ AM = Audit Management
 CA = Corrective Action
 SI = Source Inspection
 SM = Supplier Master
+IP = In-process Inspection
 
 ## Serial Number Range
 SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
@@ -2013,6 +2018,7 @@ OPERATION_STATUS = Operation Status
 STEP_ORDER = Step Order
 STEP_ORDER_DESC = Step Order Description
 OPERATION_CODE = Operation Code
+OPERATION_DESC = Operation Description
 OPERATION_METHOD = Operation Method
 SUB_STEP_ORDER = Sub Step Order
 MFG_COMPLETION_QTY = Mfg Completion Qty
@@ -2185,7 +2191,7 @@ SN_SPECIFIC = SN Specific
 TOOL_USAGE_CONTROL = Tool Usage Control
 OPERATION_TYPE = Operation Type
 ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER = Allow Process with Open NC's Serial Number
-LIMIT_ACCESS_TO_CONFIGURATION_RECORDS = Limit Access to COnfiguration Records
+LIMIT_ACCESS_TO_CONFIGURATION_RECORDS = Limit Access to Configuration Records
 AUDIT_TRAIL = Audit Trail
 PART_MODIFICATION_POP_UP = Part Modification Pop Up]
 TRAINING_TYPE_CODE = Training Type Code
@@ -2216,6 +2222,7 @@ OLD_DESCRIPTION = Old Description
 COPY_TO = Copy To
 NEW_OPERATION = New Operation
 NEW_DESCRIPTION = New Description
+OPERATION_CODE_HISTORY = Operation Code History
 
 #InfoDrilldown
 LOGIN_NAME = Name

@@ -17,7 +17,10 @@ import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -112,12 +115,12 @@ public class ContractDAO extends BaseDAO {
         return response;
     }
     
-    public List<GContract> getProjectCodesPerModule(List<String> businessUnit, FindFormProjectListRequestDTO req){
+    public List<GContract> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GContract.class);
         
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         
         if(!StringHelper.isNullorEmpty(req.getProject())){
@@ -166,7 +169,14 @@ public class ContractDAO extends BaseDAO {
                 cr.add(Restrictions.eq("contractType", req.getContractType()));
             } 
         }
-        
+
+        if ("T".equals(req.getUseProgramToProject())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProgramProjectRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.eq("programCode", req.getProgramCode()));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("project")));
+            cr.add(Subqueries.propertyIn("project", detachedCr));            
+        }        
         List<GContract> contractCodes = cr.list();
         
         return contractCodes;

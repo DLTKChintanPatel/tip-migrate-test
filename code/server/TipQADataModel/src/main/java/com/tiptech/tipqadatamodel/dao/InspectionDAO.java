@@ -615,7 +615,10 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.CUSTOMER_NUMBER, \n" );
         sb.append( "IP_RECORD.HOST_ORGANIZATION, \n" );
         sb.append( "IP_RECORD.TYPE_CODE, \n" );
-        sb.append( "IP_RECORD.IS_SERIALIZED \n" );
+        sb.append( "IP_RECORD.IS_SERIALIZED, \n" );
+        sb.append( "IP_RECORD.DATE_MODIFIED, \n" );
+        sb.append( "IP_RECORD.WHO_MODIFIED, \n" );
+        sb.append( "IP_RECORD.REVISION \n" );
         sb.append( "FROM IP_RECORD \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
@@ -727,6 +730,11 @@ public class InspectionDAO extends BaseDAO {
             newRec.setHostOrganization( (String) item[53] );
             newRec.setTypeCode( (String) item[54] );
             newRec.setIsSerialized( (String) item[55] );
+            newRec.setDateModified( (Date) item[56] );
+            newRec.setWhoModified( (String) item[57] );
+            if ( item[58] != null ) {
+                newRec.setRevision( ( (BigDecimal) item[58] ).longValueExact() );
+            }
             
             records.add( newRec );
         }

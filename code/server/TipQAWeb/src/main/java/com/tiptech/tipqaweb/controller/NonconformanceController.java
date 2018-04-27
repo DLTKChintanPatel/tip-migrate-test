@@ -444,13 +444,30 @@ public class NonconformanceController {
         return response;
     }
 
+    @RequestMapping(value = "/nc/validateNcRcvrWoPn", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO validateNcRcvrWoPn(@RequestBody NcCreateAndUpdateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.validateNcRcvrWoPn(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }   
+
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
         NonconformanceDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                return nonconformanceService.getNcRecord(aRequest);
+                response = nonconformanceService.getNcRecord(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
