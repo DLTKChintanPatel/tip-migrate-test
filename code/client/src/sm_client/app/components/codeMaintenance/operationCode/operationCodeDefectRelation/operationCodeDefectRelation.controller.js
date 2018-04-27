@@ -21,6 +21,7 @@ class OperationCodeDefectController extends OperationCodeController {
         //this.gridConfig = this.getGridConfig();
         this.domain.deleteDisable = true
         this.domain.saveDataDisable = true
+        this.domain.createNewDisable = true
         this.isDataModified = false
                 
         this.loadData();

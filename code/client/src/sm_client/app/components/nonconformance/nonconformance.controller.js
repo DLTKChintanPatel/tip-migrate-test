@@ -49,6 +49,8 @@ class NonconformanceController extends ComponentController {
         if(rowData){
             thisScope.revision = rowData.revision;
             thisScope.ncStatus = rowData.ncStatus;
+            thisScope.ncType = rowData.ncType;
+            thisScope.ncTypeRev = rowData.ncTypeRev;
             thisScope.whoModified = rowData.whoModified;
             thisScope.dateModified = rowData.dateModified;
             thisScope.ncWhoResp = rowData.ncWhoResp;
@@ -64,6 +66,8 @@ class NonconformanceController extends ComponentController {
     emptyHeaderInfo(thisScope) {
         thisScope.revision = "";
         thisScope.ncStatus = "";
+        thisScope.ncType = "";
+        thisScope.ncTypeRev = "";
         thisScope.whoModified = "";
         thisScope.dateModified = "";
         thisScope.ncWhoResp = "";

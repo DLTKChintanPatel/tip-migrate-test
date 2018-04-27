@@ -21,6 +21,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         this.operationCodeSkillRelationListData = [];
         this.domain.deleteDisable = true
         this.domain.saveDataDisable = true
+        this.domain.createNewDisable = true
 
         //this.gridConfig = this.getGridConfig();
                 

@@ -10,11 +10,12 @@ import * as dx from 'DevExpress';
 import operationCodeDetailsService from './operationCodeDetails.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
+import RouteCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let operationCodeDetails = angular.module('operationcodedetails', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'routecodefindform'
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

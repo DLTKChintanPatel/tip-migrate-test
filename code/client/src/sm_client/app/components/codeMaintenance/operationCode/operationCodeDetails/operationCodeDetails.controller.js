@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCodeDetailsController extends OperationCodeController {
@@ -74,6 +75,22 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.domain.createNewDisable = true
             }
         }
+        // this.attachmentSettings = {
+        //     isViewOnly: this.screenIsViewOnly,
+        //     moduleType: "G",
+        //     canInsertAttachment: true,
+        //     maxAttachmentSize: 0,
+        //     allowProprietary: false,
+        //     canShowProprietary: false,
+        //     businessUnit: "",
+        //     attachmentGrp: 0,
+        //     viewingDoc: false
+        // };
+
+        // this.setupAttachBars(this.attachmentSettings);
+
+        // this.attachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate
+        // this.attachmentSettings.attachmentGrp = this.operationRecord.businessUnit
     }
 
     createNewOperationCode(){
@@ -118,7 +135,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.customPopupRevision = null
         this.operationRecord.reworkStep = "F"
         this.operationRecord.isAttachmentGrpTemplateRevised = "F"
-        
+        this.operationRecord.useForFaiProcessing = "T"
+
         this.dateModified =""
 
         this.routeCodeOrOpenWOUpdated = false
@@ -133,6 +151,8 @@ class OperationCodeDetailsController extends OperationCodeController {
             "N": this.vari[0].NORMAL_MANUFACTURING,
         }
         this.screenIsViewOnly = false
+        // this.standardDispoAttachSettings.businessUnit = this.userData.businessUnit
+        // this.standardDispoAttachSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
     }
 
     openAuditTrailModal(){
@@ -191,6 +211,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isDataModified = false
         this.domain.saveDataDisable = true
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate(this.operationRecord.dateModified) : null;
+        if(angular.equals(this.operationRecord, {})){
+            this.screenIsViewOnly = true;
+        }
     }
 
     saveData(){
@@ -295,7 +318,6 @@ class OperationCodeDetailsController extends OperationCodeController {
                     this.domain.currentOperationCodeGridResults[rowIndex] = this.operationRecord
                 }
             }
-
         }
         else if(this.operationRecord.revision == 1){
             this.domain.operationCodeGridData.push(this.operationRecord);
@@ -372,26 +394,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             if(e.data.updated == "F" || e.data.updated == false){
                 e.cancel = false
             }
-
-            // if(this.routeCodeTemplateSelectedData == e.data){
-                
-            //     if(e.data.updated == "T" || e.data.updated == true){
-            //         e.cancel = true
-            //     }
-            // }
-            // else{
-            //     //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called.
-            //     //Hence selected row data would be different then actual selected data in grid
-            //     // if(e.column.dataField == 'selected'){
-            //         e.cancel = true;
-            //     // }
-            // }
         }
-        // gridConfig['onCellClick'] = (e) =>{
-        //     $log.info('onCellClick ', e);
-        //     this.routeCodeTemplateSelectedData = e.key;
-        //     e.component.selectRows(e.key, false);
-        // }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         }
@@ -573,6 +576,18 @@ class OperationCodeDetailsController extends OperationCodeController {
         else if(this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE){
             $("#operationCodeField").focus()
         }
+    }
+
+
+    openRouteCode(){
+        angular.element("#routeCodeQuery").modal("show")
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow){
+        this.operationRecord.routeCode = routeCodeSelectedRow.routeCode
+        this.isDataModified = true
+        this.domain.saveDataDisable = false
     }
 
 
