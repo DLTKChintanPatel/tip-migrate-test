@@ -1981,7 +1981,7 @@ public class AuditService {
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
         for(AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList){
-             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), pgrpTabData.getBusinessUnit());
+             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), businessUnits);
              pgrpToCommonCritList.addAll(tempList);
         }
         
@@ -1993,7 +1993,7 @@ public class AuditService {
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
         commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
         for(AmAuditToCommCodeTabDTO commCodeTabData: commodityTabDataList){
-            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), commCodeTabData.getBusinessUnit());
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), businessUnits);
             commodityToCommonCritList.addAll(tempList);
         }
         
@@ -2005,7 +2005,7 @@ public class AuditService {
         List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
         procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
         for(AmAuditToProcTabDTO procCodeTabData: procCodeTabDataList){
-            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), procCodeTabData.getBusinessUnit());
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), businessUnits);
             processToCommonCritList.addAll(tempList);
         }
         

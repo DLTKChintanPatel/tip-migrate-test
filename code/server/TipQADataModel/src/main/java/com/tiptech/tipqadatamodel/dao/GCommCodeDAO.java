@@ -43,11 +43,22 @@ public class GCommCodeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCommCode.class);
         if(!isNullorEmpty(commodityCode)){
-            cr.add(Restrictions.like("commRefNum", commodityCode));
-
+            if(commodityCode.contains("_") || commodityCode.contains("%"))
+            {
+                cr.add(Restrictions.like("commRefNum", commodityCode));
+            }
+            else{
+                cr.add(Restrictions.eq("commRefNum", commodityCode));
+            }
         }
         if(!isNullorEmpty(description)){
-            cr.add(Restrictions.like("commDesc", description));
+            if(description.contains("_") || description.contains("%"))
+            {
+                cr.add(Restrictions.like("commDesc", description));
+            }
+            else{
+                cr.add(Restrictions.eq("commDesc", description));
+            }
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnitList));

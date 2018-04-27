@@ -116,46 +116,46 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
       }
     
-    public List<AmCommCrit> getCriteriaByPgrpForAudit(String partGroup, String businessUnit){
+    public List<AmCommCrit> getCriteriaByPgrpForAudit(String partGroup, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmPgrpToCrit.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
         detachedCr.add(Restrictions.eq("partGroup", partGroup));
         //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> commonCrit = cr.list();   
         return commonCrit;
     }
     
-    public List<AmCommCrit> getCriteriaByCommodityForAudit(String commRefNum, String businessUnit){
+    public List<AmCommCrit> getCriteriaByCommodityForAudit(String commRefNum, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmCommToCrit.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
         detachedCr.add(Restrictions.eq("commRefNum", commRefNum));
        // detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> commonCrit = cr.list();   
         return commonCrit;
     }
     
-    public List<AmCommCrit> getCriteriaByProcessForAudit(String processCode, String businessUnit){
+    public List<AmCommCrit> getCriteriaByProcessForAudit(String processCode, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmProcessToCrit.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
         detachedCr.add(Restrictions.eq("processCode", processCode));
         //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> commonCrit = cr.list();   
         return commonCrit;
