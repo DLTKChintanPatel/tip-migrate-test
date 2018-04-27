@@ -34,7 +34,7 @@ class CommodityFindFormController{
         this.commodityListGridData = [];
         let params ={
             description: this.findForm.description,
-            commodityCode: this.findForm.commodityCode ? this.findForm.commodityCode.toUpperCase(): this.findForm.commodityCode,
+            commodityCode: this.findForm.commodity ? this.findForm.commodity.toUpperCase(): this.findForm.commodity,
         }
         this.dataService.getCommodityList(params).then(data =>{
             if(data.data.message){

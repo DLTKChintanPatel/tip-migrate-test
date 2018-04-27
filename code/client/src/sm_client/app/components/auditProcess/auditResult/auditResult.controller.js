@@ -634,6 +634,7 @@ class AuditResultController extends AuditProcessController {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
                 }
             }
+            self2.unsavedDataIsOk = true;
         });
 
 
@@ -769,6 +770,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.revision = rowData.amResult.revision;
         this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
         this.uiDataSource.instMtsn = rowData.instMtsn;
+        //If criteria is from MBU then load attachment from MBU
+        this.instructionAttachSettings.businessUnit = rowData.amResult.origBusinessUnit;
         this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
         this.getCriteriaSectionMemoText(rowData);

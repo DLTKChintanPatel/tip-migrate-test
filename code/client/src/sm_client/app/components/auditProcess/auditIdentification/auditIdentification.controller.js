@@ -28,7 +28,6 @@ class AuditIdentificationController extends AuditProcessController {
         this.params = this.domain.getAuditIdentificationParams();
         this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         this.defaultContacts = [];
-
         this.processCodeListData = [];
         this.partGroupListData = [];
         this.commodityCodeListData = [];
@@ -72,6 +71,7 @@ class AuditIdentificationController extends AuditProcessController {
         });
 
         $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.dataChanged = false;
             self.params = self.domain.getSelectedListRow();
             self.auditParams = self.domain.getSelectedListRow();
             self.assignVariables();
@@ -79,6 +79,7 @@ class AuditIdentificationController extends AuditProcessController {
          });
 
         $scope.$on('AM_RELOAD', function(event,arg){
+            self.dataChanged = false;
             self.params = self.domain.getSelectedListRow();
             self.auditParams = self.domain.getSelectedListRow();
             self.activate(self);
@@ -131,6 +132,17 @@ class AuditIdentificationController extends AuditProcessController {
                 doLogout = false;
                 break;
             case "stateChange":
+                if(event){
+                    //Need to show warning when user wants to navigate to different screen without creating a CA
+                    if(!this.isFromUIConfiguration && this.dataChanged){
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }
+                }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 if (super.getGoingToState() != "app.auditprocess.auditresult") {
@@ -258,6 +270,11 @@ class AuditIdentificationController extends AuditProcessController {
             this.applyMenuItemAccess();
             this.enableDisableFields();
             this.drawAsterisks();
+            //Updating datasource may fire on change event
+            self = this;
+            setTimeout(function(){ 
+                self.dataChanged = false;
+            }, 250);
         });
     }
 
@@ -299,6 +316,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     updateSiteCode(){
+        this.dataChanged = true;
         if(this.userData.restrictSupplier){
             this.auditIdentificationData.amRecord.siteCodeList = [];
             let supplier =  this.auditIdentificationData.amRecord.supplier;
@@ -380,6 +398,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "whoApproved",
             },
             {
@@ -389,6 +408,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "assignedToName",
             },
             {
@@ -398,6 +418,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "auditApproved",
             },
             {
@@ -407,6 +428,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "auditPerformedBy",
             },
             {
@@ -416,6 +438,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "auditPerformedByName",
             },
             {
@@ -425,6 +448,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "completedByName",
             },
             {
@@ -434,6 +458,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "inspBy",
             },
             {
@@ -443,6 +468,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "customerName",
             },
             {
@@ -452,6 +478,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "dateApproved",
             },
             {
@@ -461,6 +488,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "passFail",
             },
             {
@@ -470,6 +498,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "scheduleComments",
                 zoomMemoEventName: "openZoomMemoForm"
             },
@@ -480,6 +509,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "auditTypeRev",
             },
         ];
@@ -491,6 +521,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "summary",
                 isRequired: false,
                 zoomMemoEventName: "openZoomMemoForm"
@@ -517,6 +548,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "vname",
             },
             {
@@ -539,6 +571,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "siteCode",
+                ngChangeEventName: "dataUpdated",
                 dropdownselection: "siteCodeList"
             },
             {
@@ -548,6 +581,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "scheduledDate",
             },
             {
@@ -558,6 +592,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "toBeAudited",
+                ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openToBeAuditedFindForm"
             },
             {
@@ -567,6 +602,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "dateCompleted",
             },
             {
@@ -577,6 +613,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedTo",
+                ngChangeEventName: "dataUpdated",
                 ngClickEventName: "openAssignedToFindForm"
             }
         ];
@@ -589,6 +626,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "locationCodeList",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "location",
             },
             {
@@ -599,6 +637,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "factoryCodeList",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "factoryCode",
             },
             {
@@ -609,6 +648,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "programCode",
+                ngChangeEventName: "dataUpdated",
                 ngClickEventName: "programFindForm",
             },
             {
@@ -618,6 +658,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "dateStarted",
             },
             {
@@ -627,6 +668,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "startedBy",
             },
             {
@@ -637,6 +679,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "project",
+                ngChangeEventName: "dataUpdated",
                 ngClickEventName: "projectFindForm",
             },
             {
@@ -647,6 +690,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 dropdownselection: "fracasIdentifierList",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "fracasIdentifier",
             },
             {
@@ -656,6 +700,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "revision",
             },
             {
@@ -665,6 +710,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "whoModified",
             },
             {
@@ -674,6 +720,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "dateModified",
             },
             {
@@ -683,6 +730,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "customerNumber",
             },
             {
@@ -692,6 +740,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "auditStatus",
             },
             {
@@ -701,6 +750,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "auditType",
             },
             {
@@ -710,6 +760,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "businessUnit",
             },
             {
@@ -719,6 +770,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
+                ngChangeEventName: "dataUpdated",
                 bindValue: "amsn",
             },
         ];
@@ -780,6 +832,18 @@ class AuditIdentificationController extends AuditProcessController {
             this.bindDataToScreen(data);
         }
     }
+    dataUpdated(){
+        this.dataChanged = true;
+    }
+
+    changeState(){
+        this.dataChanged = false;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if(this.goingToStateWithoutSaving){
+            this.$state.go(this.goingToStateWithoutSaving, {});
+        }
+    }
+
     loadAuditIdentificationDataFromAmsn(auditParams) {
         this.isAuditReadOnly = true;
         var self = this;
@@ -803,7 +867,6 @@ class AuditIdentificationController extends AuditProcessController {
                     let passData = data;
                     passData.amRecord.isAuditViewOnly = true;
                     self.bindDataToScreen(passData);
-
                 }
             });
 
@@ -837,6 +900,11 @@ class AuditIdentificationController extends AuditProcessController {
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
+        //Updating datasource may fire on change event
+        self = this;
+        setTimeout(function(){ 
+            self.dataChanged = false;
+        }, 250);
     }
 
     setProcessCodeListGridAndData(vari) {
@@ -1703,6 +1771,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updatedObjComment(){
         this.auditIdentificationData.amRecord.isTextRevised = "T";
+        this.dataChanged = true;
     }
 
     saveObjectiveAttachments(attachmentGrp){
@@ -1883,6 +1952,7 @@ class AuditIdentificationController extends AuditProcessController {
                 this.loadUILayout(data.amRecord.auditType)
                 this.updateViews();
                 this.setHeaderInfo(this.amRecord, this.parentScope);
+                this.dataChanged = false;
             }
         })
     }
