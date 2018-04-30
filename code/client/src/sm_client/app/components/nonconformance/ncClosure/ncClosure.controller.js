@@ -364,7 +364,7 @@ class ncClosureController extends NonconformanceController {
 
     drawAsterisks() {
         this.lookUpUIElementById["clsCommentsText"].isRequired = false;
-        if(this.ncType.mustEnterClosureComment == "P"){
+        if(this.ncType.mustEnterClosureComment == "P" || this.ncType.mustEnterClosureComment == "M"){
             this.lookUpUIElementById["clsCommentsText"].isRequired = true;
         }
     }
@@ -383,13 +383,19 @@ class ncClosureController extends NonconformanceController {
         });
     }
 
-    validateNclinesData() {
+    validateNclinesData(continueWithEmptyComments) {
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
             if(this.lookUpUIElementById["clsCommentsText"].isRequired && this.isNullOrEmpty(this.ncData.nclinesCls[i].closeMtsn) ){
-                this.lookUpUIElementById["clsCommentsText"].drawRedBorder = true;
-                this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": "+ this.ncData.nclinesCls[i].letterAndLine;
-                angular.element('#warningMess').modal('show');
-                return false;
+                if(this.ncType.mustEnterClosureComment == "P"){
+                    this.lookUpUIElementById["clsCommentsText"].drawRedBorder = true;
+                    this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": "+ this.ncData.nclinesCls[i].letterAndLine;
+                    angular.element('#warningMess').modal('show');
+                    return false;
+                }else if(this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments){
+                    this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": "+ this.ncData.nclinesCls[i].letterAndLine +". ";
+                    angular.element('#warnOnEmptyComment').modal('show');
+                    return false;
+                }
             }
             if (this.getLineQtyFromNclineD(this.ncData.nclinesCls[i].letterAndLine) > this.ncData.nclinesCls[i].physicalQty) {
                 this.lookUpUIElementById["physicalQty"].drawRedBorder = true;
