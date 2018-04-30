@@ -2116,3 +2116,5 @@ NOT_AUTHORIZED_NC_WA = You are not authorized to access Nonconformance at status
 LOT_CODE_BLANK_WARN = Lot code can not be left blank.
 HEAT_CODE_BLANK_WARN = Heat code can not be left blank.
 DATE_CODE_BLANK_WARN = Date code can not be left blank.
+CLS_COMMENTS_EMPTY_WARN = Closure comments is empty for line
+DO_YOU_WISH_TO_CONTINUE = Do you wish to continue?
