@@ -362,6 +362,12 @@ public class SupplierMasterService {
 //                }
 //            }
         } else if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
+            smRecord = gVendorDAO.getGVendor(request.getVNumber(), request.getBusinessUnit());
+            if (smRecord != null) {
+                response.setMessage("VENDOR_ALREADY_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
             smRecord = new GVendor();
             canSave = true;
         }
