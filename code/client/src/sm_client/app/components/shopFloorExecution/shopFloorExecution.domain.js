@@ -4,15 +4,23 @@ import Enums from '../common/enums'
 
 const SFE = new WeakMap();
 const TIC =  new WeakMap();
+const AP =  new WeakMap();
 class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
         TIC.set(this, {});
+        AP.set(this, {});
         $log.info("shopFloorDomain");
         this.isOperationAccesible = true
         this.fullScreenDisable = true
         this.currentOperationInfo = {};
         this.selectedWorkOrderData = {};
+        this.ncType = {};
+        this.ncSerailMasterList = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter = '';
         this.originalOperationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
@@ -56,6 +64,17 @@ class ShopFloorExecutionDomain {
         this.opResIndex;
 
         this.QEChoices = [];
+    }
+
+    clear() {
+        AP.set(this, {});
+        this.setNcData({});
+        this.ncType = {};
+        this.ncSerailMasterList = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter ='';
     }
 
     clearData() {
@@ -160,6 +179,22 @@ class ShopFloorExecutionDomain {
 
     getSfeInstructionData(){
         return this.sfeInstructionData;
+    }
+
+    setNcData(result){
+        this.ncData = result;
+    }
+
+    getNcData(){
+        return this.ncData;
+    }
+
+    setNcType(type){
+        this.ncType = type;
+    }
+
+    getNcType(){
+        return this.ncType;
     }
 
     // getSelectedClockedListRow(){

@@ -10,6 +10,7 @@ import * as dx from 'DevExpress';
 import sfeTestInspectComponent from './sfetestinspect.component';
 import sfeTestInspectList from './sfeTestInspectList/sfeTestInspectList';
 import sfeTestInspectCreate from './sfetestinspectcreate/sfeTestinspectcreate';
+import sfeTestInspectNcCreate from './sfetestinspectnccreate/sfeTestinspectnccreate';
 import attachmentBarModule from '../../attachmentBar/attachmentBar';
 
 
@@ -18,7 +19,8 @@ let sfeTestInspectModule = angular.module('sfetestinspect',[
     'ui.router',
     'ui.bootstrap',
     sfeTestInspectCreate.name,
-    sfeTestInspectList.name
+    sfeTestInspectList.name,
+    sfeTestInspectNcCreate.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
