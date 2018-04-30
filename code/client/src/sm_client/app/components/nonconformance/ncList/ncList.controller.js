@@ -28,6 +28,10 @@ class NcListController extends NonconformanceController {
             this.sfeWorkOrder = '';
         }
 
+        if ( shopfloorexecutiondomain ) {
+            shopfloorexecutiondomain.tab = 'NC';
+        }
+
         if ($state.current.name.includes('shopfloorexecution') && shopfloorexecutiondomain && shopfloorexecutiondomain.selectedWorkOrderData) {
             if (this.sfeWorkOrder != shopfloorexecutiondomain.selectedWorkOrderData.workOrder) {
                 this.sfeWorkOrder = shopfloorexecutiondomain.selectedWorkOrderData.workOrder;
@@ -143,7 +147,10 @@ class NcListController extends NonconformanceController {
             enabled: true
         }
         gridConfig['paging'] = {
-            pageSize: 10
+            enabled: false
+        }
+        gridConfig['scrolling'] = {
+            mode: "virtual"
         }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] = {

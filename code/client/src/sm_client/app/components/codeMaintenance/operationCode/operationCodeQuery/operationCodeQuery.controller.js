@@ -3,6 +3,7 @@ import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class OperationCodeQueryController extends OperationCodeController {
     constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -11,7 +12,15 @@ class OperationCodeQueryController extends OperationCodeController {
         this.operationCodeQueryService = operationCodeQueryService;
         this.domain = operationcodedomain;
         this.warningMessage = ""
+        if(!this.$state.previousState.name.includes("app.operationcode")){
+            this.domain.clearDomain();
+        }
         this.initializeVariables();
+        let self1= this;
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self1.vari = self.dataService.returnLanguage();
+        });
+
 
     }
 
@@ -34,26 +43,36 @@ class OperationCodeQueryController extends OperationCodeController {
         this.opControlManufacturing = "F"
         this.opControlOsp = "F"
         this.reworkStep = "F"
+
+        this.operationCode = ""
+        this.operationDesc = ""
+        this.routeCode = ""
+        this.useForFaiProcessing = "F"
+
+
+        this.domain.deleteDisable = true
+        this.domain.createNewDisable = true
     }
 
     performQuery(){
         let params ={
-             operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
-             operationDesc: this.operationDesc,
-             rStatus: this.activeRecords,
-             appliesToIp: this.appliesToIp,
-             appliesToRouting: this.appliesToRouting,
-             appliesToNc: this.appliesToNc,
-             appliesToSpc: this.appliesToSpc,
-             businessUnit: this.userData.businessUnit,
-             useAsDevhistRec: this.useAsDevhistRec,
-             routeCode: this.routeCode,
-             launchExternalType: this.launchExternalType,
-             opControlFromHost: this.opControlFromHost,
-             opControlInspection: this.opControlInspection,
-             opControlManufacturing: this.opControlManufacturing,
-             opControlOsp: this.opControlOsp,
-             reworkStep: this.reworkStep
+            operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
+            operationDesc: this.operationDesc,
+            rStatus: this.activeRecords,
+            appliesToIp: this.appliesToIp,
+            appliesToRouting: this.appliesToRouting,
+            appliesToNc: this.appliesToNc,
+            appliesToSpc: this.appliesToSpc,
+            businessUnit: this.userData.businessUnit,
+            useAsDevhistRec: this.useAsDevhistRec,
+            routeCode: this.routeCode,
+            launchExternalType: this.launchExternalType,
+            opControlFromHost: this.opControlFromHost,
+            opControlInspection: this.opControlInspection,
+            opControlManufacturing: this.opControlManufacturing,
+            opControlOsp: this.opControlOsp,
+            reworkStep: this.reworkStep,
+            useForFaiProcessing: this.useForFaiProcessing
         }
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if(data.message){
@@ -68,6 +87,7 @@ class OperationCodeQueryController extends OperationCodeController {
                     this.domain.operationCodeGridData = []
                 }
                 this.domain.firstLoad = true
+                this.domain.currentSelectedOperationRecord = {}
                 this.$state.go("app.operationcode.operationcodelist");
 
             }
@@ -76,6 +96,15 @@ class OperationCodeQueryController extends OperationCodeController {
 
     clear(){
         this.initializeVariables();
+    }
+
+    openRouteCode(){
+        angular.element("#routeCodeQuery").modal("show")
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow){
+        this.routeCode = routeCodeSelectedRow.routeCode
     }
 
 }

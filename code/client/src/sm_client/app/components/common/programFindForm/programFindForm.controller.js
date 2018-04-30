@@ -2,8 +2,9 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-var parentScope = {};
 
+var parentScope = {};
+var lookupParams = {};
 
 class ProgramFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -15,7 +16,7 @@ class ProgramFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.programListGridData = [];
         this.findForm ={}
@@ -37,8 +38,21 @@ class ProgramFindFormController{
             programCode: this.findForm.program? this.findForm.program.toUpperCase():"",
             description: this.findForm.description,
             businessUnit: this.userData.businessUnit,
-            appliesToFracas: this.findForm.fracas,
+//            appliesToFracas: this.findForm.fracas,
+            useContractToProgram: (lookupParams.useContractToProgram && lookupParams.useContractToProgram == "T")? "T": "F",
+            contract: (lookupParams.contract)? lookupParams.contract: "",
+            useProjectToProgram: (lookupParams.useProjectToProgram && lookupParams.useProjectToProgram == "T")? "T": "F",
+            project: (lookupParams.project)? lookupParams.project: "",
         }
+
+        if(this.findForm.appliesToFracas != undefined){
+            if(this.findForm.appliesToFracas == true){
+                params.appliesToFracas = "T";
+            }else{
+                params.appliesToFracas = "F";
+            }
+        }
+
         this.dataService.getProgramList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
@@ -67,20 +81,20 @@ class ProgramFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.programListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.programRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.programRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getProgramListGridColumns(lang){
@@ -89,12 +103,12 @@ class ProgramFindFormController{
                 alignment: 'center',
                 dataField: 'programCode',
                 caption: lang.PROGRAM_CODE
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'programDesc',
                 caption: lang.DESCRIPTION
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
@@ -120,7 +134,7 @@ class ProgramFindFormController{
                 dataField: 'useProgramMrbAppr',
                 caption: lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
             },
-            
+
         ];
         return columns;
     }
@@ -129,7 +143,7 @@ class ProgramFindFormController{
         let dataGrid = getGridInstance(this.programListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.programFindFormGridClickOK(selectedRows)
-        angular.element("#programQuery").modal("hide")    
+        angular.element("#programQuery").modal("hide")
     }
 
     programGridClickCancel(){
@@ -146,11 +160,14 @@ class ProgramFindFormController{
 
 }
 
-export function openProgramFindForm(pageScope, type){
-    
+export function openProgramFindForm(pageScope, params){
     openTab(event, 'findProgramQuery')
     parentScope = pageScope;
-    
+    if (params) {
+        lookupParams = params;
+    } else {
+        lookupParams ={};
+    }
 }
 
 export default ProgramFindFormController;

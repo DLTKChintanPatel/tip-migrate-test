@@ -40,6 +40,8 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
             }
         });
 
+        this.domain.tab = 'OPN';
+
         var self = this;
         $scope.$on('LOAD_OPERATIONS', function (event, arg) {
             self.getOperationNotesData();

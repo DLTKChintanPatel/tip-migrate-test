@@ -1,0 +1,40 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../../grid/grid';
+import ipInspectInspectService from '../../../ipInspect/ipInspectInspect/ipInspectInspect.svc';
+
+import controller from '../../../ipInspect/ipInspectInspect/ipInspectInspect.controller';
+import template from '../../../ipInspect/ipInspectInspect/ipInspectInspect.html!text';
+
+let ipInspectInspectComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+let ipInspectInspect = angular.module('sfeipinspectinspect', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', {
+                url: '/sfeipinspectinspect',
+                template: '<sfeipinspectinspect></sfeipinspectinspect>'
+            });
+    })
+.directive('sfeipinspectinspect', ipInspectInspectComponent)
+.factory('ipInspectInspectService', ipInspectInspectService.factory);
+
+export default ipInspectInspect;

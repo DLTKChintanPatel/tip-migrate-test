@@ -18,6 +18,8 @@ class SfeTransactionsController extends ShopFloorExecutionController {
             store: this.transGridData,
             paginate: false
         });
+
+        this.domain.tab = 'TR';
         
         this.activate()
 

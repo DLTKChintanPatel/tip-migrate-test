@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
+var lookupParams = {};
 var ffo;
 
 
@@ -28,7 +29,7 @@ class OperationFindFormController extends ComponentController {
         this.operationListGridData = [];
         if (!this.setupDone) {
             this.operationListGridConfig = this.getOperationListGridConfig();
-            
+
             this.isOKDisabled = true;
             this.ocMRU = this.dataService.getMRUList("operationMRU");
 
@@ -62,23 +63,28 @@ class OperationFindFormController extends ComponentController {
             this.addToArray(this.ocMRU, this.findForm.operationCode, 10);
         }
         let params = {
-            "operationCode": this.findForm.operationCode,
-            "operationDesc": this.findForm.operationDesc,
-            "launchExternalType": this.findForm.launchExternalType,
-            "reworkStep": this.findForm.reworkStep,
-            "opControlInspection": this.findForm.opControlInspection,
-            "opControlManufacturing": this.findForm.opControlManufacturing,
-            "opControlOsp": this.findForm.opControlOsp,
-            "appliesTo": this.appliesTo
+            businessUnit: this.userData.businessUnit,
+            operationCode: this.findForm.operationCode,
+            operationDesc: this.findForm.operationDesc,
+            launchExternalType: this.findForm.launchExternalType,
+            reworkStep: this.findForm.reworkStep,
+            opControlInspection: this.findForm.opControlInspection,
+            opControlManufacturing: this.findForm.opControlManufacturing,
+            opControlOsp: this.findForm.opControlOsp,
+            appliesTo: lookupParams.appliesTo,
+            useFactoryToOperation: (lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T")? "T": "F",
+            factory: (lookupParams.factory)? lookupParams.factory: "",
+
         }
+
         this.dataService.findOperationList(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#operationQuery').modal('hide');
+                parentScope.warningMessage = data.data.message;
+                angular.element('#OperationQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else {
-                this.operationListGridData = data.data.list;
+                this.operationListGridData = data.data.operationList;
                 if (!this.operationListGridData || !(this.operationListGridData.length > 0)) {
                     this.isOKDisabled = true
                 }
@@ -200,14 +206,16 @@ class OperationFindFormController extends ComponentController {
 
 }
 
-export function openOperationFindForm(pageScope, applyModules) {
+export function openOperationFindForm(pageScope, params) {
     $log.info("openOperationFindForm");
     parentScope = pageScope;
-    ffo.lang = parentScope.vari[0];
+    lookupParams = params;
     ffo.setup();
-    ffo.appliesTo = applyModules;
+
+    // ffo.lang = parentScope.vari[0];
+    // ffo.setup();
+    // ffo.appliesTo = applyModules;
     angular.element('#ffoQueryTab').trigger('click');
 }
 
 export default OperationFindFormController;
-

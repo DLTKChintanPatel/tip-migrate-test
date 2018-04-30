@@ -111,7 +111,7 @@
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
                                             </li>
-                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}"><!-- need to change code status-->
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}">
                                                     <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">Operation Code</a>
                                             </li>
                                             <li>
@@ -286,6 +286,12 @@
                         <a ui-sref="app.suppliermaster.supplierquery">
                             <i class="fa fa-truck"></i>
                             <span class="title">{{vm.vari[0].SM}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.IPfrmIpInspect4}">
+                        <a ui-sref="app.ipinspect.ipinspectlist">
+                            <i class="fa fa-truck"></i>
+                            <span class="title">{{vm.vari[0].IP}}</span>
                         </a>
                     </li>
                     <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">

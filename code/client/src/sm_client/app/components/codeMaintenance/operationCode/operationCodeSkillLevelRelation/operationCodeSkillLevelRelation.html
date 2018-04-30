@@ -1,18 +1,15 @@
-<div id="OPCodeDefectRelationParentId" class="white-bk">
-    <div class="row pull-right">
-       <div style="padding-right:10px">
-           <button class="btn btn-default" ng-disabled="vm.is_insertViewOnlyValHere" ng-click="vm.clickAdd()">
-               <span class="glyphicon glyphicon-plus"></span>
-           </button>
-           <button class="btn btn-default" ng-disabled="vm.is_insertViewOnlyValHere" ng-click="vm.clickDelete()">
-               <span class="glyphicon glyphicon-minus"></span>
-           </button>
-           <button class="btn btn-default" ng-disabled="vm.is_insertViewOnlyValHere" ng-click="vm.clickCancel()">
-               <span class="glyphicon glyphicon-remove"></span>
-           </button>
-       </div>
-   </div>
-    <div class="row">
+<div role="tabpanel" class="tab-pane active white-bk" >
+    <div class="row margin-btn-rows">
+        <div class="col-sm-4">
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openInspSkillLevelFindForm()" >
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.deleteSkillLevel()">
+                <span class="glyphicon glyphicon-minus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-xs-12">
             <tipgrid 
             gridcontainer="vm.operationCodeSkillLevelRelationListGridContainer" 
@@ -29,17 +26,20 @@
         </tipgrid> 
         </div>
     </div>
-    <tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
-    <!-- Warning Modal -->
-    <div class="modal fade" id="operationCodeSkillRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-                </div>
+</div>
+
+<!-- Reassign and Find Skill Level model -->
+<tipinspectionskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipinspectionskilllevelfindform>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="operationCodeSkillRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -2,18 +2,20 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
 var parentScope = {};
 
-class WorkCenterFindFormController{
+class WorkCenterFindFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'workCenterFindForm';
         this.dataService = dataService
+        this.scope = $scope;
         this.workCenterListGridContainer = 'workCenterListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.workCenterListGridConfig = this.getWorkCenterListGridConfig();
         this.workCenterListGridData = [];
@@ -60,20 +62,20 @@ class WorkCenterFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.workCenterListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.workCenterRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.workCenterRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getWorkCenterListGridColumns(lang){
@@ -93,7 +95,7 @@ class WorkCenterFindFormController{
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
             },
-           
+
         ]
 
         return this.columns;

@@ -1,0 +1,84 @@
+<div class="row">
+    <h4 class="header-contents" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp;</div>
+        
+        <div class="pull-right">
+            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
+                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.prevIP()">
+                <i class="glyphicon glyphicon-backward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.nextIP()">
+                <i class="glyphicon glyphicon-forward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.lastIP()">
+                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
+                <i class="glyphicon glyphicon-plus noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveIP()" ng-click="vm.saveIP()">
+                <i class="glyphicon glyphicon-ok noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveIP()" ng-click="vm.cancelIPChanges()">
+                <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>
+        </div>
+    </h4>
+</div>
+
+<div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="sfeiplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectlist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LISTING}}
+                    </a>
+            </li>
+            <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="ipIdent" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectident"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].IDENTIFICATION}}
+                    </a>
+            </li>
+            <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="ipInspect" ng-attr-title="{{vm.vari[0].INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectinspect"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].INSPECTION}}
+                    </a>
+            </li>
+            <li id="ipResult" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="ipRes" ng-attr-title="{{vm.vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectresult"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].RESULT}}
+                    </a>
+            </li>
+            <li style="float:right" ng-if="vm.domain.locus === 'SFE'">
+                <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            </li>
+        </ul> 
+    </div>
+    <ui-view></ui-view>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.vari[0].ipInspectMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- IP Create Modal -->
+<tipipcreateform lang="vm.vari[0]" pagescope="vm" ></tipipcreateform>

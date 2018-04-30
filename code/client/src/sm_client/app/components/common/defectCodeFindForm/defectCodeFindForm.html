@@ -1,5 +1,5 @@
 <!-- defect Code Find Form -->
-<div class="modal" id="defectCodeQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="defectCodeFindForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -8,12 +8,12 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findDefectCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDefectCodeQuery')">
-                        <a id="defectCodeQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                        <a id="defectCodeQuery" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.lang.QUERY}}
                         </a>
                     </li>
-                    <li id="findDefectCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDefectCodeQueryResult')">
-                        <a id="defectCodeListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                    <li id="defectCodeResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDefectCodeResult')">
+                        <a id="defectCodeResult" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.lang.LIST}}
                         </a>
                     </li>
@@ -23,130 +23,166 @@
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findDefectCode()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findDefectCodes()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
                         </div>
                     </div>
                     </br> 
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label for="DefectCode">{{vm.lang.DEFECT_CODE}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <label >{{vm.lang.DEFECT_CODE}}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.defectCode" />
-                        </div>
-                    </div> 
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label for="DefectCode">{{vm.lang.DESCRIPTION}}</label>
-                        </div>
-                        <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
+                        <div class="col-sm-7">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.defectCode" />
                         </div>
                     </div> 
-                    <div id="findNcValues" >
-                        <div class="row">
-                            <div class="col-sm-9">
-                                <div class="pull-right">
-                                    <label for="DefectCode">{{vm.lang.APPLIES_TO_FRACAS}}</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToFracas"></div>
-                            </div>
-                        </div> 
-                        <div class="row">
-                            <div class="col-sm-9">
-                                <div class="pull-right">
-                                    <label for="DefectCode">{{vm.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.defectFromCalculations"></div>
-                            </div>
-                        </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <label >{{vm.lang.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-7">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.defLongDesc" />
+                        </div>
                     </div> 
-                    <div id="findSnValues" >
-                        <div class="row">
-                            <div class="col-sm-11">
-                                <div class="pull-right">
-                                    <label for="DefectCode">{{vm.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.APPLIES_TO_FRACAS}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToFracas"></div>
+                        </div>
+                        <div class="col-sm-offset-1 col-sm-4">
+                            <div class="">
+                                <label >{{vm.lang.APPLIES_TO_NC}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToNc"></div>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.excludeFromDpm"></div>
+                        </div>
+                        <div class="col-sm-offset-1 col-sm-4">
+                            <div class="">
+                                <label >{{vm.lang.APPLIES_TO_IP}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToIp"></div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceFailChain"></div>
+                        </div>
+                        <div class="col-sm-offset-1 col-sm-4">
+                            <div class="">
+                                <label >{{vm.lang.APPLIES_TO_SPR}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToSpr"></div>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.FORCE_NC_CREATION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceNcCreation"></div>
+                        </div>
+                        <div class="col-sm-offset-1 col-sm-4">
+                            <div class="">
+                                <label >{{vm.lang.APPLIES_TO_SN}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToSn"></div>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.useForEscessiveRework"></div>
+                        </div>
+                        <div class="col-sm-offset-1 col-sm-4">
+                            <div class="">
+                                <label >{{vm.lang.APPLIES_TO_CH}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToCh"></div>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.useForExcessiveDelidding"></div>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-5">
+                            <div class="">
+                                <label >{{vm.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceCompDetails"></div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <!-- <div class="col-sm-5"></div> -->
+                        <div class="col-sm-5">
+                            <label >{{vm.lang.DEFECT_TYPE}}</label>
+                            <div class="margin-btn-rows">
+                                <div style="margin-left: 50px">
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.componentDefect"></div>
+                                    <label style="margin-left: 10px" >{{vm.lang.COMPONENT}}</label>
+                                </div>
+                            </div> 
+                            <div class="margin-btn-rows ">
+                                <div style="margin-left: 50px">
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.assembly"></div>
+                                    <label style="margin-left: 10px" >{{vm.lang.ASSEMBLY}}</label> 
+                                </div>                                  
+                            </div> 
+                            <div class="margin-btn-rows">
+                                <div style="margin-left: 50px">
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.operErrorDefect"></div>
+                                    <label style="margin-left: 10px" >{{vm.lang.OPERATOR}}</label>
                                 </div>
                             </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.failureTrainTransaction"></div>
-                            </div>
-                        </div> 
-                        <div class="row">
-                            <div class="col-sm-11">
-                                <div class="pull-right">
-                                    <label for="DefectCode">{{vm.lang.FORCE_NC_CREATION}}</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceNcCreation"></div>
-                            </div>
-                        </div> 
-                        <div class="row">
-                            <div class="col-sm-11">
-                                <div class="pull-right">
-                                    <label for="DefectCode">{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.excessiveRework"></div>
-                            </div>
-                        </div> 
-                        <div class="row">
-                            <div class="col-sm-11">
-                                <div class="pull-right">
-                                    <label for="DefectCode">{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.excessiveDelidding"></div>
-                            </div>
-                        </div> 
-                        <div class="row">
-                            <div class="col-sm-11">
-                                <div class="pull-right">
-                                    <label style="text-align: right" for="DefectCode">{{vm.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.partForDefects"></div>
-                            </div>
-                        </div> 
-                        <div class="row">
-                            <div class="col-sm-5"></div>
-                            <div class="col-sm-5">
-                                <label for="DefectCode">{{vm.lang.DEFECT_TYPE}}</label>
-                                <div class="row">
-                                    <div style="margin-left: 50px">
-                                        <div dx-check-box='{value: undefined}' ng-model="vm.findForm.component"></div>
-                                        <label style="margin-left: 10px" for="DefectCode">{{vm.lang.COMPONENT}}</label>
-                                    </div>
-                                </div> 
-                                <div class="row">
-                                    <div style="margin-left: 50px">
-                                        <div dx-check-box='{value: undefined}' ng-model="vm.findForm.assembly"></div>
-                                        <label style="margin-left: 10px" for="DefectCode">{{vm.lang.ASSEMBLY}}</label> 
-                                    </div>                                  
-                                </div> 
-                                <div class="row">
-                                    <div style="margin-left: 50px">
-                                        <div dx-check-box='{value: undefined}' ng-model="vm.findForm.operator"></div>
-                                        <label style="margin-left: 10px" for="DefectCode">{{vm.lang.OPERATOR}}</label>
-                                    </div>
-                                </div>
-                            </div>                      
-                        </div> 
-                    </div>        
+                        </div>                      
+                    </div>
                 </div>
-                <div id="findDefectCodeQueryResult" class="tabcontent white-bk">
+                <div id="findDefectCodeResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.defectCodeGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.defectCodeGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickDefectCodeOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -160,3 +196,101 @@
     </div>
 </div>
 
+                    <!-- <div id="findNcValues" >
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <div class="pull-right">
+                                    <label >{{vm.lang.APPLIES_TO_FRACAS}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.appliesToFracas"></div>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <div class="pull-right">
+                                    <label >{{vm.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.defectFromCalculations"></div>
+                            </div>
+                        </div> 
+                    </div> 
+                    <div id="findSnValues" >
+                        <div class="row">
+                            <div class="col-sm-11">
+                                <div class="pull-right">
+                                    <label >{{vm.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.failureTrainTransaction"></div>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-11">
+                                <div class="pull-right">
+                                    <label >{{vm.lang.FORCE_NC_CREATION}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.forceNcCreation"></div>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-11">
+                                <div class="pull-right">
+                                    <label >{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.excessiveRework"></div>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-11">
+                                <div class="pull-right">
+                                    <label >{{vm.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.excessiveDelidding"></div>
+                            </div>
+                        </div> 
+                        <div class="row">
+                            <div class="col-sm-11">
+                                <div class="pull-right">
+                                    <label style="text-align: right" >{{vm.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.partForDefects"></div>
+                            </div>
+                        </div>  -->
+                        <!-- <div class="row">
+                            <div class="col-sm-5"></div>
+                            <div class="col-sm-5">
+                                <label >{{vm.lang.DEFECT_TYPE}}</label>
+                                <div class="row">
+                                    <div style="margin-left: 50px">
+                                        <div dx-check-box='{value: undefined}' ng-model="vm.findForm.component"></div>
+                                        <label style="margin-left: 10px" >{{vm.lang.COMPONENT}}</label>
+                                    </div>
+                                </div> 
+                                <div class="row">
+                                    <div style="margin-left: 50px">
+                                        <div dx-check-box='{value: undefined}' ng-model="vm.findForm.assembly"></div>
+                                        <label style="margin-left: 10px" >{{vm.lang.ASSEMBLY}}</label> 
+                                    </div>                                  
+                                </div> 
+                                <div class="row">
+                                    <div style="margin-left: 50px">
+                                        <div dx-check-box='{value: undefined}' ng-model="vm.findForm.operator"></div>
+                                        <label style="margin-left: 10px" >{{vm.lang.OPERATOR}}</label>
+                                    </div>
+                                </div>
+                            </div>                      
+                        </div>  -->
+                    <!-- </div>         -->

@@ -17,7 +17,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
-
         let someDate = new Date();
         $log.info("someDate:", someDate.toJSON());
         let nextDate = new Date(someDate.toJSON());
@@ -49,6 +48,8 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
+        this.sfeIPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        $log.info("sfeIPAccess: ", this.sfeIPAccess);
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -185,9 +186,9 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("qeQueryBegin");
         this.isQuickQueryEntry = true;
         this.QEValue = this.QEValue.trim();
-        //clearing originalOperationGridData list to fix a bug. 
+        //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
-        this.domain.originalOperationGridData = []; 
+        this.domain.originalOperationGridData = [];
         if (this.QEValue) {
             // add item to the MRU list
             this.addToArray(this.mruValues, this.QEValue, 10);
@@ -443,6 +444,7 @@ class ShopFloorExecutionController extends ComponentController {
     openQEFind() {
         $log.info("openQEFind");
         // TODO
+        let findFormParams = {};
         switch (this.domain.QEChoice) {
             case "SN":
                 //
@@ -452,12 +454,16 @@ class ShopFloorExecutionController extends ComponentController {
                 openPartNumberFindForm(this);
                 break;
             case "LO":
+                findFormParams.appliesTo = ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"];
+
                 angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this, ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"]);
+                openOperationFindForm(this, findFormParams);
                 break;
             case "NO":
+                findFormParams.appliesTo = ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"];
+
                 angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this, ["APPLIES_TO_ROUTING", "APPLIES_TO_IP"]);
+                openOperationFindForm(this, findFormParams);
                 break;
             case "WO":
                 angular.element('#WorkOrderFind').modal('show');
@@ -740,7 +746,6 @@ class ShopFloorExecutionController extends ComponentController {
     performValidationForSelectedRow(selectedRow, parentScope){
         $log.info("performValidationForSelectedRow");
         let self = parentScope;
-
         let params ={
             operationCode: selectedRow.operationCode,
             businessUnit: self.userData.businessUnit,
@@ -958,7 +963,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     warningClickOk() {
-        angular.element("#warningModalParent").modal("hide");        
+        angular.element("#warningModalParent").modal("hide");
         if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
             angular.element("#supervisorOverride").modal("show");
         }
@@ -969,7 +974,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#nonSerializedCompletionModal").modal("show");
         }
         else if (this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.isQuickQueryEntry && (this.domain.current.gridData.length == 1)){
-            angular.element('#qeInput').focus();            
+            angular.element('#qeInput').focus();
         }
         this.isQuickQueryEntry = false;
     }
@@ -1279,30 +1284,94 @@ class ShopFloorExecutionController extends ComponentController {
 
     clockOnClickOk(){
         console.log("Clock On")
-        // if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.selectedWorkOrderData){
-        //     if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
-        //         this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC
-        //         angular.element("#clockOnModal").modal("hide")
-        //         angular.element("#openNcWarningModal").modal("show")
-        //     }
-        //     else if(this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
-        //         this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG
-        //         angular.element("#clockOnModal").modal("hide")
-        //         angular.element("#openNcWarningModal").modal("show")
-        //     }
-        //     // else if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(this.domain.selectedWorkOrderData, this.domain.originalOperationGridData)){
 
-        //     // }
-        //     else{
-                this.clockOnOrClockOff(true);
-            // }
-        // }
+        angular.element("#clockOnModal").modal("hide")
 
+        let currentOp = this.domain.currentOperationInfo;
+        let params = {
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
+            businessUnit: this.userData.businessUnit,
+            operation: currentOp.woOperationStepRecord.operationCode,
+            stepOrder: currentOp.woOperationStepRecord.stepOrder,
+            subStepOrder: currentOp.woOperationStepRecord.stepOrderSub,
+            controlMfg: currentOp.operation.opControlManufacturing
+        }
+        var self_ = this;
+        this.dataService.getGSerialAssignRecords(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningModalParent").modal("show")
+            } else {
+                if(data.data.serializedWorkOrder == true){
+                    this.serialNumbers = [];
+                    this.assignedSerialNumbers = [];
+                    this.serialNumbers = data.data.gSerialUnassigned;
+                    this.serialNumbersClickOK = this.clockOnValidateSerialNumbers;
+                    angular.element("#serialCompletionModal").modal("show");
+
+                } else{
+                    let priorOpCompleted = this.priorStepOrdersIncomplete(this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData);
+                    if(this.domain.currentOperationInfo.operation && self_.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null){
+                        this.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace("%opSteps%",priorOpCompleted);
+                        angular.element("#warningMess").modal("show")
+                    }else{
+                        this.clockOnOrClockOff(true);
+                    }
+                }
+            }
+        });
+
+
+    }
+
+    clockOnValidateSerialNumbers(){
+        var self_ = this;
+        let currentOp = this.domain.currentOperationInfo;
+        var params = {
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
+            businessUnit: this.userData.businessUnit,
+            operation: currentOp.woOperationStepRecord.operationCode,
+            stepOrder: currentOp.woOperationStepRecord.stepOrder,
+            subStepOrder: currentOp.woOperationStepRecord.stepOrderSub,
+            serialNumbers: this.assignedSerialNumbers,
+        }
+        this.dataService.clockOnValidation(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningModalParent").modal("show")
+            } else { 
+                this.domain.currentOperationInfo.operation.serialValidate = data.data;
+                if(this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0){
+                    this.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%opSteps%",data.data.compPriorSerial.toString());
+                    angular.element("#warningMess").modal("show")
+                }else{
+
+                    if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && (data.data.openNcList.length > 0)){
+                        this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",data.data.openNcList.toString());
+                        angular.element("#clockOnModal").modal("hide")
+                        angular.element("#openNcWarningModal").modal("show")
+                    }
+                    else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (data.data.openNcList.length > 0)){
+                        this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%serialNumbers%",data.data.openNcList.toString());
+                        angular.element("#clockOnModal").modal("hide")
+                        angular.element("#openNcWarningModal").modal("show")
+                    }
+                    else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (data.data.openNcList.length > 0)){
+                        this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%serialNumbers%",data.data.openNcList.toString());
+                        angular.element("#clockOnModal").modal("hide")
+                        angular.element("#openNcWarningModal").modal("show")
+                    }       
+                    else{
+                        this.clockOnOrClockOff(true);
+                    } 
+                }
+            }
+        });
     }
 
     openNcWarningModalClickYes(){
         angular.element("#openNcWarningModal").modal("hide")
-        if(this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC || this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG){
+        if(this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%serialNumbers%",this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString()) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString())){
             this.clockOnOrClockOff(true);
             this.domain.currentOperationInfo.isOperationEditable = true
             this.domain.currentOperationInfo.isOperationReadOnly = false
@@ -1319,21 +1388,20 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#openNcWarningModal").modal("hide")
         this.domain.currentOperationInfo.isOperationEditable = false
         this.domain.currentOperationInfo.isOperationReadOnly = false
-        // if(this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC || this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG){
-        // }
     }
 
     priorStepOrdersIncomplete(row, gridData){
+        let response = null;
         if(row && gridData && gridData.length > 1){
             let selectedRowIndex = gridData.indexOf(row)
             for(let i=0;i<selectedRowIndex;i++){
                 if(gridData[i].operationStatus != "C"){
+                    response = gridData[i].operationCode;
                     break
                 }
             }
-            return true
         }
-        return false
+        return response;
     }
 
     clockOff(){
@@ -1835,6 +1903,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.serialNumbers = [];
                     this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
+                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                     angular.element("#serialCompletionModal").modal("show");
 
                 } else {
@@ -1880,6 +1949,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allocateSerialNumbers(){
+        this.serialNumbersClickOK();
+    }
+
+    allocateSerialNumbersCompletions(){
         var selectedOpts = $('#assignedSerial option');
         let serialNumberList = []
         if(selectedOpts && selectedOpts.length > 0){
@@ -1890,6 +1963,41 @@ class ShopFloorExecutionController extends ComponentController {
         if(serialNumberList.length > 0){
             this.completionQty = serialNumberList.length
             this.updateCompletionQuantities(serialNumberList);
+        }
+    }
+
+    inputSerial(){
+
+        var found = false;
+        var selectedOpts = $('#assignedSerial option');
+        for(var i = 0 ;i < selectedOpts.length ;i++){
+            if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
+                var found = true;
+                this.manageAssignedUnassignedSerialsInput(this.assignedSerialNumbers, this.serialNumbers, selectedOpts[i]);
+                $('#inputAssignedSerial').val("");
+            }
+        }
+        if(found == false){
+            selectedOpts = $('#unassignedSerial option');
+           // console.log($('#inputAssignedSerial').val());
+            for(var i = 0 ;i < selectedOpts.length ;i++){
+                if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
+                    var found = true;
+                    this.manageAssignedUnassignedSerialsInput(this.serialNumbers, this.assignedSerialNumbers, selectedOpts[i]);
+                    $('#inputAssignedSerial').val("");
+                }
+            }
+        }
+    }
+
+    manageAssignedUnassignedSerialsInput(arrayFrom, arrayTo, selectedOpts){
+        let selectedSerials = []
+        if(selectedOpts){
+            let elementIndex = arrayFrom.indexOf(selectedOpts.value)
+            if(elementIndex > -1){
+                arrayTo.push(arrayFrom[elementIndex])
+                arrayFrom.splice(elementIndex, 1)
+            } 
         }
     }
 
@@ -1992,32 +2100,6 @@ class ShopFloorExecutionController extends ComponentController {
        return {}
 
    }
-
-    inputSerial(){
-
-        var found = false;
-        var selectedOpts = $('#assignedSerial option');
-        for(var i = 0 ;i < selectedOpts.length ;i++){
-            if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
-                var found = true;
-                $('#unassignedSerial').append($(selectedOpts[i]).clone());
-                $(selectedOpts[i]).remove();
-                $('#inputAssignedSerial').val("");
-            }
-        }
-        if(found == false){
-            selectedOpts = $('#unassignedSerial option');
-            console.log($('#inputAssignedSerial').val());
-            for(var i = 0 ;i < selectedOpts.length ;i++){
-                if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
-                    var found = true;
-                    $('#assignedSerial').append($(selectedOpts[i]).clone());
-                    $(selectedOpts[i]).remove();
-                    $('#inputAssignedSerial').val("");
-                }
-            }
-        }
-    }
 
     // Work Order Navigation
     allowPrev() {
