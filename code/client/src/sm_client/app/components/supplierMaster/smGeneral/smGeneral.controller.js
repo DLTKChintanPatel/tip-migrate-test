@@ -490,24 +490,17 @@ class SmGeneralController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                       // this.smRecord = this.smGeneralData.smResults = angular.copy(data.smRecord);
-                       // this.domain.currentSupplierNumber = data.data.smRecord.vnumber;
-                       // this.loadGVendor();
-                       // this.formatDate();
-                       // this.eraseRedBorders();
-                       // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                        // this.domain.setSMList(this.caListGridData);
-                    }
-                    if(data.defualtSiteCreated){
-                        this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
-                        this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
-                    }
-                    this.domain.setCurrentSupplier(this.smRecord);
-                    this.loadGVendor();
-                    this.formatDate();
-                    this.eraseRedBorders();
-                    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                    this.setHeaderInfo(this.smRecord);                                            
+                        if(data.defualtSiteCreated){
+                            this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
+                            this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                        }
+                        this.domain.setCurrentSupplier(this.smRecord);
+                        this.loadGVendor();
+                        this.formatDate();
+                        this.eraseRedBorders();
+                        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                        this.setHeaderInfo(this.smRecord); 
+                    }                                            
                 });
             }
             else{

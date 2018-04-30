@@ -589,8 +589,8 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             this.ncRecordParams.isNcCreating = true;
             this.ncRecordParams.createFromSi = true;
             if(this.isNcCreating){
-                this.ncRecordParams.isSerialized = true
-                this.ncRecordParams.isLotControlled = false
+                this.ncRecordParams.isSerialized = this.isSerialized;
+                this.ncRecordParams.isLotControlled = false;
             }
             this.ncRecordParams.serialMaster = [];
             let uniqueSerials = this.selectedCritUnqSerials();
