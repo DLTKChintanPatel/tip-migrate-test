@@ -934,6 +934,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
                 return false;
             }
+            if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].lineQty) || this.ncDiscrepancyData.nclines[i].lineQty > this.ncRecord.ncQtyNc){
+                this.lookUpUIElementById["lineQty"].drawRedBorder = true;
+                this.warningMessage = this.vari[0].LETTER_QTY_MORE_THAN_NC_QTY + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
             if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty) || this.ncDiscrepancyData.nclines[i].defectQty < this.ncDiscrepancyData.nclines[i].lineQty){
                 this.lookUpUIElementById["defectQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
@@ -975,11 +981,12 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         let nclinesQtyTotal = 0;
-        if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials != 'T'){
+        if(this.ncRecord.ncSerials != 'T'){
+            //Do this for lot controlled and non serialized
             for(let i =0; i<this.ncDiscrepancyData.nclines.length;i++){
                 nclinesQtyTotal = nclinesQtyTotal + this.ncDiscrepancyData.nclines[i].lineQty
             }
-            if(nclinesQtyTotal < this.ncRecord.ncQtyNc){
+            if(nclinesQtyTotal != this.ncRecord.ncQtyNc){
                 this.warningMessage = this.vari[0].QTY_DO_NOT_MATCH
                 angular.element('#warningMess').modal('show');
                 return false;
@@ -988,6 +995,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         }
         else if(this.ncRecord.ncSerials == 'T'){
+            //Do this for serialized
             let params = {
                 ncsn: this.ncRecord.ncsn,
                 businessUnit: this.userData.businessUnit
