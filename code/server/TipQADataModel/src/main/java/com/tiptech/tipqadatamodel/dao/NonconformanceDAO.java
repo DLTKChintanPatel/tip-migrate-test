@@ -261,7 +261,7 @@ public class NonconformanceDAO extends BaseDAO {
             String ncNumber = aNonconformance.getNcType() + getPaddedNcsn(aNonconformance.getNcsn());
             aNonconformance.setNcnumber(ncNumber);
         }
-        
+       
         NonconformHist ncHist = new NonconformHist();
         
         Session session = sessionFactory.openSession();
