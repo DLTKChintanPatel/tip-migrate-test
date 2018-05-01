@@ -22,6 +22,7 @@ import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestD
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -1115,6 +1116,21 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new ncPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "nc/actionHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcActionHistoryResponseDTO getNcActionHistoryList(@RequestBody NcBaseDTO req) {
+        NcActionHistoryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcActionHistoryList(req);
+            }
+        } catch (Exception e) {
+            response = new NcActionHistoryResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

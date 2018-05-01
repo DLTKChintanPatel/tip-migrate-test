@@ -1374,6 +1374,7 @@ public class NonconformanceDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcAging.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.addOrder( Order.desc("actionDate"));
         List<NcAging> actionHistory = (List<NcAging>) cr.list();
         return actionHistory;
     }

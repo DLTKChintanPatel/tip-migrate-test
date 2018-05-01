@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
@@ -100,6 +101,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -2236,7 +2238,17 @@ public class NonconformanceService {
         }
         return response;
     }
-
+    public NcActionHistoryResponseDTO getNcActionHistoryList(NcBaseDTO request) throws Exception{
+        NcActionHistoryResponseDTO response = new NcActionHistoryResponseDTO();
+        try {
+            List<NcAging> actionHistoryList = nonconformanceDAO.getNcActionHistory(request.getNcsn(), request.getBusinessUnit());
+            response.setNcActionHistoryList(actionHistoryList);
+        } catch (Exception ex) {
+            logger.error("Exception occured while getting NC Types for Creation ", ex);
+            response.setMessage(ex.getMessage());
+        }
+        return response;
+    }
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn) throws IllegalAccessException, InvocationTargetException{
         for (TraceableElementDTO element: elements) {
             if(!isNull(element.getSerialNumber())){
