@@ -30,6 +30,7 @@ class NonconformanceController extends ComponentController {
         this.deleteHide = false;
         this.saveHide = false;
         this.cancelHide = false;
+        this.lockedNcsn = 0;
         if ($state.current.name.includes('shopfloorexecution')) {
             this.domain.isShopFloorNc = true;
         } else {
@@ -42,6 +43,18 @@ class NonconformanceController extends ComponentController {
             this.vari = this.dataService.returnLanguage();
         });
 
+        if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N') {
+            $state.go(this.$state.previousState.name);
+        }
+
+    }
+
+    userHasEditAccess(thisScope) {
+        if (this.userData.restrictSupplier) {
+            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65 == 'E')
+        } else {
+            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65 == 'E')
+        }
     }
 
     //Set the header information
@@ -117,13 +130,14 @@ class NonconformanceController extends ComponentController {
     }
 
     objectIsEmpty(obj) {
-        return Object.keys(obj).length <= 0;
+        return (!obj || Object.keys(obj).length <= 0);
     }
 
     getNc(row) {
         if ( row ) {
             if(!row.isNcViewOnly){
-                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+                row.isNcViewOnly = (!this.userHasEditAccess(this) || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+                // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
                 loginId: this.userData.loginId,
@@ -212,14 +226,17 @@ class NonconformanceController extends ComponentController {
     }
 
     unlockNc(ncsn, cleanup) {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            ncsn: ncsn,
-            moduleCode: "NC"
-        }
+        if (this.lockedNcsn != 0) {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                ncsn: ncsn,
+                moduleCode: "NC"
+            }
 
-        this.dataService.unlockNc(params, cleanup);
+            this.dataService.unlockNc(params, cleanup);
+            this.lockedNcsn = 0;
+        }
     }
 
     lockNc(ncsn) {
@@ -230,6 +247,7 @@ class NonconformanceController extends ComponentController {
         }
 
         this.dataService.nonconformanceLock(params);
+        this.lockedNcsn = ncsn;
     }
 
     saveAndCleanup(request, cleanup) {

@@ -157,7 +157,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
-        this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F");
+        this.setForceCompDetailParam(data);
+        this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.setStandardButton();
@@ -256,12 +257,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         gridConfig['height'] = 250;
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart');
-            let keys =  e.component.getSelectedRowKeys();
-            if (keys[0] !== e.key) {
-                this.saveGridRowChanges();
-            }
-            if (e.key && keys[0] !== e.key) {
-                e.component.selectRows(e.key);
+            // let keys =  getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0]
+            // if (keys !== e.key) {
+            //     this.saveGridRowChanges();
+            // }
+            //&& keys !== e.key
+            if (e.key) {
+                getGridInstance(this.multiDefectGridContainer).selectRows(e.key);
             }
         }
 
@@ -295,6 +297,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 .attr('title', itemData['defLongDesc']);
             };
         }
+        // if (e.dataField == 'defectCode') {
+        //     e.editorOptions.onValueChanged = (args) => {
+        //         $log.info('onValueChanged', args);
+        //         if (e.row.data.ncRequired == true) {
+        //             this.dataObject.component[e.row.rowIndex].isNcRequired = true;
+        //         }
+        //     };
+        // }
     }
     editorPrepared(e) {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
@@ -306,6 +316,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         key.ncRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
                         key.isNcRequired = this.dataObject.defectCodeList[i].forceNcCreation === "T";
                         key.defectCode = evt.value;
+                    }               
+                }
+                if(e.row){
+                    if (e.row.data.ncRequired == true) {
+                        e.component.columnOption("isNcRequired", "allowEditing", false);
+                        //e.row.data.isNcRequired = true;
+                    }else{
+                        e.component.columnOption("isNcRequired", "allowEditing", true);
                     }
                 }
             });
@@ -331,15 +349,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.setGridPartFromBOM(e);                    
                 }
             });
-        }
-
-        if(e.row){
-            if (e.row.data.ncRequired == true) {
-                e.component.columnOption("isNcRequired", "allowEditing", false);
-                //e.row.data.isNcRequired = true;
-            }else{
-                e.component.columnOption("isNcRequired", "allowEditing", true);
-            }
         }
     }
 
@@ -369,7 +378,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     saveGridRowChanges() {
         //First save puts the data into the grid object 2nd save happens after any case changes are made.
-        //getGridInstance(this.multiDefectGridContainer).saveEditData();
+        getGridInstance(this.multiDefectGridContainer).saveEditData();
         let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
         if (keys[0]) {
             this.service.defectToCase(keys[0])
@@ -392,7 +401,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 allowUpdating: false
             },
             onContentReady: (e) => {
-                 e.component.selectRowsByIndexes(0);
+                e.component.selectRowsByIndexes(0);
             },
             paging: { pageSize: 3 },
             wordWrapEnabled: true,
@@ -492,12 +501,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState){
             var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, ipStateData: ipStateData, fromState };
             $log.info('navigateToCreateNC', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState]);
-            this.$state.go('app.nonconformance.nccreate', params);
+            this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate', { data: params });
     }
-    navigateToQtySelect(nonconformanceListDto, ipStateData, fromState) {
-            $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
-            this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
-    }
+    // navigateToQtySelect(nonconformanceListDto, ipStateData, fromState) {
+    //         $log.info('navigateToQtySelect', [nonconformanceListDto, ipStateData, fromState]);
+    //         this.$state.go('app.nonconformance.ncqtyselect', { nonconformanceListDto: nonconformanceListDto, ipStateData: ipStateData, fromState });
+    // }
     doCreateNC(){
         var traceableElements = [];
         if (this.isSerialized){
@@ -559,17 +568,20 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 ncQtyNc: this.inspQty,
                 ncQtyInsp: this.inspQty,
                 traceableElements: traceableElements,
-                defects: defects
+                defects: defects,
+                partNumber: this.dataObject.partNumber
         }
-        if (this.isSerialized){
+        //if (this.isSerialized){
             setTimeout(()=>{
-                this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+                this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate');
+                
+                //this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
             }, 250);
-        } else {
-            setTimeout(()=>{
-            this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
-            }, 250);
-        }
+        // } else {
+        //     setTimeout(()=>{
+        //     this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
+        //     }, 250);
+        // }
     }
     createNC(){      
         let params = this.setBaseParams();
@@ -834,7 +846,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     clickDefectPlus() {
         $log.info("clickDefectPlus");
-        this.saveGridRowChanges();
+        //this.saveGridRowChanges();
         this.addRowToGrid(this.newCopiedItem(this.componentItem));
     }
     clickDefectMinus() {
@@ -1469,6 +1481,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     }
 
+    setForceCompDetailParam(data){
+        if(this.dataObject.selectedDefectCode != "0"){
+            for(var i=0; i<data.defectCodeList.length; i++){
+                if(data.defectCodeList[i].defectCode == this.dataObject.selectedDefectCode){
+                    this.forceCompDetail = data.defectCodeList[i].forceCompDetails;
+                }
+            }
+        }else{
+            this.forceCompDetail = "F";
+        }
+    }
 }
 
 export default SfeTestInspectCreateController;

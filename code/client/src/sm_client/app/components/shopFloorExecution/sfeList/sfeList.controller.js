@@ -26,6 +26,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         this.loadFunction = this.executeQuery;
 
+        this.domain.tab = 'LST';
         this.domain.listQuery = {
             "loadFunction": this.executeQuery,
             "refreshFunction": this.refreshData,

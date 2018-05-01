@@ -16,11 +16,13 @@ class IpInspectListController extends IpInspectController{
         
         if ($state.current.name.includes('shopfloorexecution') && shopfloorexecutiondomain) {
             this.sfedomain = shopfloorexecutiondomain;
+            this.sfedomain.tab = 'IP';
             this.domain.locus = 'SFE';
         } else {
             this.sfedomain = null;
             this.domain.locus = 'IP';
         }
+        $log.info("locus: ", this.domain.locus);
 
         if ( this.domain.locus === 'SFE' ) {
             this.domain.sfePwAdmin = this.sfedomain.sfePwAdmin;
@@ -136,19 +138,22 @@ class IpInspectListController extends IpInspectController{
         if ( this.domain.selectRow.typeCode ) {
             ipType = this.getIPType(this.domain.selectRow.typeCode)
         }
+        let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
+        let dest;
         if ( ipType && ipType.dispIpNcBthHst ) {
             switch ( ipType.dispIpNcBthHst ) {
                 case 'N':
-                    this.$state.go('app.ipinspect.ipinspectident');
+                    dest = base + 'ipinspectident';
                     break;
                 case 'I':
                 case 'C':
                 case 'B':
-                    this.$state.go('app.ipinspect.ipinspectident');
+                    dest = base + 'ipinspectident';
                     break;
                 default:
                     break;
             }
+            this.$state.go(dest);
         }
     }
 

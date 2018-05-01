@@ -11,6 +11,10 @@ class IpInspectIdentController extends IpInspectController{
 
         this.domain = ipinspectdomain;
 
+        $log.info("ipInspectController-state: ", $state);
+
+        this.fieldRO = (this.domain.locus === 'SFE' ? true : false) ;
+
         this.activate();
         this.bindDataToScreen();
     }
@@ -34,6 +38,27 @@ class IpInspectIdentController extends IpInspectController{
         
     }
 
+    enableDisableField(){
+        let ipType = []; //get type still
+        if(ipType) {
+            this.lookUpUIElementById["workSupervisor"].isVisible = ipType.workSupervisorValidate == 'D'? false : true;
+        }
+    }
+
+    //**Draw red borders around required fields. */
+    drawRedBorders() {
+        this.lookUpUIElementById["??"].drawRedBorder = true;
+    }
+
+    /**Draw red asterisk after field label */
+    drawAsterisks() {
+        let ipType = []; //get ipType
+        if(ipType){
+            this.lookUpUIElementById["??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false;
+        }
+
+    }
+
     assignViewDataSources(criticalView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(adminDrawerView);
@@ -49,7 +74,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "INSPECTION_SEQUENCE_NUMBER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -60,7 +85,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "WORK_ORDER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -71,7 +96,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "INSPQTY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -82,7 +107,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "INSPECTION_STATUS",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -93,7 +118,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "OPERATION_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -115,7 +140,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "INSPECTION_TYPE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -126,7 +151,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "OPERATION_DESC",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -148,7 +173,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -159,7 +184,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "STEP_ORDER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -181,7 +206,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "PART_DESCRIPTION",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -192,7 +217,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "SUB_STEP_ORDER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -203,7 +228,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "DATE_RELEASED",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -214,7 +239,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "PART_REVISION",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -236,7 +261,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "DATE_COMPLETE_SCHED",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -258,7 +283,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "DRAWING_REVISION",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -278,7 +303,7 @@ class IpInspectIdentController extends IpInspectController{
             {
                 id: "commodityCode",
                 elementType: "input",
-                displayLabelID: "DATE_INSPECTION_STARTED",
+                displayLabelID: "COMMODITY_CODE",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
@@ -289,9 +314,9 @@ class IpInspectIdentController extends IpInspectController{
             {
                 id: "programCode",
                 elementType: "input",
-                displayLabelID: "DATE_INSPECTION_STARTED",
+                displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -300,9 +325,9 @@ class IpInspectIdentController extends IpInspectController{
             {
                 id: "startedBy",
                 elementType: "input",
-                displayLabelID: "DATE_INSPECTION_STARTED",
+                displayLabelID: "STARTED_BY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -324,7 +349,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "SALES_ORDER_NUM",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -357,7 +382,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "SALES_ORDER_LINE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -390,7 +415,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "CUSTOMER_NUM",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: this.fieldRO,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -434,7 +459,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "MFG_PROCESS_REF",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -489,7 +514,7 @@ class IpInspectIdentController extends IpInspectController{
                 elementType: "input",
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.selectRow",
@@ -506,9 +531,25 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.selectRow",
                 bindValue: "supplierPartNumber",
             },
+            {
+                id: "reinspect",
+                elementType: "checkbox",
+                displayLabelID: "REINSPECTION",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.selectRow",
+                bindValue: "reinspect",
+            },
         ];
 
         this.viewlooker = this.criticalView;
+    }
+
+    auditTrail() {
+        this.warningMessage = "Coming Soon!"
+        angular.element('#warningMess').modal('show');
     }
 
 }

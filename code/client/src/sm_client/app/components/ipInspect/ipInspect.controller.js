@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
+import { openIpCreateForm } from '../common/ipCreateForm/ipCreateForm.controller';
 
 class IpInspectController extends ComponentController {
 
@@ -66,8 +67,8 @@ class IpInspectController extends ComponentController {
         this.newRec.factoryCode = this.domain.woInfo.factoryCode;
         this.newRec.warehouse = this.domain.woInfo.warehouse;
         this.newRec.project = this.domain.woInfo.project;
-        angular.element('#ipCreateModal').modal('show');
-        
+
+        openIpCreateForm(this);
     }
 
     saveIPRecord() {
@@ -98,6 +99,31 @@ class IpInspectController extends ComponentController {
             }
         }
     }
+
+    fullScreenModal(){
+        if(angular.element('#pageContent').hasClass("no-margin")){
+            angular.element("#stickySidebar").show();
+            angular.element("#shopFloorUiTop").show();
+            angular.element('#pageContent').removeClass("no-margin");
+        }else{
+            angular.element("#stickySidebar").hide();
+            angular.element("#shopFloorUiTop").hide();
+            angular.element('#pageContent').addClass("no-margin");
+        }
+    }
+
+    canEditIP() {
+        if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'E' ) {
+            return false;
+        }
+        if ( this.domain.locus === 'SFE' ) {
+            return this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+        } else {
+            return true;
+        }
+    }
+
+        
     
 }
 
