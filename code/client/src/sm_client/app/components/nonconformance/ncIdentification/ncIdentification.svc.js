@@ -220,6 +220,82 @@ class ncIdentificationService {
           
     // }
 
+    getAssociatedReceiversGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'receiverNum',
+                caption: lang.RECEIVER_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineNum',
+                caption: lang.PO_LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PO_LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'wdsProject',
+                caption: lang.PROJECT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspBy',
+                caption: lang.INSPECTED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRec',
+                caption: lang.DATE_RECEIVED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateInsp',
+                caption: lang.DATE_INSPECTED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dueDate',
+                caption: lang.DUE_DATE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_COMPLETED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotQty',
+                caption: lang.LOT_QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ];
+        return columns;
+    }
+
     findAssignee(params){
         return this.dataService.findAssigneeList(params).then(result => result.data);
     }
@@ -230,6 +306,10 @@ class ncIdentificationService {
 
     validateSupplier(params){
         return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
+    getNcMutipleReceivers(params){
+        return this.dataService.getNcMutipleReceivers(params).then(result => result.data);
     }
 
     static factory(dataService) {

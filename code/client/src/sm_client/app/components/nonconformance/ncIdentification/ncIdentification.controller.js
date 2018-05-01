@@ -41,7 +41,10 @@ class NcIdentificationController extends NonconformanceController {
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.assigneeListGridContainer = 'assigneeListGridContainer';
+        this.assocaitedReceiversGridContainer = 'assocaitedReceiversGridContainer';
+        this.assocaitedReceiversGridData = []
         this.supplierListGridData = [];
+        this.assocaitedReceiversGridCanEdit = false
         this.parentScope = $scope.$parent.$parent.vm;
         this.ncPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
@@ -2527,6 +2530,63 @@ class NcIdentificationController extends NonconformanceController {
     contractFindFormGridClickOK(selectedRow){
         angular.element('#contractQuery').modal('hide');
         this.ncRecord.ncContract = selectedRow[0].contract;
+    }
+
+    openMultipleReceiverModal(){
+        angular.element("#associatedReceiverModal").modal("show")
+        this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
+        let params = {
+            ncsn: this.ncRecord.ncns,
+            businessUnit: this.ncRecord.businessUnit
+        }
+        this.ncIdentificationService.getNcMutipleReceivers(params).then(data =>{
+            if(data.message){
+                angular.element("#associatedReceiverModal").modal("hide")
+                this.warningMessage = data.message
+                angular.element("#warningMess").modal("show")
+            }
+            else{
+                if(data.ncMutipleReceiversList){
+                    this.assocaitedReceiversGridData = data.ncMutipleReceiversList
+                }
+                else{
+                    this.assocaitedReceiversGridData = []
+                }
+            }
+        })
+    }
+
+    getAssociatedReceiversGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+            gridConfig['columns'] = this.ncIdentificationService.getAssociatedReceiversGridColumns(this.vari[0]);
+            gridConfig['bindingOptions'] =  {
+                dataSource: 'vm.results',
+            }
+            gridConfig['scrolling'] =  {
+                mode: 'virtual',
+            }
+            gridConfig['onContentReady'] = (e) => {
+                $log.info('onContentReady', e);
+            }
+            gridConfig['onSelectionChanged'] = (e) => {
+                $log.info('onSelectionChanged', e);
+                //On grid data update this event is getting fired with null selected data
+            }
+            // gridConfig['onRowClick'] = (e) => {
+            //     $log.info('onRowClick', e);
+            // }
+            // gridConfig['onRowRemoving'] = (e) => {
+            //     $log.info('onRowRemoving', e);
+            // }
+            // gridConfig['onInitNewRow'] = (e) => {
+            //     $log.info('onInitNewRow', e);
+            // }
+            // gridConfig['onRowUpdating'] =(e) => {
+            //     $log.info('onRowUpdating');
+            // }
+
+
+            return gridConfig;
     }
 
 }

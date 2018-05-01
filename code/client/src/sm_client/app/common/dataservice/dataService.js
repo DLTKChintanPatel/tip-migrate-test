@@ -1712,6 +1712,10 @@ class DataService {
         return this.doPut('nc/reassigNonconformance', params);
     }
 
+    getNcMutipleReceivers(){
+        return this.doPut('nc/getNcMutipleReceivers', params);
+    }
+
     findAssigneeList(params){
         return this.doPut('find/Assignee', params);
     }
@@ -2569,7 +2573,6 @@ class DataService {
     copyOperationCode(params){
         return this.doPut('/copyOperationCode', params);
     }
-
 
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);
