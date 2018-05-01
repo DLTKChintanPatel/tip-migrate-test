@@ -1782,7 +1782,7 @@ APPLIES_TO_AUTO = Applies To Auto, Mil-Std-1916 and Z1.4 Sampling
 ASSEMBLY = Assembly
 DEFECT_TYPE = Defect Type
 FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS = Force entry of Component Parts for Component Type Defects used in SN Test/Inspection
-DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Delidding" Control 
+DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Delidding" Control
 DEFECT_TOWARDS_EXCESSIVE_REWORK = Use of this defect counts towards "Excessive Rework" Control
 FORCE_NC_CREATION = Force NC Creation
 FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION = Force Creation of Failure Chain Transaction
@@ -2241,6 +2241,17 @@ BEGINNING = Beginning
 FORWARD = Forward
 END = End
 
+#IP Create
+FAI_REQUIRED = First Article Inspection Required
+STAND_LOT_INSPECT = Standard Lot Inspection
+REWORK_INSPECT = Rework Inspection
+ENGINEER_INSPECT = Engineering Inspection
+END = End
+
+#IP Ident
+ENTER_VALID_SUPER = Please enter a valid Work Supervisor before continuing.
+SOFT_VALID_SUPER = The Work Supervisor entered is not valid. Do you wish to continue?
+
 #IpInspection
 TIMESTAMP = Timestamp
 RECORD_TOOLS = Record Tools
@@ -2250,13 +2261,13 @@ FIRST_ARTICLE_INSPECTION_COMPLETE = First Article Inspection Complete
 HARD_COPY_PRINTOUT_ON_FILE = Hard Copy Printout On File
 DESIGN_CHANGE = Design Change
 CONFIGURATION_EFFECTIVE_DATE = Configure Effective Date
-MANUFACTURING_SOURCES = Manufacturing Sources 
+MANUFACTURING_SOURCES = Manufacturing Sources
 MANUFACTURING_PROCESSES = Manufacturing Processes
 MANUFACTURING_INSPECTION_METHODS = Manufacturing Inspection Methods
 MANUFACTURING_LOCATION = Manufacturing Location
 TOOLING_MATERIALS = Tooling Materials
 NATURAL_MAN_MADE_EVENT = Natural Man Made Event
-PRODUCTION_LAPSE = Production Lapse 
+PRODUCTION_LAPSE = Production Lapse
 CUSTOMER_APPROVAL_REQUIRED = Customer Approval Required
 CUSTOMER_ENGINEERING_EVALUATION = Customer Engineering Evaluation
 CUSTOMER_OVERSIGHT_REQUIRED = Customer Oversight Required

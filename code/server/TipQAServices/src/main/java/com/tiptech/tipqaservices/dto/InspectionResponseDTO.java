@@ -103,6 +103,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     private String mfgProcessRef;
     private String mfgPartNumber;
     private String supplierPartNumber;
+    private List<GSkillsToEmp> gSkillsToEmpList;
 
     public InspectionResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -112,8 +113,7 @@ public class InspectionResponseDTO extends UserLoginResponseDTO {
     }
             
     // SEE Defect Code lookup.A list of Defect Codes used to populate the Defect Code cell drop down
-    private List<GSkillsToEmp> gSkillsToEmpList;
-
+    
     
     
     public String getOrderNum() {
