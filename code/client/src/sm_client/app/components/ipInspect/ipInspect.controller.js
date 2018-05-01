@@ -16,8 +16,8 @@ class IpInspectController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
 
-        this.domain.sfeIPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
-        $log.info("sfeIPAccess: ", this.domain.sfeIPAccess);
+        this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        $log.info("IPAccess: ", this.domain.IPAccess);
 
         this.ipInspectService = ipinspectservice;
         this.$stateParams = $stateParams;
@@ -38,11 +38,6 @@ class IpInspectController extends ComponentController {
                 angular.element('#ipInspectWarn').modal('show');
             } else {
                 self.domain.ipTypes = data.data.types;
-                let blank = {
-                    "typeCode": '',
-                    "typeDesc": " "
-                }
-                self.domain.ipTypes.push(blank);
             }
         });
 
