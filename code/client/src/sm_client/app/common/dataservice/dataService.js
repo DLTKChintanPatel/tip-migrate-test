@@ -1586,6 +1586,10 @@ class DataService {
         return this.doPut('nc/get', params);
     }
 
+    getNcActionHistoryList(params){
+        return this.doPut('nc/actionHistory', params);
+    }
+    
     getNcTypeList(params){
         return this.doPut('nc/getNcTypes', params);
     }
