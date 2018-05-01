@@ -872,16 +872,14 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true ){
+                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
-
-
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
+                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
                         this.setScreenViewOnly();
                     }
                 }
@@ -2208,7 +2206,6 @@ class NcIdentificationController extends NonconformanceController {
             gridConfig['onRowUpdating'] =(e) => {
                 $log.info('onRowUpdating');
             }
-
 
             return gridConfig;
     }
