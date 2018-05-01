@@ -306,7 +306,6 @@ PART_CRITICALITY_DESC = Part Criticality Description
 DATE_INSPECTION_STARTED = Date Inspection Started
 STARTED_BY = Started By
 WAREHOUSE = Warehouse
-REINSPECTION = Reinspection
 COUNTRY_ORIGIN = Country of Origin
 IPSN = IPSN
 KEY_DATA_MOD = Key Data Modified
@@ -1096,6 +1095,7 @@ LOT_CODE = Lot Code
 DATE_CODE = Date Code
 HEAT_CODE = Heat Code
 DEFAULT_ALL = Default All
+QUANTITY_REQUIRED = Defect quantity required and found empty for letter
 NC_DESC_REQUIRED = A Nonconformance Description is required and found empty for letter
 CAUSE_CODE_REQUIRED = Cause Code required and found empty for letter
 DEFECT_CODE_REQUIRED = Defect Code required and found empty for letter
@@ -2236,6 +2236,10 @@ CA_EMAIL = CA Email
 CH_EMAIL = CH Email
 NC_EMAIL = NC Email
 RECORD_NOT_FOUND = Record Not Found
+
+BEGINNING = Beginning
+FORWARD = Forward
+END = End
 
 #IpInspection
 TIMESTAMP = Timestamp
