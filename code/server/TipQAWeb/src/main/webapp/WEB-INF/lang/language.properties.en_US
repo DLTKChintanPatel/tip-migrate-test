@@ -2236,3 +2236,24 @@ CA_EMAIL = CA Email
 CH_EMAIL = CH Email
 NC_EMAIL = NC Email
 RECORD_NOT_FOUND = Record Not Found
+
+#IpInspection
+TIMESTAMP = Timestamp
+RECORD_TOOLS = Record Tools
+FAI_DETAIL = FAI Detail
+RESULT_TRACEABILITY_NO = Result / Traceability No.
+FIRST_ARTICLE_INSPECTION_COMPLETE = First Article Inspection Complete
+HARD_COPY_PRINTOUT_ON_FILE = Hard Copy Printout On File
+DESIGN_CHANGE = Design Change
+CONFIGURATION_EFFECTIVE_DATE = Configure Effective Date
+MANUFACTURING_SOURCES = Manufacturing Sources 
+MANUFACTURING_PROCESSES = Manufacturing Processes
+MANUFACTURING_INSPECTION_METHODS = Manufacturing Inspection Methods
+MANUFACTURING_LOCATION = Manufacturing Location
+TOOLING_MATERIALS = Tooling Materials
+NATURAL_MAN_MADE_EVENT = Natural Man Made Event
+PRODUCTION_LAPSE = Production Lapse 
+CUSTOMER_APPROVAL_REQUIRED = Customer Approval Required
+CUSTOMER_ENGINEERING_EVALUATION = Customer Engineering Evaluation
+CUSTOMER_OVERSIGHT_REQUIRED = Customer Oversight Required
+FAI_DETAIL = FAI Detail
