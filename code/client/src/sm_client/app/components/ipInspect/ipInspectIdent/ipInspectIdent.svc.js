@@ -6,6 +6,10 @@ class ipInspectIdentService {
         this.dataService = dataService;
     }
 
+    getIPInspectDTO(params) {
+        return this.dataService.getIpInspectionDetails(params).then( data =>  data.data);
+    }
+
     static factory(dataService) {
         return new ipInspectIdentService(dataService);
     }

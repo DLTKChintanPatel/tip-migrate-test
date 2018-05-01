@@ -452,9 +452,11 @@ class DataService {
     getTcListing(qryParms) {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }
+
     getIpInspectionDetails(qryParms) {
-        return this.doPut('IPInspection', qryParms);
+        return this.doPut('ip/inspectDetail', qryParms);
     }
+
     getTcSetup(qryParms) {
         return this.doPut('traceableConfiguration/setup', qryParms);
     }
