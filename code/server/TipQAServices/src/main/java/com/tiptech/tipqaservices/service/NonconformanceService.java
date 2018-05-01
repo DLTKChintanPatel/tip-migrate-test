@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
+import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -68,10 +69,13 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -3842,6 +3846,90 @@ public class NonconformanceService {
                 break;
             }
         }
+        return response;
+    }
+    
+     public GetNcMultipleReceiverResponseDTO saveNcMultipleReceivers(SaveMultipleReceiverForNcRequestDTO req) throws Exception{
+        GetNcMultipleReceiverResponseDTO response = new GetNcMultipleReceiverResponseDTO();
+        List<NcMutipleReceiversResponseDTO> ncMutipleReceiversListResponse = new ArrayList<>();
+        List<NcMultipleReceivers> ncMutipleReceiverList = req.getNcMultipleReceiverList();
+        List<NcMultipleReceivers> ncMutipleReceiverListFromDb = nonconformanceDAO.getNcMultipleReceivers(req.getNcsn(), req.getBusinessUnit());
+        boolean isDataSaved = false;
+        if(!isNull(ncMutipleReceiverListFromDb)){
+            ncMutipleReceiverListFromDb.forEach((ncMultipleReceiversFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < ncMutipleReceiverList.size() && !found; i++) {
+                    found = ncMutipleReceiverList.get(i).getReceiverNum().equals(ncMultipleReceiversFromDb.getReceiverNum());
+                }
+                if (!found) {
+                    nonconformanceDAO.deleteNcMutipleReceiversRecord(ncMultipleReceiversFromDb);
+                }
+            });
+        }
+
+        for(NcMultipleReceivers ncMultipleReceivers: ncMutipleReceiverList){
+            NcMultipleReceivers ncMultipleReceiversUpdate = null;
+            NcMultipleReceivers fetchedNcMultipleReceivers = null;
+            ncMultipleReceivers.setNcsn(req.getNcsn());
+            
+            boolean found = false;
+            for(int i = 0; i < ncMutipleReceiverListFromDb.size() && !found; i++) {
+                if (ncMutipleReceiverListFromDb.get(i).getReceiverNum().equals(ncMultipleReceivers.getReceiverNum())) {
+                    fetchedNcMultipleReceivers = ncMutipleReceiverListFromDb.get(i);
+                    found = true;
+                }
+            }
+
+            boolean isNew = isNull(fetchedNcMultipleReceivers);
+            boolean canSave = false;
+
+            NcMultipleReceivers updatesNcMultipleReceivers = new NcMultipleReceivers();
+            BeanUtils.copyProperties(ncMultipleReceivers, updatesNcMultipleReceivers,PropertyHelper.getNullPropertyNames(ncMultipleReceivers));
+
+            if (isNew) {
+                canSave = true;
+                ncMultipleReceiversUpdate = updatesNcMultipleReceivers;
+            } else {
+                String[] excludedProperties = {};
+                canSave = (PropertyHelper.isModified(fetchedNcMultipleReceivers, updatesNcMultipleReceivers, false, excludedProperties));
+                ncMultipleReceiversUpdate = fetchedNcMultipleReceivers;
+            }
+//            if (!canSave) {
+//                ncMutipleReceiversListResponse.add(ncMultipleReceiversUpdate);
+//            }
+            if (!canSave) {
+                continue;
+            }
+
+            if (isNew) {
+                nonconformanceDAO.writeNcMutipleReceiverRecord(ncMultipleReceiversUpdate, true);
+            } else {
+//                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
+                String[] excludedProperties = {"ncMutipleReceiversPk"};
+                BeanUtils.copyProperties(updatesNcMultipleReceivers, ncMultipleReceiversUpdate, excludedProperties);
+                 nonconformanceDAO.writeNcMutipleReceiverRecord(ncMultipleReceiversUpdate, false);
+            }
+            isDataSaved = true;
+//            ncMutipleReceiversListResponse.add(ncMultipleReceiversUpdate);
+        }
+        if(isDataSaved){
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+            ncRecord.setWhoModified(userInfo.getLoginId());
+            ncRecord.setDateModified(dateUtils.getCurrentDBDate());
+            ncRecord.setRevision(ncRecord.getRevision() + 1);
+            nonconformanceDAO.updateNonconformance(ncRecord);
+            response.setNcRecord(ncRecord);
+        }
+        ncMutipleReceiversListResponse = nonconformanceDAO.getNcMultipleAssociatedReceivers(req.getNcsn(), req.getBusinessUnit());
+        response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
+        return response;
+    }
+     
+    public GetNcMultipleReceiverResponseDTO getNcMultipleReceivers(SaveMultipleReceiverForNcRequestDTO req) throws Exception{
+        GetNcMultipleReceiverResponseDTO response = new GetNcMultipleReceiverResponseDTO();
+        List<NcMutipleReceiversResponseDTO> ncMutipleReceiversListResponse = new ArrayList<>();
+        ncMutipleReceiversListResponse = nonconformanceDAO.getNcMultipleAssociatedReceivers(req.getNcsn(), req.getBusinessUnit());
+        response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
         return response;
     }
 

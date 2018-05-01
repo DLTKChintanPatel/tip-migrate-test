@@ -7,9 +7,11 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1098,6 +1100,36 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new ncPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getNcMutipleReceivers", method = RequestMethod.PUT)
+    public @ResponseBody GetNcMultipleReceiverResponseDTO getNcMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcMultipleReceivers(req);
+            }
+        } catch (Exception e) {
+            response = new GetNcMultipleReceiverResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveNcMutipleReceivers", method = RequestMethod.PUT)
+    public @ResponseBody GetNcMultipleReceiverResponseDTO saveMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.saveNcMultipleReceivers(req);
+            }
+        } catch (Exception e) {
+            response = new GetNcMultipleReceiverResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

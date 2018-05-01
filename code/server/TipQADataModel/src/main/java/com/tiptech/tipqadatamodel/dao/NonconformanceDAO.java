@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -31,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -1506,6 +1508,97 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<Nonconform> ncList = cr.list();
         return ncList; 
+    }
+    
+    public List<NcMultipleReceivers> getNcMultipleReceivers(long ncsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcMultipleReceivers.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcMultipleReceivers> ncReceiversRecords = cr.list();
+        return ncReceiversRecords;
+    }
+    
+    
+    public void deleteNcMutipleReceiversRecord(NcMultipleReceivers ncReceiverRecord) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            //Delete child ncSerialCreate records 
+            Query query = session.createQuery("delete NcMutipleReceivers where ncsn = :ncsn and businessUnit = :businessUnit");
+            query.setParameter("ncsn", ncReceiverRecord.getNcsn());
+            query.setParameter("businessUnit", ncReceiverRecord.getBusinessUnit());            
+            query.executeUpdate();
+            
+            session.delete(ncReceiverRecord);          
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
+    }
+    
+    public void writeNcMutipleReceiverRecord(NcMultipleReceivers ncReceiverRecord, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try { 
+            if (isNewRecord) {
+                session.save(ncReceiverRecord);
+            } else {
+                session.update(ncReceiverRecord);
+            }
+        
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+
+    public List<NcMutipleReceiversResponseDTO> getNcMultipleAssociatedReceivers(long ncsn, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("  SELECT NC_MULTIPLE_RECEIVERS.*,\n" +
+                    "         RI_RECORD.PART_NUMBER,\n" +
+                    "         RI_RECORD.SUPPLIER,\n" +
+                    "         RI_RECORD.INSP_BY,\n" +
+                    "         RI_RECORD.WDS_PROJECT,\n" +
+                    "         RI_RECORD.DATE_REC,\n" +
+                    "         RI_RECORD.DATE_INSP,\n" +
+                    "         RI_RECORD.DUE_DATE,\n" +
+                    "         RI_RECORD.DATE_COMPLETED,\n" +
+                    "         RI_RECORD.LOT_QTY,\n" +
+                    "         RI_RECORD.BUSINESS_UNIT\n" +
+                    "    FROM NC_MULTIPLE_RECEIVERS LEFT JOIN RI_RECORD \n" +
+                    "    ON (RI_RECORD.RECEIVER_NUM = NC_MULTIPLE_RECEIVERS.RECEIVER_NUM)\n" +
+                    "         AND (RI_RECORD.BUSINESS_UNIT = NC_MULTIPLE_RECEIVERS.BUSINESS_UNIT)\n" +
+                    "   WHERE (NC_MULTIPLE_RECEIVERS.NCSN = :ncsn)\n" +
+                    "         AND (NC_MULTIPLE_RECEIVERS.BUSINESS_UNIT = :businessUnit)\n" +
+                    "ORDER BY NC_MULTIPLE_RECEIVERS.RECEIVER_NUM");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        //Set up the sql bindings:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("ncsn", ncsn);
+        List<Object[]> resultList = query.list();
+        List<NcMutipleReceiversResponseDTO> response = new ArrayList();
+        for(Object[] element: resultList){
+            NcMutipleReceiversResponseDTO record = new NcMutipleReceiversResponseDTO(element);
+            response.add(record);
+        }
+        return response;
+
     }
 }
 
