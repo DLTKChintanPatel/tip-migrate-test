@@ -699,7 +699,7 @@ class ComponentController {
         let date = new Date(strDate);
         return date;
     }
-
+    
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
         if ( dateObj ) {
@@ -718,6 +718,62 @@ class ComponentController {
             return null;
         }
     }
+
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    dateToFrmtDateDetailed(dateObj){
+        if ( dateObj ) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            
+            let frmtDate = (month + '/' + day + '/' +  year + " " + hours + ":" + minutes + ":" + seconds);;            
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+    //Convert date object/string into detailedDate string for DB saving (MM/dd/yyyy HH:mm:ss.SSS)
+    frmtDateDetailedToDate(dateObj){
+        if (dateObj){
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMilliseconds();
+            pad = "000";
+            let milliseconds = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' +  year + " " + hours + ":" + minutes + ":" + seconds + "." + milliseconds);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
 
     isNullOrEmpty(field){
         if(!field){

@@ -202,7 +202,7 @@
     </ul> 
 </div>
 </div>
-    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab === 'IP'">
         <div class="col-md-1 col-sm-1">
                 <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
         </div>

@@ -69,6 +69,10 @@ class DataService {
         }
     }
 
+    getCurrentDBTime(){
+        return this.doPut('getCurrentDBDate',{});
+    }
+
     getListDelimiters() {
         return this.listDelimiters;
     }

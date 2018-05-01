@@ -13,6 +13,7 @@ import ipInspectList from './ipInspectList/ipInspectList';
 import ipInspectIdent from './ipInspectIdent/ipInspectIdent';
 import ipInspectInspect from './ipInspectInspect/ipInspectInspect';
 import ipInspectResult from './ipInspectResult/ipInspectResult';
+import ipCreateForm from '../common/ipCreateForm/ipCreateForm';
 
 import ipInspectDomain from './ipInspect.domain';
 import ipInspectService from './ipInspect.svc';
@@ -20,6 +21,7 @@ import ipInspectService from './ipInspect.svc';
 let ipInspectModule = angular.module('app.ipinspect',[
     'ui.router',
     'ui.bootstrap',
+    ipCreateForm.name,
     ipInspectResult.name,
     ipInspectInspect.name,
     ipInspectIdent.name,
