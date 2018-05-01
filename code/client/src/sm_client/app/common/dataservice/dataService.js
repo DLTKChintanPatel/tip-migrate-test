@@ -2575,6 +2575,10 @@ class DataService {
         return this.doPut('find/getInfoDrilldown', params);
     }
 
+    getIpFaiDetailList(params){
+        return this.doPut('IPInspection/getIpFaiDetailList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
