@@ -606,27 +606,22 @@ public class SupplierMasterService {
             }
         } else if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
             smRecord = new GVendorSites();
-            canSave = true;
+            canSave = true;     
         }
 
         if ("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())) {
             String[] excludedProperties = {"GVendorSitesPk"};
-            BeanUtils.copyProperties(request, smRecord, excludedProperties);             
+            BeanUtils.copyProperties(request, smRecord, excludedProperties); 
+            if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
+                //If user doesn't set report flag to "T" when creating first new site we need to set it to "T"
+                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
+                if(list.isEmpty()){
+                    smRecord.setUseForReports("T");
+                }          
+            }
             if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {//if it is updating
                 canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
-               if(smRecord != null && "T".equalsIgnoreCase(request.getIsReportsUpdating())){//if the reports flag is being set to "T"               
-                    if("T".equalsIgnoreCase(request.getUseForReports())){
-                    //if there are multiple sites and the current one has the reports flag "T".
-                        List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
-                        for(GVendorSites site : list){//set all site (useForReports) to F because there can be only one king (T)
-                            if("T".equalsIgnoreCase(site.getUseForReports())){
-                               site.setUseForReports("F");
-                               gVendorSitesDAO.updateSmRecord(site);
-                            }
-                        }
-                    }
-                }   
-            }        
+            }    
             // Insert/update record into G_VENDOR_SITES table.
             if (canSave) {
                 isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
@@ -636,6 +631,8 @@ public class SupplierMasterService {
                     if("T".equals(request.getIsSmCreating())){
                         supplierCategoryService.addQicInSupplierMaster(smRecord.getVNumber(), smRecord.getSiteCode(), request.getSrCategory(), smRecord.getBusinessUnit());
                     }
+                    //Update "Use for reports" flag for other sites
+                    this.updateUseForReportsFlag(request, smRecord);
                 }
             } else {
                 response.setSmRecord(originalSmRecord);
@@ -644,6 +641,21 @@ public class SupplierMasterService {
         }
         response.setIsSuccess(isSuccess);
         return response;
+    }
+    
+    private void updateUseForReportsFlag(SiteDetailsCreateOrUpdateRequestDTO request, GVendorSites smRecord) throws Exception{
+        if(smRecord != null && "T".equalsIgnoreCase(request.getIsReportsUpdating())){//if the reports flag is being set to "T"               
+            if("T".equalsIgnoreCase(request.getUseForReports())){
+            //if there are multiple sites and the current one has the reports flag "T".
+                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
+                for(GVendorSites site : list){//set all site (useForReports) to F because there can be only one king (T)
+                    if("T".equalsIgnoreCase(site.getUseForReports()) && !request.getSiteCode().equals(site.getSiteCode())){
+                       site.setUseForReports("F");
+                       gVendorSitesDAO.updateSmRecord(site);
+                    }
+                }
+            }
+        }  
     }
 
     private boolean isSiteDetailsAddressEmpty(GVendorSites site){

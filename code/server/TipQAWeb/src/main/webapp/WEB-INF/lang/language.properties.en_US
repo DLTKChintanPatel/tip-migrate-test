@@ -2119,3 +2119,4 @@ DATE_CODE_BLANK_WARN = Date code can not be left blank.
 CLS_COMMENTS_EMPTY_WARN = Closure comments is empty for line
 DO_YOU_WISH_TO_CONTINUE = Do you wish to continue?
 VENDOR_ALREADY_EXIST = Entered supplier number is already exist.
+DUPLICATE_COMM_CODE = Entered commodity code is already exist.
