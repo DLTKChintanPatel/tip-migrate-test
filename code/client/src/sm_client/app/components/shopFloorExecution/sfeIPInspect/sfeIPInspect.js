@@ -11,10 +11,12 @@ import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
 import sfeIpInspectIdent from './sfeIpInspectIdent/sfeIpInspectIdent';
 import sfeIpInspectInspect from './sfeIpInspectInspect/sfeIpInspectInspect';
 import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
+import ipCreateForm from '../../common/ipCreateForm/ipCreateForm';
 
 import ipInspectDomain from '../../ipInspect/ipInspect.domain';
 
 import template from './sfeIpInspect.html!text';
+//import template from '../../ipInspect/ipInspect.html!text'
 import controller from '../../ipInspect/ipInspectState.controller';
 
 let sfeIpInspectComponent = function(){
@@ -31,6 +33,7 @@ let sfeIpInspectComponent = function(){
 let sfeIpInspect = angular.module('sfeipinspect',[
     'ui.router',
     'ui.bootstrap',
+    ipCreateForm.name,
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,
     sfeIpInspectIdent.name,

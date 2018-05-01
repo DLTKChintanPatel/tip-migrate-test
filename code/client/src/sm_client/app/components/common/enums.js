@@ -162,7 +162,9 @@ class Enums {
 
         this.INFO_DRILLDOWN_TYPE = {
             ASSIGNTO:0,
-            ITEMMASTER:1
+            ITEMMASTER:1,
+            BUYER:2,
+            PLANNER:3
         }
     }
 }

@@ -1,1 +1,112 @@
-<ui-view></ui-view>
+<div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
+    <div id="IPInspectInspect" class="white-bk">
+        <div class="row">
+            <!-- left column-->
+            <div class="col-xs-12 col-sm-12 col-md-6">
+                <img ng-src="" id="ip-inspection-image" style="height:400px;"/>
+            </div>
+            <!-- right column-->
+            <div class="col-xs-12  col-sm-12 col-md-6">
+                <!-- Instructions -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" id="resultInstructionsContainer">
+                        <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                    </div>
+                </div>
+                <!-- <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar  settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div> -->
+                <!-- Resault Remarks -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESULT_REMARKS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" id="resultRemarksContainer">
+                        <textarea id="resultRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                    </div>
+                </div>
+                <!-- <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveresultRemarksAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div> -->
+                <!-- Result/Traceability No. -->
+                <div ng-hide="vm.ipType.activateFaiRslt == 'F'" class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" id="traceabilityContainer">
+                            <input id="resultTraceability" ></input>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div style='display:inline-block; margin-left:15px;'> 
+                <button class="btn btn-md btn-sm btn-default"><i class="fa fa-search-minus noMargin"></i></button> 
+                <button class="btn btn-md btn-sm btn-default"><i class="fa fa-search-plus noMargin"></i></button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.ipType.activateFaiButton == 'F'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tipgrid 
+                    gridcontainer= "vm.ipInspectInspectionGridContainer" 
+                    gridconfig= "vm.ipInspectInspectionGridConfig" 
+                    results= "vm.ipInspectInspectionGridData" 
+                    gridcanedit= "vm.ipInspectInspectiongridCanEdit"
+                    lang= "vm.vari[0]"
+                    pagescope= "vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FAI DETAIL -->
+<div class="modal" id="ipFaiDetail" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{vm.vari[0].FAI_DETAIL}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row margin-btn-rows">
+                        <tipgrid 
+                            gridcontainer= "vm.ipFaiDetailGridContainer" 
+                            gridconfig= "vm.ipFaiDetailGridConfig" 
+                            results= "vm.ipFaiDetailGridData" 
+                            gridcanedit= "vm.ipFaiDetailgridCanEdit"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
+                            <textarea  class="form-control" rows="5" ng-model="vm.faiTextArea" ng-disabled="true" ></textarea>
+                            <attachmentbar class="dropdown" settings="vm.faiAttachSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>

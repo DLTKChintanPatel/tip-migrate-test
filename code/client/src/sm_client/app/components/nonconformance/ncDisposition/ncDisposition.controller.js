@@ -214,27 +214,8 @@ class ncDispositionController extends NonconformanceController {
             }
             this.lookUpUIElementById['lineQty'].isReadOnly = true
             this.standardView[0].isReadOnly = true;
-            // this.dispositionAttachSettings.isViewOnly = true;
-            // this.dispositionAttachSettings.isViewOnly = true;
         }
 
-    }
-
-    makeScreenEditable(){
-        if(this.ncRecord.ncLotControlled == 'T' || this.ncRecord.ncSerials == 'T'){
-            this.lookUpUIElementById['lineQty'].isReadOnly = true
-        }
-        else{
-            this.lookUpUIElementById['lineQty'].isReadOnly = false
-        }
-        this.lookUpUIElementById['costOfQuality'].isReadOnly = false;
-        this.lookUpUIElementById['disposition'].isReadOnly = false;
-        this.lookUpUIElementById['causeCode'].isReadOnly = false;
-        this.lookUpUIElementById['dispPn'].isReadOnly = false;
-        this.lookUpUIElementById['dispPnSn'].isReadOnly = false;
-        this.lookUpUIElementById['referenceDesignator'].isReadOnly = false;
-        this.lookUpUIElementById['dispDescription'].isReadOnly = false;
-        this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = (this.ncPwAdmin.allowEditTaskPlanReq != 'T');
     }
 
     assignViewDataSources(generalView, standardView, NCDrawerView) {
@@ -244,7 +225,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     enableDisableTaskPlanButton(){
-        if( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'T'){
+        if( !super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T'){
              this.taskPlanEnable = true;
         }
 
@@ -472,8 +453,7 @@ class ncDispositionController extends NonconformanceController {
                     this.ncLineItem.dispCodeDescription = this.ncData.ncPreDispCodes[i].disLongDesc;
                 }
             }
-        }
-    }
+        }    }
 
     updateCauseCodeDescription(){
         if(this.ncData.ncCauseCodes){
@@ -486,58 +466,52 @@ class ncDispositionController extends NonconformanceController {
     }
 
     populateCodes() {
-        this.ncLineItem.ncCauseCodes = [];
-        if(this.ncData.ncCauseCodes){
-            for(let i=0; i < this.ncData.ncCauseCodes.length; i++){
-                this.ncLineItem.ncCauseCodes.push(this.ncData.ncCauseCodes[i].causeCode);
+        if (!super.objectIsEmpty(this.ncLineItem)) {
+            this.ncLineItem.ncCauseCodes = [];
+            if(this.ncData.ncCauseCodes){
+                for(let i=0; i < this.ncData.ncCauseCodes.length; i++){
+                    this.ncLineItem.ncCauseCodes.push(this.ncData.ncCauseCodes[i].causeCode);
+                }
             }
-        }
 
-        this.ncLineItem.dispositions = [];
-        if(this.ncData.ncPreDispCodes){
-            for(let i=0; i < this.ncData.ncPreDispCodes.length; i++){
-                this.ncLineItem.dispositions.push(this.ncData.ncPreDispCodes[i].disCode);
+            this.ncLineItem.dispositions = [];
+            if(this.ncData.ncPreDispCodes){
+                for(let i=0; i < this.ncData.ncPreDispCodes.length; i++){
+                    this.ncLineItem.dispositions.push(this.ncData.ncPreDispCodes[i].disCode);
+                }
             }
         }
+    }
+
+    setElementState(element, readOnlyValue, validateValue, forceRequired) {
+        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
+        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
 
     enableDisableFields(){
-        this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-        this.lookUpUIElementById["lineQty"].isReadOnly = (!this.isNcNonTraceable || this.getIsStatusViewOnly());
-        this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
-        this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = (this.ncPwAdmin.allowEditTaskPlanReq == 'F' || this.getIsStatusViewOnly());
-        this.lookUpUIElementById["dispPn"].isVisible = this.ncType.dispPnValidate === 'D'? false : true;
-        this.lookUpUIElementById["dispPnSn"].isVisible = this.ncType.dispSnValidate === 'D'? false : true;
-        this.lookUpUIElementById["referenceDesignator"].isVisible = this.ncType.dispRefDesigValidate === 'D'? false : true;
-        this.lookUpUIElementById["subtierSupplier"].isVisible = this.ncType.subtierSupplierValidate === 'D'? false : true;
+        this.setElementState("costOfQuality", "F", "O", this.ncType.forceCostOfQuality);
+        this.setElementState("disposition", "F", "O", this.ncType.fillDisWd);
+        this.setElementState("causeCode", "F", "O", this.ncType.fillCcWd);
+        this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
+        this.setElementState("dispDescription", "F", "O", "F");
+        this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
+        this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
+        this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
 
-        switch(this.ncPwAdmin.allowEditInvestigation) {
-            case "0": // No access
-                this.lookUpUIElementById["ncInvestigation"].isVisible = false;
-                break;
-            case "1": // View Only
-                this.lookUpUIElementById["ncInvestigation"].isVisible = true;
-                this.lookUpUIElementById["ncInvestigation"].isReadOnly = true;
-                break;
-            case "2": // Editable
-                this.lookUpUIElementById["ncInvestigation"].isVisible = true;
-                this.lookUpUIElementById["ncInvestigation"].isReadOnly = this.getIsStatusViewOnly() ? true : false;
-                break;
-            default:
-                this.lookUpUIElementById["ncInvestigation"].isVisible = false;
-                break;
+        this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
+        this.setElementState("lineQty", !this.isNcNonTraceable, "O", "F");
+
+        let validate = "O";
+        validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T')? "O": "D";
+        this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F')? "T":"F", validate, "F");
+        if (validate == "O") {
+            this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
         }
 
-    }
-
-    drawAsterisks() {
-        // There's no requirement that this is always required, no parameter for Disposition Instructions exists
-        // this.lookUpUIElementById["dispDescription"].isRequired = true
-        this.lookUpUIElementById["causeCode"].isRequired = this.ncType.fillCcWd == 'T'? true: false;
-        this.lookUpUIElementById["disposition"].isRequired = this.ncType.fillDisWd == 'T'? true: false;
-        this.lookUpUIElementById["costOfQuality"].isRequired = this.ncType.forceCostOfQuality == 'T'? true: false;
-        this.lookUpUIElementById["referenceDesignator"].isRequired = this.ncType.forceReferenceDesig == 'T'? true: false;
-        this.lookUpUIElementById["ncInvestigation"].isRequired = this.ncType.mustEnterInvestigation == "P" && this.lookUpUIElementById["ncInvestigation"].isVisible? true: false;
+        let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1")? "T": "F";
+        validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2")? "O": "D";
+        this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P")? "T":"F");
     }
 
     isNullOrEmpty(field){
@@ -553,7 +527,7 @@ class ncDispositionController extends NonconformanceController {
             let params = {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name,
-                recordIsViewOnly: this.getIsStatusViewOnly(),
+                recordIsViewOnly: this.isViewOnly,
                 lineNumber: this.ncLineItem.lineNumber
             }
             // this.$state.go('app.nonconformance.nctaskplan', params);
@@ -1108,10 +1082,6 @@ class ncDispositionController extends NonconformanceController {
     clickAddLetter(){
         $log.info('clickAddLeter');
         angular.element('#letterSelect').modal('hide');
-        if(this.isFirstLoad){
-            this.makeScreenEditable();
-            this.isFirstLoad = false;
-        }
         // this.saveDataWhenNavigatingLetter().then(data => {
         this.saveData().then(data => {
             // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
@@ -1164,7 +1134,10 @@ class ncDispositionController extends NonconformanceController {
             this.scope.highestLine = this.getHighestLine();
             let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
             this.setActiveRecord(index);
-            // this.updateViews();
+            if(this.isFirstLoad){
+                this.enableDisableFields();
+                this.isFirstLoad = false;
+            }
         });
     }
 
@@ -1184,6 +1157,7 @@ class ncDispositionController extends NonconformanceController {
             this.getAllocatedBasedOnLetter();
             this.updateViews();
             this.saveData();
+            this.enableDisableFields();
         }
     }
 
@@ -1260,9 +1234,9 @@ class ncDispositionController extends NonconformanceController {
         return {};
     }
 
-    objectIsEmpty(obj) {
-        return Object.keys(obj).length <= 0;
-    }
+    // objectIsEmpty(obj) {
+    //     return Object.keys(obj).length <= 0;
+    // }
 
     updateViews(){
         $log.info('updateViews');
@@ -1414,9 +1388,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     getIsStatusViewOnly() {
-        return this.isStatusViewOnly;
+        return this.isStatusViewOnly || super.objectIsEmpty(this.ncLineItem);
     }
-
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
@@ -1500,10 +1473,10 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
 
-                this.enableDisableFields();
+            this.enableDisableFields();
 
             // this.updateViews();
-            this.drawAsterisks();
+            // this.drawAsterisks();
         });
     }
 
@@ -1785,7 +1758,9 @@ class ncDispositionController extends NonconformanceController {
 
     showStandardDispo() {
         this.standardDispoGridConfig = this.getStandardDispoGridConfig();
-        this.dataService.getStandardDispData(false,'')
+        // this.dataService.getStandardDispData(false,'')
+        let useFactory = (this.ncType.useFctryStdDsp && this.ncType.useFctryStdDsp == 'T')? true: false;
+        this.dataService.getStandardDispData(useFactory, useFactory? this.ncRecord.ncFactoryCode: '')
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {

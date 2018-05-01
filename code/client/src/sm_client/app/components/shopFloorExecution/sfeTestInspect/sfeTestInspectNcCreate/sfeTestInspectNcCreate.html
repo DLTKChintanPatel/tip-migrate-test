@@ -1,0 +1,70 @@
+<div class="container-fluid white-bk">
+        <div class="row">
+            <div class="col-xs-12 h1 margin2 text-center">Select Transactions to Assign to NC</div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 margin2 text-center">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                    <tipgrid 
+                    gridcontainer="vm.sourceNcGridContainer" 
+                    gridconfig="vm.gridConfiguration" 
+                    results="vm.failedCriteria" 
+                    gridcanedit="vm.sourceNcgridCanEdit"
+                    stategenericname= "vm.sourceNCGenericName"
+                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.sourceNcGridContainer]" 
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate= "vm.saveGridConfigOkClick"
+                    deletestate= "vm.onGridConfigDeleteClick"
+                    pagescope= "vm">
+                </tipgrid>
+                <!-- <div id="gridContainer" dx-data-grid="vm.gridConfiguration"></div> -->
+            </div>
+        </div>
+        <div class="row">        
+            <div class="col-xs-4 col-xs-offset-8">
+                <button class="btn btn-default" ng-click="vm.onclickCancel()">Cancel</button>
+                <button id="createOrUpdateNc" class="btn btn-primary" ng-click="vm.onclickCreateNC()" ng-disabled="!vm.hasSelected">Create NC</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickHideWarning()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NC Type Select -->
+    <div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+            <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <tipgrid gridcontainer="vm.ncTypeListGridContainer" gridconfig="vm.ncTypeListGridConfig" results="vm.ncTypeListGridData"></tipgrid>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>    

@@ -13,18 +13,20 @@ class NonconformanceService {
     getNcTypeList() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            businessUnit: userData.businessUnit
+            businessUnit: userData.businessUnit,
+            loginId: userData.loginId,
+            modLinkFrom: "NC",
         }
         return this.dataService.getNcTypeList(request).then(result => result.data);
     }
 
     getNcTypeListGridColumns(lang){
         let columns = [
-           {            
+           {
                alignment: 'center',
                dataField: 'typeCode',
                caption: lang.NC_TYPE
-           }, 
+           },
            {
                alignment: 'center',
                dataField: 'typeDesc',
@@ -34,7 +36,7 @@ class NonconformanceService {
                alignment: 'center',
                dataField: 'typeSrClass',
                caption: lang.TYPE_CLASSIFICATION
-           } 
+           }
        ];
        return columns;
    }
