@@ -416,7 +416,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent,...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -501,6 +501,61 @@ class ComponentController {
             $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
+    }
+
+    /**Merge default and saved layout into one **/
+    mergeUiLayout(savedLayout, defaultLayout, allElementsOnScreen){
+
+        /**Need to handle following cases:
+        1) User should be able to see newly added element in default layout which is not present in saved layout
+        2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element
+        3) Element is moved from other section in saved layout.
+        4) Element is moved to other section in saved layout. 
+        **/
+        
+        let mergedLayout = angular.copy(defaultLayout);
+
+        //Case 1
+        let savedLayoutIds = savedLayout.map(element => element.id);
+        let defaultLayoutTemp = defaultLayout.map(element => element.id);
+        let missingElementInSavedLayout = new Array();
+        for(let i=0; i< defaultLayoutTemp.length; i++) {
+            //Before adding into missing array, need to check if element is present in other sections
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allElementsOnScreen[defaultLayoutTemp[i]]){
+                //It means element is newly added in current section which is not available in saved layout
+                missingElementInSavedLayout.push(defaultLayoutTemp[i]); 
+            }
+        }
+        //Case 2 - This case is handled automaticaly
+        //Case 3
+        for(let i=0; i< savedLayoutIds.length; i++) {
+            if(defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allElementsOnScreen[savedLayoutIds[i]]){
+                //It means element is moved from other section to current section
+                mergedLayout.push(angular.copy(allElementsOnScreen[savedLayoutIds[i]]));
+            }
+        }
+        //Case 4
+        for(let i=0; i< defaultLayoutTemp.length; i++) {
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allElementsOnScreen[defaultLayoutTemp[i]]){
+                //It means element is moved to other section
+                for(let j=0; j<mergedLayout.length; j++){
+                    if(defaultLayoutTemp[i] == mergedLayout[j].id){
+                        mergedLayout.splice(j, 1);
+                        break;
+                    }
+                }
+            }
+        }
+        //Add newly added missing elements found in case 1
+        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout); 
+
+        //Sort the final layout using the order of saved layout "savedLayoutIds"
+        mergedLayout.sort(function(x,y){
+            var xkey = savedLayoutIds.indexOf(x.id);
+            var ykey = savedLayoutIds.indexOf(y.id);
+            return xkey - ykey;
+        });
+        return mergedLayout;
     }
 
     // //ClickOkSupplierFindFormGrid
