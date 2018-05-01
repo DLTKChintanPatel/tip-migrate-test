@@ -205,17 +205,17 @@ activate() {
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     };
-                    // col.validationRules = [
-                    //     {
-                    //         type: "required",
-                    //         message: self1.vari[0].ENTER_COMM_CODE
-                    //     },
-                    //     { 
-                    //         type: "custom", 
-                    //         context: self1,
-                    //         validationCallback: self1.checkDupCommCode
-                    //     }
-                    // ];
+                    col.validationRules = [
+                        // {
+                        //     type: "required",
+                        //     message: self1.vari[0].ENTER_COMM_CODE
+                        // },
+                        { 
+                            type: "custom", 
+                            context: self1,
+                            validationCallback: self1.checkDupCommCode
+                        }
+                    ];
                 }
                 if (col.dataField === 'commDesc') {
                     col.calculateCellValue = function(rowData) {

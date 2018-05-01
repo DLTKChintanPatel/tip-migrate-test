@@ -207,7 +207,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add1",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
                 maxlength: "80"
             },
             {
@@ -244,7 +244,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add2",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
                 maxlength: "80"
             },
             {
@@ -281,7 +281,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add3",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
                 maxlength: "80"
             },
             {
@@ -318,7 +318,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add4",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
                 maxlength: "35"
             },
             {
@@ -355,7 +355,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add5",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
                 maxlength: "35"
             },
             {
@@ -392,7 +392,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add6",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
                 maxlength: "35"
             },
             {
@@ -516,9 +516,12 @@ class SmAddressController extends SupplierMasterController {
                         if ( this.smRecord.isSmCreating === "T" ) {
                             this.domain.currentSupplier.siteCode = this.smRecord.siteCode;
                             this.domain.setCurrentSiteCode(this.smRecord.siteCode);
-                            this.smRecord.isSmCreating = "F";
-                            this.smRecord.isSmUpdating = "T";
                         }
+                        this.smRecord = data.smRecord; 
+                        this.smRecord.isSmUpdating = "T";
+                        this.smRecord.isSmCreating = "F";
+                        // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
+                        // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
                         this.formatDate();
                         this.eraseRedBorders();
                         this.lookUpUIElementById["siteCode"].isReadOnly = true;
@@ -769,18 +772,19 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
-    toggleReport(){
-        $log.info("toggle xD");
-        if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
-            this.smRecord.useForReports = 'T';
-        }
-    }
+    // toggleReport(){
+    //     $log.info("toggle xD");
+    //     if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
+    //         this.smRecord.useForReports = 'T';
+    //     }
+    // }
     clearFields(){
         this.emptySiteInfo();
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        this.lookUpUIElementById["siteCode"].isReadOnly = false;        
+        this.lookUpUIElementById["siteCode"].isReadOnly = false;  
+        this.lookUpUIElementById["useForReports"].isReadOnly = false;      
     }  
  
     getSiteDetails(){
@@ -795,8 +799,8 @@ class SmAddressController extends SupplierMasterController {
                 this.smRecord = data.data; 
                 this.smRecord.isSmUpdating = "T";
                 this.smRecord.isSmCreating = "F";
-                this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
-                this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
+                // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
+                // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
                 this.loadUILayout();
         });
     }

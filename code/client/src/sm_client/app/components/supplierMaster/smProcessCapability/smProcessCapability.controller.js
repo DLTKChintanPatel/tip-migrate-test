@@ -71,6 +71,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
         }); 
 
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            self.commentAttachSettings.attachmentGrp = 0;
+            self.commentsText = '';
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
