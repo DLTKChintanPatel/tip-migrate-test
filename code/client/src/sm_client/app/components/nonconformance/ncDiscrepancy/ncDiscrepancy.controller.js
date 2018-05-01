@@ -637,7 +637,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsViewOnly())? true : false;
+        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
@@ -710,7 +710,7 @@ class ncDiscrepancyController extends NonconformanceController {
             let params = {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name,
-                recordIsViewOnly: this.getIsViewOnly(),
+                recordIsViewOnly: this.getIsStatusViewOnly(),
                 lineNumber: 1
             }
             // this.$state.go('app.nonconformance.nctaskplan', params);
@@ -1525,7 +1525,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.domain.setProcessEnabled(!disabled);
     }
 
-    getIsViewOnly() {
+    getIsStatusViewOnly() {
         return this.isStatusViewOnly || super.objectIsEmpty(this.ncLineItem);
     }
 

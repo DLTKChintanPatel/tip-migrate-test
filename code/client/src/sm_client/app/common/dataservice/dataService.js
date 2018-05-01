@@ -679,6 +679,7 @@ class DataService {
         return this.doPut('Nonconformances/Unlock', nonconformanceGetRequestDto);
     }
 
+    // rjw 4/30/18 - Unused? NC is using the dataservice nonconformanceProcessToNextStatus
     //@RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
     //public @ResponseBody NonconformanceDTO processToNextStatus(@RequestBody NonconformanceDTO aRequest) {
     nonconformanceProcessToNextStatus(request) {
@@ -1733,6 +1734,10 @@ class DataService {
         }
     }
 
+    validateNcWorkFlow(params){
+        return this.doPut('nc/validateNcWorkFlow', params);
+    }
+
     getApprovalData(params){
         return this.doPut('nc/getLoginidListForApprovalGroup', params);
     }
@@ -2350,7 +2355,7 @@ class DataService {
 
 	findRepairOrderList(params){
         return this.doPut('find/getRepairOrder', params);
-    }    
+    }
 
     getInspectionSkillLevelList(params){
         return this.doPut('/find/getInspectionSkillLevelList', params);
@@ -2359,7 +2364,7 @@ class DataService {
     getDefectCodesList(params){
         return this.doPut('/find/getDefectCodesList', params);
     }
-    
+
     //PwAdmins
 
     findOperationList( params ) {

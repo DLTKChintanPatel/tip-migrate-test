@@ -89,16 +89,20 @@ class NcIdentificationController extends NonconformanceController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        $('#workflowModal').on('shown.bs.modal', function () {
+            $('#' + self.focusId).focus();
+        })
     }
 
      activate() {
         super.activate();
         this.isNcCreating = false;
         this.isNcUpdating = false;
+        this.isWorkflowEnabled = false;
 
         //physical Accountability checks
         this.paDateCheckedStatus = null;
-        this.isPaCommentsUpdating = false;        
+        this.isPaCommentsUpdating = false;
         this.paUpdatedComments = null;
 
         if(this.domain.getNcType().typeCode){
@@ -152,7 +156,6 @@ class NcIdentificationController extends NonconformanceController {
                     this.domain.setSelectedListRow(row);
                     this.initUISortingOptions();
                     this.loadNcIdentificationData();
-                    // this.enableDisableField();
                 }});
         }
         else{
@@ -160,7 +163,6 @@ class NcIdentificationController extends NonconformanceController {
             this.ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
             this.initUISortingOptions();
             this.loadNcIdentificationData();
-            // this.enableDisableField();
         }
     }
 
@@ -375,7 +377,7 @@ class NcIdentificationController extends NonconformanceController {
             ncRecordParams.paDateCheckedStatus = this.paDateCheckedStatus;
             ncRecordParams.isPaCommentsUpdating = this.isPaCommentsUpdating;
             if(ncRecordParams.isPaCommentsUpdating){
-                ncRecordParams.paComments = this.paUpdatedComments; 
+                ncRecordParams.paComments = this.paUpdatedComments;
             }
             ncRecordParams.ncsn = this.ncRecord.ncsn? this.ncRecord.ncsn : 0;
             if(this.isNcCreating){
@@ -474,7 +476,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 });
             }
-            
+
         }
     }
 
@@ -528,7 +530,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getIsStatusViewOnly() {
-        return this.isStatusViewOnly;
+        return this.isStatusViewOnly || super.objectIsEmpty(this.ncRecord);
     }
 
     doFocus() {
@@ -885,103 +887,99 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             this.enableDisableFields();
-            // this.drawAsterisks();
             this.updateViews();
         });
     }
 
     /** Set element state based on NC type */
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        this.lookUpUIElementById[element].isReadOnly = readOnlyValue == 'T'? true : false;
+        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
 
     enableDisableFields(){
-        let ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject: this.domain.getNcType();
-        if(ncType) {
-            let lotQtyReadonly = ncType.lockNcLotQty == 'T' && !this.isNcCreating? 'T': 'F';
+        let lotQtyReadonly = this.ncType.lockNcLotQty == 'T' && !this.isNcCreating? 'T': 'F';
 
-            this.setElementState("binLocationCode", "F", ncType.binLocationValidate, "F");
-            this.setElementState("customerNcnumber", "F", ncType.custNcNumberValidate, "F");
-            this.setElementState("customerNumber", ncType.lockCustomerNumber, ncType.customerNumberValidate, "F");
-            this.setElementState("dueDate", ncType.lockDueDate, "O", "F");
-            this.setElementState("dmDocRev", "T", "O", "F");
-            this.setElementState("fracasIdentifier", "F", ncType.validateFracasIdentifier, "F");
-            this.setElementState("manufacturer", ncType.lockMfgFld, ncType.mfgValidate, "F");
-            this.setElementState("mfgPartNumber", "F", ncType.manPartNumValidate, "F");
-            this.setElementState("mslLevel", "T", ncType.mslLevelValidate, "F");
-            this.setElementState("ncBuyer", ncType.lockBuyerFld, ncType.buyerValidate, "F");
-            this.setElementState("ncContract", ncType.lockContractFld, ncType.contractValidate, "F");
-            this.setElementState("ncDateCreat", ncType.lockDateCreFld, "O", "F");
-            this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T"? 'F': 'T', "O", "F");
-            this.setElementState("ncDrawNum", "F", ncType.drawingNumValidate, ncType.forceDrawingNum, "F");
-            this.setElementState("ncDrawRev", "F", ncType.drawingRevValidate, ncType.forceDrawingRev, "F");
-            this.setElementState("ncEndItemSn", "F", ncType.enditemSnValidate, "F");
-            this.setElementState("ncFactoryCode", "F", ncType.factryCdValidate, "F");
-            this.setElementState("ncLocation", ncType.lockLocationFld, ncType.locationValidate, "F");
-            this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T'? 'F': 'T');
-            this.setElementState("ncPartCriticality", ncType.lockPartCriticality, ncType.partCriticalityValidate, "F");
-            this.setElementState("ncPnCost", "T", ncType.pnValidate, "F");
-            this.setElementState("ncPriority", ncType.lockPriorityFld, ncType.priorityValidate, "F");
-            this.setElementState("ncProgramcode", ncType.lockProgramFld, ncType.programValidate, "F");
-            this.setElementState("ncProject", ncType.lockProjectFld, ncType.projectValidate, "F");
-            this.setElementState("ncQtyInsp", "F", "O", ncType.forceInspectQty);
-            this.setElementState("ncQtyNc", "F", "O", "T");
-            this.setElementState("ncRecNum", "F", ncType.rnmbrValidate, "F");
-            this.setElementState("ncReferenceDoc", "F", ncType.refDocValidate, ncType.forceReferenceDoc);
-            this.setElementState("ncSummary", "F", "O", ncType.forceNcSummary);
-            this.setElementState("ncSupplier", ncType.lockSupplierFld, ncType.snValidate, "F");
-            this.setElementState("ncSupPn", "F", ncType.supplierPartValidate, "F");
-            this.setElementState("operationCode", ncType.lockOperFld, ncType.operValidate, "F");
-            this.setElementState("partExtendedCost", "T", ncType.pnValidate, "F");
-            this.setElementState("partFamily", "F", ncType.partFamilyValidate, "F");
-            this.setElementState("planner", ncType.lockPlannerFld, ncType.plannerValidate, "F");
-            this.setElementState("processCode", ncType.lockProcessFld, ncType.processValidate, "F");
-            this.setElementState("productGroup", "F", ncType.productGroupValidate, "F");
-            this.setElementState("productSubgroup", "F", ncType.productSubGroupValidate, "F");
-            this.setElementState("salesOrderLineNumber", "F", ncType.salesOrdLineNumValidate, "F");
-            this.setElementState("salesOrderNumber", "F", ncType.salesOrdNumValidate, "F");
-            this.setElementState("stepOrder", "F", ncType.stepOrderValidate, "F");
-            this.setElementState("stepOrderSub", "F", ncType.stepOrderSubValidate, "F");
-            this.setElementState("unitOfMeasure", "T", ncType.unitOfMeasureValidate, "F");
-            this.setElementState("workCenter", ncType.lockWorkCntrFld, ncType.wcValidate, "F");
-            this.setElementState("workOrder", "F", ncType.woValidate, "F");
-            this.setElementState("workSupervisor", ncType.lockWorkSupervisorFld, ncType.workSupervisorValidate, "F");
+        this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
+        this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
+        this.setElementState("customerNumber", this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
+        this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F");
+        this.setElementState("dmDocRev", "T", "O", "F");
+        this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");
+        this.setElementState("manufacturer", this.ncType.lockMfgFld, this.ncType.mfgValidate, "F");
+        this.setElementState("mfgPartNumber", "F", this.ncType.manPartNumValidate, "F");
+        this.setElementState("mslLevel", "T", this.ncType.mslLevelValidate, "F");
+        this.setElementState("ncBuyer", this.ncType.lockBuyerFld, this.ncType.buyerValidate, "F");
+        this.setElementState("ncContract", this.ncType.lockContractFld, this.ncType.contractValidate, "F");
+        this.setElementState("ncDateCreat", this.ncType.lockDateCreFld, "O", "F");
+        this.setElementState("ncDocumentPriority", this.ncPwAdmin.allowMaintainPriority == "T"? 'F': 'T', "O", "F");
+        this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
+        this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
+        this.setElementState("ncEndItemSn", "F", this.ncType.enditemSnValidate, "F");
+        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F");
+        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F");
+        this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T'? 'F': 'T');
+        this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
+        this.setElementState("ncPnCost", "T", this.ncType.pnValidate, "F");
+        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F");
+        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F");
+        this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
+        this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
+        this.setElementState("ncQtyNc", "F", "O", "T");
+        this.setElementState("ncRecNum", "F", this.ncType.rnmbrValidate, "F");
+        this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
+        this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
+        this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F");
+        this.setElementState("ncSupPn", "F", this.ncType.supplierPartValidate, "F");
+        this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
+        this.setElementState("partExtendedCost", "T", this.ncType.pnValidate, "F");
+        this.setElementState("partFamily", "F", this.ncType.partFamilyValidate, "F");
+        this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
+        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F");
+        this.setElementState("productGroup", "F", this.ncType.productGroupValidate, "F");
+        this.setElementState("productSubgroup", "F", this.ncType.productSubGroupValidate, "F");
+        this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
+        this.setElementState("salesOrderNumber", "F", this.ncType.salesOrdNumValidate, "F");
+        this.setElementState("stepOrder", "F", this.ncType.stepOrderValidate, "F");
+        this.setElementState("stepOrderSub", "F", this.ncType.stepOrderSubValidate, "F");
+        this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
+        this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
+        this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
+        this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
 
-            //  Per discussion w/Jim on clarifying the requirements for Site Code:
-            //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
-            //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
-            //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
-            //  siteCode validate is "O" (because it's not D)
-            let siteValidate = (ncType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F')? ncType.siteCodeValidate: ncType.snValidate;
-            this.setElementState("siteCode", ncType.lockSiteCode, siteValidate, "F");
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  siteCode validate is "O" (because it's not D)
+        let siteValidate = (this.ncType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F')? this.ncType.siteCodeValidate: this.ncType.snValidate;
+        this.setElementState("siteCode", this.ncType.lockSiteCode, siteValidate, "F");
 
-            // FailChain related fields use the same Validate rule
-            this.setElementState("ncFailChain", "F", ncType.failureChainValidate, "F");
-            this.setElementState("ncFailChainLvl", "F", ncType.failureChainValidate, "F");
-            // FailChain Validate rule done
+        // FailChain related fields use the same Validate rule
+        this.setElementState("ncFailChain", "F", this.ncType.failureChainValidate, "F");
+        this.setElementState("ncFailChainLvl", "F", this.ncType.failureChainValidate, "F");
+        // FailChain Validate rule done
 
-            // PO related fields use the same Validate rule
-            let poRequired = (this.lookUpUIElementById["ncPo"].isReadOnly == false && (ncType.poNumberValidate == 'V' || ncType.poNumberValidate == 'N'));
-            this.setElementState("ncPo", ncType.lockPoFld, ncType.poNumberValidate, "F");
-            this.setElementState("ncLn", ncType.lockPoLineFld, ncType.poNumberValidate, "F");
-            this.setElementState("releaseNum", ncType.lockPoLineFld, ncType.poNumberValidate, "F");
-            // PO Validate rule done
+        // PO related fields use the same Validate rule
+        let poRequired = (this.lookUpUIElementById["ncPo"].isReadOnly == false && (this.ncType.poNumberValidate == 'V' || this.ncType.poNumberValidate == 'N'));
+        this.setElementState("ncPo", this.ncType.lockPoFld, this.ncType.poNumberValidate, "F");
+        this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
+        this.setElementState("releaseNum", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
+        // PO Validate rule done
 
-            // Part number related fields use the same Validate rule, only ncPn can be edited
-            this.setElementState("ncPn", ncType.lockPnFldGen, ncType.pnValidate, "F");
-            this.setElementState("ncPnDesc", "T", ncType.pnValidate, "F");
-            this.setElementState("ncPnRev", "T", ncType.pnValidate, ncType.forcePartRevision);
-            this.setElementState("ncCommodity", "T", ncType.pnValidate, "F");
-            this.setElementState("ncModelNumber", "T", ncType.pnValidate, "F");
-            // Part Validate rule done
+        // Part number related fields use the same Validate rule, only ncPn can be edited
+        this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
+        this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
+        this.setElementState("ncPnRev", "T", this.ncType.pnValidate, this.ncType.forcePartRevision);
+        this.setElementState("ncCommodity", "T", this.ncType.pnValidate, "F");
+        this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
+        // Part Validate rule done
 
-            // Tool related fields use the same Validate rule
-            this.setElementState("ncToolNum", ncType.lockGageCode, ncType.gageValidate, "F");
-            this.setElementState("gtCommRefNum", "T", ncType.gageValidate, "F");
-            // Tool Validate rule done
-        }
+        // Tool related fields use the same Validate rule
+        this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
+        this.setElementState("gtCommRefNum", "T", this.ncType.gageValidate, "F");
+        // Tool Validate rule done
     }
 
     assignViewDataSources(criticalView, quantityView, standardView, partView, adminDrawerView) {
@@ -1779,6 +1777,8 @@ class NcIdentificationController extends NonconformanceController {
         if(this.ncType.lockPoFld == 'F' && this.isNcCreating == true){
             this.ncRecord.releaseNum = 0;
         }
+        this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T")? true: false;
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD");
     }
 
        /** Convert all string date into javascript object to display in UI*/
@@ -1801,14 +1801,17 @@ class NcIdentificationController extends NonconformanceController {
 
         self = this;
         this.ncRecord.fracasIdentifierList = [""];
-        this.ncData.gfracasIdentifierList.forEach(function(code) {
-            self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
-        });
-
         this.ncRecord.partCriticalityList = [""];
-        this.ncData.gpartCriticalityList.forEach(function(code) {
-            self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
-        });
+
+        if (!super.objectIsEmpty(this.ncData)) {
+            this.ncData.gfracasIdentifierList.forEach(function(code) {
+                self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
+            });
+
+            this.ncData.gpartCriticalityList.forEach(function(code) {
+                self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
+            });
+        }
     }
 
     getCurrentDate(){
@@ -1951,8 +1954,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openWorkflowModal(){
+        this.focusId = "";
         //set temp values for NC data for binding
-        this.currentWorkflow.ncPo = this.ncRecord.ncPo;
+        this.currentWorkflow.operationCode = this.ncRecord.operationCode;
         this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
         this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
         this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
@@ -1964,20 +1968,55 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#workflowModal').modal('show');
     }
 
-    saveWorkflow(){
-        this.ncRecord.ncPo = this.currentWorkflow.ncPo;
-        this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
-        this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
-        this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
-        this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
-        this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
-        this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
-        this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+    cancelWorkflow(){
         angular.element('#workflowModal').modal('hide');
     }
 
-    cancelWorkflow(){
-        angular.element('#workflowModal').modal('hide');
+    workflowWarningClickOk() {
+        angular.element('#workflowModal').modal('show');
+    }
+
+    saveWorkflow(){
+        let params = {
+            "businessUnit": this.ncRecord.businessUnit,
+            "workOrder": this.ncRecord.workOrder,
+            "holdOperationCode": this.currentWorkflow.holdOperationCode,
+            "holdStepOrder": this.currentWorkflow.holdStepOrder,
+            "holdStepOrderSub": this.currentWorkflow.holdStepOrderSub,
+            "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
+            "reworkStepOrder": this.currentWorkflow.reworkStepOrder,
+            "reworkStepOrderSub": this.currentWorkflow.reworkStepOrderSub,
+        }
+
+        this.dataService.validateNcWorkFlow(params).then(data =>{
+            if (data.data.message){
+                this.focusId = data.data.message;
+                let field = (this.focusId == "reworkOperationCode")? "REWORK": "HOLD";
+                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
+                angular.element('#workflowModal').modal('hide');
+                angular.element('#workflowWarningMess').modal('show');
+            } else {
+                angular.element('#workflowModal').modal('hide');
+                if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
+                    this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
+                    this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+                    this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
+                    this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
+                    this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
+                        this.ncRecord.operationCode = this.currentWorkflow.operationCode;
+                        this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
+                        this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
+                        this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
+                        this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
+                        this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
+                        this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
+                        this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+                        this.isNcUpdating = true;
+                        this.saveNcDataToDb();
+                    }
+            }
+        });
     }
 
     openPhysicalAccountability(){
@@ -2003,10 +2042,10 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
         }
-        
+
         this.currentPhysAccountability.dateCheckedOut = (this.ncRecord.dateCheckedOut) ? this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedOut) : null
         this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
-        
+
         this.currentPhysAccountability.dateCheckedIn =  (this.ncRecord.dateCheckedIn) ? this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedIn) : null
         this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
         this.currentPhysAccountability.dateReleased = (this.ncRecord.dateReleased) ? this.dateToFrmtDateDetailed(this.ncRecord.dateReleased) : null
@@ -2028,10 +2067,10 @@ class NcIdentificationController extends NonconformanceController {
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedIn = null;
         this.currentPhysAccountability.checkedInBy = null;
-        
+
         this.paDateCheckedStatus = "O";
         this.currentPhysAccountability.checkedInBy = null;
-        this.currentPhysUpdate = true;    
+        this.currentPhysUpdate = true;
     }
     setCheckedInStatus(){
         this.currentPhysAccountability.checkedStatus = "I";
@@ -2047,16 +2086,16 @@ class NcIdentificationController extends NonconformanceController {
     setReleasedStatus(){
         this.currentPhysAccountability.checkedStatus = "R";
         this.dataService.getCurrentDBTime().then(result =>{
-        
+
         this.currentPhysAccountability.dateReleased = this.dateToFrmtDate(result.data.currentDate);
         });
         this.currentPhysAccountability.releasedBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedOut = null;
         this.currentPhysAccountability.checkedOutBy = null;
         this.currentPhysAccountability.dateCheckedIn = null;
-        
+
         this.currentPhysAccountability.checkedInBy = null;
-        
+
         this.paDateCheckedStatus = "R";
         this.currentPhysUpdate = true;
     }
@@ -2077,7 +2116,7 @@ class NcIdentificationController extends NonconformanceController {
             this.currentPhysUpdate = true;
         }
         this.originalPaComments = null;
-        
+
         this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateCheckedOut) : null;
         this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
         this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateCheckedIn) : null;
@@ -2091,7 +2130,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             this.isNcUpdating = true;
         }
-        
+
         this.saveData();
     }
 

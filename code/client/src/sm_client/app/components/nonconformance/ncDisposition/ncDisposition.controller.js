@@ -484,7 +484,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsViewOnly())? true : false;
+        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
@@ -1387,7 +1387,7 @@ class ncDispositionController extends NonconformanceController {
         this.domain.setProcessEnabled(!disabled);
     }
 
-    getIsViewOnly() {
+    getIsStatusViewOnly() {
         return this.isStatusViewOnly || super.objectIsEmpty(this.ncLineItem);
     }
 
