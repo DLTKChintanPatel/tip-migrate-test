@@ -212,7 +212,15 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("  NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, \n");
             sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
             sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
-            sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER \n");
+            sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER, \n");
+            sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
+            sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
+            sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
+            sql.append("  NONCONFORM.CHECKED_STATUS, \n");
+            sql.append("(select PHYSICAL_ACCOUNTABILITY from NC_TYPE_HIST nt \n");
+            sql.append(" where nt.type_code = nonconform.nc_type \n");
+            sql.append(" and nt.type_rev = nonconform.nc_type_rev \n");
+            sql.append(" and nt.business_unit = nonconform.business_unit) as PHYSICAL_ACCOUNTABILITY \n");            
             sql.append("FROM NONCONFORM \n");
             for (String join : qOptions.getJoins()) {
                 sql.append(join);
@@ -268,6 +276,15 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcsn(ncsn);
                 ncRecord.setNcTypeRev(typeRev);
                 ncRecord.setNcSupplier((String) item[14]);
+                ncRecord.setCheckedInBy((String) item[15]);
+                ncRecord.setDateCheckedIn((Date) item[16]);
+                ncRecord.setCheckedOutBy((String) item[17]);
+                ncRecord.setDateCheckedOut((Date) item[18]);
+                ncRecord.setReleasedBy((String) item[19]);
+                ncRecord.setDateReleased((Date) item[20]);
+                ncRecord.setCheckedStatus((String) item[21]);
+                String physAcct = ((String) item[22]);
+                ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
                 response.add(ncRecord);
             }
         }

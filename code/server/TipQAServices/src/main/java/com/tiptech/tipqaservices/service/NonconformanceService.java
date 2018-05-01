@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -92,6 +93,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -702,7 +704,7 @@ public class NonconformanceService {
         saveNcLines(aRequest.getNcline(), aRequest.getNcsn(), aRequest.getLoginId(), aRequest.getBusinessUnit());
         saveTraceableElements(aRequest.getNcline(), aRequest.getSerialMaster(), aRequest.getSerialCreate(), aRequest.getNcsn(), aRequest.getBusinessUnit());
 
-        doMrbUpdloadCreate(nonconformance);
+        doMrbUploadCreate(nonconformance);
 
         RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
         if (!lockResponse.isSuccess()) {
@@ -889,6 +891,7 @@ public class NonconformanceService {
         return isStatusFound;
     }
 
+    // rjw 4/30/18 - Unused? NC is using the processToNextNcState method
     public NonconformanceDTO processToNextStatus(NonconformanceDTO aRequest) throws Exception {
         NonconformanceDTO responseDTO = new NonconformanceDTO();
         BeanUtils.copyProperties(aRequest, responseDTO);
@@ -929,10 +932,10 @@ public class NonconformanceService {
             }
         } while (!tempStatus.equals(finalStatus));
 
-
         if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
-            doMrbUploadHold(nonconformance);   //JPC 12/27/15
-
+            if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
+                doMrbUploadHold(nonconformance);   //JPC 12/27/15
+            }
             BeanUtils.copyProperties(nonconformance, responseDTO);
         } else {
             responseDTO.setMessage("Could not update to next status.");
@@ -1066,12 +1069,43 @@ public class NonconformanceService {
 
     }
 
-    public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
-        doMrbUpload(aNonconformance, "N", "F");
+    public void doMrbUploadCreate(Nonconform aNonconformance) throws Exception {
+        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
+        if (isNull(ncTypeHist)) {
+            return;
+        }
+
+        if ("T".equals(ncTypeHist.getActivateOutboundWorkflow())) {
+            doMrbUpload(aNonconformance, "N", "F");
+        }
     }
 
     public void doMrbUploadClose(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "C", "C");
+    }
+
+    // WR-II-35481-0169.07 : Place the Hold At ("H") when processing from "NEW" to next status
+    public void doMrbUploadHold(Nonconform aNonconformance) throws Exception {
+        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
+        if (isNull(ncTypeHist)) {
+            return;
+        }
+
+        if (ncTypeHist.getEnableNcHold().equals("T")){
+            nonconformanceDAO.mrbUpload(aNonconformance, "H", "");   //NO MBU needed for this status of WD.
+        }
+    }
+
+    // WR-II-35481-0169.16 : Write the Repair ("R") when processing from "WD" to next status
+    public void doMrbUploadRepair(Nonconform aNonconformance) throws Exception {
+        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
+        if (isNull(ncTypeHist)) {
+            return;
+        }
+
+        if (ncTypeHist.getActivateOutboundWorkflow().equals("T")){
+            nonconformanceDAO.mrbUpload(aNonconformance, "R", "");   //NO MBU needed for this status of WD.
+        }
     }
 
     public void doMrbUpload(Nonconform aNonconformance, String outboundType, String holdStatus) throws Exception {
@@ -1086,19 +1120,6 @@ public class NonconformanceService {
         String masterBusinessUnit = gBusinessUnit.getParentBu();
         if (outboundActivated && (outboundNcType.equals(outboundType) || outboundNcType.equals("B"))) { //lgh 12/15/2015: "B" indicates both at create and close.
             nonconformanceDAO.mrbUpload(aNonconformance, holdStatus, masterBusinessUnit);
-        }
-    }
-
-    //Place the Hold At ("H") when processing from "NEW" to next status "WD".
-    public void doMrbUploadHold(Nonconform aNonconformance) throws Exception {
-        NcTypeHist ncType = ncTypeDAO.getNcTypeHist(aNonconformance.getNcType(), aNonconformance.getNcTypeRev(), aNonconformance.getBusinessUnit());
-
-        if (isNull(ncType)) {
-            return;
-        }
-
-        if (ncType.getEnableNcHold().equals("T")){
-            nonconformanceDAO.mrbUpload(aNonconformance, "H", "");   //NO MBU needed for this status of WD.
         }
     }
 
@@ -1325,9 +1346,9 @@ public class NonconformanceService {
 
         // rjw 4/26/2018: WR-II-35481-0122.04
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
-        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate 
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
-        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then 
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
         //  don't validate because siteCodevalidate can only be O or D
         validation = ValidationType.fromString(aType.getSnValidate());
         resultPair = validationService.validateSupplier(aNonconformance.getNcSupplier(), aNonconformance.getBusinessUnit(), validation);
@@ -1342,10 +1363,10 @@ public class NonconformanceService {
             resultPair = validationService.validateSupplierSite(aNonconformance.getSiteCode(), aNonconformance.getBusinessUnit(), validation, aNonconformance.getNcSupplier());
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.put("siteCode", validation.getText());
-            }            
+            }
         }
 
-        // This shouldn't occur here, it should have been caught from client 
+        // This shouldn't occur here, it should have been caught from client
         //  call to validateNcRcvrWoPn. But this acts as a last sanity check
         //  to ensure we don't save invalid data.
         if (!isNcRcvrWoPnValid(aNonconformance, aType)) {
@@ -1357,12 +1378,12 @@ public class NonconformanceService {
                     break;
                 case "N":
                     fails.put("ncRcvrWoPn", "V");
-                    break;                
+                    break;
                 default:  // do nothing
-                    break;                     
+                    break;
             }
         }
-        
+
         String tempMessage = "";
         if (fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
@@ -1370,10 +1391,10 @@ public class NonconformanceService {
 
         return tempMessage.trim();
     }
-    
+
     private boolean isNcRcvrWoPnValid(Nonconform aNonconformance, NcType aType) throws Exception {
         boolean response = true;
-        
+
         if ("V".equals(aType.getRNmbrValidate()) && "V".equals(aType.getWoValidate())) {
             RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
             GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
@@ -1386,6 +1407,49 @@ public class NonconformanceService {
         return response;
     }
 
+    public BaseDTO validateNcWorkFlow(BaseNonconformanceDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Boolean valid = true;
+        String field = "";
+        GWorkOrders gWorkOrders = (GWorkOrders) workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+        Long routeRev = gWorkOrders.getRouteRev();
+        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(request.getWorkOrder(), request.getBusinessUnit(), routeRev);
+        if (!gWorkOrderOperationStepsList.isEmpty()){
+            if (!StringHelper.isNullorEmpty(request.getHoldOperationCode())) {
+                valid = false;
+                field = "holdOperationCode";
+                for(GWorkOrderOperationSteps opStep : gWorkOrderOperationStepsList) {
+                    if (request.getHoldOperationCode().toUpperCase().equals(opStep.getOperationCode()) &&
+                        request.getHoldStepOrder().equals(opStep.getStepOrder()) &&
+                        request.getHoldStepOrderSub().equals(opStep.getStepOrderSub())) {
+                        valid = true;
+                        break;
+                    }
+                }
+            }
+            
+            if (valid && !StringHelper.isNullorEmpty(request.getReworkOperationCode())) {
+                valid = false;
+                field = "reworkOperationCode";
+                for(GWorkOrderOperationSteps opStep : gWorkOrderOperationStepsList) {
+                    if (request.getReworkOperationCode().toUpperCase().equals(opStep.getOperationCode()) &&
+                        request.getReworkStepOrder().equals(opStep.getStepOrder()) &&
+                        request.getReworkStepOrderSub().equals(opStep.getStepOrderSub())) {
+                        valid = true;
+                        break;
+                    }
+                }
+            }
+        }
+        
+        if (!valid) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage(field);
+        }
+        
+        return response;
+    }
+    
     public BaseDTO validateNcRcvrWoPn(NcCreateAndUpdateRequestDTO aRequest) throws Exception {
         BaseDTO response = new BaseDTO();
         if (!isNull(aRequest.getNonconformance())) {
@@ -1946,6 +2010,8 @@ public class NonconformanceService {
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
 
                     nonconformanceDAO.saveNonconformance(ncRecord);
+                    doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
+
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
                     if(req.isCreateFromSi()){
 	                  createNcFromSi(req,ncRecord);
@@ -2230,7 +2296,12 @@ public class NonconformanceService {
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList);
+            String modLinkFrom = request.getModLinkFrom();
+            if (userInfo.isSupplierLogin()) {
+                modLinkFrom = "PS";
+            }
+            
+            List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom);
             response.setNcTypeList(ncTypeList);
         } catch (Exception ex) {
             logger.error("Exception occured while getting NC Types for Creation ", ex);
@@ -2670,9 +2741,22 @@ public class NonconformanceService {
                 return response;
         }
 
+        if (NonconformanceStatus.NEW.equals(originalStatus) && ncTypeHistObj.getEnableNcHold().equals("T")) { // rjw 4/30/18: WR-II-35481-0169.07
+            nonconformObj.setHoldOperationCode(nonconformObj.getOperationCode());
+            nonconformObj.setHoldStepOrder(nonconformObj.getStepOrder());
+            nonconformObj.setHoldStepOrderSub(nonconformObj.getStepOrderSub());            
+        }
+        
         if(isNullorEmpty(response.getMessage()) && doSave){
             Nonconform nonconformRes = updateNc(nonconformObj , null, true);
-            doMrbUploadHold(nonconformRes);   //JPC 12/27/15
+            if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
+                doMrbUploadHold(nonconformRes);   //JPC 12/27/15
+            }
+
+            if (NonconformanceStatus.WD.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
+                doMrbUploadRepair(nonconformRes);
+            }
+            
             response.setNcRecord(nonconformRes);
         }
         return response;
@@ -3573,7 +3657,7 @@ public class NonconformanceService {
                 ncRecord = new Nonconform();
             }
             if(StringHelper.isNullorEmpty(req.getMessage())){
-                BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
+                BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));                
                 this.initializeOrUpdateNcViaForm(req, ncRecord);
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
@@ -3647,10 +3731,12 @@ public class NonconformanceService {
             ncRecord.setIsApprovalTextRevised("F");
             ncRecord.setRevision(ncRecord.getRevision() + 1);
         }
-            //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
-            ncRecord.setWhoModified(req.getNcInspector());
-            ncRecord.setDateModified(dateUtils.getCurrentDBDate());
-            ncRecord.setNcDeptResp(userInfo.getDeptResp());
+        //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
+        ncRecord.setWhoModified(req.getNcInspector());
+        ncRecord.setDateModified(dateUtils.getCurrentDBDate());
+        ncRecord.setNcDeptResp(userInfo.getDeptResp());
+        ncRecord.setReworkOperationCode(ncRecord.getReworkOperationCode().toUpperCase());
+        ncRecord.setHoldOperationCode(ncRecord.getHoldOperationCode().toUpperCase());
     }
 
     public NclineListDTO saveDiscrepancyForNcViaForm(NclineListDTO req) throws Exception{

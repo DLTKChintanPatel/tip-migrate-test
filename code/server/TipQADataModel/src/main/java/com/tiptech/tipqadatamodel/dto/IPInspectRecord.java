@@ -87,6 +87,16 @@ public class IPInspectRecord {
     private Date dateModified;
     private String whoModified;
     private Long revision;
+    private Long ipRecordPk;
+    private Long typeRev;
+    private String fromHost;
+    private String serializedFrmHst;
+    private String isLotControlled;
+    private Long lotResultMtsn;
+    private String rStatus;
+    private Long attachmentGrp;
+    private String usedInZ14Samp;
+    private String businessUnit;
 
     public IPInspectRecord () {
     }
@@ -563,4 +573,84 @@ public class IPInspectRecord {
         this.revision = revision;
     }
 
+    public Long getIpRecordPk () {
+        return ipRecordPk;
+    }
+
+    public void setIpRecordPk ( Long ipRecordPk ) {
+        this.ipRecordPk = ipRecordPk;
+    }
+
+    public Long getAttachmentGrp () {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp ( Long attachmentGrp ) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getFromHost () {
+        return fromHost;
+    }
+
+    public void setFromHost ( String fromHost ) {
+        this.fromHost = fromHost;
+    }
+
+    public String getIsLotControlled () {
+        return isLotControlled;
+    }
+
+    public void setIsLotControlled ( String isLotControlled ) {
+        this.isLotControlled = isLotControlled;
+    }
+
+    public Long getLotResultMtsn () {
+        return lotResultMtsn;
+    }
+
+    public void setLotResultMtsn ( Long lotResultMtsn ) {
+        this.lotResultMtsn = lotResultMtsn;
+    }
+
+    public String getSerializedFrmHst () {
+        return serializedFrmHst;
+    }
+
+    public void setSerializedFrmHst ( String serializedFrmHst ) {
+        this.serializedFrmHst = serializedFrmHst;
+    }
+
+    public Long getTypeRev () {
+        return typeRev;
+    }
+
+    public void setTypeRev ( Long typeRev ) {
+        this.typeRev = typeRev;
+    }
+
+    public String getUsedInZ14Samp () {
+        return usedInZ14Samp;
+    }
+
+    public void setUsedInZ14Samp ( String usedInZ14Samp ) {
+        this.usedInZ14Samp = usedInZ14Samp;
+    }
+
+    public String getrStatus () {
+        return rStatus;
+    }
+
+    public void setrStatus ( String rStatus ) {
+        this.rStatus = rStatus;
+    }
+
+    public String getBusinessUnit () {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit ( String businessUnit ) {
+        this.businessUnit = businessUnit;
+    }
+    
 }
