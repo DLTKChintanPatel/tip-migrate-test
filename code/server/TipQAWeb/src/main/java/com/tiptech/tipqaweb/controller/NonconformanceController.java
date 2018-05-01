@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -283,6 +284,7 @@ public class NonconformanceController {
         return response;
     }
 
+    // rjw 4/30/18 - Unused? NC is using the processToNextNcState method
     @RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO processToNextStatus(@RequestBody NonconformanceDTO aRequest) {
@@ -446,6 +448,40 @@ public class NonconformanceController {
         return response;
     }
 
+    @RequestMapping(value = "/nc/validateNcRcvrWoPn", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO validateNcRcvrWoPn(@RequestBody NcCreateAndUpdateRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.validateNcRcvrWoPn(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }   
+
+    @RequestMapping(value = "/nc/validateNcWorkFlow", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO validateNcWorkFlow(@RequestBody BaseNonconformanceDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.validateNcWorkFlow(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {

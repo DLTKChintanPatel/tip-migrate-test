@@ -248,7 +248,7 @@ public class ValidationService {
         if(isNull(aValidationType)){
             throw new IllegalArgumentException(objToString(aValidationType, ValidationType.class));
         }
-        return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
+        return (aValidationType.equals(ValidationType.Off)) || (aValidationType.equals(ValidationType.Disabled)) || (aValidationType.equals(ValidationType.NullAllow) && (isNull(value) || value.isEmpty()));
     }
 
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
@@ -683,6 +683,23 @@ public class ValidationService {
         return resultPair;
     }
 
+    public ResultAndMessage validateSupplierSite(String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+            resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "SiteCode", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    
     public ResultAndMessage validateReceiver(String value, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 

@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
@@ -86,6 +88,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
+import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
@@ -1936,6 +1939,14 @@ public class InspectionService {
         IpPwadmin pwa = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), IpPwadmin.class);
         IpPwAdminResponseDTO response = new IpPwAdminResponseDTO();
         response.setIpPwadmin( pwa );
+        return response;
+    }
+    
+    public IpFaiDetaillistResponseDTO getIpFaiDetailList(IpFaiDetaillistRequestDTO req){
+        IpFaiDetaillistResponseDTO response = new IpFaiDetaillistResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList(businessUnits, req.getIpsn());
+        response.setFailDetailList(faiList);
         return response;
     }
 }

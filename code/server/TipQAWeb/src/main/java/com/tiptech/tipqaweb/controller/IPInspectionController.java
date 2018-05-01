@@ -2,6 +2,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
@@ -12,6 +13,7 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -251,6 +253,22 @@ public class IPInspectionController {
             response = new IpPwAdminResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+        
+    @RequestMapping(value = "/IPInspection/getIpFaiDetailList", method = RequestMethod.PUT)
+    public IpFaiDetaillistResponseDTO getIpFaiDetailList(@RequestBody IpFaiDetaillistRequestDTO req) {
+        IpFaiDetaillistResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIpFaiDetailList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpFaiDetaillistResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

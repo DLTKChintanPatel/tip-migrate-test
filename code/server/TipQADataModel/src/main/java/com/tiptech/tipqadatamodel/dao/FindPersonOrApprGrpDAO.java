@@ -429,7 +429,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
     }
 
-    public Object[] getDrilldownByLogin(FindAssigneeRequestDTO req){
+    public Object[] getDrilldownForLogin(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
 
         sql.append("  select ac.loginid,\n" +
@@ -446,14 +446,28 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " gd.dept_name\n " +
                 " from ac_ids ac\n" +
                 " left join ac_ids_bum acb on acb.loginid = ac.loginid and acb.business_unit = :businessUnit\n " +
-                " left join g_departments gd on gd.dept_number = acb.dept_num and gd.business_Unit = :businessUnit\n " +
-                " where ac.loginid = :loginid" );
+                " left join g_departments gd on gd.dept_number = acb.dept_num and gd.business_Unit = :businessUnit\n ");
+        
+        if (!isNullorEmpty(req.getBuyer())) {
+            sql.append(" where ac.part_buyer = :buyer");
+        } else if (!isNullorEmpty(req.getPlanner())) {
+            sql.append(" where ac.part_planner = :planner");
+        } else {
+            sql.append(" where ac.loginid = :loginid");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("loginid", req.getLoginId());
+
+        if (!isNullorEmpty(req.getBuyer())) {
+            query.setParameter("buyer", req.getBuyer());
+        } else if (!isNullorEmpty(req.getPlanner())) {
+            query.setParameter("planner", req.getPlanner());
+        } else {
+            query.setParameter("loginid", req.getLoginId());
+        }        
         
         Object[] response = (Object[]) query.uniqueResult();
         return response;

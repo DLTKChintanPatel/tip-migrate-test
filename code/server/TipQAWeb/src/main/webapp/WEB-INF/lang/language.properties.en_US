@@ -1,4 +1,4 @@
-#common
+pa#common
 HOME = Home
 BUSINESS_UNIT = Business Unit
 ORIGINATING_BUSINESS_UNIT = Originating Business Unit
@@ -306,7 +306,6 @@ PART_CRITICALITY_DESC = Part Criticality Description
 DATE_INSPECTION_STARTED = Date Inspection Started
 STARTED_BY = Started By
 WAREHOUSE = Warehouse
-REINSPECTION = Reinspection
 COUNTRY_ORIGIN = Country of Origin
 IPSN = IPSN
 KEY_DATA_MOD = Key Data Modified
@@ -409,6 +408,11 @@ ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
 PROCEDURE_CODE = Procedure Code
 DM_DOC_REV = DM Document Rev
+RCVR_WO_PN_ERROR = The Part Numbers associated to the Receiver Number and Work Order values entered are not the same and cannot be different
+RCVR_WO_PN_WARN = The Part Numbers associated to the Receiver Number and Work Order values entered are not the same. Do you wish to continue?
+PART_BUYER = Part Buyer
+PART_PLANNER = Part Planner
+OP_DOES_NOT_EXIST_ROUTING = This %1% Operation Code, Step Order, Sub Step Order combination does not exist on the routing
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -1092,6 +1096,7 @@ LOT_CODE = Lot Code
 DATE_CODE = Date Code
 HEAT_CODE = Heat Code
 DEFAULT_ALL = Default All
+QUANTITY_REQUIRED = Defect quantity required and found empty for letter
 NC_DESC_REQUIRED = A Nonconformance Description is required and found empty for letter
 CAUSE_CODE_REQUIRED = Cause Code required and found empty for letter
 DEFECT_CODE_REQUIRED = Defect Code required and found empty for letter
@@ -2067,7 +2072,6 @@ TIME_LABOR_COLLECTION = Time(Labor) Collection
 BEGIN_CHARGING_TIME_TO_THIS_OPERATION = Begin charging time (labor) to this  operation
 SETUP = Setup
 REGULAR = Regular
-REWORK = Rework
 PART_ON_HOLD = Part On Hold
 OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
 USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
@@ -2232,3 +2236,28 @@ CA_EMAIL = CA Email
 CH_EMAIL = CH Email
 NC_EMAIL = NC Email
 RECORD_NOT_FOUND = Record Not Found
+
+BEGINNING = Beginning
+FORWARD = Forward
+END = End
+
+#IpInspection
+TIMESTAMP = Timestamp
+RECORD_TOOLS = Record Tools
+FAI_DETAIL = FAI Detail
+RESULT_TRACEABILITY_NO = Result / Traceability No.
+FIRST_ARTICLE_INSPECTION_COMPLETE = First Article Inspection Complete
+HARD_COPY_PRINTOUT_ON_FILE = Hard Copy Printout On File
+DESIGN_CHANGE = Design Change
+CONFIGURATION_EFFECTIVE_DATE = Configure Effective Date
+MANUFACTURING_SOURCES = Manufacturing Sources 
+MANUFACTURING_PROCESSES = Manufacturing Processes
+MANUFACTURING_INSPECTION_METHODS = Manufacturing Inspection Methods
+MANUFACTURING_LOCATION = Manufacturing Location
+TOOLING_MATERIALS = Tooling Materials
+NATURAL_MAN_MADE_EVENT = Natural Man Made Event
+PRODUCTION_LAPSE = Production Lapse 
+CUSTOMER_APPROVAL_REQUIRED = Customer Approval Required
+CUSTOMER_ENGINEERING_EVALUATION = Customer Engineering Evaluation
+CUSTOMER_OVERSIGHT_REQUIRED = Customer Oversight Required
+FAI_DETAIL = FAI Detail

@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
@@ -1481,5 +1482,14 @@ public class InspectionDAO extends BaseDAO {
             ipTypes = new ArrayList<>();
         }
         return ipTypes;
+    }
+    
+    public List<IpFirstReceipt> getIpFaiDetailList(List<String> businessUnits, Long ipsn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        List<IpFirstReceipt> response = cr.list();
+        return response;
     }
 }
