@@ -21,7 +21,11 @@ class NcActionHistoryController extends NonconformanceController {
         this.currentActionHistoryComments;
         
         let self = this;
-        if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65!='N') ||(vm.userData.suppliers.length > 0)){
+        this.screenIsViewOnly = true;
+        if (this.userData.suppliers && this.userData.suppliers.length > 0) {
+            $state.go(this.$state.previousState.name);
+        }else{
+        //if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65!='N')){
             if(this.vari){
                 this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig(this);
             }else{

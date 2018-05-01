@@ -14,27 +14,27 @@ class NcActionHistoryService {
             {
                 alignment:'center',
                 dataField:'beforeStat',
-                caption: 'Status Before'
+                caption: lang.STATUS_BEFORE
             },
             {
                 alignment:'center',
                 dataField:'afterStat',
-                caption: 'Status After'
+                caption: lang.STATUS_AFTER
             },
             {
                 alignment:'center',
                 dataField:'afterResp',
-                caption: 'After Resp'
+                caption: lang.AFTER_RESP
             },
             {
                 alignment:'center',
                 dataField:'afterDept',
-                caption: 'After Dept'
+                caption: lang.AFTER_DEPT
             },
             {
                 alignment:'center',
                 dataField:'actionDate',
-                caption: 'Date of Action',
+                caption: lang.DATE_OF_ACTION,
                 calculateCellValue: function (data) {
                     let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
                     return cellvalue;
@@ -43,7 +43,7 @@ class NcActionHistoryService {
             {
                 alignment:'center',
                 dataField:'prevActionDate',
-                caption: 'Date of Previous Action/Action Delay Time',
+                caption: lang.DATE_OF_PREVIOUS_ACTION,
                 calculateCellValue: function (data) {
                     let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailed(data.prevActionDate) : "";
                     return cellvalue;
@@ -51,18 +51,23 @@ class NcActionHistoryService {
             },
             {
                 alignment:'center',
+                dataField:'delayMin',
+                caption: lang.ACTION_DELAY_TIME
+            },
+            {
+                alignment:'center',
                 dataField:'actionBy',
-                caption: 'Action By'
+                caption: lang.ACTION_BY
             },
             {
                 alignment:'center',
                 dataField:'revision',
-                caption:'Revision'
+                caption: lang.REVISION
             },
             {
                 alignment:'center',
                 dataField:'agingMtsn',
-                caption: 'Has Comments',
+                caption: lang.HAS_COMMENTS,
                 calculateCellValue: function (data) {
                     let cellvalue = data.agingMtsn ? 'X': '';
                     return cellvalue;
