@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, gridGetSelectedRowsDataAll, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain) {
@@ -358,19 +358,55 @@ class NcListController extends NonconformanceController {
         return (this.selectedCheckedStatus != 'O' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
     }
 
+    unReleaseDisabled() {
+        return (this.selectedCheckedStatus != 'R' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+    }
+
     checkOutSelected() {
         $log.info("checkOutSelected");
-
+        this.massUpdatePhysAcct("O");
     }
 
     checkInSelected() {
         $log.info("checkInSelected");
-
+        this.massUpdatePhysAcct("I");
     }
 
     releaseSelected() {
         $log.info("releaseSelected");
+        this.massUpdatePhysAcct("R");
+    }
 
+    unReleaseSelected() {
+        $log.info("unReleaseSelected");
+        this.massUpdatePhysAcct("U");
+    }
+
+    massUpdatePhysAcct(status) {
+        let rows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
+
+        if (rows.length > 0) {
+            let params = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                checkedStatus: status,
+                ncsn: [],
+            }
+
+            rows.forEach(element => {
+                params.ncsn.push(element.ncsn);
+            });
+
+            this.dataService.updateNcPhysicalAccountability(params)
+                .then(data => {
+                    if (data.data.message){
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.refreshData();
+                    }
+                });
+        }
     }
 
     navigateToIdentificationTab(rowData) {

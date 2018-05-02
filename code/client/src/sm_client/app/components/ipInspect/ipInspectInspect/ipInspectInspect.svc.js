@@ -14,43 +14,102 @@ class ipInspectInspectService {
         return this.dataService.getMemoText(request).then(result => result.data);
     }
 
+    getAttachment(request){
+        return this.dataService.getAttachment(request).then(result => result.data);
+    }
+
     getIpInspectInspectionColumns(lang,ipType) {
         return [
             {
                 alignment: "center",
-                dataField: 'critCode',
+                dataField: '',
                 caption: lang.CRITERIA_CODE
             },
             {
                 alignment: "center",
-                dataField: 'desc',
+                dataField: '',
                 caption: lang.DESCRIPTION, 
             },
             {
                 alignment: "center",
-                dataField: 'ipsn',
+                dataField: '',
                 caption: lang.SERIAL_NUMBER, 
             },
             {
                 alignment: "center",
-                dataField: 'piece',
+                dataField: '',
                 caption: lang.PIECE, 
             },
             {
                 alignment: "center",
-                dataField: 'actual',
+                dataField: '',
                 caption: lang.VARIABLE_ACTUAL, 
             },
             {
                 alignment: "center",
-                dataField: 'passFail',
+                dataField: '',
                 caption: lang.PASS_FAIL, 
             },
             {
                 alignment: "center",
-                dataField: 'failComplete',
+                dataField: '',
                 caption: lang.FAI_COMPLETE, 
                 visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.SAMPLE_SIZE, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.MIN, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.TARGET_MAX, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.PASS_QUANTITY, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.FAIL_QUANTITY, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.CRITERIA_STATUS, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.DEFECT_CODE, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.CAUSE_CODE, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.DEFECT_LOCATION, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.CLASSIFICATION_CODE, 
+            },
+            {
+                alignment: "center",
+                dataField: '',
+                caption: lang.SKILL_LEVEL, 
             },
         ];
     }
