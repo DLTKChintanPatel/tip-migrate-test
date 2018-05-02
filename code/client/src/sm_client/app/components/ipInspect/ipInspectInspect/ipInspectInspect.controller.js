@@ -13,12 +13,19 @@ class IpInspectInspectController extends IpInspectController{
         this.ipInspectService = ipInspectInspectService;
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
+        this.selectedCriteria = [];
 
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
         
-        this.activate();
+        if(this.domain.inspectDetails){
+            this.inspectionData = this.domain.inspectDetails;
+            this.activate(); 
+        }else{
+            this.getInspectionData()
+        }
+        
     }
 
     activate(){
@@ -27,14 +34,36 @@ class IpInspectInspectController extends IpInspectController{
             handle: 'img',
         });
 
-        this.ipInspectInspectionGridData = [];
+        this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
         this.ipFaiDetailGridData = [];
-        this.ipType = []; //need to get type
+        this.ipType = this.inspectionData.ipTypeObj; 
         this.ipInspectInspectionGridConfig = this.getGridConfig(this.vari[0]);
         this.attachmentBarSetup();
+    }
 
-        //move to onclick for crit
-        this.loadInspectionData();
+    getInspectionData() {
+        let params = {
+            "ipRecordPk": this.domain.selectRow.ipRecordPk,
+            "lockRecord": this.canEditIP()
+        }
+        var self = this;
+        this.ipInspectService.getIPInspectDTO(params).then( data => {
+            $log.info("getInspectionData: ", data);
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.domain.inspectDetails = data; // TODO
+                angular.copy(this.domain.inspectDetails, this.domain.origDetails);
+                this.inspectionData = this.domain.inspectDetails;
+                this.modified = false;
+                this.activate();
+            }
+        });
     }
 
     getGridConfig(lang) {
@@ -56,6 +85,9 @@ class IpInspectInspectController extends IpInspectController{
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            this.selectedCriteria = e.data;
+            this.loadInspectionData();
+            
         }        
         return gridConfig;   
     }
@@ -66,9 +98,9 @@ class IpInspectInspectController extends IpInspectController{
     }
 
     getFaiDetailList(){
-        let params = {                                           //                       //
-            ipsn: 561,                                          //  Currently Hard Coded //
-            businessUnit: this.userData.businessUnit           //                       //
+        let params = {                                           
+            ipsn: this.inspectionData.ipRec.ipsn,                                          
+            businessUnit: this.userData.businessUnit           
         }
 
         this.ipInspectService.getIpFaiDetailList(params).then(data =>{
@@ -185,36 +217,30 @@ class IpInspectInspectController extends IpInspectController{
 
     loadCriteriaViewableAttachment(){ 
         let params = {
-            moduleType: 'IP',                //                       //
-            rStatus: 'A',                   //  Currently Hard Coded //
-            businessUnit: 'ORA',           //                       //
+            moduleType: 'IP',                
+            rStatus: 'A',                   
+            businessUnit: this.userData.businessUnit,           
             atSn: 0,
             atRev: 0,
-            attachmentGrp: 10,
+            attachmentGrp: this.selectedCriteria.attachmentGrpViewable,
         }
         this.ipInspectService.getAttachment(params).then(data =>{
-            if (data.message && data.message != "Success: ") {
-                this.warningMessage = data.message
-                angular.element("#warningModalParent").modal("show")
-            } else {
-                if(data.attachment){
-                   this.inspectionImage = data.attachment; 
-                }else{
-                    this.inspectionImage = this.transparentImage;
-                }
-                
-            }
+            if(data.attachment){
+                this.inspectionImage = data.attachment; 
+            }else{
+                this.inspectionImage = this.transparentImage;
+            } 
         });
     }
 
     loadInstructionsMemo(){
-        this.instructionAttachSettings.attachmentGrp = 12  //attachgroup
+        this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.attachmentGrp
 
         let params = {
-            moduleType: 'IP',                        //                       //
-            rStatus: 'A',                           //  Currently Hard Coded //
-            mtsn: 174,                             //                       //
-            businessUnit: 'ORA'
+            moduleType: 'IP',                        
+            rStatus: 'A',                           
+            mtsn: this.selectedCriteria.instructionsMTSN,                             
+            businessUnit: this.userData.businessUnit
         }
 
         this.ipInspectService.getIpMemoText(params).then(data =>{

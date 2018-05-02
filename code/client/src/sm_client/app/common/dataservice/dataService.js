@@ -1744,6 +1744,10 @@ class DataService {
         return this.doPut('nc/validateNcWorkFlow', params);
     }
 
+    updateNcPhysicalAccountability(params){
+        return this.doPut('nc/updatePhysicalAccountability', params);
+    }
+
     getApprovalData(params){
         return this.doPut('nc/getLoginidListForApprovalGroup', params);
     }
