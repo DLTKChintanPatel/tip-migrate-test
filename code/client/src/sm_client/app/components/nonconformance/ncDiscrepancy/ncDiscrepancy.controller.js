@@ -637,7 +637,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsViewOnly())? true : false;
+        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
@@ -710,7 +710,7 @@ class ncDiscrepancyController extends NonconformanceController {
             let params = {
                 currentLetter: this.ncLineItem.ncLetter,
                 fromState: this.$state.current.name,
-                recordIsViewOnly: this.getIsViewOnly(),
+                recordIsViewOnly: this.getIsStatusViewOnly(),
                 lineNumber: 1
             }
             // this.$state.go('app.nonconformance.nctaskplan', params);
@@ -1525,7 +1525,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.domain.setProcessEnabled(!disabled);
     }
 
-    getIsViewOnly() {
+    getIsStatusViewOnly() {
         return this.isStatusViewOnly || super.objectIsEmpty(this.ncLineItem);
     }
 
@@ -1573,7 +1573,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus ){
-                    if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') ||  this.ncData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') ){
+                    if(!super.userHasEditAccess(this.parentScope) ||  this.ncData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') ){
                         this.setScreenViewOnly();
                     } else {
                         this.setIsStatusViewOnly(false);
@@ -1603,7 +1603,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     // else if((this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || (this.ncRecord.ncStatus == 'SPR' && this.userData.menuAccessMap.PStsCreatePreSupRvw349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'WPD' && this.userData.menuAccessMap.PStsCreatePrePredis349.accessType == 'V' && this.userData.isWebAdmin != true) || (this.ncRecord.ncStatus == 'NEW' && this.userData.menuAccessMap.PStsCreatePreNew349.accessType == 'V' && this.userData.isWebAdmin != true)){
                     //     this.setScreenViewOnly();
                     // }
-                    if((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V') || this.ncData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
+                    if(!super.userHasEditAccess(this.parentScope) || this.ncData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
                         this.setScreenViewOnly();
                     }
 

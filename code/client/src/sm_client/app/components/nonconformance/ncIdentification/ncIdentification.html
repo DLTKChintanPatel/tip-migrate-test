@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCIdentificationParentId" class="white-bk">
-        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+        <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-4">
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].SERIAL_NUMBERS}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].TRACEABILITY}}</button>
@@ -10,7 +10,7 @@
             </div>
             <div class="col-sm-4">
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="false" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                     <!-- ng-disabled="physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" -->
                 </div>
@@ -99,19 +99,19 @@
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.ncPo" />
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.operationCode" ng-disabled="true"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder" />
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder" ng-disabled="true"/>
                             </div>
                         </div>
                         <div class=" col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase"type="text" ng-model="vm.currentWorkflow.stepOrderSub" />
+                                <input class="no-padding form-control input-sm uppercase"type="text" ng-model="vm.currentWorkflow.stepOrderSub" ng-disabled="true"/>
                             </div>
                         </div>
                     </div>
@@ -124,19 +124,19 @@
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdOperationCode" />
+                                <input id="holdOperationCode" class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder" />
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder" ng-disabled="vm.isWorkflowReadOnly"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub" />
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub" ng-disabled="vm.isWorkflowReadOnly"/>
                             </div>
                         </div>
                     </div>
@@ -147,19 +147,19 @@
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkOperationCode" />
+                                <input id="reworkOperationCode" class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly" />
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder" />
+                                <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder" ng-disabled="vm.isWorkflowReadOnly"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
-                                <input class="no-padding form-control input-sm uppercase"type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub" />
+                                <input class="no-padding form-control input-sm uppercase"type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub" ng-disabled="vm.isWorkflowReadOnly"/>
                             </div>
                         </div>
                     </div>
@@ -187,7 +187,7 @@
                                     <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='I')" ng-click="vm.setCheckedOutStatus()">{{vm.vari[0].CHECK_OUT}}</button>
                                 </div>
                                 <div class="col-sm-3 col-xs-12">
-                                    <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='O')" ng-click="vm.setCheckedInStatus()">{{vm.vari[0].CHECK_IN}}</button> 
+                                    <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='O')" ng-click="vm.setCheckedInStatus()">{{vm.vari[0].CHECK_IN}}</button>
                                 </div>
                                 <div class="col-sm-3 col-xs-12">
                                     <button type="button" class="btn btn-primary" ng-disabled="!(vm.currentPhysAccountability.checkedStatus=='O')" ng-click="vm.setReleasedStatus()">{{vm.vari[0].RELEASE}}</button>
@@ -310,6 +310,20 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.workflowWarningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Tracebility model -->
 <div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -14,6 +14,12 @@
                 <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
                 <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
                 <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
+		        <div class="hidden-xs" style="display: inline-block;">
+		            <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.ncWhoResp, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
+		        </div>
+		        <div class="hidden-xs" style="display: inline-block;">
+		            <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
+		        </div>
 
                 <div class="pull-right">
                     <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -93,6 +99,66 @@
     </div>
     <ui-view></ui-view>
 </div>
+	
+<div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].NC_TYPE}}: <span class="blue-text">{{vm.ncType}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].TYPE_REV}}: <span class="blue-text">{{vm.ncTypeRev}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        {{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span>
+                    </div>
+                    <div class="col-sm-6">
+                        {{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].DONE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- NC Type Select -->
 <div class="modal" id="NcTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
@@ -119,3 +185,7 @@
         </div>
     </div>
 </div>
+
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

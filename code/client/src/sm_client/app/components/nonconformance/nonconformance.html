@@ -102,9 +102,16 @@
                     {{vm.vari[0].CLOSURE}}
                 </a>
         </li>
+        <li id="ncActionHistory" role="presentation" ui-sref-active="active" style="max-width:12em" ng-disabled="!(vm.userData.menuAccessMap.NCfrmNcProcess65 && vm.userData.menuAccessMap.NCfrmNcProcess65 != 'N')" ng-hide="(vm.userData.suppliers.length > 0)">
+                <a id="tab_7" ng-attr-title="Action History" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncactionhistory"
+                    aria-controls="tab_disposition" role="tab">
+                        Action History
+                    </a><!-- replace with lang -->
+            </li>
     </ul>
-    <ui-view></ui-view>
+	<ui-view></ui-view>
 </div>
+
 
 <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -192,7 +199,6 @@
     </div>
 </div>
 
-<!-- Reassign and Find Assignee model -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

@@ -10,7 +10,7 @@ import ipInspectIdentComponent from './ipInspectIdent.component';
 import ipInspectIdentService from './ipInspectIdent.svc';
 
 let IpInspectIdent = angular.module('ipinspectident', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'locationfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
