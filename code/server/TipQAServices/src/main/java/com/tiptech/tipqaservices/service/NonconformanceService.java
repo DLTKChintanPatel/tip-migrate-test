@@ -2718,7 +2718,7 @@ public class NonconformanceService {
 
         List<Ncline> ncLineList = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         for(Ncline ncline: ncLineList){
-            if(!isNull(ncline.getCanumber())){
+            if(!StringHelper.isNullorEmpty(ncline.getCanumber())){
                 isClosed = false;
                 Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(ncRecord.getBusinessUnit(), ncline.getCanumber());
                 if(caRecord.getCaStatus().equals("CLS") || caRecord.getCaStatus().equals("VD")){
