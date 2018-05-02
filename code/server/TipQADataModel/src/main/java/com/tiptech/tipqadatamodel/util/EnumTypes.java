@@ -4,7 +4,8 @@ public final class EnumTypes {
     
     public static enum MESSAGE_TYPE {
         INFO,
-        ERROR
+        ERROR,
+        WARNING
     };
     
     public static enum AM_TRANSACTION_TYPE {
