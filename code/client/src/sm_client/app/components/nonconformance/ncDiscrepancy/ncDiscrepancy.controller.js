@@ -46,7 +46,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier? false:true;
-        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState =="app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate"){
             this.domain.setNcData(this.dataService.getNcData());
             this.domain.setSiStateData(this.siState);
             this.domain.setSelectedListRow(this.dataService.getNcData().ncRecord);
@@ -1021,6 +1021,8 @@ class ncDiscrepancyController extends NonconformanceController {
     checkFromState(){
         if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
             this.$state.go('app.sourceinspection.sourceresults');
+        }else if(this.siState =="app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate"){
+            this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
         }
     }
 

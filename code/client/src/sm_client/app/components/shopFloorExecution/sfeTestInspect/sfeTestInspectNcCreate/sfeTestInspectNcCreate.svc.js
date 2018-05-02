@@ -17,27 +17,8 @@ class sfeTestInspectNcCreateService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: "center",
-                dataField: 'componentSerial'
-                // sortIndex: 0
-                // sortOrder: "asc"
-                // visible: this.isSerialized               
+                dataField: 'componentSerial'             
             }, 
-            // {
-            //     caption: 'Criteria Code',
-            //     allowEditing: false,
-            //     cssClass: 'readonly',
-            //     alignment: "center",
-            //     dataField: 'critCode',
-            //     sortIndex: 1,
-            //     sortOrder: "asc"
-            // },
-            //  {
-            //     caption: 'Description',
-            //     allowEditing: false,
-            //     cssClass: 'readonly',
-            //     alignment: "center",
-            //     dataField: 'critDesc'
-            // },
              {
                 caption: 'Quantity',
                 allowEditing: false,
@@ -55,6 +36,15 @@ class sfeTestInspectNcCreateService {
        ];
        return columns;
    }
+ 
+   getNcTypeList() {
+    let userData = this.dataService.getUser().getUserData();
+    let request = {
+        businessUnit: userData.businessUnit,
+        modLinkFrom: "SN"
+    }
+    return this.dataService.getNcTypeList(request).then(result => result.data);
+}
 
    getNcRecord(request) {
         return this.dataService.getNcRecord(request).then(result => result.data);

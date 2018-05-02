@@ -541,9 +541,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     loginId: this.dataService.getUser().getLoginId(),
                     partNumber: row.partNumber,
                     serialNumber: row.serialNumber,
-                    refDesignator: row.refDesignator
+                    refDesignator: row.refDesignator,
+                    supplier: null,
+                    siteCode: null,
+                    isNcRequired: row.isNcRequired
                 }
-                defects.push(this.service.createNCDefectRecord(param));
+                if(param.isNcRequired == true){
+                    defects.push(this.service.createNCDefectRecord(param));
+                }
+                
             });
         } else {
             let param = {
@@ -555,11 +561,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 loginId: this.dataService.getUser().getLoginId(),
                 partNumber: this.componentDetails.partNumber,
                 serialNumber: this.componentDetails.serialNumber,
-                refDesignator: this.componentDetails.refDesignator
+                refDesignator: this.componentDetails.refDesignator,
+                supplier: this.componentDetails.supplier,
+                siteCode: this.componentDetails.siteCode
             }
             defects.push(this.service.createNCDefectRecord(param));
         }
-
+        
         let nonconformanceListDto = {
                 modLinkSn: null,
                 modLinkFrom: "SN",
@@ -569,7 +577,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 ncQtyInsp: this.inspQty,
                 traceableElements: traceableElements,
                 defects: defects,
-                partNumber: this.dataObject.partNumber
+                partNumber: this.dataObject.partNumber,
+                workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                lineNumber: 0,
+                releaseNumber: 0
         }
         //if (this.isSerialized){
             setTimeout(()=>{
