@@ -2013,9 +2013,8 @@ public class NonconformanceService {
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
 
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
-                    if(req.isCreateFromSi()){
-	                  createNcFromSi(req,ncRecord);
-                    }
+                    createNcFromAnyModule(req,ncRecord);
+                    
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
@@ -2068,7 +2067,7 @@ public class NonconformanceService {
         return req;
     }
 
-     public void createNcFromSi(NcCreateAndUpdateRequestDTO req ,Nonconform ncRecord) throws Exception{
+     public void createNcFromAnyModule(NcCreateAndUpdateRequestDTO req ,Nonconform ncRecord) throws Exception{
 
             NclineListDTO nclineReqDTO = new NclineListDTO();
             nclineReqDTO.setBusinessUnit(req.getBusinessUnit());
@@ -2098,7 +2097,10 @@ public class NonconformanceService {
                 //Update IP serials and criteria (ip_result) for the new Nonconformance.
                 //Can this be forked into another thread or some kind of async call?  Don't need to wait for this to finish.
             }
-            updateSiForNewNc(ncRecord, req);
+            if(req.isCreateFromSi()){
+                updateSiForNewNc(ncRecord, req);
+            }
+            
     }
 
     public void updateSiForNewNc(Nonconform ncRecord, NcCreateAndUpdateRequestDTO siData) throws Exception {
