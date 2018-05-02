@@ -416,7 +416,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -503,7 +503,7 @@ class ComponentController {
         return obj;
     }
 
-    /**Merge default and saved layout into one **/
+    /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
     mergeUiLayout(savedLayout, defaultLayout, allElementsOnScreen){
 
         /**Need to handle following cases:

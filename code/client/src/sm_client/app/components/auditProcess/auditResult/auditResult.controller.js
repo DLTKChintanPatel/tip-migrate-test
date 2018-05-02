@@ -519,20 +519,21 @@ class AuditResultController extends AuditProcessController {
         }
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
+                let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements];
+                let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                     if (uiLayoutObj.criticalView) {
-                        this.criteriaSectionElements = uiLayoutObj.criticalView;
+                        this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allElementsById);
                     }
                     if (uiLayoutObj.standardView) {
-                        this.resultSectionElements = uiLayoutObj.standardView;
+                        this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allElementsById);
                     }
                     if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerElements = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerElements = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerElements, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else {

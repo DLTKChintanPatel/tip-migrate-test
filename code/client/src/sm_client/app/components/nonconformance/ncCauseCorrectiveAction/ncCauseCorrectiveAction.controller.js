@@ -737,17 +737,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
+                    this.defaultUiFields();
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
+                        let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
+                        let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                         }
                         if (uiLayoutObj.generalView) {
-                            this.generalView = uiLayoutObj.generalView;
+                            this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
                         }
-                    } else {
-                        this.defaultUiFields();
                     }
                 }
                 else {

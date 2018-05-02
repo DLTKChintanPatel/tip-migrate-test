@@ -246,23 +246,24 @@ class SupplierQueryController extends SupplierMasterController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allElementsById);
                     }
                     // if(uiLayoutObj.quantityView) {
                     //     this.quantityView = uiLayoutObj.quantityView;
                     // }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{

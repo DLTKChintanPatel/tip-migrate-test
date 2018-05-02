@@ -993,35 +993,36 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                     }
                     if(uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
                     }
                     if(uiLayoutObj.subTierSupplierView) {
-                        this.subTierSupplierView = uiLayoutObj.subTierSupplierView;
+                        this.subTierSupplierView = this.mergeUiLayout(uiLayoutObj.subTierSupplierView, this.subTierSupplierView, allElementsById);
                     }
                     if(uiLayoutObj.causeDescriptionView) {
-                        this.causeDescriptionView = uiLayoutObj.causeDescriptionView;
+                        this.causeDescriptionView = this.mergeUiLayout(uiLayoutObj.causeDescriptionView, this.causeDescriptionView, allElementsById);
                     }
                     if(uiLayoutObj.correctiveActionDescView) {
-                        this.correctiveActionDescView = uiLayoutObj.correctiveActionDescView;
+                        this.correctiveActionDescView = this.mergeUiLayout(uiLayoutObj.correctiveActionDescView, this.correctiveActionDescView, allElementsById);
                     }
                     if(uiLayoutObj.preventiveActionDescView) {
-                        this.preventiveActionDescView = uiLayoutObj.preventiveActionDescView;
+                        this.preventiveActionDescView = this.mergeUiLayout(uiLayoutObj.preventiveActionDescView, this.preventiveActionDescView, allElementsById);
                     }
                     if(uiLayoutObj.rootCauseView) {
-                        this.rootCauseView = uiLayoutObj.rootCauseView;
+                        this.rootCauseView = this.mergeUiLayout(uiLayoutObj.rootCauseView, this.rootCauseView, allElementsById);
                     }
                     if(uiLayoutObj.permanentView) {
-                        this.permanentView = uiLayoutObj.permanentView;
+                        this.permanentView = this.mergeUiLayout(uiLayoutObj.permanentView, this.permanentView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{

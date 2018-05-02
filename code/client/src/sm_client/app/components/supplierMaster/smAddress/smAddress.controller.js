@@ -95,6 +95,7 @@ class SmAddressController extends SupplierMasterController {
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMAddressParentId .tipitem',
+            disabled: true,
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
@@ -104,6 +105,7 @@ class SmAddressController extends SupplierMasterController {
         }
         this.sortableOptionsCriticalView = {
             connectWith: '#SMAddressParentId .tipitem',
+            disabled: true,
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
@@ -624,17 +626,18 @@ class SmAddressController extends SupplierMasterController {
         }
         this.uilayoutPromise = super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();  
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allElementsById);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();                
                 }
             }
             else{
