@@ -36,6 +36,7 @@ class ncClosureController extends NonconformanceController {
         this.ncLineItemOrig = {};
         this.ncSerialMasterListBasedOnLetterForAssign = [];
         this.ncSerialMasterListBasedOnLetterForTrace  = [];
+        this.userAcceptedAllWarnings = false;
 
         this.setIsStatusViewOnly(false);
         this.loadData(this);
@@ -462,22 +463,31 @@ class ncClosureController extends NonconformanceController {
         angular.element('#loginIdModal').modal('hide');
     }
 
+    clickWarningYes() {
+        this.userAcceptedAllWarnings = true;
+        angular.element('#warningMessYesNo').modal('hide');
+        this.processToNextStatus();
+    }
+
     processToNextStatus() {
         $log.info('processToNextStatus');
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId
+            loginId: this.userData.loginId,
+            userAcceptedAllWarnings: this.userAcceptedAllWarnings,
         }
         this.ncClosureService.processToNextNcStatus(params)
             .then(data => {
                 if (data.message) {
-                    if (data.message == "TASKPLAN_INCOMPLETE_WARN" || data.message == "NO_TASKPLAN_ASSOCIATED" || data.message == "CLOSE_CA") {
-                        this.warningMessage = this.vari[0][data.message]
-                    } else {
+                    this.userAcceptedAllWarnings = false;
+                    this.warningMessage = this.vari[0][data.message];
+                    if (this.isNullOrEmpty(this.warningMessage)) {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
-                    angular.element('#warningMess').modal('show');
+
+                    let msgElement = (data.messageType == 'WARNING')? '#warningMessYesNo': '#warningMess';
+                    angular.element(msgElement).modal('show');
                 }
                 else {
                     let reqParams = {
@@ -569,30 +579,18 @@ class ncClosureController extends NonconformanceController {
     };
 
     clickPrevious() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesCls) || this.ncLineItem.letterAndLine == this.ncData.nclinesCls[0].letterAndLine) {
-        //     return;
-        // }
         this.setActiveRecord(this.scope.currentNumber - 1);
     }
 
     clickNext() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesCls) || this.ncLineItem.letterAndLine == this.scope.highestLine) {
-        //     return;
-        // }
         this.setActiveRecord(this.scope.currentNumber + 1);
     }
 
     clickFirst() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesCls) || this.ncLineItem.letterAndLine == this.ncData.nclinesCls[0].letterAndLine) {
-        //     return;
-        // }
         this.setActiveRecord(0);
     }
 
     clickLast() {
-        // if (this.isNullOrEmpty(this.ncData.nclinesCls) || this.ncLineItem.letterAndLine == this.scope.highestLine) {
-        //     return;
-        // }
         this.setActiveRecord(this.ncData.nclinesCls.length - 1);
     }
 
@@ -674,7 +672,6 @@ class ncClosureController extends NonconformanceController {
         }
     }
 
-    /**Set scrren in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
         this.clsAttachSettings.isViewOnly = true;
