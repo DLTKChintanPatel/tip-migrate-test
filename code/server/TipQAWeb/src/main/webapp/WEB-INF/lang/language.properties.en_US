@@ -392,6 +392,8 @@ CHECKED_OUT_BY = Checked Out by
 RELEASED_BY = Released by
 PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
 PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
+PHYSICAL_ACCOUNTABILITY_PREVENT = The NC cannot be closed with the Physical Accountability status not equal to REL (Released)
+PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue? 
 UNRELEASE = Unrelease
 
 #ncIdentification.html

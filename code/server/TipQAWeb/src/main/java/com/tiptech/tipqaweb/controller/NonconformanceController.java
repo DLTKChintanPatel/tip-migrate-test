@@ -28,6 +28,7 @@ import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
@@ -1140,6 +1141,7 @@ public class NonconformanceController {
         }
         return response;
     }
+    
     @RequestMapping(value = "nc/actionHistory", method = RequestMethod.PUT)
     public @ResponseBody
     NcActionHistoryResponseDTO getNcActionHistoryList(@RequestBody NcBaseDTO req) {
@@ -1155,4 +1157,21 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "nc/updatePhysicalAccountability", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updatePhysicalAccountability(@RequestBody NcMultipleNcsnRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updatePhysicalAccountability(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }
