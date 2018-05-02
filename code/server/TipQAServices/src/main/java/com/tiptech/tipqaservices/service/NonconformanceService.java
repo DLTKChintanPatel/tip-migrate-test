@@ -109,6 +109,7 @@ import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
@@ -4013,4 +4014,47 @@ public class NonconformanceService {
         return response;
     }
 
+    public BaseDTO updatePhysicalAccountability(NcMultipleNcsnRequestDTO req) throws Exception{
+        BaseDTO response = new BaseDTO();
+        String checkedStatus = "";
+        Date checkedDate = dateUtils.getCurrentDBDate();
+        
+        for (Long ncsn : req.getNcsn()) {
+            Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
+            checkedStatus = req.getCheckedStatus().toUpperCase();
+            
+            record.setCheckedStatus(checkedStatus);
+            switch (checkedStatus) {
+                case "O":
+                    record.setCheckedInBy(null);
+                    record.setDateCheckedIn(null);
+                    record.setCheckedOutBy(req.getLoginId());
+                    record.setDateCheckedOut(checkedDate);
+                    break;
+                case "I":
+                    record.setCheckedInBy(req.getLoginId());
+                    record.setDateCheckedIn(checkedDate);
+                    break;
+                case "R":
+                    record.setCheckedInBy(null);
+                    record.setDateCheckedIn(null);
+                    record.setCheckedOutBy(null);
+                    record.setDateCheckedOut(null);
+                    record.setReleasedBy(req.getLoginId());
+                    record.setDateReleased(checkedDate);
+                    break;
+                case "U":
+                    record.setCheckedStatus("O");
+                    record.setReleasedBy(null);
+                    record.setDateReleased(null);
+                    record.setCheckedOutBy(req.getLoginId());
+                    record.setDateCheckedOut(checkedDate);
+                    break;
+                default:
+                    continue;
+            }
+            nonconformanceDAO.updateNonconformance(record);
+        }
+        return response;
+    }
 }
