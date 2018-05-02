@@ -225,17 +225,11 @@ class IpInspectInspectController extends IpInspectController{
             attachmentGrp: this.selectedCriteria.attachmentGrpViewable,
         }
         this.ipInspectService.getAttachment(params).then(data =>{
-            if (data.message && data.message != "Success: ") {
-                this.warningMessage = data.message
-                angular.element("#warningModalParent").modal("show")
-            } else {
-                if(data.attachment){
-                   this.inspectionImage = data.attachment; 
-                }else{
-                    this.inspectionImage = this.transparentImage;
-                }
-                
-            }
+            if(data.attachment){
+                this.inspectionImage = data.attachment; 
+            }else{
+                this.inspectionImage = this.transparentImage;
+            } 
         });
     }
 
