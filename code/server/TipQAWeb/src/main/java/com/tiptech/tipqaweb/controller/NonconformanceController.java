@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -22,6 +23,7 @@ import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestD
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -281,6 +283,7 @@ public class NonconformanceController {
         return response;
     }
 
+    // rjw 4/30/18 - Unused? NC is using the processToNextNcState method
     @RequestMapping(value = "/Nonconformances/ProcessToNextStatus", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO processToNextStatus(@RequestBody NonconformanceDTO aRequest) {
@@ -461,6 +464,23 @@ public class NonconformanceController {
         return response;
     }   
 
+    @RequestMapping(value = "/nc/validateNcWorkFlow", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO validateNcWorkFlow(@RequestBody BaseNonconformanceDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.validateNcWorkFlow(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -1115,6 +1135,21 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new ncPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    @RequestMapping(value = "nc/actionHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcActionHistoryResponseDTO getNcActionHistoryList(@RequestBody NcBaseDTO req) {
+        NcActionHistoryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcActionHistoryList(req);
+            }
+        } catch (Exception e) {
+            response = new NcActionHistoryResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

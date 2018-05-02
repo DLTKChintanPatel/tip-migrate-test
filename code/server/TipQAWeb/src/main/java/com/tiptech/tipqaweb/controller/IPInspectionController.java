@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
@@ -55,6 +57,23 @@ public class IPInspectionController {
     @Autowired
     private IpToolUsageService ipToolUsageService;
 
+    @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
+        IPInspectionResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIPInspectDetail(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
         InspectionResponseDTO inspectionResponseDTO = null;

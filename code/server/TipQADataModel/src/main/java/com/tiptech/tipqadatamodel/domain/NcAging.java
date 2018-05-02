@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -12,6 +16,8 @@ public class NcAging  implements java.io.Serializable {
 
      private long ncAgingPk;
      private Long ncsn;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date actionDate;
      private String beforeStat;
      private String afterStat;
@@ -19,6 +25,8 @@ public class NcAging  implements java.io.Serializable {
      private String afterDept;
      private String actionBy;
      private String revision;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date prevActionDate;
      private Long delayMin;
      private Long agingMtsn;
