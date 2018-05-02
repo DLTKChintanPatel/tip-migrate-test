@@ -3,7 +3,14 @@
         <div class="row">
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6">
-                <img ng-src="" id="ip-inspection-image" style="height:400px;"/>
+                <div style="height:400px;"> 
+                    <!--image-->
+                    <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
+                        <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
+                            <img ng-src="data:image/*;base64,{{vm.inspectionImage}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                        </div>
+                    </div>
+                </div>
             </div>
             <!-- right column-->
             <div class="col-xs-12  col-sm-12 col-md-6">
@@ -15,15 +22,15 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                        <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.instructionsMemo" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
-                <!-- <div class="row">
+                <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionAttachments(attachmentGrp)"></attachmentbar>
+                        <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
                     </div>
-                </div> -->
-                <!-- Resault Remarks -->
+                </div>
+                <!-- Result Remarks -->
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].RESULT_REMARKS}}</label>
@@ -34,19 +41,21 @@
                         <textarea id="resultRemarks" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
-                <!-- <div class="row">
+                <div class="row">
                     <div class="col-sm-12">
                         <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveresultRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
-                </div> -->
+                </div>
                 <!-- Result/Traceability No. -->
-                <div ng-hide="vm.ipType.activateFaiRslt == 'F'" class="row">
-                    <div class="col-sm-12">
-                        <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                <div ng-hide="vm.ipType.activateFaiRslt == 'F'">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input id="resultTraceability" ></input>
+                            <input class="form-control" id="resultTraceability" ></input>
                         </div>
                     </div>
                 </div>
@@ -54,8 +63,8 @@
         </div>
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
-                <button class="btn btn-md btn-sm btn-default"><i class="fa fa-search-minus noMargin"></i></button> 
-                <button class="btn btn-md btn-sm btn-default"><i class="fa fa-search-plus noMargin"></i></button>
+                <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
+                <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].STANDARD_REMARK }}</button>
