@@ -45,9 +45,11 @@ class ComponentController {
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
-        $('.panel').on('show.bs.collapse', function (e) {
-            alert('Event fired on #' + e.currentTarget.id);
-        })
+
+        //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
+        $('#auditTrailGrid').on('shown.bs.collapse', '.panel', function (e) {
+            self.refreshGrids();
+        });
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
@@ -828,7 +830,7 @@ class ComponentController {
             this.initAuditTrailGridContainers();
             this.initAuditTrailGridConfigs();
             this.initAuditTrailGridData();
-            this.refreshGrids();
+            // this.refreshGrids();
         });
     }
 
@@ -887,19 +889,18 @@ class ComponentController {
 
     refreshGrids() {
         let self = this;
-        setTimeout(function(){ 
+        if(self.allAuditTrails){
             for(let i =0; i< self.allAuditTrails.length; i++){
                 self.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
                 let gridInstance  = getGridInstance(self.auditTrailGridContainers[i]);
                 gridInstance.refresh();
             } 
-        }, 2000);
+        }
     }
 
     getAuditTrailGridConfig(index){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getAuditTrailGridColumns(index);
-        gridConfig['columnAutoWidth'] = false;
         return gridConfig;
     }
 

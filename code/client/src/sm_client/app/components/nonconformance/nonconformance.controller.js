@@ -309,7 +309,11 @@ class NonconformanceController extends ComponentController {
     }
 
     canCreate(){
-        return true;
+        let canCreate = false;
+        if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
+            canCreate = true;
+        }
+        return canCreate;
     }
 
     saveOrCancelData() {
