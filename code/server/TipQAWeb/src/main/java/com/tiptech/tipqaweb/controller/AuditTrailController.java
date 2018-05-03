@@ -6,12 +6,9 @@
 
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailResponseDTO;
-import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.service.AuditTrailService;
-import static com.tiptech.tipqaweb.controller.CorrectiveActionController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

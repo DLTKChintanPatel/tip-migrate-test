@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ public class CalineDHist  implements java.io.Serializable {
      private String caLetter;
      private Long discrepMtsn;
      private String revisedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
      private Long attachmentGrp;
@@ -28,6 +34,8 @@ public class CalineDHist  implements java.io.Serializable {
      private String isAttachmentRevised;
      private String eraImplemented;
      private String eraPerformedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateEraComplete;
      private Long eraMtsn;
      private long eraAttachmentGrp;
@@ -35,17 +43,23 @@ public class CalineDHist  implements java.io.Serializable {
      private String isEraAttachmentRevised;
      private String containImplemented;
      private String containPerformedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateContainComplete;
      private Long containMtsn;
      private long containAttachmentGrp;
      private String isContainTextRevised;
      private String isContainAttachmentRevised;
      private String d2ProblemDefined;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateContainmentDue;
      private String isLetterDeleted;
      private String defectLocation;
      private String riskCompleted;
      private String riskCompletedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRiskCompleted;
      private Long riskMtsn;
      private long riskAttachmentGrp;

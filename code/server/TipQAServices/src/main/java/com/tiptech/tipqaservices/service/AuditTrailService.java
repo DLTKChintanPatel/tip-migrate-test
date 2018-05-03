@@ -7,12 +7,17 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
+import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
+import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.NonconformHist;
+import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailRecordDTO;
@@ -40,21 +45,38 @@ public class AuditTrailService {
     
     public AuditTrailService(){
         //Corrective action audit trail config
-        List correctiveActionTables = new ArrayList<>();
-        correctiveActionTables.add(CorrectHist.class);
-        correctiveActionTables.add(CalineDHist.class);
-        correctiveActionTables.add(CalineCaCoHist.class);
-        auditTralTableByModule.put("CA", correctiveActionTables);
+        List caHistTables = new ArrayList<>();
+        caHistTables.add(CorrectHist.class);
+        caHistTables.add(CalineDHist.class);
+        caHistTables.add(CalineCaCoHist.class);
+        caHistTables.add(CalineClsHist.class);
+        auditTralTableByModule.put(EnumTypes.MODULE_NAME.CA.toString(), caHistTables);
+        
+        //Corrective action audit trail config
+        List ncHistTables = new ArrayList<>();
+        ncHistTables.add(NonconformHist.class);
+        auditTralTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
+        
+        //AM audit trail config
+        List amHistTables = new ArrayList<>();
+        amHistTables.add(AmRecordHist.class);
+        auditTralTableByModule.put(EnumTypes.MODULE_NAME.AM.toString(), amHistTables);
+        
+        //Source Inspection audit trail config
+        List siHistTables = new ArrayList<>();
+        siHistTables.add(RiRecordAudit.class);
+        auditTralTableByModule.put(EnumTypes.MODULE_NAME.RI.toString(), siHistTables);
         
         //Initialize unique sn for hibernate query criteria
-        moduleSnMap.put("CA", "casn");
-        moduleSnMap.put("NC", "ncsn");
-        moduleSnMap.put("AM", "amsn");
-        moduleSnMap.put("RI", "risn");
+        moduleSnMap.put(EnumTypes.MODULE_NAME.CA.toString(), "casn");
+        moduleSnMap.put(EnumTypes.MODULE_NAME.NC.toString(), "ncsn");
+        moduleSnMap.put(EnumTypes.MODULE_NAME.AM.toString(), "amsn");
+        moduleSnMap.put(EnumTypes.MODULE_NAME.RI.toString(), "risn");
         
     }
     
     public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{
+        
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
         List<AuditTrailRecordDTO> records = new ArrayList<>();
         //Get all table names for given module
@@ -64,11 +86,14 @@ public class AuditTrailService {
         //      3) =>Fill List<AuditTrailColumnDTO> columnNames
         //      4) =>Fill List<Object> rowData;
         //Add List<AuditTralRecord> in 	AuditTrailResponseDTO object
-        
         Map<String, Long> criteria = new HashMap<>();
         criteria.put(moduleSnMap.get(moduleName), moduleSn);
-
         List<Class> auditTrailTables = auditTralTableByModule.get(moduleName);
+   
+        if(moduleSn == 0 || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
+            response.setMessage("REQUEST_PARAMS_INVALID");
+            return response;
+        }
 
         for(Class classType : auditTrailTables){
             //1
