@@ -45,6 +45,9 @@ class ComponentController {
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
+        $('.panel').on('show.bs.collapse', function (e) {
+            alert('Event fired on #' + e.currentTarget.id);
+        })
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
@@ -809,47 +812,49 @@ class ComponentController {
     showAuditTrail(moduleName, moduleSn){
         $log.info('showAuditTrail clicked')
         if(!moduleName || !moduleSn){
-            $log.error('Seelct record to view audit trail.');
+            $log.error('Select record to view audit trail.');
             return;
         }
-        angular.element('#auditTrailGrid').modal('show');
-        this.allAuditTrails = this.getAllAuditTrails(moduleName, moduleSn);
-        this.initAuditTrailGridHeader();
-        this.initAuditTrailGridContainers();
-        this.initAuditTrailGridConfigs();
-        this.initAuditTrailGridData();
+        // this.allAuditTrails = this.getAllAuditTrails(moduleName, moduleSn);
+        // this.initAuditTrailGridHeader();
+        // this.initAuditTrailGridContainers();
+        // this.initAuditTrailGridConfigs();
+        // this.initAuditTrailGridData();
 
         /**Uncomment following code when server is ready**/
-
-        // this.allAuditTrails = this.getAllAuditTrails().then(data => {
-        //     this.initAuditTrailGridContainers();
-        //     this.initAuditTrailGridConfigs();
-        //     this.initAuditTrailGridData();
-        // });
+        this.allAuditTrails = [];
+        this.getAllAuditTrails(moduleName, moduleSn).then(data => {
+            this.initAuditTrailGridHeader();
+            this.initAuditTrailGridContainers();
+            this.initAuditTrailGridConfigs();
+            this.initAuditTrailGridData();
+            this.refreshGrids();
+        });
     }
 
     getAllAuditTrails(moduleName, moduleSn){
 
-        let allData = [];
-        allData.push(this.getAuditTrailDummyData());
-        allData.push(this.getAuditTrailDummyData());
-        allData.push(this.getAuditTrailDummyData());
-        allData.push(this.getAuditTrailDummyData());
-        allData.push(this.getAuditTrailDummyData());
-        allData.push(this.getAuditTrailDummyData());
-        return allData;
+        // let allData = [];
+        // allData.push(this.getAuditTrailDummyData());
+        // allData.push(this.getAuditTrailDummyData());
+        // allData.push(this.getAuditTrailDummyData());
+        // allData.push(this.getAuditTrailDummyData());
+        // allData.push(this.getAuditTrailDummyData());
+        // allData.push(this.getAuditTrailDummyData());
+        // return allData;
 
 
          /**Uncomment following code when server is ready**/
-        //  let params = {
-        //      businessUnit: this.userData.businessUnit,
-        //      moduleName: moduleName,
-        //      moduleSn: moduleSn
-        //  }
-        // return this.dataService.getAuditTrail(params).then(data => {
-        //     let response = data.data;
-        //     return response;
-        // });
+         let params = {
+             businessUnit: this.userData.businessUnit,
+             moduleName: moduleName,
+             moduleSn: moduleSn
+         }
+        return this.dataService.getAuditTrail(params).then(data => {
+            let response = data.data;
+            angular.element('#auditTrailGrid').modal('show');
+            this.allAuditTrails = response.auditTrailRecords;
+        });
     }
 
     initAuditTrailGridHeader(){
@@ -880,9 +885,21 @@ class ComponentController {
         } 
     }
 
+    refreshGrids() {
+        let self = this;
+        setTimeout(function(){ 
+            for(let i =0; i< self.allAuditTrails.length; i++){
+                self.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
+                let gridInstance  = getGridInstance(self.auditTrailGridContainers[i]);
+                gridInstance.refresh();
+            } 
+        }, 2000);
+    }
+
     getAuditTrailGridConfig(index){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getAuditTrailGridColumns(index);
+        gridConfig['columnAutoWidth'] = false;
         return gridConfig;
     }
 

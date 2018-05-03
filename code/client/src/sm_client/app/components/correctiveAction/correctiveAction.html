@@ -151,7 +151,7 @@
             <div class="modal-body" >
                 <div class="row">
                     <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
-                        <div class="panel panel-default panel-border" id="panel1">
+                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
                                     <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.auditTrailGridHeaders[$index]}}</a>

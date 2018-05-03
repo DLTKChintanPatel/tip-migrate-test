@@ -218,7 +218,6 @@ class caListService {
             {            
                 alignment: 'center',
                 dataField: 'typeRev',
-                dataType: "date",
                 caption: lang.TYPE_REV
             },
             {            
@@ -265,7 +264,6 @@ class caListService {
             {            
                 alignment: 'center',
                 dataField: 'caEffectUnit',
-                dataType: "date",
                 caption: lang.UNIT_EFFECTIVE
             },
             {            
