@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuditTrailDAO extends BaseDAO{
     
-    public <T> List<T> getAuditTrail(Class<T> classType, Map<String, Long> criteria, String businessUnit) throws Exception{
+    public <T> List<T> getAuditTrail(Class<T> classType, Map<String, Object> criteria, String businessUnit) throws Exception{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(classType);
         //Add criteria from the map

@@ -41,7 +41,7 @@ public class AuditTrailRequestDTO {
     
      public boolean validate() throws Exception {
         boolean result;
-        if (StringHelper.isNullorEmpty(this.getBusinessUnit()) || this.getModuleSn() == 0) {
+        if (StringHelper.isNullorEmpty(this.getBusinessUnit()) || this.getModuleSn() != 0) {
             String message = "CA request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     +"\n Module Sn : "+ String.valueOf(getModuleSn());
             throw new IllegalArgumentException(message);
