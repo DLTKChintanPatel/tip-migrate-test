@@ -16,17 +16,9 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncListService = ncListService;
         this.siRecordData = $stateParams.data.nonconformanceListDto;
         this.userData = this.dataService.getUser().getUserData();
-        //this.measurementRows = $stateParams.data.measurementRows;
         this.defectList = $stateParams.data.nonconformanceListDto.defects;
         this.sourceNcGridContainer = 'sourceNcGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
-        // this.processMode = $stateParams.data.processMode;
-        // this.ncStatus = $stateParams.data.ncStatus;
-        // this.ncNumber = $stateParams.data.ncNumber; 
-        // this.saveMode = $stateParams.data.saveMode;
-        if (this.processMode == "update") {
-            document.getElementById('createOrUpdateNc').textContent = "Update Nc";
-        }
         //If we are looping back from NC Create, exculde NCs already used. 
         // let unUsed = this.failedCriteria.filter(row =>{
         //     return row.consumed === false;
@@ -35,7 +27,6 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.activate();
         this.store = {};
         this.selectedfailedCritData = {};
-        this.selectedCriteria = [];
         this.hasSelected = false;
         this.sourceNcgridCanEdit = true;
         this.sourceNCGenericName = this.enums.SOURCE_NC_GENERIC_NAME;
@@ -125,41 +116,11 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         let selectedKeys = gridGetSelectedRowKeys(this.sourceNcGridContainer);
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {
-            //Get the rest of the criteria rows from the serial key.
-            this.selectedCriteria = [];
-            let crits = [];
-            selectedKeys.forEach(key => {
-                // if (this.isSerialized) {
-                crits = this.defectList.filter(row => {
-                    if (row.serialNumber === key) {
-                        row.consumed = true;
-                    }
-                    return row.serialNumber === key;
-                });
-                // } else {
-                //     crits = this.failedCriteria.filter(row =>{
-                //         if (row.critCode === key) {
-                //             row.consumed = true; 
-                //         }
-                //         return row.critCode === key;
-                //     });                    
-                // }
-                if (angular.isArray(crits)) {
-                    this.selectedCriteria = this.selectedCriteria.concat(crits);
-                } else {
-                    this.selectedCriteria.push(crits);
-                }
-            })
-            //Has the user selected all the criteria?
-            this.entryStateParams.allCriteriaUsed = this.defectList.every(row => {
-                return row.consumed === true;
-            });
-            $log.info('All criteria used? ', this.entryStateParams.allCriteriaUsed);
-            this.generateNC(this.selectedCriteria);
+            this.generateNC();
         }
     }
     generateNC() {
-        $log.info('Selected Criteria: ', this.selectedCriteria);
+        $log.info('Selected Criteria: ');
         this.createNc();
     }
 
@@ -252,7 +213,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.workOrder = this.entryStateParams.nonconformanceListDto.workOrder;
         this.ncRecord.ncLn = this.entryStateParams.nonconformanceListDto.lineNumber;
         this.ncRecord.ncSupplier = this.defectList[0].supplier, // Here we use this.defectList[0] because we have supplier and site code only in single defects
-            this.ncRecord.supplier = this.defectList[0].supplier;
+        this.ncRecord.supplier = this.defectList[0].supplier;
         this.ncRecord.ncReleaseNum = this.entryStateParams.nonconformanceListDto.releaseNumber;
         this.ncRecord.businessUnit = this.userData.businessUnit;
         this.ncRecord.ncType = this.domain.getNcType().typeCode;
