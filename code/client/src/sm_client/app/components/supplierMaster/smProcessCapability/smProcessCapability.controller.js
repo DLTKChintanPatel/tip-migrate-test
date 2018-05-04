@@ -212,7 +212,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
     loadProcessCapabilities() {
         let params = {
             supplierNumber: this.domain.currentSupplierNumber,
-            siteCode: this.domain.getCurrentSiteCode(),
+            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             businessUnit: this.domain.supplierBusinessUnit,
             loginId: this.userData.loginId
         }
@@ -247,7 +247,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             supplierNumber: this.suppliermasterSelectedRow.supplier,
-            siteCode: this.suppliermasterSelectedRow.siteCode,
+            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             processCapabilities: this.smProcessCapabilityGridData
         }
         return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)
@@ -424,7 +424,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 srPCodesPk: 0,
                 processCode: selectedRows[i].processCode,
                 supplierNumber: this.suppliermasterSelectedRow.supplier,
-                siteCode: this.suppliermasterSelectedRow.siteCode,
+                siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
                 addDate: null,
                 status: null,
                 statusDescription: null,
@@ -467,7 +467,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             supplierNumber: this.suppliermasterSelectedRow.supplier,
-            siteCode: this.suppliermasterSelectedRow.siteCode,
+            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             processCapabilities: this.smProcessCapabilityGridData
         }
         return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)

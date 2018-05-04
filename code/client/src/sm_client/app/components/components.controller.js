@@ -836,10 +836,10 @@ class ComponentController {
             let response = data.data;
             let message = response.message;
             if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.auditTrailWarningMessage = message;
-                } else {
+                if(this.vari[0][message]){
                     this.auditTrailWarningMessage = this.vari[0][message];
+                }else{
+                    this.auditTrailWarningMessage = message;
                 }
             }else{
                 this.auditTrailWarningMessage = "";
