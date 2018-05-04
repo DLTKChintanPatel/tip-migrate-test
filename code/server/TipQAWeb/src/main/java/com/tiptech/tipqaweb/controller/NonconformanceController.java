@@ -8,10 +8,12 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1171,4 +1173,35 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate", method = RequestMethod.PUT)
+    public @ResponseBody GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(@RequestBody SaveReceiverTracebilityForNcRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
+        try {
+//            if (req != null && req.validate()) {
+                response = nonconformanceService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(req);
+//            }
+        } catch (Exception e) {
+            response = new GetNcMultipleReceiverResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/autoAllocateReceiverTracebility", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO autoAllocateReceiverTracebility(@RequestBody GetReceiverTracebilityRequestDTO req) {
+        BaseDTO response = null;
+        try {
+//            if (req != null && req.validate()) {
+                response = nonconformanceService.autoAllocateReceiverTracebility(req);
+//            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }

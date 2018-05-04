@@ -639,6 +639,26 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
     
+    public void deleteNcSerialMaster(long ncsn, String businessUnit){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            Query query = session.createQuery("delete NcSerialMaster where ncsn = :ncsn and businessUnit = :businessUnit");
+            query.setParameter("ncsn", ncsn);
+            query.setParameter("businessUnit", businessUnit);            
+            query.executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }  
+    }
+    
     public List<NcSerialCreate> getNcSerialCreates(long ncsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcSerialCreate.class);
@@ -1527,10 +1547,10 @@ public class NonconformanceDAO extends BaseDAO {
 
         try {
             //Delete child ncSerialCreate records 
-            Query query = session.createQuery("delete NcMutipleReceivers where ncsn = :ncsn and businessUnit = :businessUnit");
-            query.setParameter("ncsn", ncReceiverRecord.getNcsn());
-            query.setParameter("businessUnit", ncReceiverRecord.getBusinessUnit());            
-            query.executeUpdate();
+//            Query query = session.createQuery("delete NcMutipleReceivers where ncsn = :ncsn and businessUnit = :businessUnit");
+//            query.setParameter("ncsn", ncReceiverRecord.getNcsn());
+//            query.setParameter("businessUnit", ncReceiverRecord.getBusinessUnit());            
+//            query.executeUpdate();
             
             session.delete(ncReceiverRecord);          
             tx.commit();
@@ -1575,8 +1595,7 @@ public class NonconformanceDAO extends BaseDAO {
                     "         RI_RECORD.DATE_INSP,\n" +
                     "         RI_RECORD.DUE_DATE,\n" +
                     "         RI_RECORD.DATE_COMPLETED,\n" +
-                    "         RI_RECORD.LOT_QTY,\n" +
-                    "         RI_RECORD.BUSINESS_UNIT\n" +
+                    "         RI_RECORD.LOT_QTY \n" +
                     "    FROM NC_MULTIPLE_RECEIVERS LEFT JOIN RI_RECORD \n" +
                     "    ON (RI_RECORD.RECEIVER_NUM = NC_MULTIPLE_RECEIVERS.RECEIVER_NUM)\n" +
                     "         AND (RI_RECORD.BUSINESS_UNIT = NC_MULTIPLE_RECEIVERS.BUSINESS_UNIT)\n" +

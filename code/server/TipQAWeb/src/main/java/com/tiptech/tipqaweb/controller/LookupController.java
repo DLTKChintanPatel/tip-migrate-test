@@ -39,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
@@ -665,4 +667,19 @@ public class LookupController {
         return response;
     }
     
+    
+    @RequestMapping( value = "/getReceiverTracebility", method = RequestMethod.PUT )
+    public GetReceiverTracebilityResponseDTO getReceiverTracebility( @RequestBody GetReceiverTracebilityRequestDTO req ) {
+        GetReceiverTracebilityResponseDTO response = null;
+         try {
+            response = lookupService.getReceiverTracebility( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new GetReceiverTracebilityResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+        return response;
+    }
 }

@@ -1169,6 +1169,10 @@ NC_APPROVALS =  Approvals
 INVESTIGATION = Investigation
 INVESTIGATION_REQUIRED = Investigation Description required and found empty for letter
 ITEM_DETAILS = Item Details
+ADD_QTY_TO_NC = Enter a quantity to add to the Nonconformance
+RECEIVER_QUANTITY_TO_NONCONFORMANCE = Receiver Quantity to Nonconformance
+RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY = Receiver Qty must be greater than Zero(0) and less than or equal to receiver Lot Qty.
+TRACE_CODE = Trace Code
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -2223,6 +2227,7 @@ COPY_TO = Copy To
 NEW_OPERATION = New Operation
 NEW_DESCRIPTION = New Description
 OPERATION_CODE_HISTORY = Operation Code History
+
 
 #InfoDrilldown
 LOGIN_NAME = Name

@@ -72,12 +72,16 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -139,6 +143,7 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -258,6 +263,9 @@ public class NonconformanceService {
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private LookupService lookupService;
 
     @Autowired
     private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
@@ -1871,10 +1879,15 @@ public class NonconformanceService {
                 serialRecord.setNcsn(ncsn);
                 serialRecord.setModLinkFrom(element.getModLinkFrom());
                 serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
+                serialRecord.setDateCode(element.getDateCode());
+                serialRecord.setHeatCode(element.getHeatCode());
+                serialRecord.setLotCode(element.getLotCode());
+                serialRecord.setTraceCode(element.getTraceCode());
                 serialRecord.setSn(element.getSerialNumber());
                 serialRecord.setQuantity(element.getQuantity());
 
                 nonconformanceDAO.saveNcSerialMaster(serialRecord);
+                element.setTransactSn(serialRecord.getNcTransactSn());
             }
 
         }
@@ -4006,21 +4019,26 @@ public class NonconformanceService {
     }
     
      public GetNcMultipleReceiverResponseDTO saveNcMultipleReceivers(SaveMultipleReceiverForNcRequestDTO req) throws Exception{
+        BigDecimal qtyToAdd = new BigDecimal(BigInteger.ZERO);
+        BigDecimal qtyToDeduct = new BigDecimal(BigInteger.ZERO);
         GetNcMultipleReceiverResponseDTO response = new GetNcMultipleReceiverResponseDTO();
         List<NcMutipleReceiversResponseDTO> ncMutipleReceiversListResponse = new ArrayList<>();
         List<NcMultipleReceivers> ncMutipleReceiverList = req.getNcMultipleReceiverList();
         List<NcMultipleReceivers> ncMutipleReceiverListFromDb = nonconformanceDAO.getNcMultipleReceivers(req.getNcsn(), req.getBusinessUnit());
-        boolean isDataSaved = false;
         if(!isNull(ncMutipleReceiverListFromDb)){
-            ncMutipleReceiverListFromDb.forEach((ncMultipleReceiversFromDb) -> {
+           for(NcMultipleReceivers ncMultipleReceiversFromDb :  ncMutipleReceiverListFromDb){
                 boolean found = false;
                 for(int i = 0; i < ncMutipleReceiverList.size() && !found; i++) {
                     found = ncMutipleReceiverList.get(i).getReceiverNum().equals(ncMultipleReceiversFromDb.getReceiverNum());
                 }
                 if (!found) {
+                    if(!isNull(ncMultipleReceiversFromDb.getAddedReceiverQty())){
+                        qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
+                    }
                     nonconformanceDAO.deleteNcMutipleReceiversRecord(ncMultipleReceiversFromDb);
+//                    nonconformanceDAO.deleteNcSerialMaster();
                 }
-            });
+            }
         }
 
         for(NcMultipleReceivers ncMultipleReceivers: ncMutipleReceiverList){
@@ -4059,27 +4077,41 @@ public class NonconformanceService {
 
             if (isNew) {
                 nonconformanceDAO.writeNcMutipleReceiverRecord(ncMultipleReceiversUpdate, true);
+                if(!isNull(ncMultipleReceiversUpdate.getAddedReceiverQty())){
+                    qtyToAdd = qtyToAdd.add(ncMultipleReceiversUpdate.getAddedReceiverQty());
+                }
             } else {
 //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
                 String[] excludedProperties = {"ncMutipleReceiversPk"};
                 BeanUtils.copyProperties(updatesNcMultipleReceivers, ncMultipleReceiversUpdate, excludedProperties);
                  nonconformanceDAO.writeNcMutipleReceiverRecord(ncMultipleReceiversUpdate, false);
             }
-            isDataSaved = true;
 //            ncMutipleReceiversListResponse.add(ncMultipleReceiversUpdate);
         }
-        if(isDataSaved){
-            Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
-            ncRecord.setWhoModified(userInfo.getLoginId());
-            ncRecord.setDateModified(dateUtils.getCurrentDBDate());
-            ncRecord.setRevision(ncRecord.getRevision() + 1);
-            nonconformanceDAO.updateNonconformance(ncRecord);
-            response.setNcRecord(ncRecord);
-        }
+        Nonconform ncRecord = updateNcQuantityInfo(qtyToAdd, qtyToDeduct, req.getNcsn(), req.getBusinessUnit());
+        response.setNcRecord(ncRecord);
+        
         ncMutipleReceiversListResponse = nonconformanceDAO.getNcMultipleAssociatedReceivers(req.getNcsn(), req.getBusinessUnit());
         response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
         return response;
     }
+     
+     private Nonconform updateNcQuantityInfo(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit) throws SQLException, IllegalAccessException, InvocationTargetException{
+         Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
+         if(((qtyToAdd.compareTo(BigDecimal.ZERO) > 0) || (qtyToDeduct.compareTo(BigDecimal.ZERO) > 0))){
+            ncRecord.setWhoModified(userInfo.getLoginId());
+            ncRecord.setDateModified(dateUtils.getCurrentDBDate());
+            ncRecord.setRevision(ncRecord.getRevision() + 1);
+            ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().add(qtyToAdd));
+            ncRecord.setNcQtyNc(ncRecord.getNcQtyNc().subtract(qtyToDeduct));
+            ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().add(qtyToAdd));
+            ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().subtract(qtyToDeduct));
+            ncRecord.setNcLotQty(ncRecord.getNcLotQty().add(qtyToAdd));
+            ncRecord.setNcLotQty(ncRecord.getNcLotQty().subtract(qtyToDeduct));
+            nonconformanceDAO.updateNonconformance(ncRecord);
+         }
+         return ncRecord;
+     }
      
     public GetNcMultipleReceiverResponseDTO getNcMultipleReceivers(SaveMultipleReceiverForNcRequestDTO req) throws Exception{
         GetNcMultipleReceiverResponseDTO response = new GetNcMultipleReceiverResponseDTO();
@@ -4088,5 +4120,74 @@ public class NonconformanceService {
         response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
         return response;
     }
+    
+    public GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(SaveReceiverTracebilityForNcRequestDTO request) throws Exception{
+        List<TraceableElementDTO> elements = new ArrayList<>();
+        BigDecimal qtyToAdd = new BigDecimal(BigInteger.ZERO);
+        for(ReceiverTracebilityDTO receiverTracebility: request.getReceiverTraceabilityList()){
+            TraceableElementDTO tracebleRecord = new TraceableElementDTO();
+            tracebleRecord.setBusinessUnit(receiverTracebility.getBusinessUnit());
+            tracebleRecord.setDateCode(receiverTracebility.getDateCode());
+            tracebleRecord.setHeatCode(receiverTracebility.getHeatCode());
+            tracebleRecord.setLotCode(receiverTracebility.getLotCode());
+            tracebleRecord.setQuantity(receiverTracebility.getQty());
+            tracebleRecord.setTraceCode(receiverTracebility.getTraceCode());
+            tracebleRecord.setModLinkTransactSn(receiverTracebility.getModLinkTrasactSn());
+            tracebleRecord.setModLinkFrom(request.getModLinkFrom());
+            tracebleRecord.setSerialNumber(receiverTracebility.getSerialNumber());
+            if(!request.isIsAutoAllocate()){
+               qtyToAdd = qtyToAdd.add(tracebleRecord.getQuantity());
+            }
+            elements.add(tracebleRecord);
+        }
+        
+        saveTraceableElements(elements, request.getNcsn());
+        
+        SaveMultipleReceiverForNcRequestDTO saveReceivers = new SaveMultipleReceiverForNcRequestDTO();
+        saveReceivers.setNcMultipleReceiverList(request.getNcMultipleReceiverList());
+        saveReceivers.setNcsn(request.getNcsn());
+        saveReceivers.setBusinessUnit(request.getBusinessUnit());
+        GetNcMultipleReceiverResponseDTO  response = saveNcMultipleReceivers(saveReceivers);
+        if(request.isIsAutoAllocate()){
+            for(NcMultipleReceivers ncMultipleReceiver: request.getNcMultipleReceiverList()){
+                qtyToAdd = qtyToAdd.add(ncMultipleReceiver.getLotQty());
+            }
+        }
+        response.setNcRecord(updateNcQuantityInfo(qtyToAdd, BigDecimal.ZERO, saveReceivers.getNcsn(), saveReceivers.getBusinessUnit()));
+        return response;
+        
+//        List<Ncline> ncLines = nonconformanceDAO.getNclines(request.getNcsn(), request.getBusinessUnit());
+//        if(!isNull(ncLines) && !ncLines.isEmpty()){
+//            for(Ncline ncLine: ncLines){
+//                BigDecimal lineQtyToAdd = new BigDecimal(BigInteger.ZERO);
+//                for(TraceableElementDTO element: elements){
+//                    NcSerialCreate ncSerialCreate = new NcSerialCreate();
+//                    ncSerialCreate.setBusinessUnit(ncLine.getBusinessUnit());
+//                    ncSerialCreate.setNcLetter(ncLine.getNcLetter());
+//                    ncSerialCreate.setNcTransactSn(element.getTransactSn());
+//                    ncSerialCreate.setNcsn(request.getNcsn());
+//                    ncSerialCreate.setQuantity(element.getQuantity());
+//                    lineQtyToAdd.add(ncSerialCreate.getQuantity());
+//                }
+//                ncLine.setLineQty(ncLine.getLineQty().add(lineQtyToAdd));
+//            }
+//        }
+    }
+    
+    public BaseDTO autoAllocateReceiverTracebility(GetReceiverTracebilityRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        GetReceiverTracebilityResponseDTO tracebilityData = lookupService.getReceiverTracebility(request);
+        SaveReceiverTracebilityForNcRequestDTO saveTracebilityRequest = new SaveReceiverTracebilityForNcRequestDTO();
+        saveTracebilityRequest.setIsAutoAllocate(true);
+        saveTracebilityRequest.setNcMultipleReceiverList(request.getNcMultipleReceiverList());
+        saveTracebilityRequest.setReceiverTraceabilityList(tracebilityData.getReceiverTraceabilityList());
+        saveTracebilityRequest.setNcsn(request.getNcsn());
+        saveTracebilityRequest.setModLinkFrom(request.getModLinkFrom());
+        saveTracebilityRequest.setBusinessUnit(request.getBusinessUnit());
+        saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(saveTracebilityRequest);
+        return response;
+    }
+    
+    
 
 }

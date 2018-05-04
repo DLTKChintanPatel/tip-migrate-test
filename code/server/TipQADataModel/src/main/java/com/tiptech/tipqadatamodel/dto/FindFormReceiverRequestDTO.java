@@ -28,6 +28,7 @@ public class FindFormReceiverRequestDTO extends BaseRequestDTO{
     private String programCode;
     private String partCriticalityCode;
     private String customer;
+    private String siteCode;
 
     public String getReceiverNumber() {
         return receiverNumber;
@@ -155,6 +156,14 @@ public class FindFormReceiverRequestDTO extends BaseRequestDTO{
 
     public void setCustomer(String customer) {
         this.customer = customer;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
     
     

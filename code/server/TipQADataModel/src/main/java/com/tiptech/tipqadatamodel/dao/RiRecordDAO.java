@@ -212,6 +212,13 @@ public class RiRecordDAO extends BaseDAO{
                 cr.add(Restrictions.eq("supplier", req.getSupplier()));
             }
         }
+        if(!StringHelper.isNullorEmpty(req.getSiteCode())){
+            if(req.getSiteCode().contains("%") || req.getSiteCode().contains("_")){
+                cr.add(Restrictions.like("siteCode", req.getSiteCode()));
+            }else{
+                cr.add(Restrictions.eq("siteCode", req.getSiteCode()));
+            }
+        }
         if(!StringHelper.isNullorEmpty(req.getInspectedBy())){
             if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
                 cr.add(Restrictions.like("inspBy", req.getInspectedBy()));
