@@ -90,7 +90,7 @@ public class AuditTrailService {
         criteria.put(moduleSnMap.get(moduleName), moduleSn);
         List<Class> auditTrailTables = auditTralTableByModule.get(moduleName);
    
-        if(moduleSn == 0 || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
+        if(moduleSn == 0 || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
             response.setMessage("REQUEST_PARAMS_INVALID");
             return response;
         }
