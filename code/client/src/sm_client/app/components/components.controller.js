@@ -817,36 +817,16 @@ class ComponentController {
             $log.error('Select record to view audit trail.');
             return;
         }
-        // this.allAuditTrails = this.getAllAuditTrails(moduleName, moduleSn);
-        // this.initAuditTrailGridHeader();
-        // this.initAuditTrailGridContainers();
-        // this.initAuditTrailGridConfigs();
-        // this.initAuditTrailGridData();
-
-        /**Uncomment following code when server is ready**/
         this.allAuditTrails = [];
         this.getAllAuditTrails(moduleName, moduleSn).then(data => {
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
             this.initAuditTrailGridConfigs();
             this.initAuditTrailGridData();
-            // this.refreshGrids();
         });
     }
 
     getAllAuditTrails(moduleName, moduleSn){
-
-        // let allData = [];
-        // allData.push(this.getAuditTrailDummyData());
-        // allData.push(this.getAuditTrailDummyData());
-        // allData.push(this.getAuditTrailDummyData());
-        // allData.push(this.getAuditTrailDummyData());
-        // allData.push(this.getAuditTrailDummyData());
-        // allData.push(this.getAuditTrailDummyData());
-        // return allData;
-
-
-         /**Uncomment following code when server is ready**/
          let params = {
              businessUnit: this.userData.businessUnit,
              moduleName: moduleName,
@@ -854,6 +834,16 @@ class ComponentController {
          }
         return this.dataService.getAuditTrail(params).then(data => {
             let response = data.data;
+            let message = response.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.auditTrailWarningMessage = message;
+                } else {
+                    this.auditTrailWarningMessage = this.vari[0][message];
+                }
+            }else{
+                this.auditTrailWarningMessage = "";
+            }
             angular.element('#auditTrailGrid').modal('show');
             this.allAuditTrails = response.auditTrailRecords;
         });
@@ -912,67 +902,6 @@ class ComponentController {
     getAuditTrailGridData(index) {
         let dataFromDb = this.allAuditTrails[index];
         return dataFromDb.rowData;
-    }
-
-    getAuditTrailDummyData(){
-        let data = {
-            tableName : 'auditRecord',
-            columnNames : [
-                {
-                    dataField: 'supplier'
-                },
-                {
-                    dataField: 'siteCode'
-                },
-                {
-                    dataField: 'auditType'
-                }, 
-                {
-                    dataField: 'amsn'
-                },
-                {
-                    dataField: 'revision'
-                }
-            ] ,
-            columnValues: [
-                {
-                    supplier: '9',
-                    siteCode: 'SITE1',
-                    amsn: '1',
-                    auditType: 'ISO',
-                    revision: "1"
-                },
-                {
-                    supplier: '9',
-                    siteCode: 'SITE1',
-                    amsn: '1',
-                    auditType: 'ISO',
-                    revision: "2"
-                },
-                {
-                    supplier: '9',
-                    siteCode: 'SITE1',
-                    amsn: '1',
-                    auditType: 'ISO',
-                    revision: "3"
-                },
-                {
-                    supplier: '9',
-                    siteCode: 'SITE1',
-                    amsn: '1',
-                    auditType: 'ISO',
-                    revision: "4"
-                },
-                {
-                    supplier: '9',
-                    siteCode: 'SITE1',
-                    amsn: '1',
-                    auditType: 'ISO',
-                    revision: "5"
-                }
-            ]
-        }
-        return data;
     }
 
 }
