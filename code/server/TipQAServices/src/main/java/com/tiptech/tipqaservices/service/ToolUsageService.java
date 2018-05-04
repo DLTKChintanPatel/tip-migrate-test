@@ -198,7 +198,7 @@ public class ToolUsageService {
             gtMaster.setCalUses(calUses + 1L);
             long totalNumUses = gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() : 0L;
             gtMaster.setTotalNumUses(totalNumUses + 1L);
-            if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
+            if("Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && gtMaster.getCalUses() != null && gtMaster.getFrequency() != null){
                 if(gtMaster.getCalUses() >= gtMaster.getFrequency()){
                     gtMaster.setCalDueDate(currentDBDate);
                 }
