@@ -57,6 +57,15 @@ class sourceNcCriteriaSelectService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
+    getNcTypeList() {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            businessUnit: userData.businessUnit,
+            modLinkFrom: 'RI'
+        }
+        return this.dataService.getNcTypeList(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new sourceNcCriteriaSelectService(dataService);
     }

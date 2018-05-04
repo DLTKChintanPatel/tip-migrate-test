@@ -285,7 +285,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
                 if (found) {
                     e.cellElement.attr('title', tooltip);
-            }
+                }
             }
         });
     }
@@ -310,7 +310,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     editorPrepared(e) {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
-                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
+                let key = e.row.data;
+                //getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
                 for(var i=0; i<this.dataObject.defectCodeList.length; i++){
                     if(this.dataObject.defectCodeList[i].defectCode == evt.value){
                         key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
