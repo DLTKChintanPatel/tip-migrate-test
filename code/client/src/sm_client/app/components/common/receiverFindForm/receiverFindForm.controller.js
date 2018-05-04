@@ -3,6 +3,7 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var modalScope = {}
 
 class ReceiverFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -12,6 +13,7 @@ class ReceiverFindFormController{
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        modalScope = this
     }
     
     initialize(){
@@ -50,6 +52,7 @@ class ReceiverFindFormController{
             programCode: this.findForm.programCode,
             partCriticalityCode: this.findForm.partCriticalityCode,
             customer: this.findForm.customer,
+            siteCode: this.findForm.siteCode? this.findForm.siteCode: "",
             businessUnit: this.userData.businessUnit
         }
 
@@ -104,7 +107,7 @@ class ReceiverFindFormController{
             {
                 alignment: 'center',
                 dataField: 'lineNumber',
-                caption: lang.PO_LINE_NUMBER,
+                caption: lang.LINE_NUMBER,
             },
             {
                 alignment: 'center',
@@ -210,6 +213,17 @@ class ReceiverFindFormController{
 export function openReceiverFindForm(pageScope){
     angular.element('#receiverQueryTab').trigger('click');
     parentScope = pageScope;
+    if(parentScope.addNewReceiversFlag == true){
+        modalScope.findForm.partNumber = parentScope.ncRecord.ncPn
+        modalScope.findForm.supplier = parentScope.ncRecord.ncSupplier
+        modalScope.findForm.siteCode = parentScope.ncRecord.siteCode
+        modalScope.isPartNumReadOnly = true
+        modalScope.isSupplierReadOnly = true
+    }
+    else{
+        modalScope.isPartNumReadOnly = false
+        modalScope.isSupplierReadOnly = false
+    }
 }
 
 export default ReceiverFindFormController;

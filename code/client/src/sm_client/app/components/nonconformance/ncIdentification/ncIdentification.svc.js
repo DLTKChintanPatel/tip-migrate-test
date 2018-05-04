@@ -239,13 +239,13 @@ class ncIdentificationService {
             },
             {
                 alignment: 'center',
-                dataField: 'lineNum',
-                caption: lang.PO_LINE_NUMBER,
+                dataField: 'lineNumber',
+                caption: lang.LINE_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: lang.PO_LINE_NUMBER,
+                caption: lang.PART_NUMBER,
             },
             {
                 alignment: 'center',
@@ -296,6 +296,85 @@ class ncIdentificationService {
         return columns;
     }
 
+    getTraceGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+                width: 80
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE,
+                width: 110
+            }
+
+        ];
+        return columns;
+    }
+
+    getAssignGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+                width: 80
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE,
+                width: 110
+            }
+        ];
+        return columns;
+    }
+
     findAssignee(params){
         return this.dataService.findAssigneeList(params).then(result => result.data);
     }
@@ -310,6 +389,22 @@ class ncIdentificationService {
 
     getNcMutipleReceivers(params){
         return this.dataService.getNcMutipleReceivers(params).then(result => result.data);
+    }
+
+    saveNcMutipleReceivers(params){
+        return this.dataService.saveNcMutipleReceivers(params).then(result => result.data);
+    }
+
+    getReceiverTracebility(params){
+        return this.dataService.getReceiverTracebility(params).then(result => result.data);
+    }
+
+    autoAllocateReceiverTracebility(params){
+        return this.dataService.autoAllocateReceiverTracebility(params).then(result => result.data);
+    }
+
+    saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params){
+        return this.dataService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(result => result.data);
     }
 
     static factory(dataService) {

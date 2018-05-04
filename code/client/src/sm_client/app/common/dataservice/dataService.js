@@ -1717,8 +1717,12 @@ class DataService {
         return this.doPut('nc/reassigNonconformance', params);
     }
 
-    getNcMutipleReceivers(){
+    getNcMutipleReceivers(params){
         return this.doPut('nc/getNcMutipleReceivers', params);
+    }
+
+    saveNcMutipleReceivers(params){
+        return this.doPut('nc/saveNcMutipleReceivers', params);
     }
 
     findAssigneeList(params){
@@ -1748,6 +1752,18 @@ class DataService {
 
     getNCApprovals(params){
         return this.doPut('nc/ApprovalsList', params);
+    }
+
+    getReceiverTracebility(params){
+        return this.doPut('/getReceiverTracebility', params);
+    }
+
+    autoAllocateReceiverTracebility(params){
+        return this.doPut('nc/autoAllocateReceiverTracebility', params);
+    }
+
+    saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params){
+        return this.doPut('nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate', params);
     }
 
     // DEMO FOR CREE

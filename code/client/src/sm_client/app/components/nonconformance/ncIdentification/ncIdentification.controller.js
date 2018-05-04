@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, gridDeleteRow } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
@@ -37,6 +37,8 @@ class NcIdentificationController extends NonconformanceController {
         this.ncPwAdmin = this.domain.getPwadmin();
 
         this.ncIdentificationService = ncIdentificationService;
+        this.traceGridContainer = "traceGridContainer";
+        this.assignGridContainer = "assignGridContainer"
         this.traceByLotGridContainer = 'traceByLotGridContainer';
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.supplierListGridContainer = 'supplierListGridContainer';
@@ -44,10 +46,13 @@ class NcIdentificationController extends NonconformanceController {
         this.assocaitedReceiversGridContainer = 'assocaitedReceiversGridContainer';
         this.assocaitedReceiversGridData = []
         this.supplierListGridData = [];
+        this.traceGridData = []
+        this.assignGridData = []
         this.assocaitedReceiversGridCanEdit = false
         this.parentScope = $scope.$parent.$parent.vm;
         this.ncPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
+        this.addNewReceiversFlag = false
         // this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
         this.isTraceBySerialDisabled = false;
@@ -950,7 +955,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
-
+        this.lookUpUIElementById["ncRecNum"].isAddButtonEnable = this.ncType.allowMultipleReceivers == "T"? true: false;
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
         //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
@@ -1055,7 +1060,7 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncRecNum",
-                elementType: "searchableinput",
+                elementType: "searchableinputwithaddbutton",
                 displayLabelID: "RECEIVER_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
@@ -1064,6 +1069,8 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "ncRecNum",
                 ngChangeEventName: "dataModified",
                 ngClickEventName: "openNcReceiverFindForm",
+                ngClickEvent2Name: "openAssociatedReceiverModal",
+                isAddButtonEnable: false
             },
             {
                 id: "ncPo",
@@ -2455,8 +2462,13 @@ class NcIdentificationController extends NonconformanceController {
 
     receiverFindFormGridClickOK(selectedRow){
         angular.element('#receiverQuery').modal('hide');
-        this.ncRecord.ncRecNum = selectedRow.receiverNum;
-        this.dataModified();
+        if(!this.addNewReceiversFlag){
+            this.ncRecord.ncRecNum = selectedRow.receiverNum;
+            this.dataModified();
+        }
+        else{
+            this.addNewAssociatedReceivers(selectedRow)
+        }
     }
     //loginId find form
     //3 separate buttons open the same find form.
@@ -2664,28 +2676,34 @@ class NcIdentificationController extends NonconformanceController {
     drilldownPlanner(){
         this.viewInfoDrilldown(this.ncRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
-    openMultipleReceiverModal(){
-        angular.element("#associatedReceiverModal").modal("show")
-        this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
-        let params = {
-            ncsn: this.ncRecord.ncns,
-            businessUnit: this.ncRecord.businessUnit
+
+    openAssociatedReceiverModal(){
+        if(this.lookUpUIElementById["ncRecNum"].isAddButtonEnable){
+            if(this.ncRecord && this.ncRecord.ncsn > 0  && this.ncRecord.businessUnit && this.ncRecord.ncRecNum){
+                angular.element("#associatedReceiverModal").modal("show")
+                this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
+                let params = {
+                    ncsn: this.ncRecord.ncsn,
+                    businessUnit: this.ncRecord.businessUnit
+                }
+                this.ncIdentificationService.getNcMutipleReceivers(params).then(data =>{
+                    if(data.message){
+                        angular.element("#associatedReceiverModal").modal("hide")
+                        this.warningMessage = data.message
+                        angular.element("#warningMess").modal("show")
+                    }
+                    else{
+                        if(data.ncMutipleReceiversList){
+                            this.assocaitedReceiversGridData = data.ncMutipleReceiversList
+
+                        }
+                        else{
+                            this.assocaitedReceiversGridData = []
+                        }
+                    }
+                })
+            }
         }
-        this.ncIdentificationService.getNcMutipleReceivers(params).then(data =>{
-            if(data.message){
-                angular.element("#associatedReceiverModal").modal("hide")
-                this.warningMessage = data.message
-                angular.element("#warningMess").modal("show")
-            }
-            else{
-                if(data.ncMutipleReceiversList){
-                    this.assocaitedReceiversGridData = data.ncMutipleReceiversList
-                }
-                else{
-                    this.assocaitedReceiversGridData = []
-                }
-            }
-        })
     }
 
     getAssociatedReceiversGridConfig(){
@@ -2694,6 +2712,7 @@ class NcIdentificationController extends NonconformanceController {
             gridConfig['bindingOptions'] =  {
                 dataSource: 'vm.results',
             }
+            gridConfig['height'] = 400;
             gridConfig['scrolling'] =  {
                 mode: 'virtual',
             }
@@ -2720,6 +2739,330 @@ class NcIdentificationController extends NonconformanceController {
 
             return gridConfig;
     }
+
+
+    addNewReceivers(){
+        this.addNewReceiversFlag = true
+        angular.element("#associatedReceiverModal").modal("hide")
+        angular.element('#receiverQuery').modal('show');
+        openReceiverFindForm(this);
+    }
+
+    addNewAssociatedReceivers(selectedRowReceiver){
+        if(selectedRowReceiver){
+                this.addNewReceiversFlag = false
+                angular.element('#receiverQuery').modal('hide');
+                angular.element("#associatedReceiverModal").modal("show")
+                let associatedGridRow = {}
+                associatedGridRow.ncMultipleReceiversPk = 0
+                associatedGridRow.ncsn = this.ncRecord.ncsn
+                associatedGridRow.addedReceiverQty = null
+                associatedGridRow.receiverNum = selectedRowReceiver.receiverNum
+                associatedGridRow.partNumber = selectedRowReceiver.partNumber
+                associatedGridRow.poNumber = selectedRowReceiver.poNumber
+                associatedGridRow.lineNumber = selectedRowReceiver.lineNumber
+                associatedGridRow.businessUnit = selectedRowReceiver.businessUnit
+                associatedGridRow.releaseNum = selectedRowReceiver.releaseNum
+                associatedGridRow.wdsProject = selectedRowReceiver.wdsProject
+                associatedGridRow.supplier = selectedRowReceiver.supplier
+                associatedGridRow.inspBy = selectedRowReceiver.inspBy
+                associatedGridRow.dateRec = selectedRowReceiver.dateRec
+                associatedGridRow.dateInsp = selectedRowReceiver.dateInsp
+                associatedGridRow.dueDate = selectedRowReceiver.dueDate
+                associatedGridRow.dateCompleted = selectedRowReceiver.dateCompleted
+                associatedGridRow.lotQty = selectedRowReceiver.lotQty
+                associatedGridRow.isSerialized = selectedRowReceiver.isSerialized == "T"? true: false;
+                associatedGridRow.isLotControlled = selectedRowReceiver.isLotControlled == "T"? true: false;
+                associatedGridRow.isLotAndSerialized = selectedRowReceiver.isLotSerial == "T"? true: false;
+
+                this.newlyAddedReceiverRow = associatedGridRow
+                this.assocaitedReceiversGridData.push(associatedGridRow)
+
+                if(this.ncRecord.ncSerials == "F" && this.ncRecord.ncLotControlled == "F"){
+                    if(this.ncType.adjustNcQtyToRiQty == "F"){
+                        this.addRecQtyToNcMessage = this.vari[0].ADD_QTY_TO_NC
+                        this.recQty = 0
+                        angular.element("#addRecQtyModal").modal("show")
+                    }
+                    else{
+                        associatedGridRow.addedReceiverQty = associatedGridRow.lotQty
+                    }
+                }
+                else{
+                    if(this.ncType.autoAllocateRiSnTrace == "F"){
+                        this.openAllocateDeallocateReceiverModal()
+                    }
+                    else{
+                        this.autoAllocateTracebility();
+                    }
+                }
+        }
+    }
+
+    deleteReceiver(){
+        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            angular.forEach(rowKeys, (row, key) => {
+                $log.info('clickDelete row', row);
+                let rIndex = gridGetRowIndexByKey(self.assocaitedReceiversGridContainer, row);
+                gridDeleteRow(self.assocaitedReceiversGridContainer, rIndex);
+            });
+            
+        }
+    }
+
+    saveReceiversData(){
+        let ncMultipleReceiverList = []
+        for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
+            let ncMutipleReceivers = {
+                ncMultipleReceiversPk : this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
+                ncsn: this.assocaitedReceiversGridData[i].ncsn,
+                receiverNum: this.assocaitedReceiversGridData[i].receiverNum,
+                poNumber: this.assocaitedReceiversGridData[i].poNumber,
+                lineNumber: this.assocaitedReceiversGridData[i].lineNumber,
+                businessUnit: this.assocaitedReceiversGridData[i].businessUnit,
+                addedReceiverQty: this.assocaitedReceiversGridData[i].addedReceiverQty,
+                releaseNum: this.assocaitedReceiversGridData[i].releaseNum,
+                lotQty: this.assocaitedReceiversGridData[i].lotQty
+            }
+            ncMultipleReceiverList.push(ncMutipleReceivers)
+        }
+        let params ={
+            ncMultipleReceiverList: ncMultipleReceiverList,
+            ncsn: this.ncRecord.ncsn,
+            businessUnit: this.ncRecord.businessUnit
+        }
+        this.ncIdentificationService.saveNcMutipleReceivers(params).then(data =>{
+            this.refreshAssociatedReceiverGridData(data)
+        })
+    }
+
+
+    addReceiverQtyToNcClickOk(){
+        this.recQtyWarningShow = false
+        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
+        dataGrid.selectRows(this.newlyAddedReceiverRow, false);
+        let selectedRowData = dataGrid.getSelectedRowsData()[0];
+        if(this.recQty > 0 && selectedRowData.lotQty >= this.recQty){
+            selectedRowData.addedReceiverQty = this.recQty
+            angular.element("#addRecQtyModal").modal("hide")
+            // this.ncRecord.ncQtyNc = (this.ncRecord.ncQtyNc !=0 && this.ncRecord.ncQtyNc)? this.ncRecord.ncQtyNc + this.recQty: this.recQty;
+            // this.ncRecord.ncLotQty = (this.ncRecord.ncLotQty !=0 && this.ncRecord.ncLotQty)? this.ncRecord.ncLotQty + this.recQty: this.recQty;
+            // this.ncRecord.ncQtyInsp = (this.ncRecord.ncQtyInsp !=0 && this.ncRecord.ncQtyInsp)? this.ncRecord.ncQtyInsp + this.recQty: this.recQty;
+        }
+        else{
+            this.recQtyWarningShow = true
+        }
+        
+    }
+
+    openAllocateDeallocateReceiverModal(){
+        if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
+            let params = {
+                businessUnit: this.newlyAddedReceiverRow.businessUnit,
+                receiverNum: this.newlyAddedReceiverRow.receiverNum,
+                isLotControlled: this.newlyAddedReceiverRow.isLotControlled,
+                isSerialized: this.newlyAddedReceiverRow.isSerialized,
+                isLotAndSerialized: this.newlyAddedReceiverRow.isLotAndSerialized
+            }
+            this.ncIdentificationService.getReceiverTracebility(params).then(data =>{
+                if(data.message){
+    
+                }
+                else{
+                    if(data.receiverTraceabilityList){
+                        angular.element("#allocateDeallocateReceiverModal").modal("show")
+                        this.traceGridConfig = this.getTraceGridConfig()
+                        this.assignGridConfig = this.getAssignGridConfig()
+                        this.assignGridData = data.receiverTraceabilityList
+                        this.traceGridData = []
+                    }
+                    else{
+                        this.assignGridData = []
+                        this.traceGridData = []
+                    }
+                }
+            })
+        }
+
+    }
+
+    moveTraceToAssign(){
+        this.insertNcSerialMaster(this.moveData)
+    }
+
+    moveAssignToTrace(){
+        this.deleteNcSerialMaster(this.moveData)
+    }
+
+    insertNcSerialMaster(moveData){
+        if (moveData) {
+            for (let i = 0; i < moveData.length; i++) {
+                this.assignGridData.push(moveData[i]);
+                this.traceGridData.splice(moveData[i],1);
+            }
+        }
+        
+        // let params ={
+        //     ncSerailCreateList : ncSerailCreateList
+        // }
+        // this.ncDiscrepancyService.saveNcSerialCreatePerLetterPerTracebility(params)
+        //     .then(data => {
+        //         if(data.message){
+
+        //         }else{
+        //             this.getAllocatedBasedOnLetter(true);
+        //             this.moveData = [];
+        //         }
+        //     });
+    }
+
+    deleteNcSerialMaster(moveData){
+        for(let i =0;i<moveData.length ; i++){
+            this.traceGridData.push(moveData[i]);
+            this.assignGridData.splice(moveData[i],1);
+        }
+        // let params ={
+        //     ncSerailCreateList : ncSerailCreateList
+        // }
+        // this.ncDiscrepancyService.deleteNcSerialCreate(params)
+        //     .then(data => {
+        //         if(data.message){
+
+        //         }else{
+        //             this.getAllocatedBasedOnLetter(true);
+        //             this.moveData = [];
+        //         }
+        //     });
+    }
+
+    /* Trace grid */
+    getTraceGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncIdentificationService.getTraceGridColumns(this.vari[0]);
+        gridConfig['height'] = 200;
+        gridConfig['scrolling'] = {
+            mode: 'infinte'
+        }
+        gridConfig['selection'] = {
+            mode: 'multiple'
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClickForTrace', e);
+            this.setDataToGlobalVar(e);
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e);
+            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            //     this.getStandardTextMemo(e.selectedRowsData[0]);
+            // }
+        }
+
+        gridConfig['showBorders'] = true;
+
+        return gridConfig;
+    }
+
+    /* Assign grid */
+    getAssignGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncIdentificationService.getAssignGridColumns(this.vari[0]);
+        gridConfig['height'] = 200;
+        gridConfig['scrolling'] = {
+            mode: 'infinte'
+        }
+        gridConfig['selection'] = {
+            mode: 'multiple'
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClickForAssign', e);
+            this.setDataToGlobalVar(e);
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e);
+            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            //     this.getStandardTextMemo(e.selectedRowsData[0]);
+            // }
+        }
+
+        gridConfig['showBorders'] = true;
+
+        return gridConfig;
+    }
+
+    setDataToGlobalVar(e){
+        this.moveData = e.component.getSelectedRowsData();
+    }
+
+    saveNcMultipleReceiversTracebility(){
+        let ncMultipleReceiverList = []
+        for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
+            let ncMutipleReceivers = {
+                ncMultipleReceiversPk : this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
+                ncsn: this.assocaitedReceiversGridData[i].ncsn,
+                receiverNum: this.assocaitedReceiversGridData[i].receiverNum,
+                poNumber: this.assocaitedReceiversGridData[i].poNumber,
+                lineNumber: this.assocaitedReceiversGridData[i].lineNumber,
+                businessUnit: this.assocaitedReceiversGridData[i].businessUnit,
+                addedReceiverQty: this.assocaitedReceiversGridData[i].addedReceiverQty,
+                releaseNum: this.assocaitedReceiversGridData[i].releaseNum,
+                lotQty: this.assocaitedReceiversGridData[i].lotQty
+            }
+            ncMultipleReceiverList.push(ncMutipleReceivers)
+        }
+        let params ={
+            isAutoAllocate: false,
+            ncsn: this.ncRecord.ncsn,
+            modLinkFrom: this.ncRecord.modLinkFrom,
+            businessUnit: this.ncRecord.businessUnit,
+            ncMultipleReceiverList: ncMultipleReceiverList,
+            receiverTraceabilityList: this.assignGridData
+        }
+        this.ncIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(data =>{
+            this.refreshAssociatedReceiverGridData(data)
+        })
+    }
+
+    autoAllocateTracebility(){
+        if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
+            let params = {
+                businessUnit: this.newlyAddedReceiverRow.businessUnit,
+                receiverNum: this.newlyAddedReceiverRow.receiverNum,
+                isLotControlled: this.newlyAddedReceiverRow.isLotControlled,
+                isSerialized: this.newlyAddedReceiverRow.isSerialized,
+                isLotAndSerialized: this.newlyAddedReceiverRow.isLotAndSerialized,
+                ncsn: this.ncRecord.ncsn,
+                modLinkFrom: this.ncRecord.modLinkFrom
+            }
+            this.ncIdentificationService.autoAllocateReceiverTracebility(params).then(data =>{
+                this.refreshAssociatedReceiverGridData(data)
+            });
+        }
+    }
+
+    refreshAssociatedReceiverGridData(data){
+        if(data.message){
+            // angular.element("#associatedReceiverModal").modal("hide")
+            this.warningMessage = data.message
+            angular.element("#warningMess").modal("show")
+        }
+        else{
+            if(data.ncMutipleReceiversList){
+                this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
+            }
+            else{
+                this.assocaitedReceiversGridData = [];
+            }
+            // this.originalDefectRelationData = angular.copy(this.operationCodeDefectRelationListData)
+        }
+    }
+
 
 }
 export default NcIdentificationController;

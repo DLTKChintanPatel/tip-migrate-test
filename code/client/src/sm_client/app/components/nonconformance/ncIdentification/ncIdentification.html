@@ -55,7 +55,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -489,6 +489,14 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <button class="btn" title="New" ng-disabled="false"  ng-click="vm.addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="false"  ng-click="vm.deleteReceiver()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-disabled="false"  ng-click="vm.saveReceiversData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="false"  ng-click="vm.cancelReceiverChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                
+                    </div>
+                </div>
                 <div class="row">
                    <div class="col-md-12 col-sm-12">
                         <tipgrid gridcontainer="vm.assocaitedReceiversGridContainer" gridconfig="vm.assocaitedReceiversGridConfig" results="vm.assocaitedReceiversGridData" gridcanedit="vm.assocaitedReceiversGridCanEdit"></tipgrid>
@@ -497,7 +505,90 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceBySerialOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Associated Receiver Numbers model -->
+<div class="modal" id="addRecQtyModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
+        <div class="modal-dialog" role="document" >
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
+                </div>
+                <div class="modal-body">
+                    <span ng-hide="!vm.recQtyWarningShow" style="color: red">{{ vm.vari[0].RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY }}</span>
+                    <label>{{ vm.addRecQtyToNcMessage }} </label> <input type="number" class="form-control" ng-model="vm.recQty">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.addReceiverQtyToNcClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- General warning model -->
+<!-- <div class="modal" id="warningMessageForAssociatedRecNumAndWO" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1200" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageForAssociatedRecNumAndWO}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!--Alllocate/Deallocate Modal for Receiver  -->
+<div class="modal" id="allocateDeallocateReceiverModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
+    <div class="modal-dialog model-md" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vm.vari[0].UNASSIGNED}}</span>
+                                <tipgrid gridcontainer="vm.traceGridContainer" gridconfig="vm.traceGridConfig" results="vm.traceGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2" style="padding:40px;text-align: center">
+                        <div class="row" style="margin-bottom:40%">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveTraceToAssign()">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button class="btn btn-default" ng-click="vm.moveAssignToTrace()">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vm.vari[0].ASSIGNED}}</span>
+                                <tipgrid gridcontainer="vm.assignGridContainer" gridconfig="vm.assignGridConfig" results="vm.assignGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveNcMultipleReceiversTracebility()">{{vm.vari[0].SAVE}}</button>
             </div>
         </div>
     </div>

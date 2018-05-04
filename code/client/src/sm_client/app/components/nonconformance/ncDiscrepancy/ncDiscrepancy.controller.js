@@ -1867,7 +1867,6 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.moveData = [];
                 }
             });
-
     }
 
     deleteNcSerialCreate(moveData){

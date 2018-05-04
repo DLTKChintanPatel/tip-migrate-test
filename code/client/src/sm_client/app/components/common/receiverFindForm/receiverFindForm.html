@@ -19,7 +19,7 @@
                     </li>
                 </ul>
                 <div id="findReceiverQuery" class="tabcontent white-bk" style="display: block;">
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
@@ -27,7 +27,7 @@
                         </div>
                     </div>
                     </br>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.RECEIVER_NUMBER}}</label>
                         </div>
@@ -35,15 +35,15 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber" />
                         </div>
                     </div> 
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" />
+                            <input type="text" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber" />
                         </div>
                     </div> 
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PO_NUMBER}}</label>
                         </div>
@@ -51,7 +51,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.poNumber" />
                         </div>
                     </div> 
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PO_LINE_NUMBER}}</label>
                         </div>
@@ -59,15 +59,15 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.poLineNumber" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplier" />
+                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" ng-model="vm.findForm.supplier" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.INSPECTED_BY}}</label>
                         </div>
@@ -75,7 +75,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectedBy" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PROJECT}}</label>
                         </div>
@@ -83,7 +83,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.DATE_DUE}}</label>
                         </div>
@@ -91,7 +91,7 @@
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateDue" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.INSPECTION_REQUIRED}}</label>
                         </div>
@@ -99,7 +99,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectionRequired" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.DATE_COMPLETED}}</label>
                         </div>
@@ -107,7 +107,7 @@
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCompleted" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.DATE_MODIFIED}}</label>
                         </div>
@@ -115,7 +115,7 @@
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModified" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PART_GROUP}}</label>
                         </div>
@@ -123,7 +123,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partGroup" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.COMMODITY_CODE}}</label>
                         </div>
@@ -131,7 +131,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PROGRAM_CODE}}</label>
                         </div>
@@ -139,7 +139,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PART_CRITICALITY_CODE}}</label>
                         </div>
@@ -147,7 +147,7 @@
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode" />
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.CUSTOMER}}</label>
                         </div>
