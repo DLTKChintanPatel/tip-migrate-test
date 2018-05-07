@@ -2606,6 +2606,18 @@ class DataService {
         return this.doPut('/getAttachment', params);
     }
 
+    getMemoHistText(params){
+        return this.doPut('/getMemoHist', params);
+    }
+
+    ipInsertCommonCriteria(params){
+        return this.doPut('/IPInspection/insertcommoncriteria', params)
+    }
+
+    ipDeleteCriteria(params){
+        return this.doPut('/IPInspection/delete', params)
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
