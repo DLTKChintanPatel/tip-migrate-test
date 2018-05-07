@@ -597,6 +597,26 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
     
+    public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit, long ncsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialMaster record = (NcSerialMaster) cr.uniqueResult();
+        return record;
+    }
+    
+    public NcSerialMaster getNcSerialMasterByModLinkTransactSn(long modLinkTransactSn, String aBusinessUnit, long ncsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("modLinkTransactSn", modLinkTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialMaster record = (NcSerialMaster) cr.uniqueResult();
+        return record;
+    }
+    
     //mwi 6/7/2016 #31965
     public NcSerialMaster getNcSerialMaster(long ncsn, String serialNumber, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -657,6 +677,23 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }  
+    }
+    
+    public void deleteNcSerialMaster(NcSerialMaster ncSerialMaster){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(ncSerialMaster);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
     }
     
     public List<NcSerialCreate> getNcSerialCreates(long ncsn, String aBusinessUnit) {
@@ -832,6 +869,10 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }     
     }
+    
+//    public void getNcSerialMasterBasedOnNcTransactSn(String businessUnit, long ncTransactSn, long ncsn){
+//    
+//    }
     
     public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
         writeNcSerialCreate(traceableElement, true);

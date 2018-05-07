@@ -19,6 +19,7 @@ public class SaveReceiverTracebilityForNcRequestDTO {
     private String modLinkFrom;
     private String businessUnit;
     private List<NcMultipleReceivers> ncMultipleReceiverList;
+    private List<String> selectedNcLetterLines;
 
     public boolean isIsAutoAllocate() {
         return isAutoAllocate;
@@ -69,6 +70,13 @@ public class SaveReceiverTracebilityForNcRequestDTO {
     public void setNcMultipleReceiverList(List<NcMultipleReceivers> ncMultipleReceiverList) {
         this.ncMultipleReceiverList = ncMultipleReceiverList;
     }
-    
+
+    public List<String> getSelectedNcLetterLines() {
+        return selectedNcLetterLines;
+    }
+
+    public void setSelectedNcLetterLines(List<String> selectedNcLetterLines) {
+        this.selectedNcLetterLines = selectedNcLetterLines;
+    }
     
 }
