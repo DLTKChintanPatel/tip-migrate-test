@@ -267,12 +267,12 @@ class SmListController extends SupplierMasterController {
                         self.savePartCertification(true);
                         self.selectedRowIndex = currentRow; 
                     });  
-                    this.updateViews();                    
                 }
             }
             if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
             }
+            this.updateViews();
         }
 
         gridConfig['onInitNewRow'] = (e) => {

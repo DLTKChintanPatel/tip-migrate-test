@@ -377,7 +377,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         } else {
                             this.ncDomainData.nclinesCaCo = data.ncLineCList;
                             this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                            // this.updateViews();
+                            this.updateViews();
                             this.resetMemoTextFlags();
                             if(!this.processClick){
                                 this.checkFromState();

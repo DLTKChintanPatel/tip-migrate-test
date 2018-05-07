@@ -552,10 +552,10 @@ class NcTaskPlanController extends NonconformanceController {
         }
     }
 
-    saveAndNavBack() {
+    saveAndNavBack(continueWithoutResultComment) {
         let dataGrid = getGridInstance(this.ncTaskPlanGridContainer);
         dataGrid.saveEditData().then(data=> {
-            this.saveTaskPlans().then(data => {
+            this.saveTaskPlans(false, false, continueWithoutResultComment, true).then(data => {
                 if(this.validFail == false){
                     if(this.ncRecord.ncStatus == 'CLS'){
                         let params ={
@@ -569,6 +569,7 @@ class NcTaskPlanController extends NonconformanceController {
     
                     }
                     else{
+                        angular.element('#warningMess').modal('hide');
                         this.$state.go(this.fromState);
                     }
                 }
@@ -577,6 +578,7 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     cancelAndNavBack() {
+        angular.element('#warningMess').modal('hide');
         this.$state.go(this.fromState);
     }
 
@@ -611,10 +613,7 @@ class NcTaskPlanController extends NonconformanceController {
 
                 });
         } else {
-            if(!rowData.isResultTextRevised){
-                this.resultsText = '';
-            }
-
+            this.resultsText = '';
         }
 
         
@@ -626,8 +625,9 @@ class NcTaskPlanController extends NonconformanceController {
         //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
     }
 
-    saveTaskPlans(hideLoadPanel, cleanup) {
-        this.validFail = false
+    saveTaskPlans(hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack) {
+        this.validFail = false;
+        this.doNavBack = doNavBack? true: false;
         for(let i=0;i<this.ncTaskPlanGridData.length;i++){
             if(this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T' ){
                 this.ncTaskPlanGridData[i].taskComplete = 'T'
@@ -641,12 +641,19 @@ class NcTaskPlanController extends NonconformanceController {
                 this.ncTaskPlanGridData[i].inspectComplete = 'F'
                 this.ncTaskPlanGridData[i].dateInspected = null;
             }
-            if((this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultMtsn) && this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultsText)) && this.ncType.mustEnterTaskResults != "N"){
+            if(!continueWithoutResultComment && (this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultMtsn) && this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultsText)) && this.ncType.mustEnterTaskResults != "N"){
                 if((this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T') || (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')){
-                    this.warningMessage =this.vari[0].ENTER_TASK_CODE + " " +this.ncTaskPlanGridData[i].taskCode + " " +this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
-                    angular.element('#warningMess').modal('show');
-                    this.validFail = true
-                    return;
+                    if(this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment){
+                        this.warningMessage =this.vari[0].RESULT_COMMENT_BLANK;
+                        angular.element('#warnOnEmptyComment').modal('show');
+                        this.validFail = true
+                        return;
+                    }else if(this.ncType.mustEnterTaskResults == "P"){
+                        this.warningMessage =this.vari[0].ENTER_TASK_CODE + " " +this.ncTaskPlanGridData[i].taskCode + " " +this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
+                        angular.element('#warningMess').modal('show');
+                        this.validFail = true
+                        return;
+                    }
                 }
             }
             if(this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue){

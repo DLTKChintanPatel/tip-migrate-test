@@ -1491,7 +1491,12 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         } else {
             if(!this.creatingNC){
-                this.ncLineItem.ncDesc = '';
+                if(this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A'){
+                    this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
+                    this.ncLineItem.isTextRevised = 'T'
+                }else{
+                    this.ncLineItem.ncDesc = '';
+                }
             }
         }
     }
