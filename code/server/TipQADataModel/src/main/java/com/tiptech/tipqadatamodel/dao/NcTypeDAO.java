@@ -113,6 +113,9 @@ public class NcTypeDAO extends BaseDAO {
                 case "PS": 
                     cr.add(Restrictions.eq("appliesToPs", "T"));                
                     break;
+                case "SN": 
+                    cr.add(Restrictions.eq("appliesToSn", "T"));                
+                    break;
             }
             
             cr.addOrder(Order.asc("typeOrder"));

@@ -121,6 +121,8 @@ public class ValidationService {
     private static final String ERROR = "ERROR: ";
     private static final String NOT_FOUND = "The %s, %s, could not be found.";
     private static final String REQUIRED = "The %s field requires a value.";
+    private static final String VALIDATION = "Please enter a valid Tool Number before continuing";
+    private static final String LOOK_UP = "You have not entered a valid Tool Number. Do you wish to continue?";
 
     private static final String CHK_TOOL_AVAILAIBLE = "Tool %s has been %s by employee %s. Please select a new tool.";
     private static final String CHK_TOOL_AVAILAIBLE_EMP = "Tool %s has been checked in by employee %s.";
@@ -231,10 +233,10 @@ public class ValidationService {
                 result += String.format(REQUIRED, aField);
                 break;
             case Lookup:
-                result += String.format(aField);
+                result += String.format(LOOK_UP, aField);
                 break;
             case Validation:
-                result += String.format(REQUIRED, aField);
+                result += String.format(VALIDATION, aField);
                 break;
             default:
                 result += String.format(NOT_FOUND, aField, aValue);
@@ -604,11 +606,11 @@ public class ValidationService {
                     boolean done = false;
                     if (toolRecord.getCalDueDate() != null && toolRecord.getCalDueDate().before(currentDBDate)) {
                         if (gageValidate.equals(ValidationType.Lookup)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. Do you wish to continue and record the Tool Usage? ");
+                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance. Do you wish to continue and record the Tool Usage?");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(true);
                         } else if (gageValidate.equals(ValidationType.Validation) || gageValidate.equals(ValidationType.NullAllow)) {
-                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.  ");
+                            message.append("The Tool Number entered is due for Calibration and/or Preventive Maintenance and cannot be used.");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
                             done = true;

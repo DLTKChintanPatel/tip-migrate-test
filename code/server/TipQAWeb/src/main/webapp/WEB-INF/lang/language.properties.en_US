@@ -392,6 +392,8 @@ CHECKED_OUT_BY = Checked Out by
 RELEASED_BY = Released by
 PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
 PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
+PHYSICAL_ACCOUNTABILITY_PREVENT = The NC cannot be closed with the Physical Accountability status not equal to REL (Released)
+PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue? 
 UNRELEASE = Unrelease
 
 #ncIdentification.html
@@ -406,6 +408,7 @@ UNIT_OF_MEASURE = Unit Of Measure
 ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
 ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
+YES_NO_VARIABLE_DELETE = Are you sure you wish to remove this %1%?
 PROCEDURE_CODE = Procedure Code
 DM_DOC_REV = DM Document Rev
 RCVR_WO_PN_ERROR = The Part Numbers associated to the Receiver Number and Work Order values entered are not the same and cannot be different
@@ -413,6 +416,7 @@ RCVR_WO_PN_WARN = The Part Numbers associated to the Receiver Number and Work Or
 PART_BUYER = Part Buyer
 PART_PLANNER = Part Planner
 OP_DOES_NOT_EXIST_ROUTING = This %1% Operation Code, Step Order, Sub Step Order combination does not exist on the routing
+ASSOCIATED_WORK_ORDERS = Associated Work Orders
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -2146,6 +2150,7 @@ ENTER_VALID_PART_NUMBER = Please enter a valid Part Number before continuing
 YES_NO_PART_NUMBER = The Part Number entered is not valid. Do you wish to continue?
 ENTER_VALID_SUPPLIER_SITECODE = Please enter a valid Supplier / Site Code Combination before continuing
 YES_NO_SUPPLIER_SITECODE = The Supplier / Site Code entered is not valid. Do you wish to continue?
+PART_ON_HOLD_ITEM_MASTER = Cannot initiate a Test/Inspection Operation where the Part Number is on Hold. Do you wish to view Help Part details?
 
 
 

@@ -26,5 +26,9 @@
                 system.</comment>
       </column>
     </property>
+    <property name="addedWoQty" type="big_decimal">
+      <column name="ADDED_WO_QTY" precision="14" scale="4">
+      </column>
+    </property>    
   </class>
 </hibernate-mapping>
