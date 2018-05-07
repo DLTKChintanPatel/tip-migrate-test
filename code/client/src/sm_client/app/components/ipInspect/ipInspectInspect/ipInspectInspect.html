@@ -38,7 +38,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <textarea id="resultRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="resultRemarks" ng-model="vm.resultMemo" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -66,7 +66,7 @@
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.inspectionData.ipPwadmin.inspectionData == 'F'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].RECORD_TOOLS }}</button>
@@ -90,32 +90,103 @@
 
 <!-- FAI DETAIL -->
 <div class="modal" id="ipFaiDetail" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">{{vm.vari[0].FAI_DETAIL}}</h5>
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].FAI_DETAIL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <tipgrid 
+                        gridcontainer= "vm.ipFaiDetailGridContainer" 
+                        gridconfig= "vm.ipFaiDetailGridConfig" 
+                        results= "vm.ipFaiDetailGridData" 
+                        gridcanedit= "vm.ipFaiDetailgridCanEdit"
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">
+                    </tipgrid>
                 </div>
-                <div class="modal-body">
-                    <div class="row margin-btn-rows">
-                        <tipgrid 
-                            gridcontainer= "vm.ipFaiDetailGridContainer" 
-                            gridconfig= "vm.ipFaiDetailGridConfig" 
-                            results= "vm.ipFaiDetailGridData" 
-                            gridcanedit= "vm.ipFaiDetailgridCanEdit"
-                            lang= "vm.vari[0]"
-                            pagescope= "vm">
-                        </tipgrid>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
+                        <textarea  class="form-control" rows="5" ng-model="vm.faiTextArea" ng-disabled="true" ></textarea>
+                        <attachmentbar class="dropdown" settings="vm.faiAttachSettings"></attachmentbar>
                     </div>
-                    <div class="row margin-btn-rows">
-                        <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
-                            <textarea  class="form-control" rows="5" ng-model="vm.faiTextArea" ng-disabled="true" ></textarea>
-                            <attachmentbar class="dropdown" settings="vm.faiAttachSettings"></attachmentbar>
-                        </div>
-                    </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
+</div>
+
+<!-- Insert Criteria -->
+<div class="modal" id="ipInsertCriteria" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows" style="text-align: center">
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType == 'D'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
+                    <div style="margin-top: 5px; margin-bottom: 5px">
+                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
+                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(flase)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
+                    </div>
+                </div>
+                <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
+                    <div class="row">
+                        <div class="col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria.critCode" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                        </div>
+                    </div>
+                </div>
+                <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control" />
+                        </div> 
+                    </div>
+                </div>
+                <!-- Blank Criteria -->
+                <div ng-hide="vm.insertCriteriaObj.editBlank != true">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control" />
+                        </div> 
+                    </div>
+                </div>
+                <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" id="resultInstructionsContainer">
+                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar  settings="vm.instructionEditAttachSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Common Criteria Find Form -->
+<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>

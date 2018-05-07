@@ -22,6 +22,18 @@ class ipInspectInspectService {
         return this.dataService.getIpInspectionDetails(params).then( data =>  data.data);
     }
 
+    getMemoHistText(params){
+        return this.dataService.getMemoHistText(params).then( data =>  data.data);
+    }
+
+    ipInsertCommonCriteria(params){
+        return this.dataService.ipInsertCommonCriteria(params).then( data =>  data.data);
+    }
+
+    ipDeleteCriteria(params){
+        return this.dataService.ipDeleteCriteria(params).then( data =>  data.data);
+    }
+
     getIpInspectInspectionColumns(lang,ipType) {
         return [
             {

@@ -3,7 +3,7 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-
+import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class IpInspectInspectController extends IpInspectController{
     constructor(ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -14,6 +14,7 @@ class IpInspectInspectController extends IpInspectController{
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
         this.selectedCriteria = [];
+        this.selectedRowIndex = 0;
 
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
@@ -36,6 +37,7 @@ class IpInspectInspectController extends IpInspectController{
 
         this.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
         this.ipFaiDetailGridData = [];
+        this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj; 
         this.ipInspectInspectionGridConfig = this.getGridConfig(this.vari[0]);
         this.attachmentBarSetup();
@@ -86,8 +88,9 @@ class IpInspectInspectController extends IpInspectController{
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.selectedCriteria = e.data;
+            this.selectedRowIndex = this.ipInspectInspectionGridData.indexOf(e.data);;
             this.loadInspectionData();
-            
+  
         }        
         return gridConfig;   
     }
@@ -189,7 +192,18 @@ class IpInspectInspectController extends IpInspectController{
             businessUnit: "",
             attachmentGrp: 0,
             viewingDoc: false
-        }
+        };
+        this.instructionEditAttachSettings = {
+            isViewOnly: false,
+            moduleType: "IP",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
 
         this.setupAttachBars(this.faiAttachSettings);
         this.setupAttachBars(this.instructionAttachSettings);
@@ -210,6 +224,7 @@ class IpInspectInspectController extends IpInspectController{
     }
 
     loadInspectionData(){
+        this.zoom = 1;
         this.loadCriteriaViewableAttachment();
         this.loadInstructionsMemo();
         this.loadResultsMemo();
@@ -243,7 +258,7 @@ class IpInspectInspectController extends IpInspectController{
             businessUnit: this.userData.businessUnit
         }
 
-        this.ipInspectService.getIpMemoText(params).then(data =>{
+        this.ipInspectService.getMemoHistText(params).then(data =>{
             if (data.message) {
                 this.warningMessage = data.message
                 angular.element("#warningModalParent").modal("show")
@@ -254,9 +269,115 @@ class IpInspectInspectController extends IpInspectController{
     }
 
     loadResultsMemo(){
+        this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
 
+        let params = {
+            moduleType: 'IP',                        
+            rStatus: 'A',                           
+            mtsn: this.selectedCriteria.resultMtsn,                             
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.ipInspectService.getIpMemoText(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.message
+                angular.element("#warningModalParent").modal("show")
+            } else {
+                this.resultMemo = data.text;
+            }
+        });
     }
 
+    openInsertCriteria(){
+        this.insertCriteriaObj = [];
+        angular.element("#ipInsertCriteria").modal("show")
+    }
+
+    insertCriteriaType(common){
+        this.insertCriteriaObj = [];
+        if(common == true){
+            this.insertCriteriaObj.insertCommon = true;
+        }else{
+            this.insertCriteriaObj.insertBlank = true;
+        }
+    }
+
+    insertCriteriaDone(){
+        if(this.insertCriteriaObj.commonCriteria != null){
+            // let params = {
+            //     ipsn: this.inspectionData.ipRec.ipsn,                        
+            //     ipCrit: this.insertCriteriaObj.commonCriteria,                           
+            //     serialNumbers: this.inspectionData.serialList, 
+            //     lotQty: this.insertCriteriaObj.commonCriteria.,
+            //     requireSerialMeasurements: this.insertCriteriaObj.commonCriteria.measurementReq ,                         
+            //     businessUnit: this.userData.businessUnit
+            // }
+    
+            // this.ipInspectService.ipInsertCommonCriteria(params).then(data =>{
+            //     if (data.message) {
+            //         this.warningMessage = data.message
+            //         angular.element("#warningModalParent").modal("show")
+            //     } else {
+            //         this.resultMemo = data.text;
+            //     }
+            // });
+
+            this.inspectionData.specificCriteriaDTOList.push(this.insertCriteriaObj.commonCriteria);
+        }else if(this.insertCriteriaObj.blankCriteria != null){
+            let blankCriteria = {
+                critType: 'X',
+                critDesc: this.insertCriteriaObj.blankCriteria,
+                critCode: this.selectedCriteria.critCode,
+                passQty: 0,
+                failQty: 0
+            }
+            this.inspectionData.specificCriteriaDTOList.push(blankCriteria);
+        }else if(this.insertCriteriaObj.blankDescription != null){
+            //this.selectedCriteria 
+        }
+    }
+
+    editCriteria(description){
+        this.insertCriteriaObj = [];
+        if(description == true){
+            this.insertCriteriaObj.editBlank = true;
+        }else{
+            this.insertCriteriaObj.editInstructions = true;
+        }
+    }
+
+    findFormCommonCrit(){
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, "IP");
+    }
+
+    commonCriteriaFindFormGridClickOK(rowData){
+        angular.element('#commonCriteriaQuery').modal('hide');
+        this.insertCriteriaObj.commonCriteria = rowData;
+    }
+
+    deleteCriteria(){
+        let params = {
+            deleteCriteria: true,
+            businessUnit: this.userData.businessUnit,
+            ipsn: this.inspectionData.ipRec.ipsn,
+            numResultSn: this.selectedCriteria.numResultSn,
+            critCode: this.selectedCriteria.critCode,
+            critRev: this.selectedCriteria.critRev,
+            critSn: this.selectedCriteria.critSN,
+            critType: this.selectedCriteria.critType,
+        }
+
+        this.ipInspectService.ipDeleteCriteria(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.message
+                angular.element("#warningModalParent").modal("show")
+            } else {
+                this.ipInspectInspectionGridData.splice(this.selectedRowIndex,1);
+                this.inspectionData.specificCriteriaDTOList.splice(this.selectedRowIndex,1);
+            }
+        });
+    }
 
 }
 
