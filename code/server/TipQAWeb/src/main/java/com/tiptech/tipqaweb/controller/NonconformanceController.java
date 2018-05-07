@@ -21,6 +21,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
+import com.tiptech.tipqaservices.dto.GWorkOrdersListDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
@@ -481,7 +482,7 @@ public class NonconformanceController {
         }
         return response;        
     }
-    
+        
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -1172,6 +1173,23 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+
+    @RequestMapping(value = "/nc/getAssociatedWorkOrders", method = RequestMethod.PUT)
+    public @ResponseBody
+    GWorkOrdersListDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
+        GWorkOrdersListDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getAssociatedWorkOrders(req);
+            }
+        } catch (Exception e) {
+            response = new GWorkOrdersListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
     }
     
 }

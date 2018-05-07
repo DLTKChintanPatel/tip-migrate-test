@@ -8,9 +8,11 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -1508,7 +1510,21 @@ public class NonconformanceDAO extends BaseDAO {
         List<Nonconform> ncList = cr.list();
         return ncList; 
     }
-}
-
     
+    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrders.class);
 
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(NcMultipleWorkOrders.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        detachedCr.add(Restrictions.eq("ncsn", ncsn));
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("workOrder")));
+        cr.add(Subqueries.propertyIn("workOrder", detachedCr));
+        cr.add(Restrictions.eq("businessUnit",businessUnit));
+
+        List<GWorkOrders> workOrders = (List<GWorkOrders>) cr.list();
+        return workOrders;
+        
+    }
+    
+}
