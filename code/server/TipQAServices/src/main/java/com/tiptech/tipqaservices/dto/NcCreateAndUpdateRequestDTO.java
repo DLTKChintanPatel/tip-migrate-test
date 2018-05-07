@@ -25,6 +25,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean isSerialized;
     private boolean isLotControlled;
     private boolean createFromSi;
+    private boolean createFromSFE;
     private Nonconform nonconformance;
     private boolean userAcceptedAllWarnings;
     private List<Ncline> ncLineList;
@@ -154,7 +155,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         this.paDateCheckedStatus = paDateCheckedStatus;
     }
 
+    public boolean isCreateFromSFE() {
+        return createFromSFE;
+    }
 
+    public void setCreateFromSFE(boolean createFromSFE) {
+        this.createFromSFE = createFromSFE;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

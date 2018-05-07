@@ -26,6 +26,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     Boolean isInternalUser;
     private String revision;
     private String markNoNaAppr;
+    private boolean userAcceptedAllWarnings;
 
     public String getNextState() {
         return nextState;
@@ -137,6 +138,14 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public String getMarkNoNaAppr() {
         return markNoNaAppr;
+    }
+
+    public boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
     
     @Override

@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
@@ -16,6 +18,7 @@ import java.util.Date;
  * @author Dhaivat
  */
 public class NcSQMListDTO {
+
     private String siteCode;
     private String ncNumber;
     private String ncType;
@@ -36,6 +39,20 @@ public class NcSQMListDTO {
     private String ncWhoResp;
     private Long releaseNum;
     private String ncSupplier;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateCheckedIn;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateCheckedOut;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)     
+    private Date dateReleased;
+    private String checkedInBy;
+    private String checkedOutBy;
+    private String releasedBy;
+    private String checkedStatus;
+    private Boolean physicalAccountability;
 
     public String getNcSupplier() {
         return ncSupplier;
@@ -165,7 +182,68 @@ public class NcSQMListDTO {
         this.releaseNum = releaseNum;
     }
     
+    public Date getDateCheckedIn() {
+        return dateCheckedIn;
+    }
+
+    public void setDateCheckedIn(Date dateCheckedIn) {
+        this.dateCheckedIn = dateCheckedIn;
+    }
+
+    public Date getDateCheckedOut() {
+        return dateCheckedOut;
+    }
+
+    public void setDateCheckedOut(Date dateCheckedOut) {
+        this.dateCheckedOut = dateCheckedOut;
+    }
+
+    public Date getDateReleased() {
+        return dateReleased;
+    }
+
+    public void setDateReleased(Date dateReleased) {
+        this.dateReleased = dateReleased;
+    }
+
+    public String getCheckedInBy() {
+        return checkedInBy;
+    }
+
+    public void setCheckedInBy(String checkedInBy) {
+        this.checkedInBy = checkedInBy;
+    }
+
+    public String getCheckedOutBy() {
+        return checkedOutBy;
+    }
+
+    public void setCheckedOutBy(String checkedOutBy) {
+        this.checkedOutBy = checkedOutBy;
+    }
+
+    public String getReleasedBy() {
+        return releasedBy;
+    }
+
+    public void setReleasedBy(String releasedBy) {
+        this.releasedBy = releasedBy;
+    }
+
+    public String getCheckedStatus() {
+        return checkedStatus;
+    }
+
+    public void setCheckedStatus(String checkedStatus) {
+        this.checkedStatus = checkedStatus;
+    }    
+
+    public Boolean getPhysicalAccountability() {
+        return physicalAccountability;
+    }
+
+    public void setPhysicalAccountability(Boolean physicalAccountability) {
+        this.physicalAccountability = physicalAccountability;
+    }
     
-    
-     
 }
