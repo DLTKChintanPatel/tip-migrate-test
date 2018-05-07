@@ -2148,6 +2148,7 @@ ENTER_VALID_PART_NUMBER = Please enter a valid Part Number before continuing
 YES_NO_PART_NUMBER = The Part Number entered is not valid. Do you wish to continue?
 ENTER_VALID_SUPPLIER_SITECODE = Please enter a valid Supplier / Site Code Combination before continuing
 YES_NO_SUPPLIER_SITECODE = The Supplier / Site Code entered is not valid. Do you wish to continue?
+PART_ON_HOLD_ITEM_MASTER = Cannot initiate a Test/Inspection Operation where the Part Number is on Hold. Do you wish to view Help Part details?
 
 
 
