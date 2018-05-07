@@ -513,21 +513,21 @@
 
 <!--Associated Receiver Numbers model -->
 <div class="modal" id="addRecQtyModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
-        <div class="modal-dialog" role="document" >
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
-                </div>
-                <div class="modal-body">
-                    <span ng-hide="!vm.recQtyWarningShow" style="color: red">{{ vm.vari[0].RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY }}</span>
-                    <label>{{ vm.addRecQtyToNcMessage }} </label> <input type="number" class="form-control" ng-model="vm.recQty">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.addReceiverQtyToNcClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-                </div>
+    <div class="modal-dialog" role="document" >
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
+            </div>
+            <div class="modal-body">
+                <span ng-hide="!vm.recQtyWarningShow" style="color: red">{{ vm.vari[0].RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY }}</span>
+                <label>{{ vm.addRecQtyToNcMessage }} </label> <input type="number" class="form-control" ng-model="vm.recQty">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.addReceiverQtyToNcClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
+</div>
 
 <!-- General warning model -->
 <!-- <div class="modal" id="warningMessageForAssociatedRecNumAndWO" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1200" aria-labelledby="myModalLabel">
@@ -589,6 +589,28 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveNcMultipleReceiversTracebility()">{{vm.vari[0].SAVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--NC Letter Select Modal model -->
+<div class="modal" id="selectNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
+    <div class="modal-dialog" role="document" >
+        <div class="modal-content">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].RECEIVER_QUANTITY_TO_NONCONFORMANCE}}</h5>
+            </div> -->
+            <div class="modal-body">
+                <label> {{vm.vari[0].SELECT_A_LETTER_TO_APPY_QTY_ANDASSOCIATED_TRACEABILITY}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.selectNcLetterContainer" gridconfig="vm.selectNcLetterGridConfig" results="vm.ncLetterListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" data-dismiss="modal" ng-click="vm.saveReceiverTracebility()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

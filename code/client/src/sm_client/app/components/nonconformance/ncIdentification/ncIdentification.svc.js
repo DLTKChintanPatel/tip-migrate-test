@@ -375,6 +375,24 @@ class ncIdentificationService {
         return columns;
     }
 
+    getSelectNcLetterGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.NC_LETTER,
+                width: 80
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineQty',
+                caption: lang.QUANTITY,
+                width: 110
+            },
+        ];
+        return columns;
+    }
+
     findAssignee(params){
         return this.dataService.findAssigneeList(params).then(result => result.data);
     }

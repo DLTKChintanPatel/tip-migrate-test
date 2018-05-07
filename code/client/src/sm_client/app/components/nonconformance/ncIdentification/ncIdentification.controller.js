@@ -44,6 +44,8 @@ class NcIdentificationController extends NonconformanceController {
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.assocaitedReceiversGridContainer = 'assocaitedReceiversGridContainer';
+        this.selectNcLetterContainer = 'selectNcLetterContainer';
+        this.ncLetterListGridData = []
         this.assocaitedReceiversGridData = []
         this.supplierListGridData = [];
         this.traceGridData = []
@@ -2874,7 +2876,7 @@ class NcIdentificationController extends NonconformanceController {
     
                 }
                 else{
-                    if(data.receiverTraceabilityList){
+                    if(data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0){
                         angular.element("#allocateDeallocateReceiverModal").modal("show")
                         this.traceGridConfig = this.getTraceGridConfig()
                         this.assignGridConfig = this.getAssignGridConfig()
@@ -2906,19 +2908,6 @@ class NcIdentificationController extends NonconformanceController {
                 this.traceGridData.splice(moveData[i],1);
             }
         }
-        
-        // let params ={
-        //     ncSerailCreateList : ncSerailCreateList
-        // }
-        // this.ncDiscrepancyService.saveNcSerialCreatePerLetterPerTracebility(params)
-        //     .then(data => {
-        //         if(data.message){
-
-        //         }else{
-        //             this.getAllocatedBasedOnLetter(true);
-        //             this.moveData = [];
-        //         }
-        //     });
     }
 
     deleteNcSerialMaster(moveData){
@@ -2926,18 +2915,6 @@ class NcIdentificationController extends NonconformanceController {
             this.traceGridData.push(moveData[i]);
             this.assignGridData.splice(moveData[i],1);
         }
-        // let params ={
-        //     ncSerailCreateList : ncSerailCreateList
-        // }
-        // this.ncDiscrepancyService.deleteNcSerialCreate(params)
-        //     .then(data => {
-        //         if(data.message){
-
-        //         }else{
-        //             this.getAllocatedBasedOnLetter(true);
-        //             this.moveData = [];
-        //         }
-        //     });
     }
 
     /* Trace grid */
@@ -3000,7 +2977,42 @@ class NcIdentificationController extends NonconformanceController {
         this.moveData = e.component.getSelectedRowsData();
     }
 
+    getSelectNcLetterGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncIdentificationService.getSelectNcLetterGridColumns(this.vari[0]);
+        gridConfig['height'] = 200;
+        gridConfig['scrolling'] = {
+            mode: 'infinte'
+        }
+        gridConfig['selection'] = {
+            mode: 'multiple'
+        }
+
+        gridConfig['showBorders'] = true;
+
+        return gridConfig;
+    }
+
     saveNcMultipleReceiversTracebility(){
+        if(this.ncData.nclines && this.ncData.nclines.length > 0){
+           angular.element("#selectNcLetterModal").modal("show")
+           this.selectNcLetterGridConfig = this.getSelectNcLetterGridConfig()
+           this.ncLetterListGridData = this.ncData.nclines
+        }
+        else{
+            this.saveReceiverTracebility();
+        }
+    }
+
+    saveReceiverTracebility(){
+        let selectedNcLetterLines = []
+        let dataGrid = getGridInstance(this.selectNcLetterContainer);
+        let selectedNcLineRows = dataGrid.getSelectedRowsData();
+        if(selectedNcLineRows && selectedNcLineRows.length > 0){
+            for(let i=0;i< selectedNcLineRows.length;i++ ){
+                selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter)
+            }
+        }
         let ncMultipleReceiverList = []
         for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
             let ncMutipleReceivers = {
@@ -3022,7 +3034,8 @@ class NcIdentificationController extends NonconformanceController {
             modLinkFrom: this.ncRecord.modLinkFrom,
             businessUnit: this.ncRecord.businessUnit,
             ncMultipleReceiverList: ncMultipleReceiverList,
-            receiverTraceabilityList: this.assignGridData
+            receiverTraceabilityList: this.assignGridData,
+            selectedNcLetterLines: selectedNcLetterLines
         }
         this.ncIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(data =>{
             this.refreshAssociatedReceiverGridData(data)
