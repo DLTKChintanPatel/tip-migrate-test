@@ -51,9 +51,9 @@ class NonconformanceController extends ComponentController {
 
     userHasEditAccess(thisScope) {
         if (this.userData.restrictSupplier) {
-            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65 == 'E')
+            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E')
         } else {
-            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65 == 'E')
+            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
         }
     }
 

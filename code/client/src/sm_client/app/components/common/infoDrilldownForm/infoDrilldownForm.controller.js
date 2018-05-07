@@ -21,13 +21,11 @@ class InfoDrilldownFormController extends ComponentController {
     }
 
     clearData() {
-        $log.info("clearData");
         infoDrilldownData = {};
         this.infoDrilldownData = {};
     }
 
     getDisabled() {
-        $log.info("getDisabled");
         if (infoDrilldownData == null || Object.keys(infoDrilldownData).length == 0) {
             this.clearData();
             return true;

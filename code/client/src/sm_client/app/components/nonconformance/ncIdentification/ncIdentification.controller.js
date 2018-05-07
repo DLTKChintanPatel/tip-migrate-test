@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, gridSelectRowsByIndexes, gridGetSelectedRowsData } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
@@ -41,7 +41,9 @@ class NcIdentificationController extends NonconformanceController {
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.assigneeListGridContainer = 'assigneeListGridContainer';
+        this.associatedWoListGridContainer = 'associatedWoListGridContainer';
         this.supplierListGridData = [];
+        this.cleanupAssocWO();
         this.parentScope = $scope.$parent.$parent.vm;
         this.ncPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
@@ -253,13 +255,17 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     clickWarningYes(){
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId)
-        if(index > -1){
-            this.savedDataWarningMsgs.splice(index,1)
-        }
+        if (this.addingAssociatedWO) {
+            this.deleteAssocWOClickYes();
+        } else {
+            let index = this.savedDataWarningMsgs.indexOf(this.focusId)
+            if(index > -1){
+                this.savedDataWarningMsgs.splice(index,1)
+            }
 
-        angular.element('#warningMessYesNo').modal('hide');
-        this.showNextWarningMessage();
+            angular.element('#warningMessYesNo').modal('hide');
+            this.showNextWarningMessage();
+        }
     }
 
     clickWarningNo(){
@@ -303,7 +309,7 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#warningMess').modal('show');
         } else {
             this.warningMessage = '';
-            this.focusId == "";
+            this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
             this.userAcceptedAllWarnings = false;
@@ -943,8 +949,12 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("stepOrderSub", "F", this.ncType.stepOrderSubValidate, "F");
         this.setElementState("unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F");
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
-        this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
+
+        // workOrder has extra setting for the Modal Popup of multiple Associated WO
+        this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
+        this.lookUpUIElementById["workOrder"].popupIsVisible = this.ncType.allowMultipleWorkOrders == 'T'? true: false;
+        this.lookUpUIElementById["workOrder"].popupIsReadOnly = this.getIsStatusViewOnly()? true: false;
 
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
         //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
@@ -957,14 +967,12 @@ class NcIdentificationController extends NonconformanceController {
         // FailChain related fields use the same Validate rule
         this.setElementState("ncFailChain", "F", this.ncType.failureChainValidate, "F");
         this.setElementState("ncFailChainLvl", "F", this.ncType.failureChainValidate, "F");
-        // FailChain Validate rule done
 
         // PO related fields use the same Validate rule
         let poRequired = (this.lookUpUIElementById["ncPo"].isReadOnly == false && (this.ncType.poNumberValidate == 'V' || this.ncType.poNumberValidate == 'N'));
         this.setElementState("ncPo", this.ncType.lockPoFld, this.ncType.poNumberValidate, "F");
         this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
         this.setElementState("releaseNum", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
-        // PO Validate rule done
 
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
@@ -972,12 +980,10 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncPnRev", "T", this.ncType.pnValidate, this.ncType.forcePartRevision);
         this.setElementState("ncCommodity", "T", this.ncType.pnValidate, "F");
         this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
-        // Part Validate rule done
 
         // Tool related fields use the same Validate rule
         this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
         this.setElementState("gtCommRefNum", "T", this.ncType.gageValidate, "F");
-        // Tool Validate rule done
     }
 
     assignViewDataSources(criticalView, quantityView, standardView, partView, adminDrawerView) {
@@ -1038,7 +1044,7 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "workOrder",
-                elementType: "searchableinput",
+                elementType: "searchableinputPopup",
                 displayLabelID: "WORK_ORDER",
                 isVisible: true,
                 drawRedBorder: false,
@@ -1047,6 +1053,9 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "workOrder",
                 ngChangeEventName: "dataModified",
                 ngClickEventName: "openWorkOrderFindForm",
+                popupIsVisible: true,
+                popupIsReadOnly: false,
+                popupClickEventName: "openAssociatedWorkOrdersForm"
             },
             {
                 id: "ncRecNum",
@@ -2290,6 +2299,27 @@ class NcIdentificationController extends NonconformanceController {
             return gridConfig;
     }
 
+    getAssociatedWoGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();
+            gridConfig['columns'] = this.ncIdentificationService.getAssociatedWoGridColumns(this.vari[0]);
+            gridConfig['selection'] =  {
+                mode: 'single'
+            }
+            gridConfig['bindingOptions'] =  {
+                dataSource: 'vm.results',
+            }
+            gridConfig['onContentReady'] = (e) => {
+                this.selectWOGridRow(this.assocWoIndex);
+            }
+            gridConfig['onSelectionChanged'] = (e) => {
+                if(e.selectedRowsData.length > 0){
+                    this.assocWoIndex = gridGetRowIndexByKey(this.associatedWoListGridContainer, e.selectedRowsData[0]);
+                    this.currentAssocWo = e.selectedRowsData[0];
+                }
+            }
+
+            return gridConfig;
+    }
     populateNcSerialMaster(gridData){
         for(let i =0;i<gridData.length;i++){
             let element = {
@@ -2501,8 +2531,12 @@ class NcIdentificationController extends NonconformanceController {
 
     selectWorkOrderFind(selectedRow){
         angular.element('#WorkOrderFind').modal('hide');
-        this.ncRecord.workOrder = selectedRow.workOrder;
-        this.dataModified();
+        if (this.addingAssociatedWO) {
+            this.insertAssocWO(selectedRow);
+        } else {
+            this.ncRecord.workOrder = selectedRow.workOrder;
+            this.dataModified();
+        }
     }
 
     openLocationFindForm(){
@@ -2657,6 +2691,140 @@ class NcIdentificationController extends NonconformanceController {
     }
     drilldownPlanner(){
         this.viewInfoDrilldown(this.ncRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
+    openAssociatedWorkOrdersForm() {
+        if (!this.isNullOrEmpty(this.ncRecord.workOrder)) {
+            this.cleanupAssocWO();
+            this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+            let params = {
+                "ncsn": this.ncRecord.ncsn,
+                "businessUnit": this.ncRecord.businessUnit
+            }
+
+            this.dataService.getAssociatedWorkOrders(params).then(data => {
+                if (data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.addingAssociatedWO = true;
+                    this.associatedWoListGridData = data.data.workOrderList;
+                    // this.assocWoCount = Object.keys(this.associatedWoListGridData).length;
+                    this.assocWoCount = this.associatedWoListGridData.length;
+                    this.navigateAssocWo(0);
+                    angular.element('#associatedWorkOrders').modal('show');
+                    var dataGrid = getGridInstance(this.associatedWoListGridContainer);
+                    dataGrid.refresh();
+                }
+            });
+        }
+    }
+
+    navigateAssocWo(indexMove) {
+        if (indexMove == 0) {
+            this.selectWOGridRow(0);
+        } else if (indexMove >= this.assocWoCount-1) {
+            this.selectWOGridRow(this.assocWoCount-1);
+        } else {
+            this.assocWoIndex = this.assocWoIndex + indexMove;
+            this.selectWOGridRow(this.assocWoIndex);
+        }
+    }
+
+    selectWOGridRow(index){
+        if (index > -1) {
+            this.assocWoIndex = index;
+            gridSelectRowsByIndexes(this.associatedWoListGridContainer, [this.assocWoIndex]);
+            this.currentAssocWo = gridGetSelectedRowsData(this.associatedWoListGridContainer);
+        }
+    }
+
+    saveAssociatedWO() {
+        $log.info("saveAssociatedWO");
+        this.cleanupAssocWO();
+    }
+    cancelAssociatedWO() {
+        $log.info("cancelAssociatedWO");
+        this.cleanupAssocWO();
+    }
+    allowPrevAssocWO() {
+        return (this.assocWoCount > 0 && this.assocWoIndex > 0);
+    }
+    allowNextAssocWO() {
+        return (this.assocWoCount > 0 && this.assocWoIndex < (this.assocWoCount-1));
+    }
+    canAddAssocWO() {
+        return true;
+    }
+    canDeleteAssocWO() {
+        return true;
+    }
+    hideCreateAssocWO() {
+        return false;
+    }
+    hideDeleteAssocWO() {
+        return false;
+    }
+
+    addAssocWO() {
+        this.warningMessage = 'addAssocWO - show WO Find form';
+        // angular.element('#warningMess').modal('show');
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this, true);
+    }
+
+    insertAssocWO(workOrder) {
+        let alreadyExists = false;
+        this.associatedWoListGridData.forEach(function(element) {
+            if (element.workOrder == workOrder.workOrder) {alreadyExists = true; }
+        });
+
+        if (!alreadyExists) {
+            let element = {
+                workOrder: workOrder.workOrder,
+                partNumber: workOrder.partNumber,
+                partRevision: workOrder.partRevision,
+                orderQty: workOrder.orderQty,
+                project: workOrder.project,
+                planner: workOrder.planner,
+                subjobNum: workOrder.subjobNum,
+                customerId: workOrder.customerId,
+                acctClassCode: workOrder.acctClassCode,
+                workOrderType: workOrder.workOrderType,
+                woOffset: workOrder.woOffset,
+                woPriority: workOrder.woPriority,
+                workSupervisor: workOrder.workSupervisor,
+                adddate: workOrder.adddate,
+                jobdate: workOrder.jobdate,
+                schCompleteDate: workOrder.schCompleteDate,
+                businessUnit: workOrder.businessUnit,
+            }
+            this.associatedWoListGridData.push(element);
+            this.assocWoCount = this.associatedWoListGridData.length;
+            this.navigateAssocWo(this.assocWoCount);
+        }
+    }
+
+    deleteAssocWO() {
+        this.warningMessage = this.vari[0].YES_NO_VARIABLE_DELETE;
+        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].WORK_ORDER);
+        angular.element('#warningMessYesNo').modal('show');
+    }
+
+    deleteAssocWOClickYes() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.associatedWoListGridData.splice(this.assocWoIndex, 1);
+        this.assocWoCount = this.associatedWoListGridData.length;
+        this.selectWOGridRow(-1);
+    }
+
+    cleanupAssocWO() {
+        this.associatedWoListGridData = [];
+        this.addingAssociatedWO = false;
+        this.focusId = "";
+        this.assocWoIndex = -1;
+        this.assocWoCount = 0;
+        this.currentAssocWo = [];
     }
 }
 export default NcIdentificationController;
