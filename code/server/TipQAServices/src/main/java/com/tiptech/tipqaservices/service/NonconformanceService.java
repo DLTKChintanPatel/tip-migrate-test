@@ -1816,7 +1816,7 @@ public class NonconformanceService {
 
 
             //Set next escalation date
-            if(ncType.getEscNotifyNew() != null){
+            if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
                 ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
             }
             //Default Values
@@ -3368,7 +3368,7 @@ public class NonconformanceService {
 
 
             //Set next escalation date
-            if(ncType.getEscNotifyNew() != null){
+            if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
                 ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
             }
             //Default Values

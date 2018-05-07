@@ -2121,4 +2121,4 @@ DO_YOU_WISH_TO_CONTINUE = Do you wish to continue?
 VENDOR_ALREADY_EXIST = Entered supplier number already exists.
 DUPLICATE_COMM_CODE = Entered commodity code already exists.
 REQUEST_PARAMS_INVALID = Request parameters are invalid.
-RESULT_COMMENT_BLANK = One or more tasks does not have result comment.
+RESULT_COMMENT_BLANK = One or more tasks do not have result comment.

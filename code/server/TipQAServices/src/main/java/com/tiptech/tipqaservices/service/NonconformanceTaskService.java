@@ -220,7 +220,7 @@ public class NonconformanceTaskService {
     }
     
     private void setNextEscalationDate(NcTaskPlanDTO ncTaskPlan, NcTypeHist ncTypeHist, String businessUnit, String loginId, Nonconform ncRecord) throws SQLException{
-        if(ncTypeHist.getTaskEscNotify()!= null){
+        if(ncTypeHist.getTaskEscNotify()!= null && ncTypeHist.getTaskEscNotify() > 0){
             Date baseDate = null;
             if(!isNull(ncTaskPlan.getDateExtended())){
                 baseDate = ncTaskPlan.getDateExtended();
