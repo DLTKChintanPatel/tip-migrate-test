@@ -93,12 +93,16 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 this.selectedDescription = data.partDescription;
                 this.selectedPartOnHold = data.partIsOnHold;
                 this.userHasSkillLevel = data.userHasSkillLevel;
+                this.selectedOperationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+                this.selectedStepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                this.selectedStepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
                 
                 if (!this.userHasSkillLevel){
-                    this.disabledMessage = "Skill not assigned";
+                    this.warningMessage = this.vari[0].SKILL_REQ_1 + this.selectedOperationCode + this.vari[0].SKILL_REQ_2 + this.selectedStepOrder + this.vari[0].SKILL_REQ_3 + this.selectedStepOrderSub + this.vari[0].SKILL_REQ_4;
+                    angular.element('#warningMess').modal('show');
                 } else if (this.selectedPartOnHold){
                     this.warningMessage = this.vari[0].PART_ON_HOLD_ITEM_MASTER;
-                        angular.element('#warningMessYesNo').modal('show');
+                    angular.element('#warningMessYesNo').modal('show');
                 }
 
                 if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
