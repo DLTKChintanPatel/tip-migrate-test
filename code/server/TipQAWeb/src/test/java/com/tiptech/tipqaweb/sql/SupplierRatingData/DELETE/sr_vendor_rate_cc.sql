@@ -1,0 +1,1 @@
+delete from AUTOTESTING.sr_vendor_rate_cc;
