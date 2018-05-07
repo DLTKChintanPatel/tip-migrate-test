@@ -1592,7 +1592,7 @@ class DataService {
     getNcActionHistoryList(params){
         return this.doPut('nc/actionHistory', params);
     }
-    
+
     getNcTypeList(params){
         return this.doPut('nc/getNcTypes', params);
     }
@@ -1754,6 +1754,10 @@ class DataService {
 
     getNCApprovals(params){
         return this.doPut('nc/ApprovalsList', params);
+    }
+
+    getAssociatedWorkOrders(params){
+        return this.doPut('nc/getAssociatedWorkOrders', params);
     }
 
     // DEMO FOR CREE
