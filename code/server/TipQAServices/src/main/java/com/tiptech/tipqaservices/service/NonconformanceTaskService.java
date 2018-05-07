@@ -233,7 +233,7 @@ public class NonconformanceTaskService {
             }
             if(!isNull(baseDate)){
                 ncTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit));
-                ncTaskPlan.setLastEscLoginid(loginId);
+                ncTaskPlan.setLastEscLoginid("");
             }
         } else {
             ncTaskPlan.setNextEscDate(null);
