@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
+import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -99,6 +100,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
+import com.tiptech.tipqaservices.dto.GWorkOrdersListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
@@ -4074,4 +4076,15 @@ public class NonconformanceService {
         }
         return response;
     }
+ 
+    public GWorkOrdersListDTO getAssociatedWorkOrders(NcBaseDTO aRequest) throws Exception {
+        GWorkOrdersListDTO response = new GWorkOrdersListDTO();
+        if (!isNull(aRequest.getNcsn())) {            
+            List<GWorkOrders> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(aRequest.getNcsn(), aRequest.getBusinessUnit());
+            response.setWorkOrderList(multipleWo);
+        }
+          
+        return response;
+    }
+
 }
