@@ -44,6 +44,10 @@ public class MemoService {
         return getMemoTextAuditData(req, businessUnit);
     }
     
+    public MemoResponseDTO getMemoHist(MemoRequestDTO req, String businessUnit){
+        logger.debug("Getting memo text hist.");
+        return getMemoText(req, businessUnit, true);
+    }
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory) {
         if (isNull(req)){
