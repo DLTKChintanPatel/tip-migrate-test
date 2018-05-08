@@ -15,7 +15,7 @@ class SerialAssignFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
+
     initialize(){
         this.serialAssignListGridConfig = this.getSerialAssignListGridConfig();
         this.serialAssignListGridData = [];
@@ -68,20 +68,20 @@ class SerialAssignFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.serialAssignListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.serialAssignRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.serialAssignRowData = e.data;
         }
-        return gridConfig; 
+        return gridConfig;
     }
 
     getSerialAssignListGridColumns(lang){
@@ -132,7 +132,7 @@ class SerialAssignFindFormController{
                 caption: lang.BUSINESS_UNIT,
             },
 
-           
+
         ]
 
         return this.columns;
@@ -169,7 +169,7 @@ class SerialAssignFindFormController{
 
     workOrder(){
         angular.element('#workOrderQuery').modal('show');
-        openWorkOrderFindForm(this, true);
+        openWorkOrderFindForm(this);
     }
 
     workOrderFindFormGridClickOK(rowData){

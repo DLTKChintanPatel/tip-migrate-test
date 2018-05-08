@@ -31,6 +31,8 @@ class NonconformanceController extends ComponentController {
         this.saveHide = false;
         this.cancelHide = false;
         this.lockedNcsn = 0;
+        this.domain.isNcUpdating = false;
+        this.domain.isNcCreating = false;
         if ($state.current.name.includes('shopfloorexecution')) {
             this.domain.isShopFloorNc = true;
         } else {
@@ -312,32 +314,15 @@ class NonconformanceController extends ComponentController {
         return params;
     }
 
-    //navbar
-
-    allowFirst() {
-        let result = (this.domain.currentNcRecordIndex > 0 ? true : false);
-        return result;
+    isEditingRecord() {
+        return (this.domain.currentGridResults && (this.domain.isNcUpdating || this.domain.isNcCreating));
     }
-
     allowPrev() {
-        let result = (this.domain.currentNcRecordIndex > 0 ? true : false);
-        return result;
+        return  (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0 )? true : false;
     }
 
     allowNext() {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        }
-        return result;
+        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1))? true : false;
     }
 
     canDelete(){
@@ -345,20 +330,21 @@ class NonconformanceController extends ComponentController {
     }
 
     canCreate(){
-        return true;
+        return (this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord());
     }
 
     saveOrCancelData() {
-        let canSave = false
-        if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
-            if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
-                canSave = true;
-            }
-            if(!this.domain.getNcData().ncsn){
-                canSave = true;
-            }
-        }
-        return canSave;
+        // let canSave = false
+        // if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
+        //     if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
+        //         canSave = true;
+        //     }
+        //     if(!this.domain.getNcData().ncsn){
+        //         canSave = true;
+        //     }
+        // }
+        // return canSave;
+        return this.isEditingRecord();
     }
 
     cancelChanges() {
@@ -450,6 +436,7 @@ class NonconformanceController extends ComponentController {
                     this.$state.go('error', { data: data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
+                    this.domain.isNcCreating = true;
                     angular.element('#NcTypeSelect').modal('show');
                 }
 

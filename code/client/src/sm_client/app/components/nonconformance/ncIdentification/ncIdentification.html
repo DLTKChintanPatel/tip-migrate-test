@@ -497,8 +497,8 @@
                         <button class="btn" title="Back" ng-disabled="!vm.allowPrevAssocWO()" ng-click="vm.navigateAssocWo(-1)"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                         <button class="btn" title="Forward" ng-disabled="!vm.allowNextAssocWO()" ng-click="vm.navigateAssocWo(1)"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                         <button class="btn" title="End" ng-disabled="!vm.allowNextAssocWO()" ng-click="vm.navigateAssocWo(vm.assocWoCount)"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                        <button class="btn" title="New" ng-disabled="!vm.canAddAssocWO()" ng-hide="vm.hideCreateAssocWO()" ng-click="vm.addAssocWO()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-disabled="!vm.canDeleteAssocWO()" ng-hide="vm.hideDeleteAssocWO()" ng-click="vm.deleteAssocWO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="New" ng-hide="vm.assocWoReadOnly" ng-click="vm.addAssocWO()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-hide="vm.assocWoReadOnly" ng-click="vm.deleteAssocWO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
 <!--                     <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSaveAssocWO()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancelAssocWO()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
@@ -532,6 +532,32 @@
         </div>
     </div>
 </div>
+
+<div class="modal2 fade" id="asssocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 120px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].WO_QTY_TO_NC_HEADER}}</h4>
+            </div>
+
+            <div class="modal-body" style="white-space:pre-line;">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-10">
+                        <label>{{vm.vari[0].WO_QTY_TO_ADD}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="number" class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.assocWoQtyAccept()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>
 

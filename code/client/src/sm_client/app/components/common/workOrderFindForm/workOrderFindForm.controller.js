@@ -20,9 +20,10 @@ class WorkOrderFindFormController extends ComponentController {
         this.routeTypes = [];
         let self = this;
         this.setupDone = false;
+        this.forcedPartNumber = "";
     }
 
-    setup() {
+    setup(forcedPartNumber, traceMethod) {
         $log.info("workOrderFindForm setup");
         $log.info("vari: " + this.vari);
         $log.info("lang: " + this.lang);
@@ -34,7 +35,6 @@ class WorkOrderFindFormController extends ComponentController {
             this.isOKDisabled = true;
             this.woMRU = this.dataService.getMRUList("workOrderMRU");
             this.pnMRU = this.dataService.getMRUList("partNumberMRU");
-
 
             let item = {
                 "id": "P",
@@ -59,14 +59,13 @@ class WorkOrderFindFormController extends ComponentController {
 
             this.setupDone = true;
         }
-
+        this.forcedPartNumber = forcedPartNumber? forcedPartNumber: "";
+        this.traceMethod = traceMethod? traceMethod: "";
+        this.clearFields();
     }
 
     isNullOrEmpty(field) {
-        if (field == '' || field == null || field == 0) {
-            return true
-        }
-        return false
+        return (field == '' || field == null || field == 0);
     }
 
     findWorkOrder() {
@@ -105,8 +104,8 @@ class WorkOrderFindFormController extends ComponentController {
             "workSupervisor": this.findForm.workSupervisor,
             "templateRouteCodeUsed": this.findForm.templateRouteCodeUsed,
             "templateRouteRevUsed": this.findForm.templateRouteRevUsed,
-            "routeType": this.findForm.routeType
-
+            "routeType": this.findForm.routeType,
+            "traceMethod": this.traceMethod,
         }
         this.dataService.findWorkOrderList(params).then(data => {
             if (data.data.message) {
@@ -119,6 +118,8 @@ class WorkOrderFindFormController extends ComponentController {
                 if (!this.workOrderListGridData || !(this.workOrderListGridData.length > 0)) {
                     this.isOKDisabled = true
                 }
+                var dataGrid = getGridInstance(this.workOrderListGridContainer);
+                dataGrid.repaint();
             }
         });
     }
@@ -282,18 +283,21 @@ class WorkOrderFindFormController extends ComponentController {
 
     clearFields() {
         $log.info("clearFields");
-        this.findForm = {}
-        this.workOrderRowData = {}
+        this.findForm = {};
+        this.workOrderRowData = {};
+        if (this.forcedPartNumber != "") {
+            this.findForm.partNumber = this.forcedPartNumber;
+        }
     }
 
 }
 
-export function openWorkOrderFindForm(pageScope) {
+export function openWorkOrderFindForm(pageScope, traceMethod, forcedPartNumber) {
     $log.info("openWorkOrderFindForm");
     // openTab(event, 'findWorkOrderQuery')
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
-    woff.setup();
+    woff.setup(forcedPartNumber, traceMethod);
     angular.element('#fwoQueryTab').trigger('click');
 
 }
