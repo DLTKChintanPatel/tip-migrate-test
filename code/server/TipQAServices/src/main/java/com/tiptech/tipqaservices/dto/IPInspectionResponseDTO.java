@@ -34,12 +34,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<IpToolUsageDTO> ipToolUsageData;
     private IpSetup ipSetup;
     private List<GSkillsToEmp> gSkillsToEmpList;
+    private List<String> userAcceptedWarnings;
 
     public IPInspectionResponseDTO () {
-        gOperationStatusList = new ArrayList();
-        serialList = new ArrayList();
-        processCodeList = new ArrayList();
-        specificCriteriaDTOList = new ArrayList();
+        gOperationStatusList = new ArrayList<>();
+        serialList = new ArrayList<>();
+        processCodeList = new ArrayList<>();
+        specificCriteriaDTOList = new ArrayList<>();
+        userAcceptedWarnings = new ArrayList<>();
     }
 
     public IPInspectRecord getIpRec () {
@@ -130,4 +132,12 @@ public class IPInspectionResponseDTO extends BaseDTO {
         this.gSkillsToEmpList = gSkillsToEmpList;
     }
 
+    public List<String> getUserAcceptedWarnings () {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings ( List<String> userAcceptedWarnings ) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+    
 }

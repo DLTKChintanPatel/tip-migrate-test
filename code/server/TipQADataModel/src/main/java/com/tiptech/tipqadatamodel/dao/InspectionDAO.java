@@ -76,13 +76,13 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             session.saveOrUpdate( ipRecord );
             tx.commit();
-            session.close();
         } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         PropertyHelper.copyProperties( ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames( ipRecord ) );
@@ -98,13 +98,13 @@ public class InspectionDAO extends BaseDAO {
                 session.save( ipRecordAudit );
 
                 tx.commit();
-                session.close();
             } catch ( Exception e ) {
                 if ( tx != null ) {
                     tx.rollback();
                 }
-                session.close();
                 logger.error( "Error saving IP Record Audit trail.", e );
+            } finally {
+                session.close();
             }
         }
 
@@ -626,7 +626,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.R_STATUS, \n" );
         sb.append( "IP_RECORD.ATTACHMENT_GRP, \n" );
         sb.append( "IP_RECORD.USED_IN_Z14_SAMP, \n" );
-        sb.append( "IP_RECORD.BUSINESS_UNIT \n" );
+        sb.append( "IP_RECORD.BUSINESS_UNIT, \n" );
+        sb.append( "IP_RECORD.USED_IN_1916_SAMP \n" );
         return;
     }
     
@@ -724,6 +725,7 @@ public class InspectionDAO extends BaseDAO {
         }
         newRec.setUsedInZ14Samp( (String) item[67] );
         newRec.setBusinessUnit( (String) item[68] );
+        newRec.setUsedIn1916Samp( (String) item[69] );
 
         return newRec;
     }

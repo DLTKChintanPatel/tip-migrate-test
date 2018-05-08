@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -94,8 +96,10 @@ import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigInteger;
 import java.util.Locale;
 import static java.util.Objects.isNull;
@@ -106,58 +110,61 @@ import org.apache.logging.log4j.Level;
 public class InspectionService {
 
     @Autowired
-    private InspectionDAO inspectionDAO;
-
-    @Autowired
-    private UserService userService;
-    
-    @Autowired
-    private SecurityDAO securityDAO;
-
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-
-    @Autowired
-    private ItemDAO itemDAO;
-
-    @Autowired 
-    InspectionUtilService inspectionUtilService;
-    
-    @Autowired
-    private MemoService memoService;
-
-    @Autowired
-    private TransactionDAO transactionDAO;
-
-    @Autowired
-    private RecordLockingService recordLockingService;
-
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-
-    @Autowired
-    private DateUtils dateUtils;
-
-    @Autowired
-    private SnProcService snProcService;
-
-    @Autowired
     private AttachmentsDAO attachmentsDAO;
     
     @Autowired
-    private IpToolUsageDAO ipToolUsageDAO;
-    
-    @Autowired
-    private ToolUsageService toolUsageService;
-    
-    @Autowired
-    private ContractDAO contractDAO;    
+    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
+    private ContractDAO contractDAO;    
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private InspectionDAO inspectionDAO;
+
+    @Autowired 
+    InspectionUtilService inspectionUtilService;
+    
+    @Autowired
+    private IpToolUsageDAO ipToolUsageDAO;
+    
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private MemoService memoService;
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private SnProcService snProcService;
+
+    @Autowired
+    private ToolUsageService toolUsageService;
+    
+    @Autowired
+    private TransactionDAO transactionDAO;
+
+    @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private ValidationService validationService;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     final static Logger logger = LogManager.getLogger(InspectionService.class);
     long displayNum = 1;
@@ -376,6 +383,114 @@ public class InspectionService {
         inspectionResponseDTO.setIpToolUsageData(toolUsageList);
               
         return inspectionResponseDTO;
+    }
+    
+    public IPInspectionResponseDTO createIpRecord(IPInspectionResponseDTO req) throws Exception {
+        
+        // Do Defaults
+        IPInspectRecord reqRec = req.getIpRec();
+        if ( reqRec.getAttachmentGrp() == null ) {
+            reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
+        }
+        if ( reqRec.getBusinessUnit() == null ) {
+            reqRec.setBusinessUnit( userInfo.getBusinessUnit() );
+        }
+        if ( reqRec.getCheckedOut() == null ) {
+            reqRec.setCheckedOut( "F" );
+        }
+        if ( reqRec.getCopiedOffline() == null ) {
+            reqRec.setCopiedOffline( "F" );
+        }
+        if ( reqRec.getFromHost() == null ) {
+            reqRec.setFromHost( "F" );
+        }
+        if ( reqRec.getInspStatus() == null ) {
+            reqRec.setInspStatus( "W" );
+        }
+        if ( reqRec.getIsKeyDataModified() == null ) {
+            reqRec.setIsKeyDataModified( "F" );
+        }
+        if ( reqRec.getIsLotControlled() == null ) {
+            reqRec.setIsLotControlled( "F" );
+        }
+        if ( reqRec.getIsSerialized() == null ) {
+            reqRec.setIsSerialized( "F" );
+        }
+        if ( reqRec.getOperationCode() == null ) {
+            reqRec.setOperationCode( "N/A" );
+        }
+        if ( reqRec.getPartNumber() == null ) {
+            reqRec.setPartNumber( "N/A" );
+        }
+        if ( reqRec.getReinspect() == null ) {
+            reqRec.setReinspect( "F" );
+        }
+        if ( reqRec.getRevision() == null ) {
+            reqRec.setRevision( Long.valueOf( 1 ) );
+        }
+        if ( reqRec.getrStatus() == null ) {
+            reqRec.setrStatus( "A" );
+        }
+        if ( reqRec.getSerializedFrmHst() == null ) {
+            reqRec.setSerializedFrmHst( "F" );
+        }
+        if ( reqRec.getUsedInZ14Samp() == null ) {
+            reqRec.setUsedInZ14Samp( "F" );
+        }
+        if ( reqRec.getUsedIn1916Samp() == null ) {
+            reqRec.setUsedIn1916Samp( "F" );
+        }
+        
+        IPInspectionResponseDTO response = saveIpRecord( req, true );
+        
+        return response;
+    }
+    
+    private IPInspectionResponseDTO saveIpRecord( IPInspectionResponseDTO req, boolean isCreate ) throws Exception {
+        IPInspectionResponseDTO response = null;
+        
+        IpRecord ipRecord;
+        if ( isCreate ) {
+            ipRecord = new IpRecord();
+        } else {
+            ipRecord = inspectionDAO.getIpRecord( req.getIpRec().getBusinessUnit(), req.getIpRec().getIpsn());
+        }
+        
+        List<String> ignore = new ArrayList<>();
+        ignore.add( "ipRecordPk" );
+        ignore.add( "ipsn" );
+        
+        String[] ignoreArray = new String[ignore.size()];
+        ignoreArray = ignore.toArray( ignoreArray );
+        
+        
+        
+        PropertyHelper.copyProperties( req.getIpRec(), ipRecord, ignoreArray );
+        
+        IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+        
+        String message = validateIpRecord( ipRecord, ipType, isCreate, req.getUserAcceptedWarnings() );
+        
+        if ( message.length() == 0 ) {
+            inspectionDAO.saveIpRecord( ipRecord );
+            //TODO do actual save additional items
+            if ( isCreate ) {
+                IpRecord ipr = inspectionDAO.getIpRecord ( ipRecord.getBusinessUnit(), ipRecord.getIpsn() );
+                ipRecord.setIpRecordPk( ipr.getIpRecordPk() );
+            }
+            
+            // get full set to return
+            IPInspectDetailRequestDTO newReq = new IPInspectDetailRequestDTO();
+            newReq.setIpRecordPk( ipRecord.getIpRecordPk() );
+            newReq.setLockRecord( false );
+            
+            response = getIPInspectDetail(newReq);
+        } else {
+            response = new IPInspectionResponseDTO();
+            response.setMessage( message );
+        }
+        
+        return response;
     }
 
     private void performInitialSaveAndUpdateResponse(
@@ -2075,5 +2190,117 @@ public class InspectionService {
         List<IpFirstReceipt> faiList = inspectionDAO.getIpFaiDetailList(businessUnits, req.getIpsn());
         response.setFailDetailList(faiList);
         return response;
+    }
+    
+    private void addThisFailure(Map<String, String[]> fails, ResultAndMessage resultPair, ValidationType validationType, String name, List<String> warningsAccepted) {
+        
+        boolean fail = !resultPair.isSuccessful;
+        
+        if ( validationType == ValidationType.Lookup ) {
+            fail = fail && !warningsAccepted.contains( name );
+        }
+        
+        String[] pair = { validationType.getText(), resultPair.getMessage() };
+        
+        if ( fail ) {
+            fails.put(name, pair);
+        }
+    }
+    
+    public String validateIpRecord(IpRecord rec, IpType ipType, boolean isCreate, List<String> warningsAccepted) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+        String masterBusUnit = businessUnitList.size() > 1 ? businessUnitList.get(1) : null;
+        
+        ValidationType validationType = ValidationType.Off;
+
+        validationType = ValidationType.fromString(ipType.getWoValidate());
+        resultPair = validationService.validateWorkOrder(rec.getWorkOrder(), businessUnit, validationType);
+        addThisFailure( fails, resultPair, validationType, "workOrder", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getPnValidate());
+        resultPair = validationService.validatePart(rec.getPartNumber(), businessUnit, validationType);
+        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getOperationValidate());
+        resultPair = validationService.validateOperation(rec.getOperationCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP, "F", rec.getFactoryCode());
+        addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getFactoryValidate());
+        resultPair = validationService.validateFactory(rec.getFactoryCode(), businessUnit, validationType);
+        addThisFailure( fails, resultPair, validationType, "factoryCode", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getLocationValidate());
+        resultPair = validationService.validateLocation(rec.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP, "F", rec.getContract());
+        addThisFailure( fails, resultPair, validationType, "location", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getWcValidate());
+        resultPair = validationService.validateWorkCenter(rec.getWorkCenter(), businessUnit, validationType);
+        addThisFailure( fails, resultPair, validationType, "workCenter", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getProgramValidate());
+        resultPair = validationService.validateProgram(rec.getProgramCode(), businessUnit, validationType, "F", rec.getContract(), ipType.getUseProjectToProgram(), rec.getProject());
+        addThisFailure( fails, resultPair, validationType, "programCode", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getProjectValidate());
+        resultPair = validationService.validateProject(rec.getProject(), businessUnit, validationType, "F", rec.getProgramCode());
+        addThisFailure( fails, resultPair, validationType, "project", warningsAccepted );
+        
+        validationType = ValidationType.fromString(ipType.getContractValidate());
+        resultPair = validationService.validateContract(rec.getContract(), businessUnitList, validationType);
+        addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
+        
+        //
+        validationType = ValidationType.fromString(ipType.getWarehouseValidate());
+        resultPair = validationService.validateContract(rec.getWarehouse(), businessUnitList, validationType);
+        addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
+        
+        String valType = ipType.getRNmbrValidate();
+        switch( valType ) {
+            case "P": 
+                validationType = ValidationType.Validation;
+                break;
+            case "M":
+                validationType = ValidationType.Lookup;
+                break;
+            default:
+                validationType = ValidationType.Off;
+                break;
+        }
+        resultPair = validationService.validateOpStepAndSubInWO(rec.getWorkOrder(), rec.getOperationCode(), rec.getStepOrder(), rec.getStepOrderSub(), businessUnitList, validationType);
+        addThisFailure( fails, resultPair, validationType, "stepOrder", warningsAccepted );
+        
+        if ( ! isCreate ) {
+            validationType = ValidationType.fromString( ipType.getPartgroupValidate() );
+            resultPair = validationService.validatePartGroup( rec.getPartGroup(), businessUnitList, validationType);
+            addThisFailure( fails, resultPair, validationType, "partGroup", warningsAccepted );
+            
+            validationType = ValidationType.fromString( ipType.getPcValidate() );
+            resultPair = validationService.validateProcessCode(rec.getProcessCode(), businessUnitList, validationType, EnumTypes.MODULE_NAME.IP, false);
+            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
+            
+            validationType = ValidationType.fromString( ipType.getWorkSupervisorValidate() );
+            resultPair = validationService.validateWorkSupervisor(rec.getWorkSupervisor(), validationType);
+            addThisFailure( fails, resultPair, validationType, "workSupervisor", warningsAccepted );
+        }
+        
+        //
+        valType = ipType.getCheckPartRev();
+        if ( "T".equals( valType ) ) {
+            validationType = ValidationType.Lookup;
+        } else {
+            validationType = ValidationType.Off;
+        }
+        resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
+        addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+        
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
     }
 }

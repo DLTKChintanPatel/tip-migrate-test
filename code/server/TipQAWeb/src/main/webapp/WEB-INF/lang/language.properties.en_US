@@ -393,7 +393,7 @@ RELEASED_BY = Released by
 PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
 PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
 PHYSICAL_ACCOUNTABILITY_PREVENT = The NC cannot be closed with the Physical Accountability status not equal to REL (Released)
-PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue? 
+PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue?
 UNRELEASE = Unrelease
 
 #ncIdentification.html
@@ -2256,6 +2256,8 @@ STAND_LOT_INSPECT = Standard Lot Inspection
 REWORK_INSPECT = Rework Inspection
 ENGINEER_INSPECT = Engineering Inspection
 END = End
+OP_ROUTING_ERROR = The Operation Code entered does not exist on the Routing associated with the Work Order
+OP_ROUTING_WARN = The Operation Code entered does not exist on the Routing associated with the Work Order. Do you wish to continue?
 
 #IP Ident
 ENTER_VALID_SUPER = Please enter a valid Work Supervisor before continuing.
