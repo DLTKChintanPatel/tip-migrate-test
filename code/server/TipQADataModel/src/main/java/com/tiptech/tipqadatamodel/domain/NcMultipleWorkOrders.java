@@ -17,8 +17,7 @@ public class NcMultipleWorkOrders  implements java.io.Serializable {
     public NcMultipleWorkOrders() {
     }
 
-    public NcMultipleWorkOrders(long ncMultipleWorkOrdersPk, long ncsn, String workOrder, String businessUnit, BigDecimal addedWoQty) {
-       this.ncMultipleWorkOrdersPk = ncMultipleWorkOrdersPk;
+    public NcMultipleWorkOrders(long ncsn, String workOrder, String businessUnit, BigDecimal addedWoQty) {
        this.ncsn = ncsn;
        this.workOrder = workOrder;
        this.businessUnit = businessUnit;

@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
+import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -1511,20 +1512,65 @@ public class NonconformanceDAO extends BaseDAO {
         return ncList; 
     }
     
-    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+    public List<NcAssocWorkOrder> getAssociatedWorkOrders(Long ncsn, String businessUnit, String parentBu){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(NcMultipleWorkOrders.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
-        detachedCr.add(Restrictions.eq("ncsn", ncsn));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("workOrder")));
-        cr.add(Subqueries.propertyIn("workOrder", detachedCr));
-        cr.add(Restrictions.eq("businessUnit",businessUnit));
-
-        List<GWorkOrders> workOrders = (List<GWorkOrders>) cr.list();
-        return workOrders;
+        SQLQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        List<NcAssocWorkOrder> ncAssocWorkOrderList = new ArrayList();
         
+        sql.append("select gwo.WORK_ORDER, gwo.PART_NUMBER, gwo.PART_REVISION, \n");
+        sql.append("gwo.ORDER_QTY, gwo.PROJECT, gwo.PLANNER, gwo.SUBJOB_NUM, \n");
+        sql.append("gwo.CUSTOMER_ID, gwo.ACCT_CLASS_CODE, gwo.WORK_ORDER_TYPE, \n");
+        sql.append("gwo.WO_OFFSET, gwo.WO_PRIORITY, gwo.WORK_SUPERVISOR, \n");
+        sql.append("gwo.ADDDATE, gwo.JOBDATE, gwo.SCH_COMPLETE_DATE, \n");
+        sql.append("gwo.BUSINESS_UNIT, nmwo.ADDED_WO_QTY \n");
+        sql.append("from nc_multiple_work_orders nmwo \n");
+        sql.append("left join g_work_orders gwo on gwo.work_order = nmwo.work_order and gwo.business_unit in (:BU,:MBU) \n");
+        sql.append("where nmwo.ncsn = :ncsn \n");
+        sql.append("and nmwo.business_unit = :BU \n");
+        
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("BU", businessUnit);
+        query.setParameter("MBU", parentBu);
+ 
+        List<Object[]> queryResponse = query.list();
+        if (!queryResponse.isEmpty()){
+            for (Object[] queryRow : queryResponse){                
+                ncAssocWorkOrderList.add(new NcAssocWorkOrder(queryRow));
+            }
+        }
+        return ncAssocWorkOrderList;
     }
     
+    public void updateNcMultipleWorkOrders(List<NcMultipleWorkOrders> deletionList, List<NcMultipleWorkOrders> insertionList) throws Exception {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        SQLQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("delete from nc_multiple_work_orders where ncsn = :ncsn \n");        
+        sql.append("and business_unit = :bu and work_order = :wo ");
+        query = session.createSQLQuery(sql.toString());
+        
+        try {
+            insertionList.forEach((workOrder) -> {                
+                session.save(workOrder);
+            });
+            
+            for (NcMultipleWorkOrders workOrder: deletionList) {
+                query.setParameter("ncsn", workOrder.getNcsn());
+                query.setParameter("wo", workOrder.getWorkOrder());
+                query.setParameter("bu", workOrder.getBusinessUnit());
+                query.executeUpdate();
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
+    }   
 }
