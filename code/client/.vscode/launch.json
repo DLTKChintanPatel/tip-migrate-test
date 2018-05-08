@@ -3,6 +3,15 @@
 	// List of configurations. Add new configurations or edit existing ones.
 	"configurations": [
 		{
+			"request": "attach",
+			"type": "chrome",
+			"name": "Attach to Chrome",
+			"port": 3000,
+			"url": "localhost",
+			"webRoot": "${workspaceFolder}",
+			"userDataDir": true
+		},
+		{
 			// Name of configuration; appears in the launch configuration drop down menu.
 			"name": "Launch src/server/app.js",
 			// Type of configuration.
