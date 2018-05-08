@@ -665,7 +665,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "businessUnit": this.userData.businessUnit,
             }
             self.opListResPromise = self.dataService.getOperationsList(params).then(data =>{
-                $log.info("loadWoOperationsList: " + data.data.workOrderOperationsList.length);
+                $log.info("loadWoOperationsList: ", data);
                 self.domain.originalOperationGridData = [];
                 if (data.data.message){
                     self.warningMessage = data.data.message;
@@ -688,6 +688,10 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             })
         }
+    }
+
+    openWarningModel(){
+        angular.element("#warningModalParent").modal("show");
     }
 
     setLowestWoOpSelected(operationsList, thisScope) {

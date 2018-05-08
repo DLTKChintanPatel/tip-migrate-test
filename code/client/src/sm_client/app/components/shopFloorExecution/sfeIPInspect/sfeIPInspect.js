@@ -6,14 +6,24 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm.controller';
+import ProjectFindForm from '../../common/projectFindForm/projectFindForm.controller';
+import LocationFindForm from '../../common/locationFindForm/locationFindForm.controller';
+import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import OperationFindForm from '../../common/operationFindForm/operationFindForm.controller';
+import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import ProgramFindForm from '../../common/programFindForm/programFindForm.controller';
+import ContractFindForm from '../../common/contractFindForm/contractFindForm.controller';
+//import WarehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm.controller';
 
 import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
 import sfeIpInspectIdent from './sfeIpInspectIdent/sfeIpInspectIdent';
 import sfeIpInspectInspect from './sfeIpInspectInspect/sfeIpInspectInspect';
 import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
-import ipCreateForm from '../../common/ipCreateForm/ipCreateForm';
 
 import ipInspectDomain from '../../ipInspect/ipInspect.domain';
+import ipInspectService from '../../ipInspect/ipInspect.svc';
 
 import template from './sfeIpInspect.html!text';
 //import template from '../../ipInspect/ipInspect.html!text'
@@ -30,10 +40,13 @@ let sfeIpInspectComponent = function(){
     };
 };
 
+// 'warehousefindform',
 let sfeIpInspect = angular.module('sfeipinspect',[
     'ui.router',
     'ui.bootstrap',
-    ipCreateForm.name,
+    'partnumberfindform', 'locationfindform', 'factoryfindform', 'projectfindform', 
+    'workorderfindform', 'operationfindform', 'workcenterfindform',
+    'programfindform', 'contractfindform', 
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,
     sfeIpInspectIdent.name,
@@ -49,6 +62,7 @@ let sfeIpInspect = angular.module('sfeipinspect',[
         });
 })
 .directive('sfeipinspect', sfeIpInspectComponent)
-.factory('ipinspectdomain', ipInspectDomain.factory);
+.factory('ipinspectdomain', ipInspectDomain.factory)
+.factory('ipinspectservice', ipInspectService.factory);
 
 export default sfeIpInspect;
