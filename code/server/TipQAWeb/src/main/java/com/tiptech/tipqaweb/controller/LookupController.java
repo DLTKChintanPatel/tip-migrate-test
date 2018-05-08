@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindStandardTextRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
@@ -65,6 +66,7 @@ import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
@@ -659,6 +661,22 @@ public class LookupController {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new FindOperationResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+        return response;
+    }
+    
+    @RequestMapping( value = "/find/findStandardText", method = RequestMethod.PUT )
+    public FindStandardTextResponseDTO findStandardText( @RequestBody FindStandardTextRequestDTO req ) {
+        FindStandardTextResponseDTO response;
+        
+         try {
+            response = lookupService.findStandardText( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new FindStandardTextResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
 
