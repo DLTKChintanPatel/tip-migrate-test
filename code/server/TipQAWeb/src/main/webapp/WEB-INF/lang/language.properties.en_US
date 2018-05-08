@@ -392,6 +392,8 @@ CHECKED_OUT_BY = Checked Out by
 RELEASED_BY = Released by
 PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
 PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
+PHYSICAL_ACCOUNTABILITY_PREVENT = The NC cannot be closed with the Physical Accountability status not equal to REL (Released)
+PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue?
 UNRELEASE = Unrelease
 
 #ncIdentification.html
@@ -413,6 +415,8 @@ RCVR_WO_PN_WARN = The Part Numbers associated to the Receiver Number and Work Or
 PART_BUYER = Part Buyer
 PART_PLANNER = Part Planner
 OP_DOES_NOT_EXIST_ROUTING = This %1% Operation Code, Step Order, Sub Step Order combination does not exist on the routing
+WO_QTY_TO_NC_HEADER = Work Order Quantity to Nonconformance
+WO_QTY_TO_ADD = Enter Quantity to add to the Nonconformance
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -2248,6 +2252,19 @@ BEGINNING = Beginning
 FORWARD = Forward
 END = End
 
+#IP Create
+FAI_REQUIRED = First Article Inspection Required
+STAND_LOT_INSPECT = Standard Lot Inspection
+REWORK_INSPECT = Rework Inspection
+ENGINEER_INSPECT = Engineering Inspection
+END = End
+OP_ROUTING_ERROR = The Operation Code entered does not exist on the Routing associated with the Work Order
+OP_ROUTING_WARN = The Operation Code entered does not exist on the Routing associated with the Work Order. Do you wish to continue?
+
+#IP Ident
+ENTER_VALID_SUPER = Please enter a valid Work Supervisor before continuing.
+SOFT_VALID_SUPER = The Work Supervisor entered is not valid. Do you wish to continue?
+
 #IpInspection
 TIMESTAMP = Timestamp
 RECORD_TOOLS = Record Tools
@@ -2270,3 +2287,40 @@ CUSTOMER_OVERSIGHT_REQUIRED = Customer Oversight Required
 FAI_DETAIL = FAI Detail
 
 SELECT_AT_LEAST_ONE_SN = Please allocate atleast one Serial Number.
+PIECE = Piece
+FAI_COMPLETE = FAI Complete
+SAMPLE_SIZE = Sample Size
+MIN = Min
+TARGET_MAX = Target Max
+PASS_QUANTITY = Pass Quantity
+FAIL_QUANTITY = Fail Quantity
+<<<<<<< HEAD
+
+#scrum 2
+ACTION_HISTORY = Action History
+ACCEPT_ALL_OPEN_AND_COMPLETE = Accept All Open And Complete
+MODIFY_KEY_DATA = Modify Key Data
+INSPECTOR_REMARKS = Inspector Remarks
+IP_NC_HISTORY = IP/NC History
+PRINT_LABEL = Print Label
+STANDARD_REMARKS = Standard Remarks
+SCRAP = Scrap
+NCR = NCR
+SPLIT = Split
+ADDITIONAL_CHANGES = Additional Changes
+ACCEPTED_QUANTITY_CHANGED = Changed Accepted Quantity
+ACCEPTED_QUANTITY_NEW = New Accepted Quantity
+SCRAPPED_QUANTITY_CHANGED = Changed Scrapped Quantity
+SCRAPPED_QUANTITY_NEW = New Scrapped Quantity
+NONCONFORMING_QUANTITY_CHANGED = Changed Nonconforming Quantity
+NONCONFORMING_QUANTITY_NEW = New Nonconforming Quantity
+CONFIGURATION_CREATED = Configuration Created
+DATE_TRANSACTED = Date Transacted
+UID_CONFIRMED = UID Confirmed
+=======
+INSERT_BLANK = Insert Blank
+INSERT_COMMON = Insert Common
+EDIT_INSERTED = Edit Inserted
+INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
+MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA = Maintain unplanned insertion of additional criteria
+>>>>>>> 5e5b6523911606cc5407e8509239604cfd88a4af

@@ -564,6 +564,11 @@ public class ShopFloorService {
             String str = "G_WORK_ORDERS.ROUTE_TYPE LIKE '" + req.getRouteType() + "'";
             criteria.add( str );
         }
+        
+        if ("S".equals(req.getTraceMethod())) {
+            String str = "exists (select distinct work_order from g_serial_assign where work_order = g_work_orders.work_order and business_unit = '" + bu + "' )";
+            criteria.add( str );            
+        }
 
         List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates );
 

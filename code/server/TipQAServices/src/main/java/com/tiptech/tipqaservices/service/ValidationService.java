@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -45,11 +47,11 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
-import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
@@ -62,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -71,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
@@ -83,7 +87,6 @@ import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
-import com.tiptech.tipqaservices.service.BusinessUnitService;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigDecimal;
@@ -91,7 +94,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -99,13 +101,13 @@ import java.util.Optional;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 /**
  *
@@ -142,7 +144,19 @@ public class ValidationService {
     private static final String NO_RI_MATCH = "The %s entered does not match the %s in the Receiving Inspection record for the entered Part Number.";
 
     @Autowired
-    private ItemDAO itemDAO;
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private ContractDAO contractDAO;
+
+    @Autowired
+    private CustomerDAO customerDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     @Autowired
     private DefectCodesDAO defectCodesDAO;
@@ -151,73 +165,67 @@ public class ValidationService {
     private FactoryDAO factoryDAO;
 
     @Autowired
-    private LocationDAO locationDAO;
-
-    @Autowired
-    private ProgramDAO programDAO;
-
-    @Autowired
-    private PartCriticalityDAO partCriticalityDAO;
-
-    @Autowired
-    private ReceivingDAO receivingDAO;
-
-    @Autowired
-    private SnSetupDAO snSetUpDAO;
-
-    @Autowired
-    private SnProcDAO snProcDAO;
-
-    @Autowired
-    private WorkCenterDAO workCenterDAO;
-
-    @Autowired
-    private OperationDAO operationDAO;
-
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private ToolDAO toolDAO;
-
-    @Autowired
-    private DateUtils dateUtils;
-
-    @Autowired
-    private UserDAO userDAO;
-
-    @Autowired
-    private SupplierDAO supplierDAO;
-
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-
-    @Autowired
-    private BusinessUnitService businessUnitService;
-
-    @Autowired
-    private UserInfo userInfo;
-
-    @Autowired
-    private ContractDAO contractDAO;
+    private GBinLocationCodesDAO gBinLocationCodesDAO;
 
     @Autowired
     private GManufacturerDAO gManufacturerDAO;
 
     @Autowired
-    private CustomerDAO customerDAO;
+    private GPartGroupDAO gPartGroupDAO;
 
     @Autowired
     private GProcessCodesDAO gProcessCodesDAO;
 
     @Autowired
-    private GBinLocationCodesDAO gBinLocationCodesDAO;
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private LocationDAO locationDAO;
+
+    @Autowired
+    private OperationDAO operationDAO;
+
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
+
+    @Autowired
+    private ProgramDAO programDAO;
+
+    @Autowired
+    private ReceivingDAO receivingDAO;
 
     @Autowired
     private RiPoLineItemDAO riPoLineItemDAO;
+    
+    @Autowired
+    private SnProcDAO snProcDAO;
+
+    @Autowired
+    private SnSetupDAO snSetUpDAO;
+
+    @Autowired
+    private SupplierDAO supplierDAO;
+
+    @Autowired
+    private ToolDAO toolDAO;
+
+    @Autowired
+    private UserDAO userDAO;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
+
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
 
     private String constructFailMessage(ValidationType aValidationType, String aField, String aValue) {
         String result;
@@ -230,16 +238,14 @@ public class ValidationService {
 
         switch (aValidationType) {
             case NullAllow:
-                result += String.format(REQUIRED, aField);
+            case Validation:
+                result = "ENTER_VALID_VARIABLE";
                 break;
             case Lookup:
-                result += String.format(LOOK_UP, aField);
-                break;
-            case Validation:
-                result += String.format(VALIDATION, aField);
+                result = "YES_NO_VARIABLE";
                 break;
             default:
-                result += String.format(NOT_FOUND, aField, aValue);
+                result = "";
                 break;
         }
 
@@ -265,6 +271,49 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aPartNumber.equals(aRecord.getPartNumber()) && "A".equals(aRecord.getRStatus()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
+            }
+        }
+
+        return resultPair;
+    }
+    
+    public ResultAndMessage validatePartRev(String aPartNumber, String aPartRev, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        
+        if (commonValidate(aPartNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+        
+            GItemMaster aRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
+            if ( isNull(aRecord) ) {
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "YES_NO_VARIABLE" );
+            } else if ( StringUtils.equals( aPartRev, aRecord.getPartRevision() ) ) {
+                resultPair.setIsSuccessful( true );
+            } else if ( aPartRev.equals( aRecord.getPartRevision() ) ) {
+                resultPair.setIsSuccessful( true );
+            } else {
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "YES_NO_VARIABLE" );
+            }
+        
+        }
+        
+        return resultPair;
+        
+    }
+    
+    public ResultAndMessage validatePartGroup(String aPartGroup, List<String> businessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        
+        if (commonValidate(aPartGroup, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+
+            GPartGroup aRecord = gPartGroupDAO.getPartGroup(aPartGroup, businessUnits);
+            resultPair.isSuccessful = ( !isNull(aRecord) && aPartGroup.equals(aRecord.getPartGroup()) );
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "part group", aPartGroup);
             }
         }
 
@@ -559,7 +608,7 @@ public class ValidationService {
 
     public String validateSkillLevel(List<GSkillsToEmp> userSkills, String expectedSkill) {
         String response = "";
-        if(!StringUtils.isEmpty(expectedSkill)) {
+        if( StringUtils.isNotEmpty(expectedSkill) ) {
             Optional<GSkillsToEmp> optional = userSkills.stream()
                     .filter(x -> expectedSkill.equalsIgnoreCase(x.getSkillLevel())).findFirst();
             if(!optional.isPresent()) {
@@ -584,7 +633,7 @@ public class ValidationService {
         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         StringBuilder message = new StringBuilder(2048);
 
-        if (StringUtils.isEmpty(req.getToolNum())) {  //Blanks are not allowed despite any null allow validation setting.
+        if ( StringUtils.isEmpty(req.getToolNum()) ) {  //Blanks are not allowed despite any null allow validation setting.
             message.append("Please enter a valid Tool Number.");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
@@ -646,7 +695,7 @@ public class ValidationService {
                     }
                     if (!done) {
                         String skillMsg = validateSkillLevel(req.getSkillsToEmpList(), toolRecord.getSkillLevel());
-                        if (!StringUtils.isEmpty(skillMsg)) {
+                        if ( StringUtils.isNotEmpty(skillMsg) ) {
                             message = message.append(String.format("This Tool Recording is not allowed.  The Skill Level '%s' is not obtained or Skill is expired.  ", skillMsg));
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                             response.setAskToContinue(false);
@@ -733,6 +782,24 @@ public class ValidationService {
 
         return resultPair;
     }
+    
+    public ResultAndMessage validateWarehouse(String warehouse, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if (commonValidate(warehouse, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<GWarehouse> list = warehouseDAO.getWarehouseList(aBusinessUnits, warehouse, null, null, null, null);
+            
+            resultPair.isSuccessful = (list.size() > 0);
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Warehouse", warehouse);
+            }
+        }
+
+        return resultPair;
+    }
+
 
     public ResultAndMessage validateManufacturer(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
@@ -1122,6 +1189,24 @@ public class ValidationService {
         }
         return resultPair;
     }
+    
+    public ResultAndMessage validateWorkSupervisor(String loginid, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        
+        if (commonValidate(loginid, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            AcIds user = validateLoginidReturningAcids(loginid, resultPair);
+            
+            resultPair.isSuccessful = ( !isNull(user) && "A".equals( user.getRStatus() ) );
+            if ( ! resultPair.isSuccessful ) {
+                resultPair.message = constructFailMessage(aValidationType, "work supervisor", loginid);
+            }
+        }
+        
+        return resultPair;
+        
+    }
 
     private AcIds validateLoginidReturningAcids(String loginid, ResultAndMessage resultPair) {
         resultPair.isSuccessful = true;
@@ -1208,6 +1293,61 @@ public class ValidationService {
                 resultPair.message = "MFG_PART_NOT_FOUND_IN_DATABASE";
             }
         }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateOpStepAndSubInWO(String workOrder, String operation, Long step, Long substep, List<String> buList, ValidationType valType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        
+        if ( valType == ValidationType.Off ) {
+            resultPair.setIsSuccessful( true );
+            return resultPair;
+        }
+        
+        // get WorkOrder operations
+        List<WorkOrderOperationStepDTO> list = workOrderDAO.getWorkOrderOperationsList(workOrder, buList);
+        boolean found = false;
+        for ( WorkOrderOperationStepDTO dto : list ) {
+            if ( operation != null ) {
+                if ( !operation.equals( dto.getOperationCode() ) ) {
+                    continue;
+                }
+            }
+            if ( step != null ) {
+                if ( dto.getStepOrder() == null ) {
+                    continue;
+                }
+                if ( step != dto.getStepOrder() ) {
+                    continue;
+                }
+            } else {
+                if ( dto.getStepOrder() != null ) {
+                    continue;
+                }
+            }
+            if ( substep != null ) {
+                if ( dto.getStepOrderSub() == null ) {
+                    continue;
+                }
+                if ( substep != dto.getStepOrderSub() ) {
+                    continue;
+                }
+            } else {
+                if ( dto.getStepOrder() != null ) {
+                    continue;
+                }
+            }
+            found = true;
+            break;
+        }
+        resultPair.setIsSuccessful( found );
+        
+        if ( valType == ValidationType.Lookup ) {
+            resultPair.setMessage( "OP_ROUTING_WARN");
+        } else {
+            resultPair.setMessage( "OP_ROUTING_ERROR" );
+        }
+        
         return resultPair;
     }
 

@@ -32,6 +32,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -40,22 +41,25 @@ import javax.servlet.http.HttpServletRequest;
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
 
-    @Autowired
-    private ServletContext context;
-
     final static Logger logger = LogManager.getLogger(IPInspectionController.class);
 
     @Autowired
-    InspectionService inspectionService;
+    private InspectionService inspectionService;
+
+    @Autowired
+    private IpToolUsageService ipToolUsageService;
 
     @Autowired
     private RecordLockingService recordLockingService;
 
     @Autowired
-    private UserService userService;
+    private ServletContext context;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     @Autowired
-    private IpToolUsageService ipToolUsageService;
+    private UserService userService;
 
     @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
     public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
@@ -146,6 +150,23 @@ public class IPInspectionController {
         }
         return req;
     }
+    
+    @RequestMapping(value = "ip/create", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO createIpRecord(@RequestBody IPInspectionResponseDTO req) {
+        IPInspectionResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = inspectionService.createIpRecord(req);
+            }
+        } catch (Throwable th) {
+            response = new IPInspectionResponseDTO();
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            th.printStackTrace();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
@@ -193,8 +214,42 @@ public class IPInspectionController {
         }
         return req;
     }
+    
+    @RequestMapping(value = "ip/unlockLogout", method = RequestMethod.PUT)
+    public @ResponseBody
+    RecordLockingResponseDTO unlockLogout(@RequestBody SaveInspectionRowRequestDTO aRequest, HttpServletRequest request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(userInfo.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }     
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                //logger.debug("Lock has been removed succesfully on closing the Browser.");
+                //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception th) {
+            logger.error(th.getMessage(), th);
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
-    @RequestMapping(value = "/Inspection/Unlock", method = RequestMethod.PUT)
+    @RequestMapping(value = "Inspection/Unlock", method = RequestMethod.PUT)
     public @ResponseBody
     RecordLockingResponseDTO unlockInspection(@RequestBody SaveInspectionRowRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
@@ -202,7 +257,7 @@ public class IPInspectionController {
             if (aRequest != null && aRequest.validate()) {
                 //logger.debug("Lock has been removed succesfully on closing the Browser.");
                 //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
-                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
             }
         } catch (Exception th) {
             logger.error(th.getMessage(), th);

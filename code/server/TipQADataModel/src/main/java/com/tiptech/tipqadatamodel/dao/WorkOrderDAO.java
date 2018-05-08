@@ -5,13 +5,13 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import static jdk.internal.dynalink.support.Guards.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -29,6 +28,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -604,151 +604,111 @@ public class WorkOrderDAO extends BaseDAO {
     
     
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev){
+        StringBuffer sb = new StringBuffer(11000);
+        sb.append("  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n" );
+        sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n" );
+        sb.append("         (SELECT ORDER_QTY\n" );
+        sb.append("          FROM G_WORK_ORDERS\n" );
+        sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n" );
+        sb.append("          AND G_WORK_ORDERS.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" );
+        sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder) AS WORK_ORDER_QTY,\n" );
+        sb.append("         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP) \n" );
+        sb.append("          FROM IP_RECORD \n" );
+        sb.append("          WHERE OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n" );
+        sb.append("          AND WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n" );
+        sb.append("          AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" );
+        sb.append("          AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" );
+        sb.append("          AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" );
+        sb.append("          AND (INSP_STATUS = 'C') \n" );
+        sb.append("          AND (REINSPECT = 'F')) AS IP_COMPLETED_QTY, \n" );
+        sb.append("         (SELECT COUNT (*) \n" );
+        sb.append("          FROM SN_TRANS_HIST \n" );
+        sb.append("          WHERE SN_TRANS_HIST.OPERATION = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n" );
+        sb.append("          AND SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n" );
+        sb.append("          AND SN_TRANS_HIST.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n" );
+        sb.append("          AND SN_TRANS_HIST.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" );
+        sb.append("          AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n" );
+        sb.append("          AND (SN_TRANS_HIST.SERIALNUM IS NOT NULL) \n" );
+        sb.append("          AND (SN_TRANS_HIST.R_STATUS = 'A') \n" );
+        sb.append("          AND (SN_TRANS_HIST.DEFECTNUM <> '0')) AS PREV_FAILED_COUNT, \n" );
+        sb.append("         (SELECT COUNT (*)\n" );
+        sb.append("          FROM NONCONFORM\n" );
+        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" );
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" );
+        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" );
+        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" );
+        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" );
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n" );
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n" );
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n" );
+        sb.append("          AND (NONCONFORM.NCNUMBER IN\n" );
+        sb.append("                (SELECT NCNUMBER\n" );
+        sb.append("                 FROM SN_TRANS_HIST\n" );
+        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n" );
+        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n" );
+        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n" );
+        sb.append("                 AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" );
+        sb.append("                 AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB)\n" );
+        sb.append("              OR (NONCONFORM.NCSN IN\n" );
+        sb.append("                      (SELECT NCSN\n" );
+        sb.append("                       FROM SN_TRANS_HIST\n" );
+        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n" );
+        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n" );
+        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n" );
+        sb.append("                       AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" );
+        sb.append("                       AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))\n" );
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n" );
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n" );
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n" );
+        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n" );
+        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n" );
+        sb.append("                            (SELECT IPSN\n" );
+        sb.append("                             FROM IP_RECORD\n" );
+        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n" );
+        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n" );
+        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n" );
+        sb.append("                             AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" );
+        sb.append("                             AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))))\n" );
+        sb.append("             AS OPEN_NC_COUNT, \n" );
+        sb.append("         (SELECT COUNT (*)\n" );
+        sb.append("          FROM NONCONFORM\n" );
+        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" );
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" );
+        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" );
+        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" );
+        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" );
+        sb.append("          AND (NONCONFORM.NC_STATUS = 'CLS')) AS CLOSED_NC_COUNT,\n" );
+        sb.append("         (SELECT COUNT (*) \n" );
+        sb.append("          FROM NONCONFORM\n" );
+        sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" );
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" );
+        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" );
+        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" );
+        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" );
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n" );
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n" );
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT \n" );
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n" );
+        sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n" );
+        sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n" );
+        sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n" );
+        sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n" );
+        sb.append("           (SELECT MAX(STEP_SN) \n" );
+        sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS \n" );
+        sb.append("            WHERE WORK_ORDER = :workOrder \n" );
+        sb.append("            AND BUSINESS_UNIT = :businessUnit \n" );
+        sb.append("            AND ROUTE_REV <= :routeRev \n" );
+        sb.append("            GROUP BY GROUP_ID) \n" );
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n" );
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n" );
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n" );
+        sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
+        String sql = sb.toString();
         
-        String sql = "  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n" +
-            "         G_OPERATION_HIST.OPERATION_DESC,\n" +
-            "         (SELECT ORDER_QTY\n" +
-            "            FROM G_WORK_ORDERS\n" +
-            "           WHERE G_WORK_ORDERS.WORK_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-            "                 AND G_WORK_ORDERS.BUSINESS_UNIT =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-            "                 AND G_WORK_ORDERS.WORK_ORDER = :workOrder)\n" +
-            "             AS WORK_ORDER_QTY,\n" +
-            "         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP)\n" +
-            "            FROM IP_RECORD\n" +
-            "           WHERE     OPERATION_CODE =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-            "                 AND WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-            "                 AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                 AND STEP_ORDER_SUB =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-            "                 AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-            "                 AND (INSP_STATUS = 'C')\n" +
-            "                 AND (REINSPECT = 'F'))\n" +
-            "             AS IP_COMPLETED_QTY,\n" +
-            "         (SELECT COUNT (*)\n" +
-            "            FROM SN_TRANS_HIST\n" +
-            "           WHERE     SN_TRANS_HIST.OPERATION =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-            "                 AND SN_TRANS_HIST.WORK_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-            "                 AND SN_TRANS_HIST.STEP_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                 AND SN_TRANS_HIST.STEP_ORDER_SUB =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-            "                 AND SN_TRANS_HIST.BUSINESS_UNIT =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-            "                 AND (SN_TRANS_HIST.SERIALNUM IS NOT NULL)\n" +
-            "                 AND (SN_TRANS_HIST.R_STATUS = 'A')\n" +
-            "                 AND (SN_TRANS_HIST.DEFECTNUM <> '0'))\n" +
-            "             AS PREV_FAILED_COUNT,\n" +
-            "         (SELECT COUNT (*)\n" +
-            "            FROM NONCONFORM\n" +
-            "           WHERE     NONCONFORM.WORK_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-            "                 AND NONCONFORM.BUSINESS_UNIT =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-            "                 AND NONCONFORM.OPERATION_CODE =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-            "                 AND NONCONFORM.STEP_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                 AND NONCONFORM.STEP_ORDER_SUB =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-            "                 AND (    (NONCONFORM.NC_STATUS <> 'CLS')\n" +
-            "                      AND (NONCONFORM.NC_STATUS <> 'VD'))\n" +
-            "                 AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n" +
-            "                 AND (   NONCONFORM.NCNUMBER IN\n" +
-            "                             (SELECT NCNUMBER\n" +
-            "                                FROM SN_TRANS_HIST\n" +
-            "                               WHERE     WORK_ORDER = NONCONFORM.WORK_ORDER\n" +
-            "                                     AND BUSINESS_UNIT =\n" +
-            "                                             NONCONFORM.BUSINESS_UNIT\n" +
-            "                                     AND OPERATION = NONCONFORM.OPERATION_CODE\n" +
-            "                                     AND STEP_ORDER =\n" +
-            "                                             G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                                     AND STEP_ORDER_SUB =\n" +
-            "                                             G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB)\n" +
-            "                      OR (NONCONFORM.NCSN IN\n" +
-            "                              (SELECT NCSN\n" +
-            "                                 FROM SN_TRANS_HIST\n" +
-            "                                WHERE     WORK_ORDER = NONCONFORM.WORK_ORDER\n" +
-            "                                      AND BUSINESS_UNIT =\n" +
-            "                                              NONCONFORM.BUSINESS_UNIT\n" +
-            "                                      AND OPERATION = NONCONFORM.OPERATION_CODE\n" +
-            "                                      AND STEP_ORDER =\n" +
-            "                                              G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                                      AND STEP_ORDER_SUB =\n" +
-            "                                              G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))\n" +
-            "                      OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n" +
-            "                      OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n" +
-            "                      OR (NONCONFORM.MOD_LINK_FROM = '')\n" +
-            "                      OR (    (NONCONFORM.MOD_LINK_FROM = 'IP')\n" +
-            "                          AND Nonconform.MOD_LINK_SN IN\n" +
-            "                                  (SELECT IPSN\n" +
-            "                                     FROM IP_RECORD\n" +
-            "                                    WHERE     WORK_ORDER =\n" +
-            "                                                  NONCONFORM.WORK_ORDER\n" +
-            "                                          AND BUSINESS_UNIT =\n" +
-            "                                                  NONCONFORM.BUSINESS_UNIT\n" +
-            "                                          AND OPERATION_CODE =\n" +
-            "                                                  NONCONFORM.OPERATION_CODE\n" +
-            "                                          AND STEP_ORDER =\n" +
-            "                                                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                                          AND STEP_ORDER_SUB =\n" +
-            "                                                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))))\n" +
-            "             AS OPEN_NC_COUNT,\n" +
-            "         (SELECT COUNT (*)\n" +
-            "            FROM NONCONFORM\n" +
-            "           WHERE     NONCONFORM.WORK_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-            "                 AND NONCONFORM.BUSINESS_UNIT =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-            "                 AND NONCONFORM.OPERATION_CODE =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-            "                 AND NONCONFORM.STEP_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                 AND NONCONFORM.STEP_ORDER_SUB =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-            "                 AND (NONCONFORM.NC_STATUS = 'CLS'))\n" +
-            "             AS CLOSED_NC_COUNT,\n" +
-            "         (SELECT COUNT (*)\n" +
-            "            FROM NONCONFORM\n" +
-            "           WHERE     NONCONFORM.WORK_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-            "                 AND NONCONFORM.BUSINESS_UNIT =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-            "                 AND NONCONFORM.OPERATION_CODE =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-            "                 AND NONCONFORM.STEP_ORDER =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-            "                 AND NONCONFORM.STEP_ORDER_SUB =\n" +
-            "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-            "                 AND (    (NONCONFORM.NC_STATUS <> 'CLS')\n" +
-            "                      AND (NONCONFORM.NC_STATUS <> 'VD'))\n" +
-            "                 AND (NONCONFORM.MOD_LINK_FROM = 'NC'))\n" +
-            "             AS OPEN_FAILCHAIN_NC_COUNT\n" +
-            "    FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS\n" +
-            "         LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST\n" +
-            "             ON     (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE =\n" +
-            "                         G_OPERATION_HIST.OPERATION_CODE)\n" +
-            "                AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION =\n" +
-            "                         G_OPERATION_HIST.REVISION)\n" +
-            "                AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList))\n" +
-            "   WHERE     G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN\n" +
-            "                 (  SELECT MAX (STEP_SN)\n" +
-            "                      FROM G_WORK_ORDER_OPERATION_STEPS\n" +
-            "                     WHERE     WORK_ORDER = :workOrder " +
-            "                           AND BUSINESS_UNIT = :businessUnit \n" +
-            "                           AND ROUTE_REV <= :routeRev \n" +
-            "                  GROUP BY GROUP_ID)\n" +
-            "         AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder)\n" +
-            "         AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit)\n" +
-            "         AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A')\n" +
-            "ORDER BY STEP_ORDER, STEP_ORDER_SUB";
+        logger.debug(sql);
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
@@ -763,6 +723,42 @@ public class WorkOrderDAO extends BaseDAO {
         response.setWorkOrderOperationsList(resultList);
         return response;
     
+    }
+    
+    public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, List<String> businessUnitList) {
+        StringBuffer sb = new StringBuffer(512);
+        sb.append("SELECT G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n" );
+        sb.append("       G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n" );
+        sb.append("       G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" );
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n" );
+        sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder \n" );
+        sb.append("      AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnits ) \n" );
+        sb.append("      AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' \n" );
+        sb.append("ORDER BY ROUTE_REV DESC, STEP_ORDER, STEP_ORDER_SUB" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameter("workOrder", workOrder);
+        
+        List<Object[]> queryResult = query.list();
+        
+        List<WorkOrderOperationStepDTO> response = new ArrayList<>();
+        
+        for(Object[] element : queryResult) {
+            WorkOrderOperationStepDTO dto = new WorkOrderOperationStepDTO();
+            dto.setOperationCode( (String) element[0] );
+            if ( element[1] != null ) {
+                dto.setStepOrder( ((BigDecimal) element[1]).longValueExact() );
+            }
+            if ( element[2] != null ) {
+                dto.setStepOrderSub( ((BigDecimal) element[2]).longValueExact() );
+            }
+            
+            response.add( dto );
+        }
+        
+        return response;
     }
     
     private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{

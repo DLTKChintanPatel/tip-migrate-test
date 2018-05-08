@@ -39,6 +39,7 @@ public class SFEFindWorkOrderRequestDTO {
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
     private String routeType;
+    private String traceMethod;
 
     public SFEFindWorkOrderRequestDTO () {
     }
@@ -235,4 +236,11 @@ public class SFEFindWorkOrderRequestDTO {
         this.routeType = routeType;
     }
 
+    public String getTraceMethod() {
+        return traceMethod;
+    }
+
+    public void setTraceMethod(String traceMethod) {
+        this.traceMethod = traceMethod;
+    }
 }

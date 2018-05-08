@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -25,7 +26,6 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
-import com.tiptech.tipqaservices.dto.GWorkOrdersListDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
@@ -1242,14 +1242,31 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/getAssociatedWorkOrders", method = RequestMethod.PUT)
     public @ResponseBody
-    GWorkOrdersListDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
-        GWorkOrdersListDTO response = null;
+    NcAssocWorkOrdersListDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
+        NcAssocWorkOrdersListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getAssociatedWorkOrders(req);
             }
         } catch (Exception e) {
-            response = new GWorkOrdersListDTO();
+            response = new NcAssocWorkOrdersListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+
+    @RequestMapping(value = "/nc/updateAssociatedWorkOrders", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateAssociatedWorkOrders(@RequestBody NcAssocWorkOrdersListDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updateAssociatedWorkOrders(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
