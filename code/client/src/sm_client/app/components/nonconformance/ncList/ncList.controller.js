@@ -20,6 +20,7 @@ class NcListController extends NonconformanceController {
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled(false);
         this.selectedCheckedStatus = null;
+        this.repaintGrid = false;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder
@@ -211,6 +212,11 @@ class NcListController extends NonconformanceController {
                 if (Object.keys(self.domain.getNcData()).length == 0) {
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
+
+                if (self.repaintGrid) { // grid isn't always loading showing all data
+                    self.repaintGrid = false;
+                    dataGrid.repaint();
+                }
             }
         }
         gridConfig['onSelectionChanged'] = (e) => {
@@ -270,6 +276,7 @@ class NcListController extends NonconformanceController {
                     self.domain.setNcList(data.data.ncList);
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;
+                    self.repaintGrid = true;
                 }
                 self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                 // var dataGrid = getGridInstance(self.ncListGridContainer);

@@ -868,7 +868,7 @@ class IpInspectIdentController extends IpInspectController{
 
     setScreenViewOnly() {
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);   
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     auditTrail() {
