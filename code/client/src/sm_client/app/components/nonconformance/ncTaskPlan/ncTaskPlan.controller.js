@@ -183,10 +183,10 @@ class NcTaskPlanController extends NonconformanceController {
             }
             gridConfig['onCellClick'] = (clickedCell) =>{
                 $log.info('onCellClick ', clickedCell);
-                // var self = this;
-                // this.onCellClick(clickedCell, self);
-                clickedCell.component.selectRows(clickedCell.key, false);
-                this.selectTask = true;
+                if(clickedCell.columnIndex != 0){ //Exclude multi select checkbox
+                    clickedCell.component.selectRows(clickedCell.key, false);
+                    this.selectTask = true;
+                }
             }
             gridConfig['customizeColumns'] = (columns) => {
             var self1 = this;

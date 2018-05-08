@@ -168,7 +168,9 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
         gridConfig['onCellClick'] = (e) =>{
             $log.info('onCellClick ', e);
-            e.component.selectRows(e.key, false);
+            if(e.columnIndex != 0){ //Exclude multi select checkbox
+                e.component.selectRows(e.key, false);
+            }
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);  
