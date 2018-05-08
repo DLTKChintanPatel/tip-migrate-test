@@ -7,10 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import warehouseFindFormComponent from './warehouseFindForm.component';
-import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
-import TipqaUi from '../../common/tipqaUi/tipqaUi';
+// import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
+// import TipqaUi from '../common/tipqaUi/tipqaUi';
 
-let warehouseFindFormModule = angular.module('warehousefindform', [
+let warehouseFindFormModule = angular.module( 'warehousefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
 .directive('tipwarehousefindform', warehouseFindFormComponent);

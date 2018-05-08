@@ -8,9 +8,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ipInspectIdentComponent from './ipInspectIdent.component';
 import ipInspectIdentService from './ipInspectIdent.svc';
+import ProgramFindForm from '../../common/programFindForm/programFindForm.controller';
+import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 let IpInspectIdent = angular.module('ipinspectident', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'locationfindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'programfindform', 'loginidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

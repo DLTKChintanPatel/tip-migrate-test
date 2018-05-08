@@ -16,4 +16,5 @@ class IpInspectService {
 }
 
 IpInspectService.factory.$inject = ['dataService'];
+
 export default IpInspectService;

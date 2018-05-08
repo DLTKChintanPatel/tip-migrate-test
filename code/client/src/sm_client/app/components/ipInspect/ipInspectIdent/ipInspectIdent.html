@@ -19,13 +19,13 @@
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disable="vm.fieldRO" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disable="vm.fieldRO" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disable="vm.fieldRO" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
         <div>
@@ -44,7 +44,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].warningMessage}}
+                {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
@@ -52,3 +52,7 @@
         </div>
     </div>
 </div>
+
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

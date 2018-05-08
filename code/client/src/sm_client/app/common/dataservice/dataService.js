@@ -457,6 +457,10 @@ class DataService {
         return this.doPut('ip/inspectDetail', qryParms);
     }
 
+    createIpRecord(params) {
+        return this.doPut('ip/create', params);
+    }
+
     getTcSetup(qryParms) {
         return this.doPut('traceableConfiguration/setup', qryParms);
     }
@@ -2573,6 +2577,14 @@ class DataService {
 
     findWarehouseList(params){
         return this.doPut('find/getWarehouse',params)
+    }
+
+    unlockIP(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('ip/unlockLogout', params);
+        } else {
+            return this.doPut('Inspection/Unlock', params);
+        }
     }
 
     findCommonCriteriaIpList(params){
