@@ -208,7 +208,6 @@ class NcListController extends NonconformanceController {
                     });
                 }
 
-                // var rowData = self.domain.getSelectedListRow();
                 if (Object.keys(self.domain.getNcData()).length == 0) {
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
@@ -273,6 +272,8 @@ class NcListController extends NonconformanceController {
                     self.firstLoad = true;
                 }
                 self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
+                // var dataGrid = getGridInstance(self.ncListGridContainer);
+                // dataGrid.refresh();
                 $log.info('RESULTS: ', data);
             });
     }

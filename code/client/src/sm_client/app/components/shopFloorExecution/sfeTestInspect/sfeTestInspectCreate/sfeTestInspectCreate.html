@@ -174,8 +174,7 @@
                         ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Std Remark</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly">
                         Timestamp</button>
-                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" style="width: 98px" data-target="#tiRecordTools" ng-disabled="vm.recordIsViewOnly"
-                        ng-hide="vm.isRecordToolsHidden">Record Tools</button>
+                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()">Record Tools</button>
                 </div>
             </div>
             <!-- Custom Popup -->
@@ -396,43 +395,36 @@
         </div>
     </div>
     <!-- end of container-->
-    <!-- Record Tools Modal -->
-    <div class="modal fade" id="tiRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+
+    <!-- Shop Data Modal -->
+    <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <h5 class="modal-title text-left">Tool Usage Entry</h5>
-                        </div>
-                        <div class="col-sm-7">
-                            <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.deleteTool()">Delete Selected Tools</button>
-                            <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">Test / Inspection</button>
-                        </div>
-                    </div>
+                    <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <label for="txtToolNumber">Tool Number:</label>
-                            <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-class="{'required-field': vm.validations.reqTool.required}"
-                                ng-readonly="vm.toolNumEntry.toolBeingValidated">
-                            <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.addTool()">Add</button>
-                        </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
+                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <div class="row">
-                                <div class="col-sm-12" style="height: 300px">
-                                    <div id="tiToolUsageGridContainer" style="height: 300px" dx-data-grid="vm.tiToolUsageGridConfiguration"></div>
-                                </div>
-                            </div>
-                        </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="height: 300px">
+                        <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
                     </div>
+                </div>
+            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
+    
     <!-- warring message model -->
     <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">

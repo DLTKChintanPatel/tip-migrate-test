@@ -363,6 +363,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     checkFromState(){
         if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
             this.$state.go('app.sourceinspection.sourceresults');
+        }else if(this.siState =="app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate"){
+            this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
         }
     }
 

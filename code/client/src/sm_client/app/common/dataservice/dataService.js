@@ -1592,7 +1592,7 @@ class DataService {
     getNcActionHistoryList(params){
         return this.doPut('nc/actionHistory', params);
     }
-    
+
     getNcTypeList(params){
         return this.doPut('nc/getNcTypes', params);
     }
@@ -1754,6 +1754,10 @@ class DataService {
 
     getNCApprovals(params){
         return this.doPut('nc/ApprovalsList', params);
+    }
+
+    getAssociatedWorkOrders(params){
+        return this.doPut('nc/getAssociatedWorkOrders', params);
     }
 
     // DEMO FOR CREE
@@ -2600,6 +2604,22 @@ class DataService {
 
     getAttachment(params){
         return this.doPut('/getAttachment', params);
+    }
+
+    getMemoHistText(params){
+        return this.doPut('/getMemoHist', params);
+    }
+
+    ipInsertCommonCriteria(params){
+        return this.doPut('/IPInspection/insertcommoncriteria', params)
+    }
+
+    ipDeleteCriteria(params){
+        return this.doPut('/IPInspection/delete', params)
+    }
+
+    findStandardText(params){
+        return this.doPut('/find/findStandardText', params)
     }
 
     static factory($q, $http, restService) {

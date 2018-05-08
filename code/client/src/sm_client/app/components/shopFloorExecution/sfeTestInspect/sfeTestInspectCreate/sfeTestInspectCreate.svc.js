@@ -375,6 +375,8 @@ class sfeTestInspectCreateService {
             componentPart: params.partNumber,
             componentSerial: params.serialNumber,
             refDesignator: params.refDesignator,
+            supplier: params.supplier,
+            siteCode: params.siteCode
         };
     }
     saveTestInspect(params){

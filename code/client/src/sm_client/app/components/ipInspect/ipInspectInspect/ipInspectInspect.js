@@ -8,12 +8,14 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ipInspectInspectComponent from './ipInspectInspect.component';
 import ipInspectInspectService from './ipInspectInspect.svc';
+import CommonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
+import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let ipInspectInspect = angular.module('ipinspectinspect', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'commoncriteriafindform', 'memotextfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

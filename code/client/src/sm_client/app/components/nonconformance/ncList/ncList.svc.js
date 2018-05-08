@@ -21,7 +21,8 @@ class ncListService {
     getNcTypeList() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            businessUnit: userData.businessUnit
+            businessUnit: userData.businessUnit,
+            modLinkFrom: 'NC'
         }
         return this.dataService.getNcTypeList(request).then(result => result.data);
     }

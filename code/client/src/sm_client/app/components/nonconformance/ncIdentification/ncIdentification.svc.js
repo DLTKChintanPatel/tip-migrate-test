@@ -36,7 +36,7 @@ class ncIdentificationService {
 
     getTraceByLotGridColumns(lang,isTraceBySerial){
         let columns = [
-          
+
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
@@ -62,14 +62,14 @@ class ncIdentificationService {
                 caption: lang.DATE_CODE,
                 allowEditing: true
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY,
                 validationRules: [{ type: "required", message: 'Quantity can not be empty'  }],
                 dataType: 'number',
                 allowEditing: !isTraceBySerial
-            }, 
+            },
         ];
         return columns;
     }
@@ -126,100 +126,147 @@ class ncIdentificationService {
         return columns;
     }
 
-    // getAssigneeListGridColumns(lang){
-    //     let columns = [
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'departmentCode',
-    //             caption: lang.DEPARTMENT_CODE,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'departmentName',
-    //             caption: lang.DEPARTMENT_NAME,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'departmentNumber',
-    //             caption: lang.DEPARTMENT_NUMBER,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'modelNumber',
-    //             caption: lang.MODEL_NUMBER,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'commodityCode',
-    //             caption: lang.COMMODITY_CODE,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'loginId',
-    //             caption: lang.LOGIN_ID,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'forceLoginIdUse',
-    //             caption: lang.FORCE_LOGINID_USE,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'apprGrp',
-    //             caption: lang.APPR_GRP,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'groupName',
-    //             caption: lang.GRP_NAME,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'description',
-    //             caption: lang.DESCRIPTION,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'ncEscalationEmailUser',
-    //             caption: lang.NC_ESCALATION_EMAIL_USER,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'firstName',
-    //             caption: lang.FIRST_NAME,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'lastName',
-    //             caption: lang.LAST_NAME,
-    //         },
-
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'telephone',
-    //             caption: lang.TELEPHONE_NUMBER,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'email',
-    //             caption: lang.EMAIL,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'titleOccupation',
-    //             caption: lang.TITLE_OCCUPATION,
-    //         },
-    //         {
-    //             alignment: 'center',
-    //             dataField: 'businessUnit',
-    //             caption: lang.BUSINESS_UNIT,
-    //         },
-    //     ]
-
-    //     return columns;
-          
-    // }
-
+    getAssociatedWoGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'orderQty',
+                caption: lang.ORDER_QTY,
+                dataType: 'number',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption: lang.PROJECT,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'subjobNum',
+                caption: lang.SUBJOB_NUM,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerId',
+                caption: lang.CUSTOMER_ID,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'acctClassCode',
+                caption: lang.ACCT_CLASS_CODE,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrderType',
+                caption: lang.WORK_ORDER_TYPE,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'woOffset',
+                caption: lang.WO_OFFSET,
+                dataType: 'number',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'woPriority',
+                caption: lang.WO_PRIORITY,
+                dataType: 'number',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'workSupervisor',
+                caption: lang.WORK_SUPERVISOR,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'adddate',
+                caption: lang.ADDDATE,
+                dataType: 'date',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'jobdate',
+                caption: lang.JOBDATE,
+                dataType: 'date',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'schCompleteDate',
+                caption: lang.SCH_COMPLETE_DATE,
+                dataType: 'date',
+                width: '100',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+                dataType: 'string',
+                width: '100',
+                allowEditing: false
+            },
+        ];
+        return columns;
+    }
     findAssignee(params){
         return this.dataService.findAssigneeList(params).then(result => result.data);
     }

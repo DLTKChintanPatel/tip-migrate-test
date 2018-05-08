@@ -55,7 +55,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -69,7 +69,7 @@
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -88,7 +88,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title text-center">{{vm.vari[0].NC_WORKFLOW}}</h3>
+                <h4 class="modal-title text-center">{{vm.vari[0].NC_WORKFLOW}}</h4>
             </div>
             <div class="modal-body">
                 <div class="tipitem margin-betn-divs">
@@ -172,12 +172,13 @@
         </div>
     </div>
 </div>
+
 <!-- Physical Accountability data modal -->
 <div class="modal fade" id="physicalAccountabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3 class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</h3>
+                    <h4 class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</h4>
                 </div>
                 <div class="modal-body">
                     <div class="tipitem margin-betn-divs">
@@ -268,7 +269,7 @@
 </div>
 
 <!-- For Serial warning model -->
-<div class="modal" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -283,7 +284,7 @@
 </div>
 
 <!-- For Serial warning model -->
-<div class="modal" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -297,7 +298,7 @@
 </div>
 
 <!-- For Lot warning model -->
-<div class="modal" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -311,7 +312,7 @@
     </div>
 </div>
 
-<div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -326,7 +327,7 @@
 
 
 <!-- Tracebility model -->
-<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
@@ -351,7 +352,7 @@
 </div>
 
 <!--Trace by Lot model -->
-<div class="modal" id="traceByLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="traceByLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
@@ -401,7 +402,7 @@
 </div>
 
 <!--Trace by Serial model -->
-<div class="modal" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
@@ -478,6 +479,55 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceBySerialOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="associatedWorkOrders" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 10%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vm.vari[0].ASSOCIATED_WORK_ORDERS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-sm-12">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevAssocWO()" ng-click="vm.navigateAssocWo(0)"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowPrevAssocWO()" ng-click="vm.navigateAssocWo(-1)"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNextAssocWO()" ng-click="vm.navigateAssocWo(1)"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNextAssocWO()" ng-click="vm.navigateAssocWo(vm.assocWoCount)"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" ng-disabled="!vm.canAddAssocWO()" ng-hide="vm.hideCreateAssocWO()" ng-click="vm.addAssocWO()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.canDeleteAssocWO()" ng-hide="vm.hideDeleteAssocWO()" ng-click="vm.deleteAssocWO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    </div>
+<!--                     <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSaveAssocWO()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancelAssocWO()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
+                </div>
+
+                <div class="row margin-betn-divs">
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber">
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="partNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn">
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control" id="workOrder" ng-disabled="true"  ng-value="vm.currentAssocWo.workOrder">
+                    </div>
+                </div>
+
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.associatedWoListGridContainer" gridconfig="vm.associatedWoListGridConfig" results="vm.associatedWoListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelAssociatedWO()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.saveAssociatedWO()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

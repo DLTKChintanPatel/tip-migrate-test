@@ -20,6 +20,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.service = sfeTestInspectCreateService;
 
         this.multiDefectGridContainer = 'multiDefectGridContainer';
+        this.shopToolsGridContainer = "shopToolsGridContainer";
+        this.shopToolsGridData =[];
         this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
         this.initEnableDisableFlags();
@@ -117,7 +119,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
-        this.getTIRecordToolsGridSettings();
         this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
         this.tiBOMPartRevGridConfiguration = this.service.gettiBOMPartRevGridConfiguration(this);
         $('.modal-backdrop').remove();
@@ -284,7 +285,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
                 if (found) {
                     e.cellElement.attr('title', tooltip);
-            }
+                }
             }
         });
     }
@@ -309,7 +310,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     editorPrepared(e) {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
-                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
+                let key = e.row.data;
+                //getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
                 for(var i=0; i<this.dataObject.defectCodeList.length; i++){
                     if(this.dataObject.defectCodeList[i].defectCode == evt.value){
                         key.failChainRequired = this.dataObject.defectCodeList[i].forceFailChain === "T";
@@ -541,9 +543,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     loginId: this.dataService.getUser().getLoginId(),
                     partNumber: row.partNumber,
                     serialNumber: row.serialNumber,
-                    refDesignator: row.refDesignator
+                    refDesignator: row.refDesignator,
+                    supplier: null,
+                    siteCode: null,
+                    isNcRequired: row.isNcRequired
                 }
-                defects.push(this.service.createNCDefectRecord(param));
+                if(param.isNcRequired == true){
+                    defects.push(this.service.createNCDefectRecord(param));
+                }
+                
             });
         } else {
             let param = {
@@ -555,11 +563,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 loginId: this.dataService.getUser().getLoginId(),
                 partNumber: this.componentDetails.partNumber,
                 serialNumber: this.componentDetails.serialNumber,
-                refDesignator: this.componentDetails.refDesignator
+                refDesignator: this.componentDetails.refDesignator,
+                supplier: this.componentDetails.supplier,
+                siteCode: this.componentDetails.siteCode
             }
             defects.push(this.service.createNCDefectRecord(param));
         }
-
+        
         let nonconformanceListDto = {
                 modLinkSn: null,
                 modLinkFrom: "SN",
@@ -569,7 +579,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 ncQtyInsp: this.inspQty,
                 traceableElements: traceableElements,
                 defects: defects,
-                partNumber: this.dataObject.partNumber
+                partNumber: this.dataObject.partNumber,
+                workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                lineNumber: 0,
+                releaseNumber: 0
         }
         //if (this.isSerialized){
             setTimeout(()=>{
@@ -1370,44 +1386,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
         grid.saveEditData();
     }
+
     addTool() { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
-            this.validateToolNumber();
+            this.validateAndSaveToolNumberEntry();
         }
     }
-    getTIRecordToolsGridSettings() {
-        $log.info('TestInspectCreateController.getTIRecordToolsGridSettings()');
 
-        this.tiToolUsageGridConfiguration = this.service.renderTIRecordToolsGrid(super.getUser());
-        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
-        //focus on the window is shown instead of using auto focus in the html
-        $('#ipRecordTools').on('shown.bs.modal', function () {
-           $('#txtToolNumber').focus();
-            $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height', 300);
-        });
-        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
-        //keys to process the tool number entered in the text box
-        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault(); //stops the tab key from moving to the next field
-                this.addTool();
-            }
-        });
-    }
-    saveToolNumEntered() {
-        let newTool = angular.copy(this.toolNumEntry);
-        this.dataObject.toolUsageData.push(newTool);
-        this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
-        this.toolNumEntry.toolNumDesc = "";
-    }
-    validateToolNumber() {
-        //Check for duplicate entry for this criteria.
+    validateAndSaveToolNumberEntry() {
+        //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
-        this.service.validateToolNumber(this.toolNumEntry.toolNum, this.dataObject.toolUsageData, this.dataObject.skillsToEmpList, this.dataObject.snSetup.gageValidate).then(validation => {
+        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.snSetup.gageValidate).then(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
-            this.toolNumEntry.toolBeingValidated = false;
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
@@ -1422,12 +1413,124 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.toolNumEntry.toolNumDesc = "";
                 }
             } else {
-                this.saveToolNumEntered();
+                this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData);
             }
         });
     }
 
-     stripMetaTitleTag(textHTML){
+    validateToolNumber(toolNum, toolUsage, gageValidate) {
+        var deferred = this.$q.defer();
+        let validation = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum);
+        });
+
+        if (dupExits){
+            validation.validated = false;
+            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.askToContinue = false;
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else {
+            this.doToolValidation(toolNum, gageValidate).then(result => {
+                deferred.resolve(result);
+            });
+        }
+        return deferred.promise;
+    }
+
+    doToolValidation(toolNum, gageValidate){
+        //call server to validate tool and skill.
+        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result =>{
+            return {validated: result.data.validated, message: result.data.message, askToContinue: result.data.askToContinue, toolNumDesc: result.data.toolNumDesc};
+        });
+    }
+
+    saveToolNumEntered(toolNumEntry, shopToolsGridData) {
+            //add tool to grid.
+            let newTool = {
+                moduleSn: 0,
+                module: "SN",
+                toolNum: toolNumEntry.toolNum,
+                loginid: this.userData.loginId,
+                dateUsed: 0,
+                businessUnit: this.userData.businessUnit,
+                partNumber: this.domain.selectedWorkOrderData.partNumber,
+                workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+                operation: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                gtMasterUsagePk: 0
+            };
+            $log.info('New Tool entered. ', newTool);
+            //Save to database
+            return this.saveTool(newTool).then(result => {
+                if (result.sfeToolUsageDTO) {
+                    shopToolsGridData.push(result.sfeToolUsageDTO);
+                }
+            }).then(() => {
+            //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();
+            this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
+            this.toolNumEntry.toolNumDesc = "";
+        });
+    }
+
+    saveTool(sfeToolUsageRec){
+        return this.dataService.sfeSaveTool(sfeToolUsageRec).then(result => result.data);
+    }
+
+    deleteTool() {
+        self = this;
+        let dataGrid = getGridInstance(self.shopToolsGridContainer);
+        let rows = dataGrid.getSelectedRowKeys();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
+        }
+    }
+
+    deleteToolData(toolNum, shopToolsGridData) {
+        let index = -1;
+        for(let i = 0; (i < shopToolsGridData.length) && (index == -1); i++ ){
+            if (shopToolsGridData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+
+        if (index > -1) {
+            let params = {
+                toolNum:shopToolsGridData[index].toolNum,
+                operation: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.sfeDeleteTool(params).then(result => result.data);   //Delete from database.
+            shopToolsGridData.splice(index,1);  //Delete tool from tool storage array.
+        }
+    }
+
+    clickHideWarning() {
+        $log.info('clickHideWarning');
+        angular.element('#warningMess').modal('hide');
+        this.doFocus();
+    }
+    clickHideWarningYesNo() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.toolNumEntry.toolNum = "";
+        this.toolNumEntry.toolNumDesc = "";
+        this.doFocus();
+    }
+    modalContinue() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.modalYesEvent(this.toolNumEntry, this.shopToolsGridData);
+        this.modalYesEvent = null;
+        this.doFocus();
+    }
+
+    stripMetaTitleTag(textHTML){
         let htmlText = textHTML;
         let wrapped = $("<div>" + htmlText + "</div>");
         wrapped.find("meta").remove();
@@ -1479,6 +1582,41 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         }
 
+    }
+
+    shopData(){
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
+            let params = {
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                partNumber: this.domain.selectedWorkOrderData.partNumber,
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getShopRecordToolsData(params)
+                .then(data => {
+                    $log.info('get shopTools Data: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message
+                        angular.element("#warningModalParent").modal("show")
+                    } else {
+                        angular.element("#shopDataModal").modal("show")
+                        if(data.data.sfeToolUsage){
+                            this.shopToolsGridData = data.data.sfeToolUsage;
+                            this.domain.setSnSetup(data.data.snSetup);
+                        }else{
+                            this.shopToolsGridData =[];
+                        }
+                        this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                    }
+                });
+        }
+        else{
+            angular.element("#shopDataModal").modal("show")
+            this.shopToolsGridData =[];
+            this.shopToolsGridConfig = this.getShopToolsGridConfig();
+        }
     }
 
     setForceCompDetailParam(data){

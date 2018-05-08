@@ -3,6 +3,7 @@ import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { checkItemMasterControl } from '../../../common/itemMasterControlForm/itemMasterControlForm.controller';
 import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
@@ -92,11 +93,16 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 this.selectedDescription = data.partDescription;
                 this.selectedPartOnHold = data.partIsOnHold;
                 this.userHasSkillLevel = data.userHasSkillLevel;
+                this.selectedOperationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+                this.selectedStepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                this.selectedStepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
                 
                 if (!this.userHasSkillLevel){
-                    this.disabledMessage = "Skill not assigned";
+                    this.warningMessage = this.vari[0].SKILL_REQ_1 + this.selectedOperationCode + this.vari[0].SKILL_REQ_2 + this.selectedStepOrder + this.vari[0].SKILL_REQ_3 + this.selectedStepOrderSub + this.vari[0].SKILL_REQ_4;
+                    angular.element('#warningMess').modal('show');
                 } else if (this.selectedPartOnHold){
-                    this.disabledMessage = "Part on hold";
+                    this.warningMessage = this.vari[0].PART_ON_HOLD_ITEM_MASTER;
+                    angular.element('#warningMessYesNo').modal('show');
                 }
 
                 if ((data.testInspectList && data.testInspectList.length === 0) && (this.userHasSkillLevel && !this.selectedPartOnHold)) {
@@ -107,7 +113,12 @@ class SfeTestInspectListController extends SfeTestInspectController {
             });
         
         }
-    }    
+    }
+    modalContinue(){
+        // Allow user to click & view current Part Hold details
+        checkItemMasterControl(this, this.selectedPartNumber, null, true);
+    }
+ 
     navToTestInspectDetail(data, autoNavigated) {
         let parms = {};
         $log.info('navToTestInspectDetail');
