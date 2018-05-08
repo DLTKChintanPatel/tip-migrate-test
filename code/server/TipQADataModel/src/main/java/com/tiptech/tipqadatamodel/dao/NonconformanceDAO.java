@@ -1665,7 +1665,7 @@ public class NonconformanceDAO extends BaseDAO {
 
     }
     
-    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+//    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
     public List<NcAssocWorkOrder> getAssociatedWorkOrders(Long ncsn, String businessUnit, String parentBu){
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = null;
