@@ -415,79 +415,83 @@ class NcIdentificationController extends NonconformanceController {
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
-                            let reqParams = {
-                                ncnumber:data.nonconformance.ncnumber,
-                                loginId:this.userData.loginId,
-                                businessUnit:this.userData.businessUnit,
-                                ncsn: data.nonconformance.ncsn,
-                                siteCode: this.ncRecord.siteCode,
-                                supplierNumber: this.ncRecord.ncSupplier,
-                                securityGroups: this.userData.securityGroups
-                            }
-                            this.ncIdentificationService.getNcRecord(reqParams).
-                                then(ncData => {
-                                    if(ncData.message){
-                                        this.warningMessage = ncData.message;
-                                        angular.element('#warningMess').modal('show');
-                                    }else{
-
-                                        if(this.ncRecord.ncsn){
-                                            this.domain.setNcData(ncData);
-                                            this.ncRecord = ncData.ncRecord;
-                                            super.setHeaderInfo(this.ncRecord, this.parentScope);
-                                            this.formatDate();
-                                        }else{
-                                            this.domain.setNcData(ncData);
-                                            this.ncRecord = ncData.ncRecord;
-                                            super.setHeaderInfo(this.ncRecord, this.parentScope);
-                                            this.formatDate();
-                                            let row = {
-                                                ncSupplier: this.ncRecord.ncSupplier,
-                                                siteCode:   this.ncRecord.siteCode,
-                                                ncNumber: this.ncRecord.ncnumber,
-                                                ncType: this.ncRecord.ncType,
-                                                ncStatus:   this.ncRecord.ncStatus,
-                                                ncPartNumber:   this.ncRecord.ncPn,
-                                                ncDateCreated: this.ncRecord.ncDateCreat,
-                                                ncDateClosed: this.ncRecord.ncDateCls,
-                                                ncSummary: this.ncRecord.ncSummary,
-                                                ncPo: this.ncRecord.ncPo,
-                                                ncLn: this.ncRecord.ncLn,
-                                                releaseNum: this.ncRecord.releaseNum,
-                                                isNcViewOnly: false
-                                            }
-
-                                            let ncList = this.domain.getNcList();
-                                            ncList.push(row);
-                                            this.domain.setNcList(ncList);
-                                            this.domain.currentNcRecordIndex = (this.domain.getCurrentGridResults().length);
-                                            this.ncRecord.isNcViewOnly = false;
-                                            this.domain.setSelectedListRow(row);
-                                        }
-
-                                        if(this.isNcUpdating){
-                                            this.updateViews();
-                                            this.isNcUpdating = false;
-                                            this.isNcCreating = false;
-                                            this.paDateCheckedStatus = null;
-                                            this.isPaCommentsUpdating = false;
-                                            this.paUpdatedComments = null;
-                                        }
-                                        else{
-                                            this.domain.setNcType({});
-                                            super.navigateToPage('ncdiscrepancy');
-                                        }
-                                        if(this.userData.restrictSupplier) {
-                                            this.getDefaultContacts();
-                                        }
-                                        this.userAcceptedAllWarnings = false;
-                                    }
-                                })
+                            this.getNcRecordInfo(data);
                     }
                 });
             }
 
         }
+    }
+
+    getNcRecordInfo(data){
+        let reqParams = {
+            ncnumber:data ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
+            loginId:this.userData.loginId,
+            businessUnit:this.userData.businessUnit,
+            ncsn: data ? data.nonconformance.ncsn : this.ncRecord.ncsn,
+            siteCode: this.ncRecord.siteCode,
+            supplierNumber: this.ncRecord.ncSupplier,
+            securityGroups: this.userData.securityGroups
+        }
+        this.ncIdentificationService.getNcRecord(reqParams).
+            then(ncData => {
+                if(ncData.message){
+                    this.warningMessage = ncData.message;
+                    angular.element('#warningMess').modal('show');
+                }else{
+
+                    if(this.ncRecord.ncsn){
+                        this.domain.setNcData(ncData);
+                        this.ncRecord = ncData.ncRecord;
+                        super.setHeaderInfo(this.ncRecord, this.parentScope);
+                        this.formatDate();
+                    }else{
+                        this.domain.setNcData(ncData);
+                        this.ncRecord = ncData.ncRecord;
+                        super.setHeaderInfo(this.ncRecord, this.parentScope);
+                        this.formatDate();
+                        let row = {
+                            ncSupplier: this.ncRecord.ncSupplier,
+                            siteCode:   this.ncRecord.siteCode,
+                            ncNumber: this.ncRecord.ncnumber,
+                            ncType: this.ncRecord.ncType,
+                            ncStatus:   this.ncRecord.ncStatus,
+                            ncPartNumber:   this.ncRecord.ncPn,
+                            ncDateCreated: this.ncRecord.ncDateCreat,
+                            ncDateClosed: this.ncRecord.ncDateCls,
+                            ncSummary: this.ncRecord.ncSummary,
+                            ncPo: this.ncRecord.ncPo,
+                            ncLn: this.ncRecord.ncLn,
+                            releaseNum: this.ncRecord.releaseNum,
+                            isNcViewOnly: false
+                        }
+
+                        let ncList = this.domain.getNcList();
+                        ncList.push(row);
+                        this.domain.setNcList(ncList);
+                        this.domain.currentNcRecordIndex = (this.domain.getCurrentGridResults().length);
+                        this.ncRecord.isNcViewOnly = false;
+                        this.domain.setSelectedListRow(row);
+                    }
+
+                    if(this.isNcUpdating){
+                        this.updateViews();
+                        this.isNcUpdating = false;
+                        this.isNcCreating = false;
+                        this.paDateCheckedStatus = null;
+                        this.isPaCommentsUpdating = false;
+                        this.paUpdatedComments = null;
+                    }
+                    else{
+                        this.domain.setNcType({});
+                        super.navigateToPage('ncdiscrepancy');
+                    }
+                    if(this.userData.restrictSupplier) {
+                        this.getDefaultContacts();
+                    }
+                    this.userAcceptedAllWarnings = false;
+                }
+            })
     }
 
     cancelData() {
@@ -2725,6 +2729,12 @@ class NcIdentificationController extends NonconformanceController {
                 $log.info('onSelectionChanged', e);
                 //On grid data update this event is getting fired with null selected data
             }
+            gridConfig['onRowRemoved'] = (e) => {
+                $log.info('onRowRemoved', e);
+                this.saveReceiversData();
+                //On grid data update this event is getting fired with null selected data
+            }
+
             // gridConfig['onRowClick'] = (e) => {
             //     $log.info('onRowClick', e);
             // }
@@ -2741,6 +2751,8 @@ class NcIdentificationController extends NonconformanceController {
 
             return gridConfig;
     }
+    
+
 
 
     addNewReceivers(){
@@ -2752,6 +2764,7 @@ class NcIdentificationController extends NonconformanceController {
 
     addNewAssociatedReceivers(selectedRowReceiver){
         if(selectedRowReceiver){
+            if(!this.checkForDuplicateReceiverData(selectedRowReceiver)){
                 this.addNewReceiversFlag = false
                 angular.element('#receiverQuery').modal('hide');
                 angular.element("#associatedReceiverModal").modal("show")
@@ -2798,7 +2811,22 @@ class NcIdentificationController extends NonconformanceController {
                         this.autoAllocateTracebility();
                     }
                 }
+            }
+            else{
+                angular.element("#associatedReceiverModal").modal("show")
+            }
         }
+    }
+
+    checkForDuplicateReceiverData(selectedRowReceiver){
+        let duplicateReceiverExist = false
+        for(let i = 0;i<this.assocaitedReceiversGridData.length;i++){
+            if(this.assocaitedReceiversGridData[i].receiverNum == selectedRowReceiver.receiverNum){
+                duplicateReceiverExist = true
+                break;
+            }
+        }
+        return duplicateReceiverExist;
     }
 
     deleteReceiver(){
@@ -2813,7 +2841,6 @@ class NcIdentificationController extends NonconformanceController {
                 let rIndex = gridGetRowIndexByKey(self.assocaitedReceiversGridContainer, row);
                 gridDeleteRow(self.assocaitedReceiversGridContainer, rIndex);
             });
-            
         }
     }
 
@@ -2852,6 +2879,7 @@ class NcIdentificationController extends NonconformanceController {
         if(this.recQty > 0 && selectedRowData.lotQty >= this.recQty){
             selectedRowData.addedReceiverQty = this.recQty
             angular.element("#addRecQtyModal").modal("hide")
+            this.saveReceiversData();
             // this.ncRecord.ncQtyNc = (this.ncRecord.ncQtyNc !=0 && this.ncRecord.ncQtyNc)? this.ncRecord.ncQtyNc + this.recQty: this.recQty;
             // this.ncRecord.ncLotQty = (this.ncRecord.ncLotQty !=0 && this.ncRecord.ncLotQty)? this.ncRecord.ncLotQty + this.recQty: this.recQty;
             // this.ncRecord.ncQtyInsp = (this.ncRecord.ncQtyInsp !=0 && this.ncRecord.ncQtyInsp)? this.ncRecord.ncQtyInsp + this.recQty: this.recQty;
@@ -2994,14 +3022,21 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcMultipleReceiversTracebility(){
-        if(this.ncData.nclines && this.ncData.nclines.length > 0){
-           angular.element("#selectNcLetterModal").modal("show")
-           this.selectNcLetterGridConfig = this.getSelectNcLetterGridConfig()
-           this.ncLetterListGridData = this.ncData.nclines
+        if(this.assignGridData && this.assignGridData.length > 0){
+            if(this.ncData.nclines && this.ncData.nclines.length > 0){
+                angular.element("#selectNcLetterModal").modal("show")
+                this.selectNcLetterGridConfig = this.getSelectNcLetterGridConfig()
+                this.ncLetterListGridData = this.ncData.nclines
+            }
+            else{
+                this.saveReceiverTracebility();
+            }
         }
         else{
-            this.saveReceiverTracebility();
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN
+            angular.element("#warningMess").modal("show")
         }
+
     }
 
     saveReceiverTracebility(){
@@ -3072,6 +3107,7 @@ class NcIdentificationController extends NonconformanceController {
             else{
                 this.assocaitedReceiversGridData = [];
             }
+
             // this.originalDefectRelationData = angular.copy(this.operationCodeDefectRelationListData)
         }
     }

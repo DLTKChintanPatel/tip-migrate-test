@@ -53,7 +53,34 @@ class ReceiverFindFormController{
             partCriticalityCode: this.findForm.partCriticalityCode,
             customer: this.findForm.customer,
             siteCode: this.findForm.siteCode? this.findForm.siteCode: "",
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            isNotTraceble: false,
+            isSerialized: false,
+            isLotControlled: false
+        }
+
+        if(parentScope.addNewReceiversFlag){
+            if(parentScope.ncRecord.ncSerials == "T" && parentScope.ncRecord.ncLotControlled == "T"){
+                params.isNotTraceble =  false
+                params.isSerialized = true
+                params.isLotControlled =  true
+            }
+            else if(parentScope.ncRecord.ncSerials == "T" && parentScope.ncRecord.ncLotControlled == "F"){
+                params.isSerialized = true
+                params.isNotTraceble =  false
+                params.isLotControlled =  false
+            }
+            else if(parentScope.ncRecord.ncSerials == "F" && parentScope.ncRecord.ncLotControlled == "T"){
+                params.isSerialized = false
+                params.isNotTraceble =  false
+                params.isLotControlled =  true
+            }
+            else{
+                params.isSerialized = false
+                params.isNotTraceble =  false
+                params.isLotControlled =  false
+            }
+            
         }
 
         this.dataService.findReceiverList(params).then(data =>{
@@ -196,10 +223,12 @@ class ReceiverFindFormController{
     }
 
     receiverGridClickOK(){
-        parentScope.receiverFindFormGridClickOK(this.receiverRowData);;
+        parentScope.receiverFindFormGridClickOK(this.receiverRowData);
+
     }
 
     receiverGridClickCancel(){
+        parentScope.addNewReceiversFlag = false
         this.clearFields();
     }
 
@@ -223,6 +252,9 @@ export function openReceiverFindForm(pageScope){
     else{
         modalScope.isPartNumReadOnly = false
         modalScope.isSupplierReadOnly = false
+        modalScope.findForm.partNumber = ""
+        modalScope.findForm.supplier =""
+        modalScope.findForm.siteCode =""
     }
 }
 
