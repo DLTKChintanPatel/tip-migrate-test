@@ -2279,3 +2279,25 @@ MIN = Min
 TARGET_MAX = Target Max
 PASS_QUANTITY = Pass Quantity
 FAIL_QUANTITY = Fail Quantity
+
+#scrum 2
+ACTION_HISTORY = Action History
+ACCEPT_ALL_OPEN_AND_COMPLETE = Accept All Open And Complete
+MODIFY_KEY_DATA = Modify Key Data
+INSPECTOR_REMARKS = Inspector Remarks
+IP_NC_HISTORY = IP/NC History
+PRINT_LABEL = Print Label
+STANDARD_REMARKS = Standard Remarks
+SCRAP = Scrap
+NCR = NCR
+SPLIT = Split
+ADDITIONAL_CHANGES = Additional Changes
+ACCEPTED_QUANTITY_CHANGED = Changed Accepted Quantity
+ACCEPTED_QUANTITY_NEW = New Accepted Quantity
+SCRAPPED_QUANTITY_CHANGED = Changed Scrapped Quantity
+SCRAPPED_QUANTITY_NEW = New Scrapped Quantity
+NONCONFORMING_QUANTITY_CHANGED = Changed Nonconforming Quantity
+NONCONFORMING_QUANTITY_NEW = New Nonconforming Quantity
+CONFIGURATION_CREATED = Configuration Created
+DATE_TRANSACTED = Date Transacted
+UID_CONFIRMED = UID Confirmed
