@@ -417,6 +417,8 @@ PART_BUYER = Part Buyer
 PART_PLANNER = Part Planner
 OP_DOES_NOT_EXIST_ROUTING = This %1% Operation Code, Step Order, Sub Step Order combination does not exist on the routing
 ASSOCIATED_WORK_ORDERS = Associated Work Orders
+WO_QTY_TO_NC_HEADER = Work Order Quantity to Nonconformance
+WO_QTY_TO_ADD = Enter Quantity to add to the Nonconformance
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
