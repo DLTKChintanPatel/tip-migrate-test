@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPSQM</shortName>
     <fullName>TIP Supplier Quality Management</fullName>
-    <version>10.0.0-SQM.01</version>
+    <version>10.0.0-SQM.02</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
