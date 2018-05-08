@@ -4072,7 +4072,7 @@ public class NonconformanceService {
                         qtyToDeduct = qtyToDeduct.add(ncMultipleReceiversFromDb.getAddedReceiverQty());
                     }
                     else{
-                        deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(req.getBusinessUnit(), ncMultipleReceiversFromDb.getReceiverNum(), req.getNcsn(), qtyToDeduct);
+                        qtyToDeduct = deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(req.getBusinessUnit(), ncMultipleReceiversFromDb.getReceiverNum(), req.getNcsn(), qtyToDeduct);
                     }
                     nonconformanceDAO.deleteNcMutipleReceiversRecord(ncMultipleReceiversFromDb);
 //                    nonconformanceDAO.deleteNcSerialMaster();
@@ -4135,7 +4135,7 @@ public class NonconformanceService {
         return response;
     }
      
-    private void deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(String businessUnit, String receiverNum, long ncsn, BigDecimal qtyToDeduct) throws IllegalAccessException, InvocationTargetException{
+    private BigDecimal deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(String businessUnit, String receiverNum, long ncsn, BigDecimal qtyToDeduct) throws IllegalAccessException, InvocationTargetException{
         List<RiTransact> riTransactList =  riTransactDAO.getRiTransactByReceiver(businessUnit,receiverNum);
         List<Ncline> ncLines = nonconformanceDAO.getNclines(ncsn, businessUnit);
         if(!isNull(riTransactList) && !riTransactList.isEmpty()){
@@ -4158,6 +4158,7 @@ public class NonconformanceService {
                 }
             }
         }
+        return qtyToDeduct;
     }
      
      private Nonconform updateNcQuantityInfo(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit) throws SQLException, IllegalAccessException, InvocationTargetException{

@@ -277,6 +277,20 @@ public class RiRecordDAO extends BaseDAO{
                 cr.add(Restrictions.eq("customerNumber", req.getCustomer()));
             }
         }
+        
+        if(req.isIsLotControlled() || req.isIsNotTraceble() || req.isIsSerialized()){
+            if(req.isIsSerialized() && req.isIsLotControlled()){
+                cr.add(Restrictions.eq("isLotSerial", "T"));
+            }
+            else if(req.isIsSerialized() && !req.isIsLotControlled()){
+                cr.add(Restrictions.eq("isSerialized", "T"));
+            }
+            else if(!req.isIsSerialized() && req.isIsLotControlled()){
+                cr.add(Restrictions.eq("isLotControlled", "T"));
+            }
+        }
+        
+        
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<RiRecord> riList = cr.list();
         return riList;

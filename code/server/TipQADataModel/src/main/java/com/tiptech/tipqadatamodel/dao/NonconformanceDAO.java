@@ -1663,7 +1663,6 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
 
     }
-}
     
     public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();

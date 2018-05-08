@@ -115,7 +115,7 @@ public class WorkOrderController {
      }
      
     @RequestMapping(value = "/getGSerialAssignRecords", method = RequestMethod.PUT)
-    public GetGSerialAssignRecordsResponseDTO getWorkOrderOperationsList(@RequestBody GetGSerialAssignRecordsRequestDTO request){
+    public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(@RequestBody GetGSerialAssignRecordsRequestDTO request){
         GetGSerialAssignRecordsResponseDTO response = null;
         try{
             response = workOrderService.getGSerialAssignRecords(request);
