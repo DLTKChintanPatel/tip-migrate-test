@@ -20,7 +20,6 @@ class ItemMasterControlFormController extends ComponentController {
     }
 
     clearData() {
-        $log.info("clearData");
         itemMasterHoldData = {};
         this.itemMasterHoldData = {};
         this.holdComments = '';
@@ -29,7 +28,6 @@ class ItemMasterControlFormController extends ComponentController {
     }
 
     getDisabled() {
-        $log.info("getDisabled");
         if (itemMasterHoldData == null || Object.keys(itemMasterHoldData).length == 0) {
             return true;
         } else {

@@ -30,6 +30,9 @@ class NonconformanceController extends ComponentController {
         this.deleteHide = false;
         this.saveHide = false;
         this.cancelHide = false;
+        this.lockedNcsn = 0;
+        this.domain.isNcUpdating = false;
+        this.domain.isNcCreating = false;
         if ($state.current.name.includes('shopfloorexecution')) {
             this.domain.isShopFloorNc = true;
         } else {
@@ -42,6 +45,18 @@ class NonconformanceController extends ComponentController {
             this.vari = this.dataService.returnLanguage();
         });
 
+        if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N') {
+            $state.go(this.$state.previousState.name);
+        }
+
+    }
+
+    userHasEditAccess(thisScope) {
+        if (this.userData.restrictSupplier) {
+            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E')
+        } else {
+            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
+        }
     }
 
     //Set the header information
@@ -117,13 +132,14 @@ class NonconformanceController extends ComponentController {
     }
 
     objectIsEmpty(obj) {
-        return Object.keys(obj).length <= 0;
+        return (!obj || Object.keys(obj).length <= 0);
     }
 
     getNc(row) {
         if ( row ) {
             if(!row.isNcViewOnly){
-                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+                row.isNcViewOnly = (!this.userHasEditAccess(this) || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+                // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
                 loginId: this.userData.loginId,
@@ -212,14 +228,17 @@ class NonconformanceController extends ComponentController {
     }
 
     unlockNc(ncsn, cleanup) {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            ncsn: ncsn,
-            moduleCode: "NC"
-        }
+        if (this.lockedNcsn != 0) {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                ncsn: ncsn,
+                moduleCode: "NC"
+            }
 
-        this.dataService.unlockNc(params, cleanup);
+            this.dataService.unlockNc(params, cleanup);
+            this.lockedNcsn = 0;
+        }
     }
 
     lockNc(ncsn) {
@@ -230,6 +249,7 @@ class NonconformanceController extends ComponentController {
         }
 
         this.dataService.nonconformanceLock(params);
+        this.lockedNcsn = ncsn;
     }
 
     saveAndCleanup(request, cleanup) {
@@ -294,32 +314,15 @@ class NonconformanceController extends ComponentController {
         return params;
     }
 
-    //navbar
-
-    allowFirst() {
-        let result = (this.domain.currentNcRecordIndex > 0 ? true : false);
-        return result;
+    isEditingRecord() {
+        return (this.domain.currentGridResults && (this.domain.isNcUpdating || this.domain.isNcCreating));
     }
-
     allowPrev() {
-        let result = (this.domain.currentNcRecordIndex > 0 ? true : false);
-        return result;
+        return  (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0 )? true : false;
     }
 
     allowNext() {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
-        }
-        return result;
+        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1))? true : false;
     }
 
     canDelete(){
@@ -327,20 +330,21 @@ class NonconformanceController extends ComponentController {
     }
 
     canCreate(){
-        return true;
+        return (this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord());
     }
 
     saveOrCancelData() {
-        let canSave = false
-        if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
-            if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
-                canSave = true;
-            }
-            if(!this.domain.getNcData().ncsn){
-                canSave = true;
-            }
-        }
-        return canSave;
+        // let canSave = false
+        // if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
+        //     if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
+        //         canSave = true;
+        //     }
+        //     if(!this.domain.getNcData().ncsn){
+        //         canSave = true;
+        //     }
+        // }
+        // return canSave;
+        return this.isEditingRecord();
     }
 
     cancelChanges() {
@@ -432,6 +436,7 @@ class NonconformanceController extends ComponentController {
                     this.$state.go('error', { data: data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
+                    this.domain.isNcCreating = true;
                     angular.element('#NcTypeSelect').modal('show');
                 }
 

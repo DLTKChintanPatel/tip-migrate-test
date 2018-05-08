@@ -166,6 +166,10 @@ class Enums {
             BUYER:2,
             PLANNER:3
         }
+
+        // nonconformance
+        this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER="ncActionHistoryGridContainer";
+        this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME="ncActionHistoryGenericName";
     }
 }
 

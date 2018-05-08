@@ -415,7 +415,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEventName, drilldownClickEventName, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, popupClickEvent, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -459,6 +459,9 @@ class ComponentController {
                 }
                 if (element.drilldownClickEventName) {
                     element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id) };
+                }
+                if (element.popupClickEventName) {
+                    element.popupClickEvent = (id) => { this[element.popupClickEventName](id) };
                 }
             });
         }
@@ -702,7 +705,7 @@ class ComponentController {
         let date = new Date(strDate);
         return date;
     }
-    
+
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
         if ( dateObj ) {
@@ -741,8 +744,8 @@ class ComponentController {
             let minutes = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getSeconds();
             let seconds = pad.substring(0, pad.length - str.length) + str;
-            
-            let frmtDate = (month + '/' + day + '/' +  year + " " + hours + ":" + minutes + ":" + seconds);;            
+
+            let frmtDate = (month + '/' + day + '/' +  year + " " + hours + ":" + minutes + ":" + seconds);;
             return frmtDate;
         } else {
             return null;

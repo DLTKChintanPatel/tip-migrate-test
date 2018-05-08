@@ -14,6 +14,26 @@ class ipInspectInspectService {
         return this.dataService.getMemoText(request).then(result => result.data);
     }
 
+    getAttachment(request){
+        return this.dataService.getAttachment(request).then(result => result.data);
+    }
+
+    getIPInspectDTO(params) {
+        return this.dataService.getIpInspectionDetails(params).then( data =>  data.data);
+    }
+
+    getMemoHistText(params){
+        return this.dataService.getMemoHistText(params).then( data =>  data.data);
+    }
+
+    ipInsertCommonCriteria(params){
+        return this.dataService.ipInsertCommonCriteria(params).then( data =>  data.data);
+    }
+
+    ipDeleteCriteria(params){
+        return this.dataService.ipDeleteCriteria(params).then( data =>  data.data);
+    }
+
     getIpInspectInspectionColumns(lang,ipType) {
         return [
             {
@@ -23,12 +43,12 @@ class ipInspectInspectService {
             },
             {
                 alignment: "center",
-                dataField: 'desc',
+                dataField: 'critDesc',
                 caption: lang.DESCRIPTION, 
             },
             {
                 alignment: "center",
-                dataField: 'ipsn',
+                dataField: 'critSN',
                 caption: lang.SERIAL_NUMBER, 
             },
             {
@@ -36,21 +56,76 @@ class ipInspectInspectService {
                 dataField: 'piece',
                 caption: lang.PIECE, 
             },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.VARIABLE_ACTUAL, 
+            // },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.PASS_FAIL, 
+            // },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.FAI_COMPLETE, 
+            //     visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false
+            // },
             {
                 alignment: "center",
-                dataField: 'actual',
-                caption: lang.VARIABLE_ACTUAL, 
+                dataField: 'sampleSize',
+                caption: lang.SAMPLE_SIZE, 
             },
             {
                 alignment: "center",
-                dataField: 'passFail',
-                caption: lang.PASS_FAIL, 
+                dataField: 'specMin',
+                caption: lang.MIN, 
             },
             {
                 alignment: "center",
-                dataField: 'failComplete',
-                caption: lang.FAI_COMPLETE, 
-                visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false
+                dataField: 'target',
+                caption: lang.TARGET_MAX, 
+            },
+            {
+                alignment: "center",
+                dataField: 'passQty',
+                caption: lang.PASS_QUANTITY, 
+            },
+            {
+                alignment: "center",
+                dataField: 'failQty',
+                caption: lang.FAIL_QUANTITY, 
+            },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.CRITERIA_STATUS, 
+            // },
+            {
+                alignment: "center",
+                dataField: 'defectCode',
+                caption: lang.DEFECT_CODE, 
+            },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.CAUSE_CODE, 
+            // },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.DEFECT_LOCATION, 
+            // },
+            // {
+            //     alignment: "center",
+            //     dataField: '',
+            //     caption: lang.CLASSIFICATION_CODE, 
+            // },
+            {
+                alignment: "center",
+                dataField: 'skillLevel',
+                caption: lang.SKILL_LEVEL, 
             },
         ];
     }

@@ -452,9 +452,11 @@ class DataService {
     getTcListing(qryParms) {
         return this.doPut('getTraceableConfigurationList', qryParms);
     }
+
     getIpInspectionDetails(qryParms) {
-        return this.doPut('IPInspection', qryParms);
+        return this.doPut('ip/inspectDetail', qryParms);
     }
+
     getTcSetup(qryParms) {
         return this.doPut('traceableConfiguration/setup', qryParms);
     }
@@ -1587,6 +1589,10 @@ class DataService {
         return this.doPut('nc/get', params);
     }
 
+    getNcActionHistoryList(params){
+        return this.doPut('nc/actionHistory', params);
+    }
+
     getNcTypeList(params){
         return this.doPut('nc/getNcTypes', params);
     }
@@ -1746,6 +1752,10 @@ class DataService {
         return this.doPut('nc/validateNcWorkFlow', params);
     }
 
+    updateNcPhysicalAccountability(params){
+        return this.doPut('nc/updatePhysicalAccountability', params);
+    }
+
     getApprovalData(params){
         return this.doPut('nc/getLoginidListForApprovalGroup', params);
     }
@@ -1764,6 +1774,13 @@ class DataService {
 
     saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params){
         return this.doPut('nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate', params);
+    }
+
+    getAssociatedWorkOrders(params){
+        return this.doPut('nc/getAssociatedWorkOrders', params);
+    }
+    updateAssociatedWorkOrders(params){
+        return this.doPut('nc/updateAssociatedWorkOrders', params);
     }
 
     // DEMO FOR CREE
@@ -2605,6 +2622,26 @@ class DataService {
 
     getIpFaiDetailList(params){
         return this.doPut('IPInspection/getIpFaiDetailList', params);
+    }
+
+    getAttachment(params){
+        return this.doPut('/getAttachment', params);
+    }
+
+    getMemoHistText(params){
+        return this.doPut('/getMemoHist', params);
+    }
+
+    ipInsertCommonCriteria(params){
+        return this.doPut('/IPInspection/insertcommoncriteria', params)
+    }
+
+    ipDeleteCriteria(params){
+        return this.doPut('/IPInspection/delete', params)
+    }
+
+    findStandardText(params){
+        return this.doPut('/find/findStandardText', params)
     }
 
     static factory($q, $http, restService) {
