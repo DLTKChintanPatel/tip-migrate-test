@@ -2618,6 +2618,10 @@ class DataService {
         return this.doPut('/IPInspection/delete', params)
     }
 
+    findStandardText(params){
+        return this.doPut('/find/findStandardText', params)
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

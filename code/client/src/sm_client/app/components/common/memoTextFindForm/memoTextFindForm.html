@@ -27,8 +27,6 @@
                         </div>
                     </div>
                     </br>
-
-
                     <div class="row">
                         <div class="col-sm-3">
                             <label for="routeCode">{{vm.lang.DESCRIPTION }}</label>
@@ -36,9 +34,7 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
                         </div>
-                    </div> 
-                    
-                    
+                    </div>  
                 </div>
                 <div id="findMemoTextQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
@@ -52,7 +48,7 @@
                             <tipgrid gridcontainer="vm.memoTextListGridContainer" gridconfig="vm.memoTextListGridConfig" results="vm.memoTextListGridData"></tipgrid>
                         </div>
                         <div class="col-sm-12">
-                            <textarea ng-model="vm.memoTextTextArea" style="width:100%" ></textarea>
+                            <textarea rows="5" class="form-control" ng-model="vm.memoTextTextArea" style="width:100%" ></textarea>
                         </div>
                     </div>
                 </div>
