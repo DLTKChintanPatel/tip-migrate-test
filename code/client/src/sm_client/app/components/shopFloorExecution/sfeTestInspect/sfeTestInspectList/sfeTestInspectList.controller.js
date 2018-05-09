@@ -23,6 +23,15 @@ class SfeTestInspectListController extends SfeTestInspectController {
         this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
+        if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'S'){
+            if(this.domain.sfePwAdmin.shopFloorInspection == 'F'){
+                this.disableCreatetest = true;
+            }else{
+                this.disableCreatetest = false;   
+            }
+        }else{ 
+            this.disableCreatetest = true;
+        }
         var self = this;
         if (this.vari){
                 this.sfeTestInspectionGridConfig = this.getListGridConfig(this.vari);
