@@ -3,6 +3,22 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var moduleType;
+var memoFindFormAttachSettings = {
+    isViewOnly: true,
+    moduleType: "G",
+    canInsertAttachment: false,
+    maxAttachmentSize: 0,
+    allowProprietary: false,
+    canShowProprietary: false,
+    businessUnit: "",
+    attachmentGrp: 0,
+    viewingDoc: false
+}
+
+// [ APPLIES_TO_AM_CRITERIA , APPLIES_TO_AM_RESULT , APPLIES_TO_CH_CAUSE , APPLIES_TO_CH_CLOSE , APPLIES_TO_CH_COMPLAINT , APPLIES_TO_CH_EVAL ]
+// [ APPLIES_TO_CH_PRODUCT , APPLIES_TO_GT_CRITERIA , APPLIES_TO_GT_RESULT , APPLIES_TO_IP_CRITERIA , APPLIES_TO_IP_FAI_SCOPE , APPLIES_TO_IP_RESULT ]
+// [ APPLIES_TO_RI_CRITERIA , APPLIES_TO_RI_RESULT , APPLIES_TO_SN_TEST_INSP ]
 
 class MemoTextFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -11,6 +27,7 @@ class MemoTextFindFormController{
         this.memoTextListGridContainer = 'memoTextListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.memoFindFormAttachSettings = memoFindFormAttachSettings;
         this.initialize();
     }
     
@@ -45,6 +62,18 @@ class MemoTextFindFormController{
                     angular.element('#mtffresult').trigger('click');
                 }
             });
+        }else if(moduleType){
+            params.moduleType = moduleType;
+            this.dataService.findStandardText(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.memoTextListGridData = data.data.objectiveComments;
+                    angular.element('#mtffresult').trigger('click');
+                }
+            });
         }
 
     }
@@ -57,7 +86,7 @@ class MemoTextFindFormController{
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
+        gridConfig['height'] = 250
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);  
             var dataGrid = getGridInstance(this.memoTextListGridContainer);
@@ -79,24 +108,29 @@ class MemoTextFindFormController{
     }
 
     getMemoText(){
+        let params = {
+            businessUnit: this.memoTextRowData.businessUnit,
+            rStatus: "A",
+        }
         //Memo Text related to module AM
         if(parentScope.name == 'auditIdentification'){
-            let params ={
-                moduleType: "AM",
-                rStatus: "A",
-                mtsn: this.memoTextRowData.objCommentMtsn,
-                businessUnit: this.memoTextRowData.businessUnit
-            }
-            this.dataService.getMemoText(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    this.memoTextTextArea = data.data.text;
-                }
-            });
+            params.moduleType = "AM";
+            params.mtsn =   this.memoTextRowData.objCommentMtsn;       
+        }else if(moduleType){
+            params.moduleType = "G";
+            params.mtsn = this.memoTextRowData.standardTextMtsn;
         }
+        this.dataService.getMemoText(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.memoTextTextArea = data.data.text;
+                this.memoFindFormAttachSettings.attachmentGrp = this.memoTextRowData.attachmentGrp;
+
+            }
+        });
     }
 
     getMemoTextListGridColumns(lang){
@@ -127,15 +161,15 @@ class MemoTextFindFormController{
     clearFields(){
         this.findForm ={}
         this.memoTextRowData = {}
-    }
-
-    
+    }    
 
 }
 
-export function openMemoTextFindForm(pageScope){
+export function openMemoTextFindForm(pageScope,type){
     angular.element('#mtffquery').trigger('click');
     parentScope = pageScope;
+    moduleType = type;
+    parentScope.setupAttachBars(memoFindFormAttachSettings);
 }
 
 export default MemoTextFindFormController;

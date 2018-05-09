@@ -457,6 +457,10 @@ class DataService {
         return this.doPut('ip/inspectDetail', qryParms);
     }
 
+    createIpRecord(params) {
+        return this.doPut('ip/create', params);
+    }
+
     getTcSetup(qryParms) {
         return this.doPut('traceableConfiguration/setup', qryParms);
     }
@@ -1723,6 +1727,14 @@ class DataService {
         return this.doPut('nc/reassigNonconformance', params);
     }
 
+    getNcMutipleReceivers(params){
+        return this.doPut('nc/getNcMutipleReceivers', params);
+    }
+
+    saveNcMutipleReceivers(params){
+        return this.doPut('nc/saveNcMutipleReceivers', params);
+    }
+
     findAssigneeList(params){
         return this.doPut('find/Assignee', params);
     }
@@ -1756,8 +1768,23 @@ class DataService {
         return this.doPut('nc/ApprovalsList', params);
     }
 
+    getReceiverTracebility(params){
+        return this.doPut('/getReceiverTracebility', params);
+    }
+
+    autoAllocateReceiverTracebility(params){
+        return this.doPut('nc/autoAllocateReceiverTracebility', params);
+    }
+
+    saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params){
+        return this.doPut('nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate', params);
+    }
+
     getAssociatedWorkOrders(params){
         return this.doPut('nc/getAssociatedWorkOrders', params);
+    }
+    updateAssociatedWorkOrders(params){
+        return this.doPut('nc/updateAssociatedWorkOrders', params);
     }
 
     // DEMO FOR CREE
@@ -2552,6 +2579,14 @@ class DataService {
         return this.doPut('find/getWarehouse',params)
     }
 
+    unlockIP(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('ip/unlockLogout', params);
+        } else {
+            return this.doPut('Inspection/Unlock', params);
+        }
+    }
+
     findCommonCriteriaIpList(params){
         return this.doPut('find/getIpCommonCriteriaList',params)
     }
@@ -2593,7 +2628,6 @@ class DataService {
         return this.doPut('/copyOperationCode', params);
     }
 
-
     getInfoDrilldownData(params) {
         return this.doPut('find/getInfoDrilldown', params);
     }
@@ -2616,6 +2650,10 @@ class DataService {
 
     ipDeleteCriteria(params){
         return this.doPut('/IPInspection/delete', params)
+    }
+
+    findStandardText(params){
+        return this.doPut('/find/findStandardText', params)
     }
 
     static factory($q, $http, restService) {

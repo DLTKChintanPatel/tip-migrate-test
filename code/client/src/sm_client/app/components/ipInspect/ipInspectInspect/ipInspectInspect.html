@@ -67,8 +67,8 @@
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.inspectionData.ipPwadmin.inspectionData == 'F'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.ipType.activateFaiButton == 'F'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
             </div>
@@ -188,5 +188,23 @@
     </div>
 </div>
 
+<!-- Warning message -->
+<div class="modal" id="ipInspectInspect" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].ipInspectInspectMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Common Criteria Find Form -->
 <tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
+
+<!-- MemoText Find Form -->
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>

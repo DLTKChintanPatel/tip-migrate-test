@@ -451,6 +451,9 @@ class ComponentController {
                 if (element.ngClickEventName) {
                     element.ngClickEvent = (id) => { this[element.ngClickEventName](id) };
                 }
+                if (element.ngClickEvent2Name) {
+                    element.ngClickEvent2 = (id) => { this[element.ngClickEvent2Name](id) };
+                }
                 if (element.zoomMemoEventName) {
                     element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id) };
                 }

@@ -267,6 +267,179 @@ class ncIdentificationService {
         ];
         return columns;
     }
+    getAssociatedReceiversGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'receiverNum',
+                caption: lang.RECEIVER_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineNumber',
+                caption: lang.LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'wdsProject',
+                caption: lang.PROJECT,
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplier',
+                caption: lang.SUPPLIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'inspBy',
+                caption: lang.INSPECTED_BY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateRec',
+                caption: lang.DATE_RECEIVED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateInsp',
+                caption: lang.DATE_INSPECTED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dueDate',
+                caption: lang.DUE_DATE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_COMPLETED,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotQty',
+                caption: lang.LOT_QUANTITY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ];
+        return columns;
+    }
+
+    getTraceGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+                width: 80
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE,
+                width: 110
+            }
+
+        ];
+        return columns;
+    }
+
+    getAssignGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'quantity',
+                caption: lang.QUANTITY,
+                width: 80
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialNumber',
+                caption: lang.SERIAL_NUMBER,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE,
+                width: 110
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE,
+                width: 110
+            }
+        ];
+        return columns;
+    }
+
+    getSelectNcLetterGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.NC_LETTER,
+                width: 80
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineQty',
+                caption: lang.QUANTITY,
+                width: 110
+            },
+        ];
+        return columns;
+    }
+
     findAssignee(params){
         return this.dataService.findAssigneeList(params).then(result => result.data);
     }
@@ -277,6 +450,26 @@ class ncIdentificationService {
 
     validateSupplier(params){
         return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
+    getNcMutipleReceivers(params){
+        return this.dataService.getNcMutipleReceivers(params).then(result => result.data);
+    }
+
+    saveNcMutipleReceivers(params){
+        return this.dataService.saveNcMutipleReceivers(params).then(result => result.data);
+    }
+
+    getReceiverTracebility(params){
+        return this.dataService.getReceiverTracebility(params).then(result => result.data);
+    }
+
+    autoAllocateReceiverTracebility(params){
+        return this.dataService.autoAllocateReceiverTracebility(params).then(result => result.data);
+    }
+
+    saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params){
+        return this.dataService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(result => result.data);
     }
 
     static factory(dataService) {

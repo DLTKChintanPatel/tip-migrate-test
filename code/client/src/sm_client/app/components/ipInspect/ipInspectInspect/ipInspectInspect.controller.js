@@ -1,9 +1,11 @@
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
+import moment from 'moment';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDeleteRow,  gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class IpInspectInspectController extends IpInspectController{
     constructor(ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -20,6 +22,8 @@ class IpInspectInspectController extends IpInspectController{
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
         
+        this.ipInspectInspectiongridCanEdit = true;
+
         if(this.domain.inspectDetails){
             this.inspectionData = this.domain.inspectDetails;
             this.activate(); 
@@ -73,25 +77,45 @@ class IpInspectInspectController extends IpInspectController{
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ipInspectService.getIpInspectInspectionColumns(lang,this.ipType);
         gridConfig['columnAutoWidth'] = true;
-        gridConfig['editing'] =  {
-            mode: 'row'
+        gridConfig['editing'] = {
+            mode: 'cell',
+            allowUpdating: true,
         }
         gridConfig['paging'] = {
             pageSize: 10
         }
+        gridConfig['customizeColumns'] = (columns) => {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'defectCode') {
+                    col.lookup = {
+                        dataSource: self.inspectionData.defectCodeList,
+                        valueExpr: 'defectCode',
+                        displayExpr: 'defectCode'
+                    }
+                }
+            });
+        }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
+            this.gridInstance = getGridInstance(this.ipInspectInspectionGridContainer);
+            var keys = this.gridInstance.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.selectedRowIndex = 0;
+            }
         }        
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);     
+            $log.info('onSelectionChanged', e); 
+            if (e.selectedRowsData.length > 0) {
+                let currentRow = gridGetRowIndexByKey(this.ipInspectInspectionGridContainer, e.selectedRowsData[0]);
+                this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
+                this.selectedRowIndex = currentRow;
+                this.loadInspectionData();
+            }    
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.selectedCriteria = e.data;
-            this.selectedRowIndex = this.ipInspectInspectionGridData.indexOf(e.data);;
-            this.loadInspectionData();
-  
-        }        
+            $log.info('onRowClick', e);  
+        }      
         return gridConfig;   
     }
 
@@ -377,6 +401,76 @@ class IpInspectInspectController extends IpInspectController{
                 this.inspectionData.specificCriteriaDTOList.splice(this.selectedRowIndex,1);
             }
         });
+    }
+
+    openStandardRemarks(){
+        angular.element('#memoTextQuery').modal('show');
+        openMemoTextFindForm(this, "appliesToIpCriteria");
+    }
+
+    memoTextFindFormGridClickOK(data){
+        angular.element("#memoTextQuery").modal("hide");
+
+        if(this.resultMemo){
+            this.resultMemo = data + this.resultMemo;
+        }
+        else{
+            this.resultMemo = data;
+        }
+    }
+
+    createTimeStamp() {
+        $log.info('createTimeStamp()');
+        let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
+
+        let userData = super.getUser().getUserData();
+        var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        var input = document.getElementById("resultRemarks");
+
+        if (input == undefined) { return; }
+        var scrollPos = input.scrollTop;
+        var pos = 0; // holds current cursor position
+        var browser = ((input.selectionStart || input.selectionStart == "0") ?
+            "ff" : (document.selection ? "ie" : false));
+        if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart("character", -input.value.length);
+            pos = range.text.length;
+        }
+        else { pos = input.selectionStart };
+
+        // if the text in this.resultRemarks does not have a line break 
+        // at the end, put one there.
+        let remarks = this.resultMemo;
+        if (remarks && remarks.indexOf('\n') < remarks.length - 1) {
+            remarks = remarks + '\n';
+            if (pos != 0) {
+                pos++; // add 1 to the cursor position for the line break
+            }
+        }
+        var front = remarks ? remarks.substring(0, pos) : '';  // text before the cursor (plus \n)
+        var back = remarks ? remarks.substring(pos, remarks.length) : '';  // text after the cursor
+        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+
+        pos = pos + timeStamp.length;
+        if (browser == "ie") { // pre IE9
+            input.focus();
+            var range = document.selection.createRange();
+            range.moveStart("character", -input.value.length);
+            range.moveStart("character", pos);
+            range.moveEnd("character", 0);
+            range.select();
+        }
+        else {
+            // put cursor at next position after time stamp
+            input.selectionStart = pos + 1;
+            input.selectionEnd = pos + 1;
+            input.focus();
+        }
+        input.scrollTop = scrollPos;
+        $log.info(angular.element(input).val());
+        this.resultMemo = input.value || ''
     }
 
 }

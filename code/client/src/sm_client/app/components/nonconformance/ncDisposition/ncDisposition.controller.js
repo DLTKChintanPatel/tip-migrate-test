@@ -39,6 +39,7 @@ class ncDispositionController extends NonconformanceController {
         this.assignGridData =[];
         this.userClickedOkayForNcInvestWarning = [];
         this.cannotDelete = true;
+        this.isMutipleReceiverAttachedWithNC = false
 
         this.setIsStatusViewOnly(false);
         this.loadData(this);
@@ -87,6 +88,27 @@ class ncDispositionController extends NonconformanceController {
         } else {
             self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
             angular.element('#warningMess').modal('show');
+        }
+
+        if(this.ncRecord && this.ncRecord.ncsn > 0){
+            let params = {
+                ncsn: this.ncRecord.ncsn,
+                businessUnit: this.ncRecord.businessUnit
+            }
+            this.ncIdentificationService.getNcMutipleReceivers(params).then(data =>{
+                if(data.message){ 
+                    //Show Error or No? 
+                
+                }
+                else{
+                    if(data.ncMutipleReceiversList && data.ncMutipleReceiversList > 0){
+                        this.isMutipleReceiverAttachedWithNC = true
+                    }
+                    else{
+                        this.isMutipleReceiverAttachedWithNC = false
+                    }
+                }
+            });
         }
     }
 
@@ -622,7 +644,7 @@ class ncDispositionController extends NonconformanceController {
                 if (this.isRequired("dispDescription", this.ncLineItem.ncDesc, this.vari[0].NC_DISP_DESC_REQ)) {
                     return false; }
 
-                if(this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)){
+                if((this.ncType.allowZeroSplit == 'F' && this.isNullOrEmpty(this.ncData.nclinesD[i].lineQty)) || (this.ncType.allowZeroSplit == 'T' && this.isMutipleReceiverAttachedWithNC)){
                     this.lookUpUIElementById["lineQty"].drawRedBorder = true;
                     this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": "+ this.ncData.nclinesD[i].letterAndLine;
                     angular.element('#warningMess').modal('show');
