@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -18,6 +22,8 @@ public class SrQICCodes implements java.io.Serializable{
     private String businessUnit;
     private String rStatus;
     private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
     
     public SrQICCodes() {

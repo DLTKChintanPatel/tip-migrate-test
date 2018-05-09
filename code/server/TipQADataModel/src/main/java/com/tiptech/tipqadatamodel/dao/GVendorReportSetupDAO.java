@@ -59,16 +59,16 @@ public class GVendorReportSetupDAO extends BaseDAO {
             tx.setTimeout(1000); 
             session.saveOrUpdate(gVendorReportSetup); 
             tx.commit(); 
-            session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
             } 
-            session.close(); 
             isSuccess = false;
             throw e; 
-        } 
+        } finally {
+            session.close();
+        }
         return isSuccess;
     }
     

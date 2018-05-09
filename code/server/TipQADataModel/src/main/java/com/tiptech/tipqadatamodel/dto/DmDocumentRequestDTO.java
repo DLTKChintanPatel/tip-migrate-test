@@ -54,7 +54,7 @@ public class DmDocumentRequestDTO {
      
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || isNull(this.getDmsn()) || this.getSiteCode() == null || this.getSupplierNumber() == null) {
+        if (this.getBusinessUnit() == null) {
             String message = "DM Document request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
                     //+ ":\nDMSN : " + getDmsn();
                     //+ ":\nSite Code : " + getSiteCode()

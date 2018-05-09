@@ -27,7 +27,6 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -105,6 +104,7 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -243,12 +243,10 @@ public class SourceInspectionService {
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
-        List<RiRecord> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), qOptions);
-        List<RiRecord> siResults = new ArrayList<>();
-                
-        List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        
-        for(RiRecord results : tempSiResults){
+        List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);
+        List<RiRecordListDTO> siResults = new ArrayList<>();
+                        
+        for(RiRecordListDTO results : tempSiResults){
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(results.getSupplier(), results.getSiteCode());
             
             //Filtering with export license
@@ -268,25 +266,6 @@ public class SourceInspectionService {
         response.setRiPwadmin(riPwadmin);
         response.setPsPwadmin(psPwadmin);
         response.setRiSetup(riSetup);
-        response.setSiRecords(siResults);
-        return response;
-    }
-
-    // TODO Remove
-    public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception {
-        SiListResponseDTO response = new SiListResponseDTO();
-        List<RiRecord> tempSiResults = riRecordDAO.getSiRecords(userInfo.getBusinessUnit(), userInfo.getSuppliers());
-        
-        List<RiRecord> siResults = new ArrayList<>();
-        //Filtering with export license
-        for(RiRecord siRecord : tempSiResults){
-            if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
-                siResults.add(siRecord);
-            }
-        }
-        //Set Pwadmin object for SI in response
-        RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
-        response.setRiPwadmin(riPwadmin);
         response.setSiRecords(siResults);
         return response;
     }

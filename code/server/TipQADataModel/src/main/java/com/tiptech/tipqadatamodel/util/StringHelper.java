@@ -112,4 +112,16 @@ public final class StringHelper {
     public static String formatAppliesTo(String aModule) {
         return "appliesTo" + StringHelper.toInitialCaps(aModule);
     }
+    
+    public static String getConcatenatedString(String string1, String string2) {
+        StringBuilder resultString = new StringBuilder(25);
+        if(string1 != null) {
+            resultString.append(string1);
+            resultString.append(" ");
+        }
+        if(string2 != null) {
+            resultString.append(string2);
+        }
+        return (resultString.toString().trim());
+    }
 }

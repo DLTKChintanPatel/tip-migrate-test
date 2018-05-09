@@ -56,6 +56,7 @@ public class GProcessCodesDAO {
         Criteria cr = session.createCriteria(GProcessCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("appliesToNcCreate", "T"));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GProcessCodes> processCodes = cr.list();   
         return processCodes;
       }

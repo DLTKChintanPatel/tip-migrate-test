@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 public class SmCreateOrUpdateResponseDTO extends BaseDTO{
     private boolean isSuccess;
     private GVendor smRecord;
+    private boolean defualtSiteCreated;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -38,4 +39,13 @@ public class SmCreateOrUpdateResponseDTO extends BaseDTO{
     public void setMessage(String message) {
         this.message = message;
     }
+
+    public boolean isDefualtSiteCreated() {
+        return defualtSiteCreated;
+    }
+
+    public void setDefualtSiteCreated(boolean defualtSiteCreated) {
+        this.defualtSiteCreated = defualtSiteCreated;
+    }
+    
 }

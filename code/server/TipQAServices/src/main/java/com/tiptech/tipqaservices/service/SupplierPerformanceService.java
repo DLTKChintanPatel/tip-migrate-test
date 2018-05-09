@@ -313,7 +313,9 @@ public class SupplierPerformanceService {
                 /* Qualitative rating can't be updated once insetred */
                 if (!spSupplierSearch.isRatingExists() && !isNull(qualitativeRecords) 
                         && !isNull(spSupplierRatingResult.getBaseVendorRate())
-                        && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber()) && !doNotCalculateRating) {
+                        && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber()) 
+                        && spSupplierSearch.getCalcType().equals(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER) //Need not to save when we are not doing rating by Supplier
+                        && !doNotCalculateRating) {
                     saveVendorRateQic(qualitativeRecords);                        
                 }
                 /* Supplier Rating end*/

@@ -280,6 +280,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/ChProductGroup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ChProductSubgroup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GRepairOrders.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorCommodityStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GInspSkillLevel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationToSnDefect.hbm.xml"/>

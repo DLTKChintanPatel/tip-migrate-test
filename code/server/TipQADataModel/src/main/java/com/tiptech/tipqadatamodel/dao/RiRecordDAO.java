@@ -9,10 +9,11 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
-import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -43,16 +44,68 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public  List<RiRecord> querySiRecords(List<String> suppliers, String businessUnit, QueryOptionsDTO qOptions) {
-        List<RiRecord> siRecords = new ArrayList<>();
+    public  List<RiRecordListDTO> querySiRecords(List<String> suppliers, String businessUnit, String masterBusinessUnit, QueryOptionsDTO qOptions) {
+        List<RiRecordListDTO> siRecords = new ArrayList<>();
         
         StringBuffer sb = new StringBuffer(8192);
-        sb.append("SELECT DISTINCT RI_RECORD.* \n");  // 0-2
+        sb.append("SELECT DISTINCT RI_RECORD.SUPPLIER, \n");  //0
+        sb.append("RI_RECORD.SITE_CODE, \n");  //1
+        sb.append("RI_RECORD.INSP_STATUS, \n");  //2
+        sb.append("RI_RECORD.RISN, \n");  //3
+        sb.append("RI_RECORD.PART_NUMBER, \n");  //4
+        sb.append("RI_RECORD.SUPPLIER_PART_NUMBER, \n");  //5
+        sb.append("RI_RECORD.PO_NUMBER, \n");  //6
+        sb.append("RI_RECORD.RELEASE_NUM, \n");  //7
+        sb.append("RI_RECORD.LINE_NUMBER, \n");  //8
+        sb.append("RI_RECORD.RECEIVER_NUM, \n");  //9
+        sb.append("RI_RECORD.WHO_RESP, \n");  //10
+        sb.append("RI_RECORD.STARTED_BY, \n");  //11
+        sb.append("RI_RECORD.INSP_BY, \n");  //12
+        sb.append("RI_RECORD.DATE_CREATED, \n");  //13
+        sb.append("RI_RECORD.DATE_COMPLETED, \n");  //14
+        sb.append("RI_RECORD.DATE_INSP, \n");  //15
+        sb.append("RI_RECORD.DUE_DATE, \n");  //16
+        sb.append("RI_RECORD.LOT_QTY, \n");  //17
+        sb.append("RI_RECORD.QTY_OPEN, \n");  //18
+        sb.append("RI_RECORD.QTY_ACCEPTED, \n");  //19
+        sb.append("RI_RECORD.QTY_REJECTED, \n");  //20
+        sb.append("RI_RECORD.QTY_MRB, \n");  //21
+        sb.append("RI_RECORD.QTY_DESTROYED, \n");  //22
+        sb.append("RI_RECORD.QTY_SCRAP, \n");  //23
+        sb.append("RI_RECORD.LOCATION, \n");  //24
+        sb.append("RI_RECORD.WAREHOUSE, \n");  //25
+        sb.append("RI_RECORD.PART_REVISION, \n");  //26
+        sb.append("RI_RECORD.COMM_REF_NUM, \n");  //27
+        sb.append("RI_RECORD.IS_SERIALIZED, \n");  //28
+        sb.append("RI_RECORD.WHO_MODIFIED, \n");  //29
+        sb.append("RI_RECORD.REINSPECT, \n");  //30
+        sb.append("RI_RECORD.MANUFACTURER, \n");  //31
+        sb.append("RI_RECORD.MFG_PART_NUMBER, \n");  //32
+        sb.append("RI_RECORD.MFG_CAGE_CODE, \n");  //33
+        sb.append("RI_RECORD.FACTORY_CODE, \n");  //34
+        sb.append("RI_RECORD.WDS_PROJECT, \n");  //35
+        sb.append("RI_RECORD.CONTRACT, \n");  //36
+        sb.append("RI_RECORD.COUNTRY, \n");  //37
+        sb.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+        sb.append("  AC_IDS2.FIRSTNAME AS INSP_BY_FIRSTNAME, AC_IDS2.LASTNAME AS INSP_BY_LASTNAME, \n");
+        sb.append("  G_VENDOR.V_NAME, \n");
+        sb.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
+        sb.append("  G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append(" RI_RECORD.BUSINESS_UNIT \n");  //37
         sb.append("FROM RI_RECORD \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append(join);
             sb.append("\n");
         }
+        sb.append("LEFT JOIN AC_IDS AC_IDS1 ON (RI_RECORD.WHO_RESP = AC_IDS1.LOGINID) \n");
+        sb.append("LEFT JOIN AC_IDS AC_IDS2 ON (RI_RECORD.INSP_BY = AC_IDS2.LOGINID) \n");
+        sb.append("LEFT JOIN G_VENDOR ON (RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER) \n");
+        sb.append("        AND (G_VENDOR.BUSINESS_UNIT IN (RI_RECORD.BUSINESS_UNIT, '')) \n");
+        sb.append("LEFT JOIN G_CUSTOMER ON (RI_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+        sb.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RI_RECORD.BUSINESS_UNIT, '')) \n");
+        sb.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:busUnit , :masterBU) \n" );
+            
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
@@ -68,11 +121,12 @@ public class RiRecordDAO extends BaseDAO{
         
         // set parameters
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(RiRecord.class);
+        SQLQuery query = session.createSQLQuery(sb.toString());
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
         }
         query.setParameter("busUnit", businessUnit);
+        query.setParameter("masterBU", masterBusinessUnit);
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
@@ -82,27 +136,61 @@ public class RiRecordDAO extends BaseDAO{
             query.setParameter(key, dates.get(key));
         }
         
-        // execute query
-        siRecords = (List<RiRecord>) query.list();
-        
+        // execute query        
+        List<Object[]> queryResponse = query.list();
+
+            for (Object item[] : queryResponse) {
+                RiRecordListDTO siRecord = new RiRecordListDTO();
+                siRecord.setSupplier((String) item[0]);
+                siRecord.setSiteCode((String) item[1]);
+                siRecord.setInspStatus((String) item[2]);
+                siRecord.setRisn(((BigDecimal) item[3]).longValue());
+                siRecord.setPartNumber((String) item[4]);
+                siRecord.setSupplierPartNumber((String) item[5]);
+                siRecord.setPoNumber((String) item[6]);
+                siRecord.setReleaseNum(((item[7] != null) ? ((BigDecimal) item[7]).longValue() : null));
+                siRecord.setLineNumber(((item[8] != null) ? ((BigDecimal) item[8]).longValue() : null));
+                siRecord.setReceiverNum((String) item[9]);
+                siRecord.setWhoResp((String) item[10]);
+                siRecord.setStartedBy((String) item[11]);
+                siRecord.setInspBy((String) item[12]);
+                siRecord.setDateCreated((Date) item[13]);
+                siRecord.setDateCompleted((Date) item[14]);
+                siRecord.setDateInsp((Date) item[15]);
+                siRecord.setDueDate((Date) item[16]);
+                siRecord.setLotQty((BigDecimal) item[17]);
+                siRecord.setQtyOpen((BigDecimal) item[18]);
+                siRecord.setQtyAccepted((BigDecimal) item[19]);
+                siRecord.setQtyRejected((BigDecimal) item[20]);
+                siRecord.setQtyMrb((BigDecimal) item[21]);
+                siRecord.setQtyDestroyed((BigDecimal) item[22]);
+                siRecord.setQtyScrap((BigDecimal) item[23]);
+                siRecord.setLocation((String) item[24]);
+                siRecord.setWarehouse((String) item[25]);
+                siRecord.setPartRevision((String) item[26]);
+                siRecord.setCommRefNum((String) item[27]);
+                siRecord.setIsSerialized((String) item[28]);
+                siRecord.setWhoModified((String) item[29]);
+                siRecord.setReinspect((String) item[30]);
+                siRecord.setManufacturer((String) item[31]);
+                siRecord.setMfgPartNumber((String) item[32]);
+                siRecord.setMfgCageCode((String) item[33]);
+                siRecord.setFactoryCode((String) item[34]);
+                siRecord.setWdsProject((String) item[35]);
+                siRecord.setContract((String) item[36]);
+                siRecord.setCountry((String) item[37]);
+                siRecord.setAssignedToName(StringHelper.getConcatenatedString((String) item[38], (String) item[39]));
+                siRecord.setInspByName(StringHelper.getConcatenatedString((String) item[40], (String) item[41]));
+                siRecord.setSupplierName((String) item[42]);
+                siRecord.setCustomerName((String) item[43]);
+                siRecord.setPartDescription((String) item[44]);
+                siRecord.setPartOnHold((String) item[45]);
+                siRecord.setBusinessUnit((String) item[46]);
+                siRecords.add(siRecord);
+            }
         return siRecords; 
     }
-    
-    // TODO Remove
-    public  List<RiRecord> getSiRecords(String businessUnit,List<String> suppliers){
-      List<RiRecord> siRecords = new ArrayList<>();
-      if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiRecord.class);
-      cr.add(Restrictions.eq("businessUnit", businessUnit));
-      cr.add(Restrictions.in("supplier", suppliers));
-      cr.add(Restrictions.eq("inspOrigin", "S"));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      siRecords = (List<RiRecord>)cr.list();
-     } 
-      return siRecords;
-    }
-    
+      
     public  List<RiRecord> getSiRecordsbyPo(String poNumber){
       List<RiRecord> siRecords = new ArrayList<>();
       if (poNumber != null) {
