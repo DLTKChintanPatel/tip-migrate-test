@@ -3,6 +3,8 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 
 class IpInspectIdentController extends IpInspectController{
@@ -14,7 +16,7 @@ class IpInspectIdentController extends IpInspectController{
 
         $log.info("ipInspectController-state: ", $state);
 
-        this.fieldRO = (this.domain.locus === 'SFE' ? true : false) ;
+        this.sfeRO = this.domain.locus === 'SFE' ? true : false;
 
         this.activate();
         this.getInspectionData();
@@ -24,6 +26,43 @@ class IpInspectIdentController extends IpInspectController{
     activate() {
         super.activate();
         
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                let goingTo = super.getGoingToState();
+                $log.info("goingtostate=", goingTo);
+                if ( goingTo != "app.ipinspect.ipinspectinspect" || 
+                    goingTo != "app.ipinspect.ipinspectresult" ||
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+                    this.unlockIP();
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
+                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockIP(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
     }
 
     getInspectionData() {
@@ -43,30 +82,27 @@ class IpInspectIdentController extends IpInspectController{
                 }
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.inspectDetails = data; // TODO
-                angular.copy(this.domain.inspectDetails, this.domain.origDetails);
-                this.modified = false;
-                this.bindDataToScreen();
+                self.domain.inspectDetails = data; // TODO
+                self.domain.origDetails = angular.copy(self.domain.inspectDetails);
+                self.modified = false;
+                self.bindDataToScreen(self);
             }
         });
     }
 
-    bindDataToScreen() {
+    bindDataToScreen(self) {
         //this.smRecord = this.smAddressData.smResults? this.smAddressData.smResults : this.smRecord;
-        this.loadUILayout();
-        if ( this.domain.IPAccess !== 'E' || this.domain.selectRow.inspStatus !== 'S') {
-            this.setScreenViewOnly();
-        }
+        self.loadUILayout(self);
     }
 
-    loadUILayout(){
+    loadUILayout(self){
         let params = {
-            loginId : this.userData.loginId,
+            loginId : self.userData.loginId,
             screenName : 'ipInspectIdent',
-            typeCode: this.domain.inspectDetails.ipRec.typeCode,
-            businessUnit: this.userData.businessUnit
+            typeCode: self.domain.inspectDetails.ipRec.typeCode,
+            businessUnit: self.userData.businessUnit
         }
-        var self = this;
+        //var self = this;
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
@@ -100,7 +136,8 @@ class IpInspectIdentController extends IpInspectController{
             }
              
             self.assignViewDataSources(self.criticalView);
-            let combinedArrayOfAllSection = [self.criticalView];
+            self.assignViewDataSources(self.adminDrawerView);
+            let combinedArrayOfAllSection = [self.criticalView, self.adminDrawerView];
             self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             self.enableDisableShowHideFields(self);
         });
@@ -127,210 +164,76 @@ class IpInspectIdentController extends IpInspectController{
         this.adminDrawerView = [
                             
         ];
+
         this.criticalView = [         
             {
                 id: "ipsn",
                 elementType: "input",
                 displayLabelID: "INSPECTION_SEQUENCE_NUMBER",
                 isVisible: true,
-                isReadOnly: this.fieldRO,
+                isReadOnly: false,
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "ipsn",
             },
             {
-                id: "workOrder",
-                elementType: "input",
-                displayLabelID: "WORK_ORDER",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "workOrder",
-            },
-            {
-                id: "inspectQty",
-                elementType: "input",
-                displayLabelID: "INSPQTY",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "lotQty",
-            },
-            {
-                id: "inspectStatus",
+                id: "inspStatus",
                 elementType: "input",
                 displayLabelID: "INSPECTION_STATUS",
                 isVisible: true,
-                isReadOnly: this.fieldRO,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "inspStatus",
             },
             {
-                id: "opCode",
-                elementType: "input",
-                displayLabelID: "OPERATION_CODE",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "operationCode",
-            },
-            {
-                id: "ipType",
-                elementType: "input",
-                displayLabelID: "IP_TYPE",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "typeCode",
-            },
-            {
-                id: "inspectType",
+                id: "iptype",
                 elementType: "input",
                 displayLabelID: "INSPECTION_TYPE",
                 isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
+                isReadOnly: false,
+                isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "iptype",
             },
             {
-                id: "opDesc",
-                elementType: "input",
-                displayLabelID: "OPERATION_DESC",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "currentOperDesc",
-            },
-            {
-                id: "hostOrderNum",
-                elementType: "input",
-                displayLabelID: "HOST_ORDER_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "hostOrderNumber",
-            },
-            {
-                id: "partNum",
+                id: "partNumber",
                 elementType: "input",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
-                isReadOnly: this.fieldRO,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partNumber",
             },
             {
-                id: "stepOrder",
-                elementType: "input",
-                displayLabelID: "STEP_ORDER",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "stepOrder",
-            },
-            {
-                id: "planner",
-                elementType: "input",
-                displayLabelID: "PLANNER",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "partPlanner",
-                ngClickEventName: "findPlanner",
-                ngChangeEventName: "validatePlanner"
-
-            },
-            {
                 id: "partDesc",
                 elementType: "input",
                 displayLabelID: "PART_DESCRIPTION",
                 isVisible: true,
-                isReadOnly: this.fieldRO,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partDesc",
             },
             {
-                id: "subStep",
-                elementType: "input",
-                displayLabelID: "SUB_STEP_ORDER",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "stepOrderSub",
-            },
-            {
-                id: "dateReleased",
-                elementType: "input",
-                displayLabelID: "DATE_RELEASED",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "orderDate",
-            },
-            {
-                id: "partRev",
+                id: "partRevision",
                 elementType: "input",
                 displayLabelID: "PART_REVISION",
                 isVisible: true,
-                isReadOnly: this.fieldRO,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partRevision",
             },
             {
-                id: "workCenter",
-                elementType: "input",
-                displayLabelID: "WORK_CENTER",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "workCenter",
-            },
-            {
-                id: "dateScheduled",
-                elementType: "input",
-                displayLabelID: "DATE_COMPLETE_SCHED",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "dueDate",
-            },
-            {
-                id: "partCriticality",
+                id: "partCriticalityCode",
                 elementType: "input",
                 displayLabelID: "PART_CRITICALITY",
                 isVisible: true,
@@ -341,29 +244,7 @@ class IpInspectIdentController extends IpInspectController{
                 bindValue: "partCriticalityCode",
             },
             {
-                id: "drawRev",
-                elementType: "input",
-                displayLabelID: "DRAWING_REVISION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "drawingRev",
-            },
-            {
-                id: "dateStarted",
-                elementType: "input",
-                displayLabelID: "DATE_INSPECTION_STARTED",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "dateInsp",
-            },
-            {
-                id: "commodityCode",
+                id: "commRefNum",
                 elementType: "input",
                 displayLabelID: "COMMODITY_CODE",
                 isVisible: true,
@@ -372,28 +253,6 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "commRefNum",
-            },
-            {
-                id: "programCode",
-                elementType: "input",
-                displayLabelID: "PROGRAM_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "programCode",
-            },
-            {
-                id: "startedBy",
-                elementType: "input",
-                displayLabelID: "STARTED_BY",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "startedBy",
             },
             {
                 id: "partGroup",
@@ -407,31 +266,7 @@ class IpInspectIdentController extends IpInspectController{
                 bindValue: "partGroup",
             },
             {
-                id: "salesOrderNum",
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_NUM",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "salesOrderNumber",
-            },
-            {
-                id: "workSuper",
-                elementType: "input",
-                displayLabelID: "WORK_SUPERVISOR",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "workSupervisor",
-                ngClickEventName: "findSuper",
-                ngChangeEventName: "validateSupervisor"
-            },
-            {
-                id: "prodGroup",
+                id: "productGroup",
                 elementType: "input",
                 displayLabelID: "PRODUCT_GROUP",
                 isVisible: true,
@@ -442,29 +277,7 @@ class IpInspectIdentController extends IpInspectController{
                 bindValue: "productGroup",
             },
             {
-                id: "salesOrderLine",
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_LINE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "salesOrderLineNumber",
-            },
-            {
-                id: "currentCrit",
-                elementType: "input",
-                displayLabelID: "CRITERIA_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "",
-            },
-            {
-                id: "prodSubGroup",
+                id: "productSubgroup",
                 elementType: "input",
                 displayLabelID: "PRODUCT_SUB_GROUP",
                 isVisible: true,
@@ -473,28 +286,6 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "productSubgroup",
-            },
-            {
-                id: "custNum",
-                elementType: "input",
-                displayLabelID: "CUSTOMER_NUM",
-                isVisible: true,
-                isReadOnly: this.fieldRO,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "customerNumber",
-            },
-            {
-                id: "critDesc",
-                elementType: "input",
-                displayLabelID: "CRITERIA_TYPE",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "",
             },
             {
                 id: "location",
@@ -508,29 +299,7 @@ class IpInspectIdentController extends IpInspectController{
                 bindValue: "location",
             },
             {
-                id: "contract",
-                elementType: "input",
-                displayLabelID: "CONTRACT",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "contract",
-            },
-            {
-                id: "mfgProcess",
-                elementType: "input",
-                displayLabelID: "MFG_PROCESS_REF",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "mfgProcessRef",
-            },
-            {
-                id: "factory",
+                id: "factoryCode",
                 elementType: "input",
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
@@ -539,28 +308,6 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "factoryCode",
-            },
-            {
-                id: "project",
-                elementType: "input",
-                displayLabelID: "PROJECT",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "project",
-            },
-            {
-                id: "mfgPart",
-                elementType: "input",
-                displayLabelID: "MFG_PART_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "domain.inspectDetails.ipRec",
-                bindValue: "mfgPartNumber",
             },
             {
                 id: "warehouse",
@@ -574,7 +321,151 @@ class IpInspectIdentController extends IpInspectController{
                 bindValue: "warehouse",
             },
             {
-                id: "fracas",
+                id: "workOrder",
+                elementType: "input",
+                displayLabelID: "WORK_ORDER",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "workOrder",
+            },
+            {
+                id: "operationCode",
+                elementType: "input",
+                displayLabelID: "OPERATION_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "operationCode",
+            },
+            {
+                id: "currentOperDesc",
+                elementType: "input",
+                displayLabelID: "OPERATION_DESC",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "currentOperDesc",
+            },
+            {
+                id: "stepOrder",
+                elementType: "input",
+                displayLabelID: "STEP_ORDER",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "stepOrder",
+            },
+            {
+                id: "stepOrderSub",
+                elementType: "input",
+                displayLabelID: "SUB_STEP_ORDER",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "stepOrderSub",
+            },
+            {
+                id: "workCenter",
+                elementType: "input",
+                displayLabelID: "WORK_CENTER",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "workCenter",
+            },
+            {
+                id: "drawingRev",
+                elementType: "input",
+                displayLabelID: "DRAWING_REVISION",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "drawingRev",
+            },
+            {
+                id: "programCode",
+                elementType: "searchableinput",
+                displayLabelID: "PROGRAM_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "programCode",
+                ngClickEventName: "openProgramFind"
+            },
+            {
+                id: "salesOrderNumber",
+                elementType: "input",
+                displayLabelID: "SALES_ORDER_NUM",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "salesOrderNumber",
+            },
+            {
+                id: "salesOrderLineNumber",
+                elementType: "input",
+                displayLabelID: "SALES_ORDER_LINE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "salesOrderLineNumber",
+            },
+            {
+                id: "customerNumber",
+                elementType: "input",
+                displayLabelID: "CUSTOMER_NUM",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "customerNumber",
+            },
+            {
+                id: "contract",
+                elementType: "input",
+                displayLabelID: "CONTRACT",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "contract",
+            },
+            {
+                id: "project",
+                elementType: "input",
+                displayLabelID: "PROJECT",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "project",
+            },
+            {
+                id: "fracasIdentifier",
                 elementType: "input",
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
@@ -585,7 +476,133 @@ class IpInspectIdentController extends IpInspectController{
                 bindValue: "fracasIdentifier",
             },
             {
-                id: "supplierPart",
+                id: "lotQty",
+                elementType: "input",
+                displayLabelID: "INSPQTY",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "lotQty",
+            },
+            {
+                id: "typeCode",
+                elementType: "input",
+                displayLabelID: "IP_TYPE",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "typeCode",
+            },
+            {
+                id: "hostOrderNumber",
+                elementType: "input",
+                displayLabelID: "HOST_ORDER_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "hostOrderNumber",
+            },
+            {
+                id: "partPlanner",
+                elementType: "searchableinput",
+                displayLabelID: "PLANNER",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "partPlanner",
+                ngClickEventName: "findPlanner",
+                ngChangeEventName: "validatePlanner"
+
+            },
+            {
+                id: "orderDate",
+                elementType: "input",
+                displayLabelID: "DATE_RELEASED",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "orderDate",
+            },
+            {
+                id: "dueDate",
+                elementType: "input",
+                displayLabelID: "DATE_COMPLETE_SCHED",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "dueDate",
+            },
+            {
+                id: "dateInsp",
+                elementType: "input",
+                displayLabelID: "DATE_INSPECTION_STARTED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "dateInsp",
+            },
+            {
+                id: "startedBy",
+                elementType: "input",
+                displayLabelID: "STARTED_BY",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "startedBy",
+            },
+            {
+                id: "workSupervisor",
+                elementType: "searchableinput",
+                displayLabelID: "WORK_SUPERVISOR",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "workSupervisor",
+                ngClickEventName: "findSuper",
+                ngChangeEventName: "validateSupervisor"
+            },
+            {
+                id: "mfgProcessRef",
+                elementType: "input",
+                displayLabelID: "MFG_PROCESS_REF",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "mfgProcessRef",
+            },
+            {
+                id: "mfgPartNumber",
+                elementType: "input",
+                displayLabelID: "MFG_PART_NUMBER",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "domain.inspectDetails.ipRec",
+                bindValue: "mfgPartNumber",
+            },
+            {
+                id: "supplierPartNumber",
                 elementType: "input",
                 displayLabelID: "SUPPLIER_PART_NUMBER",
                 isVisible: true,
@@ -617,41 +634,229 @@ class IpInspectIdentController extends IpInspectController{
 
     enableDisableShowHideFields(self) {
         self.mytype = self.domain.inspectDetails.ipTypeObj;
+        let elem;
+
         if ( self.mytype ) {
             // work supervisor
-            let elem = self.lookUpUIElementById["workSuper"];
+            elem = self.lookUpUIElementById["workSupervisor"];
             elem.isVisible = true;
             elem.isRequired = false;
-            switch ( self.mytype.workSupervisorValidate ) {
-                case 'D':
-                    elem.isVisible = false;
-                    break;
-                case 'V':
-                    elem.isRequired = true;
-                case 'N':
-                    elem.ngChangeEventName = 'validateSupervisor';
-                    break;
-                case 'L':
-                    elem.ngChangeEventName = 'softValidateSupervisor';
-                    break;
-                case 'O':
-                    elem.ngChangeEventName = 'dataModified';
-                    break;
-                default:
-                    elem.ngChangeEventName = 'validateSupervisor';
-                    break;
+            if ( self.mytype.workSupervisorValidate == 'D' ) {
+                elem.isVisible = false;
             }
-            elem.isReadOnly = self.mytype.lockWorkSupervisorFld === 'T' ? false : true ;
-            //
-            elem = self.lookUpUIElementById["planner"];
-            switch ( self.mytype.plannerValidate ) {
-                case 'D':
-                    elem.isVisible = false;
-                case 'O':
-                    elem.isVisible = true;
-                default:
-                    elem.isVisible = true;
+            if ( self.mytype.workSupervisorValidate == 'V' ) {
+                elem.isRequired = true;
+            }
+            elem.isReadOnly = self.mytype.lockWorkSupervisorFld === 'T' ? true : false ;
 
+            // partPlanner
+            elem = self.lookUpUIElementById["partPlanner"];
+            elem.isVisible = true;
+            if ( self.mytype.plannerValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // manufacturing process ref
+            elem = self.lookUpUIElementById["mfgProcessRef"];
+            elem.isVisible = true;
+            if ( self.mytype.manProcessRefValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            if ( self.domain.inspectDetails.ipRec.workOrder && self.mytype.defaultManProcRefToWo === 'T' ) {
+                self.domain.inspectDetails.ipRec.mfgProcessRef = self.domain.inspectDetails.ipRec.workOrder;
+            } else {
+                self.domain.inspectDetails.ipRec.mfgProcessRef = self.domain.origDetails.ipRec.mfgProcessRef;
+            }
+
+            // part group
+            elem = self.lookUpUIElementById["partGroup"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.partgroupValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+            if ( self.mytype.partgroupValidate == 'V' ) {
+                elem.isRequired = true;
+            }
+
+            // process code 
+            // elem = self.lookUpUIElementById["processCode"];
+            // elem.isVisible = true;
+            // elem.isRequired = false;
+            // if ( self.mytype.pcValidate == 'D' ) {
+            //     elem.isVisible = false;
+            // }
+            // if ( self.mytype.pcValidate == 'V' ) {
+            //     elem.isRequired = true;
+            // }
+
+            // host order num
+            elem = self.lookUpUIElementById["hostOrderNumber"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.hostOrderNumValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+            
+            // supplier part number
+            elem = self.lookUpUIElementById["supplierPartNumber"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.supplierPartNumValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //manufacturing part number
+            elem = self.lookUpUIElementById["mfgPartNumber"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.manPartNumValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //fracas
+            elem = self.lookUpUIElementById["fracasIdentifier"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.fracasIdValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //product group
+            elem = self.lookUpUIElementById["productGroup"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.productGroupValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //product sub group
+            elem = self.lookUpUIElementById["productSubgroup"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.productSubGroupValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //sales order
+            elem = self.lookUpUIElementById["salesOrderNumber"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.salesOrdNumValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //sales order line
+            elem = self.lookUpUIElementById["salesOrderLineNumber"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.salesOrdLineNumValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            //commodity code ref
+            elem = self.lookUpUIElementById["commRefNum"];
+            elem.isVisible = true;
+            elem.isRequired = false;
+            if ( self.mytype.commCodeValidate == 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // factory
+            elem = self.lookUpUIElementById["factoryCode"];
+            elem.isVisible = true;
+            if ( self.mytype.factoryValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // contract
+            elem = self.lookUpUIElementById["contract"];
+            elem.isVisible = true;
+            if ( self.mytype.contractValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // gage
+
+            // location
+            elem = self.lookUpUIElementById["location"];
+            elem.isVisible = true;
+            if ( self.mytype.locationValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // operationCode
+            elem = self.lookUpUIElementById["operationCode"];
+            elem.isVisible = true;
+            if ( self.mytype.operationValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // partNumber
+            elem = self.lookUpUIElementById["partNumber"];
+            elem.isVisible = true;
+            if ( self.mytype.pnValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // programCode
+            elem = self.lookUpUIElementById["programCode"];
+            elem.isVisible = true;
+            if ( self.mytype.programValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // project
+            elem = self.lookUpUIElementById["project"];
+            elem.isVisible = true;
+            if ( self.mytype.projectValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // r nmbr validate
+
+            // sn validate
+
+            // warehouse
+            elem = self.lookUpUIElementById["warehouse"];
+            elem.isVisible = true;
+            if ( self.mytype.warehouseValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // workCenter
+            elem = self.lookUpUIElementById["workCenter"];
+            elem.isVisible = true;
+            if ( self.mytype.wcValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // workOrder
+            elem = self.lookUpUIElementById["workOrder"];
+            elem.isVisible = true;
+            if ( self.mytype.woValidate === 'D' ) {
+                elem.isVisible = false;
+            }
+
+            // disable if sfe
+            if ( this.domain.locus === 'SFE' ) {
+                self.lookUpUIElementById["workOrder"].isReadOnly = true;
+                self.lookUpUIElementById["ipsn"].isReadOnly = true;
+                self.lookUpUIElementById["partNumber"].isReadOnly = true;
+                self.lookUpUIElementById["partDesc"].isReadOnly = true;
+                self.lookUpUIElementById["partRevision"].isReadOnly = true;
+                self.lookUpUIElementById["operationCode"].isReadOnly = true;
+                self.lookUpUIElementById["currentOperDesc"].isReadOnly = true;
+                self.lookUpUIElementById["customerNumber"].isReadOnly = true;
+                self.lookUpUIElementById["lotQty"].isReadOnly = true;
+                self.lookUpUIElementById["startedBy"].isReadOnly = true;
+                self.lookUpUIElementById["dueDate"].isReadOnly = true;
+                self.lookUpUIElementById["orderDate"].isReadOnly = true;
+                self.lookUpUIElementById["iptype"].isReadOnly = true;
+                self.lookUpUIElementById["inspStatus"].isReadOnly = true;
+                self.lookUpUIElementById["stepOrder"].isReadOnly = true;
+                self.lookUpUIElementById["stepOrderSub"].isReadOnly = true;
             }
 
             //
@@ -663,7 +868,7 @@ class IpInspectIdentController extends IpInspectController{
 
     setScreenViewOnly() {
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);   
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     auditTrail() {
@@ -687,13 +892,33 @@ class IpInspectIdentController extends IpInspectController{
         angular.element('#loginIdQuery').modal('hide');
         switch ( this.idSwitch ) {
             case 'planner':
-                this.domain.inspectDetails.planner = rowData[0].loginId;
+                this.domain.inspectDetails.ipRec.partPlanner = rowData[0].loginId;
                 break;
             case 'super':
-                this.domain.inspectDetails.workSupervisor = rowData[0].loginId;
+                this.domain.inspectDetails.ipRec.workSupervisor = rowData[0].loginId;
                 break;
             default:
         }
+    }
+
+    openProgramFind() {
+        let params = {};
+        params.moduleType = 'IP';
+        if ( this.domain.inspectDetails.ipRec.contract ) {
+            params.contract = this.domain.inspectDetails.ipRec.contract;
+        }
+        if ( this.domain.inspectDetails.ipRec.project ) {
+            params.project = this.domain.inspectDetails.ipRec.project;
+        }
+        openProgramFindForm(this, params);
+        angular.element('#programQuery').modal('show');
+    }
+
+    programFindFormGridClickOK(rowData) {
+        angular.element('#programQuery').modal('hide');
+        this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
+        // angular.element("#ipCreateModal").modal("hide");
+        // angular.element("#ipCreateModal").modal("show");
     }
 
     validateSupervisor() {
@@ -704,8 +929,22 @@ class IpInspectIdentController extends IpInspectController{
         // TODO
     }
 
+    validatePlanner() {
+        // TODO
+    }
     
-    
+    validateManRef() {
+        // TODO
+    }
+
+    unlockIP(cleanup) {
+        let params = {
+            "ipsn": this.domain.inspectDetails.ipRec.ipsn,
+            "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockIP(params, cleanup);
+    }
 
 }
 

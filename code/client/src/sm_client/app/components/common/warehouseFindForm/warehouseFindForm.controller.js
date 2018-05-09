@@ -136,7 +136,7 @@ class WarehouseFindFormController{
     }
 }
 
-export function openWarehousevFindForm(pageScope){
+export function openWarehouseFindForm(pageScope){
     angular.element('#warehouseQueryTab').trigger('click');
     parentScope = pageScope;
 }
