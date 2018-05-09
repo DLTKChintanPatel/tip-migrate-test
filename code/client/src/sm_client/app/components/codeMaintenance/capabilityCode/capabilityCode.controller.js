@@ -38,7 +38,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns();
+        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -169,8 +169,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
             code : row.statusCode,
             description : row.statusDesc,
             isDescriptionChanged : true, 
-            loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
+            businessUnit : row.businessUnit
         }
         this.capabilityCodeService.updateCapability(params)
             .then(data => {
@@ -178,6 +177,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 if (data.message) {      
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show'); 
+                } else {
+                    this.loadCapabilityList();
                 }
         });
     }
@@ -187,7 +188,6 @@ class CapabilityCodeController extends CodeMaintenanceController {
             code : row.statusCode,
             description : row.statusDesc,
             doDeleteCode : true, 
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
         this.capabilityCodeService.deleteCapability(params).then(data => {
@@ -206,7 +206,6 @@ class CapabilityCodeController extends CodeMaintenanceController {
         let params = {
             code : row.statusCode,
             description : row.statusDesc,
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
         this.capabilityCodeService.createCapability(params).then(data => {
@@ -224,6 +223,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
                     }
                 }else{
                     defer.resolve();
+                    this.loadCapabilityList();
                 }
         });
     }

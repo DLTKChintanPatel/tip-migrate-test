@@ -22,6 +22,10 @@ class ncIdentificationService {
         return this.dataService.validatePO(params).then(result => result.data);
     }
 
+    getPartDetail(params) {
+        return this.dataService.getPartDetail(params).then(result => result.data);
+    }
+
     getTraceBySerialGridColumns(lang){
         let columns = [
             {

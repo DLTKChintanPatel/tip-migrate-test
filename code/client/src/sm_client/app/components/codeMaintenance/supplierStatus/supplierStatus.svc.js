@@ -58,6 +58,10 @@ class SupplierStatusService
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true)? true: false;
                     return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             }, 
             {
@@ -66,8 +70,12 @@ class SupplierStatusService
                 caption: lang.APPLIES_TO_PART,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                        let cellvalue = (data.appliesToPart == 'T' || data.appliesToPart == true)? true: false;
-                        return cellvalue;
+                    let cellvalue = (data.appliesToPart == 'T' || data.appliesToPart == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             }, 
             {
@@ -75,11 +83,34 @@ class SupplierStatusService
                 dataField: 'appliesToCommodity',
                 caption: lang.APPLIES_TO_COMMODITY,
                 dataType: 'boolean',
-                    calculateCellValue: function (data) {
-                        let cellvalue = (data.appliesToCommodity == 'T' || data.appliesToCommodity == true)? true: false;
-                        return cellvalue;
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCommodity == 'T' || data.appliesToCommodity == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
                 }
-            }
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'dateRevised',
+                dataType: 'date',
+                caption: lang.DATE_REVISED
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
         ];
         return columns;
   }

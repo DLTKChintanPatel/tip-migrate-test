@@ -56,6 +56,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         });
 
         this.activate();
+
+        this.disStdTextElement = {
+            "id": "tadisstdtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardTextModalValue"
+        }
     }
 
     activate() {
@@ -1157,26 +1164,27 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
                     }
                     if(uiLayoutObj.responseActionView) {
-                        this.responseActionView = uiLayoutObj.responseActionView;
+                        this.responseActionView = this.mergeUiLayout(uiLayoutObj.responseActionView, this.responseActionView, allElementsById);
                     }
                     if(uiLayoutObj.containmentActionView) {
-                        this.containmentActionView = uiLayoutObj.containmentActionView;
+                        this.containmentActionView = this.mergeUiLayout(uiLayoutObj.containmentActionView, this.containmentActionView, allElementsById);
                     }
                     if(uiLayoutObj.riskAssessmentView) {
-                        this.riskAssessmentView = uiLayoutObj.riskAssessmentView;
+                        this.riskAssessmentView = this.mergeUiLayout(uiLayoutObj.riskAssessmentView, this.riskAssessmentView, allElementsById);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{

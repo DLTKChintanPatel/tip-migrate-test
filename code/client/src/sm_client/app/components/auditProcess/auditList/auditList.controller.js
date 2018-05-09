@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 import PivotGridController from '../../pivotGrid/pivotGrid.controller';
 import { bindChart } from '../../pivotGrid/pivotGrid.controller';
 
@@ -53,6 +53,9 @@ class AuditListController extends AuditProcessController {
             this.refreshData();
         }else{
             this.auditListGridData = this.domain.getAuditList();
+            if(this.auditListGridData && this.auditListGridData.length > 0){
+                this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
+            }
         }
 
         this.mapSource = new DevExpress.data.DataSource({
@@ -213,32 +216,21 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-                let mr = {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].REFRESH,
-                        icon: "refresh",
-                        onClick: function (e) {
-                            self.refreshData();
-                        }
+            //Add refresh button
+            let mr = {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: self.vari[0].REFRESH,
+                    icon: "refresh",
+                    onClick: function (e) {
+                        self.refreshData();
                     }
-                };
-                e.toolbarOptions.items.push(mr);
-        
-
-            let pivotbutton = {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].PIVOT_GRID,
-                        icon: "toolbox",
-                        onClick: function (e) {
-                            self.openPivot();
-                        }
-                    }
+                }
             };
-            e.toolbarOptions.items.unshift(pivotbutton);
+            e.toolbarOptions.items.push(mr);
+            //Add pivot grid button
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.auditListGridData);
         }
 
        // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
@@ -259,7 +251,7 @@ class AuditListController extends AuditProcessController {
                 this.domain.clearAndInitiate();
                 this.domain.setQuery(params);
                 this.auditListGridData = data.data.auditResponseDTO;
-                this.pivotGridConfig = this.setPivotGrid();
+                this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
                 this.mapSource = new DevExpress.data.DataSource({
                     store: this.auditListGridData,
                     paginate: false
@@ -292,20 +284,6 @@ class AuditListController extends AuditProcessController {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
     }
-
-    setPivotGrid(){
-        let pivotConfig = new PivotGridController().getPivotGridDefaultConfig();
-        pivotConfig.gridConfig['dataSource'] = {
-            store: this.auditListGridData
-        };
-
-        return pivotConfig;
-    }
-
-    openPivot(){
-        angular.element('#pivotGrid').modal('show');
-    }
-
 }
 
 export default AuditListController;

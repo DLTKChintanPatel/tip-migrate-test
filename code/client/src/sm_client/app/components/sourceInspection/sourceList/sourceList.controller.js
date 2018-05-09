@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig, activatePivotGrid, updatePivotGridConfig} from '../../grid/grid.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
@@ -18,6 +18,7 @@ class SourceListController extends SourceInspectionController {
         this.currentPageNumber = 0;
         this.samePage = true;
         this.queryButton = false;
+        this.pivotGridConfig =  null;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         this.mapSource = new DevExpress.data.DataSource({
@@ -173,20 +174,20 @@ class SourceListController extends SourceInspectionController {
         gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.queryButton);
-            if (!self.internalUser) {
-                let mr = {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].REFRESH,
-                        icon: "refresh",
-                        onClick: function (e) {
-                            self.refreshData();
-                        }
+            let mr = {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: self.vari[0].REFRESH,
+                    icon: "refresh",
+                    onClick: function (e) {
+                        self.refreshData();
                     }
-                };
-                e.toolbarOptions.items.push(mr);
-            }
+                }
+            };
+            e.toolbarOptions.items.push(mr);
+            //Add pivot grid button
+            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
         }
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
@@ -205,6 +206,7 @@ class SourceListController extends SourceInspectionController {
                     this.$state.go('error', { data: data.data.message });
                 }else{
                     this.siListGridData = data.data.siRecords;
+                    this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
                     this.riPwadmin = data.data.riPwadmin;
                     this.domain.setSIAuth(this.riPwadmin);
                     this.psPwadmin = data.data.psPwadmin;

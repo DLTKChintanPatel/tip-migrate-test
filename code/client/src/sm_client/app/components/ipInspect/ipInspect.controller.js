@@ -951,6 +951,15 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    navigateToIdentTab() {
+        let params = {};
+        if ( this.domain.locus === 'SFE' ) {
+            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectident', params);
+        } else {
+            this.$state.go('app.ipinspect.ipinspectident', params);
+        }
+    }
+
     
 }
 

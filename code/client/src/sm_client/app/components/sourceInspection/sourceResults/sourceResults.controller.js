@@ -99,14 +99,6 @@ class SourceResultsController extends SourceInspectionController {
             });
         }
 
-        this.remElement = {
-            "id": "taremark",
-            "isReadOnly": this.currentRowIsReadOnly,
-            "dataSource": this,
-            "bindValue": "resultRemarks",
-            "ngChangeEvent": "resultsRemarksChanged"
-        }
-
         this.gridLayout = null;
         this.siCriteriaDTO = null;
         this.entryStateParameters = null;
@@ -209,6 +201,22 @@ class SourceResultsController extends SourceInspectionController {
             this.loadSICriteriaGrid(); 
             this.activate();
         }
+
+        this.remElement = {
+            "id": "taremark",
+            "isReadOnly": this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
+            "dataSource": this,
+            "bindValue": "resultRemarks",
+            "ngChangeEvent": "resultsRemarksChanged"
+        }
+    
+        this.instElement = {
+            "id": "tainstruct",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "instructions"
+        }
+
     }
 
     cleanup(eventType) {
@@ -1225,7 +1233,7 @@ class SourceResultsController extends SourceInspectionController {
                     e.key.measurePassQty = 1;
                     if (this.data.riSetup) {
                         if (!e.key.operationStatus) {
-                            e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnPass || "";
+                            e.newData.operationStatus = this.data.riSetup.dfltCritStatus || "";
                         }
                     }
                 } else {
@@ -1240,7 +1248,7 @@ class SourceResultsController extends SourceInspectionController {
                     e.key.measureFailQty = 1;
                     if (this.data.riSetup) {
                         if (!e.key.operationStatus) {
-                            e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnFail || "";
+                            e.newData.operationStatus = this.data.riSetup.dfltCritStatus || "";
                         }
                     }
                 } else {
@@ -1285,7 +1293,7 @@ class SourceResultsController extends SourceInspectionController {
                         e.key.measureFailQty = 0;
                         if (this.data.riSetup) {
                             if (!e.key.operationStatus) {
-                                e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnPass || "";
+                                e.newData.operationStatus = this.data.riSetup.dfltCritStatus || "";
                             }
                         }
                     } else {  //failed. 
@@ -1293,7 +1301,7 @@ class SourceResultsController extends SourceInspectionController {
                         e.key.measureFailQty = e.key.measureFailQty == 0 ? e.key.sampleSize : e.key.measureFailQty;
                         if (this.data.riSetup) {
                             if (!e.key.operationStatus) {
-                                e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnFail || "";
+                                e.newData.operationStatus = this.data.riSetup.dfltCritStatus || "";
                             }
                         }
                     }
@@ -1377,7 +1385,7 @@ class SourceResultsController extends SourceInspectionController {
                             fail += qty;  //increment fail qty. 
                             if (this.data.riSetup) {
                                 if (!e.key.operationStatus && !e.newData.operationStatus) {
-                                    e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnFail || "";
+                                    e.newData.operationStatus = this.data.riSetup.dfltCritStatus || "";
                                 }
                             }
                         } else {
@@ -1395,7 +1403,7 @@ class SourceResultsController extends SourceInspectionController {
                 row.passQty = e.key.passQty;
                 row.failQty = e.key.failQty;
             });
-        //     //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.riSetup.dfltCritStatusOnPass value.
+        //     //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.riSetup.dfltCritStatus value.
             const allMeasurementsTaken = critList.every(r => {
                 if (r.measurementType === 'V') {
                     if (r.numResultSn === e.key.numResultSn) {
@@ -1413,7 +1421,7 @@ class SourceResultsController extends SourceInspectionController {
             });
             if (allMeasurementsTaken) {
                 if (!e.key.operationStatus && !e.newData.operationStatus && e.key.failQty == 0) {
-                    e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnPass || "";
+                    e.newData.operationStatus = this.data.riSetup.dfltCritStatus || "";
                 }
             }
         }

@@ -82,9 +82,10 @@ class PurchasingDetailService {
         });
     }
 
-    getDefaultPurchaseData(suppliers) {
+    getDefaultPurchaseData(userData) {
         let params = this.getParamBase();
-        params.supplier = suppliers;
+        params.supplierSiteCodeMap = userData.supplierSiteCodeMap;
+        params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
         this.poLineList = [];
         this.dataService.getPurchasingDetailList(params).then(data => {
             let message = data.message;

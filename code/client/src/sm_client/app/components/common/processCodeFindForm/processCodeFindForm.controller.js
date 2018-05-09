@@ -27,7 +27,7 @@ class ProcessCodeFindFormController{
     }
 
     findProcessCode(){
-        openTab(event, 'findProcessCodeQueryResult')
+        angular.element('#fproccdResult').trigger('click');
         let screen =""
         if(parentScope.name =="auditIdentification"){
             screen = "AM"
@@ -210,7 +210,7 @@ class ProcessCodeFindFormController{
 }
 
 export function openProcessCodeFindForm(pageScope){
-    openTab(event, 'findProcessCodeQuery')
+    angular.element('#fproccdQuery').trigger('click');
     parentScope = pageScope;
 }
 

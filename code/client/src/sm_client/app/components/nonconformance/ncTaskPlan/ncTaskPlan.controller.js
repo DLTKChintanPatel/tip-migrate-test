@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll} from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
     constructor(ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter) {
@@ -37,6 +38,22 @@ class NcTaskPlanController extends NonconformanceController {
                 self.vari = self.dataService.returnLanguage();
                 self.activate(self);;
             });
+        }
+
+        this.taskElement = {
+            "id": "taTask",
+            "isReadOnly": false,
+            "dataSource": this,
+            "bindValue": "taskPlanText",
+            "ngChangeEvent": "updateTaskPlanText"
+        }
+
+        this.resultElement = {
+            "id": "taResult",
+            "isReadOnly": false,
+            "dataSource": this,
+            "bindValue": "resultsText",
+            "ngChangeEvent": "updateResultText"
         }
 
         $scope.$on('tip:logout', (event) => {
@@ -166,10 +183,10 @@ class NcTaskPlanController extends NonconformanceController {
             }
             gridConfig['onCellClick'] = (clickedCell) =>{
                 $log.info('onCellClick ', clickedCell);
-                // var self = this;
-                // this.onCellClick(clickedCell, self);
-                clickedCell.component.selectRows(clickedCell.key, false);
-                this.selectTask = true;
+                if(clickedCell.columnIndex != 0){ //Exclude multi select checkbox
+                    clickedCell.component.selectRows(clickedCell.key, false);
+                    this.selectTask = true;
+                }
             }
             gridConfig['customizeColumns'] = (columns) => {
             var self1 = this;
@@ -535,10 +552,10 @@ class NcTaskPlanController extends NonconformanceController {
         }
     }
 
-    saveAndNavBack() {
+    saveAndNavBack(continueWithoutResultComment) {
         let dataGrid = getGridInstance(this.ncTaskPlanGridContainer);
         dataGrid.saveEditData().then(data=> {
-            this.saveTaskPlans().then(data => {
+            this.saveTaskPlans(false, false, continueWithoutResultComment, true).then(data => {
                 if(this.validFail == false){
                     if(this.ncRecord.ncStatus == 'CLS'){
                         let params ={
@@ -553,6 +570,7 @@ class NcTaskPlanController extends NonconformanceController {
 
                     }
                     else{
+                        angular.element('#warningMess').modal('hide');
                         this.$state.go(this.fromState);
                     }
                 }
@@ -561,6 +579,7 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     cancelAndNavBack() {
+        angular.element('#warningMess').modal('hide');
         this.$state.go(this.fromState);
     }
 
@@ -595,10 +614,7 @@ class NcTaskPlanController extends NonconformanceController {
 
                 });
         } else {
-            if(!rowData.isResultTextRevised){
-                this.resultsText = '';
-            }
-
+            this.resultsText = '';
         }
 
 
@@ -610,8 +626,9 @@ class NcTaskPlanController extends NonconformanceController {
         //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
     }
 
-    saveTaskPlans(hideLoadPanel, cleanup) {
-        this.validFail = false
+    saveTaskPlans(hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack) {
+        this.validFail = false;
+        this.doNavBack = doNavBack? true: false;
         for(let i=0;i<this.ncTaskPlanGridData.length;i++){
             if(this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T' ){
                 this.ncTaskPlanGridData[i].taskComplete = 'T'
@@ -625,12 +642,19 @@ class NcTaskPlanController extends NonconformanceController {
                 this.ncTaskPlanGridData[i].inspectComplete = 'F'
                 this.ncTaskPlanGridData[i].dateInspected = null;
             }
-            if((this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultMtsn) && this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultsText)) && this.ncType.mustEnterTaskResults != "N"){
+            if(!continueWithoutResultComment && (this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultMtsn) && this.isNulllOrEmpty(this.ncTaskPlanGridData[i].resultsText)) && this.ncType.mustEnterTaskResults != "N"){
                 if((this.ncTaskPlanGridData[i].inspectComplete == true || this.ncTaskPlanGridData[i].inspectComplete == 'T') || (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T')){
-                    this.warningMessage =this.vari[0].ENTER_TASK_CODE + " " +this.ncTaskPlanGridData[i].taskCode + " " +this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
-                    angular.element('#warningMess').modal('show');
-                    this.validFail = true
-                    return;
+                    if(this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment){
+                        this.warningMessage =this.vari[0].RESULT_COMMENT_BLANK;
+                        angular.element('#warnOnEmptyComment').modal('show');
+                        this.validFail = true
+                        return;
+                    }else if(this.ncType.mustEnterTaskResults == "P"){
+                        this.warningMessage =this.vari[0].ENTER_TASK_CODE + " " +this.ncTaskPlanGridData[i].taskCode + " " +this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
+                        angular.element('#warningMess').modal('show');
+                        this.validFail = true
+                        return;
+                    }
                 }
             }
             if(this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue){
@@ -727,34 +751,28 @@ class NcTaskPlanController extends NonconformanceController {
     decideRowEditOrNot(nctaskPlans){
         if(this.ncPwadmin.allowTaskEditOutOfSeq == 'F' && nctaskPlans){
             this.sortTaskPlansBySequence(nctaskPlans);
-            let foundIncomplete = false;
-            let thisIsComplete = false;
-
+            let priorTasksCompleted = true;     //First task always will be editable
             for(let i=0; i<nctaskPlans.length; i++){
-
-                thisIsComplete = false;
-                if (nctaskPlans[i].taskPlanType.toLowerCase() == 'b' && nctaskPlans[i].taskComplete == 'T' && nctaskPlans[i].inspectComplete == 'T') {
-                    thisIsComplete = true;
-                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 't' && nctaskPlans[i].taskComplete == 'T') {
-                    thisIsComplete = true;
-                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 'i' &&  nctaskPlans[i].inspectComplete == 'T') {
-                    thisIsComplete = true;
-                }
-
+                //Pwadmin parameter will take precedence over preventPriorTaskEditSeq parameter of task code
                 if (nctaskPlans[i].preventPriorTaskEditSeq == 'B' || (nctaskPlans[i].preventPriorTaskEditSeq == 'D' && this.ncRecord.ncStatus == 'WD') || (nctaskPlans[i].preventPriorTaskEditSeq == 'W' && this.ncRecord.ncStatus == 'WCL')) {
-                    if (foundIncomplete) {
-                        nctaskPlans[i].isEditable = false;
-                    } else {
+                    if (priorTasksCompleted) {
                         nctaskPlans[i].isEditable = true;
+                    } else {
+                        nctaskPlans[i].isEditable = false;
                     }
                 } else {
                     nctaskPlans[i].isEditable = true;
                 }
 
-                if (!foundIncomplete && !thisIsComplete) {
-                    foundIncomplete = true;
+                priorTasksCompleted = false;    //Prepare for next iteration
+                if (nctaskPlans[i].taskPlanType.toLowerCase() == 'b' && nctaskPlans[i].taskComplete == 'T' && nctaskPlans[i].inspectComplete == 'T') {
+                    priorTasksCompleted = true;
+                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 't' && nctaskPlans[i].taskComplete == 'T') {
+                    priorTasksCompleted = true;
+                } else if (nctaskPlans[i].taskPlanType.toLowerCase() == 'i' &&  nctaskPlans[i].inspectComplete == 'T') {
+                    priorTasksCompleted = true;
                 }
-            }
+            }            
         }
         return nctaskPlans;
     }
@@ -1207,6 +1225,12 @@ class NcTaskPlanController extends NonconformanceController {
                 break;
         }
         return doLogout;
+    }
+
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
     }
 }
 

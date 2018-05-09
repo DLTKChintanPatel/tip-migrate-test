@@ -3,7 +3,7 @@ import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import QueryBuilderController from '../../common/queryBuilder/queryBuilder.controller'  
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
     constructor(supplierQueryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -19,6 +19,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
         this.firstLoad = true;
+        this.pivotGridConfig =  null;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         
@@ -115,7 +116,7 @@ class SupplierQueryController extends SupplierMasterController {
                     super.getSupplierSites();
                     this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                    this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
                 }
             }     
             
@@ -127,7 +128,7 @@ class SupplierQueryController extends SupplierMasterController {
                     super.getSupplierSites();
                     this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                    this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                    this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
                 this.changeSelectedRow();
             }
             else{
@@ -148,7 +149,7 @@ class SupplierQueryController extends SupplierMasterController {
                 $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
                 this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                 this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
-                this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
+                this.domain.setSupplierReadOnly((this.smRowData.businessUnit == this.userData.businessUnit && this.smRowData.rstatus == 'A')? false : true);
                 this.navigateToGeneralTab(this.smRowData);
             }
         }
@@ -159,7 +160,11 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('onInitNewRow', e);            
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);        
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);   
+            //Add pivot grid button
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.smListGridData);
+        }     
         return gridConfig;   
     }
 
@@ -241,23 +246,24 @@ class SupplierQueryController extends SupplierMasterController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allElementsById);
                     }
                     // if(uiLayoutObj.quantityView) {
                     //     this.quantityView = uiLayoutObj.quantityView;
                     // }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{
@@ -277,7 +283,7 @@ class SupplierQueryController extends SupplierMasterController {
             }
             //this.drawAsterisks();
             this.applyMenuItemAccess();  
-            this.domain.setSupplierReadOnly(this.smRecord.businessUnit == this.userData.businessUnit ? false : true);
+            this.domain.setSupplierReadOnly((this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A')? false : true);
             // this.domain.query = this.getDefaultQuery();
             // this.domain.setQuery(this.domain.query);
             // this.loadSupplierList(this.domain.query);
@@ -314,6 +320,7 @@ class SupplierQueryController extends SupplierMasterController {
                         this.$state.go('error', { data: data.message });                    
                     }
                     this.smListGridData = data.supplierListResponseDTO;
+                    this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
                     // this.domain.currentRecordIndex = 0;
                     if(this.smListGridData){
                         for(var i=0; i < this.smListGridData.length; i++){
@@ -387,6 +394,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }
                 //this.loadUILayout();    
                 this.domain.setSupplierList(this.smListGridData);
+                this.pivotGridConfig = updatePivotGridConfig(this.smListGridData);
                 if (this.smListGridData.length){
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
                     this.domain.setSupplierSelected(true);
@@ -631,7 +639,7 @@ class SupplierQueryController extends SupplierMasterController {
                 this.smRecord.lastReceipt = data.data.VLastRec;
 
                 // super.setHeaderInfo(this.smRecord);
-                if ( this.smRecord.businessUnit == this.userData.businessUnit ) {
+                if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
                     this.domain.setSupplierReadOnly(false);
                 } else {
                     this.domain.setSupplierReadOnly(true);

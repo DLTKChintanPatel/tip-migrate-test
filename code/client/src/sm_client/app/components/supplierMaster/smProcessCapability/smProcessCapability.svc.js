@@ -25,8 +25,8 @@ class smProcessCapabilityService {
         return this.dataService.getCapabilities(request).then(result => result.data);
     }
 
-    getProcessCodes(request){
-        return this.dataService.getSrProcessCodes(request).then(result => result.data);
+    getProcessCodes(){
+        return this.dataService.getSrProcessCodes().then(result => result.data);
     }
     
     saveProcessCapability(request, hideLoadPanel){
@@ -126,6 +126,13 @@ class smProcessCapabilityService {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT
+            },
+            {            
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: 'center',
+                dataField: 'hostOrganization',
+                caption: lang.HOST_ORGANIZATION
             }
         ];
         return columns;

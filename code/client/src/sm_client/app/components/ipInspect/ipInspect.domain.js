@@ -5,7 +5,54 @@ const IP = new WeakMap();
 class IpInspectDomain {
     constructor(){
         IP.set(this,{});
-        
+        this.memoMap = new Map();
+        this.isStateFromIpUIConfig = false;
+        this.ipType = null;
+        this.inspectDetails = { "ipRec" : {} };
+        this.origDetails = {};
+        this.selectRow = { };
+        this.ipInspectListGridData = [];
+    }
+
+    clear() {
+        IP.set(this, {});
+        this.isStateFromCaUIConfig = false;
+        this.inspectDetails = { "ipRec" : {} };
+        this.origDetails = {};
+        this.selecRow = {};
+        this.clearMemoText();
+    }
+
+    setIsStateFromIpUIConfig(value){
+        this.isStateFromIpUIConfig = value;
+    }
+
+    getIsStateFromIpUIConfig(){
+        return this.isStateFromIpUIConfig;
+    }
+
+    getMemoText(keyString){
+        if (this.memoMap.has(keyString)) {
+            return this.memoMap.get(keyString)
+        } else {
+            return null
+        }
+    }
+
+    setMemoText(keyString, keyValue){
+        this.memoMap.set(keyString, keyValue)
+    }
+
+    clearMemoText() {
+        this.memoMap.clear();
+    }
+
+    getIpType() {
+        return this.ipType;
+    }
+
+    setIpType(type) {
+        this.ipType = type;
     }
 
     static factory () {

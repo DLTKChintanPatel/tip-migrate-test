@@ -33,7 +33,7 @@ class PartNumberFindFormController{
     }
 
     findPartNumbers(){
-        openTab(event, 'findPartNumberQueryResult')
+        angular.element('#fpnumResult').trigger('click');
         this.partNumberQueryListGridData = [];
         let params ={
             partNumber: this.findForm.partNumber ? (this.findForm.partNumber).toUpperCase() : this.findForm.partNumber,
@@ -233,7 +233,7 @@ class PartNumberFindFormController{
 }
 
 export function openPartNumberFindForm(pageScope, selectionModeSingle){
-    openTab(event, 'findPartNumberQuery')
+    angular.element('#fpnumQuery').trigger('click');
     parentScope = pageScope;
     if(selectionModeSingle){
         if(selectionModeSingle == true){

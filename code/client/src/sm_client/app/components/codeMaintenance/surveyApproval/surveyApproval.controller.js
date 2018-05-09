@@ -34,7 +34,7 @@ class SurveyApprovalController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.surveyApprovalService.getSurveyApprovalGridColumns();
+        gridConfig['columns'] = this.surveyApprovalService.getSurveyApprovalGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -167,7 +167,6 @@ class SurveyApprovalController extends CodeMaintenanceController {
             code : row.appClass,
             description : row.appDescription,
             isDescriptionChanged : true, 
-            loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit
         }
         this.surveyApprovalService.updateSurveyApprovalClass(params)
@@ -176,6 +175,8 @@ class SurveyApprovalController extends CodeMaintenanceController {
                 if (data.message) {      
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show'); 
+                } else {
+                    this.loadSurveyApprovalClassList();
                 }
         });
     }
@@ -222,6 +223,7 @@ class SurveyApprovalController extends CodeMaintenanceController {
                     }
                 }else{
                     defer.resolve();
+                    this.loadSurveyApprovalClassList();
                 }
         });;
     }
@@ -236,11 +238,14 @@ class SurveyApprovalController extends CodeMaintenanceController {
         }        
         this.surveyApprovalService.reactivateSurveyApprovalClass(params).then(data =>{            
             this.insertRowData.data.appDescription = data.gAppClass.appDescription;
+            this.insertRowData.data.revisedBy = data.gAppClass.revisedBy;
+            this.insertRowData.data.dateRevised = data.gAppClass.dateRevised;
             $log.info('Received: ', data);
             this.surveyApprovalClassListGridData.splice(this.surveyApprovalClassListGridData.length-1, 0, this.insertRowData.data);
             getGridInstance(this.gridContainer).refresh();
         });        
     }
+    
     refreshPage(){
         $log.info('reactivate cancelled');
         getGridInstance(this.gridContainer).refresh();

@@ -23,7 +23,7 @@ class QueryBuildController extends PurchasingDetailController{
         
         if ( !this.queryBuildService.userCanEdit ) {
             if ( this.userData.suppliers ) {
-                this.queryBuildService.getDefaultPurchaseData(this.userData.suppliers);
+                this.queryBuildService.getDefaultPurchaseData(this.userData);
             }
         }
     }

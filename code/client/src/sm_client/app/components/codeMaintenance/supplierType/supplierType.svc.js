@@ -27,24 +27,36 @@ class SupplierTypeService
       return this.dataService.deleteSupplierType(request).then(result => result.data);
   }
 
-  getSupplierTypeGridColumns() {
+  getSupplierTypeGridColumns(lang) {
         let columns = [
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'vendorType',
-                caption: 'Supplier Type'
+                caption: lang.SUPPLIER_TYPE
             }, 
             {
                 alignment: 'center',
                 dataField: 'vendorTypeDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: 'Business Unit'
+                caption: lang.BUSINESS_UNIT
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY
             }
         ];
         return columns;
