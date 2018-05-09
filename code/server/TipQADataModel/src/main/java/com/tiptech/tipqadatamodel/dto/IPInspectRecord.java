@@ -97,6 +97,7 @@ public class IPInspectRecord {
     private Long attachmentGrp;
     private String usedInZ14Samp;
     private String businessUnit;
+    private String usedIn1916Samp;
 
     public IPInspectRecord () {
     }
@@ -652,5 +653,13 @@ public class IPInspectRecord {
     public void setBusinessUnit ( String businessUnit ) {
         this.businessUnit = businessUnit;
     }
-    
+
+    public String getUsedIn1916Samp () {
+        return usedIn1916Samp;
+    }
+
+    public void setUsedIn1916Samp ( String usedIn1916Samp ) {
+        this.usedIn1916Samp = usedIn1916Samp;
+    }
+
 }

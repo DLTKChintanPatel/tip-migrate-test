@@ -7,9 +7,14 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -21,7 +26,6 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
-import com.tiptech.tipqaservices.dto.GWorkOrdersListDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
@@ -1143,6 +1147,67 @@ public class NonconformanceController {
         return response;
     }
     
+    @RequestMapping(value = "/nc/getNcMutipleReceivers", method = RequestMethod.PUT)
+    public @ResponseBody GetNcMultipleReceiverResponseDTO getNcMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcMultipleReceivers(req);
+            }
+        } catch (Exception e) {
+            response = new GetNcMultipleReceiverResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveNcMutipleReceivers", method = RequestMethod.PUT)
+    public @ResponseBody GetNcMultipleReceiverResponseDTO saveMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.saveNcMultipleReceivers(req);
+            }
+        } catch (Exception e) {
+            response = new GetNcMultipleReceiverResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate", method = RequestMethod.PUT)
+    public @ResponseBody GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(@RequestBody SaveReceiverTracebilityForNcRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
+        try {
+//            if (req != null && req.validate()) {
+                response = nonconformanceService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(req);
+//            }
+        } catch (Exception e) {
+            response = new GetNcMultipleReceiverResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/autoAllocateReceiverTracebility", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO autoAllocateReceiverTracebility(@RequestBody GetReceiverTracebilityRequestDTO req) {
+        BaseDTO response = null;
+        try {
+//            if (req != null && req.validate()) {
+                response = nonconformanceService.autoAllocateReceiverTracebility(req);
+//            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
     @RequestMapping(value = "nc/actionHistory", method = RequestMethod.PUT)
     public @ResponseBody
     NcActionHistoryResponseDTO getNcActionHistoryList(@RequestBody NcBaseDTO req) {
@@ -1177,14 +1242,31 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/getAssociatedWorkOrders", method = RequestMethod.PUT)
     public @ResponseBody
-    GWorkOrdersListDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
-        GWorkOrdersListDTO response = null;
+    NcAssocWorkOrdersListDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
+        NcAssocWorkOrdersListDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getAssociatedWorkOrders(req);
             }
         } catch (Exception e) {
-            response = new GWorkOrdersListDTO();
+            response = new NcAssocWorkOrdersListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+
+    @RequestMapping(value = "/nc/updateAssociatedWorkOrders", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateAssociatedWorkOrders(@RequestBody NcAssocWorkOrdersListDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updateAssociatedWorkOrders(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

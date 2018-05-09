@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.math.BigDecimal;
+
+
 
 
 /**
@@ -15,6 +18,11 @@ public class NcMultipleReceivers  implements java.io.Serializable {
      private String poNumber;
      private Long lineNumber;
      private String businessUnit;
+     private BigDecimal addedReceiverQty;
+     private Long releaseNum;
+     
+     //Non DB field
+     private BigDecimal lotQty;
 
     public NcMultipleReceivers() {
     }
@@ -78,8 +86,31 @@ public class NcMultipleReceivers  implements java.io.Serializable {
         this.businessUnit = businessUnit;
     }
 
+    public BigDecimal getAddedReceiverQty() {
+        return addedReceiverQty;
+    }
 
+    public void setAddedReceiverQty(BigDecimal addedReceiverQty) {
+        this.addedReceiverQty = addedReceiverQty;
+    }
 
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public BigDecimal getLotQty() {
+        return lotQty;
+    }
+
+    public void setLotQty(BigDecimal lotQty) {
+        this.lotQty = lotQty;
+    }
+    
+    
 
 }
 

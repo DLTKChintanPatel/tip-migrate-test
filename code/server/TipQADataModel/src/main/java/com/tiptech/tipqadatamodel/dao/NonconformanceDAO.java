@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
+import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -32,7 +33,9 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
+import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -597,6 +600,26 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
     
+    public NcSerialMaster getNcSerialMaster(long anNcTransactSn, String aBusinessUnit, long ncsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialMaster record = (NcSerialMaster) cr.uniqueResult();
+        return record;
+    }
+    
+    public NcSerialMaster getNcSerialMasterByModLinkTransactSn(long modLinkTransactSn, String aBusinessUnit, long ncsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("modLinkTransactSn", modLinkTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialMaster record = (NcSerialMaster) cr.uniqueResult();
+        return record;
+    }
+    
     //mwi 6/7/2016 #31965
     public NcSerialMaster getNcSerialMaster(long ncsn, String serialNumber, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -637,6 +660,43 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public void deleteNcSerialMaster(long ncsn, String businessUnit){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            Query query = session.createQuery("delete NcSerialMaster where ncsn = :ncsn and businessUnit = :businessUnit");
+            query.setParameter("ncsn", ncsn);
+            query.setParameter("businessUnit", businessUnit);            
+            query.executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }  
+    }
+    
+    public void deleteNcSerialMaster(NcSerialMaster ncSerialMaster){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(ncSerialMaster);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
     }
     
     public List<NcSerialCreate> getNcSerialCreates(long ncsn, String aBusinessUnit) {
@@ -812,6 +872,10 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }     
     }
+    
+//    public void getNcSerialMasterBasedOnNcTransactSn(String businessUnit, long ncTransactSn, long ncsn){
+//    
+//    }
     
     public void saveNcSerialCreate(NcSerialCreate traceableElement) throws IllegalAccessException, InvocationTargetException {
         writeNcSerialCreate(traceableElement, true);
@@ -1511,20 +1575,156 @@ public class NonconformanceDAO extends BaseDAO {
         return ncList; 
     }
     
-    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+    public List<NcMultipleReceivers> getNcMultipleReceivers(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-
-        DetachedCriteria detachedCr = DetachedCriteria.forClass(NcMultipleWorkOrders.class);
-        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
-        detachedCr.add(Restrictions.eq("ncsn", ncsn));
-        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("workOrder")));
-        cr.add(Subqueries.propertyIn("workOrder", detachedCr));
-        cr.add(Restrictions.eq("businessUnit",businessUnit));
-
-        List<GWorkOrders> workOrders = (List<GWorkOrders>) cr.list();
-        return workOrders;
-        
+        Criteria cr = session.createCriteria(NcMultipleReceivers.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcMultipleReceivers> ncReceiversRecords = cr.list();
+        return ncReceiversRecords;
     }
     
+    
+    public void deleteNcMutipleReceiversRecord(NcMultipleReceivers ncReceiverRecord) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            //Delete child ncSerialCreate records 
+//            Query query = session.createQuery("delete NcMutipleReceivers where ncsn = :ncsn and businessUnit = :businessUnit");
+//            query.setParameter("ncsn", ncReceiverRecord.getNcsn());
+//            query.setParameter("businessUnit", ncReceiverRecord.getBusinessUnit());            
+//            query.executeUpdate();
+            
+            session.delete(ncReceiverRecord);          
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }   
+    }
+    
+    public void writeNcMutipleReceiverRecord(NcMultipleReceivers ncReceiverRecord, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try { 
+            if (isNewRecord) {
+                session.save(ncReceiverRecord);
+            } else {
+                session.update(ncReceiverRecord);
+            }
+        
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+
+    public List<NcMutipleReceiversResponseDTO> getNcMultipleAssociatedReceivers(long ncsn, String businessUnit) throws Exception {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("  SELECT NC_MULTIPLE_RECEIVERS.*,\n" +
+                    "         RI_RECORD.PART_NUMBER,\n" +
+                    "         RI_RECORD.SUPPLIER,\n" +
+                    "         RI_RECORD.INSP_BY,\n" +
+                    "         RI_RECORD.WDS_PROJECT,\n" +
+                    "         RI_RECORD.DATE_REC,\n" +
+                    "         RI_RECORD.DATE_INSP,\n" +
+                    "         RI_RECORD.DUE_DATE,\n" +
+                    "         RI_RECORD.DATE_COMPLETED,\n" +
+                    "         RI_RECORD.LOT_QTY \n" +
+                    "    FROM NC_MULTIPLE_RECEIVERS LEFT JOIN RI_RECORD \n" +
+                    "    ON (RI_RECORD.RECEIVER_NUM = NC_MULTIPLE_RECEIVERS.RECEIVER_NUM)\n" +
+                    "         AND (RI_RECORD.BUSINESS_UNIT = NC_MULTIPLE_RECEIVERS.BUSINESS_UNIT)\n" +
+                    "   WHERE (NC_MULTIPLE_RECEIVERS.NCSN = :ncsn)\n" +
+                    "         AND (NC_MULTIPLE_RECEIVERS.BUSINESS_UNIT = :businessUnit)\n" +
+                    "ORDER BY NC_MULTIPLE_RECEIVERS.RECEIVER_NUM");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        //Set up the sql bindings:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("ncsn", ncsn);
+        List<Object[]> resultList = query.list();
+        List<NcMutipleReceiversResponseDTO> response = new ArrayList();
+        for(Object[] element: resultList){
+            NcMutipleReceiversResponseDTO record = new NcMutipleReceiversResponseDTO(element);
+            response.add(record);
+        }
+        return response;
+
+    }
+    
+//    public List<GWorkOrders> getAssociatedWorkOrders(long ncsn, String businessUnit){
+    public List<NcAssocWorkOrder> getAssociatedWorkOrders(Long ncsn, String businessUnit, String parentBu){
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        List<NcAssocWorkOrder> ncAssocWorkOrderList = new ArrayList();
+        
+        sql.append("select gwo.WORK_ORDER, gwo.PART_NUMBER, gwo.PART_REVISION, \n");
+        sql.append("gwo.ORDER_QTY, gwo.PROJECT, gwo.PLANNER, gwo.SUBJOB_NUM, \n");
+        sql.append("gwo.CUSTOMER_ID, gwo.ACCT_CLASS_CODE, gwo.WORK_ORDER_TYPE, \n");
+        sql.append("gwo.WO_OFFSET, gwo.WO_PRIORITY, gwo.WORK_SUPERVISOR, \n");
+        sql.append("gwo.ADDDATE, gwo.JOBDATE, gwo.SCH_COMPLETE_DATE, \n");
+        sql.append("gwo.BUSINESS_UNIT, nmwo.ADDED_WO_QTY \n");
+        sql.append("from nc_multiple_work_orders nmwo \n");
+        sql.append("left join g_work_orders gwo on gwo.work_order = nmwo.work_order and gwo.business_unit in (:BU,:MBU) \n");
+        sql.append("where nmwo.ncsn = :ncsn \n");
+        sql.append("and nmwo.business_unit = :BU \n");
+        
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("BU", businessUnit);
+        query.setParameter("MBU", parentBu);
+ 
+        List<Object[]> queryResponse = query.list();
+        if (!queryResponse.isEmpty()){
+            for (Object[] queryRow : queryResponse){                
+                ncAssocWorkOrderList.add(new NcAssocWorkOrder(queryRow));
+            }
+        }
+        return ncAssocWorkOrderList;
+    }
+    
+    public void updateNcMultipleWorkOrders(List<NcMultipleWorkOrders> deletionList, List<NcMultipleWorkOrders> insertionList) throws Exception {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        SQLQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("delete from nc_multiple_work_orders where ncsn = :ncsn \n");        
+        sql.append("and business_unit = :bu and work_order = :wo ");
+        query = session.createSQLQuery(sql.toString());
+        
+        try {
+            insertionList.forEach((workOrder) -> {                
+                session.save(workOrder);
+            });
+            
+            for (NcMultipleWorkOrders workOrder: deletionList) {
+                query.setParameter("ncsn", workOrder.getNcsn());
+                query.setParameter("wo", workOrder.getWorkOrder());
+                query.setParameter("bu", workOrder.getBusinessUnit());
+                query.executeUpdate();
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
+    }   
 }

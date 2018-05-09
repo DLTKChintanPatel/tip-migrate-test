@@ -45,13 +45,24 @@ public class RiSerialsDAO extends BaseDAO {
     public  List<RiSerial> getRiSerialsByBU(String businessUnit){
       List<RiSerial> riSerials = new ArrayList<>();
       if (businessUnit != null) {
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiSerial.class);
-      cr.add(Restrictions.eq("businessUnit", businessUnit));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      riSerials = (List<RiSerial>)cr.list();
-     } 
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiSerial.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        riSerials = (List<RiSerial>)cr.list();
+      } 
       return riSerials;
+    }
+    
+    public List<RiSerial> getSerialsByReceiver(String businessUnit, String receiver){
+        List<RiSerial> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiSerial.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("receiverNum",receiver));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        response = (List<RiSerial>)cr.list();
+        return response;
     }
     
     

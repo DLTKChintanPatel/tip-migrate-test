@@ -36,5 +36,11 @@
                 system.</comment>
       </column>
     </property>
+    <property name="addedReceiverQty" type="big_decimal">
+      <column name="ADDED_RECEIVER_QTY" precision="14" scale="4" />
+    </property>
+    <property name="releaseNum" type="java.lang.Long">
+      <column name="RELEASE_NUM" precision="10" scale="0" />
+    </property>
   </class>
 </hibernate-mapping>

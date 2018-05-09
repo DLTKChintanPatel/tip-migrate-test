@@ -27,6 +27,9 @@ import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
+import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -47,11 +50,14 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiSerial;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
@@ -83,12 +89,16 @@ import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindStandardTextRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDTO;
+import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
@@ -120,6 +130,7 @@ import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -128,6 +139,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  *
@@ -219,9 +231,18 @@ public class LookupService {
 
     @Autowired
     private CriteriaDAO critieraDAO;
+    
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+    
+    @Autowired
+    private RiTransactDAO riTransactDAO;
 
     @Autowired
     private OperationDAO operationDAO;
+    
+    @Autowired
+    private StandardRemarkDAO standardRemarkDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -668,7 +689,59 @@ public class LookupService {
         response.setOperationList(operations);
         
         return response;
-    }    
+    }  
+    
+    public FindStandardTextResponseDTO findStandardText(FindStandardTextRequestDTO req){
+        FindStandardTextResponseDTO response = new FindStandardTextResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GStandardText> standardTextList = standardRemarkDAO.getStandardText(businessUnits, req.getShortDesc(), req.getModuleType());
+        response.setObjectiveComments(standardTextList);
+        return response;
+    }
+    
+    public GetReceiverTracebilityResponseDTO getReceiverTracebility(GetReceiverTracebilityRequestDTO request) {
+        GetReceiverTracebilityResponseDTO response = new GetReceiverTracebilityResponseDTO();
+        List<ReceiverTracebilityDTO> tracebilityList = new ArrayList<>();
+        response.setReceiverTraceabilityList(tracebilityList);
+        //Serialized or Both Only
+        if((request.isIsSerialized() && !request.isIsLotControlled()) || request.isIsLotAndSerialized() ){
+            List<RiSerial> riSerialList = riSerialsDAO.getSerialsByReceiver(request.getBusinessUnit(), request.getReceiverNum());
+            List<String> serialList = getListOfSerialsFromRiSerials(riSerialList);
+            for(String serialNumber: serialList){
+                RiTransact riTransactRecord = riTransactDAO.getRiTransactByReceiverAndSerialNum(request.getBusinessUnit(), request.getReceiverNum(), serialNumber);
+                setTracebilityInResponse(response, riTransactRecord);
+            }
+        }
+        else if(request.isIsLotControlled() && !request.isIsSerialized()){// Lot Controlled Only
+            List<RiTransact> riTransactRecordList = riTransactDAO.getRiTransactByReceiver(request.getBusinessUnit(), request.getReceiverNum());
+            for(RiTransact riTransact: riTransactRecordList){
+                setTracebilityInResponse(response, riTransact);
+            }
+        }
+        
+        return response;
+    }
+    
+    private void setTracebilityInResponse(GetReceiverTracebilityResponseDTO response, RiTransact riTransactRecord){
+        ReceiverTracebilityDTO tracebilityData = new ReceiverTracebilityDTO();
+        tracebilityData.setBusinessUnit(riTransactRecord.getBusinessUnit());
+        tracebilityData.setLotCode(riTransactRecord.getLotCode());
+        tracebilityData.setDateCode(riTransactRecord.getDateCode());
+        tracebilityData.setHeatCode(riTransactRecord.getHeatCode());
+        tracebilityData.setTraceCode(riTransactRecord.getTraceCode());
+        tracebilityData.setSerialNumber(riTransactRecord.getBeginningSn());
+        tracebilityData.setQty(riTransactRecord.getQtySn());
+        tracebilityData.setModLinkTrasactSn(riTransactRecord.getRiTransactSn());
+        response.getReceiverTraceabilityList().add(tracebilityData);
+    }
+    
+    private List<String> getListOfSerialsFromRiSerials(List<RiSerial> request){
+        List<String> serialNumbers = new ArrayList<>();
+        for(RiSerial record :request){
+            serialNumbers.add(record.getRiSerialSn());
+        }
+        return serialNumbers;
+    }
 }
 
 

@@ -114,29 +114,32 @@ public class OperationDAO extends BaseDAO {
             cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
         }
         
-//        List<GOperation> resultList = null;
-//        resultList = cr.list();
-//        response.setOperationCodeList(resultList);
+        Disjunction appliesToOr = Restrictions.disjunction();
+        int cnt = 0;
+          
+        if(!isNullorEmpty(request.getAppliesToIp())){
+            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
+            cnt++;
+        }
         
-//        if(!isNullorEmpty(request.getAppliesToIp())){
-//            appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
-//        }
-//        
-//        if(!isNullorEmpty(request.getAppliesToRouting())){
-//            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
-//        }
-//        
-//        if(!isNullorEmpty(request.getAppliesToNc())){
-//            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
-//        }
-//        
-//        if(!isNullorEmpty(request.getAppliesToSpc())){
-//            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
-//        }
-//        
-//        if (appliesToOr.conditions() != null) {
-//            cr.add(appliesToOr);
-//        }
+        if(!isNullorEmpty(request.getAppliesToRouting())){
+            appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
+            cnt++;
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToNc())){
+            appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+            cnt++;
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToSpc())){
+            appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
+            cnt++;
+        }
+        
+        if ( cnt > 0 ) {
+            cr.add(appliesToOr);
+        }
 //
 //        if ("T".equals(request.getUseFactoryToOperation())) {
 //            DetachedCriteria detachedCr = DetachedCriteria.forClass(GFactoryOperationRel.class);

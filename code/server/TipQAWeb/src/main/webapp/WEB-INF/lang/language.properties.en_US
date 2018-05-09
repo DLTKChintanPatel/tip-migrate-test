@@ -393,7 +393,7 @@ RELEASED_BY = Released by
 PHYSICAL_ACCOUNTABILITY_STATUS = Physical Accountability Status
 PHYSICAL_ACCOUNTABILITY_COMMENTS = Physical Accountability Comments
 PHYSICAL_ACCOUNTABILITY_PREVENT = The NC cannot be closed with the Physical Accountability status not equal to REL (Released)
-PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue? 
+PHYSICAL_ACCOUNTABILITY_WARN = The NC Physical Accountability status does not equal REL (Released). Do you wish to continue?
 UNRELEASE = Unrelease
 
 #ncIdentification.html
@@ -408,7 +408,6 @@ UNIT_OF_MEASURE = Unit Of Measure
 ENTER_VALID_VARIABLE = Please enter a valid %1% before continuing
 ENTER_VALID_QUANTITY = Please enter a %1% quantity before continuing
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
-YES_NO_VARIABLE_DELETE = Are you sure you wish to remove this %1%?
 PROCEDURE_CODE = Procedure Code
 DM_DOC_REV = DM Document Rev
 RCVR_WO_PN_ERROR = The Part Numbers associated to the Receiver Number and Work Order values entered are not the same and cannot be different
@@ -416,7 +415,8 @@ RCVR_WO_PN_WARN = The Part Numbers associated to the Receiver Number and Work Or
 PART_BUYER = Part Buyer
 PART_PLANNER = Part Planner
 OP_DOES_NOT_EXIST_ROUTING = This %1% Operation Code, Step Order, Sub Step Order combination does not exist on the routing
-ASSOCIATED_WORK_ORDERS = Associated Work Orders
+WO_QTY_TO_NC_HEADER = Work Order Quantity to Nonconformance
+WO_QTY_TO_ADD = Enter Quantity to add to the Nonconformance
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
@@ -1173,6 +1173,12 @@ NC_APPROVALS =  Approvals
 INVESTIGATION = Investigation
 INVESTIGATION_REQUIRED = Investigation Description required and found empty for letter
 ITEM_DETAILS = Item Details
+ADD_QTY_TO_NC = Enter a quantity to add to the Nonconformance
+RECEIVER_QUANTITY_TO_NONCONFORMANCE = Receiver Quantity to Nonconformance
+RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY = Receiver Qty must be greater than Zero(0) and less than or equal to receiver Lot Qty.
+TRACE_CODE = Trace Code
+SELECT_A_LETTER_TO_APPY_QTY_ANDASSOCIATED_TRACEABILITY = Please select NC Letter to apply the added Quantity and associated Traceability from the list below (Data).
+
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
@@ -1786,7 +1792,7 @@ APPLIES_TO_AUTO = Applies To Auto, Mil-Std-1916 and Z1.4 Sampling
 ASSEMBLY = Assembly
 DEFECT_TYPE = Defect Type
 FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS = Force entry of Component Parts for Component Type Defects used in SN Test/Inspection
-DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Delidding" Control
+DEFECT_TOWARDS_EXCESSIVE_DELIDDING = Use of this defect counts towards "Excessive Delidding" Control 
 DEFECT_TOWARDS_EXCESSIVE_REWORK = Use of this defect counts towards "Excessive Rework" Control
 FORCE_NC_CREATION = Force NC Creation
 FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION = Force Creation of Failure Chain Transaction
@@ -2150,11 +2156,6 @@ ENTER_VALID_PART_NUMBER = Please enter a valid Part Number before continuing
 YES_NO_PART_NUMBER = The Part Number entered is not valid. Do you wish to continue?
 ENTER_VALID_SUPPLIER_SITECODE = Please enter a valid Supplier / Site Code Combination before continuing
 YES_NO_SUPPLIER_SITECODE = The Supplier / Site Code entered is not valid. Do you wish to continue?
-PART_ON_HOLD_ITEM_MASTER = Cannot initiate a Test/Inspection Operation where the Part Number is on Hold. Do you wish to view Help Part details?
-SKILL_REQ_1 = One or more of the Skill Levels required for Operation Code:
-SKILL_REQ_2 = , Step Order:
-SKILL_REQ_3 = , Sub Step Order:
-SKILL_REQ_4 = have not been obtained or have expired. 
 
 
 
@@ -2233,6 +2234,7 @@ NEW_OPERATION = New Operation
 NEW_DESCRIPTION = New Description
 OPERATION_CODE_HISTORY = Operation Code History
 
+
 #InfoDrilldown
 LOGIN_NAME = Name
 PHONE_NUMBER = Phone Number
@@ -2256,6 +2258,8 @@ STAND_LOT_INSPECT = Standard Lot Inspection
 REWORK_INSPECT = Rework Inspection
 ENGINEER_INSPECT = Engineering Inspection
 END = End
+OP_ROUTING_ERROR = The Operation Code entered does not exist on the Routing associated with the Work Order
+OP_ROUTING_WARN = The Operation Code entered does not exist on the Routing associated with the Work Order. Do you wish to continue?
 
 #IP Ident
 ENTER_VALID_SUPER = Please enter a valid Work Supervisor before continuing.
@@ -2270,17 +2274,19 @@ FIRST_ARTICLE_INSPECTION_COMPLETE = First Article Inspection Complete
 HARD_COPY_PRINTOUT_ON_FILE = Hard Copy Printout On File
 DESIGN_CHANGE = Design Change
 CONFIGURATION_EFFECTIVE_DATE = Configure Effective Date
-MANUFACTURING_SOURCES = Manufacturing Sources
+MANUFACTURING_SOURCES = Manufacturing Sources 
 MANUFACTURING_PROCESSES = Manufacturing Processes
 MANUFACTURING_INSPECTION_METHODS = Manufacturing Inspection Methods
 MANUFACTURING_LOCATION = Manufacturing Location
 TOOLING_MATERIALS = Tooling Materials
 NATURAL_MAN_MADE_EVENT = Natural Man Made Event
-PRODUCTION_LAPSE = Production Lapse
+PRODUCTION_LAPSE = Production Lapse 
 CUSTOMER_APPROVAL_REQUIRED = Customer Approval Required
 CUSTOMER_ENGINEERING_EVALUATION = Customer Engineering Evaluation
 CUSTOMER_OVERSIGHT_REQUIRED = Customer Oversight Required
 FAI_DETAIL = FAI Detail
+
+SELECT_AT_LEAST_ONE_SN = Please allocate atleast one Serial Number.
 PIECE = Piece
 FAI_COMPLETE = FAI Complete
 SAMPLE_SIZE = Sample Size
@@ -2288,8 +2294,33 @@ MIN = Min
 TARGET_MAX = Target Max
 PASS_QUANTITY = Pass Quantity
 FAIL_QUANTITY = Fail Quantity
+<<<<<<< HEAD
+
+#scrum 2
+ACTION_HISTORY = Action History
+ACCEPT_ALL_OPEN_AND_COMPLETE = Accept All Open And Complete
+MODIFY_KEY_DATA = Modify Key Data
+INSPECTOR_REMARKS = Inspector Remarks
+IP_NC_HISTORY = IP/NC History
+PRINT_LABEL = Print Label
+STANDARD_REMARKS = Standard Remarks
+SCRAP = Scrap
+NCR = NCR
+SPLIT = Split
+ADDITIONAL_CHANGES = Additional Changes
+ACCEPTED_QUANTITY_CHANGED = Changed Accepted Quantity
+ACCEPTED_QUANTITY_NEW = New Accepted Quantity
+SCRAPPED_QUANTITY_CHANGED = Changed Scrapped Quantity
+SCRAPPED_QUANTITY_NEW = New Scrapped Quantity
+NONCONFORMING_QUANTITY_CHANGED = Changed Nonconforming Quantity
+NONCONFORMING_QUANTITY_NEW = New Nonconforming Quantity
+CONFIGURATION_CREATED = Configuration Created
+DATE_TRANSACTED = Date Transacted
+UID_CONFIRMED = UID Confirmed
+=======
 INSERT_BLANK = Insert Blank
 INSERT_COMMON = Insert Common
 EDIT_INSERTED = Edit Inserted
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA = Maintain unplanned insertion of additional criteria
+>>>>>>> 5e5b6523911606cc5407e8509239604cfd88a4af

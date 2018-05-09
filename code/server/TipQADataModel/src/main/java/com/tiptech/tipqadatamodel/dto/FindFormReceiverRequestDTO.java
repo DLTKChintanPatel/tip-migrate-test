@@ -28,6 +28,10 @@ public class FindFormReceiverRequestDTO extends BaseRequestDTO{
     private String programCode;
     private String partCriticalityCode;
     private String customer;
+    private String siteCode;
+    private boolean isNotTraceble;
+    private boolean isSerialized;
+    private boolean isLotControlled;
 
     public String getReceiverNumber() {
         return receiverNumber;
@@ -155,6 +159,38 @@ public class FindFormReceiverRequestDTO extends BaseRequestDTO{
 
     public void setCustomer(String customer) {
         this.customer = customer;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public boolean isIsNotTraceble() {
+        return isNotTraceble;
+    }
+
+    public void setIsNotTraceble(boolean isNotTraceble) {
+        this.isNotTraceble = isNotTraceble;
+    }
+
+    public boolean isIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(boolean isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+
+    public boolean isIsLotControlled() {
+        return isLotControlled;
+    }
+
+    public void setIsLotControlled(boolean isLotControlled) {
+        this.isLotControlled = isLotControlled;
     }
     
     
