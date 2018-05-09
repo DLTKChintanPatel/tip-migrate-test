@@ -92,7 +92,7 @@ class ncDispositionController extends NonconformanceController {
                 ncsn: this.ncRecord.ncsn,
                 businessUnit: this.ncRecord.businessUnit
             }
-            this.ncIdentificationService.getNcMutipleReceivers(params).then(data =>{
+            this.ncDispositionService.getNcMutipleReceivers(params).then(data =>{
                 if(data.message){ 
                     //Show Error or No? 
                 
@@ -103,6 +103,9 @@ class ncDispositionController extends NonconformanceController {
                     }
                     else{
                         this.isMutipleReceiverAttachedWithNC = false
+                    }
+                }
+            });
         }
 
         this.ncStdDisElement = {
@@ -110,9 +113,6 @@ class ncDispositionController extends NonconformanceController {
             "isReadOnly": true,
             "dataSource": this,
             "bindValue": "standardDispoModalValue"
-                    }
-                }
-            });
         }
     }
 

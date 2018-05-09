@@ -102,7 +102,6 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
         if ((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
             self.activate();
         }

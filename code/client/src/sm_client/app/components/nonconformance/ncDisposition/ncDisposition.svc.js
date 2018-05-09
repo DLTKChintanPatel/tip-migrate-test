@@ -58,6 +58,10 @@ class ncDispositionService {
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
     }
 
+    getNcMutipleReceivers(params){
+        return this.dataService.getNcMutipleReceivers(params).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang){
         let columns = [
           {

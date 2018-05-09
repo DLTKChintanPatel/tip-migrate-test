@@ -142,6 +142,7 @@ class NcApprovalsController extends NonconformanceController {
         }
         if((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)){
             this.setIsStatusViewOnly(true);
+        }
         else if(!this.userData.restrictSupplier){
             if( !this.userData.menuAccessMap.NCtsApprovals349){
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
