@@ -44,7 +44,7 @@ class GridViewController extends PurchasingDetailController{
         $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length); 
         if ( ! this.gridViewService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
             $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
-            this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData().suppliers);
+            this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData());
         }
         this.mapSource = new DevExpress.data.DataSource({
             store: this.gridViewService.poLineList,
@@ -132,7 +132,7 @@ class GridViewController extends PurchasingDetailController{
         $log.info('refresh Data')
         if ( !this.gridViewService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
             $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
-            this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData().suppliers);
+            this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData());
         }
         else{
             this.gridViewService.getPurchaseData();

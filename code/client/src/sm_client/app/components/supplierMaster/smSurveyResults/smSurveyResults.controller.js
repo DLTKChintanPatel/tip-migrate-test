@@ -42,7 +42,7 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', (event) => {
             $log.info("SMSurveyResults SUPPLIER_CHANGED");
-            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {

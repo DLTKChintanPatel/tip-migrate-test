@@ -49,7 +49,7 @@ class SmListController extends SupplierMasterController {
         
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
@@ -74,8 +74,10 @@ class SmListController extends SupplierMasterController {
         });
 
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            self.commentAttachSettings.attachmentGrp =   0;
+            self.commentText = '';
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
@@ -175,6 +177,7 @@ class SmListController extends SupplierMasterController {
             var keys = this.gridInstance.getSelectedRowKeys();
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
+                this.updateViews();       
                 this.selectedRowIndex = 0;
             }
         }
@@ -264,12 +267,12 @@ class SmListController extends SupplierMasterController {
                         self.savePartCertification(true);
                         self.selectedRowIndex = currentRow; 
                     });  
-                    this.updateViews();                    
                 }
             }
             if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
             }
+            this.updateViews();
         }
 
         gridConfig['onInitNewRow'] = (e) => {
@@ -441,9 +444,11 @@ class SmListController extends SupplierMasterController {
 
     updateViews() {
         let row = this.getSelectedRow();
-        this.updateMemoText(row);
-        this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
-        // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row); 
+        if(row){
+            this.updateMemoText(row);
+            this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
+            // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row); 
+        }
     }
     
     updateMemoText(rowData) {
@@ -650,6 +655,7 @@ class SmListController extends SupplierMasterController {
     findPartNumberForm() {
         this.gridSelectionMode = 'multiple'
         angular.element('#partNumberFindForm').modal('show');
+        angular.element('#fprtQuery').trigger('click');
     }
 
     getPartListGridConfig(){
@@ -675,7 +681,7 @@ class SmListController extends SupplierMasterController {
     }
 
     findPartNumber(){
-        openTab(event, 'findPartQueryResult')
+        angular.element('#fprtResult').trigger('click');
         let request = {
             partNumber: this.partNumberToFind? angular.uppercase(this.partNumberToFind) : null,
             partGroup: this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
@@ -756,7 +762,7 @@ class SmListController extends SupplierMasterController {
     }
 
     clickCancel(){
-        // Don't know what this is canceling.
+        this.$state.go(this.stateName, {}, {reload: this.stateName});
     }
 }
 

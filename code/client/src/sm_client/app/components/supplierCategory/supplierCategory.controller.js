@@ -129,11 +129,7 @@ class SupplierCategoryController extends ComponentController {
         // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
-        this.isRecScaleUpdating = false;
-        this.isNcScaleUpdating = false;
-        this.isPoScaleUpdating = false;
-        this.isQicWeightsUpdating = false;
-        this.isCommentsUpdating = false;
+        this.setUpdatingFlagsToFalse();
         this.loadListGrid();
 
         this.commentAttachSettings = {
@@ -325,7 +321,10 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('list onContentReady', e);
-            e.component.selectRowsByIndexes(0);
+            var keys = e.component.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+            }
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('list onSelectionChanged', e);
@@ -338,7 +337,7 @@ class SupplierCategoryController extends ComponentController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('list onRowClick', e);
-            openTab(event, 'general');
+            angular.element('#genTab').trigger('click');
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('list onRowRemoving', e);
@@ -350,7 +349,7 @@ class SupplierCategoryController extends ComponentController {
             $log.info('list onInitNewRow', e);
             this.isCategoryCreating = true;
             this.emptyCategoryInfo();
-            openTab(event, 'general')
+            angular.element('#genTab').trigger('click');
         }
         return gridConfig;
     }
@@ -541,7 +540,8 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = "";
         this.lowRatingDisableSkipLot = "F";
         this.lowRatingResetQualLots = "F";
-
+        this.defaultInternalContact1 = "";
+        this.defaultInternalContact2 = "";
 
         // caTab
         this.caPoints = "";
@@ -734,12 +734,12 @@ class SupplierCategoryController extends ComponentController {
 
     saveCommentAttachments(attachmentGrp) {
         this.commentAttachSettings.attachmentGrp = attachmentGrp;
+        this.isAttachmentUpdating = true;
     }
 
     getHistoryComments(histInfo) {
         let params = {
             "moduleType": "SR",
-            "rStatus": "A",
             "mtsn": histInfo.commentsMtsn,
             "businessUnit": histInfo.businessUnit
         }
@@ -775,7 +775,7 @@ class SupplierCategoryController extends ComponentController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'qicCode') {
                     col.lookup = {
-                        dataSource: scope.qualitativeQicCode,
+                        dataSource: self.qualitativeQicCode,
                         valueExpr: 'qicCode',
                         displayExpr: 'qicCode'
                     }
@@ -792,6 +792,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
             this.isQicWeightsUpdating = true;
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
@@ -800,6 +804,10 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
         } 
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
@@ -822,10 +830,17 @@ class SupplierCategoryController extends ComponentController {
                 this.qiTotal = 0;
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
-            this.isQicWeightsUpdating = true;     
+            this.isQicWeightsUpdating = true; 
+            if ( self.qiTotal != 100 ) {
+                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+                angular.element('#warningMess').modal('show');
+            }
+                
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            this.isQicWeightsUpdating = true;
+            this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
         }
 
         return qualitativeGridConfig;
@@ -889,7 +904,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     saveSrCategory() {
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated ? true : this.isCategoryUpdating;
+        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating;
         this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
         let params = {
             businessUnit: this.userData.businessUnit,
@@ -1009,7 +1024,7 @@ class SupplierCategoryController extends ComponentController {
                     }
                 }
                 else if (this.goingToState){
-                    this.setUpdatingFlagsToFalse()
+                    this.setUpdatingFlagsToFalse();
                     this.$state.go(this.goingToState);
                 } 
                 else {
@@ -1082,47 +1097,47 @@ class SupplierCategoryController extends ComponentController {
         switch(this.errorWindowDirector){
             case this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE:
             this.warningMessage = "";
-            openTab(event, 'general');
+            angular.element('#genTab').trigger('click');
 			break;
             case this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE:
             this.warningMessage = "";
-            openTab(event, 'general');
+            angular.element('#genTab').trigger('click');
 			break;            
             case this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'general');
+            angular.element('#genTab').trigger('click');
 			break;
             case this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'receiving');
+            angular.element('#recTab').trigger('click');
 			break;
             case this.vari[0].RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'receiving');
+            angular.element('#recTab').trigger('click');
 			break;
             case this.vari[0].NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'nonconformance');
+            angular.element('#ncTab').trigger('click');
 			break;
             case this.vari[0].BLENDING_RATING_DELIVERY_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'blendedRating');
+            angular.element('#blendTab').trigger('click');
 			break;
             case this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'blendedRating');
+            angular.element('#blendTab').trigger('click');
 			break;
             case this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'blendedRating');
+            angular.element('#blendTab').trigger('click');
 			break;
             case this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'po');
+            angular.element('#pordTab').trigger('click');
             break;
             case this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'qualitative');
+            angular.element('#qualTab').trigger('click');
             break;
         }
     }
@@ -1314,8 +1329,10 @@ class SupplierCategoryController extends ComponentController {
     }
 
     openListTab(event1) {
+        $log.info("openListTab event:", event1);
         this.UpdateWarningMessage = "";
-        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating) ? true : this.isSrCategroyUpdated;
+        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
+        $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
         if (this.isSrCategroyUpdated) {
             if(event1){
                 event1.preventDefault();
@@ -1323,12 +1340,18 @@ class SupplierCategoryController extends ComponentController {
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
         } else {
-            openTab(event, 'list');
+            openTab(event1, 'list');
         }
     }
 
-    donotUpdateSrCat() {
-        openTab(event, 'list');
+    openHistoryTab(event2) {
+        var dataGrid = getGridInstance(this.historyGridContainer);
+        dataGrid.refresh();
+        openTab(event2, 'history');
+    }
+
+    donotUpdateSrCat(event) {
+        //angular.element('#lstTab').trigger('click');
         this.setUpdatingFlagsToFalse()
         if (this.goingToState){
             angular.element('#SrCatUpdateWarningMess').modal('hide');
@@ -1337,6 +1360,7 @@ class SupplierCategoryController extends ComponentController {
         else{
             this.srCategorySpecificData = this.domain.srCategorySpecificData
             this.updateCategoryInfo()
+            openTab(event, 'list');
         }
     }
 
@@ -1347,6 +1371,7 @@ class SupplierCategoryController extends ComponentController {
         this.isPoScaleUpdating = false;
         this.isQicWeightsUpdating = false;
         this.isCommentsUpdating = false;
+        this.isAttachmentUpdating = false;
     }
 
     commentUpdated(){

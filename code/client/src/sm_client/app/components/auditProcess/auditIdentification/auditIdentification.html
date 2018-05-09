@@ -175,7 +175,7 @@
             <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
             </div>
-            <div class="div-display-inline" ng-hide="!vm.viewReverseButton() || !vm.auditIdentificationData.amRecord || vm.isAuditReadOnly">
+            <div class="div-display-inline" ng-hide="!vm.viewReverseButton() || !vm.auditIdentificationData.amRecord">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
             </div>
             <div class="div-display-inline" ng-show="vm.domain.isFromUIConfiguration">
@@ -251,6 +251,22 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.clickOkSetAuditParameters()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Warn on leaving screen-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

@@ -33,7 +33,7 @@ class FactoryFindFormController{
     }
 
     findFactoryCodes(){
-        openTab(event, 'findFactoryQueryResult')
+        angular.element('#findfacResult').trigger('click');
         this.factoryListGridData = [];
         let params ={
             factoryCode: this.findForm.factoryCode,
@@ -152,8 +152,7 @@ class FactoryFindFormController{
 }
 
 export function openFactoryFindForm(pageScope, type){
-
-    openTab(event, 'findFactoryQuery')
+    angular.element('#findfacQuery').trigger('click');
     parentScope = pageScope;
     moduleType = type;
 

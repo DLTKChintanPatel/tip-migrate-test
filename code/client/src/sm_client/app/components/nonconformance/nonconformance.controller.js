@@ -332,6 +332,8 @@ class NonconformanceController extends ComponentController {
     canCreate(){
         return (this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord());
     }
+        return canCreate;
+    }
 
     saveOrCancelData() {
         // let canSave = false

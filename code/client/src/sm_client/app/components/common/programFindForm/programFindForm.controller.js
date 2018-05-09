@@ -32,7 +32,7 @@ class ProgramFindFormController{
     }
 
     findProgramCodes(){
-        openTab(event, 'findProgramQueryResult')
+        angular.element('#fprogResult').trigger('click');
         this.programListGridData = [];
         let params ={
             programCode: this.findForm.program? this.findForm.program.toUpperCase():"",
@@ -161,7 +161,7 @@ class ProgramFindFormController{
 }
 
 export function openProgramFindForm(pageScope, params){
-    openTab(event, 'findProgramQuery')
+    angular.element('#fprogQuery').trigger('click');
     parentScope = pageScope;
     if (params) {
         lookupParams = params;

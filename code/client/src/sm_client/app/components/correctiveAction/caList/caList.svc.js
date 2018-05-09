@@ -57,8 +57,13 @@ class caListService {
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSSINESS_UNIT
+                caption: lang.BUSINESS_UNIT
             }, 
+            {            
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME
+            },
             {
                 alignment: 'center',
                 dataField: 'caType',
@@ -82,16 +87,19 @@ class caListService {
             {            
                 alignment: 'center',
                 dataField: 'caDateCreat',
+                dataType: "date",
                 caption: lang.DATE_CREATED
             },
             {            
                 alignment: 'center',
-                dataField: 'dateClosed',
-                caption: lang.DATE_CLOSED
+                dataField: 'processDateCls',
+                dataType: "date",
+                caption: lang.DATE_COMPLETED
             },
             {            
                 alignment: 'center',
                 dataField: 'caDateReq',
+                dataType: "date",
                 caption: lang.DATE_RESPONSE_DUE
             },
             {            
@@ -103,6 +111,16 @@ class caListService {
                 alignment: 'center',
                 dataField: 'caPn',
                 caption: lang.PART_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'partDescription',
+                caption: lang.PART_DESCRIPTION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'partOnHold',
+                caption: lang.PART_ON_HOLD
             },
             {            
                 alignment: 'center',
@@ -118,6 +136,204 @@ class caListService {
                 alignment: 'center',
                 dataField: 'releaseNum',
                 caption: lang.RELEASE_NUM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caWhoResp',
+                caption: lang.ASSIGNED_TO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'assignedToName',
+                caption: lang.ASSIGNED_TO_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'customerNumber',
+                caption: lang.CUSTOMER_NUM
+            },
+            {            
+                alignment: 'center',
+                dataField: 'customerName',
+                caption: lang.CUSTOMER_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caQtyNc',
+                caption: lang.QUANTITY_NC
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caLotQty',
+                caption: lang.LOT_QUANTITY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caQtyInsp',
+                caption: lang.QUANTITY_INSPECTED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateIdentified',
+                dataType: "date",
+                caption: lang.DATE_IDENTIFIED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caInspector',
+                caption: lang.AUTHOR
+            },
+            {            
+                alignment: 'center',
+                dataField: 'authorName',
+                caption: lang.AUTHOR_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caSupPn',
+                caption: lang.SUPPLIER_PART_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateResponseReceived',
+                dataType: "date",
+                caption: lang.DATE_RESPONSE_RECEIVED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caFlwActionDue',
+                dataType: "date",
+                caption: lang.DATE_ACTION_DUE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'typeRev',
+                caption: lang.TYPE_REV
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caBuyer',
+                caption: lang.Buyer
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caCommodity',
+                caption: lang.COMMODITY_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caContract',
+                caption: lang.CONTRACT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caProject',
+                caption: lang.PROJECT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caPriority',
+                caption: lang.PRIORITY_RATING
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caNcnumber',
+                caption: lang.NC_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caActionBy',
+                caption: lang.ACTION_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caEffectivity',
+                dataType: "date",
+                caption: lang.DATE_EFFECTIVE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caEffectUnit',
+                caption: lang.UNIT_EFFECTIVE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caFlwOk',
+                caption: lang.VERIFIED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caFlwDate',
+                dataType: "date",
+                caption: lang.DATE_VERIFIED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caExtension',
+                dataType: "date",
+                caption: lang.DATE_EXTENDED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.FACTORY_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caLocation',
+                caption: lang.LOCATION_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caPnRev',
+                caption: lang.PART_REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caProgramcode',
+                caption: lang.PROGRAM_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'repeatDiscrepancy',
+                caption: lang.REPEAT_DISCREPANCY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                dataType: "date",
+                caption: lang.DATE_REVISED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'flwWhoModified',
+                caption: lang.FLW_WHO_MODIFIED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'flwDateModified',
+                dataType: "date",
+                caption: lang.FLW_DATE_MODIFIED
             }
         ];
         return columns;

@@ -60,7 +60,7 @@ class SmPartStatusController extends SupplierMasterController {
         this.loadSMPartStatusGrid();
         $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -81,7 +81,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -276,11 +276,9 @@ class SmPartStatusController extends SupplierMasterController {
 
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-        
-            this.newRow.partNumber = e.data.partNumber;
-            this.newRow.hostOrganization = e.data.hostOrganization;
-            this.newRow.supplierStatus = e.data.supplierStatus;
-            
+            let defer = $.Deferred();                
+            this.validateNewRow(e, defer);
+            e.cancel = defer.promise();
         }
 
         gridConfig['onRowInserted'] = (e) => {
@@ -292,6 +290,44 @@ class SmPartStatusController extends SupplierMasterController {
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;
+    }
+
+    validateNewRow(e, defer){
+        let rowData = e.data;
+        this.warningMessage = '';
+        if(rowData.partNumber){
+            let params = {
+                partNumber: rowData.partNumber,
+                businessUnit: this.domain.currentSupplier.businessUnit,
+            }
+            this.smPartStatusService.validatePartNumber(params).then(data =>{
+                if(data.message == "INVALID_PART_NUM"){
+                    e.component.cancelEditData();
+                    this.warningMessage = this.vari[0][data.message];
+                    angular.element('#warningMess').modal('show'); 
+                    defer.reject();
+                }
+                else if(data.message){
+                    e.component.cancelEditData();
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                    defer.reject();
+                }
+                else{
+                    this.newRow.partNumber = e.data.partNumber;
+                    this.newRow.hostOrganization = e.data.hostOrganization;
+                    this.newRow.supplierStatus = e.data.supplierStatus;
+                    e.cancel = false;
+                    defer.resolve();
+                }
+                
+            })
+        }else{
+            this.warningMessage = this.vari[0].PART_CERTIFICATION_BLANK_WARN;
+            angular.element('#warningMess').modal('show');
+            e.component.cancelEditData();
+            defer.reject();
+        }
     }
 
     // loadEffectiveDateFlags() {

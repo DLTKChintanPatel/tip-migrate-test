@@ -30,11 +30,11 @@ class CommodityFindFormController{
     }
 
     findCommodities(){
-        openTab(event, 'findCommodityQueryResult')
+        angular.element('#findCmdtyResult').trigger('click');
         this.commodityListGridData = [];
         let params ={
             description: this.findForm.description,
-            commodityCode: this.findForm.commodityCode ? this.findForm.commodityCode.toUpperCase(): this.findForm.commodityCode,
+            commodityCode: this.findForm.commodity ? this.findForm.commodity.toUpperCase(): this.findForm.commodity,
         }
         this.dataService.getCommodityList(params).then(data =>{
             if(data.data.message){
@@ -120,8 +120,7 @@ class CommodityFindFormController{
 }
 
 export function openCommodityFindForm(pageScope){
-    
-    openTab(event, 'findCommodityQuery')
+    angular.element('#findCmdtyQuery').trigger('click');
     parentScope = pageScope;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
