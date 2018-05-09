@@ -95,7 +95,7 @@ class ncDispositionController extends NonconformanceController {
                 ncsn: this.ncRecord.ncsn,
                 businessUnit: this.ncRecord.businessUnit
             }
-            this.ncIdentificationService.getNcMutipleReceivers(params).then(data =>{
+            this.ncDispositionService.getNcMutipleReceivers(params).then(data =>{
                 if(data.message){ 
                     //Show Error or No? 
                 
