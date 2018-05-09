@@ -19,12 +19,13 @@ class IpInspectIdentController extends IpInspectController{
         this.sfeRO = this.domain.locus === 'SFE' ? true : false;
 
         this.activate();
-        this.getInspectionData();
         
     }
 
     activate() {
         super.activate();
+        this.initUISortingOptions();
+        this.getInspectionData();
         
     }
 
@@ -44,7 +45,7 @@ class IpInspectIdentController extends IpInspectController{
                     goingTo != "app.ipinspect.ipinspectresult" ||
                     goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
                     goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-                    this.unlockIP();
+                    this.unlockIP(false);
                 }
                 doLogout = false;
                 break;
@@ -66,40 +67,43 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     getInspectionData() {
-        let params = {
-            "ipRecordPk": this.domain.selectRow.ipRecordPk,
-            "lockRecord": this.canEditIP()
-        }
-        var self = this;
-        this.ipIdentService.getIPInspectDTO(params).then( data => {
-            $log.info("getInspectionData: ", data);
-            //
-            if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.warningMessage = vari[0][data.message];
-                } else {
-                    self.warningMessage = data.message;
-                }
-                angular.element('#warningMess').modal('show');
-            } else {
-                self.domain.inspectDetails = data; // TODO
-                self.domain.origDetails = angular.copy(self.domain.inspectDetails);
-                self.modified = false;
-                self.bindDataToScreen(self);
-            }
-        });
-    }
+        if ( this.domain.selectRow.ipRecordPk ) {
 
-    bindDataToScreen(self) {
-        //this.smRecord = this.smAddressData.smResults? this.smAddressData.smResults : this.smRecord;
-        self.loadUILayout(self);
+            let params = {
+                "ipRecordPk": this.domain.selectRow.ipRecordPk,
+                "lockRecord": this.canEditIP()
+            }
+            var self = this;
+            this.ipIdentService.getIPInspectDTO(params).then( data => {
+                $log.info("getInspectionData: ", data);
+                //
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    self.domain.inspectDetails = data; // TODO
+                    self.domain.origDetails = angular.copy(self.domain.inspectDetails);
+                    self.modified = false;
+                    self.loadUILayout(self);
+                }
+            });
+
+        } else {
+            this.loadUILayout(this);
+        }
+        
     }
 
     loadUILayout(self){
+        let tcode = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType.typeCode : self.domain.inspectDetails.ipRec.typeCode;
         let params = {
             loginId : self.userData.loginId,
             screenName : 'ipInspectIdent',
-            typeCode: self.domain.inspectDetails.ipRec.typeCode,
+            typeCode: tcode,
             businessUnit: self.userData.businessUnit
         }
         //var self = this;
@@ -135,8 +139,8 @@ class IpInspectIdentController extends IpInspectController{
                 }
             }
              
-            self.assignViewDataSources(self.criticalView);
-            self.assignViewDataSources(self.adminDrawerView);
+            self.assignViewDataSources(self.criticalView, self.adminDrawerView);
+            self.initUISortingOptions();
             let combinedArrayOfAllSection = [self.criticalView, self.adminDrawerView];
             self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             self.enableDisableShowHideFields(self);
@@ -162,10 +166,11 @@ class IpInspectIdentController extends IpInspectController{
 
     defaultUiFields() { 
         this.adminDrawerView = [
-                            
+            
         ];
 
         this.criticalView = [         
+            
             {
                 id: "ipsn",
                 elementType: "input",
@@ -866,6 +871,63 @@ class IpInspectIdentController extends IpInspectController{
         }
     }
 
+    initUISortingOptions() {
+        $log.info("initUISortingOptions");
+        this.sortableOptionsAdminDrawer = {
+            connectWith: '#ipInspectIdentParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsCriticalView = {
+            connectWith: '#ipInspectIdentParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.criticalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        
+        //Disable drag and drop when accessType is 'N' or 'V'
+        if(this.userData.isWebAdmin == false){
+            this.sortableOptionsAdminDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsCriticalView = {
+                disabled : true
+            }
+        }
+    }
+
+    saveConfiguration() {
+        let tCode = this.domain.ipType.typeCode;
+
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = {criticalView: criticalView, adminDrawerView: adminDrawerView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: tCode,
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
+
     setScreenViewOnly() {
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
@@ -938,12 +1000,14 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     unlockIP(cleanup) {
-        let params = {
-            "ipsn": this.domain.inspectDetails.ipRec.ipsn,
-            "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockIP(params, cleanup);
+        if ( this.domain.inspectDetails.ipRec ) {
+            let params = {
+                "ipsn": this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            };
+            $log.info('params: ' + params);
+            this.dataService.unlockIP(params, cleanup);
+        }
     }
 
 }

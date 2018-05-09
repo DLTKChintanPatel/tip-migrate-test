@@ -1,5 +1,5 @@
-<div role="tabpanel" class="tab-pane active" id="tab_ipInspectIdent">
-    <div id="IPInspectIdent" class="white-bk">
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div class="white-bk">
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
@@ -28,12 +28,18 @@
                 <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
-        <div>
+        <div id="ipInspectIdentParentId" class="white-bk">
+            <tipadminuidrawer ng-show="vm.domain.isStateFromIpUIConfig" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]"  is-visible="true"></tipadminuidrawer>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div class="fixed-footer-button" ng-show="vm.domain.isStateFromIpUIConfig">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
     </div>

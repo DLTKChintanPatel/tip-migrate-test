@@ -494,6 +494,7 @@ class NcIdentificationController extends NonconformanceController {
 
                     if(this.isNcUpdating){
                         this.updateViews();
+                        this.domain.isNcUpdating = false
                         this.isNcUpdating = false;
                         this.isNcCreating = false;
                         this.paDateCheckedStatus = null;
@@ -1015,6 +1016,11 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
         this.lookUpUIElementById["ncRecNum"].isAddButtonEnable = this.ncType.allowMultipleReceivers == "T"? true: false;
+        if(this.lookUpUIElementById["ncRecNum"].isAddButtonEnable){
+            if( !this.ncRecord || (this.ncRecord && (this.ncTypeCcaToCls == "T" || this.ncRecord.ncStatus == "CLS" ||  this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))){
+                this.lookUpUIElementById["ncRecNum"].isAddButtonEnable = false
+            }
+        }
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         this.lookUpUIElementById["workOrder"].popupIsVisible = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating? true: false;
@@ -1133,7 +1139,7 @@ class NcIdentificationController extends NonconformanceController {
                 ngChangeEventName: "dataModified",
                 ngClickEventName: "openNcReceiverFindForm",
                 ngClickEvent2Name: "openAssociatedReceiverModal",
-                isAddButtonEnable: false
+                isAddButtonEnable: false,
             },
             {
                 id: "ncPo",
@@ -2984,6 +2990,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveReceiversData(){
+        let nonconform = angular.copy(this.ncRecord)
+        this.changeDatesToDbCompatibleFormat(nonconform);
         let ncMultipleReceiverList = []
         for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
             let ncMutipleReceivers = {
@@ -3002,7 +3010,8 @@ class NcIdentificationController extends NonconformanceController {
         let params ={
             ncMultipleReceiverList: ncMultipleReceiverList,
             ncsn: this.ncRecord.ncsn,
-            businessUnit: this.ncRecord.businessUnit
+            businessUnit: this.ncRecord.businessUnit,
+            ncRecord: nonconform
         }
         this.ncIdentificationService.saveNcMutipleReceivers(params).then(data =>{
             this.refreshAssociatedReceiverGridData(data)
@@ -3179,6 +3188,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveReceiverTracebility(){
+        let nonconform = angular.copy(this.ncRecord)
+        this.changeDatesToDbCompatibleFormat(nonconform);
         let selectedNcLetterLines = []
         let dataGrid = getGridInstance(this.selectNcLetterContainer);
         let selectedNcLineRows = dataGrid.getSelectedRowsData();
@@ -3209,7 +3220,8 @@ class NcIdentificationController extends NonconformanceController {
             businessUnit: this.ncRecord.businessUnit,
             ncMultipleReceiverList: ncMultipleReceiverList,
             receiverTraceabilityList: this.assignGridData,
-            selectedNcLetterLines: selectedNcLetterLines
+            selectedNcLetterLines: selectedNcLetterLines,
+            ncRecord: nonconform
         }
         this.ncIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(data =>{
             this.refreshAssociatedReceiverGridData(data)
@@ -3218,6 +3230,8 @@ class NcIdentificationController extends NonconformanceController {
 
     autoAllocateTracebility(){
         if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
+            let nonconform = angular.copy(this.ncRecord)
+            this.changeDatesToDbCompatibleFormat(nonconform);
             let params = {
                 businessUnit: this.newlyAddedReceiverRow.businessUnit,
                 receiverNum: this.newlyAddedReceiverRow.receiverNum,
@@ -3225,7 +3239,8 @@ class NcIdentificationController extends NonconformanceController {
                 isSerialized: this.newlyAddedReceiverRow.isSerialized,
                 isLotAndSerialized: this.newlyAddedReceiverRow.isLotAndSerialized,
                 ncsn: this.ncRecord.ncsn,
-                modLinkFrom: this.ncRecord.modLinkFrom
+                modLinkFrom: this.ncRecord.modLinkFrom, 
+                ncRecord: nonconform
             }
             this.ncIdentificationService.autoAllocateReceiverTracebility(params).then(data =>{
                 this.refreshAssociatedReceiverGridData(data)
@@ -3246,7 +3261,9 @@ class NcIdentificationController extends NonconformanceController {
             else{
                 this.assocaitedReceiversGridData = [];
             }
-
+            this.isNcUpdating = true
+            this.dataLoading = true;
+            this.getNcRecordInfo();
             // this.originalDefectRelationData = angular.copy(this.operationCodeDefectRelationListData)
         }
     }
@@ -3419,6 +3436,19 @@ class NcIdentificationController extends NonconformanceController {
         this.currentAssocWo = [];
         this.assocWoReadOnly = true;
         this.assocWoAdjQty = 0;
+    }
+
+    changeDatesToDbCompatibleFormat(ncRecord){
+        if(ncRecord.ncDateCreat){
+            ncRecord.ncDateCreat = this.dateToFrmtDate(ncRecord.ncDateCreat);
+        }else{
+            ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
+        }
+        if(ncRecord.dueDate){
+            ncRecord.dueDate = this.dateToFrmtDate(ncRecord.dueDate);
+        }else{
+            ncRecord.dueDate = $('#dueDate').val()? $('#dueDate').val() : null;
+        }
     }
 }
 export default NcIdentificationController;
