@@ -140,7 +140,6 @@ public class NonconformanceListService {
             suppliers = userInfo.getSuppliers();
         }
         
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(suppliers, userInfo.getBusinessUnit(), ncTypesToView, qOptions);
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 

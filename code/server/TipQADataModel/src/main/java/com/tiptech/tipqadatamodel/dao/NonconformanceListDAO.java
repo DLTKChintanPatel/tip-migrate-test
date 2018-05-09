@@ -246,8 +246,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("  G_VENDOR.V_NAME, \n");
             sql.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
             sql.append("  G_ITEM_MASTER.PART_DESC, \n" );
-            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
-             
+            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
             sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
             sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
             sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");

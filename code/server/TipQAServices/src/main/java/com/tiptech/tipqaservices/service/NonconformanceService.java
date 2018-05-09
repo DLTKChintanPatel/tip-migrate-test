@@ -1101,6 +1101,10 @@ public class NonconformanceService {
         }
     }
 
+    public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
+        doMrbUpload(aNonconformance, "N", "F");  
+    }
+    
     public void doMrbUploadClose(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "C", "C");
     }
@@ -2592,72 +2596,74 @@ public class NonconformanceService {
                 }
             });
         }
-
-        for(Ncline ncline: nclineList){
-            Ncline nclineUpdate = null;
-            Ncline fetchedNcline = null;
-            ncline.setNcsn(req.getNcsn());
-            //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
-            boolean found = false;
-            for(int i = 0; i < nclineListFromDb.size() && !found; i++) {
-                if (nclineListFromDb.get(i).getNcLetter().equals(ncline.getNcLetter())) {
-                    fetchedNcline = nclineListFromDb.get(i);
-                    found = true;
+        if(nclineList != null){
+            for(Ncline ncline: nclineList){
+                Ncline nclineUpdate = null;
+                Ncline fetchedNcline = null;
+                ncline.setNcsn(req.getNcsn());
+                //Ncline fetchedNcline = nonconformanceDAO.getNcline(aNcsn, dto.getNcLetter(), dto.getBusinessUnit());
+                boolean found = false;
+                for(int i = 0; i < nclineListFromDb.size() && !found; i++) {
+                    if (nclineListFromDb.get(i).getNcLetter().equals(ncline.getNcLetter())) {
+                        fetchedNcline = nclineListFromDb.get(i);
+                        found = true;
+                    }
                 }
-            }
 
-            boolean isNew = isNull(fetchedNcline);
-            boolean canSave = false;
+                boolean isNew = isNull(fetchedNcline);
+                boolean canSave = false;
 
-            Ncline updatesNcline = new Ncline();
-            BeanUtils.copyProperties(ncline, updatesNcline,PropertyHelper.getNullPropertyNames(ncline));
+                Ncline updatesNcline = new Ncline();
+                BeanUtils.copyProperties(ncline, updatesNcline,PropertyHelper.getNullPropertyNames(ncline));
 
-            if (isNew) {
-                canSave = true;
-                nclineUpdate = updatesNcline;
-                //SET DEFAULT PEOPERTIES
-                setDeafultNclineFields(nclineUpdate);
-            } else {
-                updatesNcline.setRevision(fetchedNcline.getRevision());
-                String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation","ncInvestigation"};
-                canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
-                        ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
-                        ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
-                        ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) ||
-                        ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
-                nclineUpdate = fetchedNcline;
-            }
-            if (!canSave) {
+                if (isNew) {
+                    canSave = true;
+                    nclineUpdate = updatesNcline;
+                    //SET DEFAULT PEOPERTIES
+                    setDeafultNclineFields(nclineUpdate);
+                } else {
+                    updatesNcline.setRevision(fetchedNcline.getRevision());
+                    String[] excludedProperties = {"ndate", "ncDesc","isAttachmentRevised","isInvestAttachmentRevised","isInvestTextRevised","isTextRevised","nclinePk","isPopupRevised","popupComplete","attachmentGrpInvestigation","ncInvestigation"};
+                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
+                            ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
+                            ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) ||
+                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
+                    nclineUpdate = fetchedNcline;
+                }
+                if (!canSave) {
+                    nclineListResponse.add(nclineUpdate);
+                }
+                if (!canSave) {
+                    continue;
+                }
+
+                nclineUpdate.setNdate(dateUtils.getCurrentDBDate());
+                nclineUpdate.setLoginid(req.getLoginId());
+                if (isNew) {
+                    nclineUpdate.setRevision(1);
+                    nclineUpdate.setBusinessUnit(req.getBusinessUnit());
+                    if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
+                        nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
+                    }
+                    nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
+                } else {
+    //                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
+                    String[] excludedProperties = {"ndate", "nclinePk"};
+    //                updatesNcline.setNdate(dateUtils.getCurrentDBDate());
+    //                updatesNcline.setLoginid(req.getLoginId());
+    //                updatesNcline.setNclinePk(nclineUpdate.getNclinePk());
+                    BeanUtils.copyProperties(updatesNcline, nclineUpdate, excludedProperties);
+                    nclineUpdate.setRevision(nclineUpdate.getRevision() + 1);
+                    if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
+                        nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
+                    }
+                    nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
+                }
                 nclineListResponse.add(nclineUpdate);
             }
-            if (!canSave) {
-                continue;
-            }
-
-            nclineUpdate.setNdate(dateUtils.getCurrentDBDate());
-            nclineUpdate.setLoginid(req.getLoginId());
-            if (isNew) {
-                nclineUpdate.setRevision(1);
-                nclineUpdate.setBusinessUnit(req.getBusinessUnit());
-                if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
-                    nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
-                }
-                nonconformanceDAO.saveNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
-            } else {
-//                Ncline nclineTemp = nonconformanceDAO.getNcline(updatesNcline.getNcsn(), updatesNcline.getNcLetter(), updatesNcline.getBusinessUnit());
-                String[] excludedProperties = {"ndate", "nclinePk"};
-//                updatesNcline.setNdate(dateUtils.getCurrentDBDate());
-//                updatesNcline.setLoginid(req.getLoginId());
-//                updatesNcline.setNclinePk(nclineUpdate.getNclinePk());
-                BeanUtils.copyProperties(updatesNcline, nclineUpdate, excludedProperties);
-                nclineUpdate.setRevision(nclineUpdate.getRevision() + 1);
-                if(!isNullorEmpty(nclineUpdate.getReferenceDesignator())){
-                    nclineUpdate.setReferenceDesignator(nclineUpdate.getReferenceDesignator().toUpperCase());
-                }
-                nonconformanceDAO.updateNcLine(nclineUpdate, nclineUpdate.getNcDesc(), nclineUpdate.getNcInvestigation());
-            }
-            nclineListResponse.add(nclineUpdate);
         }
+        
         response.setNcLineList(nclineListResponse);
         return response;
     }
@@ -3100,20 +3106,20 @@ public class NonconformanceService {
                         response.setMessage("PHYSICAL_ACCOUNTABILITY_PREVENT");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     } else {
-                    if(isCaClosed(aNonconformance)){
-                        insertDataInIntermediateStatses(aNonconformance, true);
-                        aNonconformance.setNcStatus("CLS");
-                        aNonconformance.setNextEscDate(null);
-                        //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
-                        aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
-                        //Create out bound record on close
-                        doMrbUploadClose(aNonconformance);
-                    }else{
-                        response.setMessage("CLOSE_CA");
-                        response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    }
-
+                        if(isCaClosed(aNonconformance)){
+                            insertDataInIntermediateStatses(aNonconformance, true);
+                            aNonconformance.setNcStatus("CLS");
+                            aNonconformance.setNextEscDate(null);
+                            //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+                            aNonconformance.setNcDateCls(dateUtils.getCurrentDBDate());
+                            //Create out bound record on close
+                            doMrbUploadClose(aNonconformance);
+                        }else{
+                            response.setMessage("CLOSE_CA");
+                            response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                        }
+                    }        
                 }
             }
             else{
@@ -3128,7 +3134,7 @@ public class NonconformanceService {
 
         return aNonconformance;
     }
-
+    
     public boolean isPventClsWOpenCaOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
         return (ncTypeHistObj.getPventClsWOpnCa().equals("F") || (ncTypeHistObj.getPventClsWOpnCa().equals("T") && !isCaClosed(aNonconformance)));
     }

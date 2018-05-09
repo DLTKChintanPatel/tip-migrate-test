@@ -272,12 +272,11 @@ public class NonconformanceTaskService {
                 ncRecord.setNcWhoResp(whoResp);
                 ncResponse = nonconformanceService.updateNc(ncRecord, null, true);                
             }
-        }
         if(isNull(ncResponse)){
             return ncRecord;
         }else{
             return ncResponse;
-        }        
+        }
     }
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {
