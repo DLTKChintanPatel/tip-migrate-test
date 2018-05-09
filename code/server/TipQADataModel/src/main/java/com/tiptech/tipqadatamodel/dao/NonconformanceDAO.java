@@ -1591,12 +1591,6 @@ public class NonconformanceDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            //Delete child ncSerialCreate records 
-//            Query query = session.createQuery("delete NcMutipleReceivers where ncsn = :ncsn and businessUnit = :businessUnit");
-//            query.setParameter("ncsn", ncReceiverRecord.getNcsn());
-//            query.setParameter("businessUnit", ncReceiverRecord.getBusinessUnit());            
-//            query.executeUpdate();
-            
             session.delete(ncReceiverRecord);          
             tx.commit();
             session.close();
