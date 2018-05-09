@@ -5,7 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;  
-//import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -725,41 +725,41 @@ public class WorkOrderDAO extends BaseDAO {
     
     }
     
-//    public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, List<String> businessUnitList) {
-//        StringBuffer sb = new StringBuffer(512);
-//        sb.append("SELECT G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n" );
-//        sb.append("       G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n" );
-//        sb.append("       G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" );
-//        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n" );
-//        sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder \n" );
-//        sb.append("      AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnits ) \n" );
-//        sb.append("      AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' \n" );
-//        sb.append("ORDER BY ROUTE_REV DESC, STEP_ORDER, STEP_ORDER_SUB" );
-//        
-//        Session session = sessionFactory.getCurrentSession();
-//        NativeQuery query = session.createNativeQuery(sb.toString());
-//        query.setParameterList("businessUnits", businessUnitList);
-//        query.setParameter("workOrder", workOrder);
-//        
-//        List<Object[]> queryResult = query.list();
-//        
-//        List<WorkOrderOperationStepDTO> response = new ArrayList<>();
-//        
-//        for(Object[] element : queryResult) {
-//            WorkOrderOperationStepDTO dto = new WorkOrderOperationStepDTO();
-//            dto.setOperationCode( (String) element[0] );
-//            if ( element[1] != null ) {
-//                dto.setStepOrder( ((BigDecimal) element[1]).longValueExact() );
-//            }
-//            if ( element[2] != null ) {
-//                dto.setStepOrderSub( ((BigDecimal) element[2]).longValueExact() );
-//            }
-//            
-//            response.add( dto );
-//        }
-//        
-//        return response;
-//    }
+    public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, List<String> businessUnitList) {
+        StringBuffer sb = new StringBuffer(512);
+        sb.append("SELECT G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n" );
+        sb.append("       G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n" );
+        sb.append("       G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n" );
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS \n" );
+        sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder \n" );
+        sb.append("      AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnits ) \n" );
+        sb.append("      AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' \n" );
+        sb.append("ORDER BY ROUTE_REV DESC, STEP_ORDER, STEP_ORDER_SUB" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnits", businessUnitList);
+        query.setParameter("workOrder", workOrder);
+        
+        List<Object[]> queryResult = query.list();
+        
+        List<WorkOrderOperationStepDTO> response = new ArrayList<>();
+        
+        for(Object[] element : queryResult) {
+            WorkOrderOperationStepDTO dto = new WorkOrderOperationStepDTO();
+            dto.setOperationCode( (String) element[0] );
+            if ( element[1] != null ) {
+                dto.setStepOrder( ((BigDecimal) element[1]).longValueExact() );
+            }
+            if ( element[2] != null ) {
+                dto.setStepOrderSub( ((BigDecimal) element[2]).longValueExact() );
+            }
+            
+            response.add( dto );
+        }
+        
+        return response;
+    }
     
     private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException{
             String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
