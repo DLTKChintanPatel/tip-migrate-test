@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.List;
 
 /**
@@ -18,6 +19,7 @@ public class SaveReceiverTracebilityForNcRequestDTO {
     private long ncsn;
     private String modLinkFrom;
     private String businessUnit;
+    private Nonconform ncRecord;
     private List<NcMultipleReceivers> ncMultipleReceiverList;
     private List<String> selectedNcLetterLines;
 
@@ -78,5 +80,15 @@ public class SaveReceiverTracebilityForNcRequestDTO {
     public void setSelectedNcLetterLines(List<String> selectedNcLetterLines) {
         this.selectedNcLetterLines = selectedNcLetterLines;
     }
+
+    public Nonconform getNcRecord() {
+        return ncRecord;
+    }
+
+    public void setNcRecord(Nonconform ncRecord) {
+        this.ncRecord = ncRecord;
+    }
+    
+    
     
 }

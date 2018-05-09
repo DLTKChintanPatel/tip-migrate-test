@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.List;
 
 /**
@@ -20,6 +21,7 @@ public class GetReceiverTracebilityRequestDTO {
     private boolean isLotAndSerialized;
     private long ncsn;
     private String modLinkFrom;
+    private Nonconform ncRecord;
     private List<NcMultipleReceivers> ncMultipleReceiverList;
 
     public String getBusinessUnit() {
@@ -84,6 +86,14 @@ public class GetReceiverTracebilityRequestDTO {
 
     public void setNcMultipleReceiverList(List<NcMultipleReceivers> ncMultipleReceiverList) {
         this.ncMultipleReceiverList = ncMultipleReceiverList;
+    }
+
+    public Nonconform getNcRecord() {
+        return ncRecord;
+    }
+
+    public void setNcRecord(Nonconform ncRecord) {
+        this.ncRecord = ncRecord;
     }
     
     

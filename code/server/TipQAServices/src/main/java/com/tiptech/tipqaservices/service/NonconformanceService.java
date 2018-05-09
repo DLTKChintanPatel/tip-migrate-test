@@ -4129,7 +4129,7 @@ public class NonconformanceService {
             }
 //            ncMutipleReceiversListResponse.add(ncMultipleReceiversUpdate);
         }
-        Nonconform ncRecord = updateNcQuantityInfo(qtyToAdd, qtyToDeduct, req.getNcsn(), req.getBusinessUnit());
+        Nonconform ncRecord = updateNcData(qtyToAdd, qtyToDeduct, req.getNcsn(), req.getBusinessUnit(), req.getNcRecord());
         response.setNcRecord(ncRecord);
         
         ncMutipleReceiversListResponse = nonconformanceDAO.getNcMultipleAssociatedReceivers(req.getNcsn(), req.getBusinessUnit());
@@ -4163,9 +4163,13 @@ public class NonconformanceService {
         return qtyToDeduct;
     }
      
-     private Nonconform updateNcQuantityInfo(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit) throws SQLException, IllegalAccessException, InvocationTargetException{
-         Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
-         if(((qtyToAdd.compareTo(BigDecimal.ZERO) > 0) || (qtyToDeduct.compareTo(BigDecimal.ZERO) > 0))){
+     private Nonconform updateNcData(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit, Nonconform potentiallyUpdatedNcRecord) throws SQLException, IllegalAccessException, InvocationTargetException{
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
+        String[] excludedProperties = {"ncPnDesc", "binLocationCode","unitOfMeasure","mslLevel","ncDateCreat","ncDatePre","ncDateCls","ncDateCca","ncDateDis","ncDateAppr","dueDate","dateModified"};
+        Boolean isModified = (PropertyHelper.isModified(ncRecord, potentiallyUpdatedNcRecord, false, excludedProperties));
+        if(((qtyToAdd.compareTo(BigDecimal.ZERO) > 0) || (qtyToDeduct.compareTo(BigDecimal.ZERO) > 0)) || isModified){
+            String[] excludedPropertiesFromCopy = {"ncPnDesc", "binLocationCode","unitOfMeasure","mslLevel","ncDateCreat","ncDatePre","ncDateCls","ncDateCca","ncDateDis","ncDateAppr","dueDate","dateModified","nonconformPk"};
+            BeanUtils.copyProperties(potentiallyUpdatedNcRecord, ncRecord, excludedPropertiesFromCopy);
             ncRecord.setWhoModified(userInfo.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setRevision(ncRecord.getRevision() + 1);
@@ -4214,13 +4218,14 @@ public class NonconformanceService {
         saveReceivers.setNcMultipleReceiverList(request.getNcMultipleReceiverList());
         saveReceivers.setNcsn(request.getNcsn());
         saveReceivers.setBusinessUnit(request.getBusinessUnit());
+        saveReceivers.setNcRecord(request.getNcRecord());
         GetNcMultipleReceiverResponseDTO  response = saveNcMultipleReceivers(saveReceivers);
         if(request.isIsAutoAllocate()){
             for(NcMultipleReceivers ncMultipleReceiver: request.getNcMultipleReceiverList()){
                 qtyToAdd = qtyToAdd.add(ncMultipleReceiver.getLotQty());
             }
         }
-        response.setNcRecord(updateNcQuantityInfo(qtyToAdd, BigDecimal.ZERO, saveReceivers.getNcsn(), saveReceivers.getBusinessUnit()));
+        response.setNcRecord(updateNcData(qtyToAdd, BigDecimal.ZERO, saveReceivers.getNcsn(), saveReceivers.getBusinessUnit(), request.getNcRecord()));
         
         if(request.isIsAutoAllocate()){
             List<Ncline> ncLines = nonconformanceDAO.getNclines(request.getNcsn(), request.getBusinessUnit());
@@ -4234,16 +4239,17 @@ public class NonconformanceService {
                         ncSerialCreate.setNcTransactSn(element.getTransactSn());
                         ncSerialCreate.setNcsn(request.getNcsn());
                         ncSerialCreate.setQuantity(element.getQuantity());
-                        lineQtyToAdd.add(ncSerialCreate.getQuantity());
+                        nonconformanceDAO.saveNcSerialCreate(ncSerialCreate);
+                        lineQtyToAdd = lineQtyToAdd.add(ncSerialCreate.getQuantity());
                     }
                     ncLine.setLineQty(ncLine.getLineQty().add(lineQtyToAdd));
-                    ncLine.setDefectQty(ncLine.getLineQty().add(lineQtyToAdd));
+                    ncLine.setDefectQty(ncLine.getDefectQty().add(lineQtyToAdd));
                     ncLine.setRevision(ncLine.getRevision() + 1);
                     ncLine.setLoginid(userInfo.getLoginId());
                     ncLine.setNdate(dateUtils.getCurrentDBDate());
                     nonconformanceDAO.updateNcLine(ncLine, "", "");
                 }
-            }
+            }  
         }
         else{
             if(!isNull(request.getSelectedNcLetterLines()) && !request.getSelectedNcLetterLines().isEmpty()){
@@ -4258,10 +4264,10 @@ public class NonconformanceService {
                         ncSerialCreate.setNcsn(request.getNcsn());
                         ncSerialCreate.setQuantity(element.getQuantity());
                         nonconformanceDAO.saveNcSerialCreate(ncSerialCreate);
-                        lineQtyToAdd.add(ncSerialCreate.getQuantity());
+                        lineQtyToAdd = lineQtyToAdd.add(ncSerialCreate.getQuantity());
                     }
                     ncLine.setLineQty(ncLine.getLineQty().add(lineQtyToAdd));
-                    ncLine.setDefectQty(ncLine.getLineQty().add(lineQtyToAdd));
+                    ncLine.setDefectQty(ncLine.getDefectQty().add(lineQtyToAdd));
                     ncLine.setRevision(ncLine.getRevision() + 1);
                     ncLine.setLoginid(userInfo.getLoginId());
                     ncLine.setNdate(dateUtils.getCurrentDBDate());
@@ -4269,8 +4275,6 @@ public class NonconformanceService {
                 }
             }
         }
-
-        
         return response;
     }
     
@@ -4284,6 +4288,7 @@ public class NonconformanceService {
         saveTracebilityRequest.setNcsn(request.getNcsn());
         saveTracebilityRequest.setModLinkFrom(request.getModLinkFrom());
         saveTracebilityRequest.setBusinessUnit(request.getBusinessUnit());
+        saveTracebilityRequest.setNcRecord(request.getNcRecord());
         saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(saveTracebilityRequest);
         return response;
     }

@@ -74,7 +74,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
+//import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
@@ -1305,48 +1305,48 @@ public class ValidationService {
         }
         
         // get WorkOrder operations
-        List<WorkOrderOperationStepDTO> list = workOrderDAO.getWorkOrderOperationsList(workOrder, buList);
-        boolean found = false;
-        for ( WorkOrderOperationStepDTO dto : list ) {
-            if ( operation != null ) {
-                if ( !operation.equals( dto.getOperationCode() ) ) {
-                    continue;
-                }
-            }
-            if ( step != null ) {
-                if ( dto.getStepOrder() == null ) {
-                    continue;
-                }
-                if ( step != dto.getStepOrder() ) {
-                    continue;
-                }
-            } else {
-                if ( dto.getStepOrder() != null ) {
-                    continue;
-                }
-            }
-            if ( substep != null ) {
-                if ( dto.getStepOrderSub() == null ) {
-                    continue;
-                }
-                if ( substep != dto.getStepOrderSub() ) {
-                    continue;
-                }
-            } else {
-                if ( dto.getStepOrder() != null ) {
-                    continue;
-                }
-            }
-            found = true;
-            break;
-        }
-        resultPair.setIsSuccessful( found );
-        
-        if ( valType == ValidationType.Lookup ) {
-            resultPair.setMessage( "OP_ROUTING_WARN");
-        } else {
-            resultPair.setMessage( "OP_ROUTING_ERROR" );
-        }
+//        List<WorkOrderOperationStepDTO> list = workOrderDAO.getWorkOrderOperationsList(workOrder, buList);
+//        boolean found = false;
+//        for ( WorkOrderOperationStepDTO dto : list ) {
+//            if ( operation != null ) {
+//                if ( !operation.equals( dto.getOperationCode() ) ) {
+//                    continue;
+//                }
+//            }
+//            if ( step != null ) {
+//                if ( dto.getStepOrder() == null ) {
+//                    continue;
+//                }
+//                if ( step != dto.getStepOrder() ) {
+//                    continue;
+//                }
+//            } else {
+//                if ( dto.getStepOrder() != null ) {
+//                    continue;
+//                }
+//            }
+//            if ( substep != null ) {
+//                if ( dto.getStepOrderSub() == null ) {
+//                    continue;
+//                }
+//                if ( substep != dto.getStepOrderSub() ) {
+//                    continue;
+//                }
+//            } else {
+//                if ( dto.getStepOrder() != null ) {
+//                    continue;
+//                }
+//            }
+//            found = true;
+//            break;
+//        }
+//        resultPair.setIsSuccessful( found );
+//        
+//        if ( valType == ValidationType.Lookup ) {
+//            resultPair.setMessage( "OP_ROUTING_WARN");
+//        } else {
+//            resultPair.setMessage( "OP_ROUTING_ERROR" );
+//        }
         
         return resultPair;
     }
