@@ -39,53 +39,63 @@ class ipInspectInspectService {
             {
                 alignment: "center",
                 dataField: 'critCode',
-                caption: lang.CRITERIA_CODE
+                caption: lang.CRITERIA_CODE,
+                allowEditing: false,
             },
             {
                 alignment: "center",
                 dataField: 'critDesc',
                 caption: lang.DESCRIPTION, 
+                allowEditing: false,
             },
             {
                 alignment: "center",
                 dataField: 'critSN',
                 caption: lang.SERIAL_NUMBER, 
+                allowEditing: false,
             },
             {
                 alignment: "center",
                 dataField: 'piece',
                 caption: lang.PIECE, 
+                allowEditing: false,
             },
             // {
             //     alignment: "center",
             //     dataField: '',
             //     caption: lang.VARIABLE_ACTUAL, 
+            //     allowEditing: false,
             // },
             // {
             //     alignment: "center",
             //     dataField: '',
             //     caption: lang.PASS_FAIL, 
+            //     allowEditing: false,
             // },
             // {
             //     alignment: "center",
             //     dataField: '',
             //     caption: lang.FAI_COMPLETE, 
-            //     visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false
+            //     visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
+            //     allowEditing: false,
             // },
             {
                 alignment: "center",
                 dataField: 'sampleSize',
                 caption: lang.SAMPLE_SIZE, 
+                allowEditing: false,
             },
             {
                 alignment: "center",
                 dataField: 'specMin',
                 caption: lang.MIN, 
+                allowEditing: false,
             },
             {
                 alignment: "center",
                 dataField: 'target',
                 caption: lang.TARGET_MAX, 
+                allowEditing: false,
             },
             {
                 alignment: "center",
@@ -103,29 +113,38 @@ class ipInspectInspectService {
             //     caption: lang.CRITERIA_STATUS, 
             // },
             {
+                id: 'defectCode',
                 alignment: "center",
                 dataField: 'defectCode',
                 caption: lang.DEFECT_CODE, 
+                visible: ( ipType.allowDefectCode == 'T') ? true : false,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.defectCode? options.data.defectCode : "";
+                }
             },
             // {
             //     alignment: "center",
             //     dataField: '',
-            //     caption: lang.CAUSE_CODE, 
+            //     caption: lang.CAUSE_CODE,
+            //     visible: ( ipType.allowCauseCode == 'T') ? true : false,
             // },
             // {
             //     alignment: "center",
             //     dataField: '',
             //     caption: lang.DEFECT_LOCATION, 
+            //     allowEditing: false,
             // },
             // {
             //     alignment: "center",
             //     dataField: '',
             //     caption: lang.CLASSIFICATION_CODE, 
+            //     allowEditing: false,
             // },
             {
                 alignment: "center",
                 dataField: 'skillLevel',
                 caption: lang.SKILL_LEVEL, 
+                allowEditing: false,
             },
         ];
     }

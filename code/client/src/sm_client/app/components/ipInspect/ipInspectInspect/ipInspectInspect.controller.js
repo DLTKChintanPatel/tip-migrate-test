@@ -3,7 +3,7 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import moment from 'moment';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDeleteRow,  gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
@@ -22,6 +22,8 @@ class IpInspectInspectController extends IpInspectController{
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
         
+        this.ipInspectInspectiongridCanEdit = true;
+
         if(this.domain.inspectDetails){
             this.inspectionData = this.domain.inspectDetails;
             this.activate(); 
@@ -75,25 +77,45 @@ class IpInspectInspectController extends IpInspectController{
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ipInspectService.getIpInspectInspectionColumns(lang,this.ipType);
         gridConfig['columnAutoWidth'] = true;
-        gridConfig['editing'] =  {
-            mode: 'row'
+        gridConfig['editing'] = {
+            mode: 'cell',
+            allowUpdating: true,
         }
         gridConfig['paging'] = {
             pageSize: 10
         }
+        gridConfig['customizeColumns'] = (columns) => {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'defectCode') {
+                    col.lookup = {
+                        dataSource: self.inspectionData.defectCodeList,
+                        valueExpr: 'defectCode',
+                        displayExpr: 'defectCode'
+                    }
+                }
+            });
+        }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
+            this.gridInstance = getGridInstance(this.ipInspectInspectionGridContainer);
+            var keys = this.gridInstance.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.selectedRowIndex = 0;
+            }
         }        
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);     
+            $log.info('onSelectionChanged', e); 
+            if (e.selectedRowsData.length > 0) {
+                let currentRow = gridGetRowIndexByKey(this.ipInspectInspectionGridContainer, e.selectedRowsData[0]);
+                this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
+                this.selectedRowIndex = currentRow;
+                this.loadInspectionData();
+            }    
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.selectedCriteria = e.data;
-            this.selectedRowIndex = this.ipInspectInspectionGridData.indexOf(e.data);;
-            this.loadInspectionData();
-  
-        }        
+            $log.info('onRowClick', e);  
+        }      
         return gridConfig;   
     }
 

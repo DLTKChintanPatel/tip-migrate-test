@@ -116,6 +116,22 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         };
         this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => { this.thenSetupData(data) });
         this.userData = this.dataService.getUser().getUserData();
+        this.sfeTestAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
+        if(this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'S'){
+            if(this.sfeTestAccess){
+                if(this.sfeTestAccess.accessType == 'V'){
+                    this.inspectionViewOnly = true;
+                }else{
+                    if(this.domain.sfePwAdmin.shopFloorInspection == 'F'){
+                        this.inspectionViewOnly = true;
+                    }else{
+                        this.inspectionViewOnly = false;
+                    }  
+                }
+            }
+        }else{ 
+            this.inspectionViewOnly = true;
+        }
         this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);

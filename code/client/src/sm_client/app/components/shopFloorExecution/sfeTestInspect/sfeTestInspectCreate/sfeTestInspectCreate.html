@@ -3,48 +3,48 @@
         <!-- top row -->
         <div class="row" style="min-height: 35px;">
             <div class="col-sm-3 zeroLeftPadding">
-                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn" data-toggle="modal" data-target="#selectSerials"
+                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn || vm.inspectionViewOnly" data-toggle="modal" data-target="#selectSerials"
                     ng-click="vm.showSerials()" id="serialButton">Serial Numbers</button>
-                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
+                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly" ng-click="vm.navToTCDetail()">Traceable Configuration</button>
             </div>
             <div class="col-sm-2">
                 <div id="resultFilter">
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail"
+                        <input type="radio" name="inlineRadioOptions" id="pass" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail || vm.inspectionViewOnly"
                             ng-value="true" ng-click="vm.resultToggle('Pass')"> {{vm.vari[0].PASS}}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail"
+                        <input type="radio" name="inlineRadioOptions" id="fail" ng-model="vm.dataObject.isPass" ng-disabled="vm.isOperationFail || vm.inspectionViewOnly"
                             ng-value="false" ng-click="vm.resultToggle('Fail')"> {{vm.vari[0].FAIL}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-4">
                 <label class="radio-inline" ng-show="vm.showSingleMultiple">
-                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="single" ng-value="false" ng-model="vm.isMultiple"
+                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly" id="single" ng-value="false" ng-model="vm.isMultiple"
                         ng-click="vm.defectToggle('single')"> Single Defect
                 </label>
                 <label class="radio-inline" ng-show="vm.showSingleMultiple">
-                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass" id="multiple" ng-value="true" ng-model="vm.isMultiple"
+                    <input type="radio" name="singleOrMultipleDefect" ng-disabled="vm.dataObject.isPass || vm.inspectionViewOnly" id="multiple" ng-value="true" ng-model="vm.isMultiple"
                         ng-click="vm.defectToggle('multiple')"> Multiple Defects
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox"> Retest/Reinspection
+                    <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox || vm.inspectionViewOnly"> Retest/Reinspection
                 </label>
             </div>
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" id="Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-disabled="!vm.dataObject.isTraceBySerialNumber" ng-value="true"> {{vm.vari[0].SERIALIZED}}
+                        <input type="radio" name="radioOptions" id="Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-disabled="!vm.dataObject.isTraceBySerialNumber || vm.inspectionViewOnly" ng-value="true"> {{vm.vari[0].SERIALIZED}}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" ng-disabled="vm.dataObject.isTraceBySerialNumber" id="Non-Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-value="false"> {{vm.vari[0].NON_SERIALIZED}}
+                        <input type="radio" name="radioOptions" ng-disabled="vm.dataObject.isTraceBySerialNumber || vm.inspectionViewOnly" id="Non-Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-value="false"> {{vm.vari[0].NON_SERIALIZED}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-1 zeroRightPadding zeroLeftPadding">
-                <button class="btn btn-md btn-md btn-primary" type="submit" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-md btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
         <hr>
@@ -59,13 +59,13 @@
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">Parent Serial Number</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentSerialNumber">
+                        <input class="form-control input-sm" readonly ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.parentSerialNumber">
                     </div>
                 </div>
                 <div class="col-sm-6 form-group">
                     <label class="control-label col-sm-6 text-right">Part Number</label>
                     <div class="col-sm-6">
-                        <input class="form-control input-sm" readonly ng-model="vm.dataObject.parentPartNumber">
+                        <input class="form-control input-sm" readonly ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.parentPartNumber">
                     </div>
                 </div>
             </div>
@@ -85,43 +85,43 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].OPERATOR}}</label>
-                                <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-model="vm.dataObject.loginId">
+                                <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.loginId">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" readonly>
+                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input type="text" class="form-control">
+                                <input type="text" class="form-control" ng-disabled="vm.inspectionViewOnly">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].PASSWORD}}</label>
-                                <input type="text" class="form-control input-sm" ng-readonly="vm.readOnlyPasswordField" ng-model="vm.dataObject.password" ng-blur="vm.validateLoginPwd()">
+                                <input type="text" class="form-control input-sm" ng-readonly="vm.readOnlyPasswordField" ng-model="vm.dataObject.password" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateLoginPwd()">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STEP_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrder" readonly>
+                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrder" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                             <div>
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control" readonly>
+                                <input type="text" class="form-control" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control input-sm" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workCenter" readonly>
+                                <input type="text" class="form-control input-sm" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workCenter" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                             <div>
                                 <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" readonly>
+                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                             <div>
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.selectedWorkOrderData.partNumber" readonly>
+                                <input type="text" class="form-control" ng-model="vm.domain.selectedWorkOrderData.partNumber" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                         </div>
                     </div>
@@ -138,32 +138,32 @@
                         <div>
                             <textarea id="resultsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.resultRemarks"
                                 ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-readonly="vm.recordIsViewOnly"
-                                ng-disabled="vm.disallowDefectFreeComments" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                                ng-disabled="vm.disallowDefectFreeComments || vm.inspectionViewOnly" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                         <div>
-                            <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly || vm.disallowDefectFreeComments"></attachmentbar>
+                            <attachmentbar settings="vm.resultAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)" ng-disabled="vm.recordIsViewOnly || vm.disallowDefectFreeComments || vm.inspectionViewOnly"></attachmentbar>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hidePartRevision">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision">
+                        <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
                         <input type="number" id="inspQty" class="form-control input-sm" min="0" max="{{vm.inspQtyMax}}" ng-readonly="vm.recordIsViewOnly || vm.dataObject.isTraceBySerialNumber"
-                            ng-model="vm.inspQty">
+                            ng-model="vm.inspQty" ng-disabled="vm.inspectionViewOnly">
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hideWorkOrderPartRev">{{vm.vari[0].WORK_ORDER_PART_REV}}</label>
-                        <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev">
+                        <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">{{vm.vari[0].INSPECTION_PART_REV}}</label><span ng-show="vm.validations.inspPartRev.required" class="required">*</span>
-                        <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">
+                        <input class="form-control text-uppercase input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'" ng-disabled="vm.inspectionViewOnly">
                     </div>
                 </div>
             </div>
@@ -171,10 +171,10 @@
             <div class="row form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
                 <div class="col-sm-12">
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" ng-click="vm.setupFirstRowHighlightClick()"
-                        ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton"> Std Remark</button>
-                    <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly">
+                        ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton || vm.inspectionViewOnly"> Std Remark</button>
+                    <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly || vm.inspectionViewOnly">
                         Timestamp</button>
-                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()">Record Tools</button>
+                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled || vm.inspectionViewOnly" ng-click="vm.shopData()">Record Tools</button>
                 </div>
             </div>
             <!-- Custom Popup -->
@@ -264,13 +264,13 @@
                     <div class="form-group">
                         <label for="defQty" class="control-label col-sm-2 text-right">Defect Qty</label>
                         <div class="col-sm-1 form-group">
-                            <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty">
+                            <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple || vm.inspectionViewOnly" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty">
                         </div>
                         <label for="defCode" class="control-label col-sm-2 text-right">Defect Code</label>
                         <div class="col-sm-2">
                             <select class="form-control input-sm" id="defCode" ng-model="vm.dataObject.selectedDefectCode" ng-change="vm.selectDefectCode()"
                                 ng-readonly="vm.recordIsViewOnly || (vm.dataObject.snSetup.skipDefectNoPF === 'T' && vm.isOperationFail)"
-                                ng-disabled="vm.dataObject.isPass || vm.isMultiple" ng-class="{'required-field': vm.validations.defCode.required}">
+                                ng-disabled="vm.dataObject.isPass || vm.isMultiple || vm.inspectionViewOnly" ng-class="{'required-field': vm.validations.defCode.required}">
                                 <option ng-repeat="option in vm.dataObject.defectCodeList" value="{{option}}" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
                         </div>
@@ -282,7 +282,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate" ng-click="vm.createNCButtonClick()">Create NC</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.disabledNCCreate || vm.inspectionViewOnly" ng-click="vm.createNCButtonClick()">Create NC</button>
                             </div>
                         </div>
                     </div>
@@ -299,58 +299,58 @@
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">{{vm.vari[0].PART_NUMBER}}</label><span ng-show="vm.validations.comPartNumber.required" class="required">*</span>
-                                <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()">
+                                <input type="number" class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label>
-                                <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">
+                                <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="operatorResp">{{vm.vari[0].OPERATOR_RESPONSIBLE}}</label>
-                                <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible">
+                                <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible" ng-disabled="vm.inspectionViewOnly">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-8 col-lg-8">
                                 <label for="refDes" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'">{{vm.vari[0].REF_DESIGNATOR}}</label><span ng-show="vm.validations.comRefDes.required" class="required">*</span>
-                                <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'" ng-blur="vm.refDesignatorExit()">
+                                <input id="refDes" class="form-control text-uppercase input-sm" ng-model="vm.componentDetails.refDesignator" ng-hide="vm.dataObject.snSetup.componentRefDesigValidate === 'D'" ng-blur="vm.refDesignatorExit()" ng-disabled="vm.inspectionViewOnly">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">{{vm.vari[0].DATE_CODE}}</label>
-                                <input class="form-control text-uppercase input-sm" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'">
+                                <input class="form-control text-uppercase input-sm" id="dateCode" ng-model="vm.componentDetails.dateCode" ng-hide="vm.dataObject.snSetup.componentDateValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">{{vm.vari[0].HEAT_CODE}}</label>
-                                <input class="form-control text-uppercase input-sm" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'">
+                                <input class="form-control text-uppercase input-sm" id="heatCode" ng-model="vm.componentDetails.heatCode" ng-hide="vm.dataObject.snSetup.componentHeatValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4"></div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">{{vm.vari[0].LOT_CODE}}</label>
-                                <input class="form-control text-uppercase input-sm" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'">
+                                <input class="form-control text-uppercase input-sm" id="lotCode" ng-model="vm.componentDetails.lotCode" ng-hide="vm.dataObject.snSetup.componentLotValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">{{vm.vari[0].TRACE_CODE}}</label>
-                                <input class="form-control text-uppercase input-sm" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'">
+                                <input class="form-control text-uppercase input-sm" id="traceCode" ng-model="vm.componentDetails.traceCode" ng-hide="vm.dataObject.snSetup.componentTraceValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4"></div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'">{{vm.vari[0].SUPPLIER}}</label><span ng-show="vm.validations.comSupplier.required" class="required">*</span>
-                                <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()">
+                                <input class="form-control text-uppercase text-sm input-sm" id="supplier" ng-model="vm.componentDetails.supplier" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D'" ng-blur="vm.clickSelectSite()" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4 dropup">
                                 <label for="siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{vm.vari[0].SITE_CODE}}</label><span ng-show="vm.validations.comSiteCode.required" class="required">*</span>
-                                <select class="form-control text-uppercase input-sm " id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">
+                                <select class="form-control text-uppercase input-sm " id="siteCode" ng-model="vm.componentDetails.siteCode" ng-hide="vm.dataObject.snSetup.supplierValidate === 'D' || vm.userData.businessUnitObj.activateSupplierBySiteCode === 'F' " ng-disabled="vm.inspectionViewOnly">
                                     <option ng-repeat="option in vm.siteCodesList" value="{{option}}">{{option}}</option>
                                 </select>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()">{{vm.vari[0].GET_SUPP_FROM_REC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.hideGetSupplierBtn" type="submit" ng-click="vm.clickGetSupplierFromReceiver()" ng-disabled="vm.inspectionViewOnly">{{vm.vari[0].GET_SUPP_FROM_REC}}</button>
                             </div>
                         </div>
                     </div>
