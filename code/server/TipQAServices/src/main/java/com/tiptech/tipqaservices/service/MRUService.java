@@ -28,14 +28,16 @@ public class MRUService {
     @Autowired
     private GUserSettingsDAO gUserSettingDAO;
     
-    public MRUResponseDTO getMRUList(MRURequestDTO mruRequestDTO) throws Exception{
+    @Autowired
+    private UserInfo userInfo;
+    
+    public MRUResponseDTO getMRUList() throws Exception{
         final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "USER_PREFERENCES";
+        final String specificName = "MRU_ITEMS";
         
-        String loginId = mruRequestDTO.getLoginId();
         MRUResponseDTO response = new MRUResponseDTO();
-        GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(loginId, settingType, genericName, specificName);
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(userInfo.getLoginId(), settingType, genericName, specificName);
         Clob lData = gUserSettings.getLData();
         String s = lData.getSubString(1, (int) lData.length());
         response.setLData(s);
@@ -45,11 +47,10 @@ public class MRUService {
     public boolean setMRUList(SetMRURequestDTO req) {
         final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
-        final String specificName = "USER_PREFERENCES";
+        final String specificName = "MRU_ITEMS";
         String lData = req.getlData();
-        String loginId = req.getLoginId();
         boolean response;
-        response = gUserSettingDAO.updateGUserSettings(loginId, settingType, genericName, specificName, lData);
+        response = gUserSettingDAO.updateGUserSettings(userInfo.getLoginId(), settingType, genericName, specificName, lData);
             
         return response;
     }
