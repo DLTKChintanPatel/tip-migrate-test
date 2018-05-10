@@ -55,8 +55,7 @@ class OperationFindFormController extends ComponentController {
 
     findOperation() {
         $log.info("findOperation");
-
-        openTab(event, 'findOperationQueryResult');
+        angular.element('#ffoResultTab').trigger('click');
         this.operationListGridData = [];
 
         if (this.findForm.operationCode) {

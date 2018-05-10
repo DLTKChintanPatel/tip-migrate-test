@@ -32,7 +32,7 @@ class ProjectFindFormController{
     }
 
     findProjectCodes(){
-        openTab(event, 'findProjectQueryResult')
+        angular.element('#fprojResult').trigger('click');
         this.projectListGridData = [];
         let params ={
             project: this.findForm.project,
@@ -143,6 +143,7 @@ class ProjectFindFormController{
 }
 
 export function openProjectFindForm(pageScope, params){
+    angular.element('#fprojQuery').trigger('click');
     parentScope = pageScope;
     openTab(event, 'findProjectQuery');
     if (params) {

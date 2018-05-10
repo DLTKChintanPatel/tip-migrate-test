@@ -35,7 +35,7 @@ class LocationFindFormController{
     }
 
     findLocationCodes(){
-        openTab(event, 'findLocationQueryResult')
+        angular.element('#findlocResult').trigger('click');
         this.locationListGridData = [];
         let params ={
             locationCode: this.findForm.locationCode,
@@ -324,7 +324,7 @@ class LocationFindFormController{
 }
 
 export function openLocationFindForm(pageScope, params){
-    openTab(event, 'findLocationQuery')
+    angular.element('#findlocQuery').trigger('click');
     parentScope = pageScope;
     lookupParams = params;
 }

@@ -41,16 +41,19 @@ class AuditListService {
             {
                 alignment: 'center',
                 dataField: 'scheduledDate',
+                dataType: "date",
                 caption: lang.DATE_OF_NEXT_AUDIT // 'Date Audit Due'
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateStarted',
+                dataType: "date",
                 caption: lang.DATE_STARTED //'Date Started'
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
+                dataType: "date",
                 caption: lang.DATE_COMPLETED
             }, 
             {
@@ -259,6 +262,7 @@ class AuditListService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: "date",
                 caption: lang.DATE_REVISED,
 
             }

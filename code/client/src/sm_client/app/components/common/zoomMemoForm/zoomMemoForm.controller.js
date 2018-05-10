@@ -13,13 +13,13 @@ class ZoomMemoFormController extends ComponentController {
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        // this.lang = this.vari[0];
         let self = this;
         zmf = this;
     }
 
     setElement(element) {
         this.zoomElement = element;
+        $log.info(this.zoomElement.dataSource[this.zoomElement.bindValue]);
     }
 }
 
@@ -27,9 +27,6 @@ export function openZoomMemoForm(pageScope) {
     $log.info("openZoomMemoForm");
     parentScope = pageScope;
     zmf.setElement(pageScope.zoomElement);
-    // zmf.lang = parentScope.vari[0];
-    // woff.setup();
-    // angular.element('#fwoQueryTab').trigger('click');
 }
 
 export default ZoomMemoFormController;

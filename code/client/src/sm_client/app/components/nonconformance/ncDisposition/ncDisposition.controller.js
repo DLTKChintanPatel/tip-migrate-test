@@ -85,9 +85,6 @@ class ncDispositionController extends NonconformanceController {
 
         if ((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
             self.activate();
-        } else {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
-            angular.element('#warningMess').modal('show');
         }
 
         if(this.ncRecord && this.ncRecord.ncsn > 0){
@@ -109,6 +106,13 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             });
+        }
+
+        this.ncStdDisElement = {
+            "id": "tancstddis",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardDispoModalValue"
         }
     }
 
@@ -213,9 +217,9 @@ class ncDispositionController extends NonconformanceController {
     generateLetterList(){
         if(this.domain.getIsStateFromNcUIConfig() == false && this.ncRecord){
             this.letterList = [];
-            if (this.ncData.nclines.length > 0) {
-                let i=0;
-                let letter;
+            let i=0;
+            let letter;
+            if ( this.ncData && this.ncData.nclines && this.ncData.nclines.length > 0 ) {
                 let highestLetter = this.ncData.nclines[this.ncData.nclines.length -1].ncLetter
                 do{
                     letter = this.getLetterFromNumber(i);
@@ -249,8 +253,9 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton(){
         if( !super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T'){
              this.taskPlanEnable = true;
+        }else{
+            this.taskPlanEnable = false;
         }
-
     }
 
     defaultUiFields() {
@@ -504,13 +509,11 @@ class ncDispositionController extends NonconformanceController {
             }
         }
     }
-
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
         this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
-
     enableDisableFields(){
         this.setElementState("costOfQuality", "F", "O", this.ncType.forceCostOfQuality);
         this.setElementState("disposition", "F", "O", this.ncType.fillDisWd);
@@ -520,7 +523,18 @@ class ncDispositionController extends NonconformanceController {
         this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
         this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
         this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
-
+ 		if(this.ncType.activateDispositionManager == 'T'){
+            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+            this.taskPlanHide = true;
+        }
+            this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
+            if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
+                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+            }
+            else{
+                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
+            }    
+        
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
         this.setElementState("lineQty", !this.isNcNonTraceable, "O", "F");
 
@@ -677,7 +691,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
                 if(nclinesDQtyTotal != this.ncData.nclines[i].lineQty){
-                    this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + this.ncData.nclines[i].ncLetter + this.vari[0].DO_NOT_MACTH_CREATE_QTY
+                    this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + ' ' +this.ncData.nclines[i].ncLetter
                     angular.element('#warningMess').modal('show');
                     return false;
                 }
@@ -795,6 +809,7 @@ class ncDispositionController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.ncRecord.ncLocation,
             isCreateApprovalGroup: false,
             loginId: this.userData.loginId
         }
@@ -1120,7 +1135,7 @@ class ncDispositionController extends NonconformanceController {
                     "causeCode":causeCode,
                     "childDocNcsn":0,
                     "costOfQuality":0,
-                    "detailTaskPlanReq":this.ncType.activateTaskPlanningDis,
+                    "detailTaskPlanReq": this.ncType.activateDispositionManager == 'T'? "F" : this.ncType.activateTaskPlanningDis,
                     "disposition":this.getNcLineForInsertingLine(this.selectedLetter).disposition,
                     "dispMtsn":0,
                     "dispPn":this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
@@ -1426,20 +1441,21 @@ class ncDispositionController extends NonconformanceController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
                     }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
                     }
                     if(uiLayoutObj.NCDrawerView) {
-                        this.NCDrawerView = uiLayoutObj.NCDrawerView;
+                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{
@@ -1464,7 +1480,8 @@ class ncDispositionController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier ){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true ){
+
+                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncType.activateDispositionManager == 'T'){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1488,7 +1505,7 @@ class ncDispositionController extends NonconformanceController {
                     // }
 
 
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC) ) {
+                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC) || this.ncType.activateDispositionManager == 'T') {
                         this.setScreenViewOnly();
                     }
                 }

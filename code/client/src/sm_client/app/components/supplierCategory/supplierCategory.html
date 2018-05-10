@@ -3,68 +3,68 @@
         <span id="headerAuditType" class="blue-text">SR Category:{{vm.srCategory}}</span>
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
         <div class="header-menu detail-wrapper collapse">
-            <p>{{vm.vari[0].DESCRIPTION}}: <span id="headerStatus" class="blue-text">{{vm.srCategoryDescription}}</span></p>
+            <p>{{vm.vari[0].DESCRIPTION}}: <span id="headerStatus" class="blue-text">{{vm.ta.srCategoryDescription}}</span></p>
         </div>
     </h3>
     <div class="audit-process-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="generalTab" role="presentation" class="tablinks" onclick="openTab(event, 'general')">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="genTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].GENERAL}}
                     </a>
             </li>
             <li id="correctiveActionTab" role="presentation" class="tablinks" onclick="openTab(event, 'correctiveAction')">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="caTab" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].CORRECTIVE_ACTION}}
                     </a>
             </li>
             <li id="receivingTab" role="presentation" class="tablinks" onclick="openTab(event, 'receiving')">
-                <a id="tab_3" ng-attr-title="{{vm.vari[0].RECEIVING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="recTab" ng-attr-title="{{vm.vari[0].RECEIVING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].RECEIVING}} 
                     </a>
             </li>
             <li id="nonconformanceTab" role="presentation" class="tablinks" onclick="openTab(event, 'nonconformance')">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="ncTab" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].NONCONFORMANCE}} 
                     </a>
             </li>
             <li id="blendedRatingTab" role="presentation" class="tablinks" onclick="openTab(event, 'blendedRating')">
-                <a id="tab_5" ng-attr-title="{{vm.vari[0].BLENDED_RATING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="blendTab" ng-attr-title="{{vm.vari[0].BLENDED_RATING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].BLENDED_RATING}} 
                     </a>
             </li>
             <li id="validationTab" role="presentation" class="tablinks" onclick="openTab(event, 'validation')">
-                <a id="tab_6" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="valTab" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].VALIDATION}}
                     </a>
             </li>
             <li id="reportingTab" role="presentation" class="tablinks" onclick="openTab(event, 'reporting')">
-                <a id="tab_7" ng-attr-title="{{vm.vari[0].REPORTING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="rptTab" ng-attr-title="{{vm.vari[0].REPORTING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].REPORTING}} 
                     </a>
             </li>
             <li id="poTab" role="presentation" class="tablinks" onclick="openTab(event, 'po')">
-                <a id="tab_8" ng-attr-title="{{vm.vari[0].PO}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="pordTab" ng-attr-title="{{vm.vari[0].PO}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].PO}} 
                     </a>
             </li>
             <li id="qualitativeTab" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
-                <a id="tab_9" ng-attr-title="{{vm.vari[0].QUALITATIVE}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="qualTab" ng-attr-title="{{vm.vari[0].QUALITATIVE}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].QUALITATIVE}} 
                     </a>
             </li>
             <li id="commentsTab" role="presentation" class="tablinks" onclick="openTab(event, 'comments')">
-                <a id="tab_10" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                <a id="comTab" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].COMMENTS}}
                     </a>
             </li>
-            <li id="historyTab" role="presentation" class="tablinks" onclick="openTab(event, 'history')">
-                <a id="tab_11" ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+            <li id="historyTab" role="presentation" class="tablinks" ng-click="vm.openHistoryTab($event)">
+                <a id="histTab" ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].HISTORY}}
                     </a>
             </li>
-            <li id="listTab" role="presentation" class="tablinks" ng-click="vm.openListTab()">
-                <a id="tab_12" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+            <li id="listTab" role="presentation" class="tablinks" ng-click="vm.openListTab($event)">
+                <a id="lstTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].LIST}}
                     </a>
             </li>
@@ -776,7 +776,6 @@
         </div>
     </div>
     <div id="list" class="tabcontent white-bk" style="padding:20px">
-        <button class="btn btn-default btn-md" style="float:right;margin: 20px 0" ng-attr-title="{{ vm.vari[0].SAVE_CONFIGURATION}}">{{ vm.vari[0].SAVE_CONFIGURATION}}</button>
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
                 <tipgrid gridcontainer="vm.categoryListGridContainer" gridconfig="vm.categoryListGridConfig" results="vm.categoryListGridData" gridcanedit="vm.categoryListgridCanEdit"></tipgrid>
@@ -825,8 +824,8 @@
                 {{vm.UpdateWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.donotUpdateSrCat()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].YES }}" ng-click ='processError()'><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.donotUpdateSrCat(event)" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.validateAndSaveSrCategory(event)" ng-attr-title="{{vm.vari[0].YES }}" ng-click ='processError()'><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
             </div>
         </div>
     </div>

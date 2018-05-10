@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+import PivotGridController from '../pivotGrid/pivotGrid.controller';
 
 class GridController{
 	constructor($stateParams, $state, $q,$scope){
@@ -219,6 +220,38 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
 
     }
 }
+
+export function activatePivotGrid(thisGrid, lang) {
+    let pivotbutton = {
+        location: "after",
+        widget: "dxButton",
+        options: {
+            hint: lang.PIVOT_GRID,
+            icon: "toolbox",
+            onClick: function (e) {
+                angular.element('#pivotGrid').modal('show');
+                var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
+                let dataSource = pivotGridInstance.getDataSource();
+                //Hold execution until pivot grid popup open completely
+                setTimeout(function(){ 
+                    if(dataSource._data.rows.length == 0){
+                        pivotGridInstance.getFieldChooserPopup().show();
+                    } 
+                }, 250);
+            }
+        }
+    };
+    thisGrid.toolbarOptions.items.unshift(pivotbutton); 
+}
+
+export function updatePivotGridConfig(listGridData){
+    pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig();
+    pivotGridConfig.gridConfig['dataSource'] = {
+        store: listGridData
+    }
+    return pivotGridConfig;
+}
+
 
 export function getQueryConfig(thisGrid, pageScope, lang) {
     thisGrid.toolbarOptions.items.unshift(

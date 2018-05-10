@@ -6,18 +6,6 @@ class sourceListService {
         this.dataService = dataService;
     }
 
-    // TODO Remove
-    getSIListData() {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "suppliers": userData.suppliers,
-            "businessUnit": userData.businessUnit,
-            "securityGroups": userData.securityGroups
-        }
-        
-        return this.dataService.getSIList(request).then(result => result.data);
-    }
-
     getSiIdentificationData(params, lockRecord){
         let userData = this.dataService.getUser().getUserData();
         let request = {
@@ -65,13 +53,33 @@ class sourceListService {
             }, 
             {
                 alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.SOURCE_INSPECTION_NUMBER
-            }, 
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'supplierName',
+                caption: lang.SUPPLIER_NAME
+            },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partDescription',
+                caption: lang.PART_DESCRIPTION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'partOnHold',
+                caption: lang.PART_ON_HOLD
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierPartNumber',
+                caption: lang.SUPPLIER_PART_NUMBER
             },
             {            
                 alignment: 'center',
@@ -90,6 +98,11 @@ class sourceListService {
             },
             {            
                 alignment: 'center',
+                dataField: 'receiverNum',
+                caption: lang.RECEIVER_NUMBER
+            },
+            {            
+                alignment: 'center',
                 dataField: 'whoResp',
                 caption: lang.ASSIGNED_TO
             },
@@ -105,22 +118,31 @@ class sourceListService {
             },
             {            
                 alignment: 'center',
-                dataField: 'dateInsp',
+                dataField: 'inspByName',
+                caption: lang.INSPECTED_BY_NAME
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateCreated',
+                dataType: "date",
                 caption: lang.DATE_SOURCE_INSERTED
             },
             {            
                 alignment: 'center',
                 dataField: 'dateCompleted',
+                dataType: "date",
                 caption: lang.DATE_COMPLETED
             },
              {            
                 alignment: 'center',
-                dataField: 'dateCompleted',
+                dataField: 'dateInsp',
+                dataType: "date",
                 caption: lang.DATE_INSP_STARTED
             },
              {            
                 alignment: 'center',
-                dataField: 'dateCompleted',
+                dataField: 'dueDate',
+                dataType: "date",
                 caption: lang.DATE_MRP_NEEDED
             },
             {            
@@ -192,6 +214,41 @@ class sourceListService {
                 alignment: 'center',
                 dataField: 'reinspect',
                 caption: lang.REINSPECTION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'manufacturer',
+                caption: lang.MANUFACTURER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'mfgPartNumber',
+                caption: lang.MFG_PART_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'mfgCageCode',
+                caption: lang.MANUFACTURER_CAGE_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.FACTORY_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'wdsProject',
+                caption: lang.PROJECT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'contract',
+                caption: lang.CONTRACT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'country',
+                caption: lang.COUNTRY_OF_ORIGIN
             },
         ];
         return columns;

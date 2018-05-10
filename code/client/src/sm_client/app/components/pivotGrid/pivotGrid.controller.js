@@ -14,6 +14,11 @@ class PivotGridController{
         var self = this;
         this.pivotGridDefaultConfig = {
             gridConfig: {
+                onContentReady: function(e) {
+                    console.log('onContentReady');
+                    var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
+                    e.component.bindChart(chartInstance);
+                },
                 allowSortingBySummary: true,
                 allowFiltering: true,
                 showBorders: true,
@@ -24,7 +29,7 @@ class PivotGridController{
                 fieldChooser: {
                     enabled: true,
                     height: 400
-                }, 
+                },
             },
             chartConfig:{
                 commonSeriesSettings: {
@@ -49,11 +54,12 @@ class PivotGridController{
 
         }
 
-        var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
-        var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
-        pivotGridInstance.bindChart(chartInstance);
-
         return this.pivotGridDefaultConfig;
+    }
+
+    showFieldChooser() {
+        var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
+        pivotGridInstance.getFieldChooserPopup().show();
     }
 
 }

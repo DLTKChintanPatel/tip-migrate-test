@@ -34,6 +34,7 @@
             <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
             <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
@@ -140,4 +141,40 @@
 </div>
     </div>
 </div> 
+<!-- Audit trail grid model -->
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>   
+            </div>
+            <div class="modal-body">
+                {{vm.auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
+                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.auditTrailGridHeaders[$index]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tipgrid 
+                                        gridcontainer= "vm.auditTrailGridContainers[$index]" 
+                                        gridconfig= "vm.auditTrailGridConfigs[$index]" 
+                                        results= "vm.auditTrailGridData[$index]" 
+                                        gridcanedit= "false">
+                                    </tipgrid>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
