@@ -1168,22 +1168,22 @@ class caDiscrepancyController extends CorrectiveActionController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView];
-                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView]);
                     if(uiLayoutObj.generalView) {
-                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.responseActionView) {
-                        this.responseActionView = this.mergeUiLayout(uiLayoutObj.responseActionView, this.responseActionView, allElementsById);
+                        this.responseActionView = this.mergeUiLayout(uiLayoutObj.responseActionView, this.responseActionView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.containmentActionView) {
-                        this.containmentActionView = this.mergeUiLayout(uiLayoutObj.containmentActionView, this.containmentActionView, allElementsById);
+                        this.containmentActionView = this.mergeUiLayout(uiLayoutObj.containmentActionView, this.containmentActionView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.riskAssessmentView) {
-                        this.riskAssessmentView = this.mergeUiLayout(uiLayoutObj.riskAssessmentView, this.riskAssessmentView, allElementsById);
+                        this.riskAssessmentView = this.mergeUiLayout(uiLayoutObj.riskAssessmentView, this.riskAssessmentView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
                 }
             }
