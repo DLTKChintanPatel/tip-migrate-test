@@ -726,11 +726,10 @@ public class DashboardService {
         
         //Prepare data for getting rating data from db
         Calendar cal = Calendar.getInstance();
-        int startMonth = cal.get(Calendar.MONTH); // 1 less from current month
+        cal.add(Calendar.MONTH, -1);    //Set calender to one month back
+        int startMonth = cal.get(Calendar.MONTH);
         int startYear  = cal.get(Calendar.YEAR);
-        if(startMonth == (Calendar.DECEMBER - 1)){
-            startYear = startYear-1;
-        }
+        startMonth = startMonth + 2;  //Calendar.MONTH is 1 less from current so add 1. getSupplierRatesForBlendRating sql query doesn't return current result if startMonth = ratingMonth so add another 1. So add total 2.
         long targetMonths = 48;
         Date activityDateLimit = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
         //endYear and endMonth are in the past

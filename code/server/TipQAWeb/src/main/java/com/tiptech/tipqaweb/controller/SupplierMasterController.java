@@ -250,6 +250,21 @@ public class SupplierMasterController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/sm/reactivateSupplier", method = RequestMethod.PUT)
+    public @ResponseBody SmCreateOrUpdateResponseDTO reactivateSupplier(@RequestBody BaseSupplierRequestDTO req) {
+        SmCreateOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = supplierMasterService.reactivateSupplier(req);
+            }
+        } catch (Exception e) {
+            response = new SmCreateOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -318,12 +333,10 @@ public class SupplierMasterController {
 
     @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
     public @ResponseBody
-    ProcessCodeListDTO getProcessCodesForSr(@RequestBody BaseSupplierRequestDTO req) {
+    ProcessCodeListDTO getProcessCodesForSr() {
         ProcessCodeListDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getProcessCodes(req);
-            }
+            response = supplierMasterService.getProcessCodes();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ProcessCodeListDTO();

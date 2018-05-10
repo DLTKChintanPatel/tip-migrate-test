@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -202,7 +203,7 @@ public class NonconformanceListDAO extends BaseDAO {
         return response;
     }
 
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes, QueryOptionsDTO qOptions) {
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions) {
 
         List<NcSQMListDTO> response = new ArrayList<>();
         
@@ -213,6 +214,39 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
             sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
             sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER, \n");
+            sql.append("  NONCONFORM.NC_LOT_QTY, \n");
+            sql.append("  NONCONFORM.NC_QTY_NC, \n");
+            sql.append("  NONCONFORM.NC_INSPECTOR, \n");
+            sql.append("  NONCONFORM.NC_PN_REV, \n");
+            sql.append("  NONCONFORM.NC_BUYER, \n");
+            sql.append("  NONCONFORM.NC_REC_NUM, \n");
+            sql.append("  NONCONFORM.WORK_ORDER, \n");
+            sql.append("  NONCONFORM.NC_COMMODITY, \n");
+            sql.append("  NONCONFORM.NC_FACTORY_CODE, \n");
+            sql.append("  NONCONFORM.NC_LOCATION, \n");
+            sql.append("  NONCONFORM.NC_CONTRACT, \n");
+            sql.append("  NONCONFORM.NC_PROJECT, \n");
+            sql.append("  NONCONFORM.NC_PRIORITY, \n");
+            sql.append("  NONCONFORM.NC_PROGRAMCODE, \n");
+            sql.append("  NONCONFORM.NC_REV, \n");
+            sql.append("  NONCONFORM.PLANNER, \n");
+            sql.append("  NONCONFORM.MANUFACTURER, \n");
+            sql.append("  NONCONFORM.LAST_ESC_LOGINID, \n");
+            sql.append("  NONCONFORM.NEXT_ESC_DATE, \n");
+            sql.append("  NONCONFORM.CUSTOMER_NUMBER, \n");
+            sql.append("  NONCONFORM.NC_DATE_CCA, \n");
+            sql.append("  NONCONFORM.NC_DATE_PRE, \n");
+            sql.append("  NONCONFORM.NC_DATE_APPR, \n");
+            sql.append("  NONCONFORM.DATE_MODIFIED, \n");
+            sql.append("  NONCONFORM.DUE_DATE, \n");
+            sql.append("  NONCONFORM.NC_DOCUMENT_PRIORITY, \n");
+            sql.append("  NONCONFORM.CUSTOMER_NCNUMBER, \n");
+            sql.append("  AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+            sql.append("  AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
+            sql.append("  G_VENDOR.V_NAME, \n");
+            sql.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
+            sql.append("  G_ITEM_MASTER.PART_DESC, \n" );
+            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
             sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
             sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
             sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
@@ -226,6 +260,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
+            sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (NONCONFORM.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (NONCONFORM.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList) \n" );
+            
             sql.append("WHERE  (NONCONFORM.nc_status <> 'VD') AND (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
             if (suppliers != null && !suppliers.isEmpty()){
@@ -242,8 +284,12 @@ public class NonconformanceListDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty()) {
                 query.setParameterList("supplier", suppliers);
             }
+            if(ncTypes.isEmpty()) {
+                ncTypes.add("");
+            }
             query.setParameterList("ncTypes", ncTypes);
             query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("businessUnitList", businessUnitList);
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
                 query.setParameterList(key, vars.get(key));
@@ -276,14 +322,47 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcsn(ncsn);
                 ncRecord.setNcTypeRev(typeRev);
                 ncRecord.setNcSupplier((String) item[14]);
-                ncRecord.setCheckedInBy((String) item[15]);
-                ncRecord.setDateCheckedIn((Date) item[16]);
-                ncRecord.setCheckedOutBy((String) item[17]);
-                ncRecord.setDateCheckedOut((Date) item[18]);
-                ncRecord.setReleasedBy((String) item[19]);
-                ncRecord.setDateReleased((Date) item[20]);
-                ncRecord.setCheckedStatus((String) item[21]);
-                String physAcct = ((String) item[22]);
+                ncRecord.setNcLotQty((BigDecimal) item[15]);
+                ncRecord.setNcQtyNc((BigDecimal) item[16]);
+                ncRecord.setNcInspector((String) item[17]);
+                ncRecord.setNcPnRev((String) item[18]);
+                ncRecord.setNcBuyer((String) item[19]);
+                ncRecord.setNcRecNum((String) item[20]);
+                ncRecord.setWorkOrder((String) item[21]);
+                ncRecord.setNcCommodity((String) item[22]);
+                ncRecord.setNcFactoryCode((String) item[23]);
+                ncRecord.setNcLocation((String) item[24]);
+                ncRecord.setNcContract((String) item[25]);
+                ncRecord.setNcProject((String) item[26]);
+                ncRecord.setNcPriority((String) item[27]);
+                ncRecord.setNcProgramcode((String) item[28]);
+                ncRecord.setNcRev((String) item[29]);
+                ncRecord.setPlanner((String) item[30]);
+                ncRecord.setManufacturer((String) item[31]);
+                ncRecord.setLastEscLoginid((String) item[32]);
+                ncRecord.setNextEscDate((Date) item[33]);
+                ncRecord.setCustomerNumber((String) item[34]);
+                ncRecord.setNcDateCca((Date) item[35]);
+                ncRecord.setNcDatePre((Date) item[36]);
+                ncRecord.setNcDateAppr((Date) item[37]);
+                ncRecord.setDateModified((Date) item[38]);
+                ncRecord.setDueDate((Date) item[39]);
+                ncRecord.setNcDocumentPriority((String) item[40]);
+                ncRecord.setCustomerNcnumber((String) item[41]);
+                ncRecord.setAssignedToName(StringHelper.getConcatenatedString((String) item[42], (String) item[43]));
+                ncRecord.setAuthorName(StringHelper.getConcatenatedString((String) item[44], (String) item[45]));
+                ncRecord.setSupplierName((String) item[46]);
+                ncRecord.setCustomerName((String) item[47]);
+                ncRecord.setPartDescription((String) item[48]);
+                ncRecord.setPartOnHold((String) item[49]);
+                ncRecord.setCheckedInBy((String) item[50]);
+                ncRecord.setDateCheckedIn((Date) item[51]);
+                ncRecord.setCheckedOutBy((String) item[52]);
+                ncRecord.setDateCheckedOut((Date) item[53]);
+                ncRecord.setReleasedBy((String) item[54]);
+                ncRecord.setDateReleased((Date) item[55]);
+                ncRecord.setCheckedStatus((String) item[56]);
+                String physAcct = ((String) item[57]);
                 ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
                 response.add(ncRecord);
             }

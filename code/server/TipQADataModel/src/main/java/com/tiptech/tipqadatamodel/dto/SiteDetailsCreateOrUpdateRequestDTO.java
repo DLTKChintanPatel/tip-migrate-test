@@ -70,6 +70,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String isSmUpdating;
      private String isReportsUpdating;
      private String isOnlySite;
+     private String srCategory;
      
     public SiteDetailsCreateOrUpdateRequestDTO() {
     }
@@ -549,6 +550,14 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
     public void setIsOnlySite(String isOnlySite) {
         this.isOnlySite = isOnlySite;
     }
+
+    public String getSrCategory() {
+        return srCategory;
+    }
+
+    public void setSrCategory(String srCategory) {
+        this.srCategory = srCategory;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -562,9 +571,9 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
                     + ":\nVendor Number : " + getVNumber()
                     + ":\nSite Code : " + getSiteCode();
             throw new IllegalArgumentException(message);
-        } else if ("F".equalsIgnoreCase(this.getIsSmCreating()) && "F".equalsIgnoreCase(this.getIsSmCreating()) || this.getIsSmCreating() == null && this.getIsSmUpdating() == null) {
+        } else if ("F".equalsIgnoreCase(this.getIsSmCreating()) && "F".equalsIgnoreCase(this.getIsSmUpdating()) || this.getIsSmCreating() == null && this.getIsSmUpdating() == null) {
             String message = "Site Details Create or Update request expects a value for the following : \nReceived the values :\nIs Supplier Master Creating : " + getIsSmCreating()
-                    + ":\nIs Supplier Master Updating : " + getIsSmCreating();
+                    + ":\nIs Supplier Master Updating : " + getIsSmUpdating();
             throw new IllegalArgumentException(message);
         }
         

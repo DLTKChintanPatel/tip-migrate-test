@@ -455,7 +455,7 @@ public class ValidationService {
         return resultPair;
     }
 
-    public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit, String masterBusinessUnit) {
+    public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit) {
         PartNumberValidationResponseDTO partNumberValidationResponseDTO = new PartNumberValidationResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
 
@@ -469,6 +469,8 @@ public class ValidationService {
             partNumberValidationResponseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
             partNumberValidationResponseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
             partNumberValidationResponseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
+            partNumberValidationResponseDTO.setTraceByDateCode(gItemMaster.getTraceByDateCode());
+            partNumberValidationResponseDTO.setPartNumber(gItemMaster.getPartNumber());
             partNumberValidationResponseDTO.setPartDesc(gItemMaster.getPartDesc());
         }
         return partNumberValidationResponseDTO;

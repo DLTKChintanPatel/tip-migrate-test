@@ -32,6 +32,7 @@ public class GRepairOrdersDAO extends BaseDAO {
         List<GRepairOrders> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
+        
         sb.append( "SELECT G_REPAIR_ORDERS.REPAIR_NUMBER, \n" );
         sb.append( "G_REPAIR_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_REPAIR_ORDERS.PART_REVISION, \n" );

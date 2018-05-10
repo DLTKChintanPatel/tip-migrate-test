@@ -133,6 +133,9 @@
                             <ClientGitHash>${clientHash}</ClientGitHash> 
                         </manifestEntries>
                     </archive>
+                    <warSourceExcludes>
+                        ${excludedFolders}
+                    </warSourceExcludes>
                 </configuration>
             </plugin>
             <plugin>

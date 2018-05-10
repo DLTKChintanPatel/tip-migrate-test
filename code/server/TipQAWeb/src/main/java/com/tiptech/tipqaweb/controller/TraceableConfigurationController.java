@@ -360,7 +360,7 @@ public class TraceableConfigurationController {
         PartNumberValidationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = validationService.validatePartNumber(req.getPartNumber(),userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit());
+                response = validationService.validatePartNumber(req.getPartNumber(),userInfo.getBusinessUnit());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

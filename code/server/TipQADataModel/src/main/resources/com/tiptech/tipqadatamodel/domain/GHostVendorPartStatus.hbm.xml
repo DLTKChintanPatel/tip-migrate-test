@@ -2,74 +2,76 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus" optimistic-lock="version" table="G_HOST_VENDOR_PART_STATUS">
-    <id name="GHostVendorPartStatusPk" type="long">
-      <column name="G_HOST_VENDOR_PART_STATUS_PK" precision="10" scale="0"/>
-      <generator class="assigned"/>
-    </id>
-    <property name="transId" type="long">
-      <column name="TRANS_ID" not-null="true" precision="10" scale="0">
-        <comment>Unique internal tracking ID</comment>
-      </column>
-    </property>
-    <property name="supplierNumber" type="string">
-      <column length="30" name="SUPPLIER_NUMBER" not-null="true">
-        <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
-      </column>
-    </property>
-    <property name="siteCode" type="string">
-      <column length="15" name="SITE_CODE" not-null="true"/>
-    </property>
-    <property name="partNumber" type="string">
-      <column length="50" name="PART_NUMBER" not-null="true"/>
-    </property>
-    <property name="supplierStatus" type="string">
-      <column length="20" name="SUPPLIER_STATUS" not-null="true">
-        <comment>Supplier Status</comment>
-      </column>
-    </property>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </property>
-    <property name="hostMrpType" type="string">
-      <column length="12" name="HOST_MRP_TYPE">
-        <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
-      </column>
-    </property>
-    <property name="hostOrganizationAsl" type="string">
-      <column length="10" name="HOST_ORGANIZATION_ASL"/>
-    </property>
-    <property name="hostTransDate" type="timestamp">
-      <column length="7" name="HOST_TRANS_DATE"/>
-    </property>
-    <property name="transtat" type="string">
-      <column length="1" name="TRANSTAT" not-null="true">
-        <comment>Interface Transaction Status: R - Received (into interface table)P - Processing (via the TIPQA Interface Process)C - Completed (transaction by TIPQA
-                Interface Process)E - Error (process by TIPQA Interface Process)</comment>
-      </column>
-    </property>
-    <property name="transType" type="string">
-      <column length="1" name="TRANS_TYPE" not-null="true">
-        <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
-      </column>
-    </property>
-    <property name="hostOrganizationPart" type="string">
-      <column length="10" name="HOST_ORGANIZATION_PART"/>
-    </property>
-    <property name="hostOrganizationVendor" type="string">
-      <column length="10" name="HOST_ORGANIZATION_VENDOR"/>
-    </property>
-    <property name="errorMsg" type="string">
-      <column length="100" name="ERROR_MSG"/>
-    </property>
-    <property name="effectiveFrom" type="timestamp">
-      <column length="7" name="EFFECTIVE_FROM"/>
-    </property>
-    <property name="effectiveTo" type="timestamp">
-      <column length="7" name="EFFECTIVE_TO"/>
-    </property>
-  </class>
+    <class name="com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus" optimistic-lock="version" table="G_HOST_VENDOR_PART_STATUS">
+        <id name="GHostVendorPartStatusPk" type="long">
+            <column name="G_HOST_VENDOR_PART_STATUS_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_HOST_VENDOR_PART_STATUS_SEQ</param>
+            </generator>
+        </id>
+        <property name="transId" type="long">
+            <column name="TRANS_ID" not-null="true" precision="10" scale="0">
+                <comment>Unique internal tracking ID</comment>
+            </column>
+        </property>
+        <property name="supplierNumber" type="string">
+            <column length="30" name="SUPPLIER_NUMBER" not-null="true">
+                <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
+            </column>
+        </property>
+        <property name="siteCode" type="string">
+            <column length="15" name="SITE_CODE" not-null="true"/>
+        </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="supplierStatus" type="string">
+            <column length="20" name="SUPPLIER_STATUS" not-null="true">
+                <comment>Supplier Status</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column length="12" name="HOST_MRP_TYPE">
+                <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+            </column>
+        </property>
+        <property name="hostOrganizationAsl" type="string">
+            <column length="10" name="HOST_ORGANIZATION_ASL"/>
+        </property>
+        <property name="hostTransDate" type="timestamp">
+            <column length="7" name="HOST_TRANS_DATE"/>
+        </property>
+        <property name="transtat" type="string">
+            <column length="1" name="TRANSTAT" not-null="true">
+                <comment>Interface Transaction Status: R - Received (into interface table)P - Processing (via the TIPQA Interface Process)C - Completed (transaction by TIPQA
+                    Interface Process)E - Error (process by TIPQA Interface Process)</comment>
+            </column>
+        </property>
+        <property name="transType" type="string">
+            <column length="1" name="TRANS_TYPE" not-null="true">
+                <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
+            </column>
+        </property>
+        <property name="hostOrganizationPart" type="string">
+            <column length="10" name="HOST_ORGANIZATION_PART"/>
+        </property>
+        <property name="hostOrganizationVendor" type="string">
+            <column length="10" name="HOST_ORGANIZATION_VENDOR"/>
+        </property>
+        <property name="errorMsg" type="string">
+            <column length="100" name="ERROR_MSG"/>
+        </property>
+        <property name="effectiveFrom" type="timestamp">
+            <column length="7" name="EFFECTIVE_FROM"/>
+        </property>
+        <property name="effectiveTo" type="timestamp">
+            <column length="7" name="EFFECTIVE_TO"/>
+        </property>
+    </class>
 </hibernate-mapping>

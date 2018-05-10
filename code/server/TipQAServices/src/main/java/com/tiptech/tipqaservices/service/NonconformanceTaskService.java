@@ -220,7 +220,7 @@ public class NonconformanceTaskService {
     }
     
     private void setNextEscalationDate(NcTaskPlanDTO ncTaskPlan, NcTypeHist ncTypeHist, String businessUnit, String loginId, Nonconform ncRecord) throws SQLException{
-        if(ncTypeHist.getTaskEscNotify()!= null){
+        if(ncTypeHist.getTaskEscNotify()!= null && ncTypeHist.getTaskEscNotify() > 0){
             Date baseDate = null;
             if(!isNull(ncTaskPlan.getDateExtended())){
                 baseDate = ncTaskPlan.getDateExtended();
@@ -233,7 +233,7 @@ public class NonconformanceTaskService {
             }
             if(!isNull(baseDate)){
                 ncTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit));
-                ncTaskPlan.setLastEscLoginid(loginId);
+                ncTaskPlan.setLastEscLoginid("");
             }
         } else {
             ncTaskPlan.setNextEscDate(null);
@@ -252,10 +252,16 @@ public class NonconformanceTaskService {
                 }
                 if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T")){
                     if (nonconformanceService.isPventClsWOpenCaOk(ncResponse, ncTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncResponse, ncTypeHist)) {
-                        nonconformanceService.insertDataInIntermediateStatses(ncRecord);
+                            nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false);                        
+                    }
+                }else{
+                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
+                        ncRecord.setNcStatus("CLS");
+                        ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
                     }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
@@ -266,12 +272,11 @@ public class NonconformanceTaskService {
                 ncRecord.setNcWhoResp(whoResp);
                 ncResponse = nonconformanceService.updateNc(ncRecord, null, true);                
             }
-        }
         if(isNull(ncResponse)){
             return ncRecord;
         }else{
             return ncResponse;
-        }        
+        }
     }
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {

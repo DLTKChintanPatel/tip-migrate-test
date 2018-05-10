@@ -524,7 +524,7 @@ public class SupplierPerformanceBlendService {
         blendMonthMatrix.setRiQualityResult(blendRate.getRiQuality().getResult());
         blendMonthMatrix.setRiDeliveryResult(blendRate.getRiDelivery().getResult());
         blendMonthMatrix.setPoDeliveryResult(blendRate.getPoDelivery().getResult());
-        blendMonthMatrix.setDpmoResult(blendRate.getRiQuality().getDpmo());
+        blendMonthMatrix.setDpmoResult(blendRate.getRiQuality().getYieldPercent());
         blendMonthMatrix.setNcResult(blendRate.getNcRate().getFinalRating());
         blendMonthMatrix.setCaResult(blendRate.getCaRate().getResult());
         blendMonthMatrix.setQualitativeResult(blendRate.getQualitativeRate().getTotalScore());

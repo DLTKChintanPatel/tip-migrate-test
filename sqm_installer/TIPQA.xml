@@ -1,7 +1,7 @@
 <project>
     <shortName>TIPSQM</shortName>
     <fullName>TIP Supplier Quality Management</fullName>
-    <version>10.0.0-SQM.01</version>
+    <version>10.0.0-SQM.02</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
@@ -985,8 +985,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
                 <compareValues>
                     <logic>equals</logic>
-                    <negate>1</negate>
-                    <value1>tomcat</value1>
+                    <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <compareTextLength>
@@ -1267,6 +1266,38 @@ The installer found Java at = ${javaw_executable}</text>
                         <compareValues>
                             <logic>equals</logic>
                             <value1>wildfly</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+				<copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>wildfly</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>weblogic</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </copyFile>
+				<copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\TIPEncryptor.class</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
                             <value2>${autoInstall}</value2>
                         </compareValues>
                     </ruleList>

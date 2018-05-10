@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -168,10 +169,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
     }
 
-     public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> caTypes, QueryOptionsDTO qOptions) {
+     public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> businessUnitList, List<String> caTypes, QueryOptionsDTO qOptions) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
-        
+      
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
             sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
@@ -180,12 +181,54 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, \n");
             sql.append("CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, \n");
             sql.append("CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, \n");
-            sql.append("CORRECT.CA_SUPPLIER, CORRECT.PROCESS_DATE_CLS \n");
+            sql.append("CORRECT.CA_SUPPLIER, CORRECT.PROCESS_DATE_CLS, \n");
+            sql.append("CORRECT.CUSTOMER_NUMBER, \n");
+            sql.append("CORRECT.CA_QTY_NC, \n");
+            sql.append("CORRECT.CA_LOT_QTY, \n");
+            sql.append("CORRECT.CA_QTY_INSP, \n");
+            sql.append("CORRECT.DATE_IDENTIFIED, \n");
+            sql.append("CORRECT.WORK_ORDER, \n");
+            sql.append("CORRECT.CA_INSPECTOR, \n");
+            sql.append("CORRECT.CA_SUP_PN, \n");
+            sql.append("CORRECT.DATE_RESPONSE_RECEIVED, \n");
+            sql.append("CORRECT.CA_FLW_ACTION_DUE, \n");
+            sql.append("CORRECT.CA_COMMODITY, \n");
+            sql.append("CORRECT.CA_CONTRACT, \n");
+            sql.append("CORRECT.CA_PROJECT, \n");
+            sql.append("CORRECT.CA_PRIORITY, \n");
+            sql.append("CORRECT.CA_NCNUMBER, \n");
+            sql.append("CORRECT.CA_ACTION_BY, \n");
+            sql.append("CORRECT.CA_EFFECTIVITY, \n");
+            sql.append("CORRECT.CA_EFFECT_UNIT, \n");
+            sql.append("CORRECT.CA_FLW_OK, \n");
+            sql.append("CORRECT.CA_FLW_DATE, \n");
+            sql.append("CORRECT.CA_EXTENSION, \n");
+            sql.append("CORRECT.FACTORY_CODE, \n");
+            sql.append("CORRECT.CA_LOCATION, \n");
+            sql.append("CORRECT.CA_PN_REV, \n");
+            sql.append("CORRECT.CA_PROGRAMCODE, \n");
+            sql.append("CORRECT.REPEAT_DISCREPANCY, \n");
+            sql.append("CORRECT.PLANNER, \n");
+            sql.append("CORRECT.FLW_WHO_MODIFIED, \n");
+            sql.append("CORRECT.FLW_DATE_MODIFIED, \n");
+            sql.append("AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+            sql.append("AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
+            sql.append("G_VENDOR.V_NAME, \n");
+            sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
+            sql.append( "G_ITEM_MASTER.PART_DESC, \n" );
+            sql.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
             sql.append(" FROM CORRECT \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CORRECT.CA_WHO_RESP = AC_IDS1.LOGINID) \n");
+            sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CORRECT.CA_INSPECTOR = AC_IDS2.LOGINID) \n");
+            sql.append("LEFT JOIN G_VENDOR ON (CORRECT.CA_SUPPLIER = G_VENDOR.V_NUMBER) \n");
+            sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_CUSTOMER ON (CORRECT.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
+            sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (CORRECT.BUSINESS_UNIT, '')) \n");
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CORRECT.CA_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList) \n" );
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
@@ -205,8 +248,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
             }
+            if(caTypes.isEmpty()){
+                caTypes.add("");
+            }
             query.setParameterList("caTypes", caTypes);
             query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("businessUnitList", businessUnitList);
             Map<String, List> vars = qOptions.getLists();
             for ( String key : vars.keySet() ) {
                 query.setParameterList(key, vars.get(key));
@@ -242,7 +289,42 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setDateModified((Date) item[17]);
                 ca.setCaWhoResp((String) item[18]);
                 ca.setCaSupplier((String) item[19]);
-                ca.setDateClosed((Date) item[20]);
+                ca.setProcessDateCls((Date) item[20]);
+                ca.setCustomerNumber((String) item[21]);
+                ca.setCaQtyNc((BigDecimal) item[22]);
+                ca.setCaLotQty((BigDecimal) item[23]);
+                ca.setCaQtyInsp((BigDecimal) item[24]);
+                ca.setDateIdentified((Date) item[25]);
+                ca.setWorkOrder((String) item[26]);
+                ca.setCaInspector((String) item[27]);
+                ca.setCaSupPn((String) item[28]);
+                ca.setDateResponseReceived((Date) item[29]);
+                ca.setCaFlwActionDue((Date) item[30]);
+                ca.setCaCommodity((String) item[31]);
+                ca.setCaContract((String) item[32]);
+                ca.setCaProject((String) item[33]);
+                ca.setCaPriority((String) item[34]);
+                ca.setCaNcnumber((String) item[35]);
+                ca.setCaActionBy((Date) item[36]);
+                ca.setCaEffectivity((Date) item[37]);
+                ca.setCaEffectUnit((String) item[38]);
+                ca.setCaFlwOk((String) item[39]);
+                ca.setCaFlwDate((Date) item[40]);
+                ca.setCaExtension((Date) item[41]);
+                ca.setFactoryCode((String) item[42]);
+                ca.setCaLocation((String) item[43]);
+                ca.setCaPnRev((String) item[44]);
+                ca.setCaProgramcode((String) item[45]);
+                ca.setRepeatDiscrepancy((String) item[46]);
+                ca.setPlanner((String) item[47]);
+                ca.setFlwWhoModified((String) item[48]);
+                ca.setFlwDateModified((Date) item[49]);
+                ca.setAssignedToName(StringHelper.getConcatenatedString((String) item[50], (String) item[51]));
+                ca.setAuthorName(StringHelper.getConcatenatedString((String) item[52], (String) item[53]));
+                ca.setSupplierName((String) item[54]);
+                ca.setCustomerName((String) item[55]);
+                ca.setPartDescription((String) item[56]);
+                ca.setPartOnHold((String) item[57]);
                 response.add(ca);
             }
         }

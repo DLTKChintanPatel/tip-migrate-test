@@ -25,6 +25,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -109,24 +111,57 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append("and RI.SUPPLIER_PART_NUMBER = :supplierPartNumber ");
             }
         }
-        
+        Map<String, Set<String>> supplierSiteCodeMap = request.getSupplierSiteCodeMap();
         List<String> supList = request.getSupplier();
-        if ( supList != null && supList.size() > 0 ) {
-            if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
-                sql.append("and RI.SUPPLIER like :supplier ");
-            } else {
-                sql.append("and RI.SUPPLIER IN (:supplier) ");
+        if(!supplierSiteCodeMap.isEmpty()){
+            Set<String> suppliers = supplierSiteCodeMap.keySet();
+            
+            if(suppliers.size() > 0){
+                sql.append("and(");
             }
-        } 
-
-        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-            if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
-                sql.append("and RI.SITE_CODE like :siteCode ");
-            } else {
-                sql.append("and RI.SITE_CODE = :siteCode ");
+            int count = 0;
+            for(String supplier : supplierSiteCodeMap.keySet()){
+                StringBuilder siteCodes = new StringBuilder(2048);   
+                List<String> siteCodesList = new ArrayList<>();
+                siteCodesList.addAll(supplierSiteCodeMap.get(supplier));
+                for (int i=0; i<siteCodesList.size(); i++){
+                    if (i<siteCodesList.size()-1){
+                        siteCodes.append("'").append(siteCodesList.get(i)).append("', ");
+                    } else {
+                        siteCodes.append("'").append(siteCodesList.get(i)).append("'");
+                    }
+                }
+            
+                if(count > 0){
+                    sql.append(" OR ");
+                }
+                if(request.isManageSupplierBySiteCode()){
+                    sql.append("(RI.SUPPLIER = '").append(supplier).append("' and RI.SITE_CODE IN (").append(siteCodes).append("))");
+                }else{
+                    sql.append("(RI.SUPPLIER = '").append(supplier).append("')");
+                }
+                count++;
+            }
+            if(suppliers.size() > 0){
+                sql.append(") ");
+            }
+        }else{
+            if ( supList != null && supList.size() > 0 ) {
+                if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
+                    sql.append("and RI.SUPPLIER like :supplier ");
+                } else {
+                    sql.append("and RI.SUPPLIER IN (:supplier) ");
+                }
+            } 
+            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+                if (request.getSiteCode().contains("%") || request.getSiteCode().contains("_")) {
+                    sql.append("and RI.SITE_CODE like :siteCode ");
+                } else {
+                    sql.append("and RI.SITE_CODE = :siteCode ");
+                }
             }
         }
-
+  
         if (!StringHelper.isNullorEmpty(request.getRouteCode())) {
             if (request.getRouteCode().contains("%") || request.getRouteCode().contains("_")) {
                 sql.append("and RI.ROUTE_CODE_SN like :routeCode ");
@@ -265,19 +300,21 @@ public class PurchasingDetailDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getSupplierPartNumber())) {
             query.setParameter("supplierPartNumber", request.getSupplierPartNumber());
         }
-
-        if ( supList != null && supList.size() > 0 ) {
-            if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
-                query.setParameter("supplier", supList.get(0)); 
-            } else {
-                query.setParameterList("supplier", supList);
+        
+        if(!supplierSiteCodeMap.isEmpty()){
+            if ( supList != null && supList.size() > 0 ) {
+                if ( supList.size() == 1 && (supList.get(0).contains("%") || supList.get(0).contains("_")) ) {
+                    query.setParameter("supplier", supList.get(0)); 
+                } else {
+                    query.setParameterList("supplier", supList);
+                }
             }
-        }
 
-        if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
-            query.setParameter("siteCode", request.getSiteCode());
+            if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
+                query.setParameter("siteCode", request.getSiteCode());
+            } 
         }
-
+        
         if (!StringHelper.isNullorEmpty(request.getRouteCode())) {
             query.setParameter("routeCode", request.getRouteCode());
         }

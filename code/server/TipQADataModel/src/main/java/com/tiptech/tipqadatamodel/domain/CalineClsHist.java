@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ public class CalineClsHist  implements java.io.Serializable {
      private String caLetter;
      private Long closureMtsn;
      private String revisedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisedDate;
      private Long attachmentGrp;
      private String businessUnit;
@@ -24,6 +30,8 @@ public class CalineClsHist  implements java.io.Serializable {
      private String isAttachmentRevised;
      private String teamRecognized;
      private String teamRecognizedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateTeamRecognized;
      private String isLetterDeleted;
 

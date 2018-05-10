@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,12 +25,16 @@ public class RiTransactHist  implements java.io.Serializable {
      private String whoResp;
      private BigDecimal qtySn;
      private Long riNcsn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateTransact;
      private long riTransactSn;
      private String businessUnit;
      private String supplierSn;
      private String usedInReceipt;
      private String uidConfirmed;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String storedUid;
@@ -46,6 +54,8 @@ public class RiTransactHist  implements java.io.Serializable {
      private String systemLot;
      private String hostOrderNumber;
      private Long riTransactPk;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date shelfLifeExpire;
 
     public RiTransactHist() {

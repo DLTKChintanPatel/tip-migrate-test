@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -30,9 +34,17 @@ public class RiRecordAudit  implements java.io.Serializable {
      private BigDecimal qtyScrap;
      private BigDecimal qtyMrb;
      private String inspBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRec;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateInsp;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
      private String drawingRev;
      private String lotNumber;
@@ -45,6 +57,8 @@ public class RiRecordAudit  implements java.io.Serializable {
      private String wdsProject;
      private BigDecimal purchPrice;
      private String inspPriority;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date shelfLifeExpire;
      private Long timeSpent;
      private String partGroup;
@@ -58,6 +72,8 @@ public class RiRecordAudit  implements java.io.Serializable {
      private String fromHost;
      private BigDecimal origLotQty;
      private Long srcsn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date srcDateInserted;
      private String inspStatus;
      private String inspOrigin;
@@ -70,6 +86,8 @@ public class RiRecordAudit  implements java.io.Serializable {
      private String serializedDateCd;
      private String startedBy;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String reinspect;
      private String usedInZ14Samp;
@@ -106,6 +124,8 @@ public class RiRecordAudit  implements java.io.Serializable {
      private Long hostInspId;
      private String whoResp;
      private String countryOfMelt;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCreated;
      private String supplierPartNumber;
      private String partFamily;
@@ -117,6 +137,8 @@ public class RiRecordAudit  implements java.io.Serializable {
      private String salesOrderNumber;
      private String salesOrderLineNumber;
      private String hostMrpType;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String customerNumber;
      private String purchasingUom;
