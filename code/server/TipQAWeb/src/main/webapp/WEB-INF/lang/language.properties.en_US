@@ -2084,3 +2084,4 @@ ZIP = Postal Code
 
 #Merged master into tipweb - 5/10/18
 #All new laguage property goes below this line. If you change the value in any of the above line then move that line below this
+ASSOCIATE_RECEIVERS = Associate Receivers
