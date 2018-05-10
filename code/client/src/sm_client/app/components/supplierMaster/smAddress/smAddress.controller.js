@@ -630,7 +630,7 @@ class SmAddressController extends SupplierMasterController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
+                    let combinedArrayOfAllSection = [uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView];
                     let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.criticalView) {
                         this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allElementsById);

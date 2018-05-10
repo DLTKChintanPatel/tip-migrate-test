@@ -521,7 +521,7 @@ class AuditResultController extends AuditProcessController {
             if (result && angular.isString(result.layoutObject)) {
                 this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
-                let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements];
+                let combinedArrayOfAllSection = [uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView];
                 let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");

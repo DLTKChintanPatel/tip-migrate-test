@@ -382,8 +382,10 @@ class ComponentController {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
         for (let j = 0; j < this.tempLayoutArray.length; j++) {
-            for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
-                this.lookUpMap[ temp[i].id] = temp[i];
+            if(this.tempLayoutArray[j]){
+                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    this.lookUpMap[ temp[i].id] = temp[i];
+                }
             }
         }
         return this.lookUpMap;

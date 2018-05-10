@@ -908,7 +908,7 @@ class NcIdentificationController extends NonconformanceController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+                    let combinedArrayOfAllSection = [uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView];
                     let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.criticalView) {
                         this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allElementsById);
@@ -920,7 +920,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
                     }
                     if(uiLayoutObj.partView) {
-                        this.partView = uiLayoutObj.partView;
+                        this.partView = this.mergeUiLayout(uiLayoutObj.partView, this.partView, allElementsById);
                     }
                     if(uiLayoutObj.adminDrawerView) {
                         this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);

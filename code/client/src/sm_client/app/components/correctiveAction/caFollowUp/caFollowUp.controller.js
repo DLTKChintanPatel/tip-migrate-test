@@ -597,7 +597,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
+                    let combinedArrayOfAllSection = [uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.d7EffectivenessView, uiLayoutObj.adminDrawerView];
                     let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if (uiLayoutObj.followUpView) {
                         this.followUpView = this.mergeUiLayout(uiLayoutObj.followUpView, this.followUpView, allElementsById);

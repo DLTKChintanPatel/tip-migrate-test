@@ -509,7 +509,7 @@ class CaClosureController extends CorrectiveActionController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
+                    let combinedArrayOfAllSection = [uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView];
                     let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.generalView) {
                         this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);

@@ -1572,7 +1572,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
+                    let combinedArrayOfAllSection = [uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView];
                     let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                     if(uiLayoutObj.generalView) {
                         this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
