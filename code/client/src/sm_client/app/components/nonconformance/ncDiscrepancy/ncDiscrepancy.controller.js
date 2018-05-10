@@ -865,6 +865,20 @@ class ncDiscrepancyController extends NonconformanceController {
                 if (this.isRequiredQty("defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED)) {
                     return false; }
 
+                // rjw: duplicate, validation rules already implemented
+                // if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].lineQty) || this.ncDiscrepancyData.nclines[i].lineQty > this.ncRecord.ncQtyNc){
+                //     this.lookUpUIElementById["lineQty"].drawRedBorder = true;
+                //     this.warningMessage = this.vari[0].LETTER_QTY_MORE_THAN_NC_QTY + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                //     angular.element('#warningMess').modal('show');
+                //     return false;
+                // }
+                // if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty) || this.ncDiscrepancyData.nclines[i].defectQty < this.ncDiscrepancyData.nclines[i].lineQty){
+                //     this.lookUpUIElementById["defectQty"].drawRedBorder = true;
+                //     this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                //     angular.element('#warningMess').modal('show');
+                //     return false;
+                // }
+
                 if(this.lookUpUIElementById["defectQty"].isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty){
                     this.lookUpUIElementById["defectQty"].drawRedBorder = true;
                     this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncLineItem.ncLetter;
@@ -902,18 +916,6 @@ class ncDiscrepancyController extends NonconformanceController {
                             return false;
                         }
                     }
-                }
-            if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].lineQty) || this.ncDiscrepancyData.nclines[i].lineQty > this.ncRecord.ncQtyNc){
-                this.lookUpUIElementById["lineQty"].drawRedBorder = true;
-                this.warningMessage = this.vari[0].LETTER_QTY_MORE_THAN_NC_QTY + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
-                angular.element('#warningMess').modal('show');
-                return false;
-            }
-            if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty) || this.ncDiscrepancyData.nclines[i].defectQty < this.ncDiscrepancyData.nclines[i].lineQty){
-                this.lookUpUIElementById["defectQty"].drawRedBorder = true;
-                this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
-                angular.element('#warningMess').modal('show');
-                return false;
                 }
             }
 
@@ -1468,11 +1470,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncData.nclines[lineIndex].isTextRevised = 'T'
                 }else{
                     this.ncData.nclines[lineIndex].ncDesc = '';
+                }
+                deferred.resolve([]);
             }
-            deferred.resolve([]);
+            return deferred.promise;
         }
-        return deferred.promise;
-    }
     }
 
     loadInvestMemoTextForLetter(lineIndex){
