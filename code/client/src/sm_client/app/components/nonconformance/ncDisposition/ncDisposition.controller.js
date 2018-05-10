@@ -93,9 +93,9 @@ class ncDispositionController extends NonconformanceController {
                 businessUnit: this.ncRecord.businessUnit
             }
             this.ncDispositionService.getNcMutipleReceivers(params).then(data =>{
-                if(data.message){ 
-                    //Show Error or No? 
-                
+                if(data.message){
+                    //Show Error or No?
+
                 }
                 else{
                     if(data.ncMutipleReceiversList && data.ncMutipleReceiversList > 0){
@@ -523,18 +523,7 @@ class ncDispositionController extends NonconformanceController {
         this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
         this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
         this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
- 		if(this.ncType.activateDispositionManager == 'T'){
-            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
-            this.taskPlanHide = true;
-        }
-            this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
-            if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
-                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
-            }
-            else{
-                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
-            }    
-        
+
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
         this.setElementState("lineQty", !this.isNcNonTraceable, "O", "F");
 
@@ -544,6 +533,20 @@ class ncDispositionController extends NonconformanceController {
         if (validate == "O") {
             this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
         }
+
+        // rjw: duplicate, validation rules already implemented
+        // if(this.ncType.activateDispositionManager == 'T'){
+        //     this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+        //     this.taskPlanHide = true;
+        // }
+
+        // this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
+        // if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
+        //     this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+        // }
+        // else{
+        //     this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
+        // }
 
         let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1")? "T": "F";
         validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2")? "O": "D";

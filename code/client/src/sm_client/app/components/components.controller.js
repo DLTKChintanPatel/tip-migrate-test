@@ -423,7 +423,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, popupClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -467,9 +467,6 @@ class ComponentController {
                 }
                 if (element.drilldownClickEventName) {
                     element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id) };
-                }
-                if (element.popupClickEventName) {
-                    element.popupClickEvent = (id) => { this[element.popupClickEventName](id) };
                 }
             });
         }
@@ -900,6 +897,7 @@ class ComponentController {
              moduleSn: moduleSn
          }
         return this.dataService.getAuditTrail(params).then(data => {
+            $log.info("showAllAuditTrails data: ", data);
             let response = data.data;
             let message = response.message;
             if (message) {
