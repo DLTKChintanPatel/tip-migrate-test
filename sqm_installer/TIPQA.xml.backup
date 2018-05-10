@@ -160,6 +160,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/oracle_database_users_READ_ME.rtf</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/TIPEncryptor.class</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -196,8 +199,8 @@
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPSQM.  An existing installation of Java cannot be found on this system. 
-Please install Java Runtime Environment (JRE) Version - 1.8 update 60 or higher. 
+                    <text>Java is required to run TIPSQM.  An existing installation of Java cannot be found on this system.
+The application supports Java Runtime Environment (JRE) Version 1.8 [Update 60 or higher] only. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -372,12 +375,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </compareText>
             </ruleList>
         </setInstallerVariable>
-        <setInstallerVariableFromRegEx>
-            <name>escaped_password</name>
-            <pattern>&amp;</pattern>
-            <substitution>niraj</substitution>
-            <text>${dbPassword}</text>
-        </setInstallerVariableFromRegEx>
     </readyToInstallActionList>
     <postInstallationActionList>
         <addEnvironmentVariable>
@@ -784,6 +781,41 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
                 </ruleGroup>
             </ruleList>
         </deleteFile>
+        <setInstallerVariableFromScriptOutput>
+            <exec>${java_executable}</exec>
+            <execArgs>-cp "${installdir}" TIPEncryptor ${dbPassword}</execArgs>
+            <name>dbPassword</name>
+        </setInstallerVariableFromScriptOutput>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>&amp;</pattern>
+            <substitution>\&amp;amp;</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>&gt;</pattern>
+            <substitution>\&amp;gt;</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>&lt;</pattern>
+            <substitution>\&amp;lt;</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>'</pattern>
+            <substitution>\&amp;apos;</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>"</pattern>
+            <substitution>\&amp;quot;</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
         <addTextToFile>
             <file>${catalinaDir}\TipQAWebSQM.xml</file>
             <insertAt>beginning</insertAt>
@@ -791,11 +823,12 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 &lt;Context docBase="${installdir}\TipQAWebSQM" path="/TipQAWebSQM"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
+		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
 		type="javax.sql.DataSource"
 		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
 		url="jdbc:${dbType}://${dbServer}:1433;databaseName=${dbName}"
 		username="${dbUsername}"
-		password="${escaped_password}"
+		password="${dbPassword}"
 		maxTotal="50"
 		maxIdle="10"
 		maxWaitMillis="10000"
@@ -834,11 +867,12 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 &lt;Context docBase="${installdir}\TipQAWebSQM" reloadable="true" path="/TipQAWebSQM"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
+		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
 		type="javax.sql.DataSource"
 		driverClassName="oracle.jdbc.driver.OracleDriver"
 		url="jdbc:${dbType}:thin:@${dbServer}:1521:${dbName}"
 		username="${dbUsername}"
-		password="${escaped_password}"
+		password="${dbPassword}"
 		maxTotal="50"
 		maxIdle="10"
 		maxWaitMillis="10000"
@@ -951,8 +985,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
                 </isFalse>
                 <compareValues>
                     <logic>equals</logic>
-                    <negate>1</negate>
-                    <value1>tomcat</value1>
+                    <value1>complete</value1>
                     <value2>${autoInstall}</value2>
                 </compareValues>
                 <compareTextLength>
@@ -1312,6 +1345,9 @@ The installer found Java at = ${javaw_executable}</text>
         </deleteWindowsService>
     </preUninstallationActionList>
     <postUninstallationActionList>
+        <deleteFile>
+            <path>${catalinaDir}\TIPEncryptor.class</path>
+        </deleteFile>
         <deleteFile>
             <path>${catalinaDir}\TipQAWebSQM.xml</path>
         </deleteFile>

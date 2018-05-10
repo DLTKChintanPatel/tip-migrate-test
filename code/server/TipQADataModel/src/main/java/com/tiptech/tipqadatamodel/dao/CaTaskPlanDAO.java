@@ -134,19 +134,19 @@ public class CaTaskPlanDAO extends BaseDAO{
         return response;
     }
     
-    public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, String businessUnit){
+    public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, List<String> businessUnits){
         List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>(); 
         String sql = 
                 " SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
                 " FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
                 " Where \n" +
                 "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType) AND \n" +
-                "   (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = :businessUnit) ";
+                "   (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT IN (:businessUnits)) ";
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("caType", caType);
-        query.setParameter("businessUnit", businessUnit); 
+        query.setParameter("businessUnits", businessUnits); 
         List<Object[]> queryResponse1 = query.list();
         
         if(!isNull(queryResponse1) && !queryResponse1.isEmpty()){
@@ -163,10 +163,10 @@ public class CaTaskPlanDAO extends BaseDAO{
                     " SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
                     " FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
                     " Where \n" +
-                    "   (CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT = :businessUnit) ";
+                    "   (CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT IN (:businessUnits)) ";
 
             NativeQuery query2 = session.createNativeQuery(sql2);
-            query2.setParameter("businessUnit", businessUnit); 
+            query2.setParameter("businessUnits", businessUnits); 
             List<Object[]> queryResponse2 = query2.list();
             for(Object item[] : queryResponse2){
                 CaTypeTaskPlanTemplateDTO task = new CaTypeTaskPlanTemplateDTO();

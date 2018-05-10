@@ -43,6 +43,7 @@ public class FactoryService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesBasedOnModule(businessUnits, module);
         List<String> factoryCodeListOfStrings = getListOfFactoryCodesInString(factoryCodes);
+        factoryCodeListOfStrings.add("");
         response.setFactoryCodesStringList(factoryCodeListOfStrings);
         return response;
     }

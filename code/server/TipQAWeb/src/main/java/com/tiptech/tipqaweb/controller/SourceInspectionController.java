@@ -91,23 +91,6 @@ public class SourceInspectionController {
         return response;
     }
 
-    // TODO Remove
-    @RequestMapping(value = "/Si/list", method = RequestMethod.PUT)
-    public @ResponseBody
-    SiListResponseDTO getSiList(@RequestBody SiListRequestDTO req) {
-        SiListResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.getSiList(req);
-            }
-        } catch (Exception e) {
-            response = new SiListResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-
     @RequestMapping(value = "/Si/createBegin", method = RequestMethod.PUT)
     public @ResponseBody
     SiCreateBeginResponseDTO getSiconfig(@RequestBody SiCreateBeginRequestDTO req) {

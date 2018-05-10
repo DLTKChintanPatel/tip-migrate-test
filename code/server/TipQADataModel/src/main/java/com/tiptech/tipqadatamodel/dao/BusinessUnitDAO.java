@@ -95,6 +95,9 @@ public class BusinessUnitDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", parentBU);
         query.setParameter("login", loginId);
+        if(groupList.isEmpty()){
+            groupList.add("");
+        }
         query.setParameterList("secGroup", groupList);
         List<String> response = query.list();
         response.add(parentBU);

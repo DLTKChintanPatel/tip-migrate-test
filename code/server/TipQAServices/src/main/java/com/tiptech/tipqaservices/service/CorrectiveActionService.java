@@ -257,10 +257,11 @@ public class CorrectiveActionService {
     public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception{
         CaListResponseDTO response = new CaListResponseDTO();
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
@@ -270,7 +271,6 @@ public class CorrectiveActionService {
                 caRecordsWithCauseCode.add(caRecord);
             }
         }
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(CAListResultDTO caRecord : caRecordsWithCauseCode){
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
@@ -321,14 +321,14 @@ public class CorrectiveActionService {
 
     public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Exception {
         CaListResponseDTO response = new CaListResponseDTO();
-        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
@@ -338,7 +338,6 @@ public class CorrectiveActionService {
                 caRecordsWithCauseCode.add(caRecord);
             }
         }
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(CAListResultDTO caRecord : caRecordsWithCauseCode){
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
@@ -530,7 +529,7 @@ public class CorrectiveActionService {
             }else{
                 CaTaskPlan caTaskPlanOrig = caTaskPlansFromDb.get(caTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(caTaskPlanOrig, caTaskPlan);
-                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
+                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "dateVerified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
                 updateTaskPlan(caTaskPlanDTO, caTaskPlanOrig, request, response);
                 this.updateTaskPlanMemoText(caTaskPlanDTO);
                 BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);
@@ -600,18 +599,17 @@ public class CorrectiveActionService {
         CaTaskPlanTemplateResponseDTO temp;
         List<CaTaskPlanTemplateLowerDTO> TaskPlanLower;
         List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO;
-        
-        List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), request.getBusinessUnit());
+        //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), businessUnitList);
         
         List<CaTaskPlanTemplateResponseDTO> response = new ArrayList();
-        List<String> businessUnits;
          
         if (CaTypeTaskPlanTemplateDTO.size() > 0) {    
-            businessUnits = new ArrayList<>();
             
             for(CaTypeTaskPlanTemplateDTO CaTypeTaskPlanTemplateDTO1 : CaTypeTaskPlanTemplateDTO){
                 //lgh - 1/29/2018: We only need the specific business unit from the CA Type associated template we are currently working with.
-                businessUnits.clear();
+                List<String> businessUnits = new ArrayList<>();
                 businessUnits.add(CaTypeTaskPlanTemplateDTO1.getBusinessUnit()); 
                 
                 CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(CaTypeTaskPlanTemplateDTO1.getTemplateName(), businessUnits);
@@ -628,10 +626,7 @@ public class CorrectiveActionService {
                 }               
             }
         } else {
-            //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            
-            CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null, businessUnits);
+            CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null, businessUnitList);
             
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
                 temp = new CaTaskPlanTemplateResponseDTO();
@@ -652,7 +647,7 @@ public class CorrectiveActionService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
         boolean hasAccessToPo = false;
-        if(userInfo.isSupplierLogin()){
+        if(userInfo.isSupplierLogin() && response != null){
             Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
             Set<String> supplierList = siteCodesBySupplierNum.keySet();
             if(!StringHelper.isNullorEmpty(response.getSupplier()) && supplierList.contains(response.getSupplier())){
@@ -665,7 +660,7 @@ public class CorrectiveActionService {
                     }
                 }
             }
-        }else{
+        }else if(response != null){
             hasAccessToPo = true;
         }
         if (response == null || !hasAccessToPo) {

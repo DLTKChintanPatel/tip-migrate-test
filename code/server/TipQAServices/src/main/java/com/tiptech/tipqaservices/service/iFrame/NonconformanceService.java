@@ -1926,58 +1926,44 @@ public class NonconformanceService {
         nonconform.setLastEscLoginid("");
         nonconform.setEscsn(null);
 
-        Integer escDelay;
+        Integer escDelay = null;
 
         NonconformanceStatus currStatus = NonconformanceStatus.valueOf(nonconform.getNcStatus().toUpperCase(Locale.US));
 
         switch (currStatus) {
             case NEW:
-                if (ncType.getEscNotifyNew() > 0) {
+                if (ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0) {
                     escDelay = ncType.getEscNotifyNew();
-                } else {
-                    escDelay = ncType.getEscOverdueNew();
                 }
                 break;
             case SPR:
-                if (ncType.getEscNotifySpr()> 0) {
+                if (ncType.getEscNotifySpr() != null && ncType.getEscNotifySpr()> 0) {
                     escDelay = ncType.getEscNotifySpr();
-                } else {
-                    escDelay = ncType.getEscOverdueSpr();
                 }
                 break;
-            case WCA: //WCA1
-                if (ncType.getEscNotifyWca()> 0) {
+            case WCA:
+                if (ncType.getEscNotifyWca() != null && ncType.getEscNotifyWca()> 0) {
                     escDelay = ncType.getEscNotifyWca();
-                } else {
-                    escDelay = ncType.getEscOverdueWca();
                 }
                 break;
             case WPD:
-                if (ncType.getEscNotifyWpd()> 0) {
+                if (ncType.getEscNotifyWpd() != null && ncType.getEscNotifyWpd()> 0) {
                     escDelay = ncType.getEscNotifyWpd();
-                } else {
-                    escDelay = ncType.getEscOverdueWpd();
                 }
                 break;
             case WD:
-                if (ncType.getEscNotifyWd()> 0) {
+                if (ncType.getEscNotifyWd() != null && ncType.getEscNotifyWd()> 0) {
                     escDelay = ncType.getEscNotifyWd();
-                } else {
-                    escDelay = ncType.getEscOverdueWd();
                 }
                 break;
             case WA:
-                if (ncType.getEscNotifyWa()> 0) {
+                if (ncType.getEscNotifyWa() != null && ncType.getEscNotifyWa()> 0) {
                     escDelay = ncType.getEscNotifyWa();
-                } else {
-                    escDelay = ncType.getEscOverdueWa();
                 }
                 break;
             case WCL:
-                if (ncType.getEscNotifyWcl()> 0) {
+                if (ncType.getEscNotifyWcl() != null && ncType.getEscNotifyWcl()> 0) {
                     escDelay = ncType.getEscNotifyWcl();
-                } else {
-                    escDelay = ncType.getEscOverdueWcl();
                 }
                 break;
             default:

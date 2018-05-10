@@ -476,7 +476,6 @@ public class LookupService {
 
         String bu = userInfo.getBusinessUnit();
         List<String> criteria = new ArrayList<>();
-        List<String> joins = new ArrayList<>();
 
         if ( req.getRepairNumber() != null ) {
             String str = "G_REPAIR_ORDERS.REPAIR_NUMBER LIKE '" + req.getRepairNumber() + "'";
@@ -493,7 +492,6 @@ public class LookupService {
         if ( req.getSerialNumber() != null ) {
             String str = "G_REPAIR_ORDERS.SERIAL_NUMBER LIKE '" + req.getSerialNumber() + "'";
             criteria.add( str );
-            //joins.add( "INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
         }
 
         if ( req.getProblemDescription() != null ) {

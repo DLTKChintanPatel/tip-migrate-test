@@ -226,7 +226,7 @@ public class SupplierPerformanceReportService {
             supplierInfo.getSupplier(), 
             supplierInfo.getSiteCode(),
             startYear, 
-            startMonth,
+            startMonth + 1, //Query doesn't return result if startMonth = rating month, so add 1.
             endYear, 
             endMonth, 
             null, //part number not needed  
@@ -235,7 +235,7 @@ public class SupplierPerformanceReportService {
             filterDto);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
-            if(request.isIncludeMonth() || (!request.isIncludeMonth() && StringHelper.isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
+            if(request.isIncludeMonth() || (!StringHelper.isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
                 SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
                 PropertyHelper.copyProperties(rating, ratingDTO);
                 supplierRatingService.updateRiPercentages(ratingDTO);

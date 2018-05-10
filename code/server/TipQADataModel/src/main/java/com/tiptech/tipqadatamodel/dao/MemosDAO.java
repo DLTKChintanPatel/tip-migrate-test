@@ -21,10 +21,12 @@ import java.io.BufferedReader;
 import java.sql.Clob;
 import java.util.HashMap;
 import java.util.Map;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -86,15 +88,15 @@ public class MemosDAO extends BaseDAO {
         sql.append(tableName.toString());
         sql.append(" WHERE (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
         sql.append("   and (mtsn = :MTSN)");
-        if (!useHistory) {
+        if ( !useHistory && StringUtils.isNotBlank( rStatus ) ) {
             sql.append("   and (r_status = :RStatus)");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity((Class) memoTextTableMap.get(tableName.toString()));
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("MTSN", mtsn);
-        if (!useHistory) {
+        if ( !useHistory && StringUtils.isNotBlank( rStatus ) ) {
             query.setParameter("RStatus", rStatus);
         }
 

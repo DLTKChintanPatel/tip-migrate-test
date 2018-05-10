@@ -35,8 +35,8 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-SQM.01</buildNumber>
-        <TipqaDBCompatibleVersion>7.10.1</TipqaDBCompatibleVersion>    
+        <buildNumber>10.0.0-SQM.02</buildNumber>
+        <TipqaDBCompatibleVersion>7.10.3</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>6.0.7.Final</hibernate-validator-version>
         <jackson-version>2.9.3</jackson-version>

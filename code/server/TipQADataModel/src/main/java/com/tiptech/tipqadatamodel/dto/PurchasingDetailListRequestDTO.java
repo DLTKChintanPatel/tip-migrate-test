@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * author: mwi
@@ -57,6 +59,8 @@ public class PurchasingDetailListRequestDTO {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateMrpNeeded;
     private boolean internalUser;
+    private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean manageSupplierBySiteCode;
     
     public String getPoNumber() {
         return poNumber;
@@ -312,6 +316,22 @@ public class PurchasingDetailListRequestDTO {
 
     public void setInternalUser(boolean internalUser) {
         this.internalUser = internalUser;
+    }
+
+    public Map<String, Set<String>> getSupplierSiteCodeMap() {
+        return supplierSiteCodeMap;
+    }
+
+    public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
+        this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
      
     public boolean validate() throws Exception {
