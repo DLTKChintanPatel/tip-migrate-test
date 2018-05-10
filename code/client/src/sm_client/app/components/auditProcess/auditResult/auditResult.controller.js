@@ -18,6 +18,9 @@ class AuditResultController extends AuditProcessController {
         this.gridInstance = null;
         this.gridConfig = null;
         this.auditResultService = auditResultService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.fromState = this.$state.previousState.url;
+        $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData =[]
         this.params = this.domain.getAuditIdentificationParams();
@@ -36,6 +39,10 @@ class AuditResultController extends AuditProcessController {
                 self.vari = self.dataService.returnLanguage();
                 self.activate(self);
             });
+        }
+
+        if ( this.fromState && !this.fromState.startsWith("/audit") ) {
+            this.setHeaderInfo(this.domain.getSelectedListRow(), this.parentScope);
         }
 
         $scope.$on('AM_RECORD_SAVE', function(event,arg){
@@ -512,20 +519,21 @@ class AuditResultController extends AuditProcessController {
         }
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
+                let combinedArrayOfAllSection = [uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView];
+                let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                     if (uiLayoutObj.criticalView) {
-                        this.criteriaSectionElements = uiLayoutObj.criticalView;
+                        this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allElementsById);
                     }
                     if (uiLayoutObj.standardView) {
-                        this.resultSectionElements = uiLayoutObj.standardView;
+                        this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allElementsById);
                     }
                     if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerElements = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerElements = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerElements, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else {
@@ -627,6 +635,7 @@ class AuditResultController extends AuditProcessController {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
                 }
             }
+            self2.unsavedDataIsOk = true;
         });
 
 
@@ -752,6 +761,7 @@ class AuditResultController extends AuditProcessController {
                     } else if(this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
+                    
 
                 });
         }
@@ -761,6 +771,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.revision = rowData.amResult.revision;
         this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
         this.uiDataSource.instMtsn = rowData.instMtsn;
+        //If criteria is from MBU then load attachment from MBU
+        this.instructionAttachSettings.businessUnit = rowData.amResult.origBusinessUnit;
         this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
         this.getCriteriaSectionMemoText(rowData);
@@ -804,7 +816,7 @@ class AuditResultController extends AuditProcessController {
     getCriteriaSectionMemoText(rowData) {
         let instMemoReqDto = {
             mtsn: rowData.instMtsn,
-            businessUnit: rowData.amResult.businessUnit
+            businessUnit: rowData.amResult.origBusinessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
@@ -991,7 +1003,9 @@ class AuditResultController extends AuditProcessController {
 
         var CriteriaMemo = {
             criteriaCode: criteriaCode.amResult.critCode,
-            instructionText: " ", resultText: " ", instMtsn: criteriaCode.instMtsn,
+            instructionText: " ", 
+            resultText: " ", 
+            instMtsn: criteriaCode.instMtsn,
             resultMtsn: criteriaCode.amResult.resultMtsn
         };
 

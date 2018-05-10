@@ -5,6 +5,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
+import GridController from './grid/grid.controller';
 import Enums from './common/enums'
 
 /** Contains the USER information */
@@ -43,6 +44,11 @@ class ComponentController {
             self.goingToState = toState.name;
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
+        });
+
+        //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
+        $('#auditTrailGrid').on('shown.bs.collapse', '.panel', function (e) {
+            self.refreshGrids();
         });
 
         this.messageHandler = (event) => {
@@ -371,13 +377,15 @@ class ComponentController {
         }
     }
 
-    /** createAndLoadLookUpMap allows lookup by "id" of UI Layout element so properties can be directly modified. For example the isReadOnly property. */
+    /** Set the screen in view only mode */
     createAndLoadLookUpMap(allSections) {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
         for (let j = 0; j < this.tempLayoutArray.length; j++) {
-            for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
-                this.lookUpMap[ temp[i].id] = temp[i];
+            if(this.tempLayoutArray[j]){
+                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    this.lookUpMap[ temp[i].id] = temp[i];
+                }
             }
         }
         return this.lookUpMap;
@@ -415,7 +423,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, popupClickEvent, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, popupClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -509,6 +517,61 @@ class ComponentController {
             $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
+    }
+
+    /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
+    mergeUiLayout(savedLayout, defaultLayout, allElementsOnScreen){
+
+        /**Need to handle following cases:
+        1) User should be able to see newly added element in default layout which is not present in saved layout
+        2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element
+        3) Element is moved from other section in saved layout.
+        4) Element is moved to other section in saved layout. 
+        **/
+        
+        let mergedLayout = angular.copy(defaultLayout);
+
+        //Case 1
+        let savedLayoutIds = savedLayout.map(element => element.id);
+        let defaultLayoutTemp = defaultLayout.map(element => element.id);
+        let missingElementInSavedLayout = new Array();
+        for(let i=0; i< defaultLayoutTemp.length; i++) {
+            //Before adding into missing array, need to check if element is present in other sections
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allElementsOnScreen[defaultLayoutTemp[i]]){
+                //It means element is newly added in current section which is not available in saved layout
+                missingElementInSavedLayout.push(defaultLayoutTemp[i]); 
+            }
+        }
+        //Case 2 - This case is handled automaticaly
+        //Case 3
+        for(let i=0; i< savedLayoutIds.length; i++) {
+            if(defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allElementsOnScreen[savedLayoutIds[i]]){
+                //It means element is moved from other section to current section
+                mergedLayout.push(angular.copy(allElementsOnScreen[savedLayoutIds[i]]));
+            }
+        }
+        //Case 4
+        for(let i=0; i< defaultLayoutTemp.length; i++) {
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allElementsOnScreen[defaultLayoutTemp[i]]){
+                //It means element is moved to other section
+                for(let j=0; j<mergedLayout.length; j++){
+                    if(defaultLayoutTemp[i] == mergedLayout[j].id){
+                        mergedLayout.splice(j, 1);
+                        break;
+                    }
+                }
+            }
+        }
+        //Add newly added missing elements found in case 1
+        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout); 
+
+        //Sort the final layout using the order of saved layout "savedLayoutIds"
+        mergedLayout.sort(function(x,y){
+            var xkey = savedLayoutIds.indexOf(x.id);
+            var ykey = savedLayoutIds.indexOf(y.id);
+            return xkey - ykey;
+        });
+        return mergedLayout;
     }
 
     // //ClickOkSupplierFindFormGrid
@@ -813,6 +876,99 @@ class ComponentController {
                 arr.pop();
             }
         }
+    }
+
+    showAuditTrail(moduleName, moduleSn){
+        $log.info('showAuditTrail clicked')
+        if(!moduleName || !moduleSn){
+            $log.error('Select record to view audit trail.');
+            return;
+}
+        this.allAuditTrails = [];
+        this.getAllAuditTrails(moduleName, moduleSn).then(data => {
+            this.initAuditTrailGridHeader();
+            this.initAuditTrailGridContainers();
+            this.initAuditTrailGridConfigs();
+            this.initAuditTrailGridData();
+        });
+    }
+
+    getAllAuditTrails(moduleName, moduleSn){
+         let params = {
+             businessUnit: this.userData.businessUnit,
+             moduleName: moduleName,
+             moduleSn: moduleSn
+         }
+        return this.dataService.getAuditTrail(params).then(data => {
+            let response = data.data;
+            let message = response.message;
+            if (message) {
+                if(this.vari[0][message]){
+                    this.auditTrailWarningMessage = this.vari[0][message];
+                }else{
+                    this.auditTrailWarningMessage = message;
+                }
+            }else{
+                this.auditTrailWarningMessage = "";
+            }
+            angular.element('#auditTrailGrid').modal('show');
+            this.allAuditTrails = response.auditTrailRecords;
+        });
+    }
+
+    initAuditTrailGridHeader(){
+        this.auditTrailGridHeaders = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName;
+        } 
+    }
+
+    initAuditTrailGridContainers(){
+        this.auditTrailGridContainers = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
+        } 
+    }
+
+    initAuditTrailGridConfigs(){
+        this.auditTrailGridConfigs = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i);
+        } 
+    }
+
+    initAuditTrailGridData(){
+        this.auditTrailGridData = {};
+        for(let i =0; i< this.allAuditTrails.length; i++){
+            this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
+        } 
+    }
+
+    refreshGrids() {
+        let self = this;
+        if(self.allAuditTrails){
+            for(let i =0; i< self.allAuditTrails.length; i++){
+                self.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
+                let gridInstance  = getGridInstance(self.auditTrailGridContainers[i]);
+                gridInstance.refresh();
+            } 
+        }
+    }
+
+    getAuditTrailGridConfig(index){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig['columns'] = this.getAuditTrailGridColumns(index);
+        return gridConfig;
+    }
+
+    getAuditTrailGridColumns(index) {
+        let dataFromDb =  this.allAuditTrails[index];
+        return dataFromDb.columnNames;
+    }
+
+    getAuditTrailGridData(index) {
+        let dataFromDb = this.allAuditTrails[index];
+        return dataFromDb.rowData;
     }
 
 }

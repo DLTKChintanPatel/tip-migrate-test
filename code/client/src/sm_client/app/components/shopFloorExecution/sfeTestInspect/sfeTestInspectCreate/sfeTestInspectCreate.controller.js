@@ -30,6 +30,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.initMiscProperties();
         this.initSerialNumbersProperties();
         this.initMiscObjects();
+        this.disableStartingSN = false;
 
         this.activate();
     }
@@ -53,8 +54,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.disabledNCCreate = true;
     }
     initSerialNumbersProperties() {
-        this.pageSize = 50;
-        this.currentPage = 0;
         this.allSelected = false;
         this.allowSubmit = false;
         this.serialNumberList = [];
@@ -82,7 +81,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.siteCodesList = ["", " ", "  "];
         this.lastSupplier = null;
         this.focusId = null;
-        this.tempSerialListSelection = null;
         this.BOMRefDesList = null;
         this.BOMPartRev = null;
         this.BOMPartRevList = null;   
@@ -157,7 +155,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (data.selectedSerials && data.selectedSerials.length > 0) {
             this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
-            this.initSerialNumbersPopup(data);
         } else {
             this.inspQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
@@ -215,28 +212,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         }
     }
-    initSerialNumbersPopup(data){
-        let allSerials = [];
-        if (data.isFailChain) {
-            allSerials = data.selectedSerials;  //Fail Chain is limited to one serial number only.
-        } else {
-            allSerials = this.dataService.getUser().getUserData().serials; //All Serial Numbers the user is able to pick from.(The clocked on serial numbers from Proficy)
-        };
-        this.serialNumberList = lodash.map(allSerials, function (serialNumber) {
-            return { SerialNumber: serialNumber, Selected: false };
-        });
-        data.selectedSerials.forEach(sn =>{
-            lodash.find(this.serialNumberList, {'SerialNumber': sn}).Selected = true;
-        });
-        this.setSNSelectControls();
-
-        this.numberOfPages = Math.ceil(this.serialNumberList.length / this.pageSize);
-        // if (this.serialNumberList && angular.isArray(this.serialNumberList) && this.serialNumberList.length == 1) {
-        //     this.onclickAllSerialNumbers();
-        //     this.clickSubmitSN();
-        // };
-    }
-
     getGridConfiguration() {
         $log.info('getGridConfiguration');
         let data = this.dataObject.defectCodeList;
@@ -1001,7 +976,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.dataObject.toolUsageData = [];
                 this.hidePartRevision = true;
                 this.hideWorkOrderPartRev = true;
-                this.initSerialNumbersPopup(this.dataObject);
                 //clear serial list used to select on the modal screen. 
             } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
                 if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length){
@@ -1030,8 +1004,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.setRetestReinspect(this.dataObject.selectedSerials);
                     this.dataObject.toolUsageData = [];
                     this.hidePartRevision = true;
-                    this.hideWorkOrderPartRev = true;                    
-                    this.initSerialNumbersPopup(this.dataObject);
+                    this.hideWorkOrderPartRev = true;
                 } else {  //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view. 
                     this.navBack();
                 }
@@ -1129,31 +1102,92 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         $log.info(angular.element(input).val());
         this.dataObject.resultRemarks = input.value || ''
     }
-    // Serials Screen events  
+
     showSerials(){
-        this.tempSerialListSelection = angular.copy(this.serialNumberList);
+        let currentOp = this.domain.currentOperationInfo;
+        let params = {
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
+            businessUnit: this.userData.businessUnit,
+            operation: currentOp.woOperationStepRecord.operationCode,
+            stepOrder: currentOp.woOperationStepRecord.stepOrder,
+            subStepOrder: currentOp.woOperationStepRecord.stepOrderSub,
+            controlMfg: currentOp.operation.opControlManufacturing
+        }
+
+        this.dataService.getGSerialAssignRecords(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningModalParent").modal("show")
+            } else {
+                if(data.data.serializedWorkOrder == true){
+                    this.serialNumbers = [];
+                    this.assignedSerialNumbers = [];
+                    this.serialNumbers = data.data.gSerialUnassigned;
+                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
+                    angular.element("#serialCompletionModal").modal("show");
+
+                }
+            }
+        });
     }
-    clickCancelSN(){
-        this.serialNumberList = this.tempSerialListSelection;
-        this.tempSerialListSelection = null;
+
+    manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts){
+        let selectedSerials = []
+        if(selectedOpts){
+            for(let i=0;i<selectedOpts.length;i++){
+                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value)
+                if(elementIndex > -1){
+                    arrayTo.push(arrayFrom[elementIndex])
+                    arrayFrom.splice(elementIndex, 1)
+                }
+            }
+        }
     }
-    onclickAllSerialNumbers() {
-        $log.info('Select All Numbers Onclick');
-        var toggle = !this.allSelected;
-        $("#selectAllSerialsBtn").blur();
-        this.allSelected = toggle;
-        this.allowSubmit = toggle;
-        this.serialNumberList.forEach(function (element) {
-            element.Selected = toggle;
-        }, this);
+
+    snCompletionRight(){
+        var selectedOpts = $('#unassignedSerial option:selected');
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
-    setSNSelectControls() {
-        this.allowSubmit = this.serialNumberList.some(element => element.Selected);
-        this.allSelected = this.serialNumberList.every(element => element.Selected);
+
+    snCompletionRightAll(){
+        var selectedOpts = $('#unassignedSerial option');
+        this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
-    clickSNSelected() {
-        this.setSNSelectControls();
+
+    snCompletionLeft(){
+        var selectedOpts = $('#assignedSerial option:selected');
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
+
+    snCompletionLeftAll(){
+        var selectedOpts = $('#assignedSerial option');
+        this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
+    }
+
+    inputSerial(){
+
+        var found = false;
+        var selectedOpts = $('#assignedSerial option');
+        for(var i = 0 ;i < selectedOpts.length ;i++){
+            if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
+                var found = true;
+                this.manageAssignedUnassignedSerialsInput(this.assignedSerialNumbers, this.serialNumbers, selectedOpts[i]);
+                $('#inputAssignedSerial').val("");
+            }
+        }
+        if(found == false){
+            selectedOpts = $('#unassignedSerial option');
+           // console.log($('#inputAssignedSerial').val());
+            for(var i = 0 ;i < selectedOpts.length ;i++){
+                if(selectedOpts[i].value == $('#inputAssignedSerial').val()){
+                    var found = true;
+                    this.manageAssignedUnassignedSerialsInput(this.serialNumbers, this.assignedSerialNumbers, selectedOpts[i]);
+                    $('#inputAssignedSerial').val("");
+                }
+            }
+        }
+    }
+
     setRetestReinspect(serials) {
         if (this.dataObject.snSetup) {
             this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.partNumber).then(result => {
@@ -1165,20 +1199,23 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     selectedSerialNumberListUpdate(selectedSerialNumbers) {
         this.inspQty = selectedSerialNumbers.length;
+        if(this.inspQty > 0){
+            this.disableStartingSN = true;
+        }
+        
         this.dataObject.selectedSerials = [];
-        selectedSerialNumbers.forEach(serial => {
-            this.dataObject.selectedSerials.push(serial.SerialNumber);
-        });
+        for(var i=0; i<selectedSerialNumbers.length; i++){
+            this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
+        }
+
         this.setRetestReinspect(this.dataObject.selectedSerials);
-        angular.element('#selectSerials').modal('hide');
+        angular.element('#serialCompletionModal').modal('hide');
     }
     clickSubmitSN() {
-        $log.info("clickSubmitSN");
-        if (this.serialNumberList.some(element => element.Selected)) {
-            const selectedSerialNumbers = lodash.filter(
-                this.serialNumberList,
-                (serialNumber) => { return serialNumber.Selected });
-            this.selectedSerialNumberListUpdate(selectedSerialNumbers);
+        $log.info(this.assignedSerialNumbers);
+        this.serialNumberList = this.assignedSerialNumbers;
+        if (this.serialNumberList) {
+            this.selectedSerialNumberListUpdate(this.serialNumberList);
         }
     }
     // end serial number screen events

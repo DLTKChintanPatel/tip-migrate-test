@@ -34,8 +34,14 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
+            <li id="ipTypes" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active">
+                <a id="iptype" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.ipinspect.iptypelist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].UI_CONFIG}}
+                    </a>
+            </li>
             <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="sfeiplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectlist"
+                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipinspectlist"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].LISTING}}
                     </a>

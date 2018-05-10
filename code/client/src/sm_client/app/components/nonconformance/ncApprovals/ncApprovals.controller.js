@@ -130,9 +130,28 @@ class NcApprovalsController extends NonconformanceController {
     };
 
     allowAccess(){
-        if(this.userData.menuAccessMap.NCtsApprovals349){
-            if(this.userData.menuAccessMap.NCtsApprovals349.accessType == 'E'){
+        /*Based on menu item access set following flag
+        For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier){
+            if( !this.userData.menuAccessMap.PStsApprovals349){
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+                this.$state.go('error', { data: this.warningMessage });
+            } else if( this.userData.menuAccessMap.PStsApprovals349.accessType == "E"){
                 this.setIsStatusViewOnly(false);
+            }
+            else if( this.userData.menuAccessMap.PStsApprovals349.accessType == "V"){
+                this.setIsStatusViewOnly(true);
+            }
+        }
+        else if(!this.userData.restrictSupplier){
+            if( !this.userData.menuAccessMap.NCtsApprovals349){
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_NC_WA;
+                this.$state.go('error', { data: this.warningMessage });
+            } else if(this.userData.menuAccessMap.NCtsApprovals349.accessType == "E"){
+                this.setIsStatusViewOnly(false);
+            }
+            else if( this.userData.menuAccessMap.NCtsApprovals349.accessType == "V"){
+                this.setIsStatusViewOnly(true);
             }
         }
         if((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)){

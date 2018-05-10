@@ -72,16 +72,17 @@ class AuditSchedulingQueryController extends AuditProcessController {
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
+                this.defaultUiFields();
                 if (uiLayoutObj) {
+                    let combinedArrayOfAllSection = [uiLayoutObj.generalView, uiLayoutObj.adminDrawerView];
+                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);    
                     $log.info("Loading custom layout from server");
                     if (uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else {

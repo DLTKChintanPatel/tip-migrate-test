@@ -3,8 +3,7 @@
         <!-- top row -->
         <div class="row" style="min-height: 35px;">
             <div class="col-sm-3 zeroLeftPadding">
-                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn || vm.inspectionViewOnly" data-toggle="modal" data-target="#selectSerials"
-                    ng-click="vm.showSerials()" id="serialButton">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn || vm.inspectionViewOnly" data-toggle="modal" ng-click="vm.showSerials()" id="serialButton">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                 <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly" ng-click="vm.navToTCDetail()">{{vm.vari[0].TRACEABLE_CONFIGURATION}}</button>
             </div>
             <div class="col-sm-2">
@@ -93,7 +92,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.inspectionViewOnly">
+                                <input type="text" class="form-control" ng-model="vm.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly || vm.disableStartingSN">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -107,7 +106,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.inspectionViewOnly" readonly>
+                                <input type="text" class="form-control" ng-model="vm.serialNumberList[vm.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -490,51 +489,67 @@
             </div>
         </div>
     </div>
+    
+<!-- Serial Number Completion Modal -->
+<div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].Allocated_SN_FROM_WO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="serialPartNumber" ng-model="vm.domain.selectedWorkOrderData.partNumber" ng-readonly="true">
+                    </div>
+                    <div class="col-xs-6">
+                        <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="serialWorkOrder" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workOrder" ng-readonly="true">
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{vm.vari[0].UNASSIGNED}}</label>
+                        <select style="width:100%" id="unassignedSerial" size="15" multiple >
+                            <option ng-repeat="options in vm.serialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                        </div> 
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRight()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
+                        </div>  
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                        </div> 
+                    </div>
+                    <div class="col-sm-5">
+                        <label >{{vm.vari[0].ASSIGNED}}</label>
+                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                            <option ng-repeat="options in vm.assignedSerialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
 
-    <!-- Serials pop up  -->
-    <div class="modal fade" id="selectSerials" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px;width:900px;">
-            <div class="modal-content">
-                <div class="modal-body" style="background-color:whitesmoke">
-                    <div class="row">
-                        <div class="col-xs-8 h3">{{vm.vari[0].TEST_INSPECTION_SERIAL_NUMBERS}}</div>
-                        <div class="col-xs-4 text-right" style="margin-bottom:0">
-                            <button id="selectAllSerialsBtn" class="btn btn-md btn-sm btn-primary" ng-class="{'selectedserial': vm.allSelected }" ng-click="vm.onclickAllSerialNumbers()">
-                                {{vm.vari[0].ALL_SERIAL_NUMBERS}}
-                            </button>
-                        </div>
                     </div>
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <hr>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-12 form-height">
-                            <span ng-repeat="n in vm.serialNumberList | startFrom:vm.currentPage*vm.pageSize | limitTo:vm.pageSize  track by n.SerialNumber">
-                                <span ng-click="n.Selected=! n.Selected; vm.allSelected=false; vm.clickSNSelected() ">
-                                    <label ng-class="{ 'selectedserial': n.Selected } " class="trace-span-format clickable ">{{n.SerialNumber}}</label>
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-12 text-right">
-                            <button ng-disabled="vm.currentPage==0 " ng-click="vm.currentPage=vm.currentPage-1 ">{{vm.vari[0].PREVIOUS}}</button>
-                            &nbsp; {{vm.currentPage+1}}/{{vm.numberOfPages}} &nbsp;
-                            <button ng-disabled="vm.currentPage>= vm.serialNumberList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
-                                {{vm.vari[0].NEXT}}
-                            </button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}[!vm.allowSubmit]"
-                                data-dismiss="modal" ng-click="vm.clickCancelSN()">{{vm.vari[0].CANCEL}}</button>
-                            <button type="button" class="btn input-sm" id="submit" ng-class="{true: 'btn-primary', false: 'btn-default'}[vm.allowSubmit]"
-                                ng-click="vm.clickSubmitSN()">{{vm.vari[0].SUBMIT}}</button>
-                        </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
                     </div>
                 </div>
             </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickSubmitSN()">{{vm.vari[0].OK}}</button>
+            </div>
         </div>
     </div>
+</div>
 
     <!-- BOM Ref Designator -->
     <div class="modal fade" id="tiBomRefDes" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

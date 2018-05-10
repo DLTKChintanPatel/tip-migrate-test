@@ -42,7 +42,7 @@ class SmCommodityController extends SupplierMasterController {
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
@@ -66,7 +66,7 @@ class SmCommodityController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
@@ -205,28 +205,28 @@ activate() {
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     };
-                    // col.validationRules = [
-                    //     {
-                    //         type: "required",
-                    //         message: self1.vari[0].ENTER_COMM_CODE
-                    //     },
-                    //     { 
-                    //         type: "custom", 
-                    //         context: self1,
-                    //         validationCallback: self1.checkDupCommCode
-                    //     }
-                    // ];
+                    col.validationRules = [
+                        // {
+                        //     type: "required",
+                        //     message: self1.vari[0].ENTER_COMM_CODE
+                        // },
+                        { 
+                            type: "custom", 
+                            context: self1,
+                            validationCallback: self1.checkDupCommCode
+                        }
+                    ];
                 }
-                // if (col.dataField === 'commDesc') {
-                //     col.calculateCellValue = function(rowData) {
-                //         for(let i=0;i<self1.comodityCodeList.length; i++){
-                //             if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
-                //             {
-                //                 return self1.comodityCodeList[i].commDesc;
-                //             }
-                //         }
-                //     }
-                // }
+                if (col.dataField === 'commDesc') {
+                    col.calculateCellValue = function(rowData) {
+                        for(let i=0;i<self1.comodityCodeList.length; i++){
+                            if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
+                            {
+                                return self1.comodityCodeList[i].commDesc;
+                            }
+                        }
+                    }
+                }
             });
         } 
         gridConfig['onRowRemoving'] = (e) => {
@@ -418,34 +418,34 @@ activate() {
         return true;
     }
 
-    saveData(){
-        this.gridInstance.saveEditData();
+    // saveData(){
+    //     this.gridInstance.saveEditData();
 
-        let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
+    //     let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
      
-        if (!this.newRow.commRefNum){
-            this.warningMessage = this.vari[0].ENTER_COMM_CODE;
-            angular.element('#warningMess').modal('show');
-        } else if (obj) {
-            this.warningMessage = this.vari[0].DUPLICATE;
-            angular.element('#warningMess').modal('show');
-        } else if (!this.newRow.supplierStatus){
-            this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
-            angular.element('#warningMess').modal('show');
-        } else {
-            this.smCommodityGridData = this.dataService.saveCommodityStatus(this.newRow)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message
-                    angular.element("#warningMess").modal("show")   
-                }   
-            this.loadSMCommodityGrid();
-            }); 
+    //     if (!this.newRow.commRefNum){
+    //         this.warningMessage = this.vari[0].ENTER_COMM_CODE;
+    //         angular.element('#warningMess').modal('show');
+    //     } else if (obj) {
+    //         this.warningMessage = this.vari[0].DUPLICATE;
+    //         angular.element('#warningMess').modal('show');
+    //     } else if (!this.newRow.supplierStatus){
+    //         this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
+    //         angular.element('#warningMess').modal('show');
+    //     } else {
+    //         this.smCommodityGridData = this.dataService.saveCommodityStatus(this.newRow)
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.data.message) {
+    //                 this.warningMessage = data.data.message
+    //                 angular.element("#warningMess").modal("show")   
+    //             }   
+    //         this.loadSMCommodityGrid();
+    //         }); 
             
-        }   
+    //     }   
                 
-    }
+    // }
 
     clickDelete(){
         $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
@@ -474,8 +474,10 @@ activate() {
     //ddd: Need to change this whole saving method, and make consistant with Part Certification
     processMassUpdate(){
         this.massUpdateRecords = [];
-            let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        dataGrid.saveEditData().then( data => {
             let keys = this.smCommodityGridData;
+            let nr = this.newrow;
             if (keys.length > 0) {
                 for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
                     let massUpdateRecord = 
@@ -497,7 +499,7 @@ activate() {
                         this.warningMessage = this.vari[0].WARNING_FOR_COMMODITY_CODE_OR_SUPPLIER_STATUS
                         angular.element('#massUpdate').modal('hide');
                         angular.element('#warningMess').modal('show');
-                        return
+                        return;
                     }
                     
                 }
@@ -514,7 +516,9 @@ activate() {
                     this.loadSMCommodityGrid();
                 })
             }
-        angular.element('#massUpdate').modal('hide');   
+            angular.element('#massUpdate').modal('hide');   
+        });
+        
     }
 
     applyMenuItemAccess() {

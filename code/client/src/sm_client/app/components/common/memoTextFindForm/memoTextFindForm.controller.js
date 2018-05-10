@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+
 var parentScope = {};
 var moduleType;
 var memoFindFormAttachSettings = {
@@ -29,6 +31,15 @@ class MemoTextFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.memoFindFormAttachSettings = memoFindFormAttachSettings;
         this.initialize();
+
+        var self = this;
+
+        this.memoElement = {
+            "id": "tamemo",
+            "isReadOnly": false,
+            "dataSource": self,
+            "bindValue": "memoTextTextArea"
+    }
     }
     
     initialize(){
@@ -163,6 +174,11 @@ class MemoTextFindFormController{
         this.memoTextRowData = {}
     }    
 
+    openZoomMemoForm(element) {
+        this.zoomElement = element;
+        angular.element("#zoomMemo").modal("show")
+        openZoomMemoForm(this);
+    }
 }
 
 export function openMemoTextFindForm(pageScope,type){
