@@ -2299,7 +2299,6 @@ MIN = Min
 TARGET_MAX = Target Max
 PASS_QUANTITY = Pass Quantity
 FAIL_QUANTITY = Fail Quantity
-<<<<<<< HEAD
 
 #scrum 2
 ACTION_HISTORY = Action History
@@ -2322,10 +2321,39 @@ NONCONFORMING_QUANTITY_NEW = New Nonconforming Quantity
 CONFIGURATION_CREATED = Configuration Created
 DATE_TRANSACTED = Date Transacted
 UID_CONFIRMED = UID Confirmed
-=======
 INSERT_BLANK = Insert Blank
 INSERT_COMMON = Insert Common
 EDIT_INSERTED = Edit Inserted
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA = Maintain unplanned insertion of additional criteria
->>>>>>> 5e5b6523911606cc5407e8509239604cfd88a4af
+DATE_LOT_HEAT_CODE_ENTRY = Date/Lot/Heat Code Entry
+DATE_CODE_ENTRY = Date Code Entry
+SINGLE_SERIAL_NUMBER_TRACEABILITY_ENTRY = Single Serial Number Traceability Entry
+SINGLE_DEFECT = Single Defect
+MULTIPLE_DEFECTS = Multiple Defects
+RETEST_REINSPECTION = Retest/Reinspection
+FAILURE_CHAIN_TEST_INSPECTION_TRANSACTION = Failure Chain Test/Inspection Transaction
+PARENT_SERIAL_NUMBER = Parent Serial Number
+STD_REMARK = Std Remark
+TEST_INSPECTION_POPUP = Test/Inspection Popup
+CHAMBER = Chamber
+STATION = Station
+TEMP = Temp
+TEST_SET = Test Set
+CHANNEL = Channel
+VOLTAGE = Voltage
+SYSTEM = System
+CYCLE = Cycle
+VIB = VIB
+NOTES = Notes
+DEFECTQTY = Defect_Qty
+MULTIPLE_DEFECT_ENTRY = Multiple Defect Entry
+COPY_DEFECT = Copy Defect
+TEST_INSPECTION_SERIAL_NUMBERS = Test/Inspection - Serial Numbers
+SELECT_BOM_REFERENCE_DESIGNATOR = Select BOM Reference Designator
+COMPONENT_PART_NUMBER = Component Part Number
+SELECT_BOM_PART_REVISION = Select BOM Part Revision
+UPPER_LEVEL_PART_REVISION = Upper Level part Revision
+THE_COMPONENT_HAS_MULTIPLE_BOM_REFERENCE = The Component Part Number selected has multiple BOM Reference Designators
+COMPONENT_PART_SELECTED_HAS_MULTIPLE_OR_DOES_NOT_MATCH_UPPER = The Component Part Number selected has multiple BOM Part Revisions or doesn't match the Upper Level Part Revision shown above.
+PLEASE_SELECT_CURRENT_BOM_PART_REVISION = Please select the correct BOM Part Revision from the list below.
