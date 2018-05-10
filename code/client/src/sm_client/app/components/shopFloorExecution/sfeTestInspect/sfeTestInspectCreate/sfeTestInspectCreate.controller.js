@@ -94,6 +94,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.fromGridPartRev = 'false';
         this.needsFailChain = false;
         this.warningMessOkEvent = this.defaultWarningOkEvent;
+        this.dateCodeEntry = {};
+        this.currentDateCodeEntry = {};
 
     }
     initMiscObjects(){
@@ -178,6 +180,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
+        this.hideDateCodeEntry = !(data.snSetup.allowDateCodeEntry === "T")
+        //this.disableDateCodeEntry = data.inspectionQuantity > 1;
         this.setStandardButton();
         this.multiDefectGridConfig = this.getGridConfiguration();
         // this.gridConfiguration = this.getGridConfiguration();
@@ -1634,7 +1638,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
     }
-
+    openDateCodeEntry(){
+        this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
+    }
+    saveDateCodeEntry(){
+        this.dateCodeEntry = angular.copy(this.currentDateCodeEntry);
+    }
+    resetDateCodeEntry(){
+        this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
+    }
     setForceCompDetailParam(data){
         if(this.dataObject.selectedDefectCode != "0"){
             for(var i=0; i<data.defectCodeList.length; i++){
