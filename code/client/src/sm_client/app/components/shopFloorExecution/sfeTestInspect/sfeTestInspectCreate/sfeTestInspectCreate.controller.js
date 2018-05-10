@@ -265,7 +265,47 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         return gridConfig;
     }
+    clearPartial(){
+        $log.info('Reset Partial Data');
+        //clearing fields one by one. commented out lines are fields, 
+        //this.dataObject.loginId; //operator
+        //this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        this.serialNumberList = null //this.serialNumberList[0] = null;
+        //this.dataObject.password;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        //this.serialNumberList[this.serialNumberList.length-1] = null; //don't need if serialNumberList is being reset
+        this.domain.currentOperationInfo.woOperationStepRecord.workCenter = null;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+        this.domain.selectedWorkOrderData.partNumber = null;
+        this.dataObject.resultRemarks = '';
+        this.standardRemarkAttachSettings.attachmentGrp = null;
+        this.dataObject.itemMasterPartRev = null;
+        this.inspQty = 0;
+        this.dataObject.defectQty = 0;
+        this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.componentDetails.partNumber = null;
+        this.componentDetails.serialNumber = null;
+        this.componentDetails.operatorResponsible = null;
+        this.componentDetails.refDesignator = null;
+        this.componentDetails.dateCode = null;
+        this.componentDetails.lotCode = null;
+        this.componentDetails.traceCode = null;
+        this.componentDetails.supplier = null;
+        this.componentDetails.siteCode = null;
+        
+        this.isMultiple = false; //set to single Defect
+        this.dataObject.isPass = true;
+        //TODO clearing dateCodeEntry, clear other values once this is saved properly.
+        this.currentDateCodeEntry = {};
 
+
+    }
+    clearAll(){
+        $log.info('Reset All Data');
+        this.clearPartial();
+        this.dataObject.loginId = this.userData.loginId;//set to current user
+        this.dataObject.password = "";
+    }
     cellPrepared(e){
         e.cellElement.mousemove( () => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {

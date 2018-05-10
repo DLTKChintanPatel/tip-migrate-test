@@ -98,7 +98,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].PASSWORD}}</label>
-                                <input type="text" class="form-control input-sm" ng-readonly="vm.readOnlyPasswordField" ng-model="vm.dataObject.password" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateLoginPwd()">
+                                <input type="password" class="form-control input-sm" ng-readonly="vm.readOnlyPasswordField" ng-model="vm.dataObject.password" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateLoginPwd()">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STEP_ORDER}}</label>
@@ -169,6 +169,8 @@
             <!-- Revision Section -->
             <div class="row form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
                 <div class="col-sm-12">
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clearPartial()">{{vm.vari[0].CLEAR_PARTIAL}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clearAll()">{{vm.vari[0].CLEAR_ALL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" ng-click="vm.setupFirstRowHighlightClick()"
                         ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton || vm.inspectionViewOnly">{{vm.vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly || vm.inspectionViewOnly">
