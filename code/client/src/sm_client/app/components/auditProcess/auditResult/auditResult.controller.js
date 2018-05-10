@@ -521,18 +521,18 @@ class AuditResultController extends AuditProcessController {
             if (result && angular.isString(result.layoutObject)) {
                 this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
-                let combinedArrayOfAllSection = [uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView];
-                let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView]);
+                let allDefaultElements = super.createAndLoadLookUpMap([this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerElements]);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                     if (uiLayoutObj.criticalView) {
-                        this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allElementsById);
+                        this.criteriaSectionElements = this.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.standardView) {
-                        this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allElementsById);
+                        this.resultSectionElements = this.mergeUiLayout(uiLayoutObj.standardView, this.resultSectionElements, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerElements = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerElements, allElementsById);
+                        this.adminDrawerElements = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerElements, allSavedElements, allDefaultElements);
                     }
                 }
             }

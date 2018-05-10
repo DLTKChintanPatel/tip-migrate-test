@@ -520,7 +520,7 @@ class ComponentController {
     }
 
     /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
-    mergeUiLayout(savedLayout, defaultLayout, allElementsOnScreen){
+    mergeUiLayout(savedLayout, defaultLayout, allSavedElements, allDefaultElements){
 
         /**Need to handle following cases:
         1) User should be able to see newly added element in default layout which is not present in saved layout
@@ -537,7 +537,7 @@ class ComponentController {
         let missingElementInSavedLayout = new Array();
         for(let i=0; i< defaultLayoutTemp.length; i++) {
             //Before adding into missing array, need to check if element is present in other sections
-            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allElementsOnScreen[defaultLayoutTemp[i]]){
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]){
                 //It means element is newly added in current section which is not available in saved layout
                 missingElementInSavedLayout.push(defaultLayoutTemp[i]); 
             }
@@ -545,14 +545,14 @@ class ComponentController {
         //Case 2 - This case is handled automaticaly
         //Case 3
         for(let i=0; i< savedLayoutIds.length; i++) {
-            if(defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allElementsOnScreen[savedLayoutIds[i]]){
+            if(defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]]){
                 //It means element is moved from other section to current section
-                mergedLayout.push(angular.copy(allElementsOnScreen[savedLayoutIds[i]]));
+                mergedLayout.push(angular.copy(allDefaultElements[savedLayoutIds[i]]));
             }
         }
         //Case 4
         for(let i=0; i< defaultLayoutTemp.length; i++) {
-            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allElementsOnScreen[defaultLayoutTemp[i]]){
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements[defaultLayoutTemp[i]]){
                 //It means element is moved to other section
                 for(let j=0; j<mergedLayout.length; j++){
                     if(defaultLayoutTemp[i] == mergedLayout[j].id){
