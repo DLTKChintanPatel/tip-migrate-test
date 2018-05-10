@@ -489,7 +489,24 @@
 <div class="modal" id="associatedReceiverModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].ASSOCIATE_RECEIVERS}}</h5>
+            </div>
             <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber">
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncPartNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn">
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="assocRecNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <input type="text" class="form-control" id="assocRecNum" ng-disabled="true"  ng-value="vm.currentAssocReceiver.receiverNum">
+                    </div>
+                </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <button class="btn" title="New" ng-disabled="false"  ng-click="vm.addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>

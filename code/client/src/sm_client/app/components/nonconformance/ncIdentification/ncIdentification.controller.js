@@ -2742,6 +2742,7 @@ class NcIdentificationController extends NonconformanceController {
     openAssociatedReceiverModal(){
         if(this.lookUpUIElementById["ncRecNum"].isAddButtonEnable){
             if(this.ncRecord && this.ncRecord.ncsn > 0  && this.ncRecord.businessUnit && this.ncRecord.ncRecNum){
+                this.currentAssocReceiver ={}
                 angular.element("#associatedReceiverModal").modal("show")
                 this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
                 let params = {
@@ -2780,6 +2781,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             gridConfig['onContentReady'] = (e) => {
                 $log.info('onContentReady', e);
+                this.selectReceiverRowFromList(e)
             }
             gridConfig['onSelectionChanged'] = (e) => {
                 $log.info('onSelectionChanged', e);
@@ -2788,12 +2790,15 @@ class NcIdentificationController extends NonconformanceController {
             gridConfig['onRowRemoved'] = (e) => {
                 $log.info('onRowRemoved', e);
                 this.saveReceiversData();
+                this.selectReceiverRowFromList(e)
                 //On grid data update this event is getting fired with null selected data
             }
 
-            // gridConfig['onRowClick'] = (e) => {
-            //     $log.info('onRowClick', e);
-            // }
+
+            gridConfig['onRowClick'] = (e) => {
+                $log.info('onRowClick', e);
+                this.currentAssocReceiver = e.data
+            }
             // gridConfig['onRowRemoving'] = (e) => {
             //     $log.info('onRowRemoving', e);
             // }
@@ -2807,8 +2812,15 @@ class NcIdentificationController extends NonconformanceController {
 
             return gridConfig;
     }
-    
 
+    selectReceiverRowFromList(e){
+        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if ( keys.length == 0) {
+            e.component.selectRowsByIndexes(0);
+            this.currentAssocReceiver = e.component.getSelectedRowsData(0)[0];
+        }
+    }
 
 
     addNewReceivers(){
