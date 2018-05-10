@@ -2329,3 +2329,4 @@ EDIT_INSERTED = Edit Inserted
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA = Maintain unplanned insertion of additional criteria
 >>>>>>> 5e5b6523911606cc5407e8509239604cfd88a4af
+ASSOCIATE_RECEIVERS = Associate Receivers
