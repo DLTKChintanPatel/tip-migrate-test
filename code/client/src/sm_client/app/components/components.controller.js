@@ -898,6 +898,7 @@ class ComponentController {
              moduleSn: moduleSn
          }
         return this.dataService.getAuditTrail(params).then(data => {
+            $log.info("showAllAuditTrails data: ", data);
             let response = data.data;
             let message = response.message;
             if (message) {
