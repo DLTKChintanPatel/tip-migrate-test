@@ -4330,8 +4330,9 @@ public class NonconformanceService {
         return response;
     }
     
-    public BaseDTO autoAllocateReceiverTracebility(GetReceiverTracebilityRequestDTO request) throws Exception {
-        BaseDTO response = new BaseDTO();
+    public GetNcMultipleReceiverResponseDTO autoAllocateReceiverTracebility(GetReceiverTracebilityRequestDTO request) throws Exception {
+        GetNcMultipleReceiverResponseDTO response = new GetNcMultipleReceiverResponseDTO();
+        List<NcMutipleReceiversResponseDTO> ncMutipleReceiversListResponse = new ArrayList<>();
         GetReceiverTracebilityResponseDTO tracebilityData = lookupService.getReceiverTracebility(request);
         SaveReceiverTracebilityForNcRequestDTO saveTracebilityRequest = new SaveReceiverTracebilityForNcRequestDTO();
         saveTracebilityRequest.setIsAutoAllocate(true);
@@ -4342,6 +4343,8 @@ public class NonconformanceService {
         saveTracebilityRequest.setBusinessUnit(request.getBusinessUnit());
         saveTracebilityRequest.setNcRecord(request.getNcRecord());
         saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(saveTracebilityRequest);
+        ncMutipleReceiversListResponse = nonconformanceDAO.getNcMultipleAssociatedReceivers(request.getNcsn(), request.getBusinessUnit());
+        response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
         return response;
     }
     

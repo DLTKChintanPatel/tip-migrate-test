@@ -1560,4 +1560,32 @@ public class InspectionDAO extends BaseDAO {
         List<IpFirstReceipt> response = cr.list();
         return response;
     }
+    
+    public boolean isIPHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("serialNum", serialNumber));
+        cr.add(Restrictions.eq("mrpStatus", "D"));
+        if("P".equals(snUniqueOrSnPn)){
+          cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
+        return (ipTransactList.size() > 0);  
+    }
+    
+    public boolean isIPHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("serialNum", serialNumber));
+        cr.add(Restrictions.eq("mrpStatus", "S"));
+        if("P".equals(snUniqueOrSnPn)){
+          cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
+        return (ipTransactList.size() > 0);  
+    }
 }

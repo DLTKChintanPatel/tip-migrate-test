@@ -113,47 +113,47 @@ public class TestInspectControllerTest {
      * Test of getSerialReworkOrScrap method, of class TestInspectController.
      */
     //@Ignore
-    @Test
-    public void testGetSerialReworkOrScrap() {
-        try {
-            //Arrange
-            SerialReworkScrapRequestDTO request = null;
-            TestInspectController instance = new TestInspectController();
-            SerialReworkScrapResponseDTO expResult = null;
-
-            //Act
-            SerialReworkScrapResponseDTO result = instance.getSerialReworkOrScrap(request);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetSerialReworkOrScrap + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetSerialReworkOrScrap + nullRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testGetSerialReworkOrScrap() {
+//        try {
+//            //Arrange
+//            SerialReworkScrapRequestDTO request = null;
+//            TestInspectController instance = new TestInspectController();
+//            SerialReworkScrapResponseDTO expResult = null;
+//
+//            //Act
+//            SerialReworkScrapResponseDTO result = instance.getSerialReworkOrScrap(request);
+//
+//            //Assert
+//            assertEquals(expResult, result);
+//            System.out.println(testGetSerialReworkOrScrap + nullRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetSerialReworkOrScrap + nullRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getSerialReworkOrScrap method, of class TestInspectController.
      */
     //@Ignore
-    @Test
-    public void testGetSerialReworkOrScrap_EmptyRequest() {
-        try {
-            //Arrange
-            SerialReworkScrapRequestDTO request = new SerialReworkScrapRequestDTO();
-            TestInspectController instance = new TestInspectController();
-
-            //Act
-            SerialReworkScrapResponseDTO result = instance.getSerialReworkOrScrap(request);
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetSerialReworkOrScrap + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetSerialReworkOrScrap + emptyRequest + testFailed + e);
-        }
-    }
+//    @Test
+//    public void testGetSerialReworkOrScrap_EmptyRequest() {
+//        try {
+//            //Arrange
+//            SerialReworkScrapRequestDTO request = new SerialReworkScrapRequestDTO();
+//            TestInspectController instance = new TestInspectController();
+//
+//            //Act
+//            SerialReworkScrapResponseDTO result = instance.getSerialReworkOrScrap(request);
+//            resultValue = result.getMessage();
+//
+//            //Assert
+//            assertTrue(resultValue.contains(expValue));
+//            System.out.println(testGetSerialReworkOrScrap + emptyRequest + testPassed);
+//        } catch (AssertionError e) {
+//            fail(testGetSerialReworkOrScrap + emptyRequest + testFailed + e);
+//        }
+//    }
 
     /**
      * Test of getSerialScrap method, of class TestInspectController.

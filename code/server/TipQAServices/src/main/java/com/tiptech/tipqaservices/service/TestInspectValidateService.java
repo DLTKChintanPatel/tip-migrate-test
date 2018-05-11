@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -74,6 +76,9 @@ public class TestInspectValidateService {
 
     @Autowired
     ValidationService validationService;
+    
+    @Autowired
+    TestInspectService testInspectService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -145,11 +150,28 @@ public class TestInspectValidateService {
 
         // Now for each requestDTO.serialNum we need to see if it's scrapped
         if (isSuccessful && (requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty())) {
-            for (String aSerialNum : requestDTO.getSelectedSerials()) {
-                Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
-                if (isScrap) {
+            if(!isNull(requestDTO.getFromIframe()) && !requestDTO.getFromIframe()){
+                SerialReworkScrapRequestDTO serialScrapDestroyedRequestDTO = new SerialReworkScrapRequestDTO();
+                serialScrapDestroyedRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+                serialScrapDestroyedRequestDTO.setOperation(requestDTO.getOperationCode());
+                serialScrapDestroyedRequestDTO.setPartNumber(requestDTO.getPartNumber());
+                serialScrapDestroyedRequestDTO.setSerialNums(requestDTO.getSelectedSerials());
+                serialScrapDestroyedRequestDTO.setStepOrder(requestDTO.getStepOrder());
+                serialScrapDestroyedRequestDTO.setStepOrderSub(requestDTO.getStepOrderSub());
+                SerialReworkScrapResponseDTO serialScrapDestroyedResponseDTO = testInspectService.getSerialDestroyedOrScrap(serialScrapDestroyedRequestDTO);
+                if(serialScrapDestroyedResponseDTO.getDestroyed()|| serialScrapDestroyedResponseDTO.getScrapped()){
                     isSuccessful = false;
-                    message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.\n");
+                    response.setFailedSerialNumList(serialScrapDestroyedResponseDTO.getSerialNumberList());
+                    message.append("SERIAL_NUM_CANNOT_BE_TRANSACTED");
+                }
+            }
+            else{
+                for (String aSerialNum : requestDTO.getSelectedSerials()) {
+                    Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
+                    if (isScrap) {
+                        isSuccessful = false;
+                        message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.\n");
+                    }
                 }
             }
         }
