@@ -35,11 +35,18 @@ class IpInspectListController extends IpInspectController{
         } else {
             //TODO get sfePwAdmin? will depend on standalone IP reqs
         }
+
+        this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
+        this.ipListGenericName = this.enums.IP_LIST_GRID_GENERIC_NAME;
         
+        this.domain.ipMapSource = new DevExpress.data.DataSource({
+            store: this.domain.ipInspectListGridData,
+            paginate: false
+        });
         
         this.parentScope = $scope.$parent.$parent.vm;
         this.ipListService = ipInspectListService;
-        this.ipInspectListGridContainer = 'ipInspectListGridContainer';
+        //this.ipInspectListGridContainer = 'ipInspectListGridContainer';
         this.ipInspectListgridCanEdit = false;
         this.partOnHold = false;
         this.selectedPartNumber = null;
@@ -56,11 +63,15 @@ class IpInspectListController extends IpInspectController{
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.ipInspectListGridConfig = self.getListGridConfig(self.vari[0]);
-                this.getGridData(self.vari[0]);
+                self.getGridData(self.vari[0]);
             });       
         }
 
         this.activate();
+
+        $scope.$on('IP_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+         });
     }
 
     activate() {
@@ -68,7 +79,7 @@ class IpInspectListController extends IpInspectController{
     }
 
     getListGridConfig(lang) {
-        let self = this;
+        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ipListService.getIpInspectListColumns(lang);
         gridConfig['columnAutoWidth'] = true;
@@ -84,16 +95,59 @@ class IpInspectListController extends IpInspectController{
         gridConfig['paging'] = {
             pageSize: 10
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }        
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            var dataGrid = getGridInstance(this.gridContainer);
+
+            let filter =  dataGrid.getCombinedFilter();
+            $log.info('filter', filter);
+            let sortOptions =  dataGrid.getDataSource().sort();
+            
+            var lastSelectedRow = this.domain.ipSelectRow;
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && lastSelectedRow == null){
+                e.component.selectRowsByIndexes(0);
+                if (e.component.getSelectedRowsData(0)[0]) {
+                    e.component.selectRowsByIndexes(0);
+                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
+                    self.domain.ipSelectRow = e.component.getSelectedRowsData(0)[0];
+                    self.domain.currentIpRecordIndex = 0;
+                }
+            } else if (lastSelectedRow){
+                e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
+                //self.setHeaderInfo(lastSelectedRow, this.parentScope);
+            } 
+
+
+            this.domain.ipMapSource.filter(filter ? filter: null);
+            this.domain.ipMapSource.sort(sortOptions ? sortOptions:null);
+
+            this.domain.currentIpGridResults = this.domain.ipMapSource.store()._array;
+
+            
+            if (filter || sortOptions){
+                this.domain.ipMapSource.load()
+                .done(function (items) {
+                    $log.info('My filtered datasource', items);
+                    self.domain.currentIpGridResults = items;
+                    if(!self.firstLoad){
+                        self.domain.currentIpRecordIndex = 0;
+                        self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                        self.changeSelectedRow();
+                    }
+                    else{
+                        self.firstLoad = false;
+                    }
+                });
+            } 
+        }      
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);     
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.key) {
-                self.domain.selectRow = e.key;
+                self.domain.ipSelectRow = e.key;
                 self.navigateToTab();
             }
         }        
@@ -122,6 +176,14 @@ class IpInspectListController extends IpInspectController{
                         angular.element('#warningMess').modal('show');
                     } else {
                         self.domain.ipInspectListGridData = data.records;
+                        self.domain.ipMapSource = new DevExpress.data.DataSource({
+                            store: self.domain.ipInspectListGridData,
+                            paginate: false
+                        }); 
+                        if ( self.domain.ipInspectListGridData.length > 0 ) {
+                            self.domain.ipSelectRow = null;
+                            self.domain.currentIpRecordIndex = 0;
+                        } 
                     }
                     
                 });
@@ -132,11 +194,16 @@ class IpInspectListController extends IpInspectController{
         }
     }
 
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows([this.domain.ipSelectRow], false);
+    }
     
     navigateToTab() {
+        this.domain.setIsStateFromIpUIConfig(false);
         let ipType = null;
-        if ( this.domain.selectRow.typeCode ) {
-            ipType = this.getIPType(this.domain.selectRow.typeCode)
+        if ( this.domain.ipSelectRow.typeCode ) {
+            ipType = this.getIPType(this.domain.ipSelectRow.typeCode)
         }
         let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
         let dest;

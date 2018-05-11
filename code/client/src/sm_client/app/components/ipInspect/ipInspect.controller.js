@@ -101,7 +101,7 @@ class IpInspectController extends ComponentController {
     }
 
     setConditionalAttributes(self, rec, luobj) {
-        $log.info("setConditionalAttributes", rec, luobj, self.myType);
+        //$log.info("setConditionalAttributes", rec, luobj, self.myType);
         let item;
             
         if ( self.myType ) {
@@ -1002,7 +1002,43 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    
+    allowPrevIP() {
+        if ( this.domain.currentIpRecordIndex > 0 ) {
+            return true;
+        }
+        return false;
+    }
+
+    allowNextIP() {
+        if ( this.domain.currentIpGridResults && this.domain.currentIpRecordIndex < (this.domain.currentIpGridResults.length - 1) ) {
+            return true;
+        }
+        return false;
+    }
+
+    firstIP() {
+        this.domain.currentIpRecordIndex = 0;
+        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+        this.scope.$broadcast('IP_RECORD_CHANGED');
+    }
+
+    prevIP() {
+        this.domain.currentIpRecordIndex--;
+        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+        this.scope.$broadcast('IP_RECORD_CHANGED');
+    }
+
+    nextIP() {
+        this.domain.currentIpRecordIndex++;
+        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+        this.scope.$broadcast('IP_RECORD_CHANGED');
+    }
+
+    lastIP() {
+        this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
+        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+        this.scope.$broadcast('IP_RECORD_CHANGED');
+    }
 }
 
 export default IpInspectController;

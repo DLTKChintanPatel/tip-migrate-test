@@ -28,6 +28,12 @@ class IpInspectIdentController extends IpInspectController{
         this.sfeRO = (this.domain.locus === 'SFE' ? true : false);
 
         this.activate();
+
+        var self = this;
+        $scope.$on('IP_RECORD_CHANGED', function(event,arg){
+            self.unlockIP(false);
+            self.getInspectionData();
+         });
         
     }
 
@@ -80,10 +86,10 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     getInspectionData() {
-        if ( this.domain.selectRow.ipRecordPk ) {
+        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
 
             let params = {
-                "ipRecordPk": this.domain.selectRow.ipRecordPk,
+                "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
                 "lockRecord": this.canEditIP()
             }
             var self = this;
@@ -112,7 +118,8 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     loadUILayout(self){
-        let tcode = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType.typeCode : self.domain.inspectDetails.ipRec.typeCode;
+        self.myType = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType : self.domain.inspectDetails.ipTypeObj;
+        let tcode = self.myType.typeCode;
         let params = {
             loginId : self.userData.loginId,
             screenName : 'ipInspectIdent',
@@ -699,7 +706,6 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     enableDisableShowHideFields(self) {
-        self.myType = self.domain.inspectDetails.ipTypeObj;
         $log.info("enableDisableShowHideFields", self.myType);
 
         // set default readonly...
@@ -877,6 +883,13 @@ class IpInspectIdentController extends IpInspectController{
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
+            },
+            update: function(e, ui) {
+                if ( !ui.item.sortable.received &&
+                    ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
+                    ui.item.sortable.model.isRequired ) {
+                        ui.item.sortable.cancel();
+                }
             }
         }
         
@@ -1085,7 +1098,7 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     unlockIP(cleanup) {
-        if ( this.domain.inspectDetails.ipRec ) {
+        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
             let params = {
                 "ipsn": this.domain.inspectDetails.ipRec.ipsn,
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit

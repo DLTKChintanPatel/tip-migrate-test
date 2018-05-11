@@ -48,28 +48,30 @@ class IpInspectInspectController extends IpInspectController{
     }
 
     getInspectionData() {
-        let params = {
-            "ipRecordPk": this.domain.selectRow.ipRecordPk,
-            "lockRecord": this.canEditIP()
-        }
-        var self = this;
-        this.ipInspectService.getIPInspectDTO(params).then( data => {
-            $log.info("getInspectionData: ", data);
-            if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.warningMessage = vari[0][data.message];
-                } else {
-                    self.warningMessage = data.message;
-                }
-                angular.element('#warningMess').modal('show');
-            } else {
-                this.domain.inspectDetails = data; // TODO
-                angular.copy(this.domain.inspectDetails, this.domain.origDetails);
-                this.inspectionData = this.domain.inspectDetails;
-                this.modified = false;
-                this.activate();
+        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk ) {
+            let params = {
+                "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
+                "lockRecord": this.canEditIP()
             }
-        });
+            var self = this;
+            this.ipInspectService.getIPInspectDTO(params).then( data => {
+                $log.info("getInspectionData: ", data);
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.inspectDetails = data; // TODO
+                    angular.copy(this.domain.inspectDetails, this.domain.origDetails);
+                    this.inspectionData = this.domain.inspectDetails;
+                    this.modified = false;
+                    this.activate();
+                }
+            });
+        }
     }
 
     getGridConfig(lang) {
