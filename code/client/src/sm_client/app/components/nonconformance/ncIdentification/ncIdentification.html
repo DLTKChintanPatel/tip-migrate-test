@@ -55,8 +55,8 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -69,8 +69,8 @@
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal2 fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal2 fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -674,15 +674,17 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelAssociatedWO()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.saveAssociatedWO()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div></button>
+                <!-- rjw: there really is only 1 button option, as there is no cancel. Any changes made
+                to assoc WO happen live -->
+                <!-- <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelAssociatedWO()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button> -->
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal2 fade" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 120px;">
+<div class="modal2 fade" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{vm.vari[0].WO_QTY_TO_NC_HEADER}}</h4>

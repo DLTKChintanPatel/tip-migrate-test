@@ -513,6 +513,10 @@ class ncIdentificationService {
         return this.dataService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(result => result.data);
     }
 
+    updateAssociatedWorkOrders(params){
+        return this.dataService.updateAssociatedWorkOrders(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new ncIdentificationService(dataService);
     }
