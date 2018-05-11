@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -78,7 +79,7 @@ import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
-import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
@@ -118,6 +119,7 @@ import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
@@ -271,7 +273,7 @@ public class NonconformanceService {
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
-    
+
     @Autowired
     private LookupService lookupService;
 
@@ -286,7 +288,7 @@ public class NonconformanceService {
 
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
-    
+
     @Autowired
     private RiTransactDAO riTransactDAO;
 
@@ -1102,9 +1104,9 @@ public class NonconformanceService {
     }
 
     public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
-        doMrbUpload(aNonconformance, "N", "F");  
+        doMrbUpload(aNonconformance, "N", "F");
     }
-    
+
     public void doMrbUploadClose(Nonconform aNonconformance) throws Exception {
         doMrbUpload(aNonconformance, "C", "C");
     }
@@ -2663,7 +2665,7 @@ public class NonconformanceService {
                 nclineListResponse.add(nclineUpdate);
             }
         }
-        
+
         response.setNcLineList(nclineListResponse);
         return response;
     }
@@ -3119,7 +3121,7 @@ public class NonconformanceService {
                             response.setMessage("PHYSICAL_ACCOUNTABILITY_WARN");
                             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
                         }
-                    }        
+                    }
                 }
             }
             else{
@@ -3134,7 +3136,7 @@ public class NonconformanceService {
 
         return aNonconformance;
     }
-    
+
     public boolean isPventClsWOpenCaOk(Nonconform aNonconformance, NcTypeHist ncTypeHistObj) {
         return (ncTypeHistObj.getPventClsWOpnCa().equals("F") || (ncTypeHistObj.getPventClsWOpnCa().equals("T") && !isCaClosed(aNonconformance)));
     }
@@ -4107,7 +4109,7 @@ public class NonconformanceService {
         }
         return response;
     }
-    
+
      public GetNcMultipleReceiverResponseDTO saveNcMultipleReceivers(SaveMultipleReceiverForNcRequestDTO req) throws Exception{
         BigDecimal qtyToAdd = new BigDecimal(BigInteger.ZERO);
         BigDecimal qtyToDeduct = new BigDecimal(BigInteger.ZERO);
@@ -4138,7 +4140,7 @@ public class NonconformanceService {
             NcMultipleReceivers ncMultipleReceiversUpdate = null;
             NcMultipleReceivers fetchedNcMultipleReceivers = null;
             ncMultipleReceivers.setNcsn(req.getNcsn());
-            
+
             boolean found = false;
             for(int i = 0; i < ncMutipleReceiverListFromDb.size() && !found; i++) {
                 if (ncMutipleReceiverListFromDb.get(i).getReceiverNum().equals(ncMultipleReceivers.getReceiverNum())) {
@@ -4183,12 +4185,12 @@ public class NonconformanceService {
         }
         Nonconform ncRecord = updateNcData(qtyToAdd, qtyToDeduct, req.getNcsn(), req.getBusinessUnit(), req.getNcRecord());
         response.setNcRecord(ncRecord);
-        
+
         ncMutipleReceiversListResponse = nonconformanceDAO.getNcMultipleAssociatedReceivers(req.getNcsn(), req.getBusinessUnit());
         response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
         return response;
     }
-     
+
     private BigDecimal deleteReceiverRelatedTracebilityFromNcSerialMasterAndNcSerialCreate(String businessUnit, String receiverNum, long ncsn, BigDecimal qtyToDeduct) throws IllegalAccessException, InvocationTargetException{
         List<RiTransact> riTransactList =  riTransactDAO.getRiTransactByReceiver(businessUnit,receiverNum);
         List<Ncline> ncLines = nonconformanceDAO.getNclines(ncsn, businessUnit);
@@ -4196,7 +4198,7 @@ public class NonconformanceService {
             for(RiTransact riTransact:riTransactList){
                 NcSerialMaster ncSerialMaster = nonconformanceDAO.getNcSerialMasterByModLinkTransactSn(riTransact.getRiTransactSn(), businessUnit, ncsn);
                 if(!isNull(ncSerialMaster)){
-                    qtyToDeduct = qtyToDeduct.add(ncSerialMaster.getQuantity());      
+                    qtyToDeduct = qtyToDeduct.add(ncSerialMaster.getQuantity());
                     if(!isNull(ncLines) && !ncLines.isEmpty()){
                         for(Ncline ncline: ncLines){
                             NcSerialCreate ncSerialCreate = nonconformanceDAO.getNcSerialCreate(ncsn, ncline.getNcLetter(), ncSerialMaster.getNcTransactSn(), businessUnit);
@@ -4214,7 +4216,7 @@ public class NonconformanceService {
         }
         return qtyToDeduct;
     }
-     
+
      private Nonconform updateNcData(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit, Nonconform potentiallyUpdatedNcRecord) throws SQLException, IllegalAccessException, InvocationTargetException{
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
         String[] excludedProperties = {"ncPnDesc", "binLocationCode","unitOfMeasure","mslLevel","ncDateCreat","ncDatePre","ncDateCls","ncDateCca","ncDateDis","ncDateAppr","dueDate","dateModified"};
@@ -4235,7 +4237,7 @@ public class NonconformanceService {
          }
          return ncRecord;
      }
-     
+
     public GetNcMultipleReceiverResponseDTO getNcMultipleReceivers(SaveMultipleReceiverForNcRequestDTO req) throws Exception{
         GetNcMultipleReceiverResponseDTO response = new GetNcMultipleReceiverResponseDTO();
         List<NcMutipleReceiversResponseDTO> ncMutipleReceiversListResponse = new ArrayList<>();
@@ -4243,7 +4245,7 @@ public class NonconformanceService {
         response.setNcMutipleReceiversList(ncMutipleReceiversListResponse);
         return response;
     }
-    
+
     public GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(SaveReceiverTracebilityForNcRequestDTO request) throws Exception{
         List<TraceableElementDTO> elements = new ArrayList<>();
         BigDecimal qtyToAdd = new BigDecimal(BigInteger.ZERO);
@@ -4263,9 +4265,9 @@ public class NonconformanceService {
             }
             elements.add(tracebleRecord);
         }
-        
+
         saveTraceableElements(elements, request.getNcsn());
-        
+
         SaveMultipleReceiverForNcRequestDTO saveReceivers = new SaveMultipleReceiverForNcRequestDTO();
         saveReceivers.setNcMultipleReceiverList(request.getNcMultipleReceiverList());
         saveReceivers.setNcsn(request.getNcsn());
@@ -4278,7 +4280,7 @@ public class NonconformanceService {
             }
         }
         response.setNcRecord(updateNcData(qtyToAdd, BigDecimal.ZERO, saveReceivers.getNcsn(), saveReceivers.getBusinessUnit(), request.getNcRecord()));
-        
+
         if(request.isIsAutoAllocate()){
             List<Ncline> ncLines = nonconformanceDAO.getNclines(request.getNcsn(), request.getBusinessUnit());
             if(!isNull(ncLines) && !ncLines.isEmpty()){
@@ -4301,7 +4303,7 @@ public class NonconformanceService {
                     ncLine.setNdate(dateUtils.getCurrentDBDate());
                     nonconformanceDAO.updateNcLine(ncLine, "", "");
                 }
-            }  
+            }
         }
         else{
             if(!isNull(request.getSelectedNcLetterLines()) && !request.getSelectedNcLetterLines().isEmpty()){
@@ -4329,7 +4331,7 @@ public class NonconformanceService {
         }
         return response;
     }
-    
+
     public BaseDTO autoAllocateReceiverTracebility(GetReceiverTracebilityRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         GetReceiverTracebilityResponseDTO tracebilityData = lookupService.getReceiverTracebility(request);
@@ -4344,8 +4346,6 @@ public class NonconformanceService {
         saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(saveTracebilityRequest);
         return response;
     }
-    
-    
 
     public BaseDTO updatePhysicalAccountability(NcMultipleNcsnRequestDTO req) throws Exception{
         BaseDTO response = new BaseDTO();
@@ -4391,8 +4391,8 @@ public class NonconformanceService {
         return response;
     }
 
-    public NcAssocWorkOrdersListDTO getAssociatedWorkOrders(NcBaseDTO aRequest) throws Exception {
-        NcAssocWorkOrdersListDTO response = new NcAssocWorkOrdersListDTO();
+    public NcAssocWorkOrdersListResponseDTO getAssociatedWorkOrders(NcBaseDTO aRequest) throws Exception {
+        NcAssocWorkOrdersListResponseDTO response = new NcAssocWorkOrdersListResponseDTO();
         if (!isNull(aRequest.getNcsn())) {
             response.setNcsn(aRequest.getNcsn());
             response.setBusinessUnit(aRequest.getBusinessUnit());
@@ -4414,41 +4414,80 @@ public class NonconformanceService {
         return response;
     }
 
-    public BaseDTO updateAssociatedWorkOrders(NcAssocWorkOrdersListDTO aRequest) throws Exception {
-        BaseDTO response = new BaseDTO();
-        if (!isNull(aRequest.getNcsn())) {
-            String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
-            List<NcAssocWorkOrder> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(aRequest.getNcsn(), aRequest.getBusinessUnit(), parentBusinessUnit);
+    public NcAssocWorkOrdersListResponseDTO updateAssociatedWorkOrders(NcAssocWorkOrdersListRequestDTO aRequest) throws Exception {
+        NcAssocWorkOrdersListResponseDTO response = new NcAssocWorkOrdersListResponseDTO();
 
-            List<NcMultipleWorkOrders> deletionList = new ArrayList();
-            List<NcMultipleWorkOrders> insertionList = new ArrayList();
+        long ncsn = aRequest.getNcsn();
+        String businessUnit = aRequest.getBusinessUnit();
+        String parentBusinessUnit = userService.getParentBusinessUnit(businessUnit);
+        List<NcAssocWorkOrder> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(ncsn, businessUnit, parentBusinessUnit);
 
-            // if there are rows in existing list that aren't in new list, remove them
-            multipleWo.forEach((NcAssocWorkOrder element) -> {
-                if (!containsWorkOrder(aRequest.getWorkOrderList(), element.getWorkOrder())) {
-                    NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(aRequest.getNcsn(), element.getWorkOrder(), element.getBusinessUnit(), element.getAddedWoQty());
-                    deletionList.add(workOrder);
+        List<NcMultipleWorkOrders> deletionList = new ArrayList();
+        List<NcMultipleWorkOrders> insertionList = new ArrayList();
+
+        // rjw: Original design was to batch the insert/delete's and perform all
+        //  at once. Complexity comes in from the serial # update/deletes. So
+        //  to make it work the same as the multiple RI it now does each update
+        //  or delete when user performs the action on client. Left the framework
+        //  in place to handle batching as we'll likely want to do that in the
+        //  future with both WO & RI.
+
+        // if there are rows in existing list that aren't in new list, remove them
+        multipleWo.forEach((NcAssocWorkOrder element) -> {
+            if (!containsWorkOrder(aRequest.getWorkOrderList(), element.getWorkOrder())) {
+                NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, element.getWorkOrder(), businessUnit, element.getAddedWoQty());
+                deletionList.add(workOrder);
+            }
+        });
+
+        // if there are rows in new list that aren't in existing list, add them
+        aRequest.getWorkOrderList().forEach((element) -> {
+            if (!containsWorkOrder(multipleWo, element.getWorkOrder())) {
+                NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, element.getWorkOrder(), businessUnit, element.getAddedWoQty());
+                insertionList.add(workOrder);
+            }
+        });
+
+        if (deletionList.size() > 0 || insertionList.size() > 0) {
+            try {
+                nonconformanceDAO.updateNcMultipleWorkOrders(deletionList, insertionList);
+            } catch (Exception ex) {
+               logger.error("Exception occured in updateAssociatedWorkOrders ", ex);
+               response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+               response.setMessage(ex.getMessage());
+           }
+        }
+
+        // Now remove related serial numbers if they exist
+        if (deletionList.size() > 0) {
+            List<NcSerialMaster> serialMasters = new ArrayList();
+            for (NcMultipleWorkOrders workOrder: deletionList) {
+                List<NcSerialMaster> serialMasterList =  nonconformanceDAO.getNcSerialMasterByWorkOrder(workOrder.getWorkOrder(), businessUnit, ncsn);
+                serialMasters.addAll(serialMasterList);
+            }
+            nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, businessUnit, serialMasters);
+        }
+
+        if (insertionList.size() > 0) {
+            if (aRequest.getTraceabilityList().size() > 0) {
+                List<NcSerialMaster> serialMasterList = new ArrayList();
+                for(String item: aRequest.getTraceabilityList()){
+                    NcSerialMaster serialMaster = new NcSerialMaster();
+                    serialMaster.setNcsn(ncsn);
+                    serialMaster.setBusinessUnit(businessUnit);
+                    serialMaster.setQuantity(BigDecimal.ONE);
+                    serialMaster.setSn(item);
+                    serialMasterList.add(serialMaster);
                 }
-            });
-
-            // if there are rows in new list that aren't in existing list, add them
-            aRequest.getWorkOrderList().forEach((element) -> {
-                if (!containsWorkOrder(multipleWo, element.getWorkOrder())) {
-                    NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(aRequest.getNcsn(), element.getWorkOrder(), element.getBusinessUnit(), element.getAddedWoQty());
-                    insertionList.add(workOrder);
-                }
-            });
-
-            if (deletionList.size() > 0 || insertionList.size() > 0) {
-                try {
-                    nonconformanceDAO.updateNcMultipleWorkOrders(deletionList, insertionList);
-                } catch (Exception ex) {
-                   logger.error("Exception occured in updateAssociatedWorkOrders ", ex);
-                   response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                   response.setMessage(ex.getMessage());
-               }
+                
+                nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines());
             }
         }
+
+        NcBaseDTO ncBase = new NcBaseDTO();
+        ncBase.setNcsn(aRequest.getNcsn());
+        ncBase.setBusinessUnit(aRequest.getBusinessUnit());
+        response = getAssociatedWorkOrders(ncBase);
 
         return response;
     }
