@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
@@ -84,6 +86,12 @@ public class AuditTrailService {
         siHistTables.put(RiSrcResultAudit.class, "srcsn");
         siHistTables.put(RiTransactHist.class, "receiverNum");
         auditTralTableByModule.put(EnumTypes.MODULE_NAME.RI.toString(), siHistTables);
+        
+        //IP Inspection audit trail config
+        Map ipHistTables = new LinkedHashMap();
+        ipHistTables.put(IpRecordAudit.class, "ipsn");
+        ipHistTables.put(IpResultAudit.class, "ipsn");
+        auditTralTableByModule.put(EnumTypes.MODULE_NAME.IP.toString(), ipHistTables);
         
     }
     

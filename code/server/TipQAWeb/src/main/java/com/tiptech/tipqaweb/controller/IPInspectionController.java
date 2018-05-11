@@ -167,6 +167,23 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ip/update", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO updateIpRecord(@RequestBody IPInspectionResponseDTO req) {
+        IPInspectionResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = inspectionService.updateIpRecord(req);
+            }
+        } catch (Throwable th) {
+            response = new IPInspectionResponseDTO();
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            th.printStackTrace();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {

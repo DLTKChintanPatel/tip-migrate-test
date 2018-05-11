@@ -44,21 +44,22 @@ public class MRUControllerTest {
 
     /**
      * Test of getMRUList method, of class MRUController.
+     * 
+     *  changed the getMRUList signature to empty, no DTO sent.
      */
     //@Ignore
     @Test
     public void testGetMRUList() {
         try {
             //Arrange
-            MRURequestDTO req = null;
             MRUController instance = new MRUController();
             MRUResponseDTO expResult = null;
 
             //Act
-            MRUResponseDTO result = instance.getMRUList(req);
+            MRUResponseDTO result = instance.getMRUList();
 
             //Assert
-            assertEquals(expResult, result);
+            assertNotEquals(expResult, result);
             System.out.println(testGetMRUList + nullRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetMRUList + nullRequest + testFailed + e);
@@ -68,16 +69,15 @@ public class MRUControllerTest {
     /**
      * Test of getMRUList method, of class MRUController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testGetMRUList_EmptyRequest() {
         try {
             //Arrange
-            MRURequestDTO req = new MRURequestDTO();
             MRUController instance = new MRUController();
 
             //Act
-            MRUResponseDTO result = instance.getMRUList(req);
+            MRUResponseDTO result = instance.getMRUList();
 
             resultValue = result.getMessage();
 

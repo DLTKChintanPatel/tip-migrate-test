@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
-import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -31,6 +31,7 @@ import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
@@ -1262,14 +1263,14 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/getAssociatedWorkOrders", method = RequestMethod.PUT)
     public @ResponseBody
-    NcAssocWorkOrdersListDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
-        NcAssocWorkOrdersListDTO response = null;
+    NcAssocWorkOrdersListResponseDTO getAssociatedWorkOrders(@RequestBody NcBaseDTO req) {
+        NcAssocWorkOrdersListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getAssociatedWorkOrders(req);
             }
         } catch (Exception e) {
-            response = new NcAssocWorkOrdersListDTO();
+            response = new NcAssocWorkOrdersListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
@@ -1279,14 +1280,14 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/updateAssociatedWorkOrders", method = RequestMethod.PUT)
     public @ResponseBody
-    BaseDTO updateAssociatedWorkOrders(@RequestBody NcAssocWorkOrdersListDTO req) {
-        BaseDTO response = null;
+    NcAssocWorkOrdersListResponseDTO updateAssociatedWorkOrders(@RequestBody NcAssocWorkOrdersListRequestDTO req) {
+        NcAssocWorkOrdersListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.updateAssociatedWorkOrders(req);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new NcAssocWorkOrdersListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
