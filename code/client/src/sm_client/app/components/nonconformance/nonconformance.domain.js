@@ -23,6 +23,7 @@ class NonconformanceDomain {
         this.pwAdmin = [];
         this.processEnabled = false;
         this.reassignEnabled = false;
+        this.lockedNcsn = 0;
     }
 
     dumpToLog(){

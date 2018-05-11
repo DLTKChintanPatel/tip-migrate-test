@@ -382,8 +382,10 @@ class ComponentController {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
         for (let j = 0; j < this.tempLayoutArray.length; j++) {
-            for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
-                this.lookUpMap[ temp[i].id] = temp[i];
+            if(this.tempLayoutArray[j]){
+                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    this.lookUpMap[ temp[i].id] = temp[i];
+                }
             }
         }
         return this.lookUpMap;
@@ -421,7 +423,7 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, popupClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
         return elementWithoutDataSources;
     }
 
@@ -465,9 +467,6 @@ class ComponentController {
                 }
                 if (element.drilldownClickEventName) {
                     element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id) };
-                }
-                if (element.popupClickEventName) {
-                    element.popupClickEvent = (id) => { this[element.popupClickEventName](id) };
                 }
             });
         }
@@ -518,7 +517,7 @@ class ComponentController {
     }
 
     /**Merge default and saved layout into one. In saved layout we only care about order of element so we need need only id.**/
-    mergeUiLayout(savedLayout, defaultLayout, allElementsOnScreen){
+    mergeUiLayout(savedLayout, defaultLayout, allSavedElements, allDefaultElements){
 
         /**Need to handle following cases:
         1) User should be able to see newly added element in default layout which is not present in saved layout
@@ -535,7 +534,7 @@ class ComponentController {
         let missingElementInSavedLayout = new Array();
         for(let i=0; i< defaultLayoutTemp.length; i++) {
             //Before adding into missing array, need to check if element is present in other sections
-            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allElementsOnScreen[defaultLayoutTemp[i]]){
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]){
                 //It means element is newly added in current section which is not available in saved layout
                 missingElementInSavedLayout.push(defaultLayoutTemp[i]); 
             }
@@ -543,14 +542,14 @@ class ComponentController {
         //Case 2 - This case is handled automaticaly
         //Case 3
         for(let i=0; i< savedLayoutIds.length; i++) {
-            if(defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allElementsOnScreen[savedLayoutIds[i]]){
+            if(defaultLayoutTemp.indexOf(savedLayoutIds[i]) == -1 && allSavedElements[savedLayoutIds[i]]){
                 //It means element is moved from other section to current section
-                mergedLayout.push(angular.copy(allElementsOnScreen[savedLayoutIds[i]]));
+                mergedLayout.push(angular.copy(allDefaultElements[savedLayoutIds[i]]));
             }
         }
         //Case 4
         for(let i=0; i< defaultLayoutTemp.length; i++) {
-            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allElementsOnScreen[defaultLayoutTemp[i]]){
+            if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && allSavedElements[defaultLayoutTemp[i]]){
                 //It means element is moved to other section
                 for(let j=0; j<mergedLayout.length; j++){
                     if(defaultLayoutTemp[i] == mergedLayout[j].id){
@@ -898,6 +897,7 @@ class ComponentController {
              moduleSn: moduleSn
          }
         return this.dataService.getAuditTrail(params).then(data => {
+            $log.info("showAllAuditTrails data: ", data);
             let response = data.data;
             let message = response.message;
             if (message) {

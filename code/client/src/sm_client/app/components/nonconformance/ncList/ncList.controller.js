@@ -334,23 +334,25 @@ class NcListController extends NonconformanceController {
 
     loadSelectedListRow(selectedListRow) {
         // self.ncsn = nonconformancedomain.selectedListRow.ncsn;
-        let request = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            ncsn: selectedListRow.ncsn,
-            ncnumber: selectedListRow.ncNumber,
-            securityGroups: this.userData.securityGroups,
-            siteCode: this.userData.restrictSupplierSite,
-            supplierNumber: this.userData.restrictSupplier,
-            isNcViewOnly: true
-        }
-        this.dataService.getNcRecord(request)
-        .then(data => {
-            if (!data.message || data.messageType === 'INFO') {
-                this.domain.setNcData(data.data);
-                super.setHeaderInfo(data.data.ncRecord, this.parentScope);
+        if(selectedListRow){
+            let request = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                ncsn: selectedListRow.ncsn,
+                ncnumber: selectedListRow.ncNumber,
+                securityGroups: this.userData.securityGroups,
+                siteCode: this.userData.restrictSupplierSite,
+                supplierNumber: this.userData.restrictSupplier,
+                isNcViewOnly: true
             }
-        });
+            this.dataService.getNcRecord(request)
+            .then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data.data);
+                    super.setHeaderInfo(data.data.ncRecord, this.parentScope);
+                }
+            });
+        }
     }
 
     setPhysAcctButtons(e) {

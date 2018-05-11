@@ -30,7 +30,6 @@ class NonconformanceController extends ComponentController {
         this.deleteHide = false;
         this.saveHide = false;
         this.cancelHide = false;
-        this.lockedNcsn = 0;
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
         if ($state.current.name.includes('shopfloorexecution')) {
@@ -228,7 +227,7 @@ class NonconformanceController extends ComponentController {
     }
 
     unlockNc(ncsn, cleanup) {
-        if (this.lockedNcsn != 0) {
+        if (this.domain.lockedNcsn != 0) {
             let params = {
                 businessUnit: this.userData.businessUnit,
                 loginId: this.userData.loginId,
@@ -237,7 +236,7 @@ class NonconformanceController extends ComponentController {
             }
 
             this.dataService.unlockNc(params, cleanup);
-            this.lockedNcsn = 0;
+            this.domain.lockedNcsn = 0;
         }
     }
 
@@ -249,7 +248,7 @@ class NonconformanceController extends ComponentController {
         }
 
         this.dataService.nonconformanceLock(params);
-        this.lockedNcsn = ncsn;
+        this.domain.lockedNcsn = ncsn;
     }
 
     saveAndCleanup(request, cleanup) {

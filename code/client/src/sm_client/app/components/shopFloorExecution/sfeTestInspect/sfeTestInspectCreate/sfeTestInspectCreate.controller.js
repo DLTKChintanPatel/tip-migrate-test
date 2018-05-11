@@ -15,7 +15,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.$state = $state;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams;
-
         this.dataService = dataService;
         this.service = sfeTestInspectCreateService;
 
@@ -92,6 +91,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.fromGridPartRev = 'false';
         this.needsFailChain = false;
         this.warningMessOkEvent = this.defaultWarningOkEvent;
+        this.dateCodeEntry = {};
+        this.currentDateCodeEntry = {};
 
     }
     initMiscObjects(){
@@ -175,6 +176,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
+        this.hideDateCodeEntry = !(data.snSetup.allowDateCodeEntry === "T")
+        //this.disableDateCodeEntry = data.inspectionQuantity > 1;
         this.setStandardButton();
         this.multiDefectGridConfig = this.getGridConfiguration();
         // this.gridConfiguration = this.getGridConfiguration();
@@ -261,7 +264,47 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         return gridConfig;
     }
+    clearPartial(){
+        $log.info('Reset Partial Data');
+        //clearing fields one by one. commented out lines are fields, 
+        //this.dataObject.loginId; //operator
+        //this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        this.serialNumberList = null //this.serialNumberList[0] = null;
+        //this.dataObject.password;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        //this.serialNumberList[this.serialNumberList.length-1] = null; //don't need if serialNumberList is being reset
+        this.domain.currentOperationInfo.woOperationStepRecord.workCenter = null;
+        //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+        this.domain.selectedWorkOrderData.partNumber = null;
+        this.dataObject.resultRemarks = '';
+        this.resultAttachSettings.attachmentGrp = 0;
+        this.dataObject.itemMasterPartRev = null;
+        this.inspQty = 0;
+        this.dataObject.defectQty = 0;
+        this.dataObject.selectedDefectCode = 0; //ng-change sets the codeDesc field
+        this.componentDetails.partNumber = null;
+        this.componentDetails.serialNumber = null;
+        this.componentDetails.operatorResponsible = null;
+        this.componentDetails.refDesignator = null;
+        this.componentDetails.dateCode = null;
+        this.componentDetails.lotCode = null;
+        this.componentDetails.traceCode = null;
+        this.componentDetails.supplier = null;
+        this.componentDetails.siteCode = null;
+        
+        this.isMultiple = false; //set to single Defect
+        this.dataObject.isPass = true;
+        //TODO clearing dateCodeEntry, clear other values once this is saved properly.
+        this.currentDateCodeEntry = {};
+    
 
+    }
+    clearAll(){
+        $log.info('Reset All Data');
+        this.clearPartial();
+        this.dataObject.loginId = this.userData.loginId;//set to current user
+        this.dataObject.password = "";
+    }
     cellPrepared(e){
         e.cellElement.mousemove( () => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
@@ -1679,7 +1722,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
     }
-
+    openDateCodeEntry(){
+        this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
+    }
+    saveDateCodeEntry(){
+        this.dateCodeEntry = angular.copy(this.currentDateCodeEntry);
+    }
+    resetDateCodeEntry(){
+        this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
+    }
     setForceCompDetailParam(data){
         if(this.dataObject.selectedDefectCode != "0"){
             for(var i=0; i<data.defectCodeList.length; i++){

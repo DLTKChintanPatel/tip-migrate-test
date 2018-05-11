@@ -717,16 +717,16 @@ class ncClosureController extends NonconformanceController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]);       
                     if (uiLayoutObj.generalView) {
-                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.standardView) {
-                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.NCDrawerView) {
-                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allElementsById);
+                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                     }
                 }
             }

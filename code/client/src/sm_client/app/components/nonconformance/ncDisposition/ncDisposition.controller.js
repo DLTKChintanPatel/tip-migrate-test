@@ -93,9 +93,9 @@ class ncDispositionController extends NonconformanceController {
                 businessUnit: this.ncRecord.businessUnit
             }
             this.ncDispositionService.getNcMutipleReceivers(params).then(data =>{
-                if(data.message){ 
-                    //Show Error or No? 
-                
+                if(data.message){
+                    //Show Error or No?
+
                 }
                 else{
                     if(data.ncMutipleReceiversList && data.ncMutipleReceiversList > 0){
@@ -523,18 +523,7 @@ class ncDispositionController extends NonconformanceController {
         this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
         this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
         this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
- 		if(this.ncType.activateDispositionManager == 'T'){
-            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
-            this.taskPlanHide = true;
-        }
-            this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
-            if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
-                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
-            }
-            else{
-                this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
-            }    
-        
+
         this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
         this.setElementState("lineQty", !this.isNcNonTraceable, "O", "F");
 
@@ -544,6 +533,20 @@ class ncDispositionController extends NonconformanceController {
         if (validate == "O") {
             this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
         }
+
+        // rjw: duplicate, validation rules already implemented
+        // if(this.ncType.activateDispositionManager == 'T'){
+        //     this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+        //     this.taskPlanHide = true;
+        // }
+
+        // this.lookUpUIElementById["detailTaskPlanReq"].detailTaskPlanReq = this.ncType.activateTaskPlanningDis
+        // if(this.ncData.ncPwadminObject.allowEditTaskPlanReq == 'T' && this.isNcViewOnly == false){
+        //     this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = false;
+        // }
+        // else{
+        //     this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
+        // }
 
         let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1")? "T": "F";
         validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2")? "O": "D";
@@ -1445,16 +1448,16 @@ class ncDispositionController extends NonconformanceController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]); 
                     if(uiLayoutObj.generalView) {
-                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.NCDrawerView) {
-                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allElementsById);
+                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                     }
                 }
             }

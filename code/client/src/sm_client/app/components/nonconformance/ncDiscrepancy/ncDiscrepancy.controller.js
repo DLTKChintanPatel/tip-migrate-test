@@ -865,6 +865,20 @@ class ncDiscrepancyController extends NonconformanceController {
                 if (this.isRequiredQty("defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED)) {
                     return false; }
 
+                // rjw: duplicate, validation rules already implemented
+                // if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].lineQty) || this.ncDiscrepancyData.nclines[i].lineQty > this.ncRecord.ncQtyNc){
+                //     this.lookUpUIElementById["lineQty"].drawRedBorder = true;
+                //     this.warningMessage = this.vari[0].LETTER_QTY_MORE_THAN_NC_QTY + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                //     angular.element('#warningMess').modal('show');
+                //     return false;
+                // }
+                // if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty) || this.ncDiscrepancyData.nclines[i].defectQty < this.ncDiscrepancyData.nclines[i].lineQty){
+                //     this.lookUpUIElementById["defectQty"].drawRedBorder = true;
+                //     this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
+                //     angular.element('#warningMess').modal('show');
+                //     return false;
+                // }
+
                 if(this.lookUpUIElementById["defectQty"].isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty){
                     this.lookUpUIElementById["defectQty"].drawRedBorder = true;
                     this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncLineItem.ncLetter;
@@ -902,18 +916,6 @@ class ncDiscrepancyController extends NonconformanceController {
                             return false;
                         }
                     }
-                }
-            if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].lineQty) || this.ncDiscrepancyData.nclines[i].lineQty > this.ncRecord.ncQtyNc){
-                this.lookUpUIElementById["lineQty"].drawRedBorder = true;
-                this.warningMessage = this.vari[0].LETTER_QTY_MORE_THAN_NC_QTY + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
-                angular.element('#warningMess').modal('show');
-                return false;
-            }
-            if(this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].defectQty) || this.ncDiscrepancyData.nclines[i].defectQty < this.ncDiscrepancyData.nclines[i].lineQty){
-                this.lookUpUIElementById["defectQty"].drawRedBorder = true;
-                this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
-                angular.element('#warningMess').modal('show');
-                return false;
                 }
             }
 
@@ -1468,11 +1470,11 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncData.nclines[lineIndex].isTextRevised = 'T'
                 }else{
                     this.ncData.nclines[lineIndex].ncDesc = '';
+                }
+                deferred.resolve([]);
             }
-            deferred.resolve([]);
+            return deferred.promise;
         }
-        return deferred.promise;
-    }
     }
 
     loadInvestMemoTextForLetter(lineIndex){
@@ -1572,16 +1574,16 @@ class ncDiscrepancyController extends NonconformanceController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
-                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]);
                     if(uiLayoutObj.generalView) {
-                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allElementsById);
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.NCDrawerView) {
-                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allElementsById);
+                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                     }
                 }
             }
@@ -1712,8 +1714,12 @@ class ncDiscrepancyController extends NonconformanceController {
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
         }
-        gridConfig['paging'] = {
-            pageSize: 5
+        // gridConfig['paging'] = {
+        //     pageSize: 5
+        // }
+        gridConfig['height'] = 300;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);

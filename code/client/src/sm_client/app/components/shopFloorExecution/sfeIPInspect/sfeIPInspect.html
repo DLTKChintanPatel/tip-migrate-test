@@ -21,10 +21,10 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveIP()" ng-click="vm.saveIP()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIP()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveIP()" ng-click="vm.cancelIPChanges()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIPChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
         </div>
@@ -119,23 +119,23 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
 
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipfactoryfindform>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiplocationfindform>
 
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprojectfindform>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkorderfindform>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
 
-<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkcenterfindform>
 
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprogramfindform>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcontractfindform>
 
 <!-- <tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform> -->
 
