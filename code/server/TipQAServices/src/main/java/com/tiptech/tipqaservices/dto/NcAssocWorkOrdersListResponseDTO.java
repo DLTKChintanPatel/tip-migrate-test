@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import java.util.List;
@@ -8,7 +9,8 @@ import java.util.List;
  *
  * @author rjw
  */
-public class NcAssocWorkOrdersListDTO extends BaseDTO{
+public class NcAssocWorkOrdersListResponseDTO extends BaseDTO{
+
     private Long ncsn;
     private String businessUnit;
     private List<NcAssocWorkOrder> workOrderList;
