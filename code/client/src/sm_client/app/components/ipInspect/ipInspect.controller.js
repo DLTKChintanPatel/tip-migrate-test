@@ -36,7 +36,7 @@ class IpInspectController extends ComponentController {
         this.newRec = {};
         this.banner = "";
 
-        this.flagChange = false;
+        this.domain.flagChange = false;
         
         // this.activate();
         var self = this;
@@ -69,7 +69,17 @@ class IpInspectController extends ComponentController {
     }
 
     setFlagChange(newVal) {
-        this.flagChange = newVal
+        this.domain.setFlagChange(newVal);
+    }
+
+    getFlagChange() {
+        return this.domain.getFlagChange();
+    }
+
+    noSaveCancel() {
+        let result = this.domain.getFlagChange() ? false : true;
+        $log.info("noSaveCancel: ", result);
+        return result;
     }
 
     loadCreateUILayout(){    
@@ -101,7 +111,7 @@ class IpInspectController extends ComponentController {
     }
 
     setConditionalAttributes(self, rec, luobj) {
-        //$log.info("setConditionalAttributes", rec, luobj, self.myType);
+        $log.info("setConditionalAttributes", self.myType);
         let item;
             
         if ( self.myType ) {
@@ -605,7 +615,7 @@ class IpInspectController extends ComponentController {
                 $log.info("saveNewIpRecord: ", data);
                 if ( data.message ) {
                     self.lookupOjb = self.lookUpCreateElementById;
-                    self.handleValidationErrors(data.message, self.lookUpCreateElementById);
+                    self.handleValidationErrors(data.message);
                 } else {
                     angular.element("#ipCreateModal").modal("hide");
                     if ( data.ipRec ) {
@@ -651,7 +661,7 @@ class IpInspectController extends ComponentController {
                 let valType = errors[key][0];
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
-                    luobj[key].drawRedBorder = true;
+                    self.lookupOjb[key].drawRedBorder = true;
                     // 
                     ekey = errors[key][1];
                     str = self.vari[0][ekey]
@@ -686,24 +696,28 @@ class IpInspectController extends ComponentController {
             let key = this.savedDataWarningMsgs[0][0];
             let ekey = this.savedDataWarningMsgs[0][1];
             let dkey = this.lookupOjb[key].displayLabelID;
-            // Have to handle FORCE_MATCHING_PART differently
+            
             this.focusId = key;
-            this.warningMessage = this.vari[0][ekey];
-            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][dkey]);
+            this.createWarningMessage = this.vari[0][ekey];
+            this.createWarningMessage = this.createWarningMessage.replace("%1%", this.vari[0][dkey]);
             
             angular.element('#warningMessYesNo').modal('show');
             return false;
         } else {
+            $log.info("showNextWarn-save: ", this.ipDto);
             this.saveFunc();
             return true;
         }
     }
 
     clickWarningYes(){
-        let index = this.savedDataWarningMsgs.indexOf(this.focusId)
+        var self = this;
+        let index = this.savedDataWarningMsgs.findIndex(function(element) {
+            return element[0] == self.focusId;
+          });
         
         if(index > -1){
-            this.savedDataWarningMsgs.splice(index,1)
+            this.savedDataWarningMsgs.splice(index,1);
             this.ipDto.userAcceptedWarnings.push(this.focusId);
         }
 

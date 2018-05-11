@@ -92,9 +92,10 @@ class IpInspectListController extends IpInspectController{
             'editing.allowDeleting': false, 
             'editing.allowAdding': false, 
         }
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
+        gridConfig.paging.enabled = false;
+        gridConfig['scrolling'] = {
+            mode: 'virtual'
+        };
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);

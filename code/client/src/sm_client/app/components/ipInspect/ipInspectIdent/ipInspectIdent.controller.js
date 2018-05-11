@@ -159,11 +159,11 @@ class IpInspectIdentController extends IpInspectController{
                 }
             }
              
-            self.assignViewDataSources(self.criticalView, self.adminDrawerView);
             self.initUISortingOptions();
             let combinedArrayOfAllSection = [self.criticalView, self.adminDrawerView];
             self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             self.enableDisableShowHideFields(self);
+            self.assignViewDataSources(self.criticalView, self.adminDrawerView);
         });
     }
 
@@ -212,7 +212,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "inspStatus",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "iptype",
@@ -224,7 +224,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "iptype",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "partNumber",
@@ -237,7 +237,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partNumber",
                 ngClickEventName: "openPartFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "partDesc",
@@ -249,7 +249,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partDesc",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "partRevision",
@@ -261,7 +261,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partRevision",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "partCriticalityCode",
@@ -273,7 +273,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partCriticalityCode",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "commRefNum",
@@ -286,7 +286,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "commRefNum",
                 ngClickEventName: "openCommodityFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "partGroup",
@@ -299,7 +299,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partGroup",
                 ngClickEventName: "openPartGroupFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "productGroup",
@@ -312,7 +312,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "productGroup",
                 ngClickEventName: "openProdGroupFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "productSubgroup",
@@ -325,7 +325,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "productSubgroup",
                 ngClickEventName: "openProdSubGroupFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "location",
@@ -337,7 +337,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "location",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "factoryCode",
@@ -349,7 +349,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "factoryCode",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "warehouse",
@@ -361,7 +361,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "warehouse",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "workOrder",
@@ -374,7 +374,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "workOrder",
                 ngClickEventName: "openWorkOrderFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "operationCode",
@@ -386,7 +386,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "operationCode",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "currentOperDesc",
@@ -398,7 +398,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "currentOperDesc",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "stepOrder",
@@ -410,7 +410,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "stepOrder",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "stepOrderSub",
@@ -422,7 +422,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "stepOrderSub",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "workCenter",
@@ -435,7 +435,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "workCenter",
                 ngClickEventName: "openWorkCenterFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "drawingRev",
@@ -447,7 +447,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "drawingRev",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "programCode",
@@ -460,7 +460,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "programCode",
                 ngClickEventName: "openProgramFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "salesOrderNumber",
@@ -472,7 +472,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "salesOrderNumber",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "salesOrderLineNumber",
@@ -484,7 +484,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "salesOrderLineNumber",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "customerNumber",
@@ -497,7 +497,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "customerNumber",
                 ngClickEventName: "openCustomerFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "contract",
@@ -510,7 +510,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "contract",
                 ngClickEventName: "openContractFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "project",
@@ -523,7 +523,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "project",
                 ngClickEventName: "openProjectFind",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "fracasIdentifier",
@@ -535,7 +535,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "fracasIdentifier",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "lotQty",
@@ -547,7 +547,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "lotQty",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "typeCode",
@@ -559,7 +559,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "typeCode",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "hostOrderNumber",
@@ -571,7 +571,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "hostOrderNumber",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "partPlanner",
@@ -584,7 +584,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "partPlanner",
                 ngClickEventName: "findPlanner",
-                ngChangeEventName: "validatePlanner"
+                ngChangeEventName: "valChanged"
 
             },
             {
@@ -597,7 +597,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "orderDate",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "dueDate",
@@ -609,7 +609,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "dueDate",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "dateInsp",
@@ -621,7 +621,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "dateInsp",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "startedBy",
@@ -633,7 +633,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "startedBy",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "workSupervisor",
@@ -646,7 +646,7 @@ class IpInspectIdentController extends IpInspectController{
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "workSupervisor",
                 ngClickEventName: "findSuper",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "mfgProcessRef",
@@ -658,7 +658,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "mfgProcessRef",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "mfgPartNumber",
@@ -670,7 +670,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "mfgPartNumber",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "supplierPartNumber",
@@ -682,7 +682,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "supplierPartNumber",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
             {
                 id: "reinspect",
@@ -694,7 +694,7 @@ class IpInspectIdentController extends IpInspectController{
                 drawRedBorder: false,
                 dataSourceName: "domain.inspectDetails.ipRec",
                 bindValue: "reinspect",
-                ngChangeEventName: "setHasChanged"
+                ngChangeEventName: "valChanged"
             },
         ];
 
@@ -708,9 +708,11 @@ class IpInspectIdentController extends IpInspectController{
     enableDisableShowHideFields(self) {
         $log.info("enableDisableShowHideFields", self.myType);
 
-        // set default readonly...
+        // set default readonly and change...
         Object.keys(self.lookUpUIElementById).forEach(function(key) {
-            self.lookUpUIElementById[key].isReadOnly = false;
+            let item = self.lookUpUIElementById[key];
+            item.isReadOnly = false;
+            item.ngChangeEventName = "valChanged";
           });
         // special readonly
         self.lookUpUIElementById["ipsn"].isReadOnly = true;
@@ -1109,21 +1111,33 @@ class IpInspectIdentController extends IpInspectController{
     }
 
     saveIP() {
+        $log.info("saveIP");
         if ( this.flagChange ) {
             this.ipIdentService.saveIPInspectDTO(this.domain.inspectDetails).then( data => {
-                $log.info("saveNewIpRecord: ", data);
+                $log.info("saveIP: ", data);
                 if ( data.message ) {
-                    super.lookupOjb = self.lookUpUIElementById;
+                    self.lookupOjb = self.lookUpUIElementById;
                     self.handleValidationErrors(data.message);
                 } else {
                    if ( data ) {
                         self.domain.inspectDetails = data;
+                        self.domain.origDetails = angular.copy(self.domain.inspectDetails);
+                        this.domain.setFlagChange(false);
                     }
                     //TODO 
                     this.navigateToIdentTab();
                 }
             });
         }
+    }
+
+    cancelIPChanges() {
+        this.domain.inspectDetails = angular.copy(this.domain.origDetails);
+        this.domain.setFlagChange(false);
+    }
+
+    valChanged() {
+        this.domain.setFlagChange(true);
     }
 
 }

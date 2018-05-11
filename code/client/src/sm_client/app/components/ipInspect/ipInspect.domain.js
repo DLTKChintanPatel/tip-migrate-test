@@ -12,6 +12,7 @@ class IpInspectDomain {
         this.origDetails = {};
         this.ipSelectRow = { };
         this.ipInspectListGridData = [];
+        this.flagChange = false;
     }
 
     clear() {
@@ -21,6 +22,14 @@ class IpInspectDomain {
         this.origDetails = {};
         this.ipSelecRow = {};
         this.clearMemoText();
+    }
+
+    getFlagChange() {
+        return this.flagChange;
+    }
+
+    setFlagChange(newVal) {
+        this.flagChange = newVal ? true : false;
     }
 
     setIsStateFromIpUIConfig(value){
