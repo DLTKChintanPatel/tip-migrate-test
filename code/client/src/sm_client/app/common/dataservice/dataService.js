@@ -1060,10 +1060,13 @@ class DataService {
         return this.doPut('sf/deleteTool', params, true);
     }
     getSerialReworkOrScrap(params) {
-	return this.doPut('testInspect/serialRework', params, false);
+	    return this.doPut('testInspect/serialRework', params, false);
+    }
+    getSerialScrapOrDestroyed(params){
+        return this.doPut('testInspect/serialDestroyedScrap', prams);
     }
     getSerialRework(params) {
-	return this.doPut('testInspect/serialRework', params, false);
+	    return this.doPut('testInspect/serialRework', params, false);
     }
     getSerialScrap(params) {
     	return this.getSerialRework(params);

@@ -746,7 +746,15 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         let params = this.setBaseParams();
         this.service.validateTestInspect(params).then(validRtn => {
             this.validRtn = validRtn;
-            if (validRtn.data.validated && validRtn.data.askToContinue) {
+            if(!validRtn.data.validated && (validRtn.data.message == 'SERIAL_NUM_CANNOT_BE_TRANSACTED')){
+                let stringOfFailedSerials = ""
+                for(let i = 0; i< validRtn.data.failedSerialNumList.length; i++){
+                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.data.failedSerialNumList[i]
+                }
+                this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED
+                this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
+                angular.element('#warningMess').modal('show');
+            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
                 this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');  

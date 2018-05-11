@@ -3244,6 +3244,21 @@ class NcIdentificationController extends NonconformanceController {
         if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
             let nonconform = angular.copy(this.ncRecord)
             this.changeDatesToDbCompatibleFormat(nonconform);
+            let ncMultipleReceiverList = []
+            for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
+                let ncMutipleReceivers = {
+                    ncMultipleReceiversPk : this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
+                    ncsn: this.assocaitedReceiversGridData[i].ncsn,
+                    receiverNum: this.assocaitedReceiversGridData[i].receiverNum,
+                    poNumber: this.assocaitedReceiversGridData[i].poNumber,
+                    lineNumber: this.assocaitedReceiversGridData[i].lineNumber,
+                    businessUnit: this.assocaitedReceiversGridData[i].businessUnit,
+                    addedReceiverQty: this.assocaitedReceiversGridData[i].addedReceiverQty,
+                    releaseNum: this.assocaitedReceiversGridData[i].releaseNum,
+                    lotQty: this.assocaitedReceiversGridData[i].lotQty
+                }
+                ncMultipleReceiverList.push(ncMutipleReceivers)
+            }
             let params = {
                 businessUnit: this.newlyAddedReceiverRow.businessUnit,
                 receiverNum: this.newlyAddedReceiverRow.receiverNum,
@@ -3252,6 +3267,7 @@ class NcIdentificationController extends NonconformanceController {
                 isLotAndSerialized: this.newlyAddedReceiverRow.isLotAndSerialized,
                 ncsn: this.ncRecord.ncsn,
                 modLinkFrom: this.ncRecord.modLinkFrom, 
+                ncMultipleReceiverList: ncMultipleReceiverList,
                 ncRecord: nonconform
             }
             this.ncIdentificationService.autoAllocateReceiverTracebility(params).then(data =>{
