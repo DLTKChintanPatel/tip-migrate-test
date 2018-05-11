@@ -2395,11 +2395,11 @@ class NcIdentificationController extends NonconformanceController {
                 dataSource: 'vm.results',
             }
             gridConfig['onContentReady'] = (e) => {
-                // if (self.repaintGrid) { // grid isn't always loading showing all data
-                //     self.repaintGrid = false;
-                //     var dataGrid = getGridInstance(self.associatedWoListGridContainer);
-                //     dataGrid.refresh();
-                // }
+                if (self.repaintGrid) { // grid isn't always loading showing all data
+                    self.repaintGrid = false;
+                    var dataGrid = getGridInstance(self.associatedWoListGridContainer);
+                    dataGrid.refresh();
+                }
                 this.selectWOGridRow(this.assocWoIndex);
             }
             gridConfig['onSelectionChanged'] = (e) => {
@@ -3235,7 +3235,6 @@ class NcIdentificationController extends NonconformanceController {
         if (!this.isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
             this.cleanupAssocWO();
             angular.element('#associatedWorkOrders').modal('show');
-            this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
             let params = {
                 "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.ncRecord.businessUnit
@@ -3247,6 +3246,7 @@ class NcIdentificationController extends NonconformanceController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     var statusArr = ['NEW', 'SPR', 'WPD', 'WD', 'WCA'];
+                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
                     this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
                     this.addingAssociatedWO = true;
                     this.associatedWoListGridData = data.data.workOrderList;
@@ -3306,6 +3306,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.ncSerials == "F") {
                 if (self.ncType.adjustNcQtyToWoQty == "T") {
                     self.appendAssocWO(self.assocWo);
+                    this.updateAssociatedWO(null, null);
                 } else {
                     self.woQtyMax = workOrder.orderQty;
                     angular.element('#assocWoQty').modal('show');
@@ -3326,6 +3327,7 @@ class NcIdentificationController extends NonconformanceController {
     assocWoQtyAccept(){
         angular.element('#asssocWoQty').modal('hide');
         this.appendAssocWO(this.assocWo);
+        this.updateAssociatedWO(null, null);
     }
 
     appendAssocWO(workOrder) {
@@ -3395,6 +3397,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openAllocateDeallocateWorkOrderModal(){
         this.tracebilityMode = 'WO';
+        angular.element("#allocateDeallocateTraceableModal").modal("show");
 
         let params ={
             partNumber: this.ncRecord.ncPn,
@@ -3408,7 +3411,6 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             }
             else{
-                angular.element("#allocateDeallocateTraceableModal").modal("show");
                 this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
                 this.traceGridData = [];
                 this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
@@ -3441,6 +3443,35 @@ class NcIdentificationController extends NonconformanceController {
         this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
     }
 
+    autoAllocateWorkOrderTracebility(){
+        $log.info("autoAllocateWorkOrderTracebility");
+        let params ={
+            partNumber: this.ncRecord.ncPn,
+            workOrder: this.assocWo.workOrder,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findSerialAssignList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                let serials = data.data.serialAssignList;
+                let serialNumbers = []
+                for (let i=0; i < serials.length; i++) {
+                    serialNumbers.push(serials[i].serialnum);
+                }
+                let selectedNcLetterLines = []
+                if(this.ncData.nclines && this.ncData.nclines.length > 0){
+                   selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
+                }
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+            }
+        });
+    }
+
     updateAssociatedWO(selectedNcLetterLines, serialNumbers) {
         let params = {
             ncsn: this.ncRecord.ncsn,
@@ -3449,7 +3480,7 @@ class NcIdentificationController extends NonconformanceController {
             workOrderList: this.associatedWoListGridData,
             selectedNcLetterLines: selectedNcLetterLines,
             traceabilityList: serialNumbers,
-            ncRecord: this.ncRecord
+            isSerialized: (this.ncRecord.ncSerials == 'T')
         }
 
         this.ncIdentificationService.updateAssociatedWorkOrders(params).then(data =>{
@@ -3486,23 +3517,6 @@ class NcIdentificationController extends NonconformanceController {
 
     }
 
-    autoAllocateWorkOrderTracebility(){
-        $log.info("autoAllocateWorkOrderTracebility");
-        // if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
-        //     let params = {
-        //         businessUnit: this.newlyAddedReceiverRow.businessUnit,
-        //         receiverNum: this.newlyAddedReceiverRow.receiverNum,
-        //         isLotControlled: this.newlyAddedReceiverRow.isLotControlled,
-        //         isSerialized: this.newlyAddedReceiverRow.isSerialized,
-        //         isLotAndSerialized: this.newlyAddedReceiverRow.isLotAndSerialized,
-        //         ncsn: this.ncRecord.ncsn,
-        //         modLinkFrom: this.ncRecord.modLinkFrom
-        //     }
-        //     this.ncIdentificationService.autoAllocateReceiverTracebility(params).then(data =>{
-        //         this.refreshAssociatedReceiverGridData(data)
-        //     });
-        // }
-    }
 }
 
 export default NcIdentificationController;

@@ -1575,7 +1575,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                     let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]); 
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]);
                     if(uiLayoutObj.generalView) {
                         this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
@@ -1714,8 +1714,12 @@ class ncDiscrepancyController extends NonconformanceController {
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
         }
-        gridConfig['paging'] = {
-            pageSize: 5
+        // gridConfig['paging'] = {
+        //     pageSize: 5
+        // }
+        gridConfig['height'] = 300;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
