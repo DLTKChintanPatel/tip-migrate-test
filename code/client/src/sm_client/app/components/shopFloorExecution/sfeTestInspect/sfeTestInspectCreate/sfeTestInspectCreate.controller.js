@@ -15,7 +15,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.$state = $state;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams;
-
         this.dataService = dataService;
         this.service = sfeTestInspectCreateService;
 
@@ -278,7 +277,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         this.domain.selectedWorkOrderData.partNumber = null;
         this.dataObject.resultRemarks = '';
-        this.standardRemarkAttachSettings.attachmentGrp = null;
+        this.resultAttachSettings.attachmentGrp = 0;
         this.dataObject.itemMasterPartRev = null;
         this.inspQty = 0;
         this.dataObject.defectQty = 0;
@@ -297,7 +296,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.isPass = true;
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
-
+    
 
     }
     clearAll(){
