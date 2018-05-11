@@ -14,18 +14,18 @@
                 <input type="number" class="form-control" readonly ng-model="vm.domain.selectRow.revision" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <button class="btn btn-md btn-primary" ng-click="vm.auditTrail()" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disable="vm.sfeRO" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
@@ -62,3 +62,60 @@
 <tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm"></tipcommodityfindform>
+
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
+
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
+
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+
+<!-- Audit trail grid model -->
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>   
+            </div>
+            <div class="modal-body">
+                {{vm.auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
+                        <div class="panel panel-default panel-border" id="panel1{{$index}}">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.auditTrailGridHeaders[$index]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tipgrid 
+                                        gridcontainer= "vm.auditTrailGridContainers[$index]" 
+                                        gridconfig= "vm.auditTrailGridConfigs[$index]" 
+                                        results= "vm.auditTrailGridData[$index]" 
+                                        gridcanedit= "false">
+                                    </tipgrid>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

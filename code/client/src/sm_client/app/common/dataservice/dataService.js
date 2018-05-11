@@ -186,15 +186,14 @@ class DataService {
 
      setMRUToDb(){
         var abs = JSON.stringify(this.MRU);
-        let a={loginId: this.getUser().getUserData().loginId,
+        let a={
             lData: abs
         };
         return this.doPut('setMRUList',a);
     }
 
-    getMRUfromDb(loginId){
-
-        return this.doPut('getMRUList',{"loginId": "admin"});
+    getMRUfromDb(){
+        return this.doPut('getMRUList');
     }
 
 
@@ -459,6 +458,10 @@ class DataService {
 
     createIpRecord(params) {
         return this.doPut('ip/create', params);
+    }
+
+    updateIpRecord(params) {
+        return this.doPut('ip/update', params);
     }
 
     getTcSetup(qryParms) {
