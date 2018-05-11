@@ -55,8 +55,8 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -69,8 +69,8 @@
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal2 fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal2 fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
@@ -489,7 +489,24 @@
 <div class="modal" id="associatedReceiverModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].ASSOCIATE_RECEIVERS}}</h5>
+            </div>
             <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncNumber">{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncNumber" ng-disabled="true" ng-value="vm.ncRecord.ncnumber">
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="ncPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" id="ncPartNumber" ng-disabled="true" ng-value="vm.ncRecord.ncPn">
+                    </div>
+                    <div class="col-xs-12 col-md-4">
+                        <label for="assocRecNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <input type="text" class="form-control" id="assocRecNum" ng-disabled="true"  ng-value="vm.currentAssocReceiver.receiverNum">
+                    </div>
+                </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <button class="btn" title="New" ng-disabled="false"  ng-click="vm.addNewReceivers()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
@@ -560,7 +577,7 @@
 </div> -->
 
 <!--Alllocate/Deallocate Modal for Receiver  -->
-<div class="modal" id="allocateDeallocateReceiverModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
+<div class="modal2" id="allocateDeallocateTraceableModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog model-md" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -604,14 +621,14 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveNcMultipleReceiversTracebility()">{{vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveAllocateDeallocateTraceable()">{{vm.vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!--NC Letter Select Modal model -->
-<div class="modal" id="selectNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1200;margin-top: 250px;">
+<div class="modal2" id="selectNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document" >
         <div class="modal-content">
             <!-- <div class="modal-header">
@@ -626,14 +643,14 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" data-dismiss="modal" ng-click="vm.saveReceiverTracebility()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" data-dismiss="modal" ng-click="vm.saveAssociatedTracebility()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="associatedWorkOrders" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 10%;">
+<div class="modal fade" id="associatedWorkOrders" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 10px;">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{vm.vari[0].ASSOCIATED_WORK_ORDERS}}</h4>
@@ -674,33 +691,34 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelAssociatedWO()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.saveAssociatedWO()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div></button>
+                <!-- rjw: there really is only 1 button option, as there is no cancel. Any changes made
+                to assoc WO happen live -->
+                <!-- <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.cancelAssociatedWO()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL}}</div></button> -->
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal2 fade" id="asssocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 120px;">
+<div class="modal2 fade" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{vm.vari[0].WO_QTY_TO_NC_HEADER}}</h4>
             </div>
-
-            <div class="modal-body" style="white-space:pre-line;">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-10">
+            <div class="modal-body">
+                <div class="row margin-betn-divs">
+                    <div class="col-sm-9"  style="text-align:right; margin-top:10px;">
                         <label>{{vm.vari[0].WO_QTY_TO_ADD}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-3">
                         <input type="number" class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}"/>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.assocWoQtyAccept()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal"><div class="fixed-length" style="width: 55px;" >{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.assocWoQtyAccept()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -509,16 +509,16 @@ class CaClosureController extends CorrectiveActionController {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
-                    let allElementsById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.teamRecognitionView, this.adminDrawerView]);
                     if(uiLayoutObj.generalView) {
-                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allElementsById);
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.teamRecognitionView) {
-                        this.teamRecognitionView = this.mergeUiLayout(uiLayoutObj.teamRecognitionView, this.teamRecognitionView, allElementsById);
+                        this.teamRecognitionView = this.mergeUiLayout(uiLayoutObj.teamRecognitionView, this.teamRecognitionView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allElementsById);
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
                 }
             }

@@ -347,7 +347,7 @@ class ncIdentificationService {
         return columns;
     }
 
-    getTraceGridColumns(lang){
+    getTraceGridColumnsRI(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -384,47 +384,84 @@ class ncIdentificationService {
         return columns;
     }
 
-    getAssignGridColumns(lang){
+    getTraceGridColumnsWO(lang){
         let columns = [
+            // {
+            //     alignment: 'center',
+            //     dataField: 'quantity',
+            //     caption: lang.QUANTITY,
+            //     width: 80
+            // },
             {
                 alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
+                dataField: 'serialnum',
                 caption: lang.SERIAL_NUMBER,
                 width: 110
             },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'traceCode',
-                caption: lang.TRACE_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
-            }
+            // {
+            //     alignment: 'center',
+            //     dataField: 'lotCode',
+            //     caption: lang.LOT_CODE,
+            //     width: 110
+            // },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'heatCode',
+            //     caption: lang.HEAT_CODE,
+            //     width: 110
+            // },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'dateCode',
+            //     caption: lang.DATE_CODE,
+            //     width: 110
+            // }
+
         ];
         return columns;
     }
+
+    // getAssignGridColumnsWO(lang){
+    //     let columns = [
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'quantity',
+    //             caption: lang.QUANTITY,
+    //             width: 80
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'serialNumber',
+    //             caption: lang.SERIAL_NUMBER,
+    //             width: 110
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'lotCode',
+    //             caption: lang.LOT_CODE,
+    //             width: 110
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'heatCode',
+    //             caption: lang.HEAT_CODE,
+    //             width: 110
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'traceCode',
+    //             caption: lang.TRACE_CODE,
+    //             width: 110
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'dateCode',
+    //             caption: lang.DATE_CODE,
+    //             width: 110
+    //         }
+    //     ];
+    //     return columns;
+    // }
 
     getSelectNcLetterGridColumns(lang){
         let columns = [
@@ -474,6 +511,10 @@ class ncIdentificationService {
 
     saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params){
         return this.dataService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(result => result.data);
+    }
+
+    updateAssociatedWorkOrders(params){
+        return this.dataService.updateAssociatedWorkOrders(params).then(result => result.data);
     }
 
     static factory(dataService) {

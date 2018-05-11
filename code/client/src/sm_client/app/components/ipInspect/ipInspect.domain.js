@@ -10,8 +10,9 @@ class IpInspectDomain {
         this.ipType = null;
         this.inspectDetails = { "ipRec" : {} };
         this.origDetails = {};
-        this.selectRow = { };
+        this.ipSelectRow = { };
         this.ipInspectListGridData = [];
+        this.flagChange = false;
     }
 
     clear() {
@@ -19,8 +20,16 @@ class IpInspectDomain {
         this.isStateFromCaUIConfig = false;
         this.inspectDetails = { "ipRec" : {} };
         this.origDetails = {};
-        this.selecRow = {};
+        this.ipSelecRow = {};
         this.clearMemoText();
+    }
+
+    getFlagChange() {
+        return this.flagChange;
+    }
+
+    setFlagChange(newVal) {
+        this.flagChange = newVal ? true : false;
     }
 
     setIsStateFromIpUIConfig(value){

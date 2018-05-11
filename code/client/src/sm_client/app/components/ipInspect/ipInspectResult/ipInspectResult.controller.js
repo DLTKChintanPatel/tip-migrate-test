@@ -36,7 +36,7 @@ class IpInspectResultController extends IpInspectController{
     
     getInspectionData() {
         let params = {
-            "ipRecordPk": this.domain.selectRow.ipRecordPk,
+            "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
             "lockRecord": this.canEditIP()
         }
         var self = this; //to prevent issues on mult data call promises, use "self" in call instead of "this"
