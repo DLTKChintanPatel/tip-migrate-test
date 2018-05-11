@@ -2264,7 +2264,7 @@ public class InspectionService {
         //
         validationType = ValidationType.fromString(ipType.getWarehouseValidate());
         resultPair = validationService.validateContract(rec.getWarehouse(), businessUnitList, validationType);
-        addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
+        addThisFailure( fails, resultPair, validationType, "warehouse", warningsAccepted );
         
         String valType = ipType.getRNmbrValidate();
         switch( valType ) {
