@@ -896,7 +896,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     navBack() {
         this.domain.clearData();  //Going back to the test inspect list, clear any saved domain data. 
-        this.$state.go('app.testinspect.testinspectlist');
+        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
     }
     selectDefectCode() {
         $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
