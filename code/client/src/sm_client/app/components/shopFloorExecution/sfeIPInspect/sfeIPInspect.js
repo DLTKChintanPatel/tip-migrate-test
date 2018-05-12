@@ -30,7 +30,7 @@ import template from './sfeIpInspect.html!text';
 //import template from '../../ipInspect/ipInspect.html!text'
 import controller from '../../ipInspect/ipInspectState.controller';
 
-let sfeIpInspectComponent = function(){
+let ipInspectComponent = function(){
     return {
         template,
         controller,
@@ -63,7 +63,7 @@ let sfeIpInspect = angular.module('sfeipinspect',[
             template: '<sfeipinspect></sfeipinspect>'
         });
 })
-.directive('sfeipinspect', sfeIpInspectComponent)
+.directive('sfeipinspect', ipInspectComponent)
 .factory('ipinspectdomain', ipInspectDomain.factory)
 .factory('ipinspectservice', ipInspectService.factory);
 

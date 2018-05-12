@@ -35,7 +35,7 @@ class IpInspectController extends ComponentController {
         this.enums = new Enums();
         this.newRec = {};
         this.banner = "";
-
+        
         this.domain.flagChange = false;
         
         // this.activate();
@@ -44,9 +44,9 @@ class IpInspectController extends ComponentController {
             $log.info("IPTypeList: ", data);
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
-                    self.ipInspectMessage = self.vari[0][data.message];
+                    self.setIpInspectMessage(self.vari[0][data.message]);
                 } else {
-                    self.ipInspectMessage = data.message;
+                    self.setIpInspectMessage(data.message);
                 }
                 angular.element('#ipInspectWarn').modal('show');
             } else {
@@ -80,6 +80,43 @@ class IpInspectController extends ComponentController {
         let result = this.domain.getFlagChange() ? false : true;
         $log.info("noSaveCancel: ", result);
         return result;
+    }
+
+    saveIpChanges() {
+        this.saveFunc = this.saveIpChanges;
+        this.scope.$broadcast('IP_RECORD_SAVE');
+    }
+
+    cancelIpChanges() {
+        this.scope.$broadcast('IP_RECORD_CANCEL');
+    }
+
+    setIpDto(val) {
+        this.domain.ipDto = val;
+    }
+
+    setLookupObj(val) {
+        this.domain.lookupObj = val;
+    }
+
+    getLookupObj() {
+        return this.domain.lookupObj;
+    }
+
+    setIpInspectMessage(val) {
+        this.domain.ipInspectMessage = val;
+    }
+
+    getIpInspectMessage() {
+        return this.domain.ipInspectMessage;
+    }
+
+    setIpInspectYesNoMessage(val) {
+        this.domain.ipInspectYesNoMessage = val;
+    }
+
+    getIpInspectYesNoMessage() {
+        return this.domain.ipInspectYesNoMessage;
     }
 
     loadCreateUILayout(){    
@@ -611,10 +648,10 @@ class IpInspectController extends ComponentController {
         var self = this;
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
-            this.createIpRecord(this.ipDto).then(data =>{
+            this.createIpRecord(this.domain.ipDto).then(data =>{
                 $log.info("saveNewIpRecord: ", data);
                 if ( data.message ) {
-                    self.lookupOjb = self.lookUpCreateElementById;
+                    self.setLookupObj(self.lookUpCreateElementById);
                     self.handleValidationErrors(data.message);
                 } else {
                     angular.element("#ipCreateModal").modal("hide");
@@ -639,17 +676,17 @@ class IpInspectController extends ComponentController {
         }
         if (message.indexOf("exception") >= 0 || !isJson ) {
             if ( this.vari[0][message] ) {
-                this.ipInspectMessage = this.vari[0][message]
+                this.setIpInspectMessage(this.vari[0][message]);
             } else {
-                this.ipInspectMessage = message;
+                this.setIpInspectMessage(message);
             }
             angular.element('#ipInspectWarn').modal('show');
         } else {
-            this.ipInspectMessage = '';
-            this.focusId = "";
+            this.setIpInspectMessage('');
+            this.domain.focusId = "";
             this.validData = true;
-            this.savedDataWarningMsgs = [];
-            this.ipDto.userAcceptedWarnings = [];
+            this.domain.savedDataWarningMsgs = [];
+            this.domain.ipDto.userAcceptedWarnings = [];
             
             let str = "";
             let warnMsg = "";
@@ -661,30 +698,30 @@ class IpInspectController extends ComponentController {
                 let valType = errors[key][0];
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
-                    self.lookupOjb[key].drawRedBorder = true;
+                    self.getLookupObj()[key].drawRedBorder = true;
                     // 
                     ekey = errors[key][1];
                     str = self.vari[0][ekey]
-                    dkey = self.lookupOjb[key].displayLabelID;
+                    dkey = self.getLookupObj()[key].displayLabelID;
                     errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
-                    if (self.focusId == "") {
-                        self.focusId = key;
+                    if (self.domain.focusId == "") {
+                        self.domain.focusId = key;
                     }
                  } else {
                     ekey = errors[key][1];
                     let pair = [key, ekey];
-                    self.savedDataWarningMsgs.push(pair);
+                    self.domain.savedDataWarningMsgs.push(pair);
                 }
             });
 
             if (!this.validData) {
                 // If there are Errors, user cannot continue.
-                this.savedDataWarningMsgs = [];
-                this.ipInspectMessage = errorMsg;
+                this.domain.savedDataWarningMsgs = [];
+                this.setIpInspectMessage(errorMsg);
                 angular.element('#ipInspectWarn').modal('show');
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (this.savedDataWarningMsgs != []) {
+                if (this.domain.savedDataWarningMsgs != []) {
                     this.showNextWarningMessage();
                 }
             }
@@ -692,19 +729,19 @@ class IpInspectController extends ComponentController {
     }
 
     showNextWarningMessage() {
-        if (this.savedDataWarningMsgs.length) {
-            let key = this.savedDataWarningMsgs[0][0];
-            let ekey = this.savedDataWarningMsgs[0][1];
-            let dkey = this.lookupOjb[key].displayLabelID;
+        if (this.domain.savedDataWarningMsgs.length) {
+            let key = this.domain.savedDataWarningMsgs[0][0];
+            let ekey = this.domain.savedDataWarningMsgs[0][1];
+            let dkey = this.getLookupObj()[key].displayLabelID;
             
-            this.focusId = key;
-            this.createWarningMessage = this.vari[0][ekey];
-            this.createWarningMessage = this.createWarningMessage.replace("%1%", this.vari[0][dkey]);
-            
+            this.domain.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            this.setIpInspectYesNoMessage(createWarningMessage);
             angular.element('#warningMessYesNo').modal('show');
             return false;
         } else {
-            $log.info("showNextWarn-save: ", this.ipDto);
+            $log.info("showNextWarn-save: ", this.domain.ipDto);
             this.saveFunc();
             return true;
         }
@@ -712,13 +749,13 @@ class IpInspectController extends ComponentController {
 
     clickWarningYes(){
         var self = this;
-        let index = this.savedDataWarningMsgs.findIndex(function(element) {
-            return element[0] == self.focusId;
+        let index = this.domain.savedDataWarningMsgs.findIndex(function(element) {
+            return element[0] == self.domain.focusId;
           });
         
         if(index > -1){
-            this.savedDataWarningMsgs.splice(index,1);
-            this.ipDto.userAcceptedWarnings.push(this.focusId);
+            this.domain.savedDataWarningMsgs.splice(index,1);
+            this.domain.ipDto.userAcceptedWarnings.push(this.domain.focusId);
         }
 
         angular.element('#warningMessYesNo').modal('hide');
@@ -735,9 +772,10 @@ class IpInspectController extends ComponentController {
     }
 
     doFocus() {
-        if (this.focusId) { //set focus for validation.
-            $('#' + this.focusId).focus();
-            this.focusId = "";
+        if (this.domain.focusId) { //set focus for validation.
+            //this.scope.$broadcast('IP_FOCUS',this.domain.focusId);
+            $('#' + this.domain.focusId).focus();
+            this.domain.focusId = "";
         }
     }
 
@@ -759,7 +797,7 @@ class IpInspectController extends ComponentController {
         }
         
         if ( list ) {
-            this.ipInspectMessage = this.vari[0].MISSING + ": " + list;
+            this.setIpInspectMessage(this.vari[0].MISSING + ": " + list);
             angular.element("#ipInspectWarn").modal("show");
             return false;
         } 
@@ -772,10 +810,10 @@ class IpInspectController extends ComponentController {
         $log.info("createIPInspect");
 
         this.banner = "";
-        this.ipDto = {};
+        this.domain.ipDto = {};
         this.newRec = {};
-        this.ipDto.ipRec = this.newRec;
-        this.ipDto.userAcceptedWarnings = [];
+        this.domain.ipDto.ipRec = this.newRec;
+        this.domain.ipDto.userAcceptedWarnings = [];
         
         this.newRec.workOrder = this.domain.step.workOrder;
         this.newRec.operationCode = this.domain.step.operationCode;
