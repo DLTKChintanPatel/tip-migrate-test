@@ -2263,7 +2263,7 @@ public class InspectionService {
         
         //
         validationType = ValidationType.fromString(ipType.getWarehouseValidate());
-        resultPair = validationService.validateContract(rec.getWarehouse(), businessUnitList, validationType);
+        resultPair = validationService.validateWarehouse(rec.getWarehouse(), businessUnitList, validationType);
         addThisFailure( fails, resultPair, validationType, "warehouse", warningsAccepted );
         
         String valType = ipType.getRNmbrValidate();
@@ -2296,14 +2296,16 @@ public class InspectionService {
         }
         
         //
-        valType = ipType.getCheckPartRev();
-        if ( "T".equals( valType ) ) {
-            validationType = ValidationType.Lookup;
-        } else {
-            validationType = ValidationType.Off;
+        if ( !StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            valType = ipType.getCheckPartRev();
+            if ( "T".equals( valType ) ) {
+                validationType = ValidationType.Lookup;
+            } else {
+                validationType = ValidationType.Off;
+            }
+            resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
+            addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
         }
-        resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
-        addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
         
         String tempMessage = "";
         if (fails.size() > 0) {
