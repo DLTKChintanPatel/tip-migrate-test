@@ -170,7 +170,7 @@ class NcListController extends NonconformanceController {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(self.ncListGridContainer);
 
-            if(this.domain.getNcList().length > 0){
+            if(this.domain.getNcList().length > 0 && this.firstLoad){
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource().sort();
@@ -214,6 +214,8 @@ class NcListController extends NonconformanceController {
                             self_.firstLoad = false;
                         }
                     });
+                } else {
+                    self_.firstLoad = false;
                 }
 
                 if (Object.keys(self.domain.getNcData()).length == 0) {
@@ -455,11 +457,24 @@ class NcListController extends NonconformanceController {
         }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentNcRecordIndex)
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     updateListView() {
         this.isDetailView = (this.listViewType == 'detail');
     }
+
 }
 
 export default NcListController;

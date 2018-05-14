@@ -14,6 +14,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
@@ -75,6 +76,8 @@ class NcIdentificationController extends NonconformanceController {
         this.physicalAccountLoginIdCaller="";
         this.repaintGrid = false;
         this.dataLoading = false;
+        this.canEditWithoutReverse = false;
+        this.canEditThisStatus = false;
 
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
@@ -947,7 +950,24 @@ class NcIdentificationController extends NonconformanceController {
                 this.setIsStatusViewOnly(true);
                 this.isFromNcUIConfig = true;
             } else {
-                let userCanEdit = (this.domain.userHasEditAccess && self.ncRecord && self.ncRecord.ncStatus && self.ncRecord.ncStatus == 'NEW' && !self.ncData.recordAlreadyLocked);
+                let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
+                this.canEditWithoutReverse = false;
+                this.canEditThisStatus = false;
+                if (userCanEdit) {
+                    this.canEditThisStatus = (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
+                    if (!this.canEditThisStatus) {
+                        switch (this.ncRecord.ncStatus) {
+                            case "VD":
+                                this.canEditWithoutReverse = false;
+                                break;
+                            case "CLS":
+                                this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T')? true: false;
+                                break;
+                            default:
+                                this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T')? true: false;
+                        }
+                    }
+                }
                 if(!userCanEdit || (self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember(self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC))){
                     this.setScreenViewOnly();
                 }
@@ -958,8 +978,12 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     /** Set element state based on NC type */
-    setElementState(element, readOnlyValue, validateValue, forceRequired) {
-        this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
+    setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+            this.lookUpUIElementById[element].isReadOnly = true;
+        } else {
+            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+        }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D'? false : true;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T'))? true: false;
     }
@@ -983,13 +1007,13 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", "F", this.ncType.enditemSnValidate, "F");
-        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F");
-        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F");
+        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.ncType.editFactoryWoReverse);
+        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.ncType.editLocationCodeWoReverse);
         this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T'? 'F': 'T');
         this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
         this.setElementState("ncPnCost", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F");
-        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F");
+        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.ncType.editNcPriorityWoReverse);
+        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.ncType.editProgramCodeWoReverse);
         this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
         this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
         this.setElementState("ncQtyNc", "F", "O", "T");
@@ -1002,7 +1026,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("partExtendedCost", "T", this.ncType.pnValidate, "F");
         this.setElementState("partFamily", "F", this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
-        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F");
+        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.ncType.editProcessCodeWoReverse);
         this.setElementState("productGroup", "F", this.ncType.productGroupValidate, "F");
         this.setElementState("productSubgroup", "F", this.ncType.productSubGroupValidate, "F");
         this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
@@ -1671,14 +1695,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "processCode",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROCESS_CODE",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "processCode",
-                ngChangeEventName: "dataModified"
+                ngChangeEventName: "dataModified",
+                ngClickEventName: "openProcessCodeFindForm",
             },
             {
                 id: "fracasIdentifier",
@@ -2689,6 +2714,17 @@ class NcIdentificationController extends NonconformanceController {
     locationFindFormGridClickOK(selectedRow){
         angular.element('#locationQuery').modal('hide');
         this.ncRecord.ncLocation = selectedRow[0].locateCode;
+        this.dataModified();
+    }
+
+    openProcessCodeFindForm(){
+        angular.element('#processCodeQuery').modal('show');
+        openProcessCodeFindForm(this);
+    }
+
+    processCodeFindFormGridClickOK(selectedRow){
+        angular.element('#processCodeQuery').modal('hide');
+        this.ncRecord.processCode = selectedRow[0].processCode;
         this.dataModified();
     }
 
