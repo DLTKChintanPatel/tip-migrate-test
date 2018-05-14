@@ -1449,7 +1449,7 @@ class ncDispositionController extends NonconformanceController {
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                     let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]); 
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]);
                     if(uiLayoutObj.generalView) {
                         this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
@@ -1484,7 +1484,7 @@ class ncDispositionController extends NonconformanceController {
             else if(!this.userData.restrictSupplier ){
                 if(this.ncRecord && this.ncRecord.ncStatus){
 
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncType.activateDispositionManager == 'T'){
+                    if(!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncType.activateDispositionManager == 'T'){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1508,7 +1508,7 @@ class ncDispositionController extends NonconformanceController {
                     // }
 
 
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC) || this.ncType.activateDispositionManager == 'T') {
+                    if(!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC) || this.ncType.activateDispositionManager == 'T') {
                         this.setScreenViewOnly();
                     }
                 }

@@ -21,8 +21,6 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].AUDIT_TRAIL}}
-                        </button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardClosure()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_CLOSURE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.isTaskPlanEnable || vm.isStatusViewOnly">{{vm.vari[0].TASK_PLANNING}}</button>
@@ -210,7 +208,7 @@
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
-                {{vm.warningMessage}} 
+                {{vm.warningMessage}}
                 <br/>
                 {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
                 <br/>
