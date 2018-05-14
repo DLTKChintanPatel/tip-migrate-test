@@ -128,8 +128,7 @@ class Enums {
             'R',
             'E',
             'S',
-            'D',
-            ''
+            'D'
         ]
 
         /**Module Names*/

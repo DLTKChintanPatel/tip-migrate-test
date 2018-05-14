@@ -21,10 +21,10 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIP()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIPChanges()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
         </div>
@@ -143,7 +143,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.ipInspectMessage}}
+                {{vm.getIpInspectMessage()}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
@@ -157,7 +157,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.createWarningMessage}}
+                {{vm.getIpInspectYesNoMessage()}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>

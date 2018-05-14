@@ -3,15 +3,15 @@
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" readonly ng-model="vm.domain.ipSelectRow.dateModified" />
+                <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.dateModified" />
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
                 <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" readonly ng-model="vm.domain.ipSelectRow.whoModified" />
+                <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.whoModified" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
                 <label>{{vm.vari[0].REVISION}}</label>
-                <input type="number" class="form-control" readonly ng-model="vm.domain.ipSelectRow.revision" />
+                <input type="number" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
                 <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>

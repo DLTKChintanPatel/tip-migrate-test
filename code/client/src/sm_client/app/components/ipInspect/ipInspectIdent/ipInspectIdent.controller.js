@@ -33,8 +33,19 @@ class IpInspectIdentController extends IpInspectController{
         $scope.$on('IP_RECORD_CHANGED', function(event,arg){
             self.unlockIP(false);
             self.getInspectionData();
-         });
+        });
         
+        $scope.$on('IP_RECORD_SAVE', function(event,arg){
+            self.saveIpIdent();
+        });
+
+        $scope.$on('IP_RECORD_CANCEL', function(event,arg){
+            self.cancelIpIdent();
+        });
+
+        $scope.$on('IP_FOCUS', function(event,arg){
+            $log.info("IP_FOCUS", arg);
+        });
     }
 
     activate() {
@@ -1110,30 +1121,34 @@ class IpInspectIdentController extends IpInspectController{
         }
     }
 
-    saveIP() {
-        $log.info("saveIP");
-        if ( this.flagChange ) {
-            this.ipIdentService.saveIPInspectDTO(this.domain.inspectDetails).then( data => {
-                $log.info("saveIP: ", data);
-                if ( data.message ) {
-                    self.lookupOjb = self.lookUpUIElementById;
-                    self.handleValidationErrors(data.message);
-                } else {
-                   if ( data ) {
-                        self.domain.inspectDetails = data;
-                        self.domain.origDetails = angular.copy(self.domain.inspectDetails);
-                        this.domain.setFlagChange(false);
-                    }
-                    //TODO 
-                    this.navigateToIdentTab();
+    saveIpIdent() {
+        $log.info("saveIpIdent");
+        var self = this;
+        
+        this.ipIdentService.saveIPInspectDTO(this.domain.inspectDetails).then( data => {
+            $log.info("saveIpIdent: ", data);
+            if ( data.message ) {
+                super.setLookupObj(self.lookUpUIElementById);
+                super.setIpDto(self.domain.inspectDetails);
+                self.handleValidationErrors(data.message);
+            } else {
+                if ( data ) {
+                    self.domain.inspectDetails = data;
+                    self.domain.origDetails = angular.copy(self.domain.inspectDetails);
+                    self.domain.setFlagChange(false);
                 }
-            });
-        }
+                //TODO 
+                self.loadUILayout(self);
+            }
+        });
+        
     }
 
-    cancelIPChanges() {
+    cancelIpIdent() {
+        $log.info("cancelIpIdent")
         this.domain.inspectDetails = angular.copy(this.domain.origDetails);
         this.domain.setFlagChange(false);
+        this.loadUILayout(this);
     }
 
     valChanged() {
