@@ -11,10 +11,6 @@ class sfeTestInspectCreateService {
     getTestInspectCreateSetup(domain, entryStateParams, parms){
         var deferred = this.$q.defer();
         let data = domain.getData();
-        if (data && data.gWorkOrders) {
-            data.ncsn = entryStateParams ? entryStateParams.ncsn : '';
-            deferred.resolve(data);
-        } else {
             this.dataService.getTestInspectCreateSetup(parms).then(result => {
                 result.data.selectedSerials = this.dataService.getUser().getUserData().serials;  //initial all serial numbers as selected
                 result.data.isSerialized = this.dataService.getUser().getIsSerialized();
@@ -69,7 +65,6 @@ class sfeTestInspectCreateService {
                 // It seems to create a different object so need to retrieve the new object and pass that back.
                 deferred.resolve(domain.getData());
             });
-        }
 
         return deferred.promise;
     }
@@ -417,17 +412,17 @@ class sfeTestInspectCreateService {
             item.operatorResponsible = item.operatorResponsible.toLowerCase();
         }
     }
-    setRetestReinspect(serials, setRetstReinspct, partNumber) {
+    setRetestReinspect(serials, setRetstReinspct, dataObj, currentOperationInfo) {
         var deferred = this.$q.defer();
         let userData = this.dataService.getUser().getUserData();
         if (setRetstReinspct === 'T') {
              let parms = {
                 serialNums: serials,
-                partNumber: partNumber,
-                operation: userData.operation,
+                partNumber: dataObj.partNumber,
+                operation: currentOperationInfo.operationCode,
                 businessUnit: userData.businessUnit,
-                stepOrder: userData.stepOrder,
-                stepOrderSub: userData.subStepOrder
+                stepOrder: currentOperationInfo.stepOrder,
+                stepOrderSub: currentOperationInfo.stepOrderSub
             }
             userData = '';
             this.getSerialRework(parms).then(result => {
