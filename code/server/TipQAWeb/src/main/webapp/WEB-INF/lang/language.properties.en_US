@@ -2085,6 +2085,7 @@ ZIP = Postal Code
 #Merged master into tipweb - 5/10/18
 #All new laguage property goes below this line. If you change the value in any of the above line then move that line below this
 ASSOCIATE_RECEIVERS = Associate Receivers
+SERIAL_NUM_CANNOT_BE_TRANSACTED = The selected Serial Number(s) (%1%) have been dispositioned as scrap, Destroyed in Test, or Return to Vendor and cannot be transacted.�
 DATE_LOT_HEAT_CODE_ENTRY = Date/Lot/Heat Code Entry
 DATE_CODE_ENTRY = Date Code Entry
 SINGLE_SERIAL_NUMBER_TRACEABILITY_ENTRY = Single Serial Number Traceability Entry
@@ -2136,4 +2137,12 @@ RiRecordAudit = Identification
 RiResultAudit = Results
 RiSrcResultAudit = Src Results
 RiTransactHist = RI Transact
+ENTER_DEFECT_ON_FAILED_CRITERIA = A Defect Code has not been entered on the failed criteria (%Data%). Do you wish to continue?
+DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA = A Defect Code has not been entered on the failed criteria (%Data%). 
+RESULT_TEXT_NOT_ENTERED_ON_CRITERIA = Result text has not been entered on criteria (%Data%). Do you wish to continue?
+ENTER_RESULT_TEXT_FOR_CRITERIA = Result text has not been entered on criteria (%Data%). 
+PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE = The Pass / Fail Total Quantity is less than the Recommended Sample Size on criteria (%Data%). Do you wish to continue?
+PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE = The Pass / Fail Total Quantity is less than the Recommended Sample Size on criteria (%Data%).
+ENTER_SERIAL_FOR_VARIABLE_CRITERIA = A Serial Number is required to be entered for each variable criteria.
+SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER = The Serial Number  selected (%Data%) has already been recorded on this criteria with a different piece number
 PREVENT_PROCESS_OPEN_NC_SN = One or more open Nonconformance exist for one or more Serial Numbers (%serialNumbers%) associated with this Work Order. Inspection and/or Shop Floor Manufacturing transactions are not allowed until the Nonconformance are closed

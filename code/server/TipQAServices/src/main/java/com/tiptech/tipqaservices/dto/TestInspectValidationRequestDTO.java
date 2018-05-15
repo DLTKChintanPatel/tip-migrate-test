@@ -20,6 +20,7 @@ public class TestInspectValidationRequestDTO {
     private String inspectionPartRev;
     private List<String> toolNums;
     private OperationCustomPopupDTO operationCustomPopupDTO;
+    private Boolean fromIframe;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -132,6 +133,16 @@ public class TestInspectValidationRequestDTO {
     public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO) {
         this.operationCustomPopupDTO = operationCustomPopupDTO;
     }
+
+    public Boolean getFromIframe() {
+        return fromIframe;
+    }
+
+    public void setFromIframe(Boolean fromIframe) {
+        this.fromIframe = fromIframe;
+    }
+    
+    
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

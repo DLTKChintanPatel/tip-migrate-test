@@ -7,9 +7,11 @@ import java.util.List;
  * @author rjw
  */
 public class NcAssocWorkOrdersListRequestDTO {    
+
     private Long ncsn;
     private String businessUnit;
     private String workOrder;    
+    private boolean isSerialized;
     private List<NcAssocWorkOrder> workOrderList;
     private List<String> traceabilityList;
     private List<String> selectedNcLetterLines;
@@ -38,6 +40,14 @@ public class NcAssocWorkOrdersListRequestDTO {
         this.workOrder = workOrder;
     }
 
+    public boolean isIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(boolean isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+    
     public List<NcAssocWorkOrder> getWorkOrderList() {
         return workOrderList;
     }

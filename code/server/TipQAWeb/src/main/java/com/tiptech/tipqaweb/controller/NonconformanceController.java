@@ -1202,9 +1202,9 @@ public class NonconformanceController {
     public @ResponseBody GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(@RequestBody SaveReceiverTracebilityForNcRequestDTO req) {
         GetNcMultipleReceiverResponseDTO response = null;
         try {
-//            if (req != null && req.validate()) {
+            if (req != null && req.validate()) {
                 response = nonconformanceService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(req);
-//            }
+            }
         } catch (Exception e) {
             response = new GetNcMultipleReceiverResponseDTO();
             logger.error(e.getMessage(), e);
@@ -1214,14 +1214,14 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/autoAllocateReceiverTracebility", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO autoAllocateReceiverTracebility(@RequestBody GetReceiverTracebilityRequestDTO req) {
-        BaseDTO response = null;
+    public @ResponseBody GetNcMultipleReceiverResponseDTO autoAllocateReceiverTracebility(@RequestBody GetReceiverTracebilityRequestDTO req) {
+        GetNcMultipleReceiverResponseDTO response = null;
         try {
-//            if (req != null && req.validate()) {
+            if (req != null && req.validate()) {
                 response = nonconformanceService.autoAllocateReceiverTracebility(req);
-//            }
+            }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new GetNcMultipleReceiverResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

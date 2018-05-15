@@ -1884,10 +1884,6 @@ public class NonconformanceDAO extends BaseDAO {
                 transQty = transQty.add(serialMaster.getQuantity());
                 session.save(serialMaster);
             }
-            
-//            tx.commit();
-//            tx = session.beginTransaction();
-//            tx.setTimeout(10000);
 
             Nonconform nonconform = getNonconformance(ncsn, businessUnit);
             BigDecimal newCount = nonconform.getNcLotQty().add(transQty);
@@ -1898,20 +1894,11 @@ public class NonconformanceDAO extends BaseDAO {
             nonconform.setNcQtyNc(newCount);
             session.update(nonconform);
 
-//            tx.commit();
-//            tx = session.beginTransaction();
-//            tx.setTimeout(10000);
-
             NonconformHist ncHist = new NonconformHist();
             BeanUtils.copyProperties(nonconform, ncHist); //lgh: copying after main table save
             session.save(ncHist);
-
-//            tx.commit();
             
             for(String ncLetter: selectedNcLetterLines){
-//                tx = session.beginTransaction();
-//                tx.setTimeout(10000);
-
                 Ncline ncLine = getNcline(ncsn, ncLetter, businessUnit);
                 if (!isNull(ncLine)) {
                     BigDecimal lineQtyToAdd = BigDecimal.ZERO;
@@ -1931,7 +1918,6 @@ public class NonconformanceDAO extends BaseDAO {
                     ncLine.setLoginid(loginId);
                     ncLine.setNdate(dateUtils.getCurrentDBDate());
                     session.update(ncLine);
-//                    tx.commit();                    
                 }
             }
 

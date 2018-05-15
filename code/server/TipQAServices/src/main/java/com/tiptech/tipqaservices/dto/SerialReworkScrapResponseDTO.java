@@ -1,11 +1,13 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 
 public class SerialReworkScrapResponseDTO extends BaseDTO{
     private Boolean scrapped;
     private Boolean rework;
-    private String serialNum;
+    private Boolean destroyed;
+    private List<String> serialNumberList;
 
     public Boolean getScrapped() {
         return scrapped;
@@ -23,11 +25,22 @@ public class SerialReworkScrapResponseDTO extends BaseDTO{
         this.rework = rework;
     }
 
-    public String getSerialNum() {
-        return serialNum;
+    public List<String> getSerialNumberList() {
+        return serialNumberList;
     }
 
-    public void setSerialNum(String serialNum) {
-        this.serialNum = serialNum;
+    public void setSerialNumberList(List<String> serialNumberList) {
+        this.serialNumberList = serialNumberList;
     }
+
+
+    public Boolean getDestroyed() {
+        return destroyed;
+    }
+
+    public void setDestroyed(Boolean destroyed) {
+        this.destroyed = destroyed;
+    }
+    
+    
 }

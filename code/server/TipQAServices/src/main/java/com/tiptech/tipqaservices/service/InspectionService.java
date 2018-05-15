@@ -166,6 +166,9 @@ public class InspectionService {
     @Autowired
     private WorkOrderDAO workOrderDAO;
     
+    @Autowired
+    private AttachmentsService attachmentService;
+    
     final static Logger logger = LogManager.getLogger(InspectionService.class);
     long displayNum = 1;
     
@@ -246,7 +249,7 @@ public class InspectionService {
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRec.getBusinessUnit(), ipRec.getIpsn());
         response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, response.getSerialList(), ipRec.getIpsn()));
-
+        
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
                         userInfo.getLoginId(),
@@ -974,6 +977,8 @@ public class InspectionService {
             inspectionCriteriaDTO.setPk(ipResult.getIpResultPk());
             inspectionCriteriaDTO.setLoginID(ipResult.getLoginId());
             inspectionCriteriaDTO.setCritSN(ipResult.getCritSn());
+            inspectionCriteriaDTO.setFaiComplete(ipResult.getFaiComplete());
+            inspectionCriteriaDTO.setDefectLocation(ipResult.getDefectLocation());
 
             inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
 
@@ -987,7 +992,7 @@ public class InspectionService {
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
             } else {
                 inspectionCriteriaDTO.setResult("");
-            }
+            }          
 
             // load existing ip criteria
             if ("X".equals(ipResult.getCritType())) {
@@ -1026,6 +1031,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setToolNumbersRequired(ipCriteria.getToolNumbersRequired());
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCriteria.getMinimumNumberToolsRequired());
                     inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCriteria.getMinimumDecimalPrecision());
+                    inspectionCriteriaDTO.setClassification(ipCriteria.getClassification());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -1059,9 +1065,22 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCommCrit.getMinimumNumberToolsRequired());
                     inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCommCrit.getMinimumDecimalPrecision());
                     inspectionCriteriaDTO.setAttachmentGrp(ipCommCrit.getAttachmentGrp());
+                    inspectionCriteriaDTO.setClassification(ipCommCrit.getClassification());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
+                                // get Viewable Attachment
+                
+                    AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+                    attachRequest.setAtRev(0);
+                    attachRequest.setAtSn(0);
+                    attachRequest.setAttachmentGrp(inspectionCriteriaDTO.getAttachmentGrpViewable());
+                    attachRequest.setModuleType("IP");
+                    attachRequest.setBusinessUnit(inspectionCriteriaDTO.getBusinessUnit());
+                    attachRequest.setrStatus("A");
+                    AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
+                    inspectionCriteriaDTO.setAttachment(attachResponse.getAttachment());
+                    
                 }
             }
 
@@ -2263,8 +2282,8 @@ public class InspectionService {
         
         //
         validationType = ValidationType.fromString(ipType.getWarehouseValidate());
-        resultPair = validationService.validateContract(rec.getWarehouse(), businessUnitList, validationType);
-        addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
+        resultPair = validationService.validateWarehouse(rec.getWarehouse(), businessUnitList, validationType);
+        addThisFailure( fails, resultPair, validationType, "warehouse", warningsAccepted );
         
         String valType = ipType.getRNmbrValidate();
         switch( valType ) {
@@ -2296,14 +2315,16 @@ public class InspectionService {
         }
         
         //
-        valType = ipType.getCheckPartRev();
-        if ( "T".equals( valType ) ) {
-            validationType = ValidationType.Lookup;
-        } else {
-            validationType = ValidationType.Off;
+        if ( !StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            valType = ipType.getCheckPartRev();
+            if ( "T".equals( valType ) ) {
+                validationType = ValidationType.Lookup;
+            } else {
+                validationType = ValidationType.Off;
+            }
+            resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
+            addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
         }
-        resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
-        addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
         
         String tempMessage = "";
         if (fails.size() > 0) {
