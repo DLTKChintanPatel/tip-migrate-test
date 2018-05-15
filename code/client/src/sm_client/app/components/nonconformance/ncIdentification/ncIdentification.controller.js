@@ -947,7 +947,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.setIsStatusViewOnly(true);
                 this.isFromNcUIConfig = true;
             } else {
-                let userCanEdit = (super.userHasEditAccess(self.parentScope) && self.ncRecord && self.ncRecord.ncStatus && self.ncRecord.ncStatus == 'NEW' && !self.ncData.recordAlreadyLocked);
+                let userCanEdit = (this.domain.userHasEditAccess && self.ncRecord && self.ncRecord.ncStatus && self.ncRecord.ncStatus == 'NEW' && !self.ncData.recordAlreadyLocked);
                 if(!userCanEdit || (self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember(self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC))){
                     this.setScreenViewOnly();
                 }
@@ -1852,7 +1852,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.releaseNum = 0;
         }
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T")? true: false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD");
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
     }
 
        /** Convert all string date into javascript object to display in UI*/

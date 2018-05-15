@@ -759,7 +759,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
                         let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.adminDrawerView]);       
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.adminDrawerView]);
                     if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
@@ -786,7 +786,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             else if (!this.userData.restrictSupplier) {
                 if (this.ncRecord && this.ncRecord.ncStatus) {
-                    if (!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true) {
+                    if (!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -803,7 +803,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     // else if((this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCA'){
                     //     this.setScreenViewOnly();
                     // }
-                    if (!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
+                    if (!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
                         this.setScreenViewOnly();
                     }
                 }

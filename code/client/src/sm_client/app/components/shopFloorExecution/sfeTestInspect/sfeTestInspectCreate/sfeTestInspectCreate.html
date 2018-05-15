@@ -88,7 +88,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" ng-disabled="vm.inspectionViewOnly" readonly>
+                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
@@ -301,7 +301,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">{{vm.vari[0].PART_NUMBER}}</label><span ng-show="vm.validations.comPartNumber.required" class="required">*</span>
-                                <input type="number" class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly">
+                                <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label>
@@ -491,7 +491,7 @@
             </div>
         </div>
     </div>
-    
+
 <!-- Serial Number Completion Modal -->
 <div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -540,8 +540,8 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div style="padding-top:10px">
-                        <input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                    <div style="padding-top:10px; margin-left:auto;margin-right:auto ;display:block;width:40%">
+                        <label>Serial Number</label><input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" class="form-control input-sm" type="text" />
                     </div>
                 </div>
             </div>

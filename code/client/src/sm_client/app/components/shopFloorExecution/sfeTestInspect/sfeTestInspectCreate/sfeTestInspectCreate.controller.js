@@ -947,7 +947,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     navBack() {
         this.domain.clearData();  //Going back to the test inspect list, clear any saved domain data. 
-        this.$state.go('app.testinspect.testinspectlist');
+        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
     }
     selectDefectCode() {
         $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
@@ -1237,7 +1237,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     setRetestReinspect(serials) {
         if (this.dataObject.snSetup) {
-            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.partNumber).then(result => {
+            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject, this.domain.currentOperationInfo.woOperationStepRecord).then(result => {
                 this.isRetest = result;
             });
         } else {

@@ -32,6 +32,7 @@ class NonconformanceController extends ComponentController {
         this.cancelHide = false;
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
+        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
         if ($state.current.name.includes('shopfloorexecution')) {
             this.domain.isShopFloorNc = true;
         } else {
@@ -50,7 +51,7 @@ class NonconformanceController extends ComponentController {
 
     }
 
-    userHasEditAccess(thisScope) {
+    getUserHasEditAccess(thisScope) {
         if (this.userData.restrictSupplier) {
             return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E')
         } else {
@@ -94,7 +95,7 @@ class NonconformanceController extends ComponentController {
     }
 
     setReassignButton() {
-        this.domain.setReassignEnabled(this.Scope.name.indexOf('nclist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS');
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('nclist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS');
     }
 
     getPwadmin(){
@@ -137,7 +138,7 @@ class NonconformanceController extends ComponentController {
     getNc(row) {
         if ( row ) {
             if(!row.isNcViewOnly){
-                row.isNcViewOnly = (!this.userHasEditAccess(this) || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+                row.isNcViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
                 // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -329,7 +330,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canCreate(){
-        return (this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord());
+        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord());
     }
 
     saveOrCancelData() {
