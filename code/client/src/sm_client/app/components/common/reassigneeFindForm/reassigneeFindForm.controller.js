@@ -53,7 +53,7 @@ class ReassigneeFindFormController{
     }
 
     queryToFindAssignee(){
-        openTab(event, 'findAssigneeQueryResult')
+        angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData ={}
         let apprGroup;
         if(this.assigneeFindForm.apprGrp){
@@ -387,7 +387,6 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         defaultContacts = pageScope.defaultContacts;
         selectContact = defaultContacts[0].id;
     } 
-    // openTab(event, 'findAssigneeQuery')
     angular.element('#approvalGroupQueryTab').trigger('click');
     switch ( fromModuleScreen ) {
         case "NC":

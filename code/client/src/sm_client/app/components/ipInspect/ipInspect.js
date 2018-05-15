@@ -19,6 +19,7 @@ import ContractFindForm from '../common/contractFindForm/contractFindForm.contro
 
 import ipInspectComponent from './ipInspect.component';
 
+import ipTypeList from './ipTypeList/ipTypeList';
 import ipInspectList from './ipInspectList/ipInspectList';
 import ipInspectIdent from './ipInspectIdent/ipInspectIdent';
 import ipInspectInspect from './ipInspectInspect/ipInspectInspect';
@@ -32,6 +33,7 @@ let ipInspectModule = angular.module('app.ipinspect',[
     'ui.router', 'ui.bootstrap', 'partnumberfindform', 'locationfindform', 'factoryfindform', 
     'projectfindform', 'workorderfindform', 'operationfindform', 'workcenterfindform',
     'programfindform', 'contractfindform', 
+    ipTypeList.name,
     ipInspectResult.name,
     ipInspectInspect.name,
     ipInspectIdent.name,

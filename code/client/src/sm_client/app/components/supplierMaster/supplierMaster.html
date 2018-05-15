@@ -19,6 +19,7 @@
             <button class="btn btn-default btn-xs" title="Previous Supplier" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
             <button class="btn btn-default btn-xs" title="Next Supplier" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
             <button class="btn btn-default btn-xs" title="Last Supplier" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn btn-primary btn-xs" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
         </span>
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
         <div style="padding-left:.74em;" ng-show="vm.activateBySiteCode">
@@ -199,4 +200,17 @@
             </li>
     </ul>
     <ui-view></ui-view>
+</div>
+<div class="modal" id="confirmMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].SUPPLIER_REACTIVATE_CONFIRM}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.reactivateSupplier(true)"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>            
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[1].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
 </div>

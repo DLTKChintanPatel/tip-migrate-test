@@ -350,7 +350,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     } else {
                         this.ncDomainData.nclinesCaCo = data.ncLineCList;
                         this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                        // this.updateViews();
+                            this.updateViews();
                         this.resetMemoTextFlags();
                         if(!this.processClick){
                             this.checkFromState();
@@ -613,6 +613,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T' ? true : false,
+                locateCode: this.ncRecord.ncLocation,
             isCreateApprovalGroup: false,
             loginId: this.userData.loginId
         }
@@ -680,6 +681,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T' ? true : false,
+                locateCode: this.ncRecord.ncLocation,
             loginId: this.userData.loginId,
             ncWhoResp: this.ncRecord.ncWhoResp
         }
@@ -726,9 +728,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             super.navigateToPage('ncdiscrepancy');
         }
-        else if (this.ncRecord.ncStatus == 'WD') {
-            // this.$state.go('app.nonconformance.ncdisposition');
-            super.navigateToPage('ncdisposition');
+            else if (this.ncRecord.ncStatus == 'WD' && this.ncPwadmin.allowViewWdPriorToWcl == 'F') {
+            // this.$state.go('app.nonconformance.ncidentification');
+            super.navigateToPage('ncidentification');
         }
         else if (this.ncRecord.ncStatus == 'WA') {
             // this.$state.go('app.nonconformance.ncapprovals');
@@ -752,17 +754,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
+                    this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.adminDrawerView]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.adminDrawerView]);
                     if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                            this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else {
@@ -783,7 +786,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             else if (!this.userData.restrictSupplier) {
                 if (this.ncRecord && this.ncRecord.ncStatus) {
-                    if (!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true) {
+                    if (!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -800,7 +803,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     // else if((this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCA'){
                     //     this.setScreenViewOnly();
                     // }
-                    if (!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
+                    if (!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
                         this.setScreenViewOnly();
                     }
                 }

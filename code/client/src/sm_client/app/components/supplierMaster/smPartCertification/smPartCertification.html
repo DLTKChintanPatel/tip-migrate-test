@@ -3,11 +3,14 @@
         <div class="row">
             <div class="col-sm-12">
                 <button class="btn btn-default" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.insertRow()">
-                            <span class="glyphicon glyphicon-plus"></span>
-                        </button>
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
                 <button class="btn btn-default" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.clickDelete()">
-                            <span class="glyphicon glyphicon-minus"></span>
-                        </button>
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmPartCertiViewOnly">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
                 <span ng-hide="vm.isSmPartCertiViewOnly">
                 <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
@@ -33,6 +36,11 @@
                 <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentText" ng-disabled="vm.isSmPartCertiViewOnly"></textarea>
                 <attachmentbar class="dropup" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"
                     ng-hide="vm.isSmPartCertiViewOnly"></attachmentbar>
+            </div>
+        </div>
+        <div class="fixed-footer-button" ng-if="vm.gridCanEdit">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.savePartCertification()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
@@ -107,12 +115,12 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findPartQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPartQuery')">
-                        <a id="tab_1" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
+                        <a id="fprtQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findPartQueryTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPartQueryResult')">
-                        <a id="tab_1" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
+                    <li id="findPartQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPartQueryResult')">
+                        <a id="fprtResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>

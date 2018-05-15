@@ -175,7 +175,7 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li>
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType !== 'I' || !vm.sfeIPAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType !== 'I' || !vm.sfeIPAccess" ng-hide = "vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
@@ -187,7 +187,7 @@
                     {{vm.vari[0].SFE_IP_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em">
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.sfeNCAccess">
             <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NONCONFORMANCE}}
@@ -199,10 +199,10 @@
                     {{vm.vari[0].TRANSACTIONS}}
                 </a>
         </li>
-    </ul> 
+    </ul>
 </div>
 </div>
-    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab === 'IP'">
+    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
         <div class="col-md-1 col-sm-1">
                 <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
         </div>
@@ -505,13 +505,13 @@
                         </div>
                         <div>
                             <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
-                        </div> 
+                        </div>
                         <div>
                             <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRight()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
-                        </div>  
+                        </div>
                         <div>
                             <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
-                        </div> 
+                        </div>
                     </div>
                     <div class="col-sm-5">
                         <label >{{vm.vari[0].ASSIGNED}}</label>

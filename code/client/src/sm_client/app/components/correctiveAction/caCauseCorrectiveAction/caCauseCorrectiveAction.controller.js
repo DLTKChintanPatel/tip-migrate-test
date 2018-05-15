@@ -59,6 +59,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
 
         this.activate();
+
+        this.stdTextElement = {
+            "id": "tastdtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardTextModalValue"
+        };
     }
 
     activate() {
@@ -986,35 +993,36 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.rootCauseView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView]);
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.subTierSupplierView) {
-                        this.subTierSupplierView = uiLayoutObj.subTierSupplierView;
+                        this.subTierSupplierView = this.mergeUiLayout(uiLayoutObj.subTierSupplierView, this.subTierSupplierView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.causeDescriptionView) {
-                        this.causeDescriptionView = uiLayoutObj.causeDescriptionView;
+                        this.causeDescriptionView = this.mergeUiLayout(uiLayoutObj.causeDescriptionView, this.causeDescriptionView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.correctiveActionDescView) {
-                        this.correctiveActionDescView = uiLayoutObj.correctiveActionDescView;
+                        this.correctiveActionDescView = this.mergeUiLayout(uiLayoutObj.correctiveActionDescView, this.correctiveActionDescView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.preventiveActionDescView) {
-                        this.preventiveActionDescView = uiLayoutObj.preventiveActionDescView;
+                        this.preventiveActionDescView = this.mergeUiLayout(uiLayoutObj.preventiveActionDescView, this.preventiveActionDescView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.rootCauseView) {
-                        this.rootCauseView = uiLayoutObj.rootCauseView;
+                        this.rootCauseView = this.mergeUiLayout(uiLayoutObj.rootCauseView, this.rootCauseView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.permanentView) {
-                        this.permanentView = uiLayoutObj.permanentView;
+                        this.permanentView = this.mergeUiLayout(uiLayoutObj.permanentView, this.permanentView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{
@@ -1299,6 +1307,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openZoomMemoForm(element) {
+        $log.info('this.openZoomMemoForm');
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);

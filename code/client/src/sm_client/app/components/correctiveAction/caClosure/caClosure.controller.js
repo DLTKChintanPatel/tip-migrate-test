@@ -505,20 +505,21 @@ class CaClosureController extends CorrectiveActionController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.teamRecognitionView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.teamRecognitionView, this.adminDrawerView]);
                     if(uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.teamRecognitionView) {
-                        this.teamRecognitionView = uiLayoutObj.teamRecognitionView;
+                        this.teamRecognitionView = this.mergeUiLayout(uiLayoutObj.teamRecognitionView, this.teamRecognitionView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{

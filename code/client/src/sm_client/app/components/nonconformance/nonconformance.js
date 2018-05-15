@@ -2,7 +2,6 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-// import nonconformanceComponent from './nonconformance.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -23,7 +22,6 @@ import ncActionHistory from './ncActionHistory/ncActionHistory';
 import nonconformanceDomain from './nonconformance.domain';
 import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
-//
 import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
 
@@ -53,8 +51,6 @@ let nonconformance = angular.module('app.nonconformance', [
      ncActionHistory.name,
      'reassigneefindform',
      'infodrilldownform'
-    //  caDiscrepancy.name,
-    //  caFollowUp.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

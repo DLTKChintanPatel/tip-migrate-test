@@ -26,7 +26,15 @@ class SmAddressController extends SupplierMasterController {
         this.loadUILayout();
         this.activate();
         this.initUISortingOptions();
-        this.loadSMAddressData();
+        this.uilayoutPromise.then( res => {
+            this.loadSMAddressData();
+            if (this.domain.currentSupplier && this.domain.currentSupplier.siteCode){
+                this.getSiteDetails();
+            } else {
+                this.clearFields();
+            }
+        });
+        
 
         this.updateReports = false;
         this.originalReportsValue = false;
@@ -36,7 +44,7 @@ class SmAddressController extends SupplierMasterController {
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             self.getSiteDetails();    
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -54,7 +62,7 @@ class SmAddressController extends SupplierMasterController {
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             self.getSiteDetails();    
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -68,18 +76,8 @@ class SmAddressController extends SupplierMasterController {
                 }
             }
         });  
-  
-   
-        
-        let userData = this.dataService.getUser().getUserData();
 
-        if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
-            this.getSiteDetails();
-        } else {
-            this.smRecord.isSmUpdating = "F";
-            this.smRecord.isSmCreating = "T";
-            this.emptySiteInfo();
-        }
+        
     }
     
      activate() {
@@ -97,6 +95,7 @@ class SmAddressController extends SupplierMasterController {
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMAddressParentId .tipitem',
+            disabled: true,
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
@@ -106,6 +105,7 @@ class SmAddressController extends SupplierMasterController {
         }
         this.sortableOptionsCriticalView = {
             connectWith: '#SMAddressParentId .tipitem',
+            disabled: true,
             'ui-floating': true,
             stop: (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
@@ -130,11 +130,12 @@ class SmAddressController extends SupplierMasterController {
                 elementType: "input",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: (this.domain.currentSupplier.siteCode ? true : false),
                 isRequired: true,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "siteCode",
+                maxlength: "15"
             },
             {
                 id: "internalContact",
@@ -146,7 +147,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "defaultInternalContact1",
-                ngBlurEventName: "validateInternalContact1"
+                ngBlurEventName: "validateInternalContact1",
+                maxlength: "8"
             },
             {
                 id: "internalContact2",
@@ -158,7 +160,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "defaultInternalContact2",
-                ngBlurEventName: "validateInternalContact2"
+                ngBlurEventName: "validateInternalContact2",
+                maxlength: "8"
             },
             {
                 id: "hostSiteId",
@@ -170,6 +173,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "hostSiteId",
+                maxlength: "40"
             },
             {
                 id: "phone",
@@ -181,6 +185,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "phone",
+                maxlength: "32"
             },
             {
                 id: "entidLdDoDaac",
@@ -192,6 +197,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidLdDoDaac",
+                maxlength: "10"
             },
             {
                 id: "add1",
@@ -203,7 +209,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add1",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
+                maxlength: "80"
             },
             {
                 id: "fax",
@@ -215,6 +222,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "fax",
+                maxlength: "32"
             },
             {
                 id: "entidUnDuns",
@@ -226,6 +234,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidUnDuns",
+                maxlength: "10"
             },
             {
                 id: "add2",
@@ -237,7 +246,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add2",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
+                maxlength: "80"
             },
             {
                 id: "contact1",
@@ -249,6 +259,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact1",
+                maxlength: "80"
             },
             {
                 id: "entidDCageCode",
@@ -260,6 +271,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidDCageCode",
+                maxlength: "10"
             },
             {
                 id: "add3",
@@ -271,7 +283,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add3",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
+                maxlength: "80"
             },
             {
                 id: "contact1Phone",
@@ -283,6 +296,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact1Phone",
+                maxlength: "32"
             },
             {
                 id: "city",
@@ -294,6 +308,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "city",
+                maxlength: "30"
             },
             {
                 id: "add4",
@@ -305,7 +320,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add4",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
+                maxlength: "35"
             },
             {
                 id: "contact1Email",
@@ -317,6 +333,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact1Email",
+                maxlength: "100"
             },   
             {
                 id: "state",
@@ -328,6 +345,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "state",
+                maxlength: "2"
             },
             {
                 id: "add5",
@@ -339,7 +357,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add5",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
+                maxlength: "35"
             },
             {
                 id: "qualityContact",
@@ -351,6 +370,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact2",
+                maxlength: "80"
             },
             {
                 id: "county",
@@ -362,6 +382,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "county",
+                maxlength: "25"
             },
             {
                 id: "add6",
@@ -373,7 +394,8 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "add6",
-                ngBlurEventName: "toggleReport",
+                // ngBlurEventName: "toggleReport",
+                maxlength: "35"
             },
             {
                 id: "contact2Phone",
@@ -385,6 +407,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact2Phone",
+                maxlength: "32"
             }, 
             {
                 id: "zip",
@@ -396,6 +419,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "zip",
+                maxlength: "20"
             },
             {
                 id: "www",
@@ -407,6 +431,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "www",
+                maxlength: "80"
             },
             {
                 id: "contact2Email",
@@ -418,6 +443,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "contact2Email",
+                maxlength: "100"
             }, 
             {
                 id: "province",
@@ -429,6 +455,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "province",
+                maxlength: "25"
             },
             {
                 id: "useForReports",
@@ -466,9 +493,11 @@ class SmAddressController extends SupplierMasterController {
     }
 
     saveData() {
+        $log.info("saveData");
         if(this.validateRequiredField()){
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
+            smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
             if(this.useForReports != this.originalReportsValue){
                 smRecordParams.isReportsUpdating = "T";
             }else{
@@ -486,12 +515,24 @@ class SmAddressController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
+                        if ( this.smRecord.isSmCreating === "T" ) {
+                            this.domain.currentSupplier.siteCode = this.smRecord.siteCode;
+                            this.domain.setCurrentSiteCode(this.smRecord.siteCode);
+                        }
+                        this.smRecord = data.smRecord; 
+                        this.smRecord.isSmUpdating = "T";
+                        this.smRecord.isSmCreating = "F";
+                        // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
+                        // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
                         this.formatDate();
                         this.eraseRedBorders();
+                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
                         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+                        
                         if(data.smRecord.useForReports == "T"){
                             this.loadUILayout();
                         }
+                        
                     }
                     //this.domain.siteCodes = null;
                     //super.getSupplierSites();
@@ -511,6 +552,9 @@ class SmAddressController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
+        if( !this.smRecord.siteCode ) {
+            isValid = false;
+        }
         if(this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.entidLdDoDaac){
             isValid = isValid ? false : isValid;
         }
@@ -520,6 +564,7 @@ class SmAddressController extends SupplierMasterController {
         if(this.lookUpUIElementById["entidUnDuns"].isRequired && !this.smRecord.entidUnDuns){
             isValid = isValid ? false : isValid;
         }
+        $log.info("isValid: ", isValid);
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
@@ -529,6 +574,12 @@ class SmAddressController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
+        $log.info("drawRedBorders");
+        if ( !this.smRecord.siteCode ) {
+            this.lookUpUIElementById["siteCode"].drawRedBorder = true;
+        } else {
+            this.lookUpUIElementById["siteCode"].drawRedBorder = false;
+        }
         if(this.lookUpUIElementById["entidLdDoDaac"].isRequired && !this.smRecord.iacLdDoDaac){
             this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = true;
         }else{
@@ -548,6 +599,7 @@ class SmAddressController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     eraseRedBorders() {
+        this.lookUpUIElementById["siteCode"].drawRedBorder = false;
         this.lookUpUIElementById["entidLdDoDaac"].drawRedBorder = false;
         this.lookUpUIElementById["entidDCageCode"].drawRedBorder = false;
         this.lookUpUIElementById["entidUnDuns"].drawRedBorder = false;
@@ -572,19 +624,20 @@ class SmAddressController extends SupplierMasterController {
             screenName : 'smAddress',
             businessUnit: this.userData.businessUnit
         }
-        super.loadUILayout(params).then(result =>{
+        this.uilayoutPromise = super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();  
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.adminDrawerView]);
                     if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();                
                 }
             }
             else{
@@ -704,13 +757,14 @@ class SmAddressController extends SupplierMasterController {
 
         // SrSetup for default contact info
         let params = {
-            srCategory: this.domain.smRecords.smResults.srCategory
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "supplierCategory": this.domain.currentSupplier.srCategory
             };
-        this.dataService.getSrSetup(params)
-                .then(data => {
-                    this.smRecord.defaultInternalContact1 = data.srSetup.defaultInternalContact1; 
-                    this.smRecord.defaultInternalContact2 = data.srSetup.defaultInternalContact2;    
-                });      
+        this.dataService.getSrSetup(params).then(data => {
+            $log.info("getSrSetup result", data);
+            this.smRecord.defaultInternalContact1 = data.data.supplierCategory.defaultInternalContact1; 
+            this.smRecord.defaultInternalContact2 = data.data.supplierCategory.defaultInternalContact2;    
+        });      
     }
 
     applyMenuItemAccess() {
@@ -721,23 +775,23 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
-    toggleReport(){
-        $log.info("toggle xD");
-        if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
-            this.smRecord.useForReports = 'T';
-        }
-    }
+    // toggleReport(){
+    //     $log.info("toggle xD");
+    //     if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
+    //         this.smRecord.useForReports = 'T';
+    //     }
+    // }
     clearFields(){
         this.emptySiteInfo();
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        this.lookUpUIElementById["siteCode"].isReadOnly = false;
-        
+        this.lookUpUIElementById["siteCode"].isReadOnly = false;  
+        this.lookUpUIElementById["useForReports"].isReadOnly = false;      
     }  
  
     getSiteDetails(){
-    
+        $log.info("getSiteDetails");
         let siteDetailsRequestDTO = {
             businessUnit: this.domain.supplierBusinessUnit,
             siteCode: this.domain.currentSiteCode,
@@ -748,8 +802,8 @@ class SmAddressController extends SupplierMasterController {
                 this.smRecord = data.data; 
                 this.smRecord.isSmUpdating = "T";
                 this.smRecord.isSmCreating = "F";
-                this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
-                this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
+                // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
+                // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
                 this.loadUILayout();
         });
     }
@@ -773,6 +827,7 @@ class SmAddressController extends SupplierMasterController {
     }
     
     validateInternalContact(id){
+        $log.info("validateInternalContact: ", this.smRecord[id]);
         if( this.smRecord[id] ){
             // Check for mixed case 
             this.warningMessage = this.isSingleCase(this.smRecord[id]);

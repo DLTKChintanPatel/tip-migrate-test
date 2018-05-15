@@ -66,6 +66,11 @@ class Enums {
         this.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart';
         this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
 
+        //IP Grids
+        this.IP_LIST_GRID_CONTAINER = 'ipGridContainer';
+        this.IP_LIST_GRID_GENERIC_NAME = 'iplist';
+        
+
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
@@ -123,8 +128,7 @@ class Enums {
             'R',
             'E',
             'S',
-            'D',
-            ''
+            'D'
         ]
 
         /**Module Names*/

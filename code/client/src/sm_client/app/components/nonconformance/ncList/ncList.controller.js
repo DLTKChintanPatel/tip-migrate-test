@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, gridGetSelectedRowsDataAll, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain) {
@@ -16,6 +16,7 @@ class NcListController extends NonconformanceController {
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
+        this.pivotGridConfig =  null;
         // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled(false);
@@ -99,6 +100,7 @@ class NcListController extends NonconformanceController {
 
         if(this.domain.getNcList().length > 0){
             this.ncListGridData = this.domain.getNcList();
+            this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 store: this.ncListGridData,
                 paginate: false
@@ -179,6 +181,11 @@ class NcListController extends NonconformanceController {
                     e.component.selectRowsByIndexes(0);
                     self.ncRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.ncRowData);
+					if(self.ncPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.ncRowData)){
+                        $('#ncDisposition').hide();
+                    }else{
+                        $('#ncDisposition').show();
+                    }
                     // if (self.ncRowData) {
                     //     super.setHeaderInfo(self.ncRowData, self.parentScope);
                     // }
@@ -253,6 +260,8 @@ class NcListController extends NonconformanceController {
                 }
             };
             e.toolbarOptions.items.push(mr);
+            //Add pivot grid button
+            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
         }
         return gridConfig;
     }
@@ -267,6 +276,7 @@ class NcListController extends NonconformanceController {
                     self.$state.go('error', { data: data.data.message });
                 } else {
                     self.ncListGridData = data.data.ncList;
+                    self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                     self.mapSource = new DevExpress.data.DataSource({
                         store: self.ncListGridData,
                         paginate: false
@@ -324,23 +334,25 @@ class NcListController extends NonconformanceController {
 
     loadSelectedListRow(selectedListRow) {
         // self.ncsn = nonconformancedomain.selectedListRow.ncsn;
-        let request = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            ncsn: selectedListRow.ncsn,
-            ncnumber: selectedListRow.ncNumber,
-            securityGroups: this.userData.securityGroups,
-            siteCode: this.userData.restrictSupplierSite,
-            supplierNumber: this.userData.restrictSupplier,
-            isNcViewOnly: true
-        }
-        this.dataService.getNcRecord(request)
-        .then(data => {
-            if (!data.message || data.messageType === 'INFO') {
-                this.domain.setNcData(data.data);
-                super.setHeaderInfo(data.data.ncRecord, this.parentScope);
+        if(selectedListRow){
+            let request = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                ncsn: selectedListRow.ncsn,
+                ncnumber: selectedListRow.ncNumber,
+                securityGroups: this.userData.securityGroups,
+                siteCode: this.userData.restrictSupplierSite,
+                supplierNumber: this.userData.restrictSupplier,
+                isNcViewOnly: true
             }
-        });
+            this.dataService.getNcRecord(request)
+            .then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data.data);
+                    super.setHeaderInfo(data.data.ncRecord, this.parentScope);
+                }
+            });
+        }
     }
 
     setPhysAcctButtons(e) {
@@ -420,6 +432,8 @@ class NcListController extends NonconformanceController {
     navigateToIdentificationTab(rowData) {
         if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData)){
             $('#ncDisposition').hide();
+        }else{
+            $('#ncDisposition').show();
         }
         let params = { ncDTO: rowData, fromState: this.fromState };
         $log.info('navigateToCaIdentification', params);
@@ -434,6 +448,11 @@ class NcListController extends NonconformanceController {
     }
 
     changeSelectedRow(){
+        if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(this.domain.selectedListRow)){
+            $('#ncDisposition').hide();
+        }else{
+            $('#ncDisposition').show();
+        }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
     }

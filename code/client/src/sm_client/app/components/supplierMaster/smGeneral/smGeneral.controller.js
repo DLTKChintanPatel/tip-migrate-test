@@ -29,19 +29,18 @@ class SmGeneralController extends SupplierMasterController {
             this.userCanEdit = false;
         }
         this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        // this.smGeneralData = this.domain.getDomainData();
-        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
 
         this.activate();
         this.loadGVendor();        
         this.populateCodes();
         this.initUISortingOptions();
+        this.loadUILayout();
         this.loadSMGeneralData();
         this.subtierTypeTransform();
         this.onSupplierTypeChange(null,null);
         this.onSrCategoryChange(null,null);
-        this.initAttachmentBars();
+        //this.initAttachmentBars();
         
         //this.smRecord.isSmUpdating = "T";
         //this.smRecord.isSmCreating = "F";
@@ -51,7 +50,7 @@ class SmGeneralController extends SupplierMasterController {
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();  
                 self.loadSMGeneralData();
-                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                     self.domain.setSupplierReadOnly(true);
                     self.setScreenViewOnly();
                 } else {
@@ -70,7 +69,7 @@ class SmGeneralController extends SupplierMasterController {
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();  
                 self.loadSMGeneralData();
-                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                     self.domain.setSupplierReadOnly(true);
                     self.setScreenViewOnly();
                 } else {
@@ -96,28 +95,26 @@ class SmGeneralController extends SupplierMasterController {
         this.idMaker = 4;
         this.smLineItem.srList = [];
         this.getSRCategoryList().then(data => {
-        
-        this.smLineItem.srList = data.srCategoryList;
-        this.smLineItem.src = [];
-        for(var i=0; i < this.smLineItem.srList.length; i++){
-            this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
+            this.smLineItem.srList = data.srCategoryList;
+            this.smLineItem.src = [];
+            for(var i=0; i < this.smLineItem.srList.length; i++){
+                this.smLineItem.src.push(this.smLineItem.srList[i].srCategory);
             }
-    
-    })
+        });
 
         this.smLineItem.stList = [];
         this.getSupplierTypeList().then(data => {
         
-        this.smLineItem.stList = data.srVendorTypeList;
-        this.smLineItem.smSupplierType = [];
-        for(var j=0; j < this.smLineItem.stList.length; j++){
-            this.smLineItem.smSupplierType.push(this.smLineItem.stList[j].vendorType);
-        }
+            this.smLineItem.stList = data.srVendorTypeList;
+            this.smLineItem.smSupplierType = [];
+            for(var j=0; j < this.smLineItem.stList.length; j++){
+                this.smLineItem.smSupplierType.push(this.smLineItem.stList[j].vendorType);
+            }
 
-    })
+        });
+    }
 
-}
-     activate() {
+    activate() {
         super.activate();
         this.lookUp = {};
         this.smRecord = {};
@@ -166,6 +163,7 @@ class SmGeneralController extends SupplierMasterController {
     }
     
     initAttachmentBars() {
+        $log.info("initAttachmentBars");
         this.commentsAttachSettings = {
             isViewOnly: false,
             moduleType: "SR",
@@ -174,7 +172,7 @@ class SmGeneralController extends SupplierMasterController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: this.smRecord.attachmentGrp,
+            attachmentGrp: 0,
             viewingDoc: false
         };
         this.standardTextAttachSettings = {
@@ -400,6 +398,7 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     loadSMGeneralData() {   
+        $log.info("loadSMGeneralData");
         this.bindDataToScreen();         
     }
 
@@ -409,7 +408,6 @@ class SmGeneralController extends SupplierMasterController {
 
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
-        //this.smGeneralData = this.domain.getDomainData();
         
         this.smRecord = this.smGeneralData.smResults? this.smGeneralData.smResults : this.smRecord;
         if ( this.smGeneralData.smResults){
@@ -420,7 +418,7 @@ class SmGeneralController extends SupplierMasterController {
             this.smRecord.isSmCreating = "T";
         }
         this.smRecord.isCommentsRevised = "F";
-        this.loadMemoText();
+        //this.loadMemoText();
         this.smLineItem.smResults = this.smRecord;
         this.formatDate();
         this.loadUILayout();
@@ -466,18 +464,20 @@ class SmGeneralController extends SupplierMasterController {
                 fromHost: this.smRecord.fromHost,
                 rstatus: this.smRecord.rstatus,
                 supplierStatus: this.smRecord.supplierStatus,
-                comments: this.smRecord.comments       
+                comments: this.smRecord.comments,
+                manageSupplierBySiteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false,
+                defaultSiteCode: this.userData.businessUnitObj.defaultSiteCode       
                }
             
                 if (this.smRecord.isSmCreating == 'T'){
-                smRecordParms.vstatus = 'U';
-                smRecordParms.rstatus = this.smRecord.rstatus;
-                smRecordParms.businessUnit = this.smRecord.businessUnit;
-                smRecordParms.attachmentGrp = this.smRecord.attachmentGrp;
-                smRecordParms.supplierStatus = this.smRecord.supplierStatus;   
-                smRecordParms.fromHost = this.smRecord.fromHost;
-                this.domain.setCurrentSiteCode(''); 
-               }                  
+                    smRecordParms.vstatus = 'U';
+                    smRecordParms.rstatus = 'A';
+                    smRecordParms.businessUnit = this.userData.businessUnit;
+                    smRecordParms.attachmentGrp = this.smRecord.attachmentGrp;
+                    smRecordParms.supplierStatus = this.smRecord.supplierStatus;   
+                    smRecordParms.fromHost = this.smRecord.fromHost;
+                    this.domain.setCurrentSiteCode(''); 
+                }                  
             this.smGeneralService.saveSmGeneral(smRecordParms)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -490,20 +490,17 @@ class SmGeneralController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                       // this.smRecord = this.smGeneralData.smResults = angular.copy(data.smRecord);
-                       // this.domain.currentSupplierNumber = data.data.smRecord.vnumber;
-                       // this.loadGVendor();
-                       // this.formatDate();
-                       // this.eraseRedBorders();
-                       // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                        // this.domain.setSMList(this.caListGridData);
-                    }
-                    this.domain.setCurrentSupplier(this.smRecord);
-                    this.loadGVendor();
-                    this.formatDate();
-                    this.eraseRedBorders();
-                    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                    this.setHeaderInfo(this.smRecord);                                            
+                        if(data.defualtSiteCreated){
+                            this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
+                            this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                        }
+                        this.domain.setCurrentSupplier(this.smRecord);
+                        this.loadGVendor();
+                        this.formatDate();
+                        this.eraseRedBorders();
+                        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                        this.setHeaderInfo(this.smRecord); 
+                    }                                            
                 });
             }
             else{
@@ -602,9 +599,7 @@ class SmGeneralController extends SupplierMasterController {
     formatDate(){
         this.smLineItem.supplierType = this.smRecord.supplierType;
         this.smLineItem.srCategory = this.smRecord.srCategory;
-        //this.smLineItem.dateLastLogin = this.smRecord.dateLastLogin? this.dateToFrmtDate(this.smRecord.dateLastLogin) : null;
-        //this.smLineItem.lastReceipt = this.smRecord.lastReceipt ? this.dateToFrmtDate(this.smRecord.lastReceipt) : null;
-        if ( this.smLineItem.subtierType == 'Primary') {
+         if ( this.smLineItem.subtierType == 'Primary') {
             this.smRecord.subtierType = 'P';
         } else if ( this.smLineItem.subtierType == 'Both') {
             this.smRecord.subtierType = 'B';
@@ -627,25 +622,26 @@ class SmGeneralController extends SupplierMasterController {
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
-            $log.info("loadUILayout received: " + result);
+            $log.info("loadUILayout received: ", result);
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();           
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.adminDrawerView]); 
                     if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.quantityView) {
-                        this.quantityView = uiLayoutObj.quantityView;
+                        this.quantityView = this.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);                    
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);  
                     }
-                } else {
-                    this.defaultUiFields();                
                 }
             }
             else{
@@ -717,7 +713,7 @@ class SmGeneralController extends SupplierMasterController {
         });
     }
 
-getSRCategory(id) {
+    getSRCategory(id) {
         var i;
         for (i in this.smLineItem.src) {
             if (this.smLineItem.src[i].id == id) {
@@ -726,7 +722,7 @@ getSRCategory(id) {
         }
     }
 
-getSRCategoryList(){
+    getSRCategoryList(){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
@@ -735,7 +731,7 @@ getSRCategoryList(){
         return this.dataService.getSupplierList(request).then(result => result.data);
     }
 
-getSupplierTypeList(){
+    getSupplierTypeList(){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             loginId : this.userData.loginId,
@@ -746,7 +742,7 @@ getSupplierTypeList(){
         //return this.dataService.getSupplierType(request).then(result => result.data);
     }
 
-getSupplierSubtiers(){
+    getSupplierSubtiers(){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             siteCode : this.smRecord.siteCode,
@@ -784,18 +780,17 @@ getSupplierSubtiers(){
         $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
-        //this.commentsAttachSettings.attachmentGrp = this.smLineItem.attachmentGrp;
         this.loadMemoText();
         this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
     }
 
     loadMemoText(){
-        let userData = this.dataService.getUser().getUserData();
+        $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto = {
             moduleType: "SR",
             rStatus: "A",
             mtsn: this.smRecord.supplierMtsn,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.dataService.getMemo(memoRequestDto)
@@ -886,15 +881,14 @@ getSupplierSubtiers(){
         //this.smrecord.pymntYrToDateAmt = ;
     
 
-    }
-
-   
+    }  
 
     loadGVendor(){
         let gVendorRequestDto = {
             vnumber: this.domain.currentSupplierNumber,
             businessUnit: this.domain.supplierBusinessUnit
         };
+        this.initAttachmentBars();
         this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
                     //this.smRecord = {};
@@ -910,6 +904,7 @@ getSupplierSubtiers(){
     }
 
     assignDataTosmRecord(data){
+        $log.info("assignDataTosmRecord");
         this.smRecord.supplier = data.data.vnumber;
         this.smRecord.supplierName = data.data.vname;
         this.smRecord.mrp_Status = data.data.mrp_Status;
@@ -927,14 +922,18 @@ getSupplierSubtiers(){
         this.smRecord.rstatus = data.data.rstatus;
         this.smRecord.supplierStatus = data.data.supplierStatus;
         this.smRecord.businessUnit = data.data.businessUnit;
-        this.smRecord.isSupplierSubtier = data.data.isVendorSubtier
+        this.smRecord.isSupplierSubtier = data.data.isVendorSubtier;
         
+        this.smRecord.isSmUpdating = "T";
+        this.smRecord.isSmCreating = "F";
+        this.smRecord.isCommentsRevised = "F"; 
+
         this.subtierTypeTransform(data.data.subtierType);
         this.smRecord.dateLastLogin = data.data.dateLastLogin ? this.frmtDateToDate(data.data.dateLastLogin) : null;
         this.smRecord.lastReceipt = data.data.vlastRec ? this.frmtDateToDate(data.data.vlastRec) : null;         
-        this.initAttachmentBars();
+        
+        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
         this.loadMemoText();
-        // super.setHeaderInfo(data.data);
     }
 
 
@@ -942,8 +941,10 @@ getSupplierSubtiers(){
     clickAdd() {
         $log.info('clickAdd');
         this.clearFields();
+        this.loadUILayout();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
+        $log.info('clickAdd: ', this.commentsAttachSettings);
     }
     
     emptySiteInfo(){
@@ -978,7 +979,7 @@ getSupplierSubtiers(){
     setDefaultValues(){
         this.smRecord.supplier = 'NEW';
         this.smRecord.vstatus = 'U';
-        this.smRecord.rstatus = 'I';
+        this.smRecord.rstatus = 'A';
         this.smRecord.businessUnit = this.userData.businessUnit;
         this.smRecord.attachmentGrp = 0;
         this.smRecord.appliesToFracas = 'F';  
@@ -994,7 +995,6 @@ getSupplierSubtiers(){
     clearFields(){
         this.emptySiteInfo();
         this.setDefaultValues();
-        this.updateViews();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
         this.smRecord.isCommentsRevised = "F";            

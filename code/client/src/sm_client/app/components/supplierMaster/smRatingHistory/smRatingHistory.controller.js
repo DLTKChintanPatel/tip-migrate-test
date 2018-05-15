@@ -40,7 +40,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         });
 
         $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {

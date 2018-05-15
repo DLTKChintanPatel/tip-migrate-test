@@ -88,11 +88,13 @@ class caTaskPlanService {
             {            
                 alignment: 'center',
                 dataField: 'dateVerified',
+                allowEditing: false,
                 caption: lang.DATE_COMPLETED
             },
             {            
                 alignment: 'center',
                 dataField: 'verifiedBy',
+                allowEditing: false,
                 caption: lang.COMPLETED_BY
             }
         ];

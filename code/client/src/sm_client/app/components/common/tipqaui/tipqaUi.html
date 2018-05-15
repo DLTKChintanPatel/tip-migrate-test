@@ -160,17 +160,16 @@
 <div ng-if="vm.element.elementType == 'dropdownOper'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label>
-			<span ng-show="vm.element.isRequired" class="required">*</span>
-			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
+			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'dropdownMulti'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label>
-			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
+			<label>{{vm.lang[vm.element.displayLabelID] || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<select multiple id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control"  ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent(vm.element.bindValue,vm.element.id)" ng-options="temp.id as temp.name group by temp.group for temp in vm.element.dataSource[vm.element.dropdownselection]" ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
 </div>
@@ -186,21 +185,11 @@
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/><span ng-click="!vm.element.isReadOnly  && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 84px)" class="form-control-feedback glyphicon glyphicon-search"></span><span ng-click="!vm.element.isReadOnly && vm.element.isAddButtonEnable && vm.element.ngClickEvent2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-plus"></span>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/><span ng-click="!vm.element.isReadOnly  && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 84px)" class="form-control-feedback glyphicon glyphicon-search"></span><span ng-click="vm.element.isAddButtonEnable && vm.element.ngClickEvent2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-plus"></span>
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'searchableinputPopup'" ng-show="vm.element.isVisible">
-	<div class="row">
-		<div class="col-sm-12 has-feedback">
-			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"/>
-			<span ng-if="vm.element.popupIsVisible" ng-disabled="vm.element.popupIsReadOnly" ng-click="vm.element.popupClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" class="form-control-feedback glyphicon glyphicon-modal-window"></span>
-			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
-		</div>
-	</div>
-</div>
-<div ng-if="vm.element.elementType == 'dropdown'" ng-show="vm.element.isVisible">
+ <div ng-if="vm.element.elementType == 'dropdown'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -291,7 +280,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>

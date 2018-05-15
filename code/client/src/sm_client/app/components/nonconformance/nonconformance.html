@@ -35,10 +35,11 @@
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-hide="vm.hideCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancel()" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createNc()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('NC', vm.ncsn)"><i class="fa fa-history"></i></button>
             <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
@@ -46,15 +47,14 @@
 
 <div class="row">
     <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()">{{vm.vari[0].REASSIGN}}</button>
-        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()">{{vm.vari[0].PROCESS}}</button>
+        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
     </div>
 </div>
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="ncTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:12em">
-            <!--<li id="auditTypeList" role="presentation">-->
             <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nctypelist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].UI_CONFIG}}
@@ -103,15 +103,14 @@
                 </a>
         </li>
         <li id="ncActionHistory" role="presentation" ui-sref-active="active" style="max-width:12em" ng-disabled="!(vm.userData.menuAccessMap.NCfrmNcProcess65 && vm.userData.menuAccessMap.NCfrmNcProcess65 != 'N')" ng-hide="(vm.userData.suppliers.length > 0)">
-                <a id="tab_7" ng-attr-title="Action History" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncactionhistory"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.ACTION_HISTORY}}
-                </a><!-- replace with lang -->
-            </li>
+            <a id="tab_8" ng-attr-title="{{vm.vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncactionhistory"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].ACTION_HISTORY}}
+            </a>
+        </li>
     </ul>
 	<ui-view></ui-view>
 </div>
-
 
 <div class="modal" id="NcHeaderDetail" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -194,6 +193,43 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audit trail grid model -->
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
+            </div>
+            <div class="modal-body" >
+                {{vm.auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
+                        <div class="panel panel-default panel-border" id="panel1">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.vari[0][vm.auditTrailGridHeaders[$index]]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tipgrid
+                                        gridcontainer= "vm.auditTrailGridContainers[$index]"
+                                        gridconfig= "vm.auditTrailGridConfigs[$index]"
+                                        results= "vm.auditTrailGridData[$index]"
+                                        gridcanedit= "false">
+                                    </tipgrid>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </div>
             </div>
         </div>
     </div>

@@ -6,7 +6,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import InfoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncList from './sfeNcList/sfeNcList';
 import ncIdentification from './sfeNcIdentification/sfeNcIdentification';
 import ncCauseCorrectiveAction from './sfeNcCauseCorrectiveAction/sfeNcCauseCorrectiveAction';
@@ -16,11 +17,12 @@ import ncDiscrepancy from './sfeNcDiscrepancy/sfeNcDiscrepancy';
 import ncTaskPlan from './sfeNcTaskPlan/sfeNcTaskPlan';
 import ncDisposition from './sfeNcDisposition/sfeNcDisposition';
 import ncTypeList from './sfeNcTypeList/sfeNcTypeList';
+import ncActionHistory from './sfeNcActionHistory/sfeNcActionHistory';
+
 // import nonconformanceComponent from './sfeNonconformance.component';
 import nonconformanceDomain from '../../nonconformance/nonconformance.domain';
 import nonconformanceService from '../../nonconformance/nonconformance.svc';
 import 'angular-ui-sortable';
-// merged in from .component.js
 import template from './sfeNonconformance.html!text';
 import controller from '../../nonconformance/nonconformanceState.controller';
 
@@ -46,7 +48,10 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncTaskPlan.name,
     ncDisposition.name,
     ncClosure.name,
-    ncTypeList.name
+    ncTypeList.name,
+    ncActionHistory.name,
+    'reassigneefindform',
+    'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

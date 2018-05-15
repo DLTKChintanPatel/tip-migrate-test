@@ -186,15 +186,14 @@ class DataService {
 
      setMRUToDb(){
         var abs = JSON.stringify(this.MRU);
-        let a={loginId: this.getUser().getUserData().loginId,
+        let a={
             lData: abs
         };
         return this.doPut('setMRUList',a);
     }
 
-    getMRUfromDb(loginId){
-
-        return this.doPut('getMRUList',{"loginId": "admin"});
+    getMRUfromDb(){
+        return this.doPut('getMRUList');
     }
 
 
@@ -459,6 +458,10 @@ class DataService {
 
     createIpRecord(params) {
         return this.doPut('ip/create', params);
+    }
+
+    updateIpRecord(params) {
+        return this.doPut('ip/update', params);
     }
 
     getTcSetup(qryParms) {
@@ -1060,10 +1063,13 @@ class DataService {
         return this.doPut('sf/deleteTool', params, true);
     }
     getSerialReworkOrScrap(params) {
-	return this.doPut('testInspect/serialRework', params, false);
+	    return this.doPut('testInspect/serialRework', params, false);
+    }
+    getSerialScrapOrDestroyed(params){
+        return this.doPut('testInspect/serialDestroyedScrap', prams);
     }
     getSerialRework(params) {
-	return this.doPut('testInspect/serialRework', params, false);
+	    return this.doPut('testInspect/serialRework', params, false);
     }
     getSerialScrap(params) {
     	return this.getSerialRework(params);
@@ -1119,6 +1125,10 @@ class DataService {
 
     getUserPref(params){
         return this.doPut('web/getUserPreferences', params);
+    }
+
+    getAuditTrail(params){
+        return this.doPut('/getAuditTrail',params);
     }
 
     // Audit Management server calls
@@ -1656,6 +1666,10 @@ class DataService {
     validatePartNum(params){
         return this.doPut('validatePn',params);
     }
+    
+    getPartDetail(params){
+        return this.doPut('getPartDetail',params);
+    }
 
 	getDefectCodesBasedOnProcCodeForNc(params){
         return this.doPut('nc/getDefectCodesFromProcessCode', params);
@@ -1793,10 +1807,6 @@ class DataService {
     }
 
      //Source Inspection
-     // TODO Remove
-    getSIList(params){
-        return this.doPut('Si/list', params);
-    }
 
     querySIList(params) {
         return this.doPut('Si/querySIList', params);
@@ -1889,8 +1899,8 @@ class DataService {
         return this.doPut('supplierMaster/supplierProcessCapability/update', request, hideLoadPanel);
     }
 
-    getSrProcessCodes(request){
-        return this.doPut('supplierMaster/processCodes', request);
+    getSrProcessCodes(){
+        return this.doPut('supplierMaster/processCodes');
     }
 
     getSupplierName(params){
@@ -2007,6 +2017,9 @@ class DataService {
         return this.doPut('sm/createOrUpdate', params);
     }
 
+    reactivateSupplier(params){
+        return this.doPut('sm/reactivateSupplier', params);
+    }
 
     saveSmAddress(params){
         return this.doPut('/sm/createOrUpdateSiteDetails', params);

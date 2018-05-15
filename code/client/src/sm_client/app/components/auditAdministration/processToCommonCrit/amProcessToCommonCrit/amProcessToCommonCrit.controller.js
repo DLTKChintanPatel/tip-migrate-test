@@ -165,7 +165,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             }
             else{
                 this.commonCritListGridData = data.auditCommonCriteriaList
-                openTab(event, 'commonCriteriaList')
+                angular.element('#amproc2comcritResult').trigger('click');
             }
         })
     }
@@ -174,8 +174,8 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         if(this.auditadministrationdomain.getCurrentProcessCodeData().processCode){
             angular.element('#commonCriteriaQueryModal2').modal('show');
             this.commonCritListGridData = []
-            this.clearFields()
-            // openTab(event, 'commonCriteriaQueryTab')
+            this.clearFields();
+            angular.element('#amproc2comcritQuery').trigger('click');
         }
         else{
             angular.element('#commonCriteriaQueryModal2').modal('hide');

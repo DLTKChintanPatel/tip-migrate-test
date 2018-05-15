@@ -48,8 +48,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.sfeViewOnly = (this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
-        this.sfeIPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
-        $log.info("sfeIPAccess: ", this.sfeIPAccess);
+        this.sfeIPAccess = this.userHasFormAccess(this.userData.menuAccessMap.IPfrmIpInspect4);
+        this.sfeNCAccess = this.userHasFormAccess(this.userData.menuAccessMap.NCfrmNcProcess65);
+        this.sfeTestAccess = this.userHasFormAccess(this.userData.menuAccessMap.SNfrmSnTestInsp5);
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -117,6 +118,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    userHasFormAccess(formAccess) {
+        // Only show if user has edit or view access to form, individual controllers should handle edit/viewonly functionality
+        return (formAccess && (formAccess.accessType == 'E' || formAccess.accessType == 'V'))? true: false;
     }
 
     woIsEditable(parentScope) {
@@ -1343,7 +1349,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.data.message) {
                 this.warningMessage = data.data.message
                 angular.element("#warningModalParent").modal("show")
-            } else { 
+            } else {
                 this.domain.currentOperationInfo.operation.serialValidate = data.data;
                 if(this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0){
                     this.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%opSteps%",data.data.compPriorSerial.toString());
@@ -1364,10 +1370,10 @@ class ShopFloorExecutionController extends ComponentController {
                         this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%serialNumbers%",data.data.openNcList.toString());
                         angular.element("#clockOnModal").modal("hide")
                         angular.element("#openNcWarningModal").modal("show")
-                    }       
+                    }
                     else{
                         this.clockOnOrClockOff(true);
-                    } 
+                    }
                 }
             }
         });
@@ -2001,7 +2007,7 @@ class ShopFloorExecutionController extends ComponentController {
             if(elementIndex > -1){
                 arrayTo.push(arrayFrom[elementIndex])
                 arrayFrom.splice(elementIndex, 1)
-            } 
+            }
         }
     }
 

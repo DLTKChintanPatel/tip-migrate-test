@@ -21,8 +21,6 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].AUDIT_TRAIL}}
-                        </button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardClosure()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_CLOSURE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.isTaskPlanEnable || vm.isStatusViewOnly">{{vm.vari[0].TASK_PLANNING}}</button>
@@ -183,7 +181,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardClosureModalValue"></textarea>
+                        <div ng-attr-title="{{vm.vari[0].CONTENT}}">
+                            <span>
+                            <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
+                            <label ng-click="vm.openZoomMemoForm(vm.closureTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span>
+                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardClosureModalValue"></textarea>
+                        </div>
                     </div>
                 </div>
                 <div class="row">
@@ -195,6 +199,23 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardClosure()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Empty closure comment warn modal-->
+<div class="modal" id="warnOnEmptyComment" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.validateNclinesData(true)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

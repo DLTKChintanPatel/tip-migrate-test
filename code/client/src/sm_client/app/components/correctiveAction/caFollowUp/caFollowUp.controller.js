@@ -41,6 +41,14 @@ class CaFollowUpController extends CorrectiveActionController {
         if (this.caRecord && this.caRecord.casn > 0) {
             super.lockCa(this.caRecord.casn);
         }
+
+        this.folStdTextElement = {
+            "id": "tafolstdtext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardTextModalValue"
+        }
+
         let self = this;
         $scope.$on('CA_RECORD_CHANGED', function (event, arg) {
             self.$state.go(self.stateName, {}, { reload: self.stateName });
@@ -585,29 +593,30 @@ class CaFollowUpController extends CorrectiveActionController {
         }
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.d7EffectivenessView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView]);
                     if (uiLayoutObj.followUpView) {
-                        this.followUpView = uiLayoutObj.followUpView;
+                        this.followUpView = this.mergeUiLayout(uiLayoutObj.followUpView, this.followUpView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.reinspectionResultView) {
-                        this.reinspectionResultView = uiLayoutObj.reinspectionResultView;
+                        this.reinspectionResultView = this.mergeUiLayout(uiLayoutObj.reinspectionResultView, this.reinspectionResultView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.effectivityView) {
-                        this.effectivityView = uiLayoutObj.effectivityView;
+                        this.effectivityView = this.mergeUiLayout(uiLayoutObj.effectivityView, this.effectivityView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.d6PermanentCorrectiveView) {
-                        this.d6PermanentCorrectiveView = uiLayoutObj.d6PermanentCorrectiveView;
+                        this.d6PermanentCorrectiveView = this.mergeUiLayout(uiLayoutObj.d6PermanentCorrectiveView, this.d6PermanentCorrectiveView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.d7EffectivenessView) {
-                        this.d7EffectivenessView = uiLayoutObj.d7EffectivenessView;
+                        this.d7EffectivenessView = this.mergeUiLayout(uiLayoutObj.d7EffectivenessView, this.d7EffectivenessView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else {

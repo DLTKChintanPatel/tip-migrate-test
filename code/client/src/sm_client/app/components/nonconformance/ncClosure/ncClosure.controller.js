@@ -66,6 +66,13 @@ class ncClosureController extends NonconformanceController {
         $scope.$on('NC_RECORD_PROCESS', function(event,arg){
             self.process();
         });
+
+        this.closureTextElement = {
+            "id": "taclosuretext",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "standardClosureModalValue"
+        }
     }
 
     loadData(self) {
@@ -77,12 +84,8 @@ class ncClosureController extends NonconformanceController {
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-
-        if ((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
-            self.activate();
-        } else {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
-            angular.element('#warningMess').modal('show');
+        if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+            this.activate();
         }
     }
 
@@ -331,10 +334,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     drawAsterisks() {
-        // this.lookUpUIElementById["clsCommentsText"].isRequired = false;
-        // if(this.ncType.mustEnterNonconformDesc == "P"){
-        //     this.lookUpUIElementById["clsCommentsText"].isRequired = true;
-        // }
+        this.lookUpUIElementById["clsCommentsText"].isRequired = false;
+        if(this.ncType.mustEnterClosureComment == "P" || this.ncType.mustEnterClosureComment == "M"){
+            this.lookUpUIElementById["clsCommentsText"].isRequired = true;
+    }
     }
 
     isNullOrEmpty(field) {
@@ -351,14 +354,20 @@ class ncClosureController extends NonconformanceController {
         });
     }
 
-    validateNclinesData() {
+    validateNclinesData(continueWithEmptyComments) {
         for (let i = 0; i < this.ncData.nclinesCls.length; i++) {
-            // if(this.lookUpUIElementById["clsCommentsText"].isRequired && this.isNullOrEmpty(this.ncData.nclinesCls[i].closeMtsn) ){
-            //     this.lookUpUIElementById["clsCommentsText"].drawRedBorder = true;
-            //     this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": "+ this.ncData.nclinesCls[i].letterAndLine;
-            //     angular.element('#warningMess').modal('show');
-            //     return false;
-            // }
+            if(this.lookUpUIElementById["clsCommentsText"].isRequired && this.isNullOrEmpty(this.ncData.nclinesCls[i].closeMtsn) ){
+                if(this.ncType.mustEnterClosureComment == "P"){
+                    this.lookUpUIElementById["clsCommentsText"].drawRedBorder = true;
+                    this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": "+ this.ncData.nclinesCls[i].letterAndLine;
+                    angular.element('#warningMess').modal('show');
+                    return false;
+                }else if(this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments){
+                    this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": "+ this.ncData.nclinesCls[i].letterAndLine +". ";
+                    angular.element('#warnOnEmptyComment').modal('show');
+                    return false;
+                }
+            }
             if (this.getLineQtyFromNclineD(this.ncData.nclinesCls[i].letterAndLine) > this.ncData.nclinesCls[i].physicalQty) {
                 this.lookUpUIElementById["physicalQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.ncData.nclinesCls[i].letterAndLine
@@ -644,7 +653,7 @@ class ncClosureController extends NonconformanceController {
             let clMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
 
             if (clMemoText != null) {
-                this.ncLineItem.causeDescription = clMemoText;
+                this.ncLineItem.clsCommentsText = clMemoText;
             } else {
                 return this.ncClosureService.getMemoText(descriptionMemoReqDto)
                     .then(data => {
@@ -704,20 +713,21 @@ class ncClosureController extends NonconformanceController {
         }
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.generalView, this.standardView, this.NCDrawerView]);
                     if (uiLayoutObj.generalView) {
-                        this.generalView = uiLayoutObj.generalView;
+                        this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                     }
                     if (uiLayoutObj.NCDrawerView) {
-                        this.NCDrawerView = uiLayoutObj.NCDrawerView;
+                        this.NCDrawerView = this.mergeUiLayout(uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else {
@@ -741,7 +751,7 @@ class ncClosureController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ){
+                    if(!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -758,7 +768,7 @@ class ncClosureController extends NonconformanceController {
                     // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
                     //     this.setScreenViewOnly();
                     // }
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
+                    if(!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
                         this.setScreenViewOnly();
                     }
 

@@ -49,6 +49,7 @@ class NcIdentificationController extends NonconformanceController {
         this.assocaitedReceiversGridData = []
         this.associatedWoListGridContainer = 'associatedWoListGridContainer';
         this.supplierListGridData = [];
+        this.continueWithoutSaving = false;
         this.traceGridData = []
         this.assignGridData = []
         this.assocaitedReceiversGridCanEdit = false
@@ -64,6 +65,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
         this.scope = $scope;
+        this.partInfo = {};
         this.currentWorkflow = {};
         this.currentPhysAccountability = {};
         this.savedDataWarningMsgs = [];
@@ -249,27 +251,36 @@ class NcIdentificationController extends NonconformanceController {
 
     saveData() {
         if(this.validateRequiredFields()){
-            if(this.domain.isNcCreating){
+                // rjw: this was merged from SQM, not sure why we're doing this on save
+                let params = {
+                    partNumber: this.ncRecord.ncPn,
+                    businessUnit: this.userData.businessUnit
+                }
+                this.ncIdentificationService.getPartDetail(params).then(data => {
+                    this.partInfo = data;
+                });
+                if(this.domain.isNcCreating){
                 this.popUpTracebilityModal()
-            }
-            else{
-                this.saveNcDataToDb();
-            }
+                }
+                else{
+                    this.saveNcDataToDb();
+                }
         }
     }
 
     updateViews(){
         $log.info('updateViews');
+        this.lookUpUIElementById["ncSupplier"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput"
         this.formatDate();
-        this.populateCodes();
+        this.populateCodes(this.lookUpUIElementById);
         this.ncRecordOrig = angular.copy(this.ncRecord);
         this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
     }
 
     clickWarningYes(){
-        if (this.addingAssociatedWO) {
-            this.deleteAssocWOClickYes();
-        } else {
+        // if (this.addingAssociatedWO) {
+        //     this.deleteAssocWOClickYes();
+        // } else {
             let index = this.savedDataWarningMsgs.indexOf(this.focusId)
             if(index > -1){
                 this.savedDataWarningMsgs.splice(index,1)
@@ -277,7 +288,7 @@ class NcIdentificationController extends NonconformanceController {
 
             angular.element('#warningMessYesNo').modal('hide');
             this.showNextWarningMessage();
-        }
+        // }
     }
 
     clickWarningNo(){
@@ -484,6 +495,7 @@ class NcIdentificationController extends NonconformanceController {
 
                     if(this.isNcUpdating){
                         this.updateViews();
+                        this.domain.isNcUpdating = false
                         this.isNcUpdating = false;
                         this.isNcCreating = false;
                         this.paDateCheckedStatus = null;
@@ -541,7 +553,7 @@ class NcIdentificationController extends NonconformanceController {
         });
     }
 
-     /**Set scrren in view only mode */
+     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView];
@@ -609,6 +621,12 @@ class NcIdentificationController extends NonconformanceController {
           self.isElementValid(element);
         });
 
+        // rjw: duplicate, validation already occurring
+        // if(this.lookUpUIElementById["ncReferenceDoc"].isVisible && this.lookUpUIElementById["ncReferenceDoc"].isRequired && !this.ncRecord.ncReferenceDoc){
+        //     this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = true;
+        // }else{
+        //     this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = false;
+        // }
         if (!this.validData) {
             angular.element('#warningMess').modal('show');
             return false;
@@ -623,8 +641,14 @@ class NcIdentificationController extends NonconformanceController {
             return false;
         } else {
             this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
-            this.lookUpUIElementById["ncLotQty"].drawRedBorder = false;
         }
+
+        // rjw: duplicate, validation already occurring
+        // if(this.lookUpUIElementById["ncLotQty"].isRequired && !this.ncRecord.ncLotQty){
+        //     this.lookUpUIElementById["ncLotQty"].drawRedBorder = true;
+        // }else{
+        //     this.lookUpUIElementById["ncLotQty"].drawRedBorder = false;
+        // }
 
         return true;
     }
@@ -653,36 +677,38 @@ class NcIdentificationController extends NonconformanceController {
             //Modal for Serail Number generation
             angular.element('#traceBySerial').modal('show');
             this.ncPn = this.ncRecord.ncPn
-            this.setDonaminTracebility();
+            this.setDomainTracebility();
             this.loadTraceBySerialGrid()
         }
         else if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == true){
             //Modal for Heat,Lot and Date Code
             angular.element('#traceByLot').modal('show');
-            this.setDonaminTracebility();
+            this.setDomainTracebility();
             this.loadTraceByLotGrid()
         }
         else if(this.isTraceBySerial == true && this.isTraceByLotDateHeat == true){
             //Modal for both
             angular.element('#traceBySerial').modal('show');
-            this.setDonaminTracebility();
+            this.setDomainTracebility();
             this.ncPn = this.ncRecord.ncPn
             this.loadTraceBySerialGrid()
         }
         else  if(this.isTraceBySerial == false && this.isTraceByLotDateHeat == false){
-            this.setDonaminTracebility();
+            this.setDomainTracebility();
             this.saveNcDataToDb();
         }
 
     }
 
-    setDonaminTracebility(){
+    setDomainTracebility(){
         this.domain.setIsNcSerialized(this.isTraceBySerial);
         this.domain.setIsNcLotControlled(this.isTraceByLotDateHeat);
         this.domain.setIsNcNonTraceble(this.isTraceByNone);
     }
 
     traceByLotOk(){
+        let dataGrid = getGridInstance(this.traceByLotGridContainer);
+        dataGrid.saveEditData().then(data=> {
         if(this.validateTraceByLot()){
             if(this.traceByLotGridData && this.traceByLotGridData.length > 0){
                 angular.element('#traceByLot').modal('hide');
@@ -690,6 +716,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.saveNcDataToDb();
             }
         }
+        })
     }
 
     traceBySerialOk(){
@@ -799,15 +826,35 @@ class NcIdentificationController extends NonconformanceController {
             for(let i =0; i<this.traceByLotGridData.length;i++){
                 quantity = quantity + this.traceByLotGridData[i].quantity;
             }
-            if(this.ncRecord.ncQtyNc != quantity){
+            if(quantity > this.ncRecord.ncQtyNc){
                 this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
                 angular.element('#traceByLot').modal('hide');
                 angular.element('#warningMessForLot').modal('show');
                 return false;
             }
-            else{
-                return true;
+            if(this.partInfo.isValid){
+                for(let i =0; i<this.traceByLotGridData.length;i++){
+                    if(this.partInfo.traceByLotCode == 'T' && !this.traceByLotGridData[i].lotCode){
+                        this.warningMessForLot = this.vari[0].LOT_CODE_BLANK_WARN;
+                        angular.element('#traceByLot').modal('hide');
+                        angular.element('#warningMessForLot').modal('show');
+                        return false;
             }
+                    if(this.partInfo.traceByHeatCode == 'T' && !this.traceByLotGridData[i].heatCode){
+                        this.warningMessForLot = this.vari[0].HEAT_CODE_BLANK_WARN;
+                        angular.element('#traceByLot').modal('hide');
+                        angular.element('#warningMessForLot').modal('show');
+                        return false;
+        }
+                    if(this.partInfo.traceByDateCode == 'T' && !this.traceByLotGridData[i].dateCode){
+                        this.warningMessForLot = this.vari[0].DATE_CODE_BLANK_WARN;
+                        angular.element('#traceByLot').modal('hide');
+                        angular.element('#warningMessForLot').modal('show');
+                        return false;
+                    }
+                }
+            }
+            return true
         }
         else{
             this.warningMessForLot = this.vari[0].REQUIRE_LOT_TRACEABILITY;
@@ -853,6 +900,7 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
+        let self = this;
         let params = {
             loginId : this.userData.loginId,
             screenName : 'ncIdentification',
@@ -861,26 +909,27 @@ class NcIdentificationController extends NonconformanceController {
         }
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
+                this.defaultUiFields();
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
                     $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView]);
                     if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
+                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.quantityView) {
-                        this.quantityView = uiLayoutObj.quantityView;
+                        this.quantityView = this.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.standardView) {
-                        this.standardView = uiLayoutObj.standardView;
+                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.partView) {
-                        this.partView = uiLayoutObj.partView;
+                        this.partView = this.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
                     }
                     if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                     }
-                } else {
-                    this.defaultUiFields();
                 }
             }
             else{
@@ -893,22 +942,14 @@ class NcIdentificationController extends NonconformanceController {
             this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 this.setIsStatusViewOnly(true);
                 this.isFromNcUIConfig = true;
-            }
-            else if(!this.userData.restrictSupplier){
-                if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true ){
-                        this.setScreenViewOnly();
-                    }
-                }
-            }
-            else if(this.userData.restrictSupplier){
-                if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(!super.userHasEditAccess(this.parentScope) || this.ncRecord.ncStatus != 'NEW' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
-                        this.setScreenViewOnly();
-                    }
+            } else {
+                let userCanEdit = (this.domain.userHasEditAccess && self.ncRecord && self.ncRecord.ncStatus && self.ncRecord.ncStatus == 'NEW' && !self.ncData.recordAlreadyLocked);
+                if(!userCanEdit || (self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember(self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC))){
+                    this.setScreenViewOnly();
                 }
             }
             this.enableDisableFields();
@@ -972,10 +1013,14 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F");
         this.setElementState("workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F");
         this.lookUpUIElementById["ncRecNum"].isAddButtonEnable = this.ncType.allowMultipleReceivers == "T"? true: false;
+        if(this.lookUpUIElementById["ncRecNum"].isAddButtonEnable){
+            if( !this.ncRecord || (this.ncRecord && (this.ncTypeCcaToCls == "T" || this.ncRecord.ncStatus == "CLS" ||  this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))){
+                this.lookUpUIElementById["ncRecNum"].isAddButtonEnable = false
+            }
+        }
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
-        this.lookUpUIElementById["workOrder"].popupIsVisible = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating? true: false;
-        this.lookUpUIElementById["workOrder"].popupIsReadOnly = this.getIsStatusViewOnly()? true: false;
+        this.lookUpUIElementById["workOrder"].isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly()? true: false;
 
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
         //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
@@ -1065,7 +1110,7 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "workOrder",
-                elementType: "searchableinputPopup",
+                elementType: "searchableinputwithaddbutton",
                 displayLabelID: "WORK_ORDER",
                 isVisible: true,
                 drawRedBorder: false,
@@ -1074,9 +1119,8 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "workOrder",
                 ngChangeEventName: "dataModified",
                 ngClickEventName: "openWorkOrderFindForm",
-                popupIsVisible: true,
-                popupIsReadOnly: false,
-                popupClickEventName: "openAssociatedWorkOrdersForm"
+                ngClickEvent2Name: "openAssociatedWorkOrdersForm",
+                isAddButtonEnable: false,
             },
             {
                 id: "ncRecNum",
@@ -1090,7 +1134,7 @@ class NcIdentificationController extends NonconformanceController {
                 ngChangeEventName: "dataModified",
                 ngClickEventName: "openNcReceiverFindForm",
                 ngClickEvent2Name: "openAssociatedReceiverModal",
-                isAddButtonEnable: false
+                isAddButtonEnable: false,
             },
             {
                 id: "ncPo",
@@ -1808,7 +1852,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.releaseNum = 0;
         }
         this.isWorkflowEnabled = (this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T")? true: false;
-        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD");
+        this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess);
     }
 
        /** Convert all string date into javascript object to display in UI*/
@@ -1817,19 +1861,29 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.dueDate = this.ncRecord.dueDate? this.frmtDateToDate(this.ncRecord.dueDate) : null;
     }
 
-    populateCodes(){
+    populateCodes(lookUpArrayIsReady){
         this.ncRecord.supplierList = [];
         if(this.userData.suppliers){
             for(var i=0; i < this.userData.suppliers.length; i++){
                 this.ncRecord.supplierList.push(this.userData.suppliers[i]);
             }
+            if(lookUpArrayIsReady){
+                //Auto select the supplier if there is only one to select and then lock the field
+                if(this.ncRecord.supplierList.length == 1 && !this.ncRecord.ncSupplier){
+                    this.ncRecord.ncSupplier = this.ncRecord.supplierList[0];
+                    this.lookUpUIElementById["ncSupplier"].isReadOnly = true;
+                }else if(!this.ncRecord.ncSupplier){
+                    //Auto select default supplier if there is multiple available in list
+                    if(this.ncRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1){
+                        this.ncRecord.ncSupplier = this.userData.restrictSupplier;
+					}
+				}
+			}
         }
-
-        this.updateSiteCode();
 
         this.ncRecord.docPriorityList = ["","1","2","3","4","5","6","7","8","9"];
 
-        self = this;
+        let self = this;
         this.ncRecord.fracasIdentifierList = [""];
         this.ncRecord.partCriticalityList = [""];
 
@@ -1842,6 +1896,7 @@ class NcIdentificationController extends NonconformanceController {
                 self.ncRecord.partCriticalityList.push(code.partCriticalityCode);
             });
         }
+        this.updateSiteCode(lookUpArrayIsReady);
     }
 
     getCurrentDate(){
@@ -2323,18 +2378,19 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     getAssociatedWoGridConfig(){
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
             gridConfig['columns'] = this.ncIdentificationService.getAssociatedWoGridColumns(this.vari[0]);
-            gridConfig['selection'] =  {
-                mode: 'single'
-            }
-            gridConfig['paging'] = {
-                enabled: false
-            }
+            // gridConfig['selection'] =  {
+            //     mode: 'single'
+            // }
+            // gridConfig['paging'] = {
+            //     enabled: false
+            // }
             gridConfig['scrolling'] = {
                 mode: "virtual"
             }
-            // gridConfig['height'] = 200
+            gridConfig['height'] = 400;
             gridConfig['bindingOptions'] =  {
                 dataSource: 'vm.results',
             }
@@ -2352,9 +2408,15 @@ class NcIdentificationController extends NonconformanceController {
                     this.currentAssocWo = e.selectedRowsData[0];
                 }
             }
+            gridConfig['onRowRemoved'] = (e) => {
+                $log.info('onRowRemoved', e);
+                this.assocWo = e.data;
+                this.updateAssociatedWO(null, null);
+            }
 
             return gridConfig;
     }
+
     populateNcSerialMaster(gridData){
         for(let i =0;i<gridData.length;i++){
             let element = {
@@ -2399,12 +2461,28 @@ class NcIdentificationController extends NonconformanceController {
         this.dataModified();
     }
 
-    updateSiteCode(){
+    updateSiteCode(lookUpArrayIsReady){
         if(this.userData.restrictSupplier){
             this.ncRecord.siteCodeList = [];
             let ncSupplier =  this.ncRecord.ncSupplier;
             for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
                 this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+            if(lookUpArrayIsReady){
+                //Auto select the supplier if there is only one to select and then lock the field
+                if(this.ncRecord.supplierList.length == 1 && this.ncRecord.siteCodeList.length == 1){
+                    this.ncRecord.siteCode = this.ncRecord.siteCodeList[0];
+                    this.lookUpUIElementById["siteCode"].isReadOnly = true;
+                }else{
+                    //Auto select default site code if there is multiple available in list
+                    if(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && this.ncRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1){
+                        this.ncRecord.siteCode  = this.userData.restrictSupplierSite;
+        }
+                }
+            }
+            //Clear the sitecode on supplier number change
+            if(this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0){
+                this.ncRecord.siteCode = "";
             }
         }
         else{
@@ -2440,12 +2518,31 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncSupplier = supplierRowData.supplierNumber
     }
 
+    changeState(){
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if(this.goingToStateWithoutSaving){
+            this.$state.go(this.goingToStateWithoutSaving, {});
+        }
+    }
+
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {
             switch(eventType) {
                 case "stateChange":
+                    if(event){
+                        //Need to show warning when user wants to navigate to different screen without creating a NC
+                        if(!this.isFromNcUIConfig && !this.ncRecord.ncsn && !this.continueWithoutSaving){
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION
+                            angular.element('#warnOnUnSavedData').modal('show');
+                            break;
+                        }
+                    }
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
@@ -2572,7 +2669,7 @@ class NcIdentificationController extends NonconformanceController {
     selectWorkOrderFind(selectedRow){
         angular.element('#WorkOrderFind').modal('hide');
         if (this.addingAssociatedWO) {
-            this.selectedAssocWO(selectedRow);
+            this.addNewAssociatedWO(selectedRow);
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
             this.dataModified();
@@ -2736,6 +2833,7 @@ class NcIdentificationController extends NonconformanceController {
     openAssociatedReceiverModal(){
         if(this.lookUpUIElementById["ncRecNum"].isAddButtonEnable){
             if(this.ncRecord && this.ncRecord.ncsn > 0  && this.ncRecord.businessUnit && this.ncRecord.ncRecNum){
+                this.currentAssocReceiver ={}
                 angular.element("#associatedReceiverModal").modal("show")
                 this.assocaitedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
                 let params = {
@@ -2774,6 +2872,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             gridConfig['onContentReady'] = (e) => {
                 $log.info('onContentReady', e);
+                this.selectReceiverRowFromList(e)
             }
             gridConfig['onSelectionChanged'] = (e) => {
                 $log.info('onSelectionChanged', e);
@@ -2782,12 +2881,15 @@ class NcIdentificationController extends NonconformanceController {
             gridConfig['onRowRemoved'] = (e) => {
                 $log.info('onRowRemoved', e);
                 this.saveReceiversData();
+                this.selectReceiverRowFromList(e)
                 //On grid data update this event is getting fired with null selected data
             }
 
-            // gridConfig['onRowClick'] = (e) => {
-            //     $log.info('onRowClick', e);
-            // }
+
+            gridConfig['onRowClick'] = (e) => {
+                $log.info('onRowClick', e);
+                this.currentAssocReceiver = e.data
+            }
             // gridConfig['onRowRemoving'] = (e) => {
             //     $log.info('onRowRemoving', e);
             // }
@@ -2801,8 +2903,15 @@ class NcIdentificationController extends NonconformanceController {
 
             return gridConfig;
     }
-    
 
+    selectReceiverRowFromList(e){
+        let dataGrid = getGridInstance(this.assocaitedReceiversGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if ( keys.length == 0) {
+            e.component.selectRowsByIndexes(0);
+            this.currentAssocReceiver = e.component.getSelectedRowsData(0)[0];
+        }
+    }
 
 
     addNewReceivers(){
@@ -2858,7 +2967,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.openAllocateDeallocateReceiverModal()
                     }
                     else{
-                        this.autoAllocateTracebility();
+                        this.autoAllocateReceiverTracebility();
                     }
                 }
             }
@@ -2895,6 +3004,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveReceiversData(){
+        let nonconform = angular.copy(this.ncRecord)
+        this.changeDatesToDbCompatibleFormat(nonconform);
         let ncMultipleReceiverList = []
         for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
             let ncMutipleReceivers = {
@@ -2913,7 +3024,8 @@ class NcIdentificationController extends NonconformanceController {
         let params ={
             ncMultipleReceiverList: ncMultipleReceiverList,
             ncsn: this.ncRecord.ncsn,
-            businessUnit: this.ncRecord.businessUnit
+            businessUnit: this.ncRecord.businessUnit,
+            ncRecord: nonconform
         }
         this.ncIdentificationService.saveNcMutipleReceivers(params).then(data =>{
             this.refreshAssociatedReceiverGridData(data)
@@ -2937,11 +3049,12 @@ class NcIdentificationController extends NonconformanceController {
         else{
             this.recQtyWarningShow = true
         }
-        
+
     }
 
     openAllocateDeallocateReceiverModal(){
         if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
+            this.tracebilityMode = 'RI';
             let params = {
                 businessUnit: this.newlyAddedReceiverRow.businessUnit,
                 receiverNum: this.newlyAddedReceiverRow.receiverNum,
@@ -2951,13 +3064,13 @@ class NcIdentificationController extends NonconformanceController {
             }
             this.ncIdentificationService.getReceiverTracebility(params).then(data =>{
                 if(data.message){
-    
+
                 }
                 else{
                     if(data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0){
-                        angular.element("#allocateDeallocateReceiverModal").modal("show")
-                        this.traceGridConfig = this.getTraceGridConfig()
-                        this.assignGridConfig = this.getAssignGridConfig()
+                        angular.element("#allocateDeallocateTraceableModal").modal("show")
+                        this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode)
+                        this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode)
                         this.assignGridData = data.receiverTraceabilityList
                         this.traceGridData = []
                     }
@@ -2972,33 +3085,30 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     moveTraceToAssign(){
-        this.insertNcSerialMaster(this.moveData)
+        this.moveGridData(this.moveData, this.traceGridData, this.assignGridData);
     }
 
     moveAssignToTrace(){
-        this.deleteNcSerialMaster(this.moveData)
+        this.moveGridData(this.moveData, this.assignGridData, this.traceGridData);
     }
 
-    insertNcSerialMaster(moveData){
+    moveGridData(moveData, fromGridData, toGridData){
         if (moveData) {
             for (let i = 0; i < moveData.length; i++) {
-                this.assignGridData.push(moveData[i]);
-                this.traceGridData.splice(moveData[i],1);
+                toGridData.push(moveData[i]);
+                fromGridData.splice(moveData[i],1);
             }
         }
     }
 
-    deleteNcSerialMaster(moveData){
-        for(let i =0;i<moveData.length ; i++){
-            this.traceGridData.push(moveData[i]);
-            this.assignGridData.splice(moveData[i],1);
-        }
-    }
-
-    /* Trace grid */
-    getTraceGridConfig() {
+    getTraceableGridConfig(tracebilityMode) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ncIdentificationService.getTraceGridColumns(this.vari[0]);
+        if (tracebilityMode == 'RI') {
+            gridConfig['columns'] = this.ncIdentificationService.getTraceGridColumnsRI(this.vari[0]);
+        } else {
+            gridConfig['columns'] = this.ncIdentificationService.getTraceGridColumnsWO(this.vari[0]);
+        }
+
         gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
@@ -3008,34 +3118,6 @@ class NcIdentificationController extends NonconformanceController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClickForTrace', e);
-            this.setDataToGlobalVar(e);
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.setDataToGlobalVar(e);
-            // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-            //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }
-        }
-
-        gridConfig['showBorders'] = true;
-
-        return gridConfig;
-    }
-
-    /* Assign grid */
-    getAssignGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ncIdentificationService.getAssignGridColumns(this.vari[0]);
-        gridConfig['height'] = 200;
-        gridConfig['scrolling'] = {
-            mode: 'infinte'
-        }
-        gridConfig['selection'] = {
-            mode: 'multiple'
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClickForAssign', e);
             this.setDataToGlobalVar(e);
         }
         gridConfig['onSelectionChanged'] = (e) => {
@@ -3071,7 +3153,7 @@ class NcIdentificationController extends NonconformanceController {
         return gridConfig;
     }
 
-    saveNcMultipleReceiversTracebility(){
+    saveAllocateDeallocateTraceable(){
         if(this.assignGridData && this.assignGridData.length > 0){
             if(this.ncData.nclines && this.ncData.nclines.length > 0){
                 angular.element("#selectNcLetterModal").modal("show")
@@ -3079,17 +3161,26 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncLetterListGridData = this.ncData.nclines
             }
             else{
-                this.saveReceiverTracebility();
+                this.saveAssociatedTracebility();
             }
         }
         else{
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN
             angular.element("#warningMess").modal("show")
         }
+    }
 
+    saveAssociatedTracebility(){
+        if (this.tracebilityMode == 'RI') {
+            this.saveReceiverTracebility();
+        } else {
+            this.saveWorkOrderTracebility();
+        }
     }
 
     saveReceiverTracebility(){
+        let nonconform = angular.copy(this.ncRecord)
+        this.changeDatesToDbCompatibleFormat(nonconform);
         let selectedNcLetterLines = []
         let dataGrid = getGridInstance(this.selectNcLetterContainer);
         let selectedNcLineRows = dataGrid.getSelectedRowsData();
@@ -3120,15 +3211,33 @@ class NcIdentificationController extends NonconformanceController {
             businessUnit: this.ncRecord.businessUnit,
             ncMultipleReceiverList: ncMultipleReceiverList,
             receiverTraceabilityList: this.assignGridData,
-            selectedNcLetterLines: selectedNcLetterLines
+            selectedNcLetterLines: selectedNcLetterLines,
+            ncRecord: nonconform
         }
         this.ncIdentificationService.saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(params).then(data =>{
             this.refreshAssociatedReceiverGridData(data)
         })
     }
 
-    autoAllocateTracebility(){
+    autoAllocateReceiverTracebility(){
         if(this.newlyAddedReceiverRow.isLotControlled || this.newlyAddedReceiverRow.isSerialized || this.newlyAddedReceiverRow.isLotAndSerialized){
+            let nonconform = angular.copy(this.ncRecord)
+            this.changeDatesToDbCompatibleFormat(nonconform);
+            let ncMultipleReceiverList = []
+            for(let i=0;i<this.assocaitedReceiversGridData.length;i++){
+                let ncMutipleReceivers = {
+                    ncMultipleReceiversPk : this.assocaitedReceiversGridData[i].ncMultipleReceiversPk,
+                    ncsn: this.assocaitedReceiversGridData[i].ncsn,
+                    receiverNum: this.assocaitedReceiversGridData[i].receiverNum,
+                    poNumber: this.assocaitedReceiversGridData[i].poNumber,
+                    lineNumber: this.assocaitedReceiversGridData[i].lineNumber,
+                    businessUnit: this.assocaitedReceiversGridData[i].businessUnit,
+                    addedReceiverQty: this.assocaitedReceiversGridData[i].addedReceiverQty,
+                    releaseNum: this.assocaitedReceiversGridData[i].releaseNum,
+                    lotQty: this.assocaitedReceiversGridData[i].lotQty
+                }
+                ncMultipleReceiverList.push(ncMutipleReceivers)
+            }
             let params = {
                 businessUnit: this.newlyAddedReceiverRow.businessUnit,
                 receiverNum: this.newlyAddedReceiverRow.receiverNum,
@@ -3136,7 +3245,9 @@ class NcIdentificationController extends NonconformanceController {
                 isSerialized: this.newlyAddedReceiverRow.isSerialized,
                 isLotAndSerialized: this.newlyAddedReceiverRow.isLotAndSerialized,
                 ncsn: this.ncRecord.ncsn,
-                modLinkFrom: this.ncRecord.modLinkFrom
+                modLinkFrom: this.ncRecord.modLinkFrom,
+                ncMultipleReceiverList: ncMultipleReceiverList,
+                ncRecord: nonconform
             }
             this.ncIdentificationService.autoAllocateReceiverTracebility(params).then(data =>{
                 this.refreshAssociatedReceiverGridData(data)
@@ -3157,17 +3268,18 @@ class NcIdentificationController extends NonconformanceController {
             else{
                 this.assocaitedReceiversGridData = [];
             }
-
-            // this.originalDefectRelationData = angular.copy(this.operationCodeDefectRelationListData)
+            this.isNcUpdating = true
+            this.dataLoading = true;
+            this.getNcRecordInfo();
         }
     }
 
-
-
+    // Multiple WorkOrders
     openAssociatedWorkOrdersForm() {
+        let self = this;
         if (!this.isNullOrEmpty(this.ncRecord.workOrder) && !this.domain.isNcCreating) {
             this.cleanupAssocWO();
-            this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
+            angular.element('#associatedWorkOrders').modal('show');
             let params = {
                 "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.ncRecord.businessUnit
@@ -3179,15 +3291,13 @@ class NcIdentificationController extends NonconformanceController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     var statusArr = ['NEW', 'SPR', 'WPD', 'WD', 'WCA'];
+                    this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
                     this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
                     this.addingAssociatedWO = true;
                     this.associatedWoListGridData = data.data.workOrderList;
-                    // this.assocWoCount = Object.keys(this.associatedWoListGridData).length;
                     this.assocWoCount = this.associatedWoListGridData.length;
                     this.assocWoIndex = 0;
                     self.repaintGrid = true;
-                    angular.element('#associatedWorkOrders').modal('show');
-                    // this.navigateAssocWo(0);
                 }
             });
         }
@@ -3212,31 +3322,6 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    saveAssociatedWO() {
-        let params = {
-            ncsn: this.ncRecord.ncsn,
-            businessUnit: this.userData.businessUnit,
-            workOrderList: this.associatedWoListGridData,
-        }
-
-        this.dataService.updateAssociatedWorkOrders(params).then(data =>{
-            if (data.data.message){
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
-            } else {
-                this.cleanupAssocWO();
-                this.dataLoading = true;
-                this.ncRecord.ncLotQty = this.ncRecord.ncLotQty + this.assocWoAdjQty;
-                this.domain.isNcUpdating = true;
-                this.saveNcDataToDb();
-            }
-        });
-    }
-
-    cancelAssociatedWO() {
-        $log.info("cancelAssociatedWO");
-        this.cleanupAssocWO();
-    }
     allowPrevAssocWO() {
         return (this.assocWoCount > 0 && this.assocWoIndex > 0);
     }
@@ -3246,14 +3331,15 @@ class NcIdentificationController extends NonconformanceController {
 
     addAssocWO() {
         angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this, this.ncRecord.ncSerials? "S":"", this.ncRecord.ncPn);
+        openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T'? "S":"", this.ncRecord.ncPn);
     }
 
-    selectedAssocWO(workOrder) {
-        let alreadyExists = false;
+    addNewAssociatedWO(workOrder) {
         let self = this;
+        let alreadyExists = (workOrder.workOrder == self.ncRecord.workOrder);
         self.associatedWoListGridData.forEach(function(element) {
-            if (element.workOrder == workOrder.workOrder || element.workOrder == self.ncRecord.workOrder) {
+            $log.info(element.workOrder);
+            if (element.workOrder == workOrder.workOrder) {
                 alreadyExists = true;
             }
         });
@@ -3261,11 +3347,24 @@ class NcIdentificationController extends NonconformanceController {
         if (!alreadyExists) {
             self.assocWo = workOrder;
             self.woQtyToAdd = workOrder.orderQty;
-            if (self.ncType.adjustNcQtyToWoQty == "T") {
-                self.appendAssocWO(self.assocWo);
+
+            if (this.ncRecord.ncSerials == "F") {
+                if (self.ncType.adjustNcQtyToWoQty == "T") {
+                    self.appendAssocWO(self.assocWo);
+                    this.updateAssociatedWO(null, null);
+                } else {
+                    self.woQtyMax = workOrder.orderQty;
+                    angular.element('#assocWoQty').modal('show');
+                }
+
             } else {
-                self.woQtyMax = workOrder.orderQty;
-                angular.element('#asssocWoQty').modal('show');
+                if(this.ncType.autoAllocateWoSn == "F"){
+                    this.openAllocateDeallocateWorkOrderModal();
+                }
+                else{
+                    this.autoAllocateWorkOrderTracebility();
+                }
+
             }
         }
     }
@@ -3273,6 +3372,7 @@ class NcIdentificationController extends NonconformanceController {
     assocWoQtyAccept(){
         angular.element('#asssocWoQty').modal('hide');
         this.appendAssocWO(this.assocWo);
+        this.updateAssociatedWO(null, null);
     }
 
     appendAssocWO(workOrder) {
@@ -3290,9 +3390,6 @@ class NcIdentificationController extends NonconformanceController {
             woOffset: workOrder.woOffset,
             woPriority: workOrder.woPriority,
             workSupervisor: workOrder.workSupervisor,
-            // adddate: workOrder.adddate,
-            // jobdate: workOrder.jobdate,
-            // schCompleteDate: workOrder.schCompleteDate,
             businessUnit: workOrder.businessUnit,
             addedWoQty: this.woQtyToAdd,
         }
@@ -3302,23 +3399,22 @@ class NcIdentificationController extends NonconformanceController {
         if (workOrder.schCompleteDate) {element.schCompleteDate = this.frmtDateDetailedToDate(workOrder.schCompleteDate)} else {element.schCompleteDate = null;}
 
         this.associatedWoListGridData.push(element);
-        this.assocWoAdjQty = this.assocWoAdjQty + this.woQtyToAdd;
         this.assocWoCount = this.associatedWoListGridData.length;
         this.navigateAssocWo(this.assocWoCount);
     }
 
     deleteAssocWO() {
-        this.warningMessage = this.vari[0].YES_NO_VARIABLE_DELETE;
-        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].WORK_ORDER);
-        angular.element('#warningMessYesNo').modal('show');
-    }
-
-    deleteAssocWOClickYes() {
-        angular.element('#warningMessYesNo').modal('hide');
-        this.assocWoAdjQty = this.assocWoAdjQty - this.associatedWoListGridData[this.assocWoIndex].addedWoQty;
-        this.associatedWoListGridData.splice(this.assocWoIndex, 1);
-        this.assocWoCount = this.associatedWoListGridData.length;
-        this.selectWOGridRow(-1);
+        let dataGrid = getGridInstance(this.associatedWoListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            angular.forEach(rowKeys, (row, key) => {
+                $log.info('clickDelete row', row);
+                let rIndex = gridGetRowIndexByKey(self.associatedWoListGridContainer, row);
+                gridDeleteRow(self.associatedWoListGridContainer, rIndex);
+            });
+        }
     }
 
     cleanupAssocWO() {
@@ -3329,7 +3425,143 @@ class NcIdentificationController extends NonconformanceController {
         this.assocWoCount = 0;
         this.currentAssocWo = [];
         this.assocWoReadOnly = true;
-        this.assocWoAdjQty = 0;
     }
+
+    changeDatesToDbCompatibleFormat(ncRecord){
+        if(ncRecord.ncDateCreat){
+            ncRecord.ncDateCreat = this.dateToFrmtDate(ncRecord.ncDateCreat);
+        }else{
+            ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
+        }
+        if(ncRecord.dueDate){
+            ncRecord.dueDate = this.dateToFrmtDate(ncRecord.dueDate);
+        }else{
+            ncRecord.dueDate = $('#dueDate').val()? $('#dueDate').val() : null;
+        }
+    }
+
+    openAllocateDeallocateWorkOrderModal(){
+        this.tracebilityMode = 'WO';
+        angular.element("#allocateDeallocateTraceableModal").modal("show");
+
+        let params ={
+            partNumber: this.ncRecord.ncPn,
+            workOrder: this.assocWo.workOrder,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findSerialAssignList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.traceGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
+                this.traceGridData = [];
+                this.assignGridConfig = this.getTraceableGridConfig(this.tracebilityMode);
+                this.assignGridData = data.data.serialAssignList;
+            }
+        });
+    }
+
+    saveWorkOrderTracebility(){
+        $log.info("saveWorkOrderTracebility");
+        let selectedNcLetterLines = []
+        let dataGrid = getGridInstance(this.selectNcLetterContainer);
+        let selectedNcLineRows = dataGrid.getSelectedRowsData();
+        if(selectedNcLineRows && selectedNcLineRows.length > 0){
+            for(let i=0;i< selectedNcLineRows.length;i++ ){
+                selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter)
+            }
+        }
+
+        let serialNumbers = [];
+        if (this.assignGridData && this.assignGridData.length > 0){
+            for (let i=0;i< this.assignGridData.length;i++ ){
+                serialNumbers.push(this.assignGridData[i].serialnum);
+            }
+        }
+
+        this.woQtyToAdd = this.assignGridData.length;
+        this.assocWo.addedWoQty = this.woQtyToAdd;
+        this.appendAssocWO(this.assocWo);
+        this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+    }
+
+    autoAllocateWorkOrderTracebility(){
+        $log.info("autoAllocateWorkOrderTracebility");
+        let params ={
+            partNumber: this.ncRecord.ncPn,
+            workOrder: this.assocWo.workOrder,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.findSerialAssignList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                let serials = data.data.serialAssignList;
+                let serialNumbers = []
+                for (let i=0; i < serials.length; i++) {
+                    serialNumbers.push(serials[i].serialnum);
+                }
+                let selectedNcLetterLines = []
+                if(this.ncData.nclines && this.ncData.nclines.length > 0){
+                   selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
+                }
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+            }
+        });
+    }
+
+    updateAssociatedWO(selectedNcLetterLines, serialNumbers) {
+        let params = {
+            ncsn: this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            workOrder: this.assocWo.workOrder,
+            workOrderList: this.associatedWoListGridData,
+            selectedNcLetterLines: selectedNcLetterLines,
+            traceabilityList: serialNumbers,
+            isSerialized: (this.ncRecord.ncSerials == 'T')
+        }
+
+        this.ncIdentificationService.updateAssociatedWorkOrders(params).then(data =>{
+            if (data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.dataLoading = true;
+                this.associatedWoListGridData = data.workOrderList;
+
+                let reqParams = {
+                    ncnumber:this.ncRecord.ncnumber,
+                    loginId: this.userData.loginId,
+                    businessUnit: this.userData.businessUnit,
+                    ncsn: this.ncRecord.ncsn,
+                    siteCode: this.ncRecord.siteCode,
+                    supplierNumber: this.ncRecord.ncSupplier,
+                    securityGroups: this.userData.securityGroups
+                }
+                this.ncIdentificationService.getNcRecord(reqParams).then(ncData => {
+                    if(ncData.message){
+                        this.warningMessage = ncData.message;
+                        angular.element('#warningMess').modal('show');
+                    }else{
+                        if (ncData) {
+                            this.domain.setNcData(ncData);
+                            this.ncRecord = ncData.ncRecord;
+                            this.updateViews();
+                        }
+                    }
+                });
+            }
+        });
+
+    }
+
 }
+
 export default NcIdentificationController;

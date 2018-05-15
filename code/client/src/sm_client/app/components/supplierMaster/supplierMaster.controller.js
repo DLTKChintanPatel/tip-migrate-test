@@ -267,29 +267,6 @@ class SupplierMasterController extends ComponentController{
     }
 
     //TODO remove supplier site retrieval
-    getCurrentSupplierSites(supplier,businessUnit){
-        let params = {
-            supplierNumber: supplier,
-            businessUnit: businessUnit,
-            loginId: this.userData.loginId,
-        }
-        return this.dataService.getSupplierSites(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
-                    this.domain.setSiteCodeList(data.data.siteCodeList);
-                    // this.domain.setCurrentSiteCode(data.data.siteCodeList[0]); 
-                    // this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                        
-                }
-                else{
-                    this.domain.setSiteCodeList([])
-                    this.domain.setCurrentSiteCode(null)
-                    this.domain.currentSiteCode = "";
-                }
-            });
-    }
-
-    //TODO remove supplier site retrieval
     getSupplierSites(){
         if(this.domain.smRecords){
             let selectedRows = this.domain.getSmRecord();
@@ -303,18 +280,39 @@ class SupplierMasterController extends ComponentController{
                 this.dataService.getSupplierSites(params)
                     .then(data => {
                         $log.info('Received: ', data);
-                        if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
-                            this.domain.setSiteCodeList(data.data.siteCodeList);
-                            this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                            this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                    
-                        }
-                        else{
-                            this.domain.setSiteCodeList([])
-                            this.domain.setCurrentSiteCode(null)
-                            this.domain.currentSiteCode = "";
-                        }
+                        this.domain.setSiteCodeList(data.data.siteCodeList);
+                        this.domain.setCurrentSiteCode(selectedRows.siteCode);
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode() : "";                    
                     });
             }
+        }
+    }
+
+    viewReactivateButton() {
+        let canReactivate = false;
+        if (this.domain.getCurrentSupplier() && this.domain.getCurrentSupplier().businessUnit == this.userData.businessUnit && this.domain.getCurrentSupplier().rstatus == 'I') {
+            canReactivate = true;
+        }
+        return canReactivate;
+    }
+
+    reactivateSupplier(confirmed) {
+        if(confirmed){
+            let params = {
+                supplierNumber: this.domain.getCurrentSupplier().supplier,
+                businessUnit: this.domain.getCurrentSupplier().businessUnit
+            }
+            this.dataService.reactivateSupplier(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.$state.go('error', { data: this.warningMessage });     
+                } else {
+                    this.domain.getCurrentSupplier().rstatus = 'A';
+                    this.scope.$broadcast('SUPPLIER_CHANGED');
+                }            
+            })
+        }else{
+            angular.element('#confirmMess').modal('show');
         }
     }
 
