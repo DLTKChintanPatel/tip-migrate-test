@@ -28,8 +28,10 @@ def getChangedFiles():
     readFile.close()
     return paths
 
-def findFiles(initPaths):
-    changedPaths = getChangedFiles()
+def findFiles(initPaths, force):
+    changedPaths = []
+    if not force:
+        changedPaths = getChangedFiles()
     paths = []
     dirPaths = []
     for path in initPaths:
@@ -41,7 +43,7 @@ def findFiles(initPaths):
         for name in names:
             path = os.path.normpath(os.path.join(dirname, name))
             root, ext = os.path.splitext(path)
-            if ext == '.js' and path in changedPaths:
+            if ext == '.js' and (force or path in changedPaths):
                 paths.append(path)
     for path in dirPaths:
         os.path.walk(path, visit, None)
@@ -86,11 +88,15 @@ def tagFile(path):
     theFile.close()
 
 def main():
-    if len(sys.argv) > 1:
-        paths = findFiles(sys.argv[1:])
-    else:
-        paths = findFiles(['.'])
-    passPaths, failPaths = lintFiles(paths)
+    force = False
+    args = sys.argv[1:]
+    if len(args) > 0:
+        if args[0] == '-f' or args[0] == '--force':
+            force = True
+            args = args[1:]
+    if len(args) == 0:
+        args = ['.']
+    passPaths, failPaths = lintFiles(findFiles(args, force))
     for path in passPaths:
         tagFile(path)
     if len(passPaths) > 0:
