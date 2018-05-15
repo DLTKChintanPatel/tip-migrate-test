@@ -51,13 +51,13 @@ def tagFile(path):
         line = theFile.readline()
         if line != "":
             if tagRegex.match(line) != None:
-                line = '// LINT_TAG %d\n' % random.getrandbits(256)
+                line = '// LINT_TAG %X\n' % random.getrandbits(256)
                 tagFound = True
             lines.append(line)
         else:
             endOfFile = True
     if not tagFound:
-        lines.insert(0, '// LINT_TAG %d\n' % random.getrandbits(256))
+        lines.insert(0, '// LINT_TAG %X\n' % random.getrandbits(256))
     theFile.seek(0, os.SEEK_SET)
     for line in lines:
         theFile.write(line)
