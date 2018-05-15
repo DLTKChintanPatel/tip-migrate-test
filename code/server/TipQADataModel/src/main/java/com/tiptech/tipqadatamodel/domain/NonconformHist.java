@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +22,8 @@ public class NonconformHist  implements java.io.Serializable {
      private String ncType;
      private Long ncTypeRev;
      private String ncSupplier;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateDis;
      private String ncnumber;
      private Long modLinkSn;
@@ -28,6 +34,8 @@ public class NonconformHist  implements java.io.Serializable {
      private BigDecimal ncQtyNc;
      private BigDecimal ncLotQty;
      private BigDecimal ncQtyInsp;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateCreat;
      private String ncPo;
      private Long ncLn;
@@ -36,7 +44,11 @@ public class NonconformHist  implements java.io.Serializable {
      private String ncSupPn;
      private String ncDrawNum;
      private String ncDrawRev;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDatePre;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateCls;
      private String ncSerials;
      private String ncBuyer;
@@ -49,6 +61,8 @@ public class NonconformHist  implements java.io.Serializable {
      private String ncProgramcode;
      private String ncLocation;
      private String patternFormat;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateCca;
      private String ncFactoryCode;
      private String ncPnRev;
@@ -58,14 +72,22 @@ public class NonconformHist  implements java.io.Serializable {
      private Long ncFailChainLvl;
      private String ncReferenceDoc;
      private String editSerials;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateAppr;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String operationCode;
      private String manufacturer;
      private String modLinkBroken;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
      private String popupComplete;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String planner;
@@ -102,8 +124,14 @@ public class NonconformHist  implements java.io.Serializable {
      private String productSubgroup;
      private Long escsn;
      private String workSupervisor;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCheckedIn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCheckedOut;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateReleased;
      private String checkedInBy;
      private String checkedOutBy;

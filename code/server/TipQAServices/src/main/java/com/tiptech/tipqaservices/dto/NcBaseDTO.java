@@ -82,6 +82,7 @@ public class NcBaseDTO {
             String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }
+       
         result = true;
 
         return result;

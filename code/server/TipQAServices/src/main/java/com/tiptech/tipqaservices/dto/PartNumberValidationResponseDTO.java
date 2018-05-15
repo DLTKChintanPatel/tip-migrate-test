@@ -5,10 +5,12 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class PartNumberValidationResponseDTO extends BaseDTO {
 
     boolean isValid;
+    String partNumber;
     String businesUnit;
     String traceBySerialNumber;
     String traceByLotCode;
     String traceByHeatCode;
+    String traceByDateCode;
     String partDesc;
 
     public boolean isIsValid() {
@@ -56,4 +58,21 @@ public class PartNumberValidationResponseDTO extends BaseDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
+
+    public String getTraceByDateCode() {
+        return traceByDateCode;
+    }
+
+    public void setTraceByDateCode(String traceByDateCode) {
+        this.traceByDateCode = traceByDateCode;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+    
 }

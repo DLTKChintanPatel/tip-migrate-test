@@ -6,12 +6,15 @@
 		<![CDATA[]]>
 	</queryString>
 	<field name="monthYear" class="java.lang.String"/>
-	<field name="ncOverallFinal" class="java.math.BigDecimal"/>
-	<field name="riDelivery" class="java.math.BigDecimal"/>
-	<field name="riQuality" class="java.math.BigDecimal"/>
-	<field name="poDelivery" class="java.math.BigDecimal"/>
-	<field name="overall1Month" class="java.math.BigDecimal"/>
-	<field name="caLateResponse" class="java.math.BigDecimal"/>
+	<field name="lotTotal" class="java.math.BigDecimal"/>
+	<field name="lotEarly" class="java.math.BigDecimal"/>
+	<field name="lotLate" class="java.math.BigDecimal"/>
+	<field name="piecesTotal" class="java.math.BigDecimal"/>
+	<field name="piecesEarly" class="java.math.BigDecimal"/>
+	<field name="piecesLate" class="java.math.BigDecimal"/>
+	<field name="ncOverallLots" class="java.math.BigDecimal"/>
+	<field name="ncOverallPieces" class="java.math.BigDecimal"/>
+	<field name="caLateAction" class="java.math.BigDecimal"/>
 	<pageHeader>
 		<band height="28" splitType="Stretch">
 			<staticText>
@@ -71,17 +74,17 @@
 			<staticText>
 				<reportElement x="420" y="-8" width="40" height="34" uuid="62ec4941-64bf-49a7-8614-fd13bb3c840e"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<text><![CDATA[Pieces Early]]></text>
+				<text><![CDATA[NC Pieces Rated]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="370" y="-10" width="40" height="34" uuid="569b171a-40de-4723-b299-c37e34b39c85"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<text><![CDATA[Pieces Total]]></text>
+				<text><![CDATA[NC Lots Rated]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="470" y="-8" width="40" height="35" uuid="0a759cad-fba8-4b09-a20e-300cb00b2ef0"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
-				<text><![CDATA[Pieces Late]]></text>
+				<text><![CDATA[Late Actions]]></text>
 			</staticText>
 			<line>
 				<reportElement x="-20" y="27" width="530" height="1" uuid="b003798c-1cf6-4720-8941-174a569993d3"/>
@@ -102,57 +105,57 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{riDelivery}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{lotEarly}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="40" y="2" width="50" height="14" uuid="bce22c7e-8ee1-47aa-96d4-4c5436da139f"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{ncOverallFinal}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{lotTotal}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="150" y="1" width="39" height="14" uuid="da8ccc32-1c96-46a4-95d0-3a7193e83f03"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{riQuality}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{lotLate}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="199" y="-1" width="41" height="16" uuid="b030b140-b9e9-49d2-9a2e-f791ca65a0f0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{poDelivery}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{piecesTotal}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="253" y="2" width="49" height="14" uuid="ff9f3ecb-971b-4239-a1b1-b09c858fb492"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{overall1Month}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{piecesEarly}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="309" y="-1" width="49" height="17" uuid="af5569a3-5d9f-4f43-949c-378c61e74b85"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{caLateResponse}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{piecesLate}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="470" y="2" width="40" height="14" uuid="d8ce26ff-21c6-4ead-8bed-c253df09319f"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{caLateResponse}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{caLateAction}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="370" y="0" width="40" height="16" uuid="29ad94d7-4e78-4a88-a94c-cac925a73c68"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{poDelivery}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{ncOverallLots}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="421" y="0" width="41" height="16" uuid="3fc97642-3eb3-499e-bd17-f16223236fec"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{overall1Month}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{ncOverallPieces}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

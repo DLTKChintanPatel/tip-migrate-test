@@ -429,7 +429,7 @@ public class InspectionService {
             reqRec.setReinspect( "F" );
         }
         if ( reqRec.getRevision() == null ) {
-            reqRec.setRevision( Long.valueOf( 1 ) );
+            reqRec.setRevision( Long.valueOf( 0 ) );
         }
         if ( reqRec.getrStatus() == null ) {
             reqRec.setrStatus( "A" );
@@ -449,6 +449,10 @@ public class InspectionService {
         return response;
     }
     
+    public IPInspectionResponseDTO updateIpRecord(IPInspectionResponseDTO req) throws Exception {
+        return saveIpRecord(req, false);
+    }
+    
     private IPInspectionResponseDTO saveIpRecord( IPInspectionResponseDTO req, boolean isCreate ) throws Exception {
         IPInspectionResponseDTO response = null;
         
@@ -466,8 +470,6 @@ public class InspectionService {
         String[] ignoreArray = new String[ignore.size()];
         ignoreArray = ignore.toArray( ignoreArray );
         
-        
-        
         PropertyHelper.copyProperties( req.getIpRec(), ipRecord, ignoreArray );
         
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
@@ -475,11 +477,18 @@ public class InspectionService {
         String message = validateIpRecord( ipRecord, ipType, isCreate, req.getUserAcceptedWarnings() );
         
         if ( message.length() == 0 ) {
+            
+            long rev = ipRecord.getRevision() + 1;
+            ipRecord.setRevision( rev );
+            
+            Date dateModified = dateUtils.getCurrentDBDate();
+            ipRecord.setWhoModified( userInfo.getLoginId() );
+            ipRecord.setDateModified( dateModified );
+            
             inspectionDAO.saveIpRecord( ipRecord );
             //TODO do actual save additional items
             if ( isCreate ) {
-                IpRecord ipr = inspectionDAO.getIpRecord ( ipRecord.getBusinessUnit(), ipRecord.getIpsn() );
-                ipRecord.setIpRecordPk( ipr.getIpRecordPk() );
+                ipRecord = inspectionDAO.getIpRecord ( ipRecord.getBusinessUnit(), ipRecord.getIpsn() );
             }
             
             // get full set to return
@@ -2273,8 +2282,8 @@ public class InspectionService {
         
         //
         validationType = ValidationType.fromString(ipType.getWarehouseValidate());
-        resultPair = validationService.validateContract(rec.getWarehouse(), businessUnitList, validationType);
-        addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
+        resultPair = validationService.validateWarehouse(rec.getWarehouse(), businessUnitList, validationType);
+        addThisFailure( fails, resultPair, validationType, "warehouse", warningsAccepted );
         
         String valType = ipType.getRNmbrValidate();
         switch( valType ) {
@@ -2306,14 +2315,16 @@ public class InspectionService {
         }
         
         //
-        valType = ipType.getCheckPartRev();
-        if ( "T".equals( valType ) ) {
-            validationType = ValidationType.Lookup;
-        } else {
-            validationType = ValidationType.Off;
+        if ( !StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            valType = ipType.getCheckPartRev();
+            if ( "T".equals( valType ) ) {
+                validationType = ValidationType.Lookup;
+            } else {
+                validationType = ValidationType.Off;
+            }
+            resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
+            addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
         }
-        resultPair = validationService.validatePartRev(rec.getPartNumber(), rec.getPartRevision(), businessUnitList, validationType);
-        addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
         
         String tempMessage = "";
         if (fails.size() > 0) {

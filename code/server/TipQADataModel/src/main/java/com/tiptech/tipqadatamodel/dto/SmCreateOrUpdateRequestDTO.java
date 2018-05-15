@@ -50,6 +50,8 @@ public class SmCreateOrUpdateRequestDTO {
     private String RStatus;
     private String supplierStatus;
     private String fromHost;
+    private boolean manageSupplierBySiteCode;
+    private String defaultSiteCode;
    
 
     public String getLoginId() {
@@ -270,6 +272,22 @@ public class SmCreateOrUpdateRequestDTO {
 
     public void setFromHost(String fromHost) {
         this.fromHost = fromHost;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
+    }
+
+    public String getDefaultSiteCode() {
+        return defaultSiteCode;
+    }
+
+    public void setDefaultSiteCode(String defaultSiteCode) {
+        this.defaultSiteCode = defaultSiteCode;
     }
 
     public boolean validate() throws Exception {

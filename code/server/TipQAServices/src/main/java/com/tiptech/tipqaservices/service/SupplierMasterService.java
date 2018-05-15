@@ -247,6 +247,9 @@ public class SupplierMasterService {
 
     @Autowired
     UserInfo userInfo;
+    
+    @Autowired
+    SupplierCategoryService supplierCategoryService;
 
     @Autowired
     private UtilService utilService;
@@ -333,12 +336,14 @@ public class SupplierMasterService {
 
         if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {
             smRecord = gVendorDAO.getGVendor(request.getVNumber(), request.getBusinessUnit());
-            BeanUtils.copyProperties(smRecord, originalSmRecord);
-            this.updateSmMemoText(request);
             if (smRecord == null) {
                 response.setMessage("VENDOR_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+            this.updateSmMemoText(request);
+            
 //            if ( ! smRecord.getSubtierType().equals(request.getSubtierType()) ) {
 //                if ( "P".equals(request.getSubtierType()) ) {
 //                    // check if it is allowed, i.e., not in use as a subtier
@@ -357,6 +362,12 @@ public class SupplierMasterService {
 //                }
 //            }
         } else if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
+            smRecord = gVendorDAO.getGVendor(request.getVNumber(), request.getBusinessUnit());
+            if (smRecord != null) {
+                response.setMessage("VENDOR_ALREADY_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
             smRecord = new GVendor();
             canSave = true;
         }
@@ -374,16 +385,61 @@ public class SupplierMasterService {
                 isSuccess = gVendorDAO.updateSmRecord(smRecord);//
                 if (isSuccess) {
                     response.setSmRecord(smRecord);
+                    //Create default site if supplier is managed by sites
+                    if(!request.isManageSupplierBySiteCode()){
+                        this.createDefaultSite(response, request);
+                    }
                 }
             } else {
                 response.setSmRecord(originalSmRecord);
             }
-
         }
         response.setIsSuccess(isSuccess);
         return response;
     }
-
+    
+    public SmCreateOrUpdateResponseDTO reactivateSupplier(BaseSupplierRequestDTO request) throws Exception {
+        SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
+        GVendor smRecord = gVendorDAO.getGVendor(request.getSupplierNumber(), request.getBusinessUnit());
+        smRecord.setRStatus("A");
+        boolean isSuccess = gVendorDAO.updateSmRecord(smRecord);//
+        response.setIsSuccess(isSuccess);
+        return response;
+    }
+    
+    private void createDefaultSite(SmCreateOrUpdateResponseDTO response, SmCreateOrUpdateRequestDTO request) throws Exception{
+        SiteDetailsCreateOrUpdateRequestDTO siteCreateReq = new SiteDetailsCreateOrUpdateRequestDTO();
+        siteCreateReq.setVNumber(request.getVNumber());
+        siteCreateReq.setSiteCode(request.getDefaultSiteCode());
+        siteCreateReq.setBusinessUnit(request.getBusinessUnit());
+        siteCreateReq.setSrCategory(request.getSrCategory());
+        siteCreateReq.setIsSmCreating("T");
+        siteCreateReq.setUseForReports("F");
+        siteCreateReq.setRStatus("A");
+        siteCreateReq.setIacDCageCode("F");
+        siteCreateReq.setIacLbAnsiTi220("F");
+        siteCreateReq.setIacLdDoDaac("F");
+        siteCreateReq.setIacLhEhibcc("F");
+        siteCreateReq.setIacUnDuns("F");
+        siteCreateReq.setIacEanUcc0("F");
+        siteCreateReq.setIacEanUcc1("F");
+        siteCreateReq.setIacEanUcc2("F");
+        siteCreateReq.setIacEanUcc3("F");
+        siteCreateReq.setIacEanUcc4("F");
+        siteCreateReq.setIacEanUcc5("F");
+        siteCreateReq.setIacEanUcc6("F");
+        siteCreateReq.setIacEanUcc7("F");
+        siteCreateReq.setIacEanUcc8("F");
+        siteCreateReq.setIacEanUcc9("F");
+        siteCreateReq.setCodeUsedForUid("F");
+        SiteDetailsCreateOrUpdateResponseDTO result = this.createOrUpdateSiteDetails(siteCreateReq);
+        if(!StringHelper.isNullorEmpty(result.getMessage())){
+            response.setMessage(result.getMessage());
+        }else{
+            response.setDefualtSiteCreated(true);
+        }
+    }
+    
     public SiteDetailsResultDTO getSiteDetails(SiteDetailsRequestDTO req) {
         
         SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode());
@@ -550,32 +606,33 @@ public class SupplierMasterService {
             }
         } else if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
             smRecord = new GVendorSites();
-            canSave = true;
+            canSave = true;     
         }
 
         if ("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())) {
             String[] excludedProperties = {"GVendorSitesPk"};
-            BeanUtils.copyProperties(request, smRecord, excludedProperties);             
+            BeanUtils.copyProperties(request, smRecord, excludedProperties); 
+            if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
+                //If user doesn't set report flag to "T" when creating first new site we need to set it to "T"
+                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
+                if(list.isEmpty()){
+                    smRecord.setUseForReports("T");
+                }          
+            }
             if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {//if it is updating
                 canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
-               if(smRecord != null && "T".equalsIgnoreCase(request.getIsReportsUpdating())){//if the reports flag is being set to "T"               
-                    if("T".equalsIgnoreCase(request.getUseForReports())){
-                    //if there are multiple sites and the current one has the reports flag "T".
-                        List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
-                        for(GVendorSites site : list){//set all site (useForReports) to F because there can be only one king (T)
-                            if("T".equalsIgnoreCase(site.getUseForReports())){
-                               site.setUseForReports("F");
-                               gVendorSitesDAO.updateSmRecord(site);
-                            }
-                        }
-                    }
-                }   
-            }        
+            }    
             // Insert/update record into G_VENDOR_SITES table.
             if (canSave) {
                 isSuccess = gVendorSitesDAO.updateSmRecord(smRecord);
                 if (isSuccess) {
                     response.setSmRecord(smRecord);
+                    //Create supplier master data for Qalitative Tab
+                    if("T".equals(request.getIsSmCreating())){
+                        supplierCategoryService.addQicInSupplierMaster(smRecord.getVNumber(), smRecord.getSiteCode(), request.getSrCategory(), smRecord.getBusinessUnit());
+                    }
+                    //Update "Use for reports" flag for other sites
+                    this.updateUseForReportsFlag(request, smRecord);
                 }
             } else {
                 response.setSmRecord(originalSmRecord);
@@ -584,6 +641,21 @@ public class SupplierMasterService {
         }
         response.setIsSuccess(isSuccess);
         return response;
+    }
+    
+    private void updateUseForReportsFlag(SiteDetailsCreateOrUpdateRequestDTO request, GVendorSites smRecord) throws Exception{
+        if(smRecord != null && "T".equalsIgnoreCase(request.getIsReportsUpdating())){//if the reports flag is being set to "T"               
+            if("T".equalsIgnoreCase(request.getUseForReports())){
+            //if there are multiple sites and the current one has the reports flag "T".
+                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(request.getVNumber(), request.getBusinessUnit(), "A", null);
+                for(GVendorSites site : list){//set all site (useForReports) to F because there can be only one king (T)
+                    if("T".equalsIgnoreCase(site.getUseForReports()) && !request.getSiteCode().equals(site.getSiteCode())){
+                       site.setUseForReports("F");
+                       gVendorSitesDAO.updateSmRecord(site);
+                    }
+                }
+            }
+        }  
     }
 
     private boolean isSiteDetailsAddressEmpty(GVendorSites site){
@@ -687,7 +759,7 @@ public class SupplierMasterService {
 
             this.updateProcessCapabilityMemoText(supplierCapability);
             if (isNew) {
-                srPCode = new SrPCodes();
+                //srPCode = new SrPCodes();
                 BeanUtils.copyProperties(supplierCapability, srPCode);
                 List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
                 for (int i = 0; i < processCodes.size(); i++) {
@@ -713,11 +785,12 @@ public class SupplierMasterService {
             if (canSave) {
                 this.updateSrPCode(srPCode, req);
                 boolean success = supplierProcessCapabilityDAO.updateSupplierProcessCapability(srPCode);
-                if (success && (supplierCapability.getBusinessUnit().equals(supplierCapability.getOrigBusinessUnit()))) {
-                    //Don't do anything on delete
-                    //Don't do anything when process code is coming from MBU
-                    this.updateGHostVendorProcess(supplierCapability, req);
-                }
+//                if (success && (supplierCapability.getBusinessUnit().equals(supplierCapability.getOrigBusinessUnit()))) {
+//                    //Don't do anything on delete
+//                    //Don't do anything when process code is coming from MBU
+//                    this.updateGHostVendorProcess(supplierCapability, req);
+//                }
+                this.updateGHostVendorProcess(supplierCapability, req);
                 response.setSuccess(success);
             }
         }
@@ -740,9 +813,9 @@ public class SupplierMasterService {
         supplierProcessCapabilityDAO.updateGHostVendorProcess(gHostVendorProcess);
     }
 
-    public ProcessCodeListDTO getProcessCodes(BaseSupplierRequestDTO request) {
+    public ProcessCodeListDTO getProcessCodes() {
         ProcessCodeListDTO response = new ProcessCodeListDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
         response.setProcessCodesList(processCodes);
         return response;
@@ -763,10 +836,14 @@ public class SupplierMasterService {
 
     public VendorReportSetupResponseDTO getReportSetupRecord(VendorReportSetupRequestDTO req) {
         GVendorReportSetup vendorReportSetup = null;
+        VendorReportSetupResponseDTO vendorReportSetupDTO = null;
         boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
         vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getrStatus(), manageBySiteCode);
-        VendorReportSetupResponseDTO vendorReportSetupDTO = new VendorReportSetupResponseDTO(vendorReportSetup);
-
+        if ( vendorReportSetup != null ) {
+            vendorReportSetupDTO = new VendorReportSetupResponseDTO(vendorReportSetup);
+        } else {
+            vendorReportSetupDTO = new VendorReportSetupResponseDTO();
+        }
         return vendorReportSetupDTO;
 
     }
@@ -1096,16 +1173,23 @@ public class SupplierMasterService {
         SrCommodityStatus partStatus = null;
         SrCommodityStatusSaveResponseDTO partStatusResponse = null;
         for (SrCommodityStatusSaveRequestDTO record : commodityRecords) {
+            boolean isNew;
             partStatus = srCommodityStatusDAO.getCommodityStatus(record.getCommRefNum(), record.getSupplierNumber(), record.getSiteCode(), record.getBusinessUnit());
             if (partStatus == null) {
                 record.setSrCommodityStatusPk(0L);
+                isNew = true;
             } else {
                 record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+                isNew = false;
             }
             SrCommodityStatus commodityStatus = new SrCommodityStatus();
             BeanUtils.copyProperties(record, commodityStatus, "");
 
             boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus);
+            
+            if ( success ) {
+                success = srCommodityStatusDAO.updateGHostVendorCommodityStatus( record.getBusinessUnit(), record.getSupplierNumber(), record.getSupplierStatus(), record.getSiteCode(), record.getCommRefNum() );
+            }
 
             //responseRecords.add(partStatusResponse);
         }
@@ -1198,7 +1282,7 @@ public class SupplierMasterService {
     }
 
     public Boolean deleteCommodityStatus(SrCommodityStatusSaveRequestDTO req) {
-
+        Boolean result = false;
         SrCommodityStatus commodityStatus = srCommodityStatusDAO.getCommodityStatus(req.getCommRefNum(),
                 req.getSupplierNumber(),
                 req.getSiteCode(),
@@ -1206,9 +1290,13 @@ public class SupplierMasterService {
         if (commodityStatus == null) {
             return false;
         } else {
-            return supplierMasterDAO.deleteCommodityStatus(commodityStatus.getSrCommodityStatusPk());
+            result = supplierMasterDAO.deleteCommodityStatus(commodityStatus.getSrCommodityStatusPk());
         }
-
+        // mark G_HOST record deleted
+        if ( result ) {
+            result = srCommodityStatusDAO.deleteGHostVendorCommodityStatus( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getCommRefNum() );
+        }
+        return result;
     }
 
     public CommCodeListResponseDTO getCommCodeList(CodeRequestDTO req) {

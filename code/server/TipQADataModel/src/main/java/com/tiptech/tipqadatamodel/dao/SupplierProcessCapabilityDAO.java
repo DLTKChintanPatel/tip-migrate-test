@@ -143,13 +143,16 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         sql.append("G_PROCESS_CODES.PROCESS_S_REV, \n");
         sql.append("G_PROCESS_CODES.PROCESS_CATEGORY, \n");
         sql.append("G_PROCESS_CODES.PROCESS_INT_S, \n");
-        sql.append("G_PROCESS_CODES.PROCESS_INT_S_REV \n");
+        sql.append("G_PROCESS_CODES.PROCESS_INT_S_REV, \n");
+        sql.append("G_VENDOR.HOST_ORGANIZATION \n");
         sql.append("FROM SR_P_CODES\n" );
         sql.append("LEFT JOIN SR_P_CODE_STATUS ON SR_P_CODES.STATUS = SR_P_CODE_STATUS.STATUS_CODE \n");
         sql.append("    AND SR_P_CODE_STATUS.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
         sql.append("    AND SR_P_CODE_STATUS.R_STATUS = 'A' \n");
         sql.append("LEFT JOIN G_PROCESS_CODES ON SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE  \n");
         sql.append("    AND G_PROCESS_CODES.BUSINESS_UNIT = SR_P_CODES.ORIG_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = SR_P_CODES.SUPPLIER_NUMBER  \n");
+        sql.append("    AND G_VENDOR.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
         sql.append("WHERE SR_P_CODES.R_STATUS = 'A' \n");
         sql.append("AND SR_P_CODES.BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("AND SUPPLIER_NUMBER = :SUPPLIER \n");

@@ -122,7 +122,7 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "/downloadDMDocument", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(value = "dmsn") long dmsn, @RequestParam(value = "docRev") String docRev, @RequestParam(value = "fileName") String fileName, @RequestParam(value = "businessUnit") String businessUnit) {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {

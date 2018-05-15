@@ -309,28 +309,28 @@ public class AuditService {
             response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
             response.setPartNumTabVisible("T".equals(amTypeRecord.getShowTabPartNumber()));
         }
-        if(response.getPartGroupTabVisible()){
+        if( response.getPartGroupTabVisible() != null && response.getPartGroupTabVisible() ){
             List<AmAuditToPgrpTabDTO> pgrpTabDataList = null;
             List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(req.getAmSn(), req.getBusinessUnit());
             pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
             response.setAmAuditToPgrpTabDTO(pgrpTabDataList);
         }
         
-        if(response.getCommCodeTabVisible()){
+        if( response.getCommCodeTabVisible() != null && response.getCommCodeTabVisible() ){
             List<AmAuditToCommCodeTabDTO> commCodeTabDataList = null;
             List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(req.getAmSn(), req.getBusinessUnit());
             commCodeTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
             response.setAmAuditToCommCodeTabDTO(commCodeTabDataList);
         }
         
-        if(response.getPartNumTabVisible()){
+        if( response.getPartNumTabVisible() != null && response.getPartNumTabVisible() ){
             List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
             List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(req.getAmSn(), req.getBusinessUnit());
             partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
             response.setAmAuditToPartNumTabDTO(partNumTabDataList);
         }
         
-        if(response.getProcCodeTabVisible()){
+        if( response.getProcCodeTabVisible() != null && response.getProcCodeTabVisible() ){
             List<AmAuditToProcTabDTO> procCodeTabDataList = null;
             List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(req.getAmSn(), req.getBusinessUnit());
             procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
@@ -825,7 +825,7 @@ public class AuditService {
             if ( ((String) temp[65]) == null || ((String) temp[65]).equals(" ") ) {
                 amRecordAndDesc.setAssignedToName(utilService.loginOrGroup((String)temp[24], (String)temp[31]));
             } else {
-            amRecordAndDesc.setAssignedToName((String) temp[65]);
+                amRecordAndDesc.setAssignedToName((String) temp[65]);
             }
             amRecordAndDesc.setCompletedByName((String) temp[66]);
             amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
@@ -916,7 +916,7 @@ public class AuditService {
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
             
-            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
+            CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
             
             if(!amResult.getCritType().equals("Specific")){
@@ -1981,7 +1981,7 @@ public class AuditService {
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
         for(AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList){
-             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), pgrpTabData.getBusinessUnit());
+             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), businessUnits);
              pgrpToCommonCritList.addAll(tempList);
         }
         
@@ -1993,7 +1993,7 @@ public class AuditService {
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
         commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
         for(AmAuditToCommCodeTabDTO commCodeTabData: commodityTabDataList){
-            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), commCodeTabData.getBusinessUnit());
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), businessUnits);
             commodityToCommonCritList.addAll(tempList);
         }
         
@@ -2005,7 +2005,7 @@ public class AuditService {
         List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
         procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
         for(AmAuditToProcTabDTO procCodeTabData: procCodeTabDataList){
-            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), procCodeTabData.getBusinessUnit());
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), businessUnits);
             processToCommonCritList.addAll(tempList);
         }
         
@@ -2033,10 +2033,12 @@ public class AuditService {
                 auditDAO.updateAmResult(amResult, true);
             }
             AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+            Date now = dateUtils.getCurrentDBDate();
             amRecord.setAuditStatus("S");
             amRecord.setStartedBy(userInfo.getLoginId());
             amRecord.setWhoModified(userInfo.getLoginId());
-            amRecord.setDateModified(dateUtils.getCurrentDBDate());
+            amRecord.setDateModified( now );
+            amRecord.setDateStarted( now );
             amRecord.setRevision(amRecord.getRevision() + 1);
             if(!isNullorEmpty(request.getFactoryCode())){
                 amRecord.setFactoryCode(request.getFactoryCode());

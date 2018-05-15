@@ -2,9 +2,11 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
@@ -91,6 +93,12 @@ public class TestInspectService {
     
     @Autowired
     UserService userService;
+    
+    @Autowired
+    RiTransactDAO riTransactDAO;
+    
+    @Autowired
+    InspectionDAO ipTransactDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -213,7 +221,7 @@ public class TestInspectService {
             return tempAttach;
     }
      
-    public SerialReworkScrapResponseDTO getSerialReworkOrScrap(SerialReworkScrapRequestDTO requestDTO){
+    public SerialReworkScrapResponseDTO getSerialDestroyedOrScrap(SerialReworkScrapRequestDTO requestDTO){
         SerialReworkScrapResponseDTO responseDTO = new SerialReworkScrapResponseDTO();
         setReworkAndScrappedResponse(requestDTO, responseDTO);
         return responseDTO;
@@ -228,23 +236,44 @@ public class TestInspectService {
         }
 
         SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
-        boolean rework = false;
-        boolean scrapped = false;
-        
+//        boolean rework = false;
+
+        List<String> serialNumbers = new ArrayList<>();
         for(String serialNum : requestDTO.getSerialNums()){
-            if(!rework){
-                rework = serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
-                responseDTO.setRework(rework);
-            } 
+            boolean scrapped = false;
+            boolean destroyed = false;
+            boolean acceptedOrNotUsed = true;
+//            if(!rework){
+//                rework = serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
+//                responseDTO.setRework(rework);
+//            } 
             if (!scrapped) {
                 scrapped = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, snSetup.getSnUniqueOrSnPn());
-                responseDTO.setScrapped(scrapped);
-                responseDTO.setSerialNum(serialNum);
+                if(!scrapped){
+                    scrapped = riTransactDAO.isRIHasScrappedSerialNumber(requestDTO.getBusinessUnit(), serialNum, requestDTO.getPartNumber(), snSetup.getSnUniqueOrSnPn());
+                }
+                if(!scrapped){
+                    scrapped = ipTransactDAO.isIPHasDestroyedSerialNumber(requestDTO.getBusinessUnit(), serialNum, requestDTO.getPartNumber(), snSetup.getSnUniqueOrSnPn());
+                }
+//                responseDTO.setScrapped(scrapped);
             }
-            if (rework && scrapped){
-                return;
+            if(!destroyed){
+                destroyed = riTransactDAO.isRIHasDestroyedSerialNumber(requestDTO.getBusinessUnit(), serialNum, requestDTO.getPartNumber(), snSetup.getSnUniqueOrSnPn());
+                if(!destroyed){
+                    destroyed = ipTransactDAO.isIPHasDestroyedSerialNumber(requestDTO.getBusinessUnit(), serialNum, requestDTO.getPartNumber(), snSetup.getSnUniqueOrSnPn());
+                }
+//                responseDTO.setDestroyed(destroyed);
+            }
+            
+            if(acceptedOrNotUsed){
+                acceptedOrNotUsed = riTransactDAO.isRIHasReturnedAndAcceptedSerialNumber(requestDTO.getBusinessUnit(), serialNum, requestDTO.getPartNumber(), snSetup.getSnUniqueOrSnPn());
+            }
+            
+            if (scrapped || destroyed || !acceptedOrNotUsed){
+                serialNumbers.add(serialNum);
             }
         }
+        responseDTO.setSerialNumberList(serialNumbers);
     }
     
     public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(ComponentRefDesFromBOMRequestDTO requestDTO) {

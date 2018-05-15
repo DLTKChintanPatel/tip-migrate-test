@@ -1,6 +1,10 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 
@@ -11,14 +15,15 @@ import java.util.Date;
  */
 public class SrPCodeStatus  implements java.io.Serializable {
 
-
-     private long srPCodeStatusPk;
-     private String statusCode;
-     private String statusDesc;
-     private String businessUnit;
-     private String RStatus;
-     private String revisedBy;
-     private Date dateRevised;
+    private long srPCodeStatusPk;
+    private String statusCode;
+    private String statusDesc;
+    private String businessUnit;
+    private String RStatus;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
      
     public SrPCodeStatus() {
     }

@@ -37,6 +37,7 @@ public class FracasIdentifierService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, req.getrStatus());
         List<String> fracasIdentfierList = getListOfFracasIdentifierInString(fracasIdentifierList);
+        fracasIdentfierList.add("");
         response.setFracasIdentifierStringList(fracasIdentfierList);
         return response;
     }

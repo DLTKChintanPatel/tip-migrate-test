@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.List;
 import static java.util.Objects.isNull;
 
@@ -17,6 +18,7 @@ public class SaveMultipleReceiverForNcRequestDTO{
     private List<NcMultipleReceivers> ncMultipleReceiverList;
     private long ncsn;
     private String businessUnit;
+    private Nonconform ncRecord;
     
 
     public List<NcMultipleReceivers> getNcMultipleReceiverList() {
@@ -42,6 +44,15 @@ public class SaveMultipleReceiverForNcRequestDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public Nonconform getNcRecord() {
+        return ncRecord;
+    }
+
+    public void setNcRecord(Nonconform ncRecord) {
+        this.ncRecord = ncRecord;
+    }
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

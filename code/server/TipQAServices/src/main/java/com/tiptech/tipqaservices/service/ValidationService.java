@@ -343,6 +343,8 @@ public class ValidationService {
 
         if (commonValidate(aLocation, aValidationType)) {
             resultPair.isSuccessful = true;
+        } else if ( StringUtils.isEmpty( aLocation) ) {
+            resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
 
@@ -357,9 +359,11 @@ public class ValidationService {
             resultPair.isSuccessful = (!locationCodes.isEmpty());
 //            GLocationCodes aRecord = locationDAO.getLocation(aLocation, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && aLocation.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "location code", aLocation);
-            }
+            
+        }
+        
+        if (!resultPair.isSuccessful) {
+            resultPair.message = constructFailMessage(aValidationType, "location code", aLocation);
         }
 
         return resultPair;
@@ -371,6 +375,8 @@ public class ValidationService {
 
         if (commonValidate(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
+        } else if ( StringUtils.isEmpty( aProgram ) ) {
+            resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
 
@@ -387,11 +393,13 @@ public class ValidationService {
 
 //            GProgramCode aRecord = programDAO.getProgram(aProgram, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && aProgram.equals(aRecord.getProgramCode()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "program code", aProgram);
-            }
+            
         }
-
+        
+        if (!resultPair.isSuccessful) {
+            resultPair.message = constructFailMessage(aValidationType, "program code", aProgram);
+        }
+        
         return resultPair;
     }
 
@@ -401,6 +409,8 @@ public class ValidationService {
 
         if (commonValidate(aProject, aValidationType)) {
             resultPair.isSuccessful = true;
+        } else if ( StringUtils.isEmpty( aProject ) ) {
+            resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
 
@@ -413,11 +423,12 @@ public class ValidationService {
             List<GContract> projects = contractDAO.getProjectCodesPerModule(businessUnits, req);
             resultPair.isSuccessful = (!projects.isEmpty());
 
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "program code", aProject);
-            }
         }
 
+        if (!resultPair.isSuccessful) {
+            resultPair.message = constructFailMessage(aValidationType, "project", aProject);
+        }
+        
         return resultPair;
     }    
     
@@ -455,7 +466,7 @@ public class ValidationService {
         return resultPair;
     }
 
-    public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit, String masterBusinessUnit) {
+    public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit) {
         PartNumberValidationResponseDTO partNumberValidationResponseDTO = new PartNumberValidationResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
 
@@ -469,6 +480,8 @@ public class ValidationService {
             partNumberValidationResponseDTO.setTraceBySerialNumber(gItemMaster.getTraceBySerialNumber());
             partNumberValidationResponseDTO.setTraceByHeatCode(gItemMaster.getTraceByHeatCode());
             partNumberValidationResponseDTO.setTraceByLotCode(gItemMaster.getTraceByLotCode());
+            partNumberValidationResponseDTO.setTraceByDateCode(gItemMaster.getTraceByDateCode());
+            partNumberValidationResponseDTO.setPartNumber(gItemMaster.getPartNumber());
             partNumberValidationResponseDTO.setPartDesc(gItemMaster.getPartDesc());
         }
         return partNumberValidationResponseDTO;
@@ -496,6 +509,8 @@ public class ValidationService {
 
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
+        } else if ( StringUtils.isEmpty( value ) ) {
+            resultPair.isSuccessful = false;
         } else {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
             OperationCodeQueryRequestDTO request = new OperationCodeQueryRequestDTO();
@@ -519,11 +534,12 @@ public class ValidationService {
             resultPair.isSuccessful = (!operations.isEmpty());
 //            GOperation aRecord = operationDAO.getOperation(value, businessUnits);
 //            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getOperationCode()) && "A".equals(aRecord.getRStatus()));
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "operation code", value);
-            }
         }
 
+        if (!resultPair.isSuccessful) {
+            resultPair.message = constructFailMessage(aValidationType, "operation code", value);
+        }
+        
         return resultPair;
     }
 
@@ -788,15 +804,18 @@ public class ValidationService {
 
         if (commonValidate(warehouse, aValidationType)) {
             resultPair.isSuccessful = true;
+        } else if ( StringUtils.isEmpty( warehouse ) ) {
+            resultPair.isSuccessful = false;
         } else {
             List<GWarehouse> list = warehouseDAO.getWarehouseList(aBusinessUnits, warehouse, null, null, null, null);
             
             resultPair.isSuccessful = (list.size() > 0);
-            if (!resultPair.isSuccessful) {
-                resultPair.message = constructFailMessage(aValidationType, "Warehouse", warehouse);
-            }
         }
 
+        if (!resultPair.isSuccessful) {
+            resultPair.message = constructFailMessage(aValidationType, "Warehouse", warehouse);
+        }
+        
         return resultPair;
     }
 

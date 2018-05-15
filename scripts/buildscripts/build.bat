@@ -45,7 +45,7 @@ ECHO "PASSED PARAMETER IS : " %BUILD_TYPE%
 		IF [%BUILD_TYPE%] EQU ["SQM"] (
 			copy /B %root_dir%\TipQABase\TipQAWeb\target\TipQAWeb_obf.war %root_dir%\product\TipQAWebSQM.war
 			copy /B %root_dir%\TipQABase\TipQAWeb\target\TipQAWeb.war %root_dir%\product\TipQAWebSQM_unobf.war
-			copy /B %root_dir%\product\TipQAWebSQM.war %root_dir%\sqm_installer\sm_installation_root
+			copy /B %root_dir%\product\TipQAWebSQM.war %root_dir%\sqm_installer\sm_installation_root\TipQAWebSQM.war
 			cd %root_dir%\sqm_installer
 			
 			IF %ISBITROCKLOCATED% NEQ 0 (

@@ -125,52 +125,6 @@ public class SourceInspectionControllerTest {
     }
 
     /**
-     * Test of getSiList method, of class SourceInspectionController.
-     */
-    //@Ignore
-    @Test
-    public void testGetSiList() {
-        try {
-            //Arrange
-            SiListRequestDTO req = null;
-            SourceInspectionController instance = new SourceInspectionController();
-            SiListResponseDTO expResult = null;
-
-            //Act
-            SiListResponseDTO result = instance.getSiList(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetSiList + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetSiList + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getSiList method, of class SourceInspectionController.
-     */
-    //@Ignore
-    @Test
-    public void testGetSiList_EmptyRequest() {
-        try {
-            //Arrange
-            SiListRequestDTO req = new SiListRequestDTO();
-            SourceInspectionController instance = new SourceInspectionController();
-
-            //Act
-            SiListResponseDTO result = instance.getSiList(req);
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetSiList + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetSiList + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
      * Test of getSiconfig method, of class SourceInspectionController.
      */
     //@Ignore
