@@ -4,7 +4,6 @@ import os.path
 import subprocess
 import re
 import random
-import glob
 
 ESLINT_PATH = '.\\node_modules\\.bin\\eslint.cmd'
 ESLINTRC_PATH = '.\\.eslintrc.json'
