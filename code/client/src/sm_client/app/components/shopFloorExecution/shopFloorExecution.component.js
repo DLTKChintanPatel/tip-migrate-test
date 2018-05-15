@@ -1,4 +1,4 @@
-'use strict';
+//'use strict';
 import template from './shopFloorExecution.html!text';
 import controller from './shopFloorExecutionState.controller';
 
