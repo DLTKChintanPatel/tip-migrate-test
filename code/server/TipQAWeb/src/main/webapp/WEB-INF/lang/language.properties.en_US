@@ -2136,3 +2136,4 @@ RiRecordAudit = Identification
 RiResultAudit = Results
 RiSrcResultAudit = Src Results
 RiTransactHist = RI Transact
+PREVENT_PROCESS_OPEN_NC_SN = One or more open Nonconformance exist for one or more Serial Numbers (%serialNumbers%) associated with this Work Order. Inspection and/or Shop Floor Manufacturing transactions are not allowed until the Nonconformance are closed

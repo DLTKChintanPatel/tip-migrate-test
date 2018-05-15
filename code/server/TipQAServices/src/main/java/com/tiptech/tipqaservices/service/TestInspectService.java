@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
@@ -17,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
@@ -85,6 +88,9 @@ public class TestInspectService {
     
     @Autowired
     TestInspectDAO testInspectDAO;
+    
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
     
     @Autowired
     MemoService memoService;
@@ -217,6 +223,14 @@ public class TestInspectService {
         SerialReworkScrapResponseDTO responseDTO = new SerialReworkScrapResponseDTO();
         setReworkAndScrappedResponse(requestDTO, responseDTO);
         return responseDTO;
+    }
+    
+    public OpenNcSnListResponseDTO getOpenNcSerialNumbers(OpenNcSnListRequestDTO req){
+        OpenNcSnListResponseDTO response = new OpenNcSnListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<String> openNcList = shopFloorDAO.checkOpenNcPerSerialList(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        response.setOpenNcList(openNcList);
+        return response;
     }
     
     public void setReworkAndScrappedResponse(SerialReworkScrapRequestDTO requestDTO, SerialReworkScrapResponseDTO responseDTO){
