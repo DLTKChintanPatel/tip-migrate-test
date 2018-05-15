@@ -1075,10 +1075,13 @@ class DataService {
     	return this.getSerialRework(params);
     }
     getComponentRefDesFromBOM(params) {
-	return this.doPut('testInspect/getComponentRefDesFromBOM', params, false);
+	    return this.doPut('testInspect/getComponentRefDesFromBOM', params, false);
     }
     getComponentPartFromBOM(params) {
-	return this.doPut('testInspect/getComponentPartFromBOM', params, false);
+	    return this.doPut('testInspect/getComponentPartFromBOM', params, false);
+    }
+    getOpenNcSnList(params){
+        return this.doPut('testInspect/getOpenNcSnList', params);
     }
 
     getUserFromServer(){

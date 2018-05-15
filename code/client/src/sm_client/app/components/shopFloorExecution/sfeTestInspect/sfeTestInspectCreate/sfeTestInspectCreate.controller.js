@@ -1262,6 +1262,48 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     clickSubmitSN() {
         $log.info(this.assignedSerialNumbers);
         this.serialNumberList = this.assignedSerialNumbers;
+        this.openNcSnList = [];
+        let params = {
+            workOrder: this.dataObject.gWorkOrders.workOrder,
+            businessUnit: this.dataObject.gWorkOrders.businessUnit,
+            serialNumbers: this.serialNumberList,                
+        };
+        this.dataService.getOpenNcSnList(params).then(result =>{
+            this.openNcSnList = result.data.openNcList;
+            if(this.openNcSnList != null && this.openNcSnList.length == 0){
+                //if no openSn, just complete
+                if (this.serialNumberList) {
+                    this.selectedSerialNumberListUpdate(this.serialNumberList);
+                }
+            }
+            else{
+                //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
+                if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNproceedModal").modal("show");
+                }
+                //if warn is true allowOpen is false, show "not allowed" modal
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+                this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                }
+                //if allowOpen is still false show "not allowed" modal
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                }
+                //if warn is false, and allow is true, just do it.
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+                    if (this.serialNumberList) {
+                        this.selectedSerialNumberListUpdate(this.serialNumberList);
+                    }
+                }
+            }
+        });
+    }
+
+    warnOpenSNOK(){
+        $log.info('');
         if (this.serialNumberList) {
             this.selectedSerialNumberListUpdate(this.serialNumberList);
         }
