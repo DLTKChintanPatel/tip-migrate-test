@@ -349,6 +349,10 @@ class sfeTestInspectCreateService {
         return this.dataService.getComponentPartFromBOM(qryParams).then(result => result.data);
     }
 
+    getOpenNcSnList(params){
+        return this.dataService.getOpenNcSnList(params).then(result => result.data);
+    }
+
     validateTestInspect(params) {
         return this.dataService.validateTestInspect(params);
     }
