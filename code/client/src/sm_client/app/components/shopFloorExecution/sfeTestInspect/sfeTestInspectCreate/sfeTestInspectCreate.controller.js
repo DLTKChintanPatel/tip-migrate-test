@@ -9,10 +9,11 @@ import SfeTestInspectController from '../sfetestinspect.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class SfeTestInspectCreateController extends SfeTestInspectController {
-    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
         // this.$compile = $compile;
         this.$state = $state;
+        this.restService = restService;
         this.domain = shopfloorexecutiondomain;
         this.entryStateParams = $stateParams;
         this.dataService = dataService;
@@ -167,8 +168,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
         this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
         this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
-        this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" &&
-            data.snSetup.reqCnfmDfctInfo === "F";
+        this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
+        this.allowPrintLabel = this.userData.printCsvLblFile === "T";
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
@@ -947,7 +948,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     navBack() {
         this.domain.clearData();  //Going back to the test inspect list, clear any saved domain data. 
-        this.$state.go('app.testinspect.testinspectlist');
+        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
     }
     selectDefectCode() {
         $log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
@@ -1237,7 +1238,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     setRetestReinspect(serials) {
         if (this.dataObject.snSetup) {
-            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject.partNumber).then(result => {
+            this.service.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject, this.domain.currentOperationInfo.woOperationStepRecord).then(result => {
                 this.isRetest = result;
             });
         } else {
@@ -1261,6 +1262,48 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     clickSubmitSN() {
         $log.info(this.assignedSerialNumbers);
         this.serialNumberList = this.assignedSerialNumbers;
+        this.openNcSnList = [];
+        let params = {
+            workOrder: this.dataObject.gWorkOrders.workOrder,
+            businessUnit: this.dataObject.gWorkOrders.businessUnit,
+            serialNumbers: this.serialNumberList,                
+        };
+        this.dataService.getOpenNcSnList(params).then(result =>{
+            this.openNcSnList = result.data.openNcList;
+            if(this.openNcSnList != null && this.openNcSnList.length == 0){
+                //if no openSn, just complete
+                if (this.serialNumberList) {
+                    this.selectedSerialNumberListUpdate(this.serialNumberList);
+                }
+            }
+            else{
+                //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
+                if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNproceedModal").modal("show");
+                }
+                //if warn is true allowOpen is false, show "not allowed" modal
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+                this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                }
+                //if allowOpen is still false show "not allowed" modal
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                }
+                //if warn is false, and allow is true, just do it.
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+                    if (this.serialNumberList) {
+                        this.selectedSerialNumberListUpdate(this.serialNumberList);
+                    }
+                }
+            }
+        });
+    }
+
+    warnOpenSNOK(){
+        $log.info('');
         if (this.serialNumberList) {
             this.selectedSerialNumberListUpdate(this.serialNumberList);
         }
@@ -1702,10 +1745,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 .then(data => {
                     $log.info('get shopTools Data: ', data);
                     if (data.data.message) {
-                        this.warningMessage = data.data.message
-                        angular.element("#warningModalParent").modal("show")
+                        this.warningMessage = data.data.message;
+                        angular.element("#warningModalParent").modal("show");
                     } else {
-                        angular.element("#shopDataModal").modal("show")
+                        angular.element("#shopDataModal").modal("show");
                         if(data.data.sfeToolUsage){
                             this.shopToolsGridData = data.data.sfeToolUsage;
                             this.domain.setSnSetup(data.data.snSetup);
@@ -1742,6 +1785,60 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.forceCompDetail = "F";
         }
     }
+
+    printLabel(newWindow){
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild(form);
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/downloadCSV';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        angular.element('#warningMess').modal('show');
+        
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+            
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport(){
+        let params = {};
+
+        params.operator = this.dataObject.loginId ? this.dataObject.loginId : "";
+        params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : "";
+        params.serialNumber = this.serialNumberList[0] ? this.serialNumberList[0] : "";
+        params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
+        params.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode? JSON.parse(this.dataObject.selectedDefectCode).defectCode : "";
+        params.defectDesc = JSON.parse(this.dataObject.selectedDefectCode).defLongDesc ? JSON.parse(this.dataObject.selectedDefectCode).defLongDesc : "";
+        params.retest = this.isRetest;
+        params.comments = this.dataObject.resultRemarks ? this.dataObject.resultRemarks : "";
+
+    return params;
+    }
+
 }
 
 export default SfeTestInspectCreateController;

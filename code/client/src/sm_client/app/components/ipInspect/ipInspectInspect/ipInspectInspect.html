@@ -22,7 +22,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.instructionsMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.selectedCriteria.instructions" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -38,12 +38,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <textarea id="resultRemarks" ng-model="vm.resultMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="resultRemarks" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveresultRemarksAttachments(attachmentGrp)"></attachmentbar>
+                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
                 <!-- Result/Traceability No. -->
@@ -189,15 +189,15 @@
 </div>
 
 <!-- Warning message -->
-<div class="modal2" id="ipInspectInspectWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="ipInspectInspectOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <!-- <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }}</div></button> -->
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modalClickNo()">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -266,6 +266,20 @@
     </div>
 </div>
 
+
+<!-- Warning message -->
+<div class="modal" id="ipInspectInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.ipInspectInspectMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Common Criteria Find Form -->
 <tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>

@@ -5,10 +5,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].SERIAL_NUMBERS}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].TRACEABILITY}}</button>
             </div>
-            <div class="col-sm-4">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true" >{{vm.vari[0].AUDIT_TRAIL}}</button>
-            </div>
-            <div class="col-sm-4">
+            <div class="col-sm-8">
                 <div class="pull-right">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
@@ -746,6 +743,8 @@
 <tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
 
 <tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
 
 <tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
 

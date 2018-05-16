@@ -1,0 +1,62 @@
+
+<div>
+<div class="modal" id="twoPaneForm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.title}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="itemOne">{{vm.itemOneTitle}}</label>
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" ng-model="vm.itemOne" ng-readonly="true">
+                    </div>
+                    <div class="col-xs-6">
+                        <label for="itemTwo">{{vm.itemTwoTitle}}</label>
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" ng-model="vm.itemTwo" ng-readonly="true">
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{vm.leftTitle}}</label>
+                        <select style="width:100%" id="leftSide" size="15" multiple >
+                            <option ng-repeat="options in vm.leftItems" value="{{options}}">{{options}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.rToL()"> <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.rToLall()"> <i class="fa fa-angle-double-left"></i></button>
+                        </div> 
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.lToR()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
+                        </div>  
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.lToRall()"> <i class="fa fa-angle-double-right"></i></button>
+                        </div> 
+                    </div>
+                    <div class="col-sm-5">
+                        <label >{{vm.rightTitle}}</label>
+                        <select style="width:100%" id="rightSide" size="15" multiple>
+                            <option ng-repeat="options in vm.rightItems" value="{{options}}">{{options}}</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="inputField" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputOption()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" ng-disabled="vm.rightItems.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.sendResult()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

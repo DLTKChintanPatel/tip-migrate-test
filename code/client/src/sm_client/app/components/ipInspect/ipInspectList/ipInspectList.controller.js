@@ -33,7 +33,7 @@ class IpInspectListController extends IpInspectController{
                 this.domain.woInfo = this.sfedomain.current.gridResults[this.sfedomain.current.recordIndex];
             }
         } else {
-            //TODO get sfePwAdmin? will depend on standalone IP reqs
+            //TODO will depend on standalone IP reqs
         }
 
         this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
