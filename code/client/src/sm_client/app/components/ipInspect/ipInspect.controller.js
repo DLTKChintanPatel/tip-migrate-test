@@ -801,14 +801,23 @@ class IpInspectController extends ComponentController {
             return false;
         }
 
+        if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 ) {
+            this.setIpInspectMessage( this.vari[0].SELECT_AT_LEAST_ONE_SN );
+            angular.element( "#ipInspectWarn" ).modal( "show" );
+            return false;
+        }
+
         return true;
     }
 
+    // User pushed the + button on the IP Inspect nav bar
     createIPInspect () {
         $log.info( "createIPInspect" );
 
         this.banner = "";
+
         this.domain.ipDto = {};
+        this.domain.ipDto.serialList = [];
         this.newRec = {};
         this.domain.ipDto.ipRec = this.newRec;
         this.domain.ipDto.userAcceptedWarnings = [];
@@ -842,6 +851,21 @@ class IpInspectController extends ComponentController {
 
         this.loadCreateUILayout();
         angular.element( "#ipCreateModal" ).modal( "show" );
+
+        if ( this.isSerialized() ) {
+            let self = this;
+            this.getSerialNums().then( data => {
+                let single = false;
+                if ( self.unassigned.length == 1 ) {
+                    self.assigned.push( self.unassigned.pop() );
+                    self.twoPaneDone();
+                }
+
+                if ( !self.domain.ipInspectListGridData || self.domain.ipInspectListGridData.length < 1 ) {
+                    self.serialNum();
+                }
+            } );
+        }
     }
 
     reinspectChanged () {
@@ -851,10 +875,12 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    serialNum () {
-        $log.info( "serialNum" );
+    getSerialNums () {
+        $log.info( "getSerialNums" );
+
         this.unassigned = [];
         this.assigned = [];
+
         //get serial numbers
         let params = {
             "workOrder":     this.newRec.workOrder,
@@ -866,7 +892,7 @@ class IpInspectController extends ComponentController {
             "reinspect":     this.newRec.reinspect
         };
         var self = this;
-        this.dataService.getWorkOrderSerialList( params ).then( data => {
+        this.resP = this.dataService.getWorkOrderSerialList( params ).then( data => {
             $log.info( "serialNum: ", data );
             if ( data.data.message ) {
                 if ( self.vari[0][data.data.message] ) {
@@ -877,9 +903,19 @@ class IpInspectController extends ComponentController {
                 angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.unassigned = data.data.serialList;
-                if ( self.unassigned.length == 1 ) {
-                    self.assigned.push( self.unassigned.pop() );
-                }
+            }
+        } );
+        return this.resP;
+    }
+
+    serialNum () {
+        $log.info( "serialNum" );
+        var self = this;
+        this.resP.then( data => {
+            if ( ( self.unassigned && self.unassigned.length > 0 ) ||
+                 ( self.assigned && self.assigned.length > 0 ) ) {
+                let minLeft = 0;
+                let minRight = 1;
                 let lrparams = {
                     "title":        self.vari[0].Allocated_SN_FROM_WO,
                     "itemOneTitle": self.vari[0].PART_NUMBER,
@@ -888,25 +924,30 @@ class IpInspectController extends ComponentController {
                     "itemTwo":      self.newRec.workOrder,
                     "leftTitle":    self.vari[0].UNASSIGNED,
                     "leftItems":    self.unassigned,
-                    "rightTitle":   vm.vari[0].ASSIGNED,
+                    "rightTitle":   self.vari[0].ASSIGNED,
                     "rightItems":   self.assigned,
-                    "callback":     self.assignSerial
+                    "minLeft":      minLeft,
+                    "minRight":     minRight,
                 };
                 openTwoPaneForm( self, lrparams );
                 angular.element( "#twoPaneForm" ).modal( "show" );
+            } else {
+                self.setIpInspectMessage( self.vari[0].NO_SERIALNUM_FOR_YOU );
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
             }
         } );
     }
 
-    assignSerial () {
+    twoPaneDone () {
         // TODO?
         this.domain.ipDto.serialList = [];
         for ( let i = 0 ; i < this.assigned.length ; i++ ) {
             let obj = {
                 "serialNum": this.assigned[i]
             };
-            this.domain.ipDto.seriaList.push( obj );
+            this.domain.ipDto.serialList.push( obj );
         }
+        this.newRec.lotQty = this.assigned.length;
     }
 
     isSerialized () {
