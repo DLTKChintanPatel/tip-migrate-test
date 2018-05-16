@@ -188,12 +188,12 @@
     </div>
 </div>
 
-<!-- Warning message -->
+<!-- Warning YES/NO Ip Inspect message -->
 <div class="modal2" id="ipInspectInspectOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{vm.ipInspectInspectMessage}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
@@ -252,14 +252,14 @@
 
 
  <!-- Warning Yes/No Modal  -->
-<div class="modal fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" >
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modalContinueClickYes()">{{vm.vari[0].YES}}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarningYesNo()">{{vm.vari[0].NO}}</button>
             </div>
         </div>

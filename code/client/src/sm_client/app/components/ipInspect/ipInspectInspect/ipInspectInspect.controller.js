@@ -58,7 +58,7 @@ class IpInspectInspectController extends IpInspectController{
         this.attachmentBarSetup();
     }
 
-    modalContinue() {
+    modalContinueClickYes() {
         angular.element('#warningMessYesNo').modal('hide');
         this.modalYesEvent();
         this.modalYesEvent = null;
@@ -772,7 +772,7 @@ class IpInspectInspectController extends IpInspectController{
                     }
                     angular.element('#warningMessYesNo').modal('show');
                 } else {
-                    angular.element('#ipInspectInspectWarning').modal('show');
+                    angular.element('#ipInspectInspectWarn').modal('show');
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }

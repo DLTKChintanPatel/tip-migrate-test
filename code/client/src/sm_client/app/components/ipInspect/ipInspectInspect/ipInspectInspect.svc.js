@@ -4,7 +4,7 @@ import $log from 'hlog';
 class ipInspectInspectService {
     constructor(dataService, $q) {
         this.dataService = dataService;
-        this.$q = $q
+        this.$q = $q;
     }
 
     getIpFaiDetailList(request){
