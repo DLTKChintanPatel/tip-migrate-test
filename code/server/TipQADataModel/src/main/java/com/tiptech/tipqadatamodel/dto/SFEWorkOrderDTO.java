@@ -76,6 +76,7 @@ public class SFEWorkOrderDTO {
     private Long templateRoutingSeqIdUsed;
     private Long woPriority;
     private String rStatus;
+    private Long woSerialCount;
 
     public SFEWorkOrderDTO () {
     }
@@ -456,12 +457,20 @@ public class SFEWorkOrderDTO {
         this.woPriority = woPriority;
     }
 
-    public String getRStatus() {
+    public String getRStatus () {
         return this.rStatus;
     }
 
-    public void setRStatus(String rStatus) {
+    public void setRStatus ( String rStatus ) {
         this.rStatus = rStatus;
     }
-    
+
+    public Long getWoSerialCount () {
+        return woSerialCount;
+    }
+
+    public void setWoSerialCount ( Long woSerialCount ) {
+        this.woSerialCount = woSerialCount;
+    }
+
 }

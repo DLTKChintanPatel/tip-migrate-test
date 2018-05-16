@@ -803,6 +803,22 @@ public class InspectionDAO extends BaseDAO {
 
         return records;
     }
+    
+    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class );
+
+        cr.setProjection( Projections.property( "ipsn" ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        
+        List<Long> inspections = cr.list();
+        if ( inspections == null ) {
+            inspections = new ArrayList<>();
+        }
+        return inspections;
+    }
 
     public List<Long> getIpSnList ( String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder ) {
         Session session = sessionFactory.getCurrentSession();

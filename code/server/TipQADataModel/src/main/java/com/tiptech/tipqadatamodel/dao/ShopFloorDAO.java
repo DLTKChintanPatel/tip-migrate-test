@@ -103,7 +103,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
         sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
-        sb.append( "G_WORK_ORDERS.R_STATUS \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -211,6 +216,9 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[44] ).longValue() );
             }
             dto.setRStatus( (String) item[45] );
+            if ( item[46] != null ) {
+                dto.setWoSerialCount( ( (BigDecimal) item[46] ).longValue() );
+            }
             
             response.add( dto );
         }
@@ -266,7 +274,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
-        sb.append( "G_WORK_ORDERS.R_STATUS \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
@@ -385,8 +398,11 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[41] != null ) {
                 dto.setRouteRev(( (BigDecimal) item[41] ).longValue() );
             }
-
-            dto.setRStatus((String) item[42] );            
+            dto.setRStatus((String) item[42] );  
+            if ( item[43] != null ) {
+                dto.setWoSerialCount( ( (BigDecimal) item[43] ).longValue() );
+            }
+            
             response.add( dto );
         }
 

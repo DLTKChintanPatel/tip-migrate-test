@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -849,6 +850,46 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("newRouteRev", newRouteRev);
         success = query.executeUpdate() > 0;
         return success;
+    }
+    
+    public List<String> getWorkOrderSerialForOp(String workOrder, String businessUnit, String operation, Long step, Long substep) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT SERIALNUM ");
+        sb.append("FROM SN_TRANS_CURR \n ");
+        sb.append("WHERE BUSINESS_UNIT = :busUnit \n ");
+        sb.append("AND WORK_ORDER = :wo \n ");
+        if ( StringUtils.isNotEmpty( operation ) ) {
+            sb.append("AND LAST_OPERATION = :op \n ");
+        }
+        if ( step != null ) {
+            sb.append("AND STEP_ORDER = :stepOrder \n ");
+        }
+        if ( substep != null ) {
+            sb.append("AND STEP_ORDER_SUB = :stepOrderSub \n ");
+        }
+        sb.append("ORDER BY SERIALNUM " );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter( "busUnit", businessUnit );
+        query.setParameter( "wo", workOrder );
+        if ( StringUtils.isNotEmpty( operation ) ) {
+            query.setParameter( "op", operation );
+        }
+        if ( step != null ) {
+            query.setParameter( "stepOrder", step );
+        }
+        if ( substep != null ) {
+            query.setParameter( "stepOrderSub", substep);
+        }
+        
+        List<String> list = query.list();
+        
+        if ( list == null ) {
+            list = new ArrayList<>();
+        }
+        return list;
     }
 
 }
