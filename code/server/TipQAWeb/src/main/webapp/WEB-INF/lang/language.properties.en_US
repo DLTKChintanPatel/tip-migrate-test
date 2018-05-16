@@ -2137,3 +2137,4 @@ RiRecordAudit = Identification
 RiResultAudit = Results
 RiSrcResultAudit = Src Results
 RiTransactHist = RI Transact
+ENABLE_CUSTOM_DATA_CAPTURE_OPERATION = Enable Custom Data Capture for this Operation
