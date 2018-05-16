@@ -700,9 +700,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             row.traceCode = row.traceCode ? row.traceCode.toUpperCase() : row.traceCode; 
             row.supplier = row.supplier ? row.supplier.toUpperCase() : row.supplier; 
             row.siteCode = row.siteCode ? row.siteCode.toUpperCase() : row.siteCode; 
-        })
+        });
         let temp = [];
-        this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); })
+        this.dataObject.toolUsageData = this.shopToolsGridData;
+        this.dataObject.toolUsageData.forEach(function (item) { temp.push(item.toolNum); });
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
         
@@ -791,11 +792,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.service.validateTestInspect(params).then(validRtn => {
             this.validRtn = validRtn;
             if(!validRtn.data.validated && (validRtn.data.message == 'SERIAL_NUM_CANNOT_BE_TRANSACTED')){
-                let stringOfFailedSerials = ""
+                let stringOfFailedSerials = "";
                 for(let i = 0; i< validRtn.data.failedSerialNumList.length; i++){
-                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.data.failedSerialNumList[i]
+                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.data.failedSerialNumList[i];
                 }
-                this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED
+                this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
                 angular.element('#warningMess').modal('show');
             } else if (validRtn.data.validated && validRtn.data.askToContinue) {
@@ -1760,7 +1761,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 });
         }
         else{
-            angular.element("#shopDataModal").modal("show")
+            angular.element("#shopDataModal").modal("show");
             this.shopToolsGridData =[];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
