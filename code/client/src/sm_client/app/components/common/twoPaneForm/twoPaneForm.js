@@ -1,0 +1,15 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import twoPaneFormComponent from './twoPaneForm.component';
+
+let twoPaneFormModule = angular.module( 'twopaneform', [
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+] ).directive( 'tiptwopaneform', twoPaneFormComponent );
+
+export default twoPaneFormModule;
