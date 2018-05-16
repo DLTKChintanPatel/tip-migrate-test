@@ -360,37 +360,39 @@ class NonconformanceController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentNcRecordIndex > 0) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-        }
+        this.navigateNcRecord(-1);
     }
 
     nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentNcRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex++;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-        }
-
+        this.navigateNcRecord(1);
     }
 
     firstRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex = 0;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-        }
-
+        this.navigateNcRecord(0);
     }
 
     lastRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+        this.navigateNcRecord(this.domain.currentGridResults.length);
+    }
+
+    navigateNcRecord(indexMove) {
+        if (this.domain.currentGridResults) {
+            if (indexMove == 0) {
+                this.selectNcGridRow(0);
+            } else if (indexMove >= this.domain.currentGridResults.length-1) {
+                this.selectNcGridRow(this.domain.currentGridResults.length-1);
+            } else {
+                this.selectNcGridRow(this.domain.currentNcRecordIndex + indexMove);
+            }
+        }
+    }
+
+    selectNcGridRow(index){
+        if (index > -1) {
             this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.currentNcRecordIndex = index;
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-        };
+        }
     }
 
     saveData(){
