@@ -1745,10 +1745,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 .then(data => {
                     $log.info('get shopTools Data: ', data);
                     if (data.data.message) {
-                        this.warningMessage = data.data.message
-                        angular.element("#warningModalParent").modal("show")
+                        this.warningMessage = data.data.message;
+                        angular.element("#warningModalParent").modal("show");
                     } else {
-                        angular.element("#shopDataModal").modal("show")
+                        angular.element("#shopDataModal").modal("show");
                         if(data.data.sfeToolUsage){
                             this.shopToolsGridData = data.data.sfeToolUsage;
                             this.domain.setSnSetup(data.data.snSetup);
@@ -1803,7 +1803,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.addFieldsToDownloadForm(form);
 
         document.body.appendChild(form);
-
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        angular.element('#warningMess').modal('show');
+        
         return form;
     }
 
