@@ -36,7 +36,9 @@ def findFiles(initPaths, force):
     dirPaths = []
     for path in initPaths:
         if os.path.isfile(path):
-            paths.append(path)
+            root, ext = os.path.splitext(path)
+            if ext == '.js':
+                paths.append(path)
         else:
             dirPaths.append(path)
     def visit(arg, dirname, names):
