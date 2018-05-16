@@ -15,6 +15,7 @@ class IpInspectInspectController extends IpInspectController{
         this.ipInspectService = ipInspectInspectService;
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
+        this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
         this.selectedCriteria = [];
         this.selectedRowIndex = 0;
 
@@ -26,8 +27,16 @@ class IpInspectInspectController extends IpInspectController{
 
         this.ipInspectInspectiongridCanEdit = true;
 
+        // this.isRecordToolsHidden = true;
+        this.ipToolUsageData = [];
+        this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog        
+        this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
+        this.focusId = ""
+
         if(this.domain.inspectDetails){
             this.inspectionData = this.domain.inspectDetails;
+            this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
+            this.modified = false;
             this.activate(); 
         }else{
             this.getInspectionData()
@@ -47,6 +56,27 @@ class IpInspectInspectController extends IpInspectController{
         this.ipType = this.inspectionData.ipTypeObj; 
         this.ipInspectInspectionGridConfig = this.getGridConfig(this.vari[0]);
         this.attachmentBarSetup();
+    }
+
+    modalContinueClickYes() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.modalYesEvent();
+        this.modalYesEvent = null;
+        this.doFocus();
+    }
+
+    doFocus() {
+        if (this.focusId) {
+            $('#' + this.focusId).focus();
+            this.focusId = "";
+        }
+    }
+
+    clickHideWarningYesNo() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.toolNumEntry.toolNum = "";
+        this.toolNumEntry.toolNumDesc = "";
+        this.doFocus();
     }
 
     getInspectionData() {
@@ -70,6 +100,7 @@ class IpInspectInspectController extends IpInspectController{
                     angular.copy(this.domain.inspectDetails, this.domain.origDetails);
                     this.inspectionData = this.domain.inspectDetails;
                     this.modified = false;
+                    this.ipToolUsageData = data.ipToolUsageData
                     this.activate();
                 }
             });
@@ -650,6 +681,127 @@ class IpInspectInspectController extends IpInspectController{
     saveResultRemarksAttachments(attachmentGrp){
         this.selectedCriteria.resultAttachmentGrp = attachmentGrp;
     }
+
+    getIPRecordToolsGridSettings() {
+        $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
+
+        this.ipToolUsageGridConfiguration =  this.getIpToolUsageGridConfig(this.vari[0]);
+        //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $('#ipRecordTools').on('shown.bs.modal', function () {
+            $('#txtToolNumber').focus();
+            // $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height', 300);
+        });
+        //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
+        //keys to process the tool number entered in the text box
+        $(document).delegate('#txtToolNumber', 'keydown', (e) => {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 9 || keyCode == 13) {
+                e.preventDefault(); //stops the tab key from moving to the next field
+                // if(!this.recordIsViewOnly){
+                    this.addTool();
+                // }  
+            }
+        });
+    }
+
+    ipRecordToolsClick() {
+        this.getIPRecordToolsGridSettings();
+        //JPC 8/18/16 ID#31946
+        //Filter by current criteria.
+        let rows = getGridInstance(this.ipInspectInspectionGridContainer).getSelectedRowsData();
+        let currRow = rows[0];
+        this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
+            return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
+        });
+        $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
+        //modal is already launched by button click.
+    }
+
+    getIpToolUsageGridConfig(lang){
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ipInspectService.getIpToolUsageColumns(lang);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['scrolling'] ={
+            mode:'virtual'
+        }
+        gridConfig['height'] = 300;
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            this.gridInstance = getGridInstance(this.ipToolUsageGridContainer);
+            var keys = this.gridInstance.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e); 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);  
+        }
+        return gridConfig;  
+
+    }
+
+
+    addTool() { //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.validateAndSaveToolNumberEntry();
+        }
+    }
+
+    validateAndSaveToolNumberEntry() {
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        // let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        // this.currentCriteriaRow = rows[0];
+        this.ipInspectService.validateToolNumber(this.toolNumEntry.toolNum, this.selectedCriteria, this.ipToolUsageData, this.inspectionData.gSkillsToEmpList, this.inspectionData.ipTypeObj.gageValidate).then(validation => {
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            $('#txtToolNumber').focus();
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    if(validation.message == "YES_NO_VARIABLE"){
+                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN
+                    }
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#ipInspectInspectWarn').modal('show');
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                }
+            } else {
+                this.saveToolNumEntered();
+            }
+        });
+    }
+
+    saveToolNumEntered() {
+        this.ipInspectService.saveToolNumEntered(this.toolNumEntry, this.selectedCriteria, this.inspectionData.ipRec.ipsn, this.inspectionData.ipRec.businessUnit, this.userData.loginId, this.ipToolUsageData, this.criteriaToolUsageData).then(() => {
+            let dataGrid = getGridInstance(this.ipToolUsageGridContainer);
+            dataGrid.refresh();
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();
+        });
+        this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
+    }
+
+    deleteTool() {
+        let rows = getGridInstance(this.ipToolUsageGridContainer).getSelectedRowsData();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.ipInspectService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
+        }
+    }
+
+
 
 }
 
