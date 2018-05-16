@@ -1,0 +1,11 @@
+#!/bin/bash
+
+for file in $(git status --porcelain | grep -E '^M.*\.js$' | cut -b4-)
+do
+  if [[ -z "$(git diff --cached -GLINT_TAG ${file})" ]]; then
+    echo "${file} has not been successfully linted. Please lint and resubmit it."
+    exit 1 # exit with failure status
+  fi
+done
+
+exit 0
