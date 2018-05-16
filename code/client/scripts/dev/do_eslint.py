@@ -36,8 +36,7 @@ def findFiles(initPaths, force):
     dirPaths = []
     for path in initPaths:
         if os.path.isfile(path):
-            if force or path in changedPaths:
-                paths.append(path)
+            paths.append(path)
         else:
             dirPaths.append(path)
     def visit(arg, dirname, names):
