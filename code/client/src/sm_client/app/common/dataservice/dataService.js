@@ -1056,6 +1056,14 @@ class DataService {
     validateTestInspect(params){
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
+    ipSaveTool(params) {
+        return this.doPut('IPInspection/saveTool', params, true);
+    }
+
+    ipDeleteTool(params) {
+        return this.doPut('IPInspection/deleteTool', params, true);
+    }
+
     sfeSaveTool(params) {
         return this.doPut('sf/saveTool', params, true);
     }
