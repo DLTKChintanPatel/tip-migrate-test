@@ -157,6 +157,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.setRetestReinspect(data.selectedSerials);
         } else {
             this.inspQty = data.gWorkOrders.orderQty;
+            this.workOrderQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
 
@@ -200,7 +201,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.doTestInspectComplete();
             }
         }
-        this.inspQtyMax = this.inspQty;
         this.dataObject.loginId = this.userData.loginId;
         this.readOnlyPasswordField = true;
         if(this.dataObject.isTraceBySerialNumber){
@@ -1839,7 +1839,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     return params;
     }
-
+    
+    validateInspQty(){
+        if(this.inspQty > this.workOrderQty){
+            this.warningMessage = this.vari[0].INSPQTY_WARRING;
+            angular.element('#warningMess').modal('show');
+            this.inspQty = this.workOrderQty;
+        }
+    }
 }
 
 export default SfeTestInspectCreateController;
