@@ -1,8 +1,9 @@
+// LINT_TAG 24B5DC3EEF80307A39D4FF403DAF69EC36FA773675E133165924DABAB59B9367
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.TestInspectionCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.service.CSVFileGenerateService;
+import com.tiptech.tipqaservices.service.TestInspectionCSVFileGenerateService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,20 +20,20 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Anand
  */
-@RestController(value = "CSVFileGenerateController")
-public class CSVFileGenerateController {
+@RestController(value = "TestInspectorCSVFileGenerateController")
+public class TestInspectorCSVFileGenerateController {
 
-    final static Logger logger = LogManager.getLogger(CSVFileGenerateController.class);
+    final static Logger logger = LogManager.getLogger(TestInspectorCSVFileGenerateController.class);
 
     @Autowired
-    CSVFileGenerateService csvFileGenerateService;
+    TestInspectionCSVFileGenerateService testInspectionCSVFileGenerateService;
 
-    @RequestMapping(value = "/downloadCSV", method = RequestMethod.POST)
+    @RequestMapping(value = "/sn/downloadCSV", method = RequestMethod.POST)
     public ResponseEntity<byte[]> csvGenerate(@ModelAttribute TestInspectionCSVGenerateRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             String fileName = System.getProperty("user.home")+"/sn_insp.csv";
-            ReportResponseDTO attachment = csvFileGenerateService.generateCSV(fileName, req);
+            ReportResponseDTO attachment = testInspectionCSVFileGenerateService.generateCSV(fileName, req);
             byte[] contents = attachment.getAttachment();
 
             HttpHeaders headers = new HttpHeaders();
