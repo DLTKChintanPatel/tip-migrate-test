@@ -31,7 +31,6 @@ class IpInspectController extends ComponentController {
 
         this.$stateParams = $stateParams;
         $log.info("IPInspect Constructor for[",name,"]");
-
         this.enums = new Enums();
         this.newRec = {};
         this.banner = "";
@@ -1090,6 +1089,47 @@ class IpInspectController extends ComponentController {
         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
         this.scope.$broadcast('IP_RECORD_CHANGED');
+    }
+
+    checkClockOff(){
+        if(this.sfeRO == true  && this.domain.clockState != null && this.domain.clockState.transactType == "I"){
+            let clock = this.domain.step;
+            this.warnClock = this.vari[0].CLOCKED_ON_WARNING + " " + clock.operationCode;
+            this.warnClock = this.warnClock + ", " + clock.stepOrder + ", " + clock.stepOrderSub;
+            this.warnClock = this.warnClock + ". " + this.vari[0].WISH_TO_CLOCK_OFF;
+            angular.element('#warnClockIp').modal('show');
+        }
+    }
+
+    clockOffYes() {
+        angular.element('#warnClockIp').modal('hide');
+        let clock = this.domain.step;
+        let sfeClock = {
+            clockSn: 0,
+            loginid: this.userData.loginId,
+            workOrder: clock.workOrder,
+            operationCode: clock.operationCode,
+            transactType: "O",
+            stepOrder: clock.stepOrder,
+            stepOrderSub: clock.stepOrderSub,
+            workCenter: clock.workCenter,
+            clockInOutTime: null,
+            businessUnit: clock.businessUnit,
+            laborType: clock.laborType,
+            rejectDocument: clock.rejectDocument,
+            deptNum: clock.deptNum
+        };
+        let gWorkOrderStep = {};
+        let params ={
+            "sfeClock": sfeClock,
+            "gWorkOrderStep": gWorkOrderStep
+        }
+        this.dataService.saveClockOnClockOffData(params).then(data => {
+            if (data.data.message) {
+                this.getIpInspectMessage = data.data.message
+                angular.element("#ipInspectWarn").modal("show")
+            }
+        });
     }
 }
 

@@ -34,6 +34,22 @@ class ipInspectInspectService {
         return this.dataService.ipDeleteCriteria(params).then( data =>  data.data);
     }
 
+    ipInspectionSave(request){
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    }
+
+    getSingleCommonCriteriaLookup(params){
+        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    }
+
+    setInsertCommonCriteria(params){
+        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    }
+
+    findCommonCriteriaIpList(params){
+        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+    }
+
     getIpInspectInspectionColumns(lang,ipType,ipRec) {
         return [
             {
