@@ -6,7 +6,8 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-// import ncTaskPlanComponent from '../../../nonconformance/ncTaskPlan/ncTaskPlan.component';
+import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
+
 import ncTaskPlanService from '../../../nonconformance/ncTaskPlan/ncTaskPlan.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncTaskPlan/ncTaskPlan.controller';
@@ -45,4 +46,3 @@ let ncTaskPlan = angular.module('sfeNcTaskPlan', [
 .factory('ncTaskPlanService', ncTaskPlanService.factory);
 
 export default ncTaskPlan;
-// export default ncTaskPlanComponent;

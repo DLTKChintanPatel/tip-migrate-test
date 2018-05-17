@@ -6,9 +6,11 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import ncCauseCorrectiveActionComponent from './ncCauseCorrectiveAction.component';
-import ncCauseCorrectiveActionService from './ncCauseCorrectiveAction.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import ncCauseCorrectiveActionService from './ncCauseCorrectiveAction.svc';
+import ncCauseCorrectiveActionComponent from './ncCauseCorrectiveAction.component';
+
+
 
 let ncCauseCorrectiveAction = angular.module('ncCauseCorrectiveAction', [
 	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'

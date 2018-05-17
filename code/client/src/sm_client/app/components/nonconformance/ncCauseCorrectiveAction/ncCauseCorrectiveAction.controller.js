@@ -30,7 +30,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setIsStatusViewOnly( false );
         this.loadData( this );
 
-        $scope.$on( 'tip:logout', ( event ) => {
+        $scope.$on( 'tip:logout', () => {
             $log.info( "ncCauseCorrective tip:logout" );
             this.removeOrAddListeners( false );
             var doLogout = this.cleanup( "tip:logout" );
@@ -45,14 +45,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         } );
 
         let self = this;
-        $scope.$on( 'NC_RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'NC_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             // self.activate();
         } );
-        $scope.$on( 'NC_RECORD_SAVE', function ( event, arg ) {
+        $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
-        $scope.$on( 'NC_RECORD_PROCESS', function ( event, arg ) {
+        $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
     }
@@ -62,7 +62,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         self.dataLoading = true;
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject:this.domain.getNcType();
+        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
@@ -90,19 +90,19 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
         this.sortableOptionsAdminDrawerView = {
-            "connectWith":   '#NCCauseParentId .tipitem',
+            "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "stop":          ( e, ui ) => {
-                var logEntry = this.adminDrawerView.map( function ( i ) {
+            "stop": () => {
+                this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
             }
         };
         this.sortableOptionsGeneralView = {
-            "connectWith":   '#NCCauseParentId .tipitem',
+            "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "stop":          ( e, ui ) => {
-                var logEntry = this.generalView.map( function ( i ) {
+            "stop": () => {
+                this.generalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
             }
@@ -396,7 +396,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             this.updateViews();
         } else {
-            this.saveData().then( data => {
+            this.saveData().then( function () {
                 this.scope.currentNumber = index;
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
                 this.updateViews();
@@ -576,7 +576,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     process () {
         this.processClick = true;
-        this.saveData().then( data => {
+        this.saveData().then( function () {
             if ( this.validateNcLinesCaCo() ) {
                 this.processToNextNcStatus();
             }
@@ -811,10 +811,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                 this.canEditWithoutReverse = false;
                                 break;
                             case "CLS":
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true: false;
+                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
                                 break;
                             default:
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true: false;
+                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
                         }
                     }
                 }
@@ -866,7 +866,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true: false;
+        this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
     }
 
     enableDisableFields () {
@@ -971,7 +971,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
     }
 
-    cleanup ( eventType, event ) {
+    cleanup ( eventType ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.ncRecord ) {

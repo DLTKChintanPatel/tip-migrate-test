@@ -6,8 +6,8 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import ncTypeListComponent from './ncTypeList.component';
 import ncTypeListService from './ncTypeList.svc';
+import ncTypeListComponent from './ncTypeList.component';
 
 let ncTypeList = angular.module('ncTypeList', [
 	'ui.router','dx','ngSanitize','app.common', 'grid'

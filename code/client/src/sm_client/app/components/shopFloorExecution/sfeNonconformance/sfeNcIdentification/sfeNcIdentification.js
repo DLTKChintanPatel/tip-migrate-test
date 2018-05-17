@@ -7,6 +7,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
+import ncIdentificationService from '../../../nonconformance/ncIdentification/ncIdentification.svc';
+// merged in from .component.js
+import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
+import template from '../../../nonconformance/ncIdentification/ncIdentification.html!text';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import AlternatePartFindForm from '../../../common/alternatePartFindForm/alternatePartFindForm';
@@ -27,10 +31,6 @@ import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm'
 import WorkCenterFindForm from '../../../common/workCenterFindForm/workCenterFindForm';
 import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-import ncIdentificationService from '../../../nonconformance/ncIdentification/ncIdentification.svc';
-// merged in from .component.js
-import controller from '../../../nonconformance/ncIdentification/ncIdentification.controller';
-import template from '../../../nonconformance/ncIdentification/ncIdentification.html!text';
 
 let ncIdentificationComponent = function(){
     return {
@@ -43,9 +43,12 @@ let ncIdentificationComponent = function(){
     };
 };
 
-let ncIdentification = angular.module('sfeNcIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'zoommemoform'
+let ncIdentification = angular.module('sfeNcIdentification',  [
+    'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
+    'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
+    'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
+    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', 'workcenterfindform',
+    'projectfindform', 'contractfindform',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -64,4 +67,4 @@ let ncIdentification = angular.module('sfeNcIdentification', [
 .factory('ncIdentificationService', ncIdentificationService.factory);
 
 export default ncIdentification;
-// export default ncIdentificationComponent;
+

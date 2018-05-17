@@ -6,23 +6,23 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import ncApprovalsComponent from './ncApprovals.component';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import ncApprovalsService from './ncApprovals.svc';
+import ncApprovalsComponent from './ncApprovals.component';
 
-let ncApprovals = angular.module('ncApprovals', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+let ncApprovals = angular.module( 'ncApprovals', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform'
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.nonconformance.ncapprovals', {
-                url: '/ncapprovals',
-                template: '<ncapprovals></ncapprovals>'
-            });
-    })
-.directive('ncapprovals', ncApprovalsComponent)
-.factory('ncApprovalsService', ncApprovalsService.factory);
+            .state( 'app.nonconformance.ncapprovals', {
+                "url":      '/ncapprovals',
+                "template": '<ncapprovals></ncapprovals>'
+            } );
+    } )
+    .directive( 'ncapprovals', ncApprovalsComponent )
+    .factory( 'ncApprovalsService', ncApprovalsService.factory );
 
 export default ncApprovals;
