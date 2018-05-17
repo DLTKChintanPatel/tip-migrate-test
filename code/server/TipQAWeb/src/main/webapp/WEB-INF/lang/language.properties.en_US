@@ -2145,3 +2145,4 @@ PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE = The Pass / Fail Total Quantity is
 PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE = The Pass / Fail Total Quantity is less than the Recommended Sample Size on criteria (%Data%).
 ENTER_SERIAL_FOR_VARIABLE_CRITERIA = A Serial Number is required to be entered for each variable criteria.
 SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER = The Serial Number  selected (%Data%) has already been recorded on this criteria with a different piece number
+MEASUREMENT_REQUIRED = Measure is required on criteria (%Data%).
