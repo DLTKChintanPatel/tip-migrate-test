@@ -2326,7 +2326,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public NcTypesResponseDTO getNcTypesToCreate(NcBaseDTO request)throws Exception {
+    public NcTypesResponseDTO getNcTypesToCreate(NcTypeRequestDTO request)throws Exception {
         NcTypesResponseDTO response = new NcTypesResponseDTO();
         try {
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -2337,7 +2337,7 @@ public class NonconformanceService {
                 modLinkFrom = "PS";
             }
 
-            List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom);
+            List<NcType> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass());
             response.setNcTypeList(ncTypeList);
         } catch (Exception ex) {
             logger.error("Exception occured while getting NC Types for Creation ", ex);
