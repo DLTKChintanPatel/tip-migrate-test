@@ -89,13 +89,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isSerialized()" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
@@ -137,7 +137,9 @@
 
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcontractfindform>
 
-<!-- <tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform> -->
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipwarehousefindform>
+
+<tiptwopaneform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiptwopaneform>
 
 <!-- General warning modal -->
 <div class="modal" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

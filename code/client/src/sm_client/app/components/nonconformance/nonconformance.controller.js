@@ -2,66 +2,57 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { showInfoDrilldown } from '../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NonconformanceController extends ComponentController {
-    constructor(name, dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+    constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $timeout ) {
+        super( name, dataService, $state, $q, $scope );
         this.domain = nonconformancedomain;
         this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;
         this.ncscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
-		this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncTypeListGridData = [];
-        if (!this.vari) {
-            this.initLanguage($timeout);
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
         }
-        this.createFlag = false;
-        this.deleteFlag = false;
-        this.saveFlag = false;
-        this.cancelFlag = false;
-        this.createHide = false;
-        this.deleteHide = false;
-        this.saveHide = false;
-        this.cancelHide = false;
+
+        this.domain.isShopFloorNc = ( $state.current.name.includes( 'shopfloorexecution' ) );
+        // for standalone this should always be true, from external need to set according to their rules
+        this.externalCreateFlag = ( !this.domain.isShopFloorNc );
+
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
-        if ($state.current.name.includes('shopfloorexecution')) {
-            this.domain.isShopFloorNc = true;
-        } else {
-            this.domain.isShopFloorNc = false;
-        }
+        this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
 
         this.setReassignButton();
 
-        $scope.$on('UPDATE_LANG', function (event, arg) {
+        $scope.$on( 'UPDATE_LANG', function () {
             this.vari = this.dataService.returnLanguage();
-        });
+        } );
 
-        if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N') {
-            $state.go(this.$state.previousState.name);
+        if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
+            $state.go( this.$state.previousState.name );
         }
-
     }
 
-    getUserHasEditAccess(thisScope) {
-        if (this.userData.restrictSupplier) {
-            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.PSfrmNcProcess65) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E')
+    getUserHasEditAccess ( thisScope ) {
+        if ( this.userData.restrictSupplier ) {
+            return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.PSfrmNcProcess65 ) && thisScope.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'E' );
         } else {
-            return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.NCfrmNcProcess65) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E')
+            return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.NCfrmNcProcess65 ) && thisScope.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'E' );
         }
     }
 
     //Set the header information
-    setHeaderInfo( rowData, thisScope ) {
-        if(rowData){
+    setHeaderInfo ( rowData, thisScope ) {
+        if ( rowData ) {
             thisScope.revision = rowData.revision;
             thisScope.ncStatus = rowData.ncStatus;
             thisScope.ncType = rowData.ncType;
@@ -71,14 +62,14 @@ class NonconformanceController extends ComponentController {
             thisScope.ncWhoResp = rowData.ncWhoResp;
             thisScope.ncSupplier = rowData.ncSupplier;
             thisScope.siteCode = rowData.siteCode;
-            thisScope.businessUnit = rowData.businessUnit
-            thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
-            thisScope.ncnumber = (rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber);
+            thisScope.businessUnit = rowData.businessUnit;
+            thisScope.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "";
+            thisScope.ncnumber = ( rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber );
             thisScope.ncsn = rowData.ncsn;
         }
     }
 
-    emptyHeaderInfo(thisScope) {
+    emptyHeaderInfo ( thisScope ) {
         thisScope.revision = "";
         thisScope.ncStatus = "";
         thisScope.ncType = "";
@@ -94,72 +85,71 @@ class NonconformanceController extends ComponentController {
         thisScope.ncsn = "";
     }
 
-    setReassignButton() {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('nclist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS');
+    setReassignButton () {
+        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'nclist' ) == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false && this.domain.getSelectedListRow().ncStatus != 'CLS' );
     }
 
-    getPwadmin(){
+    getPwadmin () {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
 
-        this.dataService.getNcPwAdmin(params)
-            .then(data => {
-                $log.info('get pwadmin: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+        this.dataService.getNcPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.setPwadmin(data.data.ncPwAdmin);
+                    this.domain.setPwadmin( data.data.ncPwAdmin );
                 }
-
-            });
+            } );
     }
 
-    getPaddedSn(ncsn) {
-        if (ncsn != null) {
+    getPaddedSn ( ncsn ) {
+        if ( ncsn != null ) {
             let padding = "00000000";
-            let paddedNcsn = padding.substring(ncsn.toString().length) + ncsn;
+            let paddedNcsn = padding.substring( ncsn.toString().length ) + ncsn;
             return paddedNcsn;
         } else {
             return "";
         }
     }
 
-    navigateToIdentification(params) {
+    navigateToIdentification ( params ) {
         // this.$state.go('app.nonconformance.ncidentification', params);
-        this.navigateToPage('ncidentification', params);
+        this.navigateToPage( 'ncidentification', params );
     }
 
-    objectIsEmpty(obj) {
-        return (!obj || Object.keys(obj).length <= 0);
+    objectIsEmpty ( obj ) {
+        return ( !obj || Object.keys( obj ).length <= 0 );
     }
 
-    getNc(row) {
+    getNc ( row ) {
         if ( row ) {
-            if(!row.isNcViewOnly){
-                row.isNcViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
+            if ( !row.isNcViewOnly ) {
+                row.isNcViewOnly = ( !this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ? true : false;
                 // ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
-                loginId: this.userData.loginId,
-                businessUnit: this.userData.businessUnit,
-                ncsn: row.ncsn,
-                ncnumber: row.ncNumber,
-                securityGroups: this.userData.securityGroups,
-                siteCode: this.userData.restrictSupplierSite,
-                supplierNumber: this.userData.restrictSupplier,
-                isNcViewOnly: row.isNcViewOnly
-            }
-            return this.dataService.getNcRecord(request);
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           row.ncsn,
+                "ncnumber":       row.ncNumber,
+                "securityGroups": this.userData.securityGroups,
+                "siteCode":       this.userData.restrictSupplierSite,
+                "supplierNumber": this.userData.restrictSupplier,
+                "isNcViewOnly":   row.isNcViewOnly
+            };
+            return this.dataService.getNcRecord( request );
         }
     }
 
-    getNCLine(lines, currentLetter) {
-        if (currentLetter != '') {
-            if (lines && lines.length > 0) {
-                for (let i = 0; i < lines.length; i++) {
-                    if (lines[i].ncLetter === currentLetter) {
+    getNCLine ( lines, currentLetter ) {
+        if ( currentLetter != '' ) {
+            if ( lines && lines.length > 0 ) {
+                for ( let i = 0; i < lines.length; i++ ) {
+                    if ( lines[i].ncLetter === currentLetter ) {
                         return lines[i];
                     }
                 }
@@ -168,10 +158,10 @@ class NonconformanceController extends ComponentController {
         return {};
     }
 
-    getNCLineIndex(lines, currentLetter) {
-        if (lines && lines.length > 0) {
-            for (let i = 0; i < lines.length; i++) {
-                if (lines[i].ncLetter === currentLetter) {
+    getNCLineIndex ( lines, currentLetter ) {
+        if ( lines && lines.length > 0 ) {
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( lines[i].ncLetter === currentLetter ) {
                     return i;
                 }
             }
@@ -179,34 +169,34 @@ class NonconformanceController extends ComponentController {
         return -1; //Line doesn't exist
     }
 
-    getLetterFromNumber(currentNumber) {
-        if (currentNumber < 0) {
+    getLetterFromNumber ( currentNumber ) {
+        if ( currentNumber < 0 ) {
             return '';
         }
         let firstLetter = '';
         let secondLetter = '';
-        if (currentNumber / 26 < 1) {
+        if ( currentNumber / 26 < 1 ) {
             firstLetter = '';
         } else {
-            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+            firstLetter = String.fromCharCode( ( currentNumber / 26 ) + 64 );
         }
-        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
         return firstLetter + secondLetter;
     }
 
-    getNumberFromLetter(letter) {
-        if (letter.length > 1) {
-            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
+    getNumberFromLetter ( letter ) {
+        if ( letter.length > 1 ) {
+            return ( letter.charCodeAt( 0 ) - 64 ) * 26 + letter.charCodeAt( 1 ) - 65;
         } else {
-            return letter.charCodeAt(0) - 65;
+            return letter.charCodeAt( 0 ) - 65;
         }
     }
 
-    getHighestNCLine(lines) {
-        if (lines && lines.length > 0) {
+    getHighestNCLine ( lines ) {
+        if ( lines && lines.length > 0 ) {
             let largestNCLineIndex = 0;
-            for (let i = 0; i < lines.length; i++) {
-                if (this.getNumberFromLetter(lines[i].ncLetter) > this.getNumberFromLetter(lines[largestNCLineIndex].ncLetter)) {
+            for ( let i = 0; i < lines.length; i++ ) {
+                if ( this.getNumberFromLetter( lines[i].ncLetter ) > this.getNumberFromLetter( lines[largestNCLineIndex].ncLetter ) ) {
                     largestNCLineIndex = i;
                 }
             }
@@ -215,9 +205,9 @@ class NonconformanceController extends ComponentController {
         return {};
     }
 
-    getMessageOrException(message) {
-        if (message) {
-            if (message.indexOf("exception") >= 0) {
+    getMessageOrException ( message ) {
+        if ( message ) {
+            if ( message.indexOf( "exception" ) >= 0 ) {
                 return message;
             } else {
                 return this.vari[0][message];
@@ -227,113 +217,113 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    unlockNc(ncsn, cleanup) {
-        if (this.domain.lockedNcsn != 0) {
+    unlockNc ( ncsn, cleanup ) {
+        if ( this.domain.lockedNcsn != 0 ) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                loginId: this.userData.loginId,
-                ncsn: ncsn,
-                moduleCode: "NC"
-            }
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "ncsn":         ncsn,
+                "moduleCode":   "NC"
+            };
 
-            this.dataService.unlockNc(params, cleanup);
+            this.dataService.unlockNc( params, cleanup );
             this.domain.lockedNcsn = 0;
         }
     }
 
-    lockNc(ncsn) {
+    lockNc ( ncsn ) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            ncsn: ncsn,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "ncsn":         ncsn,
+        };
 
-        this.dataService.nonconformanceLock(params);
+        this.dataService.nonconformanceLock( params );
         this.domain.lockedNcsn = ncsn;
     }
 
-    saveAndCleanup(request, cleanup) {
-        return this.dataService.saveAndCleanupNc(request, cleanup);
+    saveAndCleanup ( request, cleanup ) {
+        return this.dataService.saveAndCleanupNc( request, cleanup );
     }
 
-    downloadReport(){
-        if(this.validateRequestData()){
+    downloadReport () {
+        if ( this.validateRequestData() ) {
             let form = this.constructDownloadForm();
             form.submit();
-            document.body.removeChild(form);
+            document.body.removeChild( form );
         }
         return;
     }
 
-    validateRequestData() {
+    validateRequestData () {
         let isValid = true;
         //Todo
-        if(!this.ncsn || !this.userData.businessUnit){
-            $log.info("Select Nonconformance before continue.");
-            isValid= false
+        if ( !this.ncsn || !this.userData.businessUnit ) {
+            $log.info( "Select Nonconformance before continue." );
+            isValid = false;
             // this.warningMessage = "Select Nonconformance before continuing.";
             // angular.element('#warningMess').modal('show');
         }
         return isValid;
     }
 
-    constructDownloadForm() {
+    constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'nc/getReport';
-        var form = document.createElement("form");
+        var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+        this.addFieldsToDownloadForm( form );
 
-        document.body.appendChild(form);
+        document.body.appendChild( form );
 
         return form;
     }
 
-    addFieldsToDownloadForm(form) {
+    addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
 
-        Object.keys(params).forEach(function (key) {
+        Object.keys( params ).forEach( function ( key ) {
             var value = params[key];
 
-            var hiddenField = document.createElement("input");
-            hiddenField.setAttribute("type", "hidden");
-            hiddenField.setAttribute("name", key);
-            hiddenField.setAttribute("value", value);
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
 
-            form.appendChild(hiddenField);
-        });
+            form.appendChild( hiddenField );
+        } );
     }
 
-    prepParamsForReport(){
+    prepParamsForReport () {
         let params = {};
         params.ncsn = this.ncsn;
         params.businessUnit = this.userData.businessUnit;
         return params;
     }
 
-    isEditingRecord() {
-        return (this.domain.currentGridResults && (this.domain.isNcUpdating || this.domain.isNcCreating));
+    isEditingRecord () {
+        return ( this.domain.currentGridResults && ( this.domain.isNcUpdating || this.domain.isNcCreating ) );
     }
-    allowPrev() {
-        return  (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0 )? true : false;
-    }
-
-    allowNext() {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1))? true : false;
+    allowPrev () {
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex > 0 ) ? true : false;
     }
 
-    canDelete(){
+    allowNext () {
+        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    }
+
+    canDelete () {
         return false;
     }
 
-    canCreate(){
-        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord());
+    canCreate () {
+        return ( this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag );
     }
 
-    saveOrCancelData() {
+    saveOrCancelData () {
         // let canSave = false
         // if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
         //     if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
@@ -347,132 +337,131 @@ class NonconformanceController extends ComponentController {
         return this.isEditingRecord();
     }
 
-    cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-            this.scope.$broadcast('NC_RECORD_CHANGED');
+    cancelChanges () {
+        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow() ) {
+            this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
+            this.scope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
-            this.navigateToPage('nclist');
-//            this.$state.go('app.nonconformance.nclist');
-        }
-
-    }
-
-    prevRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentNcRecordIndex > 0) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+            this.navigateToPage( 'nclist' );
+            //            this.$state.go('app.nonconformance.nclist');
         }
     }
 
-    nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentNcRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex++;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+    prevRecord () {
+        this.navigateNcRecord( -1 );
+    }
+
+    nextRecord () {
+        this.navigateNcRecord( 1 );
+    }
+
+    firstRecord () {
+        this.navigateNcRecord( 0 );
+    }
+
+    lastRecord () {
+        this.navigateNcRecord( this.domain.currentGridResults.length );
+    }
+
+    navigateNcRecord ( indexMove ) {
+        if ( this.domain.currentGridResults ) {
+            if ( indexMove == 0 ) {
+                this.selectNcGridRow( 0 );
+            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
+                this.selectNcGridRow( this.domain.currentGridResults.length - 1 );
+            } else {
+                this.selectNcGridRow( this.domain.currentNcRecordIndex + indexMove );
+            }
         }
-
     }
 
-    firstRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex = 0;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+    selectNcGridRow ( index ) {
+        if ( index > -1 ) {
+            this.unlockNc( this.domain.selectedListRow.ncsn );
+            this.domain.currentNcRecordIndex = index;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
         }
-
     }
 
-    lastRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
-            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
-        };
+    saveData () {
+        this.scope.$broadcast( 'NC_RECORD_SAVE' );
     }
 
-    saveData(){
-        this.scope.$broadcast('NC_RECORD_SAVE');
+    process () {
+        this.scope.$broadcast( 'NC_RECORD_PROCESS' );
     }
 
-    process(){
-        this.scope.$broadcast('NC_RECORD_PROCESS');
-    }
-
-    setRecord(record, scope){
-
-        this.domain.setSelectedListRow(record);
+    setRecord ( record, scope ) {
+        this.domain.setSelectedListRow( record );
         this.setReassignButton();
 
         let request = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            ncsn: record.ncsn,
-            ncnumber: record.ncNumber,
-            securityGroups: this.userData.securityGroups,
-            siteCode: this.userData.restrictSupplierSite,
-            supplierNumber: this.userData.restrictSupplier,
-            isNcViewOnly: record.isNcViewOnly
-        }
-        this.dataService.getNcRecord(request)
-        .then(data => {
-            if (!data.message || data.messageType === 'INFO') {
-                this.domain.setNcData(data.data);
-                this.setHeaderInfo(data.data.ncRecord, scope);
-                this.ncscope.$broadcast('NC_RECORD_CHANGED');
-            }});
-
+            "loginId":        this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
+            "ncsn":           record.ncsn,
+            "ncnumber":       record.ncNumber,
+            "securityGroups": this.userData.securityGroups,
+            "siteCode":       this.userData.restrictSupplierSite,
+            "supplierNumber": this.userData.restrictSupplier,
+            "isNcViewOnly":   record.isNcViewOnly
+        };
+        this.dataService.getNcRecord( request )
+            .then( data => {
+                if ( !data.message || data.messageType === 'INFO' ) {
+                    this.domain.setNcData( data.data );
+                    this.setHeaderInfo( data.data.ncRecord, scope );
+                    this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
+                }
+            } );
     }
 
-    createNc() {
+    createNc () {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         this.nonconformanceservice.getNcTypeList()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     this.domain.isNcCreating = true;
-                    angular.element('#NcTypeSelect').modal('show');
+                    angular.element( '#NcTypeSelect' ).modal( 'show' );
                 }
+            } );
+    }
 
-            });
-    };
-
-    getNcTypeListGridConfigs() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.nonconformanceservice.getNcTypeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = {
-            mode: 'row'
-        }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.ncTypeListGridContainer);
+    getNcTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.nonconformanceservice.getNcTypeListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var dataGrid = getGridInstance( this.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
                 // this.caType = e.component.getSelectedRowsData(0)[0];
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
             }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            if ( gridDoubleClick(e) ) {
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( gridDoubleClick( e ) ) {
                 this.ncTypeSelectOkClick();
             }
-        }
-        gridConfig['onKeyDown'] = (e) => {
-            $log.info('onKeyDown', e.jQueryEvent.key);
+        };
+        gridConfig.onKeyDown = ( e ) => {
+            $log.info( 'onKeyDown', e.jQueryEvent.key );
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
                     e.handled = true;
@@ -480,110 +469,107 @@ class NonconformanceController extends ComponentController {
                     break;
                 case "Escape":
                     e.handled = true;
-                    angular.element('#NcTypeSelect').modal('hide');
+                    angular.element( '#NcTypeSelect' ).modal( 'hide' );
                     break;
             }
-        }
+        };
         return gridConfig;
     }
 
-    ncTypeSelectOkClick() {
-        $log.info('Submit NC type');
-        let dataGrid = getGridInstance(this.ncTypeListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
+    ncTypeSelectOkClick () {
+        $log.info( 'Submit NC type' );
+        let dataGrid = getGridInstance( this.ncTypeListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData( 0 );
 
-        if(selectedRows.length > 0){
-            if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
-                this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+        if ( selectedRows.length > 0 ) {
+            if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn ) {
+                this.unlockNc( this.domain.getNcData().ncRecord.ncsn );
             }
-            if (this.domain.getPwadmin().allowViewWdPriorToWcl == 'F') {
-                $('#ncDisposition').hide();
+            if ( this.domain.getPwadmin().allowViewWdPriorToWcl == 'F' ) {
+                $( '#ncDisposition' ).hide();
             }
             let ncType = selectedRows[0];
-            this.domain.setSelectedListRow(null);
+            this.domain.setSelectedListRow( null );
             this.domain.clear();
-            this.domain.setNcType(ncType);
-            angular.element('#NcTypeSelect').modal('hide');
+            this.domain.setNcType( ncType );
+            angular.element( '#NcTypeSelect' ).modal( 'hide' );
             this.navigateToIdentification();
         }
     }
 
-    navigateToPage(pageName, params, reloadPage) {
+    navigateToPage ( pageName, params, reloadPage ) {
         let pagePath = this.$state.current.name;
-        if (pagePath.indexOf('app.nonconformance') != -1) {
+        if ( pagePath.indexOf( 'app.nonconformance' ) != -1 ) {
             pagePath = 'app.nonconformance.' + pageName;
         } else {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
-        if (reloadPage) {
-            this.$state.go(pagePath, params, {reload: true});
+        if ( reloadPage ) {
+            this.$state.go( pagePath, params, { "reload": true } );
         } else {
-            this.$state.go(pagePath, params);
+            this.$state.go( pagePath, params );
         }
     }
 
-    isProcessEnabled() {
+    isProcessEnabled () {
         return this.domain.getProcessEnabled();
     }
 
-    isReassignEnabled() {
+    isReassignEnabled () {
         return this.domain.getReassignEnabled();
     }
 
-    reassignNcPrompt(){
+    reassignNcPrompt () {
         this.ncRecord = this.domain.getNcData();
         this.ncType = this.domain.getNcType();
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+        if ( !this.isNullOrEmpty( this.ncRecord.ncsn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
+                angular.element( '#reassignModel' ).modal( 'show' );
+                openReassignModal( this.ncType, this, "NC" );
             }
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
+        } else {
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST;
+            angular.element( '#warningMess' ).modal( 'show' );
         }
     }
 
-    reassignNc(newWhoResp){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+    reassignNc ( newWhoResp ) {
+        if ( !this.isNullOrEmpty( this.ncRecord.ncsn ) ) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: this.ncRecord.ncSupplier,
-                ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
-            this.dataService.reassignNc(params).then(data =>{
-                if(data.data.message){
+                "businessUnit":      this.userData.businessUnit,
+                "supplierNumber":    this.ncRecord.ncSupplier,
+                "ncsn":              this.ncRecord.ncsn,
+                "reassignComntText": this.reassignComntText ? this.reassignComntText : null,
+                "newNcWhoResp":      newWhoResp,
+                "isSupplier":        this.userData.restrictSupplier ? true : false
+            };
+            this.dataService.reassignNc( params ).then( data => {
+                if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
                     // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                    this.setHeaderInfo(data.data.ncRecord, this);
+                    this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
                     // angular.element('#warningMess').modal('show');
-                    this.scope.$broadcast('NC_RECORD_CHANGED');
+                    this.scope.$broadcast( 'NC_RECORD_CHANGED' );
                 }
-            });
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
+            } );
+        } else {
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST;
+            angular.element( '#warningMess' ).modal( 'show' );
         }
     }
 
-    viewInfoDrilldown(value, caption, type) {
+    viewInfoDrilldown ( value, caption, type ) {
         let params = {
-            drilldownValue: value,
-            businessUnit: this.userData.businessUnit,
-            drilldownType: type
-        }
+            "drilldownValue": value,
+            "businessUnit":   this.userData.businessUnit,
+            "drilldownType":  type
+        };
 
         // let params = {
         //     drilldownValue: this.userData.loginId,
@@ -591,7 +577,7 @@ class NonconformanceController extends ComponentController {
         //     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
         // }
 
-        showInfoDrilldown(this, caption, params);
+        showInfoDrilldown( this, caption, params );
     }
 
     // showAssignToDetailsModal() {

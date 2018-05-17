@@ -2,8 +2,9 @@
 import $log from 'hlog';
 
 class ipInspectInspectService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
 
     getIpFaiDetailList(request){
@@ -34,23 +35,105 @@ class ipInspectInspectService {
         return this.dataService.ipDeleteCriteria(params).then( data =>  data.data);
     }
 
-    ipInspectionSave(request){
-        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
+        var deferred = this.$q.defer();        
+        let validation = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+        });
+
+        if (dupExits){
+            validation.validated = false;
+            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria "+ criteriaRow.critCode +".";
+            validation.askToContinue = false; 
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else {        
+            this.doToolValidation(toolNum, gageValidate).then(result => {
+                deferred.resolve(result);
+            });
+        }
+        return deferred.promise;
     }
 
-    getSingleCommonCriteriaLookup(params){
-        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    doToolValidation(toolNum, gageValidate){
+        //call server to validate tool and skill. 
+        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result =>{
+            return {validated: result.data.validated, message: result.data.message, askToContinue: result.data.askToContinue, toolNumDesc: result.data.toolNumDesc};
+        });
+    } 
+
+    saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
+        //add tool to grid.
+        let newTool = {
+            usageSn: 0,
+            ipsn: ipsn,
+            toolNum: toolNum.toolNum,
+            toolNumDesc: toolNum.toolNumDesc,
+            critCode: currentCriteriaRow.critCode,
+            critType: currentCriteriaRow.critType,
+            critSn: currentCriteriaRow.critSN,
+            loginid: loginId,
+            dateUsed: 0,
+            businessUnit: businessUnit,
+            revision: 1,
+            reasonModified: "I",
+            ipResultToolUsagePk: 0                     
+        }; 
+        $log.info('New Tool entered. ', newTool);
+        //Save to database
+        return this.saveTool(newTool).then(result => {
+            if (result.ipToolUsage) {
+                ipToolUsageData.push(result.ipToolUsage);
+                criteriaToolUsageData.push(result.ipToolUsage);
+            }
+        }); 
+    }    
+    saveTool(ipToolUsageRec){
+        return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);  
     }
 
-    setInsertCommonCriteria(params){
-        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
+        let index = -1;
+        for(let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++ ){
+            if (criteriaToolUsageData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            criteriaToolUsageData.splice(index,1);  //Delete tool from local array.
+        }
+        index = -1; 
+        for(let i = 0; (i < ipToolUsageData.length) && (index == -1); i++ ){
+            if (ipToolUsageData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            this.dataService.ipDeleteTool(ipToolUsageData[index]);  //Delete from database.        
+            ipToolUsageData.splice(index,1);  //Delete tool from tool storage array.
+        }
     }
 
-    findCommonCriteriaIpList(params){
-        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+    getIpToolUsageColumns(lang){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.TOOL_NUMBER,
+                dataField: 'toolNum'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DESCRIPTION,
+                dataField: 'toolNumDesc'
+            }
+        ];
     }
 
-    getIpInspectInspectionColumns(lang,ipType,ipRec) {
+
+
+    getIpInspectInspectionColumns(lang,ipType) {
         return [
             {
                 alignment: "center",
@@ -395,11 +478,23 @@ class ipInspectInspectService {
         ];
     }
 
+ ipInspectionSave(request){
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    }
 
-    static factory(dataService) {
-        return new ipInspectInspectService(dataService);
+    getSingleCommonCriteriaLookup(params){
+        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    }
+
+    setInsertCommonCriteria(params){
+        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    }
+
+
+    static factory(dataService,  $q) {
+        return new ipInspectInspectService(dataService,  $q);
     }
 }
 
-ipInspectInspectService.factory.$inject = ['dataService'];
+ipInspectInspectService.factory.$inject = ['dataService','$q'];
 export default ipInspectInspectService;

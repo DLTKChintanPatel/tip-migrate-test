@@ -6,7 +6,6 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-import ReassigneeFindForm from '../../../common/reassigneeFindForm/reassigneeFindForm';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import ncDispositionService from '../../../nonconformance/ncDisposition/ncDisposition.svc';
@@ -41,4 +40,3 @@ let ncDisposition = angular.module('sfeNcDisposition', [
 .factory('ncDispositionService', ncDispositionService.factory);
 
 export default ncDisposition;
-// export default ncDispositionComponent;

@@ -40,4 +40,3 @@ let ncDiscrepancy = angular.module('sfeNcDiscrepancy', [
 .factory('ncDiscrepancyService', ncDiscrepancyService.factory);
 
 export default ncDiscrepancy;
-// export default ncDiscrepancyComponent;

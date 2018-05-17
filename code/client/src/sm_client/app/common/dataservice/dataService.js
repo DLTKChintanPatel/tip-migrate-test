@@ -34,7 +34,6 @@ class DataService {
         return !angular.isDefined(obj) || obj === null;
     }
 
-
     /* FOR DUMMY */
     getHttp() {
         return HTTP.get(this);
@@ -79,11 +78,11 @@ class DataService {
 
     setSelectedRowKey(key){
         this.woListSelectedRowKey=key;
-        console.log("ds---SETRowKey", this.woListSelectedRowKey)
+        console.log( "ds---SETRowKey", this.woListSelectedRowKey );
     }
 
     getSelectedRowKey(){
-        console.log("ds--- GETRowKey", this.woListSelectedRowKey)
+        console.log( "ds--- GETRowKey", this.woListSelectedRowKey );
         return this.woListSelectedRowKey;
     }
 
@@ -107,7 +106,6 @@ class DataService {
         console.log("ds---SETPAGE INdex", this.childIndex);
     }
 
-
     setWoListState(woListState){
         this.woListState = woListState;
     }
@@ -121,12 +119,11 @@ class DataService {
     }
 
     updateLanguagePreferanceToDB(language){
-
         this.MRU.language = language;
         let lang= {
             "language" : language
         };
-        let requestObj = {loginId:this.getUser().getUserData().loginId,language: JSON.stringify(lang)};
+        let requestObj = { "loginId": this.getUser().getUserData().loginId, "language": JSON.stringify( lang ) };
         return this.doPut('updateLanguagePreferance',requestObj);
     }
 
@@ -152,7 +149,7 @@ class DataService {
     }
 
     getEnabledLanguages(user){
-        return this.doPut('getLanguagePreferance',{loginId: user});
+        return this.doPut( 'getLanguagePreferance', { "loginId": user } );
     }
 
     setMRUToDataService(mruData){
@@ -163,15 +160,11 @@ class DataService {
         console.log("SETTTTT");
         console.log("mruData2: ",this.MRU);
         if(mruType == "workorder"){
-            if(this.MRU.workorder.length < 8)
-            {
+            if ( this.MRU.workorder.length < 8 ) {
                 if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
                     this.MRU.workorder.unshift(mruInfo);
                 }
-
-            }
-            else
-            {
+            } else {
                 if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
                     this.MRU.workorder.unshift(mruInfo);
                     this.MRU.workorder.pop();
@@ -187,7 +180,7 @@ class DataService {
      setMRUToDb(){
         var abs = JSON.stringify(this.MRU);
         let a={
-            lData: abs
+            "lData": abs
         };
         return this.doPut('setMRUList',a);
     }
@@ -196,9 +189,7 @@ class DataService {
         return this.doPut('getMRUList');
     }
 
-
     changePassword(userInfo){
-
         return this.doPut('changePassword',userInfo);
     }
 
@@ -223,8 +214,9 @@ class DataService {
     updateReponses(hideLoadPanel) {
         if (this.isUndefinedOrNull(hideLoadPanel) || (angular.isDefined(hideLoadPanel) && hideLoadPanel == false)) {
             this.xhr--;
-            if (this.xhr < 0)
+            if ( this.xhr < 0 ) {
                 this.xhr = 0;
+            }
             if (this.xhr == 0) {
                 $("#myLoadPanel").dxLoadPanel("instance").hide();
             }
@@ -237,23 +229,23 @@ class DataService {
         $log.info('DataService::doSyncPut Url and parameters: ', [url, queryData]);
         this.updateRequests(hideLoadPanel);
         $.ajax({
-            type: 'PUT',
-            async: false,
-            url: url,
-            dataType: 'json',
-            headers: {
+            "type":     'PUT',
+            "async":    false,
+            "url":      url,
+            "dataType": 'json',
+            "headers":  {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json'
             },
-            xhrFields: {
-                withCredentials: true
+            "xhrFields": {
+                "withCredentials": true
             },
-            data: queryJson,
-            success: () => {
+            "data":    queryJson,
+            "success": () => {
                 this.updateReponses(hideLoadPanel);
                 //return data;
             },
-            error: (xhr, status, error) => {
+            "error": ( xhr, status, error ) => {
                 $log.error('Server Request Error: ', error);
                 this.updateReponses(hideLoadPanel);
                 return error;
@@ -287,27 +279,27 @@ class DataService {
         this.updateRequests(hideLoadPanel);
 
         $.ajax({
-            type: 'GET',
-            async: false,
-            url: url,
-            dataType: 'json',
-             params:  {dmsn: queryData.dmsn,
-                      docRev: queryData.docRev,
-                      filename: queryData.filename,
-                      businessUnit: queryData.businessUnit},
-            headers: {
+            "type":     'GET',
+            "async":    false,
+            "url":      url,
+            "dataType": 'json',
+            "params":   { "dmsn":         queryData.dmsn,
+                "docRev":       queryData.docRev,
+                "filename":     queryData.filename,
+                "businessUnit": queryData.businessUnit },
+            "headers": {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json'
             },
-            xhrFields: {
-                withCredentials: true
+            "xhrFields": {
+                "withCredentials": true
             },
             //data: queryJson,
-            success: () => {
+            "success": () => {
                 this.updateReponses(hideLoadPanel);
                 return data;
             },
-            error: (xhr, status, error) => {
+            "error": ( xhr, status, error ) => {
                 $log.error('Server Request Error: ', error);
                 this.updateReponses(hideLoadPanel);
                 return error;
@@ -337,7 +329,6 @@ class DataService {
     }
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
-
 
             if(!angular.isObject(result) || !angular.isDefined(result.message)
             || angular.equals(result.message,'Service failed due to unexpected exception.')){
@@ -373,7 +364,6 @@ class DataService {
         });
         /*
         var promise = HTTP.get(this).put(url, queryData).then( result => {
-
 
             if(!angular.isObject(result) || !angular.isDefined(result.message)
             || angular.equals(result.message,'Service failed due to unexpected exception.')){
@@ -442,6 +432,11 @@ class DataService {
     getIpInspectionListing() {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
+
+    getWorkOrderSerialList ( params ) {
+        return this.doPut( 'ip/woSerialList', params );
+    }
+
     getCommonCriteriaLookup() {
         return this.doPut('commonCriteriaLookup', this.getUser().getUserData());
     }
@@ -511,9 +506,9 @@ class DataService {
     }
     getStandardRemarkData(moduleType) {
         const params = {
-            businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
-            module: moduleType
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "module":             moduleType
         };
         return this.doPut('getStandardRemarks', params);
     }
@@ -526,9 +521,9 @@ class DataService {
     //mwi 4/14/16 ID#31946
     getIpToolUsage(ipsn, critCode) {
         const params = {
-            businessUnit: this.getUser().getUserData()['businessUnit'],
-            ipsn: ipsn,
-            critCode: critCode
+            "businessUnit": this.getUser().getUserData().businessUnit,
+            "ipsn":         ipsn,
+            "critCode":     critCode
         };
         return this.doPut('getIpToolUsage', params, true);
     }
@@ -777,9 +772,9 @@ class DataService {
 
     nonconformanceCheckTaskIsComplete(ncsn) {
         const params = {
-            businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
-            ncsn: ncsn
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "ncsn":               ncsn
         };
         return this.doPut('nonconformanceCheckTaskIsComplete', params);
     }
@@ -822,15 +817,15 @@ class DataService {
         const stepOrder = viewAll == true ? null : userData.stepOrder;
         const subStepOrder = viewAll == true ? null : userData.subStepOrder;
         const request = {
-            businessUnit: userData.businessUnit,
-            masterBusinessUnit: userData.masterBusinessUnit,
-            orderNum: userData.orderNum,
-            operation: operationCode,
-            stepOrder: stepOrder,
-            subStepOrder: subStepOrder,
-            serials: userData.serials,
-            partNum: userData.partNum
-        }
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "orderNum":           userData.orderNum,
+            "operation":          operationCode,
+            "stepOrder":          stepOrder,
+            "subStepOrder":       subStepOrder,
+            "serials":            userData.serials,
+            "partNum":            userData.partNum
+        };
         return this.doPut('getWOStatus', request);
     }
 
@@ -838,11 +833,11 @@ class DataService {
         let d = $.Deferred();
         let state = {};
         const params = {
-            loginId: user.getLoginId(),
-            moduleId: 'WEB',
-            screenName: gridName,
-            configName: configName
-        }
+            "loginId":    user.getLoginId(),
+            "moduleId":   'WEB',
+            "screenName": gridName,
+            "configName": configName
+        };
 
         this.doPut('getGridLayout', params, true).then(result => {
             var data = result.data;
@@ -860,12 +855,12 @@ class DataService {
         }
         var settings = JSON.stringify(gridSetting);
         const params = {
-            loginId: user.getLoginId(),
-            moduleId: 'WEB',
-            screenName: gridName,
-            configName: configName,
-            ldata: settings
-        }
+            "loginId":    user.getLoginId(),
+            "moduleId":   'WEB',
+            "screenName": gridName,
+            "configName": configName,
+            "ldata":      settings
+        };
 
         return this.doPut('setGridLayout', params, true).then(result => result.data);
     }
@@ -874,11 +869,11 @@ class DataService {
         let d = $.Deferred();
         let state = {};
         const params = {
-            loginId: user.getLoginId(),
-            moduleId: 'WEB',
-            screenName: gridName,
-            businessUnit: user.getUserData().businessUnit
-        }
+            "loginId":      user.getLoginId(),
+            "moduleId":     'WEB',
+            "screenName":   gridName,
+            "businessUnit": user.getUserData().businessUnit
+        };
         this.doPut('getGridConfigList', params, true).then(result => {
             d.resolve(result.data.gridConfigs);
         });
@@ -887,8 +882,8 @@ class DataService {
 
     deleteGridLayoutCofig(gUserSettingsPk) {
         const params = {
-            gUserSettingsPk: gUserSettingsPk
-        }
+            "gUserSettingsPk": gUserSettingsPk
+        };
         return this.doPut('deleteGridConfig', params, true);
     }
 
@@ -898,18 +893,17 @@ class DataService {
         }
         var settings = JSON.stringify(gridSetting);
         const params = {
-            loginId: user.getLoginId(),
-            businessUnit: user.getUserData().businessUnit,
-            screenName: gridName,
-            gUserSettingsPk: gUserSettingsPk,
-            configName: configName,
-            ldata: settings,
-            isPublic: isPublic,
-            securityGroups: securityGroups
-        }
+            "loginId":         user.getLoginId(),
+            "businessUnit":    user.getUserData().businessUnit,
+            "screenName":      gridName,
+            "gUserSettingsPk": gUserSettingsPk,
+            "configName":      configName,
+            "ldata":           settings,
+            "isPublic":        isPublic,
+            "securityGroups":  securityGroups
+        };
         return this.doPut('updateGridLayout', params, true);
     }
-
 
     woListGet(params){
         console.log("data for wolistget svc called");
@@ -984,17 +978,17 @@ class DataService {
     //JPC 3/7/16 ID#31955
     getStandardDispData(useNcFactoryRelationship, factoryCode) {
         const params = {
-            businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit'],
-            useNcFactoryRelationship: useNcFactoryRelationship,
-            factoryCode: factoryCode
+            "businessUnit":             this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit":       this.getUser().getUserData().masterBusinessUnit,
+            "useNcFactoryRelationship": useNcFactoryRelationship,
+            "factoryCode":              factoryCode
         };
         return this.doPut('getStandardDisp', params, true);
     }
 
     getStandardClosureData() {
         let params = {
-            businessUnit: this.getUser().getUserData()['businessUnit'],
+            "businessUnit": this.getUser().getUserData().businessUnit,
         };
         return this.doPut('getStandardClosure', params, true);
     }
@@ -1014,7 +1008,7 @@ class DataService {
         request.orderNum = orderNum;
         request.serialNumber = serialNumber;
         request.businessUnit = businessUnit;
-        request.masterBusinessUnit = this.getUser().getUserData()['masterBusinessUnit'];
+        request.masterBusinessUnit = this.getUser().getUserData().masterBusinessUnit;
 
         return this.doPut('getOpenNcData', request, true);
     }
@@ -1022,9 +1016,9 @@ class DataService {
     //mwi 6/6/2016 #31965
     reverseNonconformance(ncNumber, businessUnit, loginId) {
         const params = {
-            ncnumber: ncNumber,
-            businessUnit: businessUnit,
-            loginId: loginId
+            "ncnumber":     ncNumber,
+            "businessUnit": businessUnit,
+            "loginId":      loginId
         };
         return this.doPut('reverseNonconformance', params, true);
     }
@@ -1032,30 +1026,38 @@ class DataService {
     //mwi 6/6/2016 #31965
     appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, operationCode, stepOrder, stepOrderSub) {
         const params = {
-            ncnumber: ncNumber,
-            businessUnit: businessUnit,
-            loginId: loginId,
-            modLinkSn: ipsn,
-            defects: defects,
-            traceableElements: traceableElements,
-            operationCode: operationCode,
-            stepOrder: stepOrder,
-            stepOrderSub: stepOrderSub
+            "ncnumber":          ncNumber,
+            "businessUnit":      businessUnit,
+            "loginId":           loginId,
+            "modLinkSn":         ipsn,
+            "defects":           defects,
+            "traceableElements": traceableElements,
+            "operationCode":     operationCode,
+            "stepOrder":         stepOrder,
+            "stepOrderSub":      stepOrderSub
         };
         return this.doPut('appendToNonconformance', params, true);
     }
     validateToolNumber(toolNum, gageValidate) {
         const params = {
-            toolNum: toolNum,
-            gageValidate: gageValidate,
-            businessUnit: this.getUser().getUserData()['businessUnit'],
-            masterBusinessUnit: this.getUser().getUserData()['masterBusinessUnit']
+            "toolNum":            toolNum,
+            "gageValidate":       gageValidate,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
         };
         return this.doPut('tools/validateToolNumberEntered', params, false);
     }
     validateTestInspect(params){
         return this.doPut('testInspectValidate/validateTestInspect', params, false);
     }
+    ipSaveTool(params) {
+        return this.doPut('IPInspection/saveTool', params, true);
+    }
+
+    ipDeleteTool(params) {
+        return this.doPut('IPInspection/deleteTool', params, true);
+    }
+
     sfeSaveTool(params) {
         return this.doPut('sf/saveTool', params, true);
     }
@@ -1079,6 +1081,9 @@ class DataService {
     }
     getComponentPartFromBOM(params) {
 	return this.doPut('testInspect/getComponentPartFromBOM', params, false);
+    }
+    getOpenNcSnList(params){
+        return this.doPut('testInspect/getOpenNcSnList', params);
     }
 
     getUserFromServer(){
@@ -1206,7 +1211,7 @@ class DataService {
     }
 
     deleteAudit(params){
-        return this.doPut('audit/deleteScheduledAudit', params)
+        return this.doPut( 'audit/deleteScheduledAudit', params );
     }
 
     reactivateAudit(params){
@@ -1442,7 +1447,7 @@ class DataService {
     }
 
     getSrSetup(params){
-        return this.doPut('/configuration/suppliercategory/byName', params)
+        return this.doPut( '/configuration/suppliercategory/byName', params );
     }
 
     checkForDupplicateCategory(params){
@@ -1458,11 +1463,11 @@ class DataService {
     }
 
     deleteSrCategory(params){
-        return this.doPut('configuration/suppliercategory/delete', params)
+        return this.doPut( 'configuration/suppliercategory/delete', params );
     }
 
     getSupplierHistoryComments(params){
-        return this.doPut('memo', params)
+        return this.doPut( 'memo', params );
     }
 
     //Corrective Action
@@ -1760,8 +1765,7 @@ class DataService {
     validateAssignToData(params , hideLoadPanel){
         if(hideLoadPanel){
             return this.doPut('nc/validateAssignTo', params, hideLoadPanel);
-        }
-        else{
+        } else {
             return this.doPut('nc/validateAssignTo', params);
         }
     }
@@ -1863,7 +1867,6 @@ class DataService {
     lockSourceInspection(params){
         return this.doPut('Si/lock', params);
     }
-
 
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
@@ -2455,7 +2458,7 @@ class DataService {
     }
 
     updateOperationNotes(params){
-        return this.doPut('sf/updateOperationNotes', params)
+        return this.doPut( 'sf/updateOperationNotes', params );
     }
 
     getOperationsList(params){
@@ -2561,7 +2564,7 @@ class DataService {
     }
 
     findAlternatePartList(params) {
-        return this.doPut('find/getAlternatePart', params)
+        return this.doPut( 'find/getAlternatePart', params );
     }
 
     findCauseCodeList(params){
@@ -2573,23 +2576,23 @@ class DataService {
     }
 
     findDefectLocationList(params){
-        return this.doPut('find/getDefectLocation',params)
+        return this.doPut( 'find/getDefectLocation', params );
     }
 
     findDispositionCodeList(params){
-        return this.doPut('find/getDispositionCode',params)
+        return this.doPut( 'find/getDispositionCode', params );
     }
 
     findModelNumberList(params){
-        return this.doPut('find/getModelNumber',params)
+        return this.doPut( 'find/getModelNumber', params );
     }
 
     findSkillLevelList(params){
-        return this.doPut('find/getSkillLevel',params)
+        return this.doPut( 'find/getSkillLevel', params );
     }
 
     findWarehouseList(params){
-        return this.doPut('find/getWarehouse',params)
+        return this.doPut( 'find/getWarehouse', params );
     }
 
     unlockIP(params, cleanup){
@@ -2601,7 +2604,7 @@ class DataService {
     }
 
     findCommonCriteriaIpList(params){
-        return this.doPut('find/getIpCommonCriteriaList',params)
+        return this.doPut( 'find/getIpCommonCriteriaList', params );
     }
 
 	// Opearation Code Maintenance
@@ -2658,15 +2661,15 @@ class DataService {
     }
 
     ipInsertCommonCriteria(params){
-        return this.doPut('/IPInspection/insertcommoncriteria', params)
+        return this.doPut( '/IPInspection/insertcommoncriteria', params );
     }
 
     ipDeleteCriteria(params){
-        return this.doPut('/IPInspection/delete', params)
+        return this.doPut( '/IPInspection/delete', params );
     }
 
     findStandardText(params){
-        return this.doPut('/find/findStandardText', params)
+        return this.doPut( '/find/findStandardText', params );
     }
 
     ipInspectionSave(params){
@@ -2678,7 +2681,6 @@ class DataService {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }
-
 }
 
 DataService.factory.$inject = ['$q', '$http', 'restService'];

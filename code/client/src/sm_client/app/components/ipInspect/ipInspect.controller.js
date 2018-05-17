@@ -11,15 +11,15 @@ import { openOperationFindForm } from '../common/operationFindForm/operationFind
 import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterFindForm.controller';
 import { openProgramFindForm } from '../common/programFindForm/programFindForm.controller';
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
+import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
-import Enums from '../common/enums'
+import Enums from '../common/enums';
 
 class IpInspectController extends ComponentController {
-
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor(name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope)   
+        super( name, dataService, $state, $q, $scope );
 
         this.dataService = dataService;
         this.domain = ipinspectdomain;
@@ -52,7 +52,6 @@ class IpInspectController extends ComponentController {
                 self.domain.ipTypes = data.types;
             }
         });
-
     }
 
     getIPTypeList() {
@@ -154,7 +153,7 @@ class IpInspectController extends ComponentController {
             rec.typeRev = self.myType.typeRev;
             //
             // work order
-            item = luobj['workOrder'];
+            item = luobj.workOrder;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.woValidate === 'V' ) {
@@ -164,18 +163,18 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // part number
-            item = luobj['partNumber'];
+            item = luobj.partNumber;
             item.isVisible = true;
-            luobj['partDesc'].isVisible = true;
-            luobj['partRevision'].isVisible = true;
+            luobj.partDesc.isVisible = true;
+            luobj.partRevision.isVisible = true;
             item.isRequired = false;
             if ( self.myType.pnValidate === 'V' ) {
                 item.isRequired = true;
             }
             if ( self.myType.pnValidate === 'D' ) {
                 item.isVisible = false;
-                luobj['partDesc'].isVisible = false;
-                luobj['partRevision'].isVisible = false;
+                luobj.partDesc.isVisible = false;
+                luobj.partRevision.isVisible = false;
             }
             if ( self.myType.editPn === 'T' ) {
                 item.isReadOnly = false;
@@ -183,7 +182,7 @@ class IpInspectController extends ComponentController {
                 item.isReadOnly = true;
             }
             // operation code 
-            item = luobj['operationCode'];
+            item = luobj.operationCode;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.operationValidate === 'V' ) {
@@ -193,7 +192,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // step order
-            item = luobj['stepOrder'];
+            item = luobj.stepOrder;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.operationValidate === 'D' ) { 
@@ -204,7 +203,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = true;
             }
             // sub step order
-            item = luobj['stepOrderSub'];
+            item = luobj.stepOrderSub;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.operationValidate === 'D' ) { 
@@ -215,7 +214,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = true;
             }
             // factoryCode 
-            item = luobj['factoryCode'];
+            item = luobj.factoryCode;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.factoryValidate === 'V' ) {
@@ -225,7 +224,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // warehouse
-            item = luobj['warehouse'];
+            item = luobj.warehouse;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.warehouseValidate === 'V' ) {
@@ -235,7 +234,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // work center
-            item = luobj['workCenter'];
+            item = luobj.workCenter;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.wcValidate === 'D' ) {
@@ -245,7 +244,7 @@ class IpInspectController extends ComponentController {
                 item.isRequired = true;
             }
             // program
-            item = luobj['programCode'];
+            item = luobj.programCode;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.programValidate === 'D' ) {
@@ -255,7 +254,7 @@ class IpInspectController extends ComponentController {
                 item.isRequired = true;
             }
             // project
-            item = luobj['project'];
+            item = luobj.project;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.projectValidate === 'D' ) {
@@ -270,7 +269,7 @@ class IpInspectController extends ComponentController {
                 item.isReadOnly = true;
             }
             // contract
-            item = luobj['contract'];
+            item = luobj.contract;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.contractValidate === 'D' ) {
@@ -285,7 +284,7 @@ class IpInspectController extends ComponentController {
                 item.isReadOnly = true;
             }
             // location
-            item = luobj['location'];
+            item = luobj.location;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.locationValidate === 'D' ) {
@@ -295,73 +294,72 @@ class IpInspectController extends ComponentController {
                 item.isRequired = true;
             }
             // part revision
-            item = luobj['partRevision'];
+            item = luobj.partRevision;
             if ( self.myType.allowModPartRev === 'T' ) {
                 item.isReadOnly = false;
                 item.isVisible = true;
             } else {
                 item.isReadOnly = true;
             }
-            
         }
 
         if ( self.domain.locus === 'SFE' ) {
             // part number
-            item = luobj['partNumber'];
+            item = luobj.partNumber;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.partNumber ) {
                 item.isReadOnly = false;
             }
             // factory code
-            item = luobj['factoryCode'];
+            item = luobj.factoryCode;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.factoryCode ) {
                 item.isReadOnly = false;
             }
             // warehouse
-            item = luobj['warehouse'];
+            item = luobj.warehouse;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.warehouse ) {
                 item.isReadOnly = false;
             }
             // project
-            item = luobj['project'];
+            item = luobj.project;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.project ) {
                 item.isReadOnly = false;
             }
             // work order
-            item = luobj['workOrder'];
+            item = luobj.workOrder;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.workOrder ) {
                 item.isReadOnly = false;
             }
             // operation code
-            item = luobj['operationCode'];
+            item = luobj.operationCode;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.operationCode ) {
                 item.isReadOnly = false;
             }
             // step order
-            item = luobj['stepOrder'];
+            item = luobj.stepOrder;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.stepOrder ) {
                 item.isReadOnly = false;
             }
             // sub step order
-            item = luobj['stepOrderSub'];
+            item = luobj.stepOrderSub;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.stepOrderSub ) {
                 item.isReadOnly = false;
             }
             // work center
-            item = luobj['workCenter'];
+            item = luobj.workCenter;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.workCenter ) {
                 item.isReadOnly = false;
             }
             // contract
-            item = luobj['contract']
+            item = luobj.contract;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.contract ) {
                 item.isReadOnly = false;
@@ -376,267 +374,268 @@ class IpInspectController extends ComponentController {
     createUiFields() { 
         this.createView = [         
             {
-                id: "typeCode",
-                elementType: "dropdownOper",
-                displayLabelID: "IP_TYPE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "typeCode",
-                dropdownselection: "ipTypes",
-                ngChangeEventName: "typeCodeShift"
+                "id":                "typeCode",
+                "elementType":       "dropdownOper",
+                "displayLabelID":    "IP_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        true,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "typeCode",
+                "dropdownselection": "ipTypes",
+                "ngChangeEventName": "typeCodeShift"
             },
             {
-                id: "lotQty",
-                elementType: "number",
-                displayLabelID: "INSPQTY",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "lotQty",
-                min: 1,
-                max: 9999999999
+                "id":             "lotQty",
+                "elementType":    "number",
+                "displayLabelID": "INSPQTY",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "lotQty",
+                "min":            1,
+                "max":            9999999999
             },
             {
-                id: "iptype",
-                elementType: "dropdown",
-                displayLabelID: "INSPECTION_TYPE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "iptype",
-                dropdownselection: "enumTypes",
-                ngChangeEventName: "headerText",
+                "id":                "iptype",
+                "elementType":       "dropdown",
+                "displayLabelID":    "INSPECTION_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        true,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "iptype",
+                "dropdownselection": "enumTypes",
+                "ngChangeEventName": "headerText",
             },
             {
-                id: "partNumber",
-                elementType: "searchableinput",
-                displayLabelID: "PART_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "partNumber",
-                ngClickEventName: "openPartFind",
-                maxlength: "50"
+                "id":               "partNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openPartFind",
+                "maxlength":        "50"
             },
             {
-                id: "partDesc",
-                elementType: "input",
-                displayLabelID: "PART_DESCRIPTION",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "partDesc",
+                "id":             "partDesc",
+                "elementType":    "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "partDesc",
             },
             {
-                id: "partRevision",
-                elementType: "input",
-                displayLabelID: "PART_REVISION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "partRevision",
-                maxlength: "10"
+                "id":             "partRevision",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "partRevision",
+                "maxlength":      "10"
             },
             {
-                id: "location",
-                elementType: "searchableinput",
-                displayLabelID: "LOCATION_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "location",
-                ngClickEventName: "openLocationFind",
-                maxlength: "60"
+                "id":               "location",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "LOCATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "location",
+                "ngClickEventName": "openLocationFind",
+                "maxlength":        "60"
             },
             {
-                id: "factoryCode",
-                elementType: "searchableinput",
-                displayLabelID: "FACTORY_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "factoryCode",
-                ngClickEventName: "openFactoryFind",
-                maxlength: "10"
+                "id":               "factoryCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "FACTORY_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "factoryCode",
+                "ngClickEventName": "openFactoryFind",
+                "maxlength":        "10"
             },
             {
-                id: "warehouse",
-                elementType: "searchableinput",
-                displayLabelID: "WAREHOUSE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "warehouse",
-                ngClickEventName: "openWarehouseFind",
-                maxlength: "8"
+                "id":               "warehouse",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WAREHOUSE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "warehouse",
+                "ngClickEventName": "openWarehouseFind",
+                "maxlength":        "8"
             },
             {
-                id: "project",
-                elementType: "searchableinput",
-                displayLabelID: "PROJECT",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "project",
-                ngClickEventName: "openProjectFind",
-                maxlength: "50"
+                "id":               "project",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PROJECT",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "project",
+                "ngClickEventName": "openProjectFind",
+                "maxlength":        "50"
             },
             {
-                id: "workOrder",
-                elementType: "searchableinput",
-                displayLabelID: "WORK_ORDER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "workOrder",
-                ngClickEventName: "openWorkOrderFind",
-                maxlength: "50"
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openWorkOrderFind",
+                "maxlength":        "50"
             },
             {
-                id: "operationCode",
-                elementType: "searchableinput",
-                displayLabelID: "OPERATION_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "operationCode",
-                ngClickEventName: "openOperationFind",
-                maxlength: "15"
+                "id":               "operationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind",
+                "maxlength":        "15"
             },
             {
-                id: "stepOrder",
-                elementType: "number",
-                displayLabelID: "STEP_ORDER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "stepOrder",
-                maxlength: "10"
+                "id":             "stepOrder",
+                "elementType":    "number",
+                "displayLabelID": "STEP_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "stepOrder",
+                "maxlength":      "10"
             },
             {
-                id: "stepOrderSub",
-                elementType: "number",
-                displayLabelID: "SUB_STEP_ORDER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "stepOrderSub",
-                maxlength: "10"
+                "id":             "stepOrderSub",
+                "elementType":    "number",
+                "displayLabelID": "SUB_STEP_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "stepOrderSub",
+                "maxlength":      "10"
             },
             {
-                id: "workCenter",
-                elementType: "searchableinput",
-                displayLabelID: "WORK_CENTER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "workCenter",
-                ngClickEventName: "openWorkCenterFind",
-                maxlength: "30"
+                "id":               "workCenter",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_CENTER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "workCenter",
+                "ngClickEventName": "openWorkCenterFind",
+                "maxlength":        "30"
             },
             {
-                id: "drawingRev",
-                elementType: "input",
-                displayLabelID: "DRAWING_REVISION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "drawingRev",
-                maxlength: "10"
+                "id":             "drawingRev",
+                "elementType":    "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "drawingRev",
+                "maxlength":      "10"
             },
             {
-                id: "programCode",
-                elementType: "searchableinput",
-                displayLabelID: "PROGRAM_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "programCode",
-                ngClickEventName: "openProgramFind",
-                maxlength: "20"
+                "id":               "programCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PROGRAM_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "programCode",
+                "ngClickEventName": "openProgramFind",
+                "maxlength":        "20"
             },
             {
-                id: "salesOrderNumber",
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_NUM",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "salesOrderNumber",
-                maxlength: "20"
+                "id":             "salesOrderNumber",
+                "elementType":    "input",
+                "displayLabelID": "SALES_ORDER_NUM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "salesOrderNumber",
+                "maxlength":      "20"
             },
             {
-                id: "salesOrderLineNumber",
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_LINE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "salesOrderLineNumber",
-                maxlength: "10"
+                "id":             "salesOrderLineNumber",
+                "elementType":    "input",
+                "displayLabelID": "SALES_ORDER_LINE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "salesOrderLineNumber",
+                "maxlength":      "10"
             },
             {
-                id: "contract",
-                elementType: "searchableinput",
-                displayLabelID: "CONTRACT",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "contract",
-                ngClickEventName: "openContractFind",
-                maxlength: "130"
+                "id":               "contract",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "CONTRACT",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "contract",
+                "ngClickEventName": "openContractFind",
+                "maxlength":        "130"
             },
             {
-                id: "reinspect",
-                elementType: "checkbox",
-                displayLabelID: "REINSPECTION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "reinspect"
+                "id":                "reinspect",
+                "elementType":       "checkbox",
+                "displayLabelID":    "REINSPECTION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "reinspect",
+                "ngChangeEventName": "reinspectChanged"
             },
         ];
 
@@ -700,7 +699,7 @@ class IpInspectController extends ComponentController {
                     self.getLookupObj()[key].drawRedBorder = true;
                     // 
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey]
+                    str = self.vari[0][ekey];
                     dkey = self.getLookupObj()[key].displayLabelID;
                     errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     if (self.domain.focusId == "") {
@@ -801,15 +800,23 @@ class IpInspectController extends ComponentController {
             return false;
         } 
     
+        if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 ) {
+            this.setIpInspectMessage( this.vari[0].SELECT_AT_LEAST_ONE_SN );
+            angular.element( "#ipInspectWarn" ).modal( "show" );
+            return false;
+        }
+
         return true;
     }
 
-
+    // User pushed the + button on the IP Inspect nav bar
     createIPInspect() {
         $log.info("createIPInspect");
 
         this.banner = "";
+
         this.domain.ipDto = {};
+        this.domain.ipDto.serialList = [];
         this.newRec = {};
         this.domain.ipDto.ipRec = this.newRec;
         this.domain.ipDto.userAcceptedWarnings = [];
@@ -828,6 +835,7 @@ class IpInspectController extends ComponentController {
         this.newRec.warehouse = this.domain.woInfo.warehouse;
         this.newRec.project = this.domain.woInfo.project;
         this.newRec.lotQty = 0;
+        this.newRec.reinspect = 'F';
         
         this.newRec.ipTypes = [];
         for ( let i = 0 ; i < this.domain.ipTypes.length; i++) {
@@ -843,11 +851,111 @@ class IpInspectController extends ComponentController {
         this.loadCreateUILayout();
         angular.element("#ipCreateModal").modal("show");
 
+        if ( this.isSerialized() ) {
+            let self = this;
+            this.getSerialNums().then( data => {
+                let single = false;
+                if ( self.unassigned.length == 1 ) {
+                    self.assigned.push( self.unassigned.pop() );
+                    self.twoPaneDone();
+    }
+
+                if ( !self.domain.ipInspectListGridData || self.domain.ipInspectListGridData.length < 1 ) {
+                    self.serialNum();
+                }
+            } );
+        }
+    }
+
+    reinspectChanged () {
+        if ( this.domain.ipDto.serialList.length > 0 ) {
+            this.domain.ipDto.serialList = [];
+            this.serialNum();
+        }
+    }
+
+    getSerialNums () {
+        $log.info( "getSerialNums" );
+
+        this.unassigned = [];
+        this.assigned = [];
+
+        //get serial numbers
+        let params = {
+            "workOrder":     this.newRec.workOrder,
+            "businessUnit":  this.userData.businessUnit,
+            "partNumber":    this.newRec.partNumber,
+            "operationCode": this.newRec.operationCode,
+            "stepOrder":     this.newRec.stepOrder,
+            "stepOrderSub":  this.newRec.stepOrderSub,
+            "reinspect":     this.newRec.reinspect
+        };
+        var self = this;
+        this.resP = this.dataService.getWorkOrderSerialList( params ).then( data => {
+            $log.info( "serialNum: ", data );
+            if ( data.data.message ) {
+                if ( self.vari[0][data.data.message] ) {
+                    self.setIpInspectMessage( self.vari[0][data.data.message] );
+                } else {
+                    self.setIpInspectMessage( data.data.message );
+                }
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+            } else {
+                self.unassigned = data.data.serialList;
+            }
+        } );
+        return this.resP;
     }
 
     serialNum() {
         $log.info("serialNum");
-        //TODO
+        var self = this;
+        this.resP.then( data => {
+            if ( ( self.unassigned && self.unassigned.length > 0 ) ||
+                 ( self.assigned && self.assigned.length > 0 ) ) {
+                let minLeft = 0;
+                let minRight = 1;
+                let lrparams = {
+                    "title":        self.vari[0].Allocated_SN_FROM_WO,
+                    "itemOneTitle": self.vari[0].PART_NUMBER,
+                    "itemOne":      self.newRec.partNumber,
+                    "itemTwoTitle": self.vari[0].WORK_ORDER,
+                    "itemTwo":      self.newRec.workOrder,
+                    "leftTitle":    self.vari[0].UNASSIGNED,
+                    "leftItems":    self.unassigned,
+                    "rightTitle":   self.vari[0].ASSIGNED,
+                    "rightItems":   self.assigned,
+                    "minLeft":      minLeft,
+                    "minRight":     minRight,
+                };
+                openTwoPaneForm( self, lrparams );
+                angular.element( "#twoPaneForm" ).modal( "show" );
+            } else {
+                self.setIpInspectMessage( self.vari[0].NO_SERIALNUM_FOR_YOU );
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+    }
+        } );
+    }
+
+    twoPaneDone () {
+        // TODO?
+        this.domain.ipDto.serialList = [];
+        for ( let i = 0 ; i < this.assigned.length ; i++ ) {
+            let obj = {
+                "serialNum": this.assigned[i]
+            };
+            this.domain.ipDto.serialList.push( obj );
+        }
+        this.newRec.lotQty = this.assigned.length;
+    }
+
+    isSerialized () {
+        if ( this.domain.locus === 'SFE' ) {
+            return this.domain.woInfo.woSerialCount ? true : false ;
+        } else {
+            //TODO figure out for standalone
+            return false;
+        }
     }
 
     traceability() {
@@ -908,7 +1016,7 @@ class IpInspectController extends ComponentController {
                 this.banner = "** " + this.vari[0].ENGINEER_INSPECT + " **";
                 break;
             default:
-                this.banner = ""
+                this.banner = "";
         }
         $log.info("headerText", this.banner);
     }
@@ -968,7 +1076,7 @@ class IpInspectController extends ComponentController {
 
     projectFindFormGridClickOK(rowData) {
         angular.element('#projectQuery').modal('hide');
-        this.newRec.project = this.rowData.project;
+        this.newRec.project = rowData.project;
     }
 
     openWorkOrderFind() {
@@ -978,14 +1086,14 @@ class IpInspectController extends ComponentController {
 
     selectWorkOrderFind(rowData) {
         angular.element('#workOrderQuery').modal('hide');
-        this.newRec.workOrder = rowData.workOrder
+        this.newRec.workOrder = rowData.workOrder;
     }
 
     openOperationFind() {
         let findFormParams = {};
         findFormParams.appliesTo = [];
         if ( this.myType && this.myType.filterOpcodeFindForm === 'T' ) {
-            findFormParams.appliesTo.push("APPLIES_TO_ROUTING")
+            findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
         }
         findFormParams.appliesTo.push("APPLIES_TO_IP");
         openOperationFindForm(this, findFormParams);

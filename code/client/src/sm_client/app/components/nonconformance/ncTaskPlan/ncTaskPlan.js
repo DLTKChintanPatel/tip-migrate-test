@@ -6,9 +6,11 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import ncTaskPlanComponent from './ncTaskPlan.component';
-import ncTaskPlanService from './ncTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import ncTaskPlanService from './ncTaskPlan.svc';
+import ncTaskPlanComponent from './ncTaskPlan.component';
+
+
 
 let ncTaskPlan = angular.module('ncTaskPlan', [
 	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
