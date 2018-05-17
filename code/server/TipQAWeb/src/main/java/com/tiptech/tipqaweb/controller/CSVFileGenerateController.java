@@ -1,8 +1,9 @@
+// LINT_TAG 60E43EDDD045A98C9963E0879FA384BC9FE81EF862D1D9F59D6F3C86E9378CD6
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.TestInspectionCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.service.CSVFileGenerateService;
+import com.tiptech.tipqaservices.service.TestInspectionCSVFileGenerateService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,14 +26,14 @@ public class CSVFileGenerateController {
     final static Logger logger = LogManager.getLogger(CSVFileGenerateController.class);
 
     @Autowired
-    CSVFileGenerateService csvFileGenerateService;
+    TestInspectionCSVFileGenerateService testInspectionCSVFileGenerateService;
 
-    @RequestMapping(value = "/downloadCSV", method = RequestMethod.POST)
+    @RequestMapping(value = "/sn/downloadCSV", method = RequestMethod.POST)
     public ResponseEntity<byte[]> csvGenerate(@ModelAttribute TestInspectionCSVGenerateRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             String fileName = System.getProperty("user.home")+"/sn_insp.csv";
-            ReportResponseDTO attachment = csvFileGenerateService.generateCSV(fileName, req);
+            ReportResponseDTO attachment = testInspectionCSVFileGenerateService.generateCSV(fileName, req);
             byte[] contents = attachment.getAttachment();
 
             HttpHeaders headers = new HttpHeaders();
