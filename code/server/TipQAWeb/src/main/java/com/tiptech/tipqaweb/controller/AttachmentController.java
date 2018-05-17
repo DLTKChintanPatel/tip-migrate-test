@@ -1,4 +1,4 @@
-// LINT_TAG 45DD13D683F0F6CFD32D86486E893ECD2356EBDD405BA0BC648BBB572A1AB96A
+// LINT_TAG AD76E70C43447545B304813FA34CA65832F1617F42D7E8CE28DF0B2353661ACE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -42,7 +42,8 @@ public class AttachmentController {
         List<AttachmentResponseDTO> response = null;
         try {
             if (req != null && req.validate()) {
-                return attachmentsService.getAttachmentList(req);
+            String myString = "test";
+            return attachmentsService.getAttachmentList(req);
             }
         } catch (Exception e) {
             System.out.println(req.toString());
