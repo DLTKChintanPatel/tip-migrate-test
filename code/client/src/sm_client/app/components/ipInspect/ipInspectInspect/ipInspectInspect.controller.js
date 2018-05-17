@@ -804,7 +804,9 @@ class IpInspectInspectController extends IpInspectController{
         this.recordEdited = true;
         this.setHasChanged();
         this.ipInspectInspectionGridData[this.selectedRowIndex].isTextRevised = true;
-	}    getIPRecordToolsGridSettings() {
+    }   
+    
+    getIPRecordToolsGridSettings() {
         $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
 
         this.ipToolUsageGridConfiguration =  this.getIpToolUsageGridConfig(this.vari[0]);
