@@ -20,10 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Anand
  */
-@RestController(value = "CSVFileGenerateController")
-public class CSVFileGenerateController {
+@RestController(value = "TestInspectorCSVFileGenerateController")
+public class TestInspectorCSVFileGenerateController {
 
-    final static Logger logger = LogManager.getLogger(CSVFileGenerateController.class);
+    final static Logger logger = LogManager.getLogger(TestInspectorCSVFileGenerateController.class);
 
     @Autowired
     TestInspectionCSVFileGenerateService testInspectionCSVFileGenerateService;
