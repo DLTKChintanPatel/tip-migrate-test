@@ -324,21 +324,13 @@ class NonconformanceController extends ComponentController {
     }
 
     saveOrCancelData () {
-        // let canSave = false
-        // if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
-        //     if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
-        //         canSave = true;
-        //     }
-        //     if(!this.domain.getNcData().ncsn){
-        //         canSave = true;
-        //     }
-        // }
-        // return canSave;
         return this.isEditingRecord();
     }
 
     cancelChanges () {
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow() ) {
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
             this.scope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
@@ -417,9 +409,11 @@ class NonconformanceController extends ComponentController {
     }
 
     createNc () {
-        //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.nonconformanceservice.getNcTypeList()
+        let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
+        let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
+
+        this.nonconformanceservice.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -495,6 +489,10 @@ class NonconformanceController extends ComponentController {
             angular.element( '#NcTypeSelect' ).modal( 'hide' );
             this.navigateToIdentification();
         }
+    }
+
+    ncTypeSelectCancelClick () {
+        this.domain.isNcCreating = false;
     }
 
     navigateToPage ( pageName, params, reloadPage ) {

@@ -17,8 +17,8 @@ class sfeTestInspectNcCreateService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: "center",
-                dataField: 'componentSerial'             
-            }, 
+                dataField: 'componentSerial'
+            },
              {
                 caption: 'Quantity',
                 allowEditing: false,
@@ -32,15 +32,16 @@ class sfeTestInspectNcCreateService {
                 alignment: "center",
                 dataField: 'defectCode'
             }
-         
+
        ];
        return columns;
    }
- 
+
    getNcTypeList() {
     let userData = this.dataService.getUser().getUserData();
     let request = {
         businessUnit: userData.businessUnit,
+        loginId: userData.loginId, // rjw: required, users may be restricted access to some types
         modLinkFrom: "SN"
     }
     return this.dataService.getNcTypeList(request).then(result => result.data);

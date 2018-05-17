@@ -12,12 +12,10 @@ class NcListController extends NonconformanceController {
         this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
-        // this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = ( this.userData.restrictSupplier == null ? true : false );
         this.parentScope = $scope.$parent.$parent.vm;
         this.pivotGridConfig = null;
-        // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled( false );
         this.selectedCheckedStatus = null;
@@ -328,7 +326,7 @@ class NcListController extends NonconformanceController {
                 "securityGroups": self.userData.securityGroups,
                 "siteCode":       self.userData.restrictSupplierSite,
                 "supplierNumber": self.userData.restrictSupplier,
-                "isNcViewOnly":   rowData.isNcViewOnly
+                "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
             };
             this.dataService.getNcRecord( request )
                 .then( data => {
