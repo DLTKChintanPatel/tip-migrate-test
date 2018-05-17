@@ -38,4 +38,3 @@ let ncList = angular.module('sfeNcList', [
 .factory('ncListService', ncListService.factory);
 
 export default ncList;
-// export default ncListComponent;

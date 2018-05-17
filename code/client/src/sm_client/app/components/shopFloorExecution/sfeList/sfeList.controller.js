@@ -2,16 +2,13 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import SFEQueryPopupController from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
-import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 
 class SfeListController extends ShopFloorExecutionController {
-    constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location);
-        $log.info("sfeList");
+    constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location );
+        $log.info( "sfeList" );
         this.myScope = $scope;
         this.timeout = $timeout;
         this.hideSideBar();
@@ -20,7 +17,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.sfeListService = sfeListService;
 
         this.parentScope = $scope.$parent.$parent.vm;
-        super.disableSubMenu(this.parentScope);
+        super.disableSubMenu( this.parentScope );
 
         this.sfeListgridCanEdit = false;
 
@@ -28,231 +25,221 @@ class SfeListController extends ShopFloorExecutionController {
 
         this.domain.tab = 'LST';
         this.domain.listQuery = {
-            "loadFunction": this.executeQuery,
+            "loadFunction":    this.executeQuery,
             "refreshFunction": this.refreshData,
-            "context": this
-        }
-        this.domain.fullScreenDisable = true
+            "context":         this
+        };
+        this.domain.fullScreenDisable = true;
         let self = this;
-        $scope.$on('tip:logout', (event) => {
-            $log.info("sfeList tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "sfeList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if (doLogout) {
-                self.logout(true);
+            if ( doLogout ) {
+                self.logout( true );
             } else {
                 self.springlogout();
             }
-        });
+        } );
 
-        if (this.vari) {
+        if ( this.vari ) {
             let origQueryType = this.domain.getQueryType();
-            this.domain.setQueryType("SFE_WO");
-            this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "SFE_WO");
-            this.domain.setQueryType("SFE_TI");
-            this.domain.infoTI.gridConfig = this.listGetGridConfig(this, "SFE_TI");
-            this.domain.setQueryType(origQueryType);
+            this.domain.setQueryType( "SFE_WO" );
+            this.domain.infoWO.gridConfig = this.listGetGridConfig( this, "SFE_WO" );
+            this.domain.setQueryType( "SFE_TI" );
+            this.domain.infoTI.gridConfig = this.listGetGridConfig( this, "SFE_TI" );
+            this.domain.setQueryType( origQueryType );
         } else {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
+            $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 let origQueryType = this.domain.getQueryType();
-                this.domain.setQueryType("SFE_WO");
-                self.domain.infoWO.gridConfig = self.listGetGridConfig(self, "SFE_WO");
-                this.domain.setQueryType("SFE_TI");
-                self.domain.infoTI.gridConfig = self.listGetGridConfig(self, "SFE_TI");
-                this.domain.setQueryType(origQueryType);
-            });
+                this.domain.setQueryType( "SFE_WO" );
+                self.domain.infoWO.gridConfig = self.listGetGridConfig( self, "SFE_WO" );
+                this.domain.setQueryType( "SFE_TI" );
+                self.domain.infoTI.gridConfig = self.listGetGridConfig( self, "SFE_TI" );
+                this.domain.setQueryType( origQueryType );
+            } );
         }
 
-        super.subMenuDisableAll(this.parentScope);
+        super.subMenuDisableAll( this.parentScope );
 
-        $scope.$on('QUERYPOP_READY', function (event, val) {
-            $log.info("QUERYPOP_READY: " + val);
+        $scope.$on( 'QUERYPOP_READY', function ( event, val ) {
+            $log.info( "QUERYPOP_READY: " + val );
             let runDefault = 'F';
             //TODO
             if ( self.domain.current.gridData.length > 0 ) {
-                self.parentScope.sfSessionVarsPromise.then(data => {
-                    self.clockStatePromise.then(data => {
-                        defaultSFEQueryPopup(self, runDefault);
-                    });
-                });
+                self.parentScope.sfSessionVarsPromise.then( function () {
+                    self.clockStatePromise.then( function () {
+                        defaultSFEQueryPopup( self, runDefault );
+                    } );
+                } );
             } else {
-                self.parentScope.sfSessionVarsPromise.then(data => {
-                    self.clockStatePromise.then(data => {
-                        $log.info("QUERYPOP_READY: inside thens");
+                self.parentScope.sfSessionVarsPromise.then( function () {
+                    self.clockStatePromise.then( function () {
+                        $log.info( "QUERYPOP_READY: inside thens" );
                         let clock = self.domain.clockState;
-                        if (clock && clock.transactType === "O") {
-                            runDefault = 'T'
+                        if ( clock && clock.transactType === "O" ) {
+                            runDefault = 'T';
                         }
-                        if (clock && clock.transactType === "I") {
+                        if ( clock && clock.transactType === "I" ) {
                             // Run query to get work order info and operation info and nav to instructions
                             //TODO
-                            self.gotoClockedInTask(self);
+                            self.gotoClockedInTask( self );
                         }
-                        defaultSFEQueryPopup(self, runDefault);
-                    });
-                });
+                        defaultSFEQueryPopup( self, runDefault );
+                    } );
+                } );
             }
+        } );
 
-        });
-
-        $scope.$on('SFE_RECORD_CHANGED', function(event,arg){
+        $scope.$on( 'SFE_RECORD_CHANGED', function () {
             self.changeSelectedRow();
-            });
-
+        } );
     }
 
-    gotoClockedInTask(self) {
+    gotoClockedInTask ( self ) {
         let clock = self.domain.clockState;
         // run main query
         let params = {};
         let tempCondition = {};
-        let crit = [tempCondition];
+        let crit = [ tempCondition ];
         params.queryType = "SFE_WO";
         tempCondition.columnValue = "165";
         tempCondition.operationValue = "1";
-        tempCondition.criteriaValue = [clock.workOrder];
-        if ( self.domain.current.queryType !== "SFE_WO") {
-            self.domain.setQueryType("SFE_WO");
+        tempCondition.criteriaValue = [ clock.workOrder ];
+        if ( self.domain.current.queryType !== "SFE_WO" ) {
+            self.domain.setQueryType( "SFE_WO" );
             self.saveSessionVars();
         }
         let q = {
             "conditions": crit
-        }
-        params.conditions = JSON.stringify(q);
-        
-        self.executeQuery(params);
-        
-        self.queryResultPromise.then(data => {
+        };
+        params.conditions = JSON.stringify( q );
+
+        self.executeQuery( params );
+
+        self.queryResultPromise.then( function () {
             if ( self.domain.current.gridData && self.domain.current.gridData.length > 0 ) {
                 // run operations
                 let rowData = self.domain.current.gridData[0];
-                let promise = super.setSelectedWorkOrderData(rowData,  self.parentScope, false );
-                
-                promise.then(data=> {
-                    self.parentScope.opListResPromise.then(data => {
+                let promise = super.setSelectedWorkOrderData( rowData, self.parentScope, false, 0 );
+
+                promise.then( function () {
+                    self.parentScope.opListResPromise.then( function () {
                         if ( self.domain.originalOperationGridData && self.domain.originalOperationGridData.length > 0 ) {
-                            // set selected operation to match clock 
+                            // set selected operation to match clock
                             let found = false;
-                            for (let i=0; i < self.domain.originalOperationGridData.length; i++) {
+                            for ( let i = 0; i < self.domain.originalOperationGridData.length; i++ ) {
                                 let opData = self.domain.originalOperationGridData[i];
                                 if ( opData.operationCode === clock.operationCode &&
-                                     opData.stepOrder === clock.stepOrder &&
-                                     opData.stepOrderSub == clock.stepOrderSub ) {
-                                    super.setCurrentOperation(opData, self.parentScope);
+                                    opData.stepOrder === clock.stepOrder &&
+                                    opData.stepOrderSub == clock.stepOrderSub ) {
+                                    super.setCurrentOperation( opData, self.parentScope );
                                     found = true;
                                     break;
                                 }
                             }
                             // go to instructions
                             if ( found ) {
-                                self.navigateToInstructionTab(rowData);
+                                self.navigateToInstructionTab( rowData );
                             }
                         }
-                        
-                    });
-                });
-                
-            } 
-            
-        });
+                    } );
+                } );
+            }
+        } );
     }
 
-    listGetGridConfig(self, queryType) {
-        this.domain.current.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.current.gridData,
-            paginate: false
-        });
+    listGetGridConfig ( self, queryType ) {
+        this.domain.current.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.domain.current.gridData,
+            "paginate": false
+        } );
 
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        if (queryType === 'SFE_TI') {
-            gridConfig['columns'] = self.sfeListService.getListGridColumnsTI(self.vari[0]);
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        if ( queryType === 'SFE_TI' ) {
+            gridConfig.columns = self.sfeListService.getListGridColumnsTI( self.vari[0] );
         } else {
-            gridConfig['columns'] = self.sfeListService.getListGridColumnsWO(self.vari[0]);
+            gridConfig.columns = self.sfeListService.getListGridColumnsWO( self.vari[0] );
         }
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = {
-            mode: 'row'
-        }
-        gridConfig['export'] = {
-            enabled: true
-        }
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
         gridConfig.paging.enabled = false;
-        gridConfig['scrolling'] = {
-            mode: 'virtual'
+        gridConfig.scrolling = {
+            "mode": 'virtual'
         };
-        gridConfig['height'] = 500
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
         };
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
-            $log.info("gridContainer: " + gridContainer);
-            var dataGrid = getGridInstance(gridContainer);
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            let gridContainer = ( queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController );
+            $log.info( "gridContainer: " + gridContainer );
+            var dataGrid = getGridInstance( gridContainer );
 
-            if (self.domain.current.gridData.length > 0) {
+            if ( self.domain.current.gridData.length > 0 ) {
                 // super.enableSerialNumbers(self.parentScope);
                 // super.enableViewTime(self.parentScope);
 
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 var lastSelectedRow = self.domain.current.recordIndex;
                 var keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0 && lastSelectedRow == null) {
-                    e.component.selectRowsByIndexes(0);
-                    self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false);
-                } else if (lastSelectedRow >= 0) {
-                    e.component.selectRowsByIndexes(lastSelectedRow);
-                    self.sfeRowData = e.component.getSelectedRowsData(0)[0];
-                    super.setSelectedWorkOrderData(self.sfeRowData, self.parentScope, false);
+                var index = 0;
+                if ( keys.length != 0 && lastSelectedRow ) {
+                    index = lastSelectedRow;
                 }
+                e.component.selectRowsByIndexes( index );
+                self.sfeRowData = e.component.getSelectedRowsData( 0 )[0];
+                super.setSelectedWorkOrderData( self.sfeRowData, self.parentScope, false, index );
 
-                self.domain.current.mapSource.filter(filter ? filter : null);
-                self.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.current.mapSource.filter( filter ? filter : null );
+                self.domain.current.mapSource.sort( sortOptions ? sortOptions : null );
 
-                self.domain.setCurrentGridResults(self.domain.current.mapSource.store()._array);
+                self.domain.setCurrentGridResults( self.domain.current.mapSource.store()._array );
 
-                if (filter || sortOptions) {
+                if ( filter || sortOptions ) {
                     self.domain.current.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.setCurrentGridResults(items);
-                            if (!self.firstLoad) {
+                        .done( function ( items ) {
+                            $log.info( 'My filtered datasource', items );
+                            self.domain.setCurrentGridResults( items );
+                            if ( !self.firstLoad ) {
                                 self.domain.current.recordIndex = 0;
                                 // self.setRecord((self.domain.getCurrentGridResults()[self.domain.current.recordIndex]), self.parentScope);
                                 self.changeSelectedRow();
-                            }
-                            else {
+                            } else {
                                 self.firstLoad = false;
                             }
-                        });
+                        } );
                 }
-            }else{
-                e.component.selectRowsByIndexes(lastSelectedRow);
+            } else {
+                e.component.selectRowsByIndexes( lastSelectedRow );
             }
             //if there is only 1 work order, and that work order does not have any operations
-            if(self.domain.current.gridData.length == 1 && !(this.domain.originalOperationGridData.length > 0))
-            {
-                $log.info('noRoutingModal');
-                super.noRoutingModal(this.parentScope);    
-            }
+            if ( self.domain.current.gridData.length == 1 && !( this.domain.originalOperationGridData.length > 0 ) ) {
+                $log.info( 'noRoutingModal' );
+                super.noRoutingModal( this.parentScope );
+            } else {
                 //logic value for focusing quickQuery box. is only relevant in the 'if' portion.
                 //is used only during quickEntry query. is set to false after in noRoutingModal in shopFloorExecution.Controller
-                else{
-                    this.parentScope.isQuickQueryEntry = false;
-        }
-        }
+                this.parentScope.isQuickQueryEntry = false;
+            }
+        };
 
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
             // if (e.key) {
             //     var rowData = e.key;
             //     super.setSelectedWorkOrderData(rowData, self.parentScope);
@@ -261,138 +248,133 @@ class SfeListController extends ShopFloorExecutionController {
             // self.domain.currentOperationInfo = {};
             //self.domain.current.recordIndex = self.domain.current.gridData.indexOf(e.data);
             //super.setHeaderInfo(rowData, self.parentScope);
-        }
+        };
 
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('sfeList.onRowClick', e);
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'sfeList.onRowClick', e );
 
-            if (e.key) {
+            if ( e.key ) {
                 let rowData = e.key;
-                let promise1 = super.setSelectedWorkOrderData(rowData, self.parentScope, true);
-                promise1.then(result => {
-                    if (result != true) {
-                        self.navigateToInstructionTab(rowData);
+                let promise1 = super.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
+                promise1.then( result => {
+                    if ( result != true ) {
+                        self.navigateToInstructionTab( rowData );
                     }
-                });
+                } );
             }
-        }
+        };
 
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-        }
+        gridConfig.onRowRemoving = ( e ) => {
+            $log.info( 'onRowRemoving', e );
+        };
 
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
-        }
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.domain.current.gridController, self.domain.current.genericName);
-        gridConfig['onToolbarPreparing'] = (e) => {
-            getToolBarConfig(e, self, self.domain.current.gridController, self.domain.current.genericName, self.domain.current.gridConfig, self.vari[0], self.qyeryButton);
-            if (!self.internalUserOrAdmin) {
+        gridConfig.onInitNewRow = ( e ) => {
+            $log.info( 'onInitNewRow', e );
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.domain.current.gridController, self.domain.current.genericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.domain.current.gridController, self.domain.current.genericName, self.domain.current.gridConfig, self.vari[0], self.qyeryButton );
+            if ( !self.internalUserOrAdmin ) {
                 let mr = {
-                    location: "before",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].QUERY,
-                        icon: "search",
-                        onClick: function (e) {
+                    "location": "before",
+                    "widget":   "dxButton",
+                    "options":  {
+                        "hint":    self.vari[0].QUERY,
+                        "icon":    "search",
+                        "onClick": function () {
                             self.openQueryPopup();
                         }
                     }
                 };
-                e.toolbarOptions.items.unshift(mr);
+                e.toolbarOptions.items.unshift( mr );
             }
-        }
-        gridConfig['onRowPrepared'] = (e) => {
-            $log.info('onRowPrepared', e);
-            if (e.rowType == 'data') {
-                if (e.data.partIsOnHold == 'T') {
-                    $log.info('partIsOnHold', e);
-                    e.rowElement.css('background', 'red');
+        };
+        gridConfig.onRowPrepared = ( e ) => {
+            $log.info( 'onRowPrepared', e );
+            if ( e.rowType == 'data' ) {
+                if ( e.data.partIsOnHold == 'T' ) {
+                    $log.info( 'partIsOnHold', e );
+                    e.rowElement.css( 'background', 'red' );
                 }
-
             }
-        }
-        gridConfig['onRowPrepared'] = (e) => {
-            $log.info('onRowPrepared', e);
-            if (e.rowType == 'data') {
-                if (e.data.partIsOnHold == 'T') {
-                    $log.info('partIsOnHold', e);
-                    e.rowElement.css('background', 'red');
+        };
+        gridConfig.onRowPrepared = ( e ) => {
+            $log.info( 'onRowPrepared', e );
+            if ( e.rowType == 'data' ) {
+                if ( e.data.partIsOnHold == 'T' ) {
+                    $log.info( 'partIsOnHold', e );
+                    e.rowElement.css( 'background', 'red' );
                 }
-
             }
-        }
+        };
         return gridConfig;
     }
 
-    openQueryPopup() {
-        openSFEQueryPopup(this);
+    openQueryPopup () {
+        openSFEQueryPopup( this );
     }
 
-    executeQuery(params) {
+    executeQuery ( params ) {
         this.domain.current.lastQuery = params;
         this.domain.current.recordIndex = 0;
         this.domain.originalOperationGridData = [];
         let queryType = this.domain.getQueryType();
-        super.subMenuDisableAll(this.parentScope);
-        $log.info("executeQuery: " + queryType);
+        super.subMenuDisableAll( this.parentScope );
+        $log.info( "executeQuery: " + queryType );
         let self = this;
-        this.queryPromise = this.dataService[this.domain.current.query](params);
-        this.queryResultPromise = this.queryPromise.then(data => {
-            $log.info('Received: ', data);
-            if (data.data.message) {
+        this.queryPromise = this.dataService[this.domain.current.query]( params );
+        this.queryResultPromise = this.queryPromise.then( data => {
+            $log.info( 'Received: ', data );
+            if ( data.data.message ) {
                 self.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.current.gridData = data.data.list;
-                self.domain.current.mapSource = new DevExpress.data.DataSource({
-                    store: self.domain.current.gridData,
-                    paginate: false
-                });
+                self.domain.current.mapSource = new DevExpress.data.DataSource( {
+                    "store":    self.domain.current.gridData,
+                    "paginate": false
+                } );
                 self.domain.current.recordIndex = 0;
-                $log.info("recordIndex: ", self.domain.current.recordIndex)
-                
-                let gridContainer = (queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController);
-                var dataGrid = getGridInstance(gridContainer);
-                dataGrid.refresh();
+                $log.info( "recordIndex: ", self.domain.current.recordIndex );
 
+                let gridContainer = ( queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController );
+                var dataGrid = getGridInstance( gridContainer );
+                dataGrid.refresh();
             }
-        });
+        } );
     }
 
-    refreshData() {
-        if (this.domain.current.lastQuery) {
-            this.executeQuery(this.domain.current.lastQuery);
+    refreshData () {
+        if ( this.domain.current.lastQuery ) {
+            this.executeQuery( this.domain.current.lastQuery );
         }
     }
 
-    navigateToInstructionTab(rowData) {
+    navigateToInstructionTab ( rowData ) {
         let params = {
-            "rowData": rowData,
+            "rowData":   rowData,
             "fromState": this.fromState
         };
-        var hasOriginalOperationSteps = (this.domain.originalOperationGridData.length > 0);
-        if(hasOriginalOperationSteps){
-            $log.info('navigateToInstructions', params);
-            this.navigateToInstruction(params);
+        var hasOriginalOperationSteps = ( this.domain.originalOperationGridData.length > 0 );
+        if ( hasOriginalOperationSteps ) {
+            $log.info( 'navigateToInstructions', params );
+            this.navigateToInstruction( params );
+        } else {
+            $log.info( 'noRoutingExistsMesssage', params );
+            super.noRoutingModal( this.parentScope );
         }
-        else{
-            $log.info('noRoutingExistsMesssage', params);
-            super.noRoutingModal(this.parentScope);            
-        }
-    }
-    
-    navigateToInstruction(params) {
-        this.$state.go('app.shopfloorexecution.sfeinstructions', params);
     }
 
-    changeSelectedRow() {
+    navigateToInstruction ( params ) {
+        this.$state.go( 'app.shopfloorexecution.sfeinstructions', params );
+    }
+
+    changeSelectedRow () {
         let dataGrid;
 
-        dataGrid = getGridInstance(this.domain.current.gridController);
-        dataGrid.selectRows(this.domain.selectedWorkOrderData, false);
+        dataGrid = getGridInstance( this.domain.current.gridController );
+        dataGrid.selectRows( this.domain.selectedWorkOrderData, false );
     }
-
 }
 
 export default SfeListController;

@@ -18,8 +18,6 @@ import ncTaskPlan from './sfeNcTaskPlan/sfeNcTaskPlan';
 import ncDisposition from './sfeNcDisposition/sfeNcDisposition';
 import ncTypeList from './sfeNcTypeList/sfeNcTypeList';
 import ncActionHistory from './sfeNcActionHistory/sfeNcActionHistory';
-
-// import nonconformanceComponent from './sfeNonconformance.component';
 import nonconformanceDomain from '../../nonconformance/nonconformance.domain';
 import nonconformanceService from '../../nonconformance/nonconformance.svc';
 import 'angular-ui-sortable';

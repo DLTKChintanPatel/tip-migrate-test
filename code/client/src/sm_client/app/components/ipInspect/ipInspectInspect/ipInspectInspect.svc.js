@@ -133,7 +133,7 @@ class ipInspectInspectService {
 
 
 
-    getIpInspectInspectionColumns(lang,ipType) {
+    getIpInspectInspectionColumns(lang,ipType, ipRec) {
         return [
             {
                 alignment: "center",
@@ -476,6 +476,18 @@ class ipInspectInspectService {
                 caption: lang.CUSTOMER_OVERSIGHT_REQUIRED
             },
         ];
+    }
+
+ ipInspectionSave(request){
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    }
+
+    getSingleCommonCriteriaLookup(params){
+        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    }
+
+    setInsertCommonCriteria(params){
+        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
     }
 
 

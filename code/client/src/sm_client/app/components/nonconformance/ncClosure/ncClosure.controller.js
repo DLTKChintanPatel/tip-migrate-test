@@ -359,7 +359,7 @@ class ncClosureController extends NonconformanceController {
 
     process () {
         this.processClick = true;
-        this.saveData().then( data => {
+        this.saveData().then( function () {
             this.validateNclinesData();
         } );
     }
@@ -593,7 +593,7 @@ class ncClosureController extends NonconformanceController {
                 this.getAllocatedBasedOnLetter();
                 this.updateViews();
             } else {
-                this.saveData().then( data => {
+                this.saveData().then( function () {
                     this.ncLineItem = this.getNCLine( index );
                     this.getAllocatedBasedOnLetter();
                     this.updateViews();

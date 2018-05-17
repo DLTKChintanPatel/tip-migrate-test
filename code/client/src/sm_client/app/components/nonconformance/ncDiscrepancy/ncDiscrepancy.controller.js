@@ -730,7 +730,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     openTaskPlanning () {
-        this.saveData().then( data => {
+        this.saveData().then( function () {
             let params = {
                 "currentLetter":    this.ncLineItem.ncLetter,
                 "fromState":        this.$state.current.name,
@@ -767,7 +767,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     process () {
         this.processClick = true;
-        this.saveData().then( data =>{
+        this.saveData().then( function () {
             this.validateNclinesData();
         } );
     }
@@ -852,7 +852,7 @@ class ncDiscrepancyController extends NonconformanceController {
             promiseList.push( promise );
         }
 
-        Promise.all( promiseList ).then( data => {
+        Promise.all( promiseList ).then( function () {
             deferred.resolve( [] );
         } );
         return deferred.promise;
@@ -862,7 +862,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // $log.info("validateNclinesData");
         this.origIdx = this.scope.currentNumber;
         let promise1 = this.preloadAllMemos();
-        promise1.then( data => {
+        promise1.then( function () {
             for ( let i = 0; i < this.ncData.nclines.length;i++ ) {
                 if ( this.scope.currentNumber != i ) {
                     this.scope.currentNumber = i;
@@ -1225,7 +1225,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.getAllocatedBasedOnLetter();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
-            this.saveData().then( data => {
+            this.saveData().then( function () {
                 this.ncLineItem = this.getNCLine( index );
                 this.getAllocatedBasedOnLetter();
             } );
@@ -1277,7 +1277,7 @@ class ncDiscrepancyController extends NonconformanceController {
             angular.element( '#warningMess' ).modal( 'show' );
             return;
         }
-        this.saveData().then( data => {
+        this.saveData().then( function () {
             this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
             this.ncLineItem =
                 {
@@ -1435,7 +1435,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
-        promise1.then( data => {
+        promise1.then( function () {
             this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
         } );
     }
@@ -1454,7 +1454,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( lineIndex > -1 && this.ncData.nclines.length > lineIndex ) {
             let promise1 = this.loadDescMemoTextForLetter( lineIndex );
             let promise2 = this.loadInvestMemoTextForLetter( lineIndex );
-            Promise.all( [ promise1, promise2 ] ).then( data => {
+            Promise.all( [ promise1, promise2 ] ).then( function () {
                 deferred.resolve( [] );
             } );
         } else {
