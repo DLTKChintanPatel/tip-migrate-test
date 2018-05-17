@@ -2167,4 +2167,4 @@ DROPDOWN_SELECT = Dropdown Select
 LINE_SEPARATOR = Line Separator
 SECTION_HEADER = Section Header
 RADIO_SELECT = Radio Select
-DATE = Date
+INSPQTY_WARRING = Inspection Quantity should not be a greater than the Work Order Lot Quantity.
