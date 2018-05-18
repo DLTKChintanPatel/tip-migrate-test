@@ -1,11 +1,12 @@
+// LINT_TAG B344680E70CC3ED67F785C5A2718F7256ED2453DA9A5982E10393A3B1B8160D4
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dto.TestInspectionCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.util.CSVField;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -19,48 +20,49 @@ public class CSVFileGenerateService {
 
     final static Logger logger = LogManager.getLogger(CSVFileGenerateService.class);
     //Delimiter used in CSV file
+    private static final String QUOTE = "\"";
     private static final String COMMA_DELIMITER = ",";
     private static final String NEW_LINE_SEPARATOR = "\n";
 
-    //CSV file header
-    private static final String FILE_HEADER = "OPERATOR, OPERATION_CODE, SERIAL_NUMBER, PART_NUMBER, DEFECT_CODE, DEFECT_DESC, RETEST, COMMENTS";
-
-    public ReportResponseDTO generateCSV(String fileName, TestInspectionCSVGenerateRequestDTO req) {
+    public ReportResponseDTO generateCSV(String fileName, List<CSVField> fields, List<Map<String, String>> entries) {
 
         ReportResponseDTO response = new ReportResponseDTO();
 
-        TestInspectionCSVGenerateRequestDTO label = new TestInspectionCSVGenerateRequestDTO(req.getOperator(), req.getOperationCode(), req.getSerialNumber(), req.getPartNumber(), req.getDefectCode(), req.getDefectDesc(), req.getRetest(), req.getComments());
-
-        List<TestInspectionCSVGenerateRequestDTO> labelData = new ArrayList<>();
-        labelData.add(label);
-
         ByteArrayOutputStream bout = new ByteArrayOutputStream();
         try {
+            boolean isFirst = true;
             //Write the CSV file header
-            bout.write(FILE_HEADER.getBytes());
+            for (CSVField field : fields) {
+                //Write a comma separator if needed
+                if(!isFirst) {
+                    bout.write(COMMA_DELIMITER.getBytes());
+                }
+                isFirst = false;
+                //Write a header field
+                bout.write(QUOTE.getBytes());
+                bout.write(escapeQuotes(field.getFieldHeader()).getBytes());
+                bout.write(QUOTE.getBytes());
+            }
             //Add a new line separator after the header
             bout.write(NEW_LINE_SEPARATOR.getBytes());
-
-            //Write a new data object list to the CSV file
-            for (TestInspectionCSVGenerateRequestDTO data : labelData) {
-                bout.write(data.getOperator().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getDefectCode().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getSerialNumber().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getPartNumber().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getDefectCode().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getDefectDesc().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getRetest().getBytes());
-                bout.write(COMMA_DELIMITER.getBytes());
-                bout.write(data.getComments().getBytes());
+            //Write each entry to the CSV field
+            for (Map<String, String> entry : entries) {
+                isFirst = true;
+                //Write each field in an entry
+                for (CSVField field : fields) {
+                    //Write a comma separator if needed
+                    if(!isFirst) {
+                        bout.write(COMMA_DELIMITER.getBytes());
+                    }
+                    isFirst = false;
+                    //Write a data field
+                    bout.write(QUOTE.getBytes());
+                    bout.write(escapeQuotes(entry.getOrDefault(field.getFieldName(), "")).getBytes());
+                    bout.write(QUOTE.getBytes());
+                }
+                //Add a new line separator after each entry
                 bout.write(NEW_LINE_SEPARATOR.getBytes());
             }
-
         } catch (Exception e) {
             System.out.println("Error in CsvFileWriter !!!");
             e.printStackTrace();
@@ -81,5 +83,9 @@ public class CSVFileGenerateService {
         }
 
         return response;
+    }
+    
+    private String escapeQuotes(String text) {
+        return text.replaceAll("\"", "\"\"");
     }
 }

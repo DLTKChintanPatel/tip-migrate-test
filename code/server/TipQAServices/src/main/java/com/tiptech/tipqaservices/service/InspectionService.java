@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -43,6 +45,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
@@ -103,6 +106,7 @@ import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigInteger;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import static java.util.Objects.isNull;
 import java.util.Set;
@@ -126,6 +130,9 @@ public class InspectionService {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
 
     @Autowired
     private InspectionDAO inspectionDAO;
@@ -311,6 +318,55 @@ public class InspectionService {
         return response;
     }
     
+    public List<String> serialDispositionValidation(String partNumber, List<String> buList, List<String> serialList) {
+        List<String> response = new ArrayList();
+        
+        // get Item Master for part to know how to proceed
+        GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
+        
+        List<GItemMaster> temp;
+        FindPartNumberRequestDTO dto;
+        List<String> partList = new ArrayList<>();
+        switch ( master.getSerialNumberUniqueness() ) {
+            case "S":
+                // get list from itemDAO
+                dto = new FindPartNumberRequestDTO();
+                dto.setSerialNumberUniqueness( "S" );
+                temp = itemDAO.findPartNumberList( buList, dto );
+                for ( int i = 0; i < temp.size(); i++ ) {
+                    partList.add( temp.get( i ).getPartNumber() );
+                } 
+                break;
+            case "F":
+                dto = new FindPartNumberRequestDTO();
+                dto.setPartFamily( master.getPartFamily() );
+                temp = itemDAO.findPartNumberList( buList, dto );
+                for ( int i = 0; i < temp.size(); i++ ) {
+                    partList.add( temp.get( i ).getPartNumber() );
+                }
+                break;
+            default:
+                partList.add( partNumber );
+                break;
+        }
+        
+        // get disposition codes 
+        List<String> mrpList = new ArrayList<>();
+        mrpList.add("S");
+        mrpList.add("D");
+        mrpList.add("R");
+        List<GDispCodes> dispCodes = dispositionCodesDAO.getDispositionCodeList( buList, mrpList );
+        
+        // prep work done, time to iterate the sn list
+        for ( int i = 0; i < serialList.size(); i++ ) {
+            String serialNum = serialList.get( i );
+            //
+            
+        }
+        
+        return response;
+    }
+    
     public InspectionResponseDTO getInspectionDTO(InspectionListingRequestDTO inspectionListingRequestDTO) throws Exception {
         if (isNull(inspectionListingRequestDTO.getSecurityGroups()) || isNull(inspectionListingRequestDTO.getConsolidatedSecurityGroup())){
             throw new IllegalArgumentException(inspectionListingRequestDTO.toString());
@@ -478,6 +534,10 @@ public class InspectionService {
             t.setPartNumber( reqRec.getPartNumber() );
             t.setRStatus( "A" );
             t.setUidConfirmed( "F" );
+            t.setMrpStatus( "O" );
+            t.setWhoResp( userInfo.getLoginId() );
+            Date now = dateUtils.getCurrentDBDate();
+            t.setDateTransact( now );
         }
         
         IPInspectionResponseDTO response = saveIpRecord( req, true );
