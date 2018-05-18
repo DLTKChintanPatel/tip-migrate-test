@@ -18,6 +18,71 @@ class ipInspectResultService {
         return this.dataService.getTotalNcQtyForLinkedNC(params).then( data =>  data.data);
     }
 
+    getOpenNcData(orderNum, serialNumber, businessUnit){
+        var deferred = this.$q.defer();
+        this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
+            deferred.resolve(response.data);
+        });
+        return deferred.promise;
+    }
+
+    getCreateNcPromptGridColumns(lang){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Serial Number',
+                dataField: 'sn'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Number',
+                dataField: 'ncnumber'
+            },{
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Summary',
+                dataField: 'ncSummary'
+            },{
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Status',
+                dataField: 'ncStatus'
+            }
+        ];
+    }
+
+    getSelectCriteriaGridColumns(lang, isTraceble){
+        return [
+            {
+                caption: 'Serial Number',
+                alignment: "center",
+                dataField: 'serialNumber',
+                sortIndex: 0,
+                sortOrder: "asc",
+                visible: isTraceble               
+            }, {
+                caption: 'Criteria Code',
+                alignment: "center",
+                dataField: 'critCode',
+                sortIndex: 1,
+                sortOrder: "asc"
+            }, {
+                caption: 'Description',
+                alignment: "center",
+                dataField: 'critDesc'
+            }, {
+                caption: 'Quantity',
+                alignment: "center",
+                dataField: 'failQty'
+            }, {
+                caption: 'Defect Code',
+                alignment: "center",
+                dataField: 'defectCode'
+            }
+        ];
+    }
+
     getDispositionListColumns(lang){
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE

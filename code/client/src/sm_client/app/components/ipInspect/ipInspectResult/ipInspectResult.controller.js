@@ -30,6 +30,11 @@ class IpInspectResultController extends IpInspectController{
         this.getInspectionData();
         //this.bindDataToScreen();
         this.getTotalNcQtyForLinkedNC();
+        this.ncExists = false
+        this.serialList = []
+        this.failedCriteria = [];
+        this.failedCritList = [];
+        this.openNcList =[]
         
     }
 
@@ -59,6 +64,8 @@ class IpInspectResultController extends IpInspectController{
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
                 self.inspectionData = self.domain.inspectDetails;
+                this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList
+                this.serialList = this.inspectionData.serialList
                 self.modified = false;
                 this.bindDataToScreen();
             }
@@ -512,6 +519,163 @@ class IpInspectResultController extends IpInspectController{
         }
     }
 
+
+    getAvailableNcCriteria() {
+        this.ncExists = false;
+        //Create list of all failed criteria not already used in a NC.  
+        var critList = this.specificCriteriaDTOList.filter(c => {
+            let serialAvailable = false;
+            //JPC 4/7/16 ID#31949 if serialized then find the criteria's serial number in seriallist 
+            if (this.traceableRecord) {
+                //if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
+                let childNcsn = 0;
+                let found = false;
+                for (let i = 0; i < this.serialList.length && !found; i++) {
+                    if (found = this.serialList[i].serialNum === c.serialNumber) {
+                        childNcsn = this.serialList[i].childNcsn;
+                    }
+                }
+                serialAvailable = childNcsn <= 0;
+            }
+            //set ncExists parameter to true if there is a NC associated to the criteria
+            if (c.childNcsn > 0) {
+                this.ncExists = true;
+            }
+            let criteriaHasNoChildNcsn = angular.isUndefined(c.childNcsn) || c.childNcsn == null || c.childNcsn <= 0;
+            return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) && !c.failed;  //JPC 4/6/16 ID#31949
+        });
+        this.failedCritList = critList;
+        var prevCrit = {};
+        //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+        critList.forEach(c => {
+            var crit = {
+                critCode: c.critCode,
+                critSN: c.critSN,
+                critType: c.critType,
+                critSerial: c.serialNumber
+            };
+            var diff = !angular.equals(crit, prevCrit);
+            if (diff) {
+                prevCrit = crit;
+                c.consumed = false;   //Mark criteria as not yet used in a NC. 
+                this.failedCriteria.push(c);
+            }
+        });
+    }
+
+    createNC(){
+        this.getAvailableNcCriteria();
+        if(this.failedCriteria.length > 0){
+            if (this.isSerialized && this.serialList.length === 1) {
+                this.ipInspectResultService.getOpenNcData(this.domain.inspectDetails.ipRec.workOrder, this.serialList[0].serialNum, this.domain.inspectDetails.ipRec.businessUnit).then(result => {
+                    if (result.nonconformanceList && result.nonconformanceList.length > 0) {
+                        this.openNcData = result.nonconformanceList;
+                        this.promptForNcCreation("save");
+                    } else {
+                        setTimeout(() => {
+                            this.openIpNcCriteriaSelect("save", null, null, "save");
+                        }, 250);
+                    }
+                })
+            } else {
+                setTimeout(() => {
+                    this.openIpNcCriteriaSelect("save", null, null, "save");
+                }, 250);
+            }
+        }
+    }
+
+    promptForNcCreation(saveMode) {
+        $log.info('IpInspectionDetailController::promptForNcCreation()');
+        this.createNcPromptGridConfiguration = this.getCreateNcPromptGridConfiguration();
+        this.saveMode = saveMode;
+        angular.element('#createNcPrompt').modal('show');
+    }
+
+    getCreateNcPromptGridConfiguration(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ipInspectResultService.getCreateNcPromptGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
+        }
+        gridConfig['height'] = 200
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e); 
+        }      
+        return gridConfig;
+    }
+
+    // if the user clicks the add to existing button on the promptForNcCreation popup, 
+    //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
+    addToExistingNc() {
+        let dataGrid = getGridInstance( this.createNcPromptGridContainer );
+        let rows = dataGrid.getSelectedRowsData();
+        let currentRow = rows[0];
+        if (currentRow) {
+            angular.element('#createNcPrompt').modal('hide');
+            setTimeout(() => {
+                this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, this.saveMode);
+            }, 250);
+        } else {
+            this.warningMessage = "Cannot add to existing NC.  A nonconformance record was not selected.";
+            angular.element('#warningMessageModal').modal('show');
+        }
+    }
+
+    //When there are existing NCs give the user a choice to create a standalone instead of adding defects to an existing NC.
+    createNewNC() {
+        angular.element('#createNcPrompt').modal('hide');
+        setTimeout(() => {
+            this.openIpNcCriteriaSelect("save", null, null, this.saveMode);
+        }, 250);        
+    }
+
+    //Added the parameters - processMode (can be save or update - update indicates we want to update an existing NC),
+    //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
+    //is used to indicate if we are saving the inspection or trying to complete the inspection.
+    openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode){
+        //If we are looping back from NC Create, exculde NCs already used. 
+        angular.element('#ipCriteriaSelectModal').modal('show');
+        this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
+        let unUsed = this.failedCriteria.filter(row =>{
+            return row.consumed === false;
+        });
+
+        this.failedCriteria = unUsed;
+    }
+
+    getSelectCriteriaGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ipInspectResultService.getSelectCriteriaGridColumns(this.vari[0], this.traceableRecord);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
+        }
+        gridConfig['height'] = 200
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e); 
+        }      
+        return gridConfig;
+    }
     
 }
 
