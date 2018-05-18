@@ -14,6 +14,10 @@ class ipInspectResultService {
         return this.dataService.getMemoText(request).then(result => result.data);
     }
 
+    getTotalNcQtyForLinkedNC(params){
+        return this.dataService.getTotalNcQtyForLinkedNC(params).then( data =>  data.data);
+    }
+
     getDispositionListColumns(lang){
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE

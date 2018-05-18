@@ -52,10 +52,30 @@ class IpInspectController extends ComponentController {
                 self.domain.ipTypes = data.types;
             }
         });
+
+        this.getNcPwAdmin();
     }
 
-    getIPTypeList() {
-        return this.dataService.getIPTypeList().then(result => result.data);
+    getNcPwAdmin(){
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getNcPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.domain.ncPwAdmin = data.data.ncPwAdmin;
+                }
+
+            });
+    }
+
+    getIPTypeList () {
+        return this.dataService.getIPTypeList().then( result => result.data );
     }
 
     activate() {
