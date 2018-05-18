@@ -1,3 +1,4 @@
+// LINT_TAG 457999A172F6DEF41AF3DA02A85D3325A038C036B442A068472B311CBEB7BA3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -6,13 +7,29 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 
 
 class IpInspectResultController extends IpInspectController{
-    constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, restService) {
         super('ipInspectResult', dataService, ipinspectdomain, ipInspectResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.domain = ipinspectdomain;
+        this.restService = restService;
+
+        if ( $state.current.name.includes( 'shopfloorexecution' ) && shopfloorexecutiondomain ) {
+            this.sfedomain = shopfloorexecutiondomain;
+            this.sfedomain.tab = 'IP';
+            this.domain.locus = 'SFE';
+        } else {
+            this.sfedomain = null;
+            this.domain.locus = 'IP';
+        }
+        $log.info( "locus: ", this.domain.locus );
+        
+        this.userData = this.dataService.getUser().getUserData();
+
         this.ipInspectService = ipInspectResultService;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
         this.traceableRecord = false;
+        this.allowPrintLabel = false;
+        this.inspectionViewOnly = false;
         this.originalInspectorRemarks = "";
         this.currentInspectorRemarks = "";
         this.quantities = {
@@ -38,7 +55,7 @@ class IpInspectResultController extends IpInspectController{
         let params = {
             "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
             "lockRecord": this.canEditIP()
-        }
+        };
         var self = this; //to prevent issues on mult data call promises, use "self" in call instead of "this"
         this.ipInspectService.getIPInspectDTO(params).then( data => {
             $log.info("getInspectionData: ", data);
@@ -56,6 +73,7 @@ class IpInspectResultController extends IpInspectController{
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
                 self.inspectionData = self.domain.inspectDetails;
+                self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1;
                 self.modified = false;
                 this.bindDataToScreen();
             }
@@ -75,7 +93,7 @@ class IpInspectResultController extends IpInspectController{
                 moduleType: 'IP',
                 rStatus: 'A',
                 mtsn: this.domain.inspectDetails.ipRec.lotResultMtsn
-            }
+            };
             this.dataService.getMemoText(ipParams).then(data =>{
                 if (data.data.message){
                     this.warningMessage = data.data.message;
@@ -228,7 +246,7 @@ class IpInspectResultController extends IpInspectController{
                     bindValue: "additionalChanges"
                 },
             ]
-        ]
+        ];
             
         }
         else{
@@ -458,27 +476,80 @@ class IpInspectResultController extends IpInspectController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['paging'] = {
             pageSize: 5
-        }
-        gridConfig['height'] = 200
+        };
+        gridConfig['height'] = 200;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-        }        
+        };       
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);     
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+        };
         gridConfig['onRowUpdating'] = (e) => {
             $log.info('onRowUpdating', e);
             this.updateFormFields(e);  
-        }      
+        };     
         return gridConfig;
     }
     updateFormFields(){
         //TODO, calculate all rows to populate values properly
     }
     
+    printLabel(){
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild(form);
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/ip/downloadCSV';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        angular.element('#warningMess').modal('show');
+        
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let hiddenField = document.createElement("input");
+        hiddenField.setAttribute("type", "hidden");
+        hiddenField.setAttribute("name", "data");
+        hiddenField.setAttribute("value", JSON.stringify(this.prepParamsForReport()));
+        form.appendChild(hiddenField);
+    }
+
+    prepParamsForReport(){
+        return {
+            workOrder: this.inspectionData.ipRec.workOrder,
+            partNumber: this.inspectionData.ipRec.partNumber,
+            partDesc: this.inspectionData.ipRec.partDesc,
+            lotQty: this.inspectionData.ipRec.lotQty,
+            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
+            loginId: this.userData.loginId,
+            remarks: this.currentInspectorRemarks,
+            etiHours: "",
+            modifications: "",
+            serialList: this.inspectionData.serialList.map(entry => {
+                return {
+                    serialNumber: entry.serialNumber,
+                    childNcsn: entry.childNcsn,
+                    childNcsnStatus : entry.childNcsnStatus
+                };
+            })
+        };
+    }
+
+
 }
 
 export default IpInspectResultController;
