@@ -133,7 +133,7 @@ class ipInspectInspectService {
 
 
 
-    getIpInspectInspectionColumns(lang,ipType) {
+    getIpInspectInspectionColumns(lang,ipType, ipRec) {
         return [
             {
                 alignment: "center",

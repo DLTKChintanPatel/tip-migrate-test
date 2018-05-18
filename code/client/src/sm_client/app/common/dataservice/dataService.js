@@ -1805,6 +1805,10 @@ class DataService {
         return this.doPut( 'nc/updateAssociatedWorkOrders', params );
     }
 
+    getTotalNcQtyForLinkedNC(params) {
+        return this.doPut('nc/getTotalNcQtyForLinkedNC', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm ( params ) {
         return this.doPut( 'nc/createNcForViaCreateForm', params );
