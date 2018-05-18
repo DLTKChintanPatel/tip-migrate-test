@@ -1034,7 +1034,7 @@ public class NonconformanceControllerTest {
     public void testGetNcsTypes() {
         try {
             //Arrange
-            NcBaseDTO req = null;
+            NcTypeRequestDTO req = null;
             NonconformanceController instance = new NonconformanceController();
             NcTypesResponseDTO expResult = null;
 
@@ -1057,7 +1057,7 @@ public class NonconformanceControllerTest {
     public void testGetNcsTypes_EmptyRequest() {
         try {
             //Arrange
-            NcBaseDTO req = new NcBaseDTO();
+            NcTypeRequestDTO req = new NcTypeRequestDTO();
             NonconformanceController instance = new NonconformanceController();
 
             //Act

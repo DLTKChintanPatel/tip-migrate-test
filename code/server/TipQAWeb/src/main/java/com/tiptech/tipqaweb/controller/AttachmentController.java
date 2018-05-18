@@ -1,3 +1,4 @@
+// LINT_TAG AD76E70C43447545B304813FA34CA65832F1617F42D7E8CE28DF0B2353661ACE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -5,7 +6,6 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -42,7 +42,8 @@ public class AttachmentController {
         List<AttachmentResponseDTO> response = null;
         try {
             if (req != null && req.validate()) {
-                return attachmentsService.getAttachmentList(req);
+            String myString = "test";
+            return attachmentsService.getAttachmentList(req);
             }
         } catch (Exception e) {
             System.out.println(req.toString());

@@ -516,7 +516,7 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
-    NcTypesResponseDTO getNcsTypes(@RequestBody NcBaseDTO req) {
+    NcTypesResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
         NcTypesResponseDTO response = null;
         try {
             if (req != null && req.validate()) {

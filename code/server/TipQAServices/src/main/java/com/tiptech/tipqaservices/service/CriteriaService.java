@@ -1,3 +1,4 @@
+// LINT_TAG 53A56FDAC3654E09C7E7F4BFA9D29DD8ABAFE65D6B7C011D64E4A68897F6C3B6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -26,7 +27,6 @@ public class CriteriaService {
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
         CommonCriteriaLookupResponseDTO response = new CommonCriteriaLookupResponseDTO();
         response.setCommonCriteriaList(criteriaDAO.lookupCommonCriteria(businessUnits));
         return response;

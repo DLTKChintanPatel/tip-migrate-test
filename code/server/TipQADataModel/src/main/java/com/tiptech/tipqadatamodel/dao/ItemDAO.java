@@ -727,7 +727,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request){
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -790,7 +790,6 @@ public class ItemDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getItemType())){
             cr.add(Restrictions.eq("itemType", request.getItemType()));
         }
-        
         if(!StringHelper.isNullorEmpty(altMfgPart)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
             detachedCr.add(Restrictions.in("businessUnit", buList));
@@ -802,6 +801,12 @@ public class ItemDAO extends BaseDAO {
             }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partNumber")));
             cr.add(Subqueries.propertyIn("partNumber", detachedCr));
+        }
+        if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
+            cr.add( Restrictions.eq( "partFamily", request.getPartFamily()));
+        }
+        if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
+            cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
 

@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -94,6 +95,18 @@ public class TransactionDAO extends BaseDAO {
             dateCodeQty = new BigDecimal(0L);
         }
         return dateCodeQty;
+    }
+    
+    public List<IpTransact> getIpTransactList(String businessUnit, List<Long> ipsnList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("ipsn", ipsnList));
+        List<IpTransact> list = (List<IpTransact>) cr.list();
+        if ( list == null ) {
+            list = new ArrayList<>();
+        }
+        return list;
     }
 
     public IpTransact getIpTransact(String businessUnit, long sn) {

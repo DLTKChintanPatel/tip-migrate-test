@@ -1,3 +1,4 @@
+// LINT_TAG 4684C00FBE8591E096E8F061B69FDD6932C68BAB5A944722926B376185A5D8AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +77,8 @@ public class SFEWorkOrderDTO {
     private Long templateRoutingSeqIdUsed;
     private Long woPriority;
     private String rStatus;
+    private String traceBySerialNumber;
+    private Long woSerialCount;
 
     public SFEWorkOrderDTO () {
     }
@@ -456,12 +459,28 @@ public class SFEWorkOrderDTO {
         this.woPriority = woPriority;
     }
 
-    public String getRStatus() {
+    public String getRStatus () {
         return this.rStatus;
     }
 
-    public void setRStatus(String rStatus) {
+    public void setRStatus ( String rStatus ) {
         this.rStatus = rStatus;
     }
-    
+
+    public String getTraceBySerialNumber() {
+        return traceBySerialNumber;
+    }
+
+    public void setTraceBySerialNumber(String traceBySerialNumber) {
+        this.traceBySerialNumber = traceBySerialNumber;
+    }
+
+    public Long getWoSerialCount () {
+        return woSerialCount;
+    }
+
+    public void setWoSerialCount ( Long woSerialCount ) {
+        this.woSerialCount = woSerialCount;
+    }
+
 }

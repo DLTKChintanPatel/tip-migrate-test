@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -41,9 +43,9 @@ import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
@@ -91,6 +93,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
+import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
@@ -101,8 +105,11 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigInteger;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.Level;
         
 @Service(value = "InspectionService")
@@ -123,6 +130,9 @@ public class InspectionService {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
 
     @Autowired
     private InspectionDAO inspectionDAO;
@@ -165,6 +175,9 @@ public class InspectionService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private AttachmentsService attachmentService;
     
     final static Logger logger = LogManager.getLogger(InspectionService.class);
     long displayNum = 1;
@@ -233,6 +246,7 @@ public class InspectionService {
 
         // loading serial numbers
         List<IpTransact> ipTransactionList = transactionDAO.getTransactionList(ipRec.getBusinessUnit(), ipRec.getIpsn());
+        List<SerialDTO> serialDTOList = new ArrayList<>();
         for (IpTransact ipTransact : ipTransactionList) {
             SerialDTO serialDTO = new SerialDTO();
             serialDTO.setDateTransact(ipTransact.getDateTransact());
@@ -240,13 +254,14 @@ public class InspectionService {
             serialDTO.setMrpStatus(ipTransact.getMrpStatus());
             serialDTO.setSerialNum(ipTransact.getSerialNum());
             serialDTO.setChildNcsn(ipTransact.getChildNcsn());  //JPC 4/6/16 ID#31949
-            response.getSerialList().add(serialDTO);
+            serialDTOList.add(serialDTO);
         }
+        response.setSerialList( ipTransactionList );
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRec.getBusinessUnit(), ipRec.getIpsn());
-        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, response.getSerialList(), ipRec.getIpsn()));
-
+        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn()));
+        
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
                         userInfo.getLoginId(),
@@ -277,6 +292,77 @@ public class InspectionService {
         //JPC 8/18/16 ID#33332 IP Record Tools. 
         List<IpToolUsageDTO> toolUsageList = ipToolUsageDAO.getIpToolUsage(ipRec.getBusinessUnit(), ipRec.getIpsn());
         response.setIpToolUsageData(toolUsageList);
+        
+        return response;
+    }
+    
+    public IPWorkOrderSerialListResponseDTO getWorkOrderSerialList(IPWorkOrderSerialListRequestDTO req) {
+        IPWorkOrderSerialListResponseDTO response = new IPWorkOrderSerialListResponseDTO();
+        if ( "T".equals( req.getReinspect() ) ) {
+            List<String> serialList = new ArrayList<>();
+            Set<String> sset = new HashSet();
+            List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( req.getBusinessUnit(), req.getWorkOrder() );
+            if ( ipsnList.size() > 0 ) {
+                List<IpTransact> list = transactionDAO.getIpTransactList( req.getBusinessUnit(), ipsnList );
+                for ( int i = 0 ; i < list.size() ; i++ ) {
+                    IpTransact t = list.get( i );
+                    sset.add( t.getSerialNum() );
+                }
+                serialList.addAll( sset );
+            }
+            response.setSerialList( serialList );
+        } else {
+            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
+            response.setSerialList( list );
+        }
+        return response;
+    }
+    
+    public List<String> serialDispositionValidation(String partNumber, List<String> buList, List<String> serialList) {
+        List<String> response = new ArrayList();
+        
+        // get Item Master for part to know how to proceed
+        GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
+        
+        List<GItemMaster> temp;
+        FindPartNumberRequestDTO dto;
+        List<String> partList = new ArrayList<>();
+        switch ( master.getSerialNumberUniqueness() ) {
+            case "S":
+                // get list from itemDAO
+                dto = new FindPartNumberRequestDTO();
+                dto.setSerialNumberUniqueness( "S" );
+                temp = itemDAO.findPartNumberList( buList, dto );
+                for ( int i = 0; i < temp.size(); i++ ) {
+                    partList.add( temp.get( i ).getPartNumber() );
+                } 
+                break;
+            case "F":
+                dto = new FindPartNumberRequestDTO();
+                dto.setPartFamily( master.getPartFamily() );
+                temp = itemDAO.findPartNumberList( buList, dto );
+                for ( int i = 0; i < temp.size(); i++ ) {
+                    partList.add( temp.get( i ).getPartNumber() );
+                }
+                break;
+            default:
+                partList.add( partNumber );
+                break;
+        }
+        
+        // get disposition codes 
+        List<String> mrpList = new ArrayList<>();
+        mrpList.add("S");
+        mrpList.add("D");
+        mrpList.add("R");
+        List<GDispCodes> dispCodes = dispositionCodesDAO.getDispositionCodeList( buList, mrpList );
+        
+        // prep work done, time to iterate the sn list
+        for ( int i = 0; i < serialList.size(); i++ ) {
+            String serialNum = serialList.get( i );
+            //
+            
+        }
         
         return response;
     }
@@ -387,7 +473,7 @@ public class InspectionService {
     
     public IPInspectionResponseDTO createIpRecord(IPInspectionResponseDTO req) throws Exception {
         
-        // Do Defaults
+        // Do Defaults for IpRecord
         IPInspectRecord reqRec = req.getIpRec();
         if ( reqRec.getAttachmentGrp() == null ) {
             reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
@@ -441,6 +527,19 @@ public class InspectionService {
             reqRec.setUsedIn1916Samp( "F" );
         }
         
+        List<IpTransact> list = req.getSerialList();
+        for ( int i = 0 ; i < list.size() ; i++ ) {
+            IpTransact t = list.get( i );
+            t.setBusinessUnit( reqRec.getBusinessUnit() );
+            t.setPartNumber( reqRec.getPartNumber() );
+            t.setRStatus( "A" );
+            t.setUidConfirmed( "F" );
+            t.setMrpStatus( "O" );
+            t.setWhoResp( userInfo.getLoginId() );
+            Date now = dateUtils.getCurrentDBDate();
+            t.setDateTransact( now );
+        }
+        
         IPInspectionResponseDTO response = saveIpRecord( req, true );
         
         return response;
@@ -484,8 +583,27 @@ public class InspectionService {
             
             inspectionDAO.saveIpRecord( ipRecord );
             //TODO do actual save additional items
+            List<IpTransact> list = req.getSerialList();
+            
             if ( isCreate ) {
+                // get corred pk
                 ipRecord = inspectionDAO.getIpRecord ( ipRecord.getBusinessUnit(), ipRecord.getIpsn() );
+                    
+            }
+            // add ipsn
+            for ( int i = 0 ; i < list.size() ; i++ ) {
+                IpTransact t = list.get( i );
+                if ( t.getIpsn() == 0 ) {
+                    t.setIpsn( ipRecord.getIpsn() );
+                }
+            }
+            
+            if ( list.size() > 0 ) {
+                for ( int i = 0 ; i < list.size() ; i++ ) {
+                    IpTransact t = list.get( i );
+                    t.setIpsn( ipRecord.getIpsn() );
+                    transactionDAO.saveIpTransact( t );
+                }   
             }
             
             // get full set to return
@@ -974,6 +1092,8 @@ public class InspectionService {
             inspectionCriteriaDTO.setPk(ipResult.getIpResultPk());
             inspectionCriteriaDTO.setLoginID(ipResult.getLoginId());
             inspectionCriteriaDTO.setCritSN(ipResult.getCritSn());
+            inspectionCriteriaDTO.setFaiComplete(ipResult.getFaiComplete());
+            inspectionCriteriaDTO.setDefectLocation(ipResult.getDefectLocation());
 
             inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
 
@@ -987,7 +1107,7 @@ public class InspectionService {
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
             } else {
                 inspectionCriteriaDTO.setResult("");
-            }
+            }          
 
             // load existing ip criteria
             if ("X".equals(ipResult.getCritType())) {
@@ -1026,6 +1146,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setToolNumbersRequired(ipCriteria.getToolNumbersRequired());
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCriteria.getMinimumNumberToolsRequired());
                     inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCriteria.getMinimumDecimalPrecision());
+                    inspectionCriteriaDTO.setClassification(ipCriteria.getClassification());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
@@ -1059,9 +1180,22 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMinimumNumberToolsRequired(ipCommCrit.getMinimumNumberToolsRequired());
                     inspectionCriteriaDTO.setMinimumDecimalPrecision(ipCommCrit.getMinimumDecimalPrecision());
                     inspectionCriteriaDTO.setAttachmentGrp(ipCommCrit.getAttachmentGrp());
+                    inspectionCriteriaDTO.setClassification(ipCommCrit.getClassification());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
+                                // get Viewable Attachment
+                
+                    AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+                    attachRequest.setAtRev(0);
+                    attachRequest.setAtSn(0);
+                    attachRequest.setAttachmentGrp(inspectionCriteriaDTO.getAttachmentGrpViewable());
+                    attachRequest.setModuleType("IP");
+                    attachRequest.setBusinessUnit(inspectionCriteriaDTO.getBusinessUnit());
+                    attachRequest.setrStatus("A");
+                    AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
+                    inspectionCriteriaDTO.setAttachment(attachResponse.getAttachment());
+                    
                 }
             }
 
