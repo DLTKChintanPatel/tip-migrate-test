@@ -1,3 +1,4 @@
+// LINT_TAG 9C2279E9350C03A60F92DB0A0770E7266E99DD3A234D8FDF34B276E9299E34F4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -25,7 +26,7 @@ class NonconformanceController extends ComponentController {
 
         this.domain.isShopFloorNc = ( $state.current.name.includes( 'shopfloorexecution' ) );
         // for standalone this should always be true, from external need to set according to their rules
-        this.externalCreateFlag = ( !this.domain.isShopFloorNc );
+        this.domain.externalCreateFlag = ( !this.domain.isShopFloorNc );
 
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
@@ -335,8 +336,9 @@ class NonconformanceController extends ComponentController {
             this.scope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
             this.navigateToPage( 'nclist' );
-            //            this.$state.go('app.nonconformance.nclist');
         }
     }
 
@@ -474,6 +476,7 @@ class NonconformanceController extends ComponentController {
         $log.info( 'Submit NC type' );
         let dataGrid = getGridInstance( this.ncTypeListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let pass = true;
 
         if ( selectedRows.length > 0 ) {
             if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn ) {
@@ -485,9 +488,21 @@ class NonconformanceController extends ComponentController {
             let ncType = selectedRows[0];
             this.domain.setSelectedListRow( null );
             this.domain.clear();
-            this.domain.setNcType( ncType );
             angular.element( '#NcTypeSelect' ).modal( 'hide' );
-            this.navigateToIdentification();
+
+            // WR-II-35481-0174.04, WR-II-35481-0174.05
+            if ( this.domain.isShopFloorNc ) {
+                if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+                    pass = false;
+                    this.domain.isNcCreating = false;
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    angular.element ( '#warningMessNc' ).modal ( 'show' );
+                }
+            }
+            if ( pass ) {
+                this.domain.setNcType( ncType );
+                this.navigateToIdentification();
+            }
         }
     }
 
@@ -523,14 +538,14 @@ class NonconformanceController extends ComponentController {
         if ( !this.isNullOrEmpty( this.ncRecord.ncsn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNc' ).modal( 'show' );
             } else {
                 angular.element( '#reassignModel' ).modal( 'show' );
                 openReassignModal( this.ncType, this, "NC" );
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNc' ).modal( 'show' );
         }
     }
 
@@ -547,18 +562,17 @@ class NonconformanceController extends ComponentController {
             this.dataService.reassignNc( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNc' ).modal( 'show' );
                 } else {
                     // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
                     this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    // angular.element('#warningMess').modal('show');
                     this.scope.$broadcast( 'NC_RECORD_CHANGED' );
                 }
             } );
         } else {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNc' ).modal( 'show' );
         }
     }
 

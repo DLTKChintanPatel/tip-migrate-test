@@ -1,4 +1,4 @@
-// LINT_TAG 203394283337F2E40F898D55398994FAA82D13CBB74D442B1DCE569AD795F61F
+// LINT_TAG 1FAD9B677C3119C5171623DE4D51D4B4F2D3E183967332307F8B17ED04921FE4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -72,7 +72,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.activate();
         } else {
             self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNcCause' ).modal( 'show' );
         }
         setTimeout( function () {
             self.dataLoading = false;
@@ -92,7 +92,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -101,7 +101,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.generalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -360,7 +360,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessNcCause' ).modal( 'show' );
                     } else {
                         let self = this;
                         this.ncDomainData.nclinesCaCo = data.ncLineCList;
@@ -596,7 +596,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.lookUpUIElementById[element].drawRedBorder = true;
             this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
             this.focusId = element;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNcCause' ).modal( 'show' );
             this.checkViewUpdate();
             return true;
         } else {
@@ -646,7 +646,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncCaCoService.getNextStatusAssignTo( params ).then( data => {
             if ( data.message ) {
                 this.warningMessage = data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
             } else {
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
                     this.nextStatusAssignee = data.approvalGroup;
@@ -662,7 +662,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             .then( result => {
                                 if ( result.message ) {
                                     this.warningMessage = result.message;
-                                    angular.element( '#warningMess' ).modal( 'show' );
+                                    angular.element( '#warningMessNcCause' ).modal( 'show' );
                                 } else {
                                     this.loginIdGridData = result.loginIdList;
                                     if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
@@ -711,7 +711,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             .then( data => {
                 if ( data.message ) {
                     this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     if ( data.isCreateApprovalGroup ) {
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
@@ -823,37 +823,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 }
             }
 
-            // else if (!this.userData.restrictSupplier) {
-            //     if (this.ncRecord && this.ncRecord.ncStatus) {
-            //         if (!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true) {
-            //             this.setScreenViewOnly();
-            //         }
-            //     }
-            //     else {
-            //         this.setScreenViewOnly();
-            //     }
-            // }
-            // else if (this.userData.restrictSupplier) {
-            //     if (this.ncRecord && this.ncRecord.ncStatus) {
-            //         // TODO: Need to add after TUG
-            //         // if(!this.userData.menuAccessMap.PStsCauseCorrect349 && this.userData.isWebAdmin != true){
-            //         //     this.$state.go('error', { data: "User do not have access to the screen : Cause/Corrective Action (WCA)" });
-            //         // }
-            //         // else if((this.userData.menuAccessMap.PStsCauseCorrect349.accessType == "V" && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCA'){
-            //         //     this.setScreenViewOnly();
-            //         // }
-            //         if (!this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCA' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) {
-            //             this.setScreenViewOnly();
-            //         }
-            //     }
-            //     else {
-            //         this.setScreenViewOnly();
-            //     }
-
-            // } else {
-            //     this.setScreenViewOnly();
-            // }
-
             this.enableDisableFields();
             // this.updateViews();
         } );
@@ -895,8 +864,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
             }
         } );
     }
@@ -920,7 +889,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.dataService.getSupplierDefaultContacts( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -1032,7 +1001,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     } else {
                         this.warningMessage = this.vari[0][message];
                     }
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     this.ncRecord = data.ncRecord;
