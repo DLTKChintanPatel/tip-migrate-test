@@ -83,11 +83,12 @@ class TwoPaneFormController {
         this.leftItems = params.leftItems;
         this.rightTitle = params.rightTitle;
         this.rightItems = params.rightItems;
-        this.callback = params.callback;
+        this.minLeft = params.minLeft;
+        this.minRight = params.minRight;
     }
 
     sendResult () {
-        parentScope[this.callback].call( parentScope );
+        parentScope.twoPaneDone();
         angular.element( "#twoPaneForm" ).modal( "hide" );
     }
 }

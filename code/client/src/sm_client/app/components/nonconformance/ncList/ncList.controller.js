@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
     constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -12,12 +12,10 @@ class NcListController extends NonconformanceController {
         this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
-        // this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
-        this.internalUserOrAdmin = ( this.userData.restrictSupplier == null ? true:false );
+        this.internalUserOrAdmin = ( this.userData.restrictSupplier == null ? true : false );
         this.parentScope = $scope.$parent.$parent.vm;
         this.pivotGridConfig = null;
-        // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled( false );
         this.selectedCheckedStatus = null;
@@ -33,30 +31,12 @@ class NcListController extends NonconformanceController {
             this.sfeWorkOrder = '';
         }
 
-        if ( shopfloorexecutiondomain ) {
-            shopfloorexecutiondomain.tab = 'NC';
-        }
+        // as we add in more external links, we'll want to conditional assign of externalDomain
+        this.externalDomain = shopfloorexecutiondomain;
 
-        if ( $state.current.name.includes( 'shopfloorexecution' ) && shopfloorexecutiondomain && shopfloorexecutiondomain.selectedWorkOrderData ) {
-            if ( this.sfeWorkOrder != shopfloorexecutiondomain.selectedWorkOrderData.workOrder ) {
-                this.sfeWorkOrder = shopfloorexecutiondomain.selectedWorkOrderData.workOrder;
-                let params = {};
-                let tempCondition = {};
-                let crit = [ tempCondition ];
-
-                params.queryType = "NC";
-                tempCondition.columnValue = 121;
-                tempCondition.operationValue = "1";
-                tempCondition.criteriaValue = [ this.sfeWorkOrder ];
-                let q = {
-                    "conditions": crit
-                };
-                params.conditions = JSON.stringify( q );
-                params.ignoreSupplierRestriction = true;
-
-                this.domain.setNcList( {} );
-                this.domain.query = params;
-            }
+        if ( this.domain.isShopFloorNc && this.externalDomain ) {
+            this.externalDomain.tab = 'NC';
+            this.loadSfeQuery ( this.externalDomain.selectedWorkOrderData.workOrder );
         }
 
         this.firstLoad = true;
@@ -67,12 +47,12 @@ class NcListController extends NonconformanceController {
         if ( this.vari ) {
             this.ncListGridConfig = this.listGetGridConfig( this );
         } else {
-            $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+            $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.ncListGridConfig = self.listGetGridConfig( self );
             } );
         }
-        $scope.$on( 'tip:logout', ( event ) => {
+        $scope.$on( 'tip:logout', () => {
             $log.info( "nclist tip:logout" );
             this.removeOrAddListeners( false );
             var doLogout = this.cleanup( "tip:logout" );
@@ -91,7 +71,7 @@ class NcListController extends NonconformanceController {
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadNcListGrid,
-            "autoLoad":     this.domain.getNcList().length > 0 ? false: true,
+            "autoLoad":     this.domain.getNcList().length > 0 ? false : true,
             "ctx":          this
         };
 
@@ -124,13 +104,19 @@ class NcListController extends NonconformanceController {
 
         $( '#ncDisposition' ).show();
 
-        $scope.$on( 'SEND_QB_PREP', function ( event, arg ) {
+        $scope.$on( 'SEND_QB_PREP', function () {
             $log.info( "Broadcast for prep_querybuilder" );
             $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
         } );
 
-        $scope.$on( 'NC_RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'NC_RECORD_CHANGED', function () {
             self.changeSelectedRow();
+        } );
+
+        $scope.$on( 'SFE_RECORD_CHANGED', function () {
+            self.loadSfeQuery ( self.externalDomain.selectedWorkOrderData.workOrder );
+            self.domain.setSelectedListRow( null );
+            self.loadNcListGrid( self.domain.query );
         } );
     }
 
@@ -161,7 +147,7 @@ class NcListController extends NonconformanceController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            "dataSource":              'vm.results',
+            'dataSource': 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
@@ -171,9 +157,10 @@ class NcListController extends NonconformanceController {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            var dataGrid = getGridInstance( self.ncListGridContainer );
 
             if ( this.domain.getNcList().length > 0 && this.firstLoad ) {
+                this.firstLoad = false;
+                var dataGrid = getGridInstance( self.ncListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource().sort();
@@ -186,15 +173,11 @@ class NcListController extends NonconformanceController {
                     self.domain.setSelectedListRow( self.ncRowData );
                     if ( self.ncPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL( self.ncRowData ) ) {
                         $( '#ncDisposition' ).hide();
-                    }else {
+                    } else {
                         $( '#ncDisposition' ).show();
                     }
-                    // if (self.ncRowData) {
-                    //     super.setHeaderInfo(self.ncRowData, self.parentScope);
-                    // }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
-                    // super.setHeaderInfo(lastSelectedRow, self.parentScope);
                 }
 
                 self.mapSource.filter( filter ? filter : null );
@@ -212,12 +195,12 @@ class NcListController extends NonconformanceController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                            } else {
-                                self_.firstLoad = false;
+                            // } else {
+                            //     self_.firstLoad = false;
                             }
                         } );
-                } else {
-                    self_.firstLoad = false;
+                // } else {
+                //     self_.firstLoad = false;
                 }
 
                 if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
@@ -241,7 +224,6 @@ class NcListController extends NonconformanceController {
         gridConfig.onRowClick = ( e ) => {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
-            let self = this;
             if ( this.clickTimer && this.lastRowCLickedId === e.rowIndex ) {
                 clearTimeout( this.clickTimer );
                 this.clickTimer = null;
@@ -276,9 +258,9 @@ class NcListController extends NonconformanceController {
                 "location": "after",
                 "widget":   "dxButton",
                 "options":  {
-                    "hint":    self.vari[0].REFRESH,
-                    "icon":    "refresh",
-                    "onClick": function ( e ) {
+                    "hint": self.vari[0].REFRESH,
+                    "icon": "refresh",
+                    "onClick": function () {
                         self.refreshData();
                     }
                 }
@@ -344,7 +326,7 @@ class NcListController extends NonconformanceController {
                 "securityGroups": self.userData.securityGroups,
                 "siteCode":       self.userData.restrictSupplierSite,
                 "supplierNumber": self.userData.restrictSupplier,
-                "isNcViewOnly":   rowData.isNcViewOnly
+                "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
             };
             this.dataService.getNcRecord( request )
                 .then( data => {
@@ -355,7 +337,7 @@ class NcListController extends NonconformanceController {
                             self.navigateToIdentificationTab( rowData );
                         }
                     }
-} );
+                } );
         }
     }
 
@@ -388,7 +370,7 @@ class NcListController extends NonconformanceController {
         this.selectedCheckedStatus = null;
         let elStatus = "";
         e.selectedRowsData.forEach( element => {
-            elStatus = ( element.checkedStatus == null ) ? "": element.checkedStatus.toUpperCase();
+            elStatus = ( element.checkedStatus == null ) ? "" : element.checkedStatus.toUpperCase();
             if ( this.selectedCheckedStatus == null && element.physicalAccountability ) {
                 this.selectedCheckedStatus = elStatus;
             } else if ( elStatus != this.selectedCheckedStatus || !element.physicalAccountability ) {
@@ -459,7 +441,7 @@ class NcListController extends NonconformanceController {
     navigateToIdentificationTab ( rowData ) {
         if ( this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL( rowData ) ) {
             $( '#ncDisposition' ).hide();
-        } else{
+        } else {
             $( '#ncDisposition' ).show();
         }
         let params = { "ncDTO": rowData, "fromState": this.fromState };
@@ -477,7 +459,7 @@ class NcListController extends NonconformanceController {
     changeSelectedRow () {
         if ( this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL( this.domain.selectedListRow ) ) {
             $( '#ncDisposition' ).hide();
-        } else{
+        } else {
             $( '#ncDisposition' ).show();
         }
         let dataGrid = getGridInstance( this.ncListGridContainer );
@@ -498,6 +480,29 @@ class NcListController extends NonconformanceController {
 
     updateListView () {
         this.isDetailView = ( this.listViewType == 'detail' );
+    }
+
+    loadSfeQuery ( workOrder ) {
+        if ( this.sfeWorkOrder != workOrder ) {
+            this.sfeWorkOrder = workOrder;
+            let params = {};
+            let tempCondition = {};
+            let crit = [ tempCondition ];
+
+            params.queryType = "NC";
+            tempCondition.columnValue = 121;
+            tempCondition.operationValue = "1";
+            tempCondition.criteriaValue = [ this.sfeWorkOrder ];
+            let q = {
+                "conditions": crit
+            };
+            params.conditions = JSON.stringify( q );
+            params.ignoreSupplierRestriction = true;
+
+            this.domain.setNcList( {} );
+            this.domain.query = params;
+            this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus == 'S' ) ? true : false;
+        }
     }
 }
 

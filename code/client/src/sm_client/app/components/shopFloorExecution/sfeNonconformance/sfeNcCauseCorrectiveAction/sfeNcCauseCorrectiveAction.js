@@ -40,4 +40,3 @@ let ncCauseCorrectiveAction = angular.module('sfeNcCauseCorrectiveAction', [
 .factory('ncCauseCorrectiveActionService', ncCauseCorrectiveActionService.factory);
 
 export default ncCauseCorrectiveAction;
-// export default ncCauseCorrectiveActionComponent;

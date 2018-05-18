@@ -7,7 +7,6 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
-// import ncClosureComponent from './ncClosure.component';
 import ncClosureService from '../../../nonconformance/ncClosure/ncClosure.svc';
 // merged in from .component.js
 import controller from '../../../nonconformance/ncClosure/ncClosure.controller';
@@ -40,4 +39,3 @@ let ncClosure = angular.module('sfeNcClosure', [
 .factory('ncClosureService', ncClosureService.factory);
 
 export default ncClosure;
-// export default ncClosureComponent;

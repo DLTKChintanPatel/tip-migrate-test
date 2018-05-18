@@ -18,7 +18,6 @@ import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 import ncDisposition from './ncDisposition/ncDisposition';
 import ncTypeList from './ncTypeList/ncTypeList';
 import ncActionHistory from './ncActionHistory/ncActionHistory';
-/// import auditResult from './auditResult/auditResult';
 import nonconformanceDomain from './nonconformance.domain';
 import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';

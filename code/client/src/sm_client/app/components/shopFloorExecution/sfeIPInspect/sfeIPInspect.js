@@ -6,17 +6,17 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import TwoPaneForm from '../../common/twoPaneForm/twoPaneForm.controller';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm.controller';
-import ProjectFindForm from '../../common/projectFindForm/projectFindForm.controller';
-import LocationFindForm from '../../common/locationFindForm/locationFindForm.controller';
-import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import OperationFindForm from '../../common/operationFindForm/operationFindForm.controller';
-import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm.controller';
-import ProgramFindForm from '../../common/programFindForm/programFindForm.controller';
-import ContractFindForm from '../../common/contractFindForm/contractFindForm.controller';
-//import WarehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm.controller';
+import TwoPaneForm from '../../common/twoPaneForm/twoPaneForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
+import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
+import LocationFindForm from '../../common/locationFindForm/locationFindForm';
+import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import OperationFindForm from '../../common/operationFindForm/operationFindForm';
+import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
+import ProgramFindForm from '../../common/programFindForm/programFindForm';
+import ContractFindForm from '../../common/contractFindForm/contractFindForm';
+import WarehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm';
 
 import sfeIpTypeList from './sfeIpTypeList/sfeIpTypeList';
 import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
@@ -48,8 +48,7 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     'ui.bootstrap',
     'partnumberfindform', 'locationfindform', 'factoryfindform', 'projectfindform',
     'workorderfindform', 'operationfindform', 'workcenterfindform',
-    'programfindform', 'contractfindform',
-    // 'twopaneform',
+    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform',
     sfeIpTypeList.name,
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,

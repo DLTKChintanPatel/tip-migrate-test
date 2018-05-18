@@ -38,7 +38,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <textarea id="resultRemarks" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="resultRemarks" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -141,7 +141,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria.critCode" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                         </div>
                     </div>
                 </div>
@@ -170,7 +170,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
                         </div>
                     </div>
                     <div class="row">

@@ -1,5 +1,4 @@
 
-<div>
 <div class="modal" id="twoPaneForm" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -54,9 +53,24 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" ng-disabled="vm.rightItems.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.sendResult()">{{vm.vari[0].OK}}</button>
+                <button type="button" ng-disabled="vm.rightItems.length < vm.minRight || vm.leftItems.length < vm.minLeft" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.sendResult()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
+
+<div class="modal" id="twoPaneWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 1090;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.twoPaneWarningMsg}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">Ok</div>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>

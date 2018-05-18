@@ -1,3 +1,4 @@
+// LINT_TAG FF2D761515D33DC2E9537FACCAC5BE6A00FBFFFFE8062B28B1AE5BAA12068598
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +17,7 @@ import Grid from '../../grid/grid';
 import operationCodeQuery from './operationCodeQuery/operationCodeQuery';
 import operationCodeList from './operationCodeList/operationCodeList';
 import operationCodeDetails from './operationCodeDetails/operationCodeDetails';
+import operationCustomDataCapture from './operationCustomDataCapture/operationCustomDataCapture';
 import operationCodeSkillLevelRelation from './operationCodeSkillLevelRelation/operationCodeSkillLevelRelation';
 import operationCodeDefectRelation from './operationCodeDefectRelation/operationCodeDefectRelation';
 
@@ -26,6 +28,7 @@ let operationCode = angular.module('app.operationcode', [
     operationCodeQuery.name,
     operationCodeList.name,
     operationCodeDetails.name,
+    operationCustomDataCapture.name,
     operationCodeSkillLevelRelation.name,
     operationCodeDefectRelation.name,
 ])

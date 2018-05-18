@@ -478,6 +478,18 @@ class ipInspectInspectService {
         ];
     }
 
+ ipInspectionSave(request){
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    }
+
+    getSingleCommonCriteriaLookup(params){
+        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    }
+
+    setInsertCommonCriteria(params){
+        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    }
+
 
     static factory(dataService,  $q) {
         return new ipInspectInspectService(dataService,  $q);
