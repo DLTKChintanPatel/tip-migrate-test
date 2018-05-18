@@ -18,7 +18,7 @@ import ContractFindForm from '../../../common/contractFindForm/contractFindForm'
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
 import FactoryFindForm from '../../../common/factoryFindForm/factoryFindForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
-import LocationFindForm from '../../../common/locationFindForm/locationFindForm.controller';
+import LocationFindForm from '../../../common/locationFindForm/locationFindForm';
 import OperationFindForm from '../../../common/operationFindForm/operationFindForm';
 import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../../common/poNumberFindForm/poNumberFindForm';
@@ -29,7 +29,7 @@ import ProjectFindForm from '../../../common/projectFindForm/projectFindForm';
 import RecieverFindForm from '../../../common/receiverFindForm/receiverFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
 import WorkCenterFindForm from '../../../common/workCenterFindForm/workCenterFindForm';
-import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 
 let ncIdentificationComponent = function(){
