@@ -1930,4 +1930,29 @@ public class NonconformanceDAO extends BaseDAO {
         }
 
     }
+    
+    public BigDecimal getNonconformanceQtyTotalForLinkedNC(String businessUnit, String moduleLinkFrom, Long moduleLinkSN){
+        Session session = sessionFactory.openSession();
+        SQLQuery query = null;
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n" +
+                    " SUM (NONCONFORM.NC_QTY_NC) \n" +
+                    " FROM NONCONFORM\n" +
+                    " WHERE NONCONFORM.BUSINESS_UNIT = :businessUnit \n" +
+                    " AND NONCONFORM.MOD_LINK_SN = :moduleLinkSN \n" +
+                    " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n" +
+                    " AND NONCONFORM.NC_STATUS <> 'VD' \n" +
+                    " GROUP BY NONCONFORM.MOD_LINK_SN, NONCONFORM.MOD_LINK_FROM ");
+
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("moduleLinkSN", moduleLinkSN);
+        query.setParameter("moduleLinkFrom", moduleLinkFrom);
+        query.setParameter("businessUnit", businessUnit);
+
+        Object result = (Number) query.uniqueResult();
+        BigDecimal sumOfNcQty = new BigDecimal(((result == null) ? "0" : result.toString()));
+        
+        return sumOfNcQty;
+        
+    }
 }

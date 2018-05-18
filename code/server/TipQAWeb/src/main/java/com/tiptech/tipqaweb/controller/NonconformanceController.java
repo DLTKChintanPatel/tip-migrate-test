@@ -26,6 +26,8 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
+import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
@@ -1288,6 +1290,23 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NcAssocWorkOrdersListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "/nc/getTotalNcQtyForLinkedNC", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetTotalNcQtyForLinkedNCResponseDTO getTotalNcQtyForLinkedNC(@RequestBody GetTotalNcQtyForLinkedNCRequestDTO req) {
+        GetTotalNcQtyForLinkedNCResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNonconformanceQtyTotalForLinkedNC(req);
+            }
+        } catch (Exception e) {
+            response = new GetTotalNcQtyForLinkedNCResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

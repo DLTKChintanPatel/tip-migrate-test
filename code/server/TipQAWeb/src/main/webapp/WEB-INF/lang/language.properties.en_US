@@ -2137,3 +2137,5 @@ RiRecordAudit = Identification
 RiResultAudit = Results
 RiSrcResultAudit = Src Results
 RiTransactHist = RI Transact
+ENTER_VALID_TOOL_SOFT_WARN = You have not entered a valid Tool Number. Do you wish to continue?
+OPEN =Open
