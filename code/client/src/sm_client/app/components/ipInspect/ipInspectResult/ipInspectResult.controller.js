@@ -4,6 +4,7 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import dataManager from '../../woList/dataManager/dataManager';
 
 
 class IpInspectResultController extends IpInspectController{
@@ -540,17 +541,18 @@ class IpInspectResultController extends IpInspectController{
         this.addFieldsToDownloadForm(form);
 
         document.body.appendChild(form);
-        //this.warningMessage = this.vari[0].CSV_CREATED;
-        //angular.element('#warningMess').modal('show');
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        angular.element('#warningMessage').modal('show');
         
         return form;
     }
 
     addFieldsToDownloadForm(form) {
+        let data = JSON.stringify(this.prepParamsForReport());
         let hiddenField = document.createElement("input");
         hiddenField.setAttribute("type", "hidden");
         hiddenField.setAttribute("name", "data");
-        hiddenField.setAttribute("value", JSON.stringify(this.prepParamsForReport()));
+        hiddenField.setAttribute("value", data);
         form.appendChild(hiddenField);
     }
 
@@ -567,7 +569,7 @@ class IpInspectResultController extends IpInspectController{
             modifications: "",
             serialList: this.inspectionData.serialList.map(entry => {
                 return {
-                    serialNumber: entry.serialNumber,
+                    serialNumber: entry.serialNum,
                     childNcsn: entry.childNcsn,
                     childNcsnStatus : entry.childNcsnStatus
                 };
