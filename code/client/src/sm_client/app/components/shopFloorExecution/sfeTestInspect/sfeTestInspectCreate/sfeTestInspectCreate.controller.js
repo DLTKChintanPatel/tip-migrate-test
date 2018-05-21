@@ -171,7 +171,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
         this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
         this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
-        this.allowPrintLabel = this.userData.printCsvLblFile === "T";
+        this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "T";
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";

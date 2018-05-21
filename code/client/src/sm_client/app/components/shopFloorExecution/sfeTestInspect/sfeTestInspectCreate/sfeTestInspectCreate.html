@@ -171,7 +171,7 @@
                 <div class="col-sm-12">
                     <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clearPartial()" ng-disabled="vm.inspectionViewOnly">{{vm.vari[0].CLEAR_PARTIAL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" ng-click="vm.clearAll()" ng-disabled="vm.inspectionViewOnly">{{vm.vari[0].CLEAR_ALL}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" ng-click="vm.printLabel()" ng-disabled="vm.allowPrintLabel || vm.inspectionViewOnly">{{vm.vari[0].PRINT_LABEL}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly">{{vm.vari[0].PRINT_LABEL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" ng-click="vm.setupFirstRowHighlightClick()"
                         ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton || vm.inspectionViewOnly">{{vm.vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly || vm.inspectionViewOnly">

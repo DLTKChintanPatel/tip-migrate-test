@@ -1,4 +1,4 @@
-// LINT_TAG 7B5466E4B0E0914D9A6E8D1C2761FEE19712FF59F2D06D7DCD3950944FE0D8B9
+// LINT_TAG ED124B80F300E65678CEB7A1491B9728AB9A4BCF253AF469F3E72F04A5875902
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -106,7 +106,7 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            'stop': () => {
+            'stop':        () => {
                 this.NCDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -115,7 +115,7 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.generalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -124,7 +124,7 @@ class ncClosureController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.standardView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -370,7 +370,7 @@ class ncClosureController extends NonconformanceController {
                 if ( this.ncType.mustEnterClosureComment == "P" ) {
                     this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
                     this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.ncData.nclinesCls[i].letterAndLine;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcClose' ).modal( 'show' );
                     return false;
                 } else if ( this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
                     this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
@@ -381,7 +381,7 @@ class ncClosureController extends NonconformanceController {
             if ( this.getLineQtyFromNclineD( this.ncData.nclinesCls[i].letterAndLine ) > this.ncData.nclinesCls[i].physicalQty ) {
                 this.lookUpUIElementById.physicalQty.drawRedBorder = true;
                 this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.ncData.nclinesCls[i].letterAndLine;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcClose' ).modal( 'show' );
                 return false;
             }
         }
@@ -416,7 +416,7 @@ class ncClosureController extends NonconformanceController {
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.ncData.nclinesCls = data.ncLineClsList;
                         this.domain.isNcUpdating = false;
@@ -459,7 +459,7 @@ class ncClosureController extends NonconformanceController {
                 .then( data => {
                     if ( data.message ) {
                         this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.loginIdGridData = data.loginIdList;
                         if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
@@ -489,7 +489,7 @@ class ncClosureController extends NonconformanceController {
 
     clickWarningYes () {
         this.userAcceptedAllWarnings = true;
-        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        angular.element( '#warningMessYesNoNcClose' ).modal( 'hide' );
         this.processToNextStatus();
     }
 
@@ -510,7 +510,7 @@ class ncClosureController extends NonconformanceController {
                         this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     }
 
-                    let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNo' : '#warningMess';
+                    let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoNcClose' : '#warningMessNcClose';
                     angular.element( msgElement ).modal( 'show' );
                 } else {
                     let reqParams = {
@@ -814,7 +814,7 @@ class ncClosureController extends NonconformanceController {
             this.dataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcClose' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
                         this.defaultContacts[0] = data.data.contactList[0];
@@ -847,8 +847,8 @@ class ncClosureController extends NonconformanceController {
         $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessNcClose' ).modal( 'show' );
             }
         } );
     }
