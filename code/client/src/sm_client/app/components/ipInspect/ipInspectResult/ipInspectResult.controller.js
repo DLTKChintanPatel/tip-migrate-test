@@ -63,7 +63,7 @@ class IpInspectResultController extends IpInspectController{
                 } else {
                     self.warningMessage = data.message;
                 }
-                angular.element('#warningMessageModal').modal('show');
+                angular.element('#warningMessage').modal('show');
             } else {
                 self.domain.inspectDetails = data; // TODO
                 self.traceableRecord = ((self.domain.inspectDetails.ipRec.isSerialized == 'T' || self.domain.inspectDetails.ipRec.isLotControlled == 'T')) ? true : false; //to decide which is serialized
@@ -95,7 +95,7 @@ class IpInspectResultController extends IpInspectController{
             this.dataService.getMemoText(ipParams).then(data =>{
                 if (data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMessageModal').modal('show');
+                    angular.element('#warningMessage').modal('show');
                 } else {
                     if (data.data){
                         this.currentInspectorRemarks = data.data.text;
@@ -424,7 +424,7 @@ class IpInspectResultController extends IpInspectController{
         }
         else{
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMessageModal').modal('show');
+            angular.element('#warningMessage').modal('show');
             this.quantities.qtyAcceptedChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();    
@@ -440,7 +440,7 @@ class IpInspectResultController extends IpInspectController{
         }
         else{
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMessageModal').modal('show');            
+            angular.element('#warningMessage').modal('show');            
             this.quantities.qtyScrapChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
@@ -456,7 +456,7 @@ class IpInspectResultController extends IpInspectController{
         }
         else{
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMessageModal').modal('show');
+            angular.element('#warningMessage').modal('show');
             this.quantities.qtyMrbChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
@@ -506,7 +506,7 @@ class IpInspectResultController extends IpInspectController{
             this.ipInspectResultService.getTotalNcQtyForLinkedNC(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message;
-                    angular.element("#warningMessageModal").modal("show");
+                    angular.element("#warningMessage").modal("show");
                 }
                 else{
                     this.totalNcQtyInLinkedNC = data.totalNcQty;
