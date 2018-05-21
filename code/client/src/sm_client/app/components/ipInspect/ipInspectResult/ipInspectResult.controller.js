@@ -550,8 +550,8 @@ class IpInspectResultController extends IpInspectController{
         this.addFieldsToDownloadForm(form);
 
         document.body.appendChild(form);
-        this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element('#warningMess').modal('show');
+        //this.warningMessage = this.vari[0].CSV_CREATED;
+        //angular.element('#warningMess').modal('show');
         
         return form;
     }
