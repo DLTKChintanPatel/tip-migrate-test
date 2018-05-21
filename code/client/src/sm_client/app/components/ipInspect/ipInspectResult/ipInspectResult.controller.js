@@ -529,11 +529,15 @@ class IpInspectResultController extends IpInspectController{
         if(this.domain.inspectDetails.ipTypeObj.labelPrompt === "Y") {
             this.modalContinue = () => {
                 this.modalContinue = () => null;
+                this.modalNo = () => null;
                 this.doDownload();
-                this.warningMessage = this.vari[0].PRINT_A_LABEL;
-                angular.element('#warningMessageYesNo').modal('show');
             };
-            this.modalNo = () => null;
+            this.modalNo = () => {
+                this.modalContinue = () => null;
+                this.modalNo = () => null;
+            }
+            this.warningMessage = this.vari[0].PRINT_A_LABEL;
+            angular.element('#warningMessageYesNo').modal('show');
         } else {
             this.doDownload();
         }
