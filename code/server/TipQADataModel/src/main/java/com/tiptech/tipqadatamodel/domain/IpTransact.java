@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -11,27 +15,31 @@ import java.util.Date;
 public class IpTransact  implements java.io.Serializable {
 
 
-     private long ipTransactPk;
-     private long ipsn;
-     private String partNumber;
-     private String serialNum;
-     private String mrpStatus;
-     private String RStatus;
-     private String whoResp;
-     private Long childNcsn;
-     private Date dateTransact;
-     private long ipTransactSn;
-     private String businessUnit;
-     private String uidConfirmed;
-     private Date dateConfirmed;
-     private String whoConfirmed;
-     private String storedUid;
-     private String rawUid;
-     private String concatenatedUid;
-     private BigDecimal quantity;
-     private String heatCode;
-     private String dateCode;
-     private String lotCode;
+    private long ipTransactPk;
+    private long ipsn;
+    private String partNumber;
+    private String serialNum;
+    private String mrpStatus;
+    private String RStatus;
+    private String whoResp;
+    private Long childNcsn;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
+    private Date dateTransact;
+    private long ipTransactSn;
+    private String businessUnit;
+    private String uidConfirmed;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
+    private Date dateConfirmed;
+    private String whoConfirmed;
+    private String storedUid;
+    private String rawUid;
+    private String concatenatedUid;
+    private BigDecimal quantity;
+    private String heatCode;
+    private String dateCode;
+    private String lotCode;
 
     public IpTransact() {
     }

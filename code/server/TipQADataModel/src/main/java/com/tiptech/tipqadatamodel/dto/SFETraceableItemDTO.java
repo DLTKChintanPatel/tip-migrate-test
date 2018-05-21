@@ -68,6 +68,7 @@ public class SFETraceableItemDTO {
     private Long workOrderNoteMtsn;
     private Long templateRoutingSeqIdUsed;
     private String rStatus;
+    private Long woSerialCount;
 
     public SFETraceableItemDTO () {
     }
@@ -408,11 +409,19 @@ public class SFETraceableItemDTO {
         this.routeRev = routeRev;
     }
 
-    public String getRStatus() {
+    public String getRStatus () {
         return this.rStatus;
     }
 
-    public void setRStatus(String rStatus) {
+    public void setRStatus ( String rStatus ) {
         this.rStatus = rStatus;
-    }    
+    }
+
+    public Long getWoSerialCount () {
+        return woSerialCount;
+    }
+
+    public void setWoSerialCount ( Long woSerialCount ) {
+        this.woSerialCount = woSerialCount;
+    }
 }
