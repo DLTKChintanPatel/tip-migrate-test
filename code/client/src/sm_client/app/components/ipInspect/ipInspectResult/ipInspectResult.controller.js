@@ -1,4 +1,4 @@
-// LINT_TAG 457999A172F6DEF41AF3DA02A85D3325A038C036B442A068472B311CBEB7BA3
+// LINT_TAG FA11820B6656C34239E570E119046BBAD1F8B042A6E178FCFC89FD709FB4E6A5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -25,13 +25,17 @@ class IpInspectResultController extends IpInspectController{
         
         this.userData = this.dataService.getUser().getUserData();
 
-        this.ipInspectService = ipInspectResultService;
+        this.ipInspectResultService = ipInspectResultService;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
         this.traceableRecord = false;
         this.allowPrintLabel = false;
         this.inspectionViewOnly = false;
+        this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
+        this.traceableRecord = false;
+        this.isCreateNcDisable = false;
         this.originalInspectorRemarks = "";
         this.currentInspectorRemarks = "";
+        this.totalNcQtyInLinkedNC = 0;
         this.quantities = {
             openQuanitity : 0,
             qtyAcceptedChanged : 0,
@@ -44,6 +48,7 @@ class IpInspectResultController extends IpInspectController{
         this.activate();
         this.getInspectionData();
         //this.bindDataToScreen();
+        this.getTotalNcQtyForLinkedNC();
         
     }
 
@@ -57,7 +62,7 @@ class IpInspectResultController extends IpInspectController{
             "lockRecord": this.canEditIP()
         };
         var self = this; //to prevent issues on mult data call promises, use "self" in call instead of "this"
-        this.ipInspectService.getIPInspectDTO(params).then( data => {
+        this.ipInspectResultService.getIPInspectDTO(params).then( data => {
             $log.info("getInspectionData: ", data);
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
@@ -65,10 +70,10 @@ class IpInspectResultController extends IpInspectController{
                 } else {
                     self.warningMessage = data.message;
                 }
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessageModal').modal('show');
             } else {
                 self.domain.inspectDetails = data; // TODO
-                self.traceableRecord = (self.domain.isSerialized == 'T') ? true : false; //to decide which is serialized
+                self.traceableRecord = ((self.domain.inspectDetails.ipRec.isSerialized == 'T' || self.domain.inspectDetails.ipRec.isLotControlled == 'T')) ? true : false; //to decide which is serialized
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
@@ -97,7 +102,7 @@ class IpInspectResultController extends IpInspectController{
             this.dataService.getMemoText(ipParams).then(data =>{
                 if (data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#warningMessageModal').modal('show');
                 } else {
                     if (data.data){
                         this.currentInspectorRemarks = data.data.text;
@@ -168,7 +173,7 @@ class IpInspectResultController extends IpInspectController{
                     displayLabelID: "OPEN_QTY",
                     isVisible: true,
                     isReadOnly: true,
-                    dataSourceName: "this.quantities",
+                    dataSourceName: "quantities",
                     bindValue: "openQuantity",
                 },
                 {
@@ -426,7 +431,7 @@ class IpInspectResultController extends IpInspectController{
         }
         else{
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMess').modal('show');
+            angular.element('#warningMessageModal').modal('show');
             this.quantities.qtyAcceptedChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();    
@@ -442,7 +447,7 @@ class IpInspectResultController extends IpInspectController{
         }
         else{
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMess').modal('show');            
+            angular.element('#warningMessageModal').modal('show');            
             this.quantities.qtyScrapChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
@@ -458,7 +463,7 @@ class IpInspectResultController extends IpInspectController{
         }
         else{
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMess').modal('show');
+            angular.element('#warningMessageModal').modal('show');
             this.quantities.qtyMrbChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
@@ -472,7 +477,7 @@ class IpInspectResultController extends IpInspectController{
 
     getTraceableGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        //gridConfig['columns'] = this.ipInspectService.get?????(lang); get list of "some" records. that's what i saw in legacy at least
+        //gridConfig['columns'] = this.ipInspectResultService.get?????(lang); get list of "some" records. that's what i saw in legacy at least
         gridConfig['columnAutoWidth'] = true;
         gridConfig['paging'] = {
             pageSize: 5
@@ -496,6 +501,37 @@ class IpInspectResultController extends IpInspectController{
     updateFormFields(){
         //TODO, calculate all rows to populate values properly
     }
+
+    getTotalNcQtyForLinkedNC(){
+        if(this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0){
+            let params={
+                modLinkFrom: "IP",
+                modLinkSN: this.domain.inspectDetails.ipRec.ipsn,
+                businessUnit: this.domain.inspectDetails.ipRec.businessUnit
+            };
+
+            this.ipInspectResultService.getTotalNcQtyForLinkedNC(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message;
+                    angular.element("#warningMessageModal").modal("show");
+                }
+                else{
+                    this.totalNcQtyInLinkedNC = data.totalNcQty;
+                    this.createNcEnableDisable();                
+                }
+            });
+        }
+
+    }
+
+    createNcEnableDisable(){
+        this.isCreateNcDisable = false;
+        if(this.domain.ncPwAdmin.allowDocumentCreation == "F" || !this.domain.inspectDetails.ipRec.qtyMrb || this.domain.inspectDetails.ipRec.qtyMrb <= 0 
+            || (this.domain.inspectDetails.ipRec.qtyMrb <= this.totalNcQtyInLinkedNC) || this.domain.inspectDetails.ipTypeObj.usingNcTrace == "F"){
+                this.isCreateNcDisable = true;
+        }
+    }
+
     
     printLabel(){
         let form = this.constructDownloadForm();

@@ -1,4 +1,4 @@
-// LINT_TAG 5A9C5578B405111CF2F34211BD734CA9FB2944CFAAD4878B86972A190B0F6521
+// LINT_TAG 7B7A6CEDDA5852FE9D7057AF1985CA8298B53CE80BE14E2B82AC227810F3BC50
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -35,9 +35,7 @@ class NcIdentificationController extends NonconformanceController {
         this.location = $location;
         this.ncsn = $stateParams.ncsn;
         this.userData = this.dataService.getUser().getUserData();
-        // ToDo: Fix other NC controllers, only need to load ncPwAdmin 1x
         this.ncPwAdmin = this.domain.getPwadmin();
-
         this.ncIdentificationService = ncIdentificationService;
         this.traceGridContainer = "traceGridContainer";
         this.assignGridContainer = "assignGridContainer";
@@ -192,7 +190,7 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -201,7 +199,7 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.criticalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -210,7 +208,7 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsQuantityView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.quantityView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -219,7 +217,7 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsStandardView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.standardView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -228,7 +226,7 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsPartView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop": () => {
+            "stop":        () => {
                 this.partView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -290,13 +288,13 @@ class NcIdentificationController extends NonconformanceController {
             this.savedDataWarningMsgs.splice( index, 1 );
         }
 
-        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        angular.element( '#warningMessYesNoNcIdent' ).modal( 'hide' );
         this.showNextWarningMessage();
         // }
     }
 
     clickWarningNo () {
-        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        angular.element( '#warningMessYesNoNcIdent' ).modal( 'hide' );
         this.doFocus();
     }
 
@@ -312,7 +310,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.warningMessage = this.vari[0].YES_NO_VARIABLE;
                 this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
             }
-            angular.element( '#warningMessYesNo' ).modal( 'show' );
+            angular.element( '#warningMessYesNoNcIdent' ).modal( 'show' );
             return false;
         } else {
             this.userAcceptedAllWarnings = true;
@@ -333,7 +331,7 @@ class NcIdentificationController extends NonconformanceController {
     handleValidationErrors ( message ) {
         if ( message.indexOf( "exception" ) >= 0 || !this.IsJsonString( message ) ) {
             this.warningMessage = message;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNcIdent' ).modal( 'show' );
         } else {
             this.warningMessage = '';
             this.focusId = "";
@@ -369,7 +367,7 @@ class NcIdentificationController extends NonconformanceController {
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 // If there are Warnings, user must accept them to continue
                 if ( this.savedDataWarningMsgs != [] ) {
@@ -458,7 +456,7 @@ class NcIdentificationController extends NonconformanceController {
             .then( ncData => {
                 if ( ncData.message ) {
                     this.warningMessage = ncData.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcIdent' ).modal( 'show' );
                 } else {
                     let self = this;
                     self.dataLoading = true;
@@ -543,7 +541,7 @@ class NcIdentificationController extends NonconformanceController {
         this.dataService.getSupplierDefaultContacts( params ).then( data => {
             if ( data.data.message ) {
                 this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 if ( data.data.contactList.length > 0 ) {
                     this.defaultContacts[0] = data.data.contactList[0];
@@ -562,7 +560,7 @@ class NcIdentificationController extends NonconformanceController {
         super.setScreenViewOnly( combinedArrayOfAllSection );
         if ( this.ncData.message ) {
             this.warningMessage = this.ncData.message;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNcIdent' ).modal( 'show' );
         }
     }
 
@@ -632,7 +630,7 @@ class NcIdentificationController extends NonconformanceController {
         //     this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = false;
         // }
         if ( !this.validData ) {
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNcIdent' ).modal( 'show' );
             return false;
         }
 
@@ -641,7 +639,7 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById.ncLotQty.drawRedBorder = true;
             this.warningMessage = this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
             this.focusId = 'ncQtyNc';
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNcIdent' ).modal( 'show' );
             return false;
         } else {
             this.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
@@ -1949,7 +1947,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.ncPartCriticality = "";
                         this.focusId = "ncPo";
 
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
                         this.isTraceByNoneDisabled = false;
                         this.isTraceByLotDateHeatDisabled = false;
                         this.isTraceBySerialDisabled = false;
@@ -1987,11 +1985,6 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 } );
         }
-        // else{
-        //     this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
-        //     angular.element('#warningMess').modal('show');
-        //     // $("#releaseNum").focus();
-        // }
     }
 
     openZoomMemoForm ( element ) {
@@ -2023,8 +2016,8 @@ class NcIdentificationController extends NonconformanceController {
         $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             }
         } );
     }
@@ -2126,7 +2119,7 @@ class NcIdentificationController extends NonconformanceController {
             this.dataService.getMemoText( ncParams ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message; //may need to change later
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcIdent' ).modal( 'show' );
                 } else {
                     if ( data.data ) {
                         this.currentPhysAccountability.paComments = data.data.text;
@@ -2239,7 +2232,7 @@ class NcIdentificationController extends NonconformanceController {
         this.dataService.getCurrentDBTime().then( data => {
             if ( data.message ) {
                 this.warningMessage = data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 if ( data.currentDate ) {
                     return data.currentDate;
@@ -2452,14 +2445,6 @@ class NcIdentificationController extends NonconformanceController {
 
     warningClickOk () {
         this.doFocus();
-
-        // if (this.isNcCreating || this.isNcUpdating) {
-        //     if(this.warningMessage && this.warningMessage.includes(this.vari[0].PLEASE_ENTER_CORRECT_INFO)){
-        //         setTimeout(function() { $("#ncPo").focus(); }, 100);
-        //     }
-        // } else {
-        // this.doFocus();
-        // }
     }
 
     supplierEditUpdated () {
@@ -2856,7 +2841,7 @@ class NcIdentificationController extends NonconformanceController {
                     if ( data.message ) {
                         angular.element( "#associatedReceiverModal" ).modal( "hide" );
                         this.warningMessage = data.message;
-                        angular.element( "#warningMess" ).modal( "show" );
+                        angular.element( "#warningMessNcIdent" ).modal( "show" );
                     } else {
                         if ( data.ncMutipleReceiversList ) {
                             this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
@@ -3160,7 +3145,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         } else {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN;
-            angular.element( "#warningMess" ).modal( "show" );
+            angular.element( "#warningMessNcIdent" ).modal( "show" );
         }
     }
 
@@ -3253,7 +3238,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( data.message ) {
             // angular.element("#associatedReceiverModal").modal("hide")
             this.warningMessage = data.message;
-            angular.element( "#warningMess" ).modal( "show" );
+            angular.element( "#warningMessNcIdent" ).modal( "show" );
         } else {
             if ( data.ncMutipleReceiversList ) {
                 this.assocaitedReceiversGridData = data.ncMutipleReceiversList;
@@ -3279,7 +3264,7 @@ class NcIdentificationController extends NonconformanceController {
             this.dataService.getAssociatedWorkOrders( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNcIdent' ).modal( 'show' );
                 } else {
                     var statusArr = [ 'NEW', 'SPR', 'WPD', 'WD', 'WCA' ];
                     this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
@@ -3453,7 +3438,7 @@ class NcIdentificationController extends NonconformanceController {
         this.dataService.findSerialAssignList( params ).then( data => {
             if ( data.data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig( this.tracebilityMode );
                 this.traceGridData = [];
@@ -3498,7 +3483,7 @@ class NcIdentificationController extends NonconformanceController {
         this.dataService.findSerialAssignList( params ).then( data => {
             if ( data.data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 let serials = data.data.serialAssignList;
                 let serialNumbers = [];
@@ -3529,7 +3514,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncIdentificationService.updateAssociatedWorkOrders( params ).then( data => {
             if ( data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 this.associatedWoListGridData = data.workOrderList;
 
@@ -3545,7 +3530,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncIdentificationService.getNcRecord( reqParams ).then( ncData => {
                     if ( ncData.message ) {
                         this.warningMessage = ncData.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessNcIdent' ).modal( 'show' );
                     } else {
                         let self = this;
                         self.dataLoading = true;

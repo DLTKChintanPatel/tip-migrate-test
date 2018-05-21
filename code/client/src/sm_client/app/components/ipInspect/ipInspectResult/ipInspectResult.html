@@ -28,19 +28,19 @@
             </div>
         </div>
         <hr>
-        <div class="row">
+        <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px" >
-                    <button type="button" class="btn btn-primary col-md-6" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px;" style="font-size:12px">{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px;" style="font-size:12px">{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary col-md-6" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary col-md-6" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}"><div class="fixed-length" style="width: 125px;" style="font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}"><div class="fixed-length" style="width: 125px;" style="font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary col-md-6" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
@@ -48,7 +48,7 @@
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-disabled="vm.isCreateNcDisable"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
@@ -59,26 +59,26 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width: 30px;" style="font-size:12px">{{vm.vari[0].REVERSE}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vm.vari[0].REVERSE}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 30px;" style="font-size:12px">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}"><div class="fixed-length" style="width: 30px;" style="font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}"><div class="fixed-length" style="width: 30px;" style="font-size:12px">{{vm.vari[0].NCR}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}"><div class="fixed-length" style="width: 50px;" style="font-size:12px">{{vm.vari[0].NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}"><div class="fixed-length" style="width: 30px;" style="font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}"><div class="fixed-length" style="width: 50px;" style="font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}"><div class="fixed-length" style="width: 30px;" style="font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}"><div class="fixed-length" style="width: 50px;" style="font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
                 </div>
             </div>
         </div>
-        <div class="row">
+        <div class="row margin-btn-rows">
             <div class="col-xs-12">
                 <tipgrid 
                     gridcontainer= "vm.ipInspectResultGridContainer" 
@@ -100,70 +100,73 @@
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
             </div>
-        <div class="col-xs-12" style="padding-top:10px">               
+        <div style="padding-top:10px">               
             <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.nonTraceableView2">                    
                 <div class="form-group col-xs-12 col-md-4" ng-repeat="element in vm.nonTraceableView2">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
             </div>
         </div>
-        
-        <div class='col-md-4'>
-            <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
-            </div>
-            <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
-            </div>
-            <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
-            </div>
-            <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
-            </div>
-            <div class="col-xs-12">
-                    <div class="col-xs-12" style="padding-top:10px">
-                        <label>{{vm.vari[0].INSPECTOR_REMARKS}}</label>
+        <div class="row margin-btn-rows">
+            <div class='col-md-4'>
+                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                </div>
+                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                </div>
+                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                </div>
+                <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                </div>
+                <div class="col-xs-12">
+                        <div class="col-xs-12" style="padding-top:10px">
+                            <label>{{vm.vari[0].INSPECTOR_REMARKS}}</label>
+                        </div>
+                    </div>
+                <div class="col-xs-12">
+                    <div class="col-xs-12" id="resultInstructionsContainer">
+                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
-            <div class="col-xs-12">
-                <div class="col-xs-12" id="resultInstructionsContainer">
-                    <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+            </div>
+            <div class='col-md-4'>
+                <div class="col-md-12" style="padding-top:10px;">
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                </div>
+                <div class="col-md-12" style="padding-top:10px;">
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
+                </div>
+                <div class="col-md-12" style="padding-top:10px;">
+                    <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].REVERSE}}</div></button>
+                </div>
+                <div class="col-md-12" style="padding-top:10px;">
+                    <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div>
             </div>
-        </div>
-        <div class='col-md-4'>
-            <div class="col-md-12" style="padding-top:10px;">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
-            </div>
-            <div class="col-md-12" style="padding-top:10px;">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
-            </div>
-            <div class="col-md-12" style="padding-top:10px;">
-                <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].REVERSE}}</div></button>
-            </div>
-            <div class="col-md-12" style="padding-top:10px;">
-                <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
-            </div>
-        </div>
-        <div class='col-md-4'>
-            <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.nonTraceableView3">
-                <div class="form-group col-xs-12" ng-repeat="element in vm.nonTraceableView3">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class='col-md-4'>
+                <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.nonTraceableView3">
+                    <div class="form-group col-xs-12" ng-repeat="element in vm.nonTraceableView3">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.warningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-                </div>
+
+<!-- Warning Message Modal -->
+<div class="modal" id="warningMessageModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
+</div>
