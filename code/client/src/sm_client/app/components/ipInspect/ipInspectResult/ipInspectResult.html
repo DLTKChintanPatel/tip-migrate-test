@@ -37,7 +37,7 @@
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}"><div class="fixed-length" style="width: 125px;" style="font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px;" style="font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
@@ -116,7 +116,7 @@
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>

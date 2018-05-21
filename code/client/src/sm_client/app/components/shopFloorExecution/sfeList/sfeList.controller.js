@@ -1,3 +1,4 @@
+// LINT_TAG EF87FDA1C306845DBAA3739ABB4F156D9636F49350FC897828745C60C939CDB6
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -197,13 +198,15 @@ class SfeListController extends ShopFloorExecutionController {
 
                 var lastSelectedRow = self.domain.current.recordIndex;
                 var keys = dataGrid.getSelectedRowKeys();
-                var index = 0;
-                if ( keys.length != 0 && lastSelectedRow ) {
-                    index = lastSelectedRow;
+                if ( keys.length == 0 && lastSelectedRow == null ) {
+                    e.component.selectRowsByIndexes ( 0 );
+                    self.sfeRowData = e.component.getSelectedRowsData ( 0 )[0];
+                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false );
+                } else if ( lastSelectedRow >= 0 ) {
+                    e.component.selectRowsByIndexes ( lastSelectedRow );
+                    self.sfeRowData = e.component.getSelectedRowsData ( 0 )[0];
+                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false );
                 }
-                e.component.selectRowsByIndexes( index );
-                self.sfeRowData = e.component.getSelectedRowsData( 0 )[0];
-                super.setSelectedWorkOrderData( self.sfeRowData, self.parentScope, false, index );
 
                 self.domain.current.mapSource.filter( filter ? filter : null );
                 self.domain.current.mapSource.sort( sortOptions ? sortOptions : null );
