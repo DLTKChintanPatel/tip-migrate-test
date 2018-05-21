@@ -1,4 +1,4 @@
-//Matthew P Menze - Saturn Systems - 2015
+// LINT_TAG DA0612146C70663ECA4C7285AFC7D3CAA5F0D1E7045703B10AA04196C625DB80
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -69,7 +69,6 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -168,7 +167,6 @@ import java.util.Date;
 import java.util.HashSet;
 import static java.util.Objects.isNull;
 import java.util.Set;
-import java.util.function.Consumer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -2110,7 +2108,7 @@ public class NonconformanceService {
             nclineReqDTO.setLoginId(req.getLoginId());
             saveDiscrepancyForNc(nclineReqDTO);
             List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), req.getBusinessUnit());
-            if(ncSerialMasterList.size() > 0){
+            if(ncSerialMasterList.size() > 0 && !isNull(req.getSerialCreate())) {
                 NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
                 List ncCreateList = new ArrayList();
                 for(NcCreateRequestDTO tempObj: req.getSerialCreate()){
