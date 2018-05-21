@@ -19,6 +19,8 @@ class IpInspectResultController extends IpInspectController{
         this.ipInspectResultService = ipInspectResultService;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
         this.traceableRecord = false;
+        this.modalContinue = () => null;
+        this.modalNo = () => null;
         this.allowPrintLabel = false;
         this.inspectionViewOnly = false;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
@@ -69,7 +71,7 @@ class IpInspectResultController extends IpInspectController{
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
                 self.inspectionData = self.domain.inspectDetails;
-                self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1;
+                self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 self.modified = false;
                 this.bindDataToScreen();
             }
@@ -523,8 +525,21 @@ class IpInspectResultController extends IpInspectController{
         }
     }
 
-    
     printLabel(){
+        if(this.domain.inspectDetails.ipTypeObj.labelPrompt === "Y") {
+            this.modalContinue = () => {
+                this.modalContinue = () => null;
+                this.doDownload();
+                this.warningMessage = this.vari[0].PRINT_A_LABEL;
+                angular.element('#warningMessageYesNo').modal('show');
+            };
+            this.modalNo = () => null;
+        } else {
+            this.doDownload();
+        }
+    }
+
+    doDownload() {
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild(form);
