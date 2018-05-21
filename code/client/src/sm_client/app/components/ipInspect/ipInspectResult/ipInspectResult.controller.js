@@ -4,30 +4,23 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import dataManager from '../../woList/dataManager/dataManager';
 
 
 class IpInspectResultController extends IpInspectController{
-    constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, restService) {
+    constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('ipInspectResult', dataService, ipinspectdomain, ipInspectResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.domain = ipinspectdomain;
         this.restService = restService;
-
-        if ( $state.current.name.includes( 'shopfloorexecution' ) && shopfloorexecutiondomain ) {
-            this.sfedomain = shopfloorexecutiondomain;
-            this.sfedomain.tab = 'IP';
-            this.domain.locus = 'SFE';
-        } else {
-            this.sfedomain = null;
-            this.domain.locus = 'IP';
-        }
-        $log.info( "locus: ", this.domain.locus );
         
         this.userData = this.dataService.getUser().getUserData();
 
         this.ipInspectResultService = ipInspectResultService;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
         this.traceableRecord = false;
+        this.modalContinue = () => null;
+        this.modalNo = () => null;
         this.allowPrintLabel = false;
         this.inspectionViewOnly = false;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
@@ -78,7 +71,7 @@ class IpInspectResultController extends IpInspectController{
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
                 self.inspectionData = self.domain.inspectDetails;
-                self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1;
+                self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 self.modified = false;
                 this.bindDataToScreen();
             }
@@ -532,8 +525,25 @@ class IpInspectResultController extends IpInspectController{
         }
     }
 
-    
     printLabel(){
+        if(this.domain.inspectDetails.ipTypeObj.labelPrompt === "Y") {
+            this.modalContinue = () => {
+                this.modalContinue = () => null;
+                this.modalNo = () => null;
+                this.doDownload();
+            };
+            this.modalNo = () => {
+                this.modalContinue = () => null;
+                this.modalNo = () => null;
+            }
+            this.warningMessage = this.vari[0].PRINT_A_LABEL;
+            angular.element('#warningMessageYesNo').modal('show');
+        } else {
+            this.doDownload();
+        }
+    }
+
+    doDownload() {
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild(form);
@@ -550,17 +560,18 @@ class IpInspectResultController extends IpInspectController{
         this.addFieldsToDownloadForm(form);
 
         document.body.appendChild(form);
-        //this.warningMessage = this.vari[0].CSV_CREATED;
-        //angular.element('#warningMess').modal('show');
+        this.warningMessage = this.vari[0].CSV_CREATED;
+        angular.element('#warningMessage').modal('show');
         
         return form;
     }
 
     addFieldsToDownloadForm(form) {
+        let data = JSON.stringify(this.prepParamsForReport());
         let hiddenField = document.createElement("input");
         hiddenField.setAttribute("type", "hidden");
         hiddenField.setAttribute("name", "data");
-        hiddenField.setAttribute("value", JSON.stringify(this.prepParamsForReport()));
+        hiddenField.setAttribute("value", data);
         form.appendChild(hiddenField);
     }
 
@@ -577,7 +588,7 @@ class IpInspectResultController extends IpInspectController{
             modifications: "",
             serialList: this.inspectionData.serialList.map(entry => {
                 return {
-                    serialNumber: entry.serialNumber,
+                    serialNumber: entry.serialNum,
                     childNcsn: entry.childNcsn,
                     childNcsnStatus : entry.childNcsnStatus
                 };

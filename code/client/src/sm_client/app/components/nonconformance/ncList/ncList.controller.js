@@ -1,4 +1,4 @@
-// LINT_TAG 5A9781582D5001A217D9C9C13F7CA858F2F9445B192B561834FD93050C7479ED
+// LINT_TAG 2B744A171727BBD2B4AD99F2C98D62B810681AAEA62C7D93F61035185656116F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -503,8 +503,8 @@ class NcListController extends NonconformanceController {
             this.domain.setNcList( {} );
             this.domain.currentGridResults = [];
             this.domain.query = params;
-            this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus == 'S' ) ? true : false;
         }
+        this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus == 'S' ) ? true : false;
     }
 }
 
