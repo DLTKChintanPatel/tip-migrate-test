@@ -32,6 +32,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.initSerialNumbersProperties();
         this.initMiscObjects();
         this.disableStartingSN = false;
+        if(!this.assignedSerialNumbers){
+            this.disOkButton = true;
+        }
 
         this.activate();
     }
@@ -1272,6 +1275,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         };
         this.dataService.getOpenNcSnList(params).then(result =>{
             this.openNcSnList = result.data.openNcList;
+            if(this.openNcSnList){
+                this.disOkButton = false;
+            }
             if(this.openNcSnList != null && this.openNcSnList.length == 0){
                 //if no openSn, just complete
                 if (this.serialNumberList) {
