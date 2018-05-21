@@ -7,21 +7,11 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 
 
 class IpInspectResultController extends IpInspectController{
-    constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, restService) {
+    constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('ipInspectResult', dataService, ipinspectdomain, ipInspectResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.domain = ipinspectdomain;
         this.restService = restService;
-
-        if ( $state.current.name.includes( 'shopfloorexecution' ) && shopfloorexecutiondomain ) {
-            this.sfedomain = shopfloorexecutiondomain;
-            this.sfedomain.tab = 'IP';
-            this.domain.locus = 'SFE';
-        } else {
-            this.sfedomain = null;
-            this.domain.locus = 'IP';
-        }
-        $log.info( "locus: ", this.domain.locus );
         
         this.userData = this.dataService.getUser().getUserData();
 
