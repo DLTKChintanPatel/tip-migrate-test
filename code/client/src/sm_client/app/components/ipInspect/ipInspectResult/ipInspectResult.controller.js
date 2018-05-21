@@ -526,7 +526,7 @@ class IpInspectResultController extends IpInspectController{
     }
 
     printLabel(){
-        if(this.domain.inspectDetails.ipTypeObj.labelPrompt === "Y") {
+        if(this.domain.inspectDetails.ipTypeObj.labelPrompt === "T") {
             this.modalContinue = () => {
                 this.modalContinue = () => null;
                 this.modalNo = () => null;
