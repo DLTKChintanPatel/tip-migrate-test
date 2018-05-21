@@ -14,7 +14,10 @@ public class IPInspectResultSerialDTO {
     private String serialNumber;
     private Long childNcsn;
     private String childNcsnStatus;
-
+    
+    public IPInspectResultSerialDTO() {
+    }
+    
     public IPInspectResultSerialDTO(String serialNumber,
                                     Long childNcsn,
                                     String childNcsnStatus) {

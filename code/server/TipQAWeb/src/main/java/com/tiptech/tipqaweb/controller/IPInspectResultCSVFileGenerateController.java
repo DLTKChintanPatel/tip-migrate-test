@@ -31,12 +31,11 @@ public class IPInspectResultCSVFileGenerateController {
     IPInspectResultCSVFileGenerateService ipInspectResultCSVFileGenerateService;
 
     @RequestMapping(value = "/ip/downloadCSV", method = RequestMethod.POST)
-    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute DataDTO req) {
+    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
         try {
             String fileName = System.getProperty("user.home")+"/ip_insp.csv";
-            IPInspectResultCSVGenerateRequestDTO reqConverted = (new ObjectMapper()).readValue(req.getData(), IPInspectResultCSVGenerateRequestDTO.class);
-            ReportResponseDTO attachment = ipInspectResultCSVFileGenerateService.generateCSV(fileName, reqConverted);
+            ReportResponseDTO attachment = ipInspectResultCSVFileGenerateService.generateCSV(fileName,new ObjectMapper().readValue(data, IPInspectResultCSVGenerateRequestDTO.class));
             byte[] contents = attachment.getAttachment();
 
             HttpHeaders headers = new HttpHeaders();

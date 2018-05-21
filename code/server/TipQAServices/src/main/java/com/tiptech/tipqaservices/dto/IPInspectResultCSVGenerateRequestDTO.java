@@ -25,6 +25,9 @@ public class IPInspectResultCSVGenerateRequestDTO {
     private String modifications;
     private List<IPInspectResultSerialDTO> serialList;
     
+    public IPInspectResultCSVGenerateRequestDTO() {
+    }
+    
     public IPInspectResultCSVGenerateRequestDTO(String workOrder,
                                                 String partNumber,
                                                 Long lotQty,
