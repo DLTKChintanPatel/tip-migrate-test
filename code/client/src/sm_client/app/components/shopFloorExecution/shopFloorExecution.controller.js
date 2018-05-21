@@ -102,6 +102,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeOperationQuickGridData = [];
         this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
 
+        $(document).keyup(function(e) {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 27) {
+                angular.element( "#stickySidebar" ).show();
+                angular.element( "#shopFloorUiTop" ).show();
+                angular.element( '#pageContent' ).removeClass( "no-margin" );
+            }
+        });
+        
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
