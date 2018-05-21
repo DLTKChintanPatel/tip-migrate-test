@@ -15,7 +15,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,11 +31,11 @@ public class IPInspectResultCSVFileGenerateController {
     IPInspectResultCSVFileGenerateService ipInspectResultCSVFileGenerateService;
 
     @RequestMapping(value = "/ip/downloadCSV", method = RequestMethod.POST)
-    public ResponseEntity<byte[]> csvGenerate(@RequestBody IPInspectResultCSVGenerateRequestDTO req) {
+    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
         try {
             String fileName = System.getProperty("user.home")+"/ip_insp.csv";
-            ReportResponseDTO attachment = ipInspectResultCSVFileGenerateService.generateCSV(fileName, req);
+            ReportResponseDTO attachment = ipInspectResultCSVFileGenerateService.generateCSV(fileName,new ObjectMapper().readValue(data, IPInspectResultCSVGenerateRequestDTO.class));
             byte[] contents = attachment.getAttachment();
 
             HttpHeaders headers = new HttpHeaders();
