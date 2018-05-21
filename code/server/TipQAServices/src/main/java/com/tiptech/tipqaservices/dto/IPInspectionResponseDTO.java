@@ -1,3 +1,4 @@
+// LINT_TAG D66B8BA88A4CC36BA256C97AE6785A1AF71682587811A7A7B54C0D26A232EA1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -140,5 +141,4 @@ public class IPInspectionResponseDTO extends BaseDTO {
     public void setUserAcceptedWarnings ( List<String> userAcceptedWarnings ) {
         this.userAcceptedWarnings = userAcceptedWarnings;
     }
-    
 }
