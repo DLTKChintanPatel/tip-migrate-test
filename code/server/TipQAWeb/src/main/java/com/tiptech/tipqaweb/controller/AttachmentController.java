@@ -1,3 +1,4 @@
+// LINT_TAG 508E5C6E5961FA230E505C89C8B1ECC72F6B41AAE55E8C932A365678C583A8F3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -5,7 +6,6 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;

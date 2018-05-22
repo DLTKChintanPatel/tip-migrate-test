@@ -1,3 +1,4 @@
+// LINT_TAG D66B8BA88A4CC36BA256C97AE6785A1AF71682587811A7A7B54C0D26A232EA1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -24,7 +26,7 @@ import java.util.List;
 public class IPInspectionResponseDTO extends BaseDTO {
 
     private IPInspectRecord ipRec;
-    private List<SerialDTO> serialList;
+    private List<IpTransact> serialList;
     private List<String> processCodeList;
     private List<InspectionCriteriaDTO> specificCriteriaDTOList;
     private List<GOperationStatus> gOperationStatusList;
@@ -52,11 +54,11 @@ public class IPInspectionResponseDTO extends BaseDTO {
         this.ipRec = ipRec;
     }
 
-    public List<SerialDTO> getSerialList () {
+    public List<IpTransact> getSerialList () {
         return serialList;
     }
 
-    public void setSerialList ( List<SerialDTO> serialList ) {
+    public void setSerialList ( List<IpTransact> serialList ) {
         this.serialList = serialList;
     }
 
@@ -139,5 +141,4 @@ public class IPInspectionResponseDTO extends BaseDTO {
     public void setUserAcceptedWarnings ( List<String> userAcceptedWarnings ) {
         this.userAcceptedWarnings = userAcceptedWarnings;
     }
-    
 }

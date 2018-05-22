@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GUiElementsData" table="G_UI_ELEMENTS_DATA" schema="TEST_710" optimistic-lock="version">
+        <id name="GUiElementsDataPk" type="long">
+            <column name="G_UI_ELEMENTS_DATA_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">G_UI_ELEMENTS_DATA_SEQ</param>
+            </generator>
+        </id>
+        <property name="elementValue" type="string">
+            <column name="ELEMENT_VALUE" length="1020" />
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="32" />
+        </property>
+        <property name="dateModified" type="date">
+            <column name="DATE_MODIFIED" length="7" />
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="moduleSn" type="long">
+            <column name="MODULE_SN" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="GUiElementsFk" type="long">
+            <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

@@ -23,6 +23,8 @@ public class NcTypeRequestDTO extends BaseDTO {
     private Map allowDenyMap;
     private String useDefToTypRel;
     private String useDefectLocRel;
+    private String modLinkFrom;
+    private String typeSrClass;
 
     public String getTypeCode() {
         return typeCode;
@@ -96,6 +98,22 @@ public class NcTypeRequestDTO extends BaseDTO {
         this.defectLocation = defectLocation;
     }
 
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
+
+    public String getTypeSrClass() {
+        return typeSrClass;
+    }
+
+    public void setTypeSrClass(String typeSrClass) {
+        this.typeSrClass = typeSrClass;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

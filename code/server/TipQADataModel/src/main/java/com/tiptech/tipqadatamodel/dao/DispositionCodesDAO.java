@@ -148,6 +148,16 @@ public class DispositionCodesDAO {
         return gDispositionCode;
     }
     
+    public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, List<String> mrpList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GDispCodes.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.in( "mrpDisCode", mrpList ) );
+        List<GDispCodes> dispositionCodeList = cr.list();
+        return dispositionCodeList;
+    }
+    
     public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework, String markNoNaAppr){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);

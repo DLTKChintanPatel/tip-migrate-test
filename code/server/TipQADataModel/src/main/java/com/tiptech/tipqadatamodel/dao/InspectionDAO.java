@@ -803,6 +803,22 @@ public class InspectionDAO extends BaseDAO {
 
         return records;
     }
+    
+    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class );
+
+        cr.setProjection( Projections.property( "ipsn" ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        
+        List<Long> inspections = cr.list();
+        if ( inspections == null ) {
+            inspections = new ArrayList<>();
+        }
+        return inspections;
+    }
 
     public List<Long> getIpSnList ( String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder ) {
         Session session = sessionFactory.getCurrentSession();
@@ -1581,5 +1597,34 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
         return (ipTransactList.size() > 0);  
+    }
+    
+    public IpTransact getLastIpTransact(List<String> buList, List<String> partList, String serialNum) {
+        StringBuilder sb = new StringBuilder(256);
+        
+        sb.append("SELECT * \n");
+        sb.append("FROM IP_TRANSACT \n");
+        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND PART_NUMBER IN ( :partList ) \n");
+        sb.append("AND SERIAL_NUM = :serialNum \n");
+        sb.append("AND R_STATUS = 'A' \n");
+        sb.append("ORDER BY DATE_TRANSACT DESC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity(IpTransact.class);
+
+        query.setParameterList( "buList", buList );
+        query.setParameterList( "partList", partList );
+        query.setParameter( "serialNum", serialNum );
+        
+        List<IpTransact> qlist = query.list();
+        IpTransact response = null;
+        if ( qlist != null && qlist.size() > 0 ) {
+            // most recent record
+            response = qlist.get( 0 );
+        } 
+        return response;
     }
 }
