@@ -720,7 +720,7 @@ class IpInspectResultController extends IpInspectController{
             }, 250);
         } else {
             this.warningMessage = "Cannot add to existing NC.  A Nonconformance record was not selected.";
-            angular.element('#warningMessageModal').modal('show');
+            angular.element('#warningMessage').modal('show');
         }
     }
 
