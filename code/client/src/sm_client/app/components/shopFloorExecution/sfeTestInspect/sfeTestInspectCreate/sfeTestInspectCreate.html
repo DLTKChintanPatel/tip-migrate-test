@@ -741,5 +741,17 @@
             </div>
         </div>
     </div>
-
+    <!-- modal3 warning modal-->
+    <div class="modal3 fade" id="popupWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

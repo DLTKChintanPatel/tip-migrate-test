@@ -1083,6 +1083,9 @@ class DataService {
     getOpenNcSnList(params){
         return this.doPut('testInspect/getOpenNcSnList', params);
     }
+    getNotCompleteSnOperations(params){
+        return this.doPut('sf/getNoncompleteSnOperations', params);
+    }
 
     getUserFromServer(){
         return this.doPut('sqm/getUser',{});
