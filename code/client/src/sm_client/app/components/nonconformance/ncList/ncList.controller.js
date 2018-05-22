@@ -1,4 +1,4 @@
-// LINT_TAG 2B744A171727BBD2B4AD99F2C98D62B810681AAEA62C7D93F61035185656116F
+// LINT_TAG 21E73184F847FE057FD6E8832D020ED12196B3EC82B92E476F29C59116605445
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -25,11 +25,14 @@ class NcListController extends NonconformanceController {
         this.lastRowCLickedId = null;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
-        //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder
-        if ( this.domain.listGridLoadModule != this.getCurrentModule( this.$state.current.name ) ) {
+        //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
+        // Also want to force a reload of NC list when we switch back to NC from SFE
+        let prevState = this.$state.previousState.name;
+        if ( this.domain.listGridLoadModule != this.getCurrentModule( this.$state.current.name ) || !prevState.includes( "nonconformance" ) ) {
             this.domain.setNcList( {} );
             this.domain.query = '';
-            this.domain.sfeWorkOrder = '';
+            this.domain.sfeWorkOrder = {};
+            this.domain.sfeOperation = {};
         }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
@@ -504,7 +507,8 @@ class NcListController extends NonconformanceController {
             this.domain.currentGridResults = [];
             this.domain.query = params;
         }
-        this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus == 'S' ) ? true : false;
+        this.domain.sfeOperation = this.externalDomain.currentOperationInfo;
+        this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
     }
 }
 
