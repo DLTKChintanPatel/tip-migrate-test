@@ -32,9 +32,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.initSerialNumbersProperties();
         this.initMiscObjects();
         this.disableStartingSN = false;
-        if(!this.assignedSerialNumbers){
-            this.disOkButton = true;
-        }
 
         this.activate();
     }
@@ -164,7 +161,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.workOrderQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
-
+        if(!this.assignedSerialNumbers && this.dataObject.isTraceBySerialNumber){
+            this.disOkButton = true;
+        }
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
@@ -727,7 +726,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
             toolNums: temp,
-            operationCustomPopupDTO: customPopupData
+            operationCustomPopupDTO: customPopupData,
+            inspectionQty : this.inspQty
         };
     }
     isNeedsFailChain() {
