@@ -86,13 +86,13 @@ public class RiTransactDAO extends BaseDAO{
     public boolean isRIHasReturnedAndAcceptedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
         StringBuilder sb = new StringBuilder( 1048 );
         sb.append( "Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
-                    " AND RI_TRANSACT.R_STATUS = 'A'\n" +
+                    " AND RI_TRANSACT.R_STATUS = 'A' \n" +
                     " AND RI_TRANSACT.BEGINNING_SN = :serialNumber \n" +
                     " AND RI_TRANSACT_SN IN \n" +
-                        " (SELECT MAX(RI_TRANSACT_SN)\n" +
+                        " (SELECT MAX(RI_TRANSACT_SN) \n" +
                         " FROM RI_TRANSACT\n" +
                         " WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
-                        " AND RI_TRANSACT.R_STATUS = 'A'\n" +
+                        " AND RI_TRANSACT.R_STATUS = 'A' \n" +
                         " AND RI_TRANSACT.BEGINNING_SN = :serialNumber) \n" );
         
         // Session session = sessionFactory.openSession();
@@ -100,7 +100,7 @@ public class RiTransactDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( RiTransact.class );
         query.setParameter( "businessUnit", businessUnit );
-        query.setParameter( "beginningSn", serialNumber );
+        query.setParameter( "serialNumber", serialNumber );
         
         RiTransact result = (RiTransact) query.uniqueResult();
         if(isNull(result)){
