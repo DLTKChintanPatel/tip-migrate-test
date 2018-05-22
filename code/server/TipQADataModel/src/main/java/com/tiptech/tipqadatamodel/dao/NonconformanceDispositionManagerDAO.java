@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcDispManagerHist;
+import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.Date;
@@ -16,6 +17,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -438,5 +440,42 @@ public class NonconformanceDispositionManagerDAO extends BaseDAO {
         Number result = (Number) query.uniqueResult();
         
         return result.longValue();
+    }
+    
+    public NclineD getLastNclineD(List<String> buList, List<String> partList, String serialNum) {
+        StringBuilder sb = new StringBuilder(1024);
+        
+        sb.append("SELECT NCLINE_D.* \n");
+        sb.append("FROM NONCONFORM \n");
+        sb.append("INNER JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+        sb.append("INNER JOIN NC_SERIAL_DISP ON NC_SERIAL_DISP.NCSN = NC_SERIAL_MASTER.NCSN \n");
+        sb.append("        AND NC_SERIAL_DISP.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN \n");
+        sb.append("        AND NC_SERIAL_DISP.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT \n");
+        sb.append("INNER JOIN NCLINE_D ON NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN \n");
+        sb.append("        AND NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER \n");
+        sb.append("        AND NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER \n");
+        sb.append("        AND NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT \n");
+        sb.append("WHERE NONCONFORM.NC_PN IN ( :partList ) \n");
+        sb.append("AND NONCONFORM.BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND NONCONFORM.NC_STATUS <> 'VD' \n");
+        sb.append("AND NC_SERIAL_MASTER.SN = :serialNum \n");
+        sb.append("ORDER BY NCLINE_D.NDATE DESC \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity(NclineD.class);
+
+        query.setParameterList( "buList", buList );
+        query.setParameterList( "partList", partList );
+        query.setParameter( "serialNum", serialNum );
+        
+        List<NclineD> qlist = query.list();
+        NclineD response = null;
+        if ( qlist != null && qlist.size() > 0 ) {
+            // most recent record
+            response = qlist.get( 0 );
+        } 
+        return response;
     }
 }
