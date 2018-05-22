@@ -161,7 +161,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.workOrderQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
-
+        if(!this.assignedSerialNumbers && this.dataObject.isTraceBySerialNumber){
+            this.disOkButton = true;
+        }
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
@@ -724,7 +726,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
             toolNums: temp,
-            operationCustomPopupDTO: customPopupData
+            operationCustomPopupDTO: customPopupData,
+            inspectionQty : this.inspQty
         };
     }
     isNeedsFailChain() {
@@ -1337,17 +1340,17 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                                     opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
                                 else if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection){
                                     opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
-                                }
+            }
                                 else if(serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing){
                                     opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
                                 }else{
                                     opMessage += " " + this.vari[0].NEEDS_TO_BE_COMPLETED;
-                                }
+                }
                                 opMessage += "\n";
                                 message += opMessage;
-                            }
+                }
                             this.additionalDataMessage += message;
-                        }
+                }
                     }
                     if(this.additionalDataMessage != ""){
                         this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED
@@ -1356,8 +1359,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
                 else{
                     this.selectedSerialNumberListUpdate(serialNumberList)
-                }
-            });
+            }
+        });
         }else{
             this.selectedSerialNumberListUpdate(serialNumberList);
         }

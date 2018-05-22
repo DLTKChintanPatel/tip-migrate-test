@@ -43,7 +43,7 @@
                 </div>
             </div>
             <div class="col-sm-1 zeroRightPadding zeroLeftPadding">
-                <button class="btn btn-md btn-md btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-md btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly || vm.disOkButton" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
         <hr>
