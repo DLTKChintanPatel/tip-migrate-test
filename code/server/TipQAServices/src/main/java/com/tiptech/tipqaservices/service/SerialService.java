@@ -1,0 +1,166 @@
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
+import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SerialDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.codehaus.plexus.util.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service( value = "SerialService" )
+@Scope( "singleton" )
+public class SerialService {
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
+
+    @Autowired
+    private InspectionDAO inspectionDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private NonconformanceDispositionManagerDAO nonconformanceDispositionManagerDAO;
+
+    @Autowired
+    private RiTransactDAO riTransactDAO;
+
+    @Autowired
+    private SerialDAO serialDAO;
+
+    @Autowired
+    private SnSetupDAO snSetupDAO;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    public SerialListResponseDTO serialDispositionValidation ( SerialDispositionRequestDTO req ) throws Exception {
+        String busUnit = req.getBusinessUnit();
+        if ( StringUtils.isEmpty( busUnit ) ) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        SerialListResponseDTO response = serialDispositionValidation( req.getPartNumber(), busUnit, req.getSerialList() );
+        return response;
+    }
+
+    public SerialListResponseDTO serialDispositionValidation ( String partNumber, String busUnit, List<String> serialList ) throws Exception {
+        List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
+        List<String> result = serialDispositionValidation( partNumber, buList, serialList );
+        SerialListResponseDTO response = new SerialListResponseDTO();
+        response.setSerialList( result );
+        return response;
+    }
+
+    // returns a list of failed validation serial numbers
+    public List<String> serialDispositionValidation ( String partNumber, List<String> buList, List<String> serialList ) throws Exception {
+        List<String> response = new ArrayList();
+
+        // get Item Master for part to know how to proceed
+        GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
+
+        List<GItemMaster> temp;
+        FindPartNumberRequestDTO dto;
+        List<String> partList = new ArrayList<>();
+        if ( "S".equals( master.getSerialNumberUniqueness() ) ) {
+            // get list from itemDAO
+            dto = new FindPartNumberRequestDTO();
+            dto.setSerialNumberUniqueness( "S" );
+            temp = itemDAO.findPartNumberList( buList, dto );
+            for ( int i = 0; i < temp.size(); i++ ) {
+                partList.add( temp.get( i ).getPartNumber() );
+            }
+        } else {
+            partList.add( partNumber );
+        }
+
+        // get disposition codes 
+        List<String> mrpList = new ArrayList<>();
+        mrpList.add( "S" );
+        mrpList.add( "D" );
+        mrpList.add( "R" );
+        List<GDispCodes> dispCodes = dispositionCodesDAO.getDispositionCodeList( buList, mrpList );
+        List<String> dCodes = new ArrayList<>();
+        if ( dispCodes != null ) {
+            for ( GDispCodes item : dispCodes ) {
+                dCodes.add( item.getDisCode() );
+            }
+        }
+
+        // get scrap op code
+        SnSetup snSetup = snSetupDAO.getSnSetup( buList.get( 0 ) );
+        String scrapOpCode = snSetup.getDfltScrapOpCode();
+        if ( scrapOpCode == null ) {
+            // if somehow not set, try default
+            scrapOpCode = "SCRAP";
+        }
+
+        // prep work done, time to iterate the sn list
+        for ( int i = 0; i < serialList.size(); i++ ) {
+            String serialNum = serialList.get( i );
+            //
+//            IntSnTransTmp istt = serialDAO.getLastSnTransTmp( buList, partList, serialNum );
+//            if ( istt != null && scrapOpCode.equals( istt.getOperation() ) ) {
+//                response.add( serialNum );
+//                continue;
+//            }
+            //
+            SnTransCurr stc = serialDAO.getSnTransCurr( buList, partList, serialNum );
+            if ( scrapOpCode.equals( stc.getLastOperation() ) ) {
+                response.add( serialNum );
+                continue;
+            }
+            //
+            NclineD nd = nonconformanceDispositionManagerDAO.getLastNclineD( buList, partList, serialNum );
+            if ( nd != null ) {
+                String disp = nd.getDisposition();
+                if ( dCodes.contains( disp ) ) {
+                    response.add( serialNum );
+                    continue;
+                }
+            }
+            //
+            IpTransact it = inspectionDAO.getLastIpTransact( buList, partList, serialNum );
+            if ( it != null ) {
+                if ( "S".equals( it.getMrpStatus() ) ) {
+                    response.add( serialNum );
+                    continue;
+                }
+            }
+            //
+            RiTransact rt = riTransactDAO.getLastRiTransact( buList, partList, serialNum );
+            if ( rt != null ) {
+                String rtMrp = it.getMrpStatus();
+                if ( "S".equals( rtMrp ) || "D".equals( rtMrp ) || "R".equals( rtMrp ) ) {
+                    response.add( serialNum );
+                    continue;
+                }
+            }
+
+        }
+
+        return response;
+    }
+
+}

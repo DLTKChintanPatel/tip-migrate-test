@@ -3,7 +3,6 @@ package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
-import com.tiptech.tipqaservices.dto.DataDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.service.IPInspectResultCSVFileGenerateService;
 import org.apache.logging.log4j.LogManager;

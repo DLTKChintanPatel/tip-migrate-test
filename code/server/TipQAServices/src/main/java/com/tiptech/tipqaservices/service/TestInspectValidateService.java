@@ -166,7 +166,7 @@ public class TestInspectValidateService {
                 serialScrapDestroyedRequestDTO.setStepOrder(requestDTO.getStepOrder());
                 serialScrapDestroyedRequestDTO.setStepOrderSub(requestDTO.getStepOrderSub());
                 SerialReworkScrapResponseDTO serialScrapDestroyedResponseDTO = testInspectService.getSerialDestroyedOrScrap(serialScrapDestroyedRequestDTO);
-                if(serialScrapDestroyedResponseDTO.getDestroyed()|| serialScrapDestroyedResponseDTO.getScrapped()){
+                if(!isNull(serialScrapDestroyedResponseDTO.getSerialNumberList()) && !serialScrapDestroyedResponseDTO.getSerialNumberList().isEmpty()){
                     isSuccessful = false;
                     response.setFailedSerialNumList(serialScrapDestroyedResponseDTO.getSerialNumberList());
                     message.append("SERIAL_NUM_CANNOT_BE_TRANSACTED");

@@ -95,7 +95,7 @@ import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
@@ -324,8 +324,8 @@ public class InspectionService {
         return response;
     }
     
-    public IPWorkOrderSerialListResponseDTO getWorkOrderSerialList(IPWorkOrderSerialListRequestDTO req) {
-        IPWorkOrderSerialListResponseDTO response = new IPWorkOrderSerialListResponseDTO();
+    public SerialListResponseDTO getWorkOrderSerialList(IPWorkOrderSerialListRequestDTO req) {
+        SerialListResponseDTO response = new SerialListResponseDTO();
         if ( "T".equals( req.getReinspect() ) ) {
             List<String> serialList = new ArrayList<>();
             Set<String> sset = new HashSet();
@@ -343,55 +343,6 @@ public class InspectionService {
             List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
             response.setSerialList( list );
         }
-        return response;
-    }
-    
-    public List<String> serialDispositionValidation(String partNumber, List<String> buList, List<String> serialList) {
-        List<String> response = new ArrayList();
-        
-        // get Item Master for part to know how to proceed
-        GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
-        
-        List<GItemMaster> temp;
-        FindPartNumberRequestDTO dto;
-        List<String> partList = new ArrayList<>();
-        switch ( master.getSerialNumberUniqueness() ) {
-            case "S":
-                // get list from itemDAO
-                dto = new FindPartNumberRequestDTO();
-                dto.setSerialNumberUniqueness( "S" );
-                temp = itemDAO.findPartNumberList( buList, dto );
-                for ( int i = 0; i < temp.size(); i++ ) {
-                    partList.add( temp.get( i ).getPartNumber() );
-                } 
-                break;
-            case "F":
-                dto = new FindPartNumberRequestDTO();
-                dto.setPartFamily( master.getPartFamily() );
-                temp = itemDAO.findPartNumberList( buList, dto );
-                for ( int i = 0; i < temp.size(); i++ ) {
-                    partList.add( temp.get( i ).getPartNumber() );
-                }
-                break;
-            default:
-                partList.add( partNumber );
-                break;
-        }
-        
-        // get disposition codes 
-        List<String> mrpList = new ArrayList<>();
-        mrpList.add("S");
-        mrpList.add("D");
-        mrpList.add("R");
-        List<GDispCodes> dispCodes = dispositionCodesDAO.getDispositionCodeList( buList, mrpList );
-        
-        // prep work done, time to iterate the sn list
-        for ( int i = 0; i < serialList.size(); i++ ) {
-            String serialNum = serialList.get( i );
-            //
-            
-        }
-        
         return response;
     }
     
