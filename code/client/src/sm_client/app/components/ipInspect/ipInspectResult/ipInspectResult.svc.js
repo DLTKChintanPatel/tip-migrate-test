@@ -2,8 +2,9 @@
 import $log from 'hlog';
 
 class ipInspectResultService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
 
     getIPInspectDTO(params) {
@@ -193,10 +194,10 @@ class ipInspectResultService {
             }
         ]
     }
-    static factory(dataService) {
-        return new ipInspectResultService(dataService);
+    static factory(dataService, $q) {
+        return new ipInspectResultService(dataService, $q);
     }
 }
 
-ipInspectResultService.factory.$inject = ['dataService'];
+ipInspectResultService.factory.$inject = ['dataService', '$q'];
 export default ipInspectResultService;

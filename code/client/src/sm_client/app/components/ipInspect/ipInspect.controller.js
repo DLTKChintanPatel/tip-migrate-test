@@ -1260,6 +1260,33 @@ class IpInspectController extends ComponentController {
             }
         });
     }
+
+    updateNC(defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType){
+        if(ncStatus == "NEW"){
+            //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
+            this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
+                if(response){
+                    this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType); 
+                }
+            })
+        } else{
+            //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
+            this.dataService.reverseNonconformance(ncNumber, businessUnit, loginId).then(response =>{
+                if(response){
+                     this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
+                         this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);    
+                     })
+                }
+            })
+        }    
+    }
+
+    navigateToCreate(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType){
+        var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, fromStateData: ipStateData, ncType:ncType};
+        $log.info('app.shopfloorexecution.sfenonconformance.sfencidentification', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType]);
+        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+    };
+
 }
 
 export default IpInspectController;

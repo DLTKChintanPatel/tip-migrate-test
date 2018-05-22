@@ -49,7 +49,7 @@
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNC()"  ><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
@@ -138,7 +138,7 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNC()"  ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].REVERSE}}</div></button>
@@ -178,7 +178,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">Existing Nonconformances</h5>
+                <h5 class="modal-title text-center">{{ vm.vari[0].EXISTING_NONCOFORMANCES }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -188,9 +188,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >Cancel</button>
-                <button type="button" class="btn-sm" ng-click="vm.addToExistingNc()">Add to Existing</button>
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNewNC()">Create New NC</button> 
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].CANCEL }}</button>
+                <button type="button" class="btn-sm" ng-click="vm.addToExistingNc()">{{ vm.vari[0].ADD_TO_EXISTING }}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.createNewNC()">{{ vm.vari[0].CREATE_NEW_NC }}</button> 
             </div>
         </div>
     </div>
@@ -201,7 +201,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title ">Select Criteria to Create NC</h5>
+                <h5 class="modal-title ">{{ vm.vari[0].SELECT_CRITERIA_TO_CREATE_NC }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -211,8 +211,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >Cancel</button>
-                <button type="button" class="btn-sm"  ng-click="vm.getNcTypeListForNCCreation()" ng-disabled="!vm.hasSelected">Create NC</button> 
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].CANCEL }}</button>
+                <button type="button" class="btn-sm"  ng-click="vm.getNcTypeListForNCCreation()" ng-disabled="!vm.hasSelected">{{ vm.vari[0].CREATE_NC }}</button> 
             </div>
         </div>
     </div>
@@ -241,7 +241,7 @@
     </div>
 </div>
 
-
+<!-- Warning Yes/No Modal -->
 <div class="modal" id="warningMessageYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">

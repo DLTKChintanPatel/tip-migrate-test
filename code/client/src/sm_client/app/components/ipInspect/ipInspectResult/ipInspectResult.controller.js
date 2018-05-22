@@ -5,6 +5,7 @@ import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsData } from '../../grid/grid.controller';
 import dataManager from '../../woList/dataManager/dataManager';
+import lodash from 'lodash';
 
 
 class IpInspectResultController extends IpInspectController{
@@ -13,7 +14,7 @@ class IpInspectResultController extends IpInspectController{
 
         this.domain = ipinspectdomain;
         this.restService = restService;
-        
+        this.state = $state
         this.userData = this.dataService.getUser().getUserData();
 
         this.ipInspectResultService = ipInspectResultService;
@@ -51,6 +52,7 @@ class IpInspectResultController extends IpInspectController{
         this.criteriaSelectGridData = [];
         this.ncTypeListGridData = [];
         this.failedCritList = [];
+        this.selectedCriteria = [];
         this.openNcList =[]
         this.hasSelected = false;
         
@@ -77,7 +79,7 @@ class IpInspectResultController extends IpInspectController{
                 angular.element('#warningMessage').modal('show');
             } else {
                 self.domain.inspectDetails = data; // TODO
-                self.traceableRecord = ((self.domain.inspectDetails.ipRec.isSerialized == 'T' || self.domain.inspectDetails.ipRec.isLotControlled == 'T')) ? true : false; //to decide which is serialized
+                self.traceableRecord = (self.domain.inspectDetails.ipRec.isSerialized == 'T') ? true : false; //to decide which is serialized
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
@@ -655,12 +657,12 @@ class IpInspectResultController extends IpInspectController{
         });
     }
 
-    createNC(){
+    createNCFromIP(){
         this.getAvailableNcCriteria();
         if(this.failedCriteria.length > 0){
             if (this.traceableRecord && this.serialList.length === 1) {
                 this.ipInspectResultService.getOpenNcData(this.domain.inspectDetails.ipRec.workOrder, this.serialList[0].serialNum, this.domain.inspectDetails.ipRec.businessUnit).then(result => {
-                    if (result.nonconformanceList && result.nonconformanceList.length > 0) {
+                    if (result.nonconformanceList && result.nonconformanceList.length > 0 && this.domain.ncPwAdmin.allowLinkIpToNc == "T") {
                         this.openNcData = result.nonconformanceList;
                         this.promptForNcCreation("save");
                     } else {
@@ -736,6 +738,9 @@ class IpInspectResultController extends IpInspectController{
     //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
     //is used to indicate if we are saving the inspection or trying to complete the inspection.
     openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode){
+        this.ncStatus = ncStatus
+        this.ncNumber = ncNumber
+        this.processMode = processMode
         //If we are looping back from NC Create, exculde NCs already used. 
         let unUsed = this.failedCriteria.filter(row =>{
             return row.consumed === false;
@@ -748,7 +753,63 @@ class IpInspectResultController extends IpInspectController{
         setTimeout(() => {
             getGridInstance(this.selectCriteriaGridContainer).refresh();}
         ,2000);
-       
+        
+        // const param = {
+        //     ipDetailEntryStateParameters: this.entryStateParameters,
+        //     saveInspectionRowRequestDTO: null,
+        //     failedCriteria: this.failedCriteria,
+        //     ipRecordData: {
+        //         operationCode: this.data.operation,
+        //         stepOrder: this.data.stepOrder,
+        //         stepOrderSub: this.data.subStepOrder,
+        //         serialList: this.data.serialList,
+        //         isSerialized: this.isSerialized,
+        //         lotQty: this.data.lotQty,
+        //         businessUnit: this.data.businessUnit,
+        //         loginId: this.data.loginId,
+        //         ipsn: this.data.ipsn,
+        //         factoryCode: this.data.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+        //         location: this.data.location,
+        //         programCode: this.data.programCode,
+        //         workCenter: this.data.workCenter,
+        //         contract: this.data.contract,
+        //         commRefNum: this.data.commRefNum,
+        //         project: this.data.project,
+        //         partCriticalityCode: this.data.partCriticalityCode,
+        //         drawingRev: this.data.drawingRev,
+        //         ipSetup: {    //JPC 4/4/16 ID#32281 make sure it picks up the correct memo.
+        //             reqCritApproval: this.data.ipSetup.reqCritApproval
+        //         },
+        //         ipTypeObj: {
+        //             critRmrkToNc: this.data.ipTypeObj.critRmrkToNc,
+        //             critInstToNc: this.data.ipTypeObj.critInstToNc,
+        //             critInstHeaderToNc: this.data.ipTypeObj.critInstHeaderToNc,
+        //             critRmrkHeaderToNc: this.data.ipTypeObj.critRmrkHeaderToNc
+        //         }
+        //     },
+        //     measurementRows: this.failedCritList,
+        //     allCriteriaUsed: false,
+        //     //mwi 6/8/2016 #31965 - used in the nc create screens to determine if we can complete the inspection
+        //     //we do not want to complete the inspection if we have not processed all of the criteria
+        //     allCriteriaProcessed: critList.length == 0,
+        //     //mwi 6/6/2016 - added new parameters for use in ipnccriteriaselect
+        //     processMode: processMode,
+        //     ncStatus: ncStatus,
+        //     ncNumber: ncNumber,
+        //     saveMode: saveMode
+        // }
+
+       this.allCriteriaUsed = false
+        if (!this.traceableRecord) {  //For Non-serialized W/O all criteria are used to generate the NC.
+            this.allCriteriaUsed = true; 
+            this.selectedCriteria = angular.merge([], this.failedCriteria);
+            this.generateNC();
+        } else {
+            //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
+            setTimeout(()=>{
+                getGridInstance(this.selectCriteriaGridContainer).selectAll();                       
+            }, 250);             
+        } 
     }
 
     getSelectCriteriaGridConfig(){
@@ -859,6 +920,10 @@ class IpInspectResultController extends IpInspectController{
                         if(data.ncTypeList.length > 1 || data.ncTypeList.length == 0){
                             angular.element( '#ncTypeSelectModal' ).modal( 'show' );
                         }
+                        else if(data.ncTypeList.length == 1){
+                            this.selectedNcType = this.ncTypeListGridData[0]
+                            this.onclickCreateNC();
+                        }
                     }
                     else{
                         this.ncTypeListGridData = []
@@ -907,6 +972,290 @@ class IpInspectResultController extends IpInspectController{
         };
         return gridConfig;
     }
+
+    ncTypeSelectOkClick(){
+        this.selectedNcType = gridGetSelectedRowsData(this.selectCriteriaGridContainer)[0]
+    }
+
+    onclickCreateNC() {
+        $log.info('Create NC Onclick');
+        let selectedKeys = gridGetSelectedRowKeys(this.selectCriteriaGridContainer)  //Only gives the Key row. 
+        $log.info('Selected key row: ', selectedKeys);
+        if (selectedKeys.length > 0) {            
+            //Get the rest of the criteria rows from the serial key.
+            this.selectedCriteria = []; 
+            let crits = []; 
+            selectedKeys.forEach(key =>{
+                if (this.traceableRecord) {
+                    crits = this.criteriaSelectGridData.filter(row =>{
+                        if (row.serialNumber == key.serialNumber) {
+                            row.consumed = true; 
+                        }
+                        return row.serialNumber === key.serialNumber;
+                    });
+                } else {
+                    crits = this.criteriaSelectGridData.filter(row =>{
+                        if (row.critCode === key.critCode) {
+                            row.consumed = true; 
+                        }
+                        return row.critCode === key.critCode;
+                    });                    
+                }
+                if (angular.isArray(crits)) {
+                    this.selectedCriteria = this.selectedCriteria.concat(crits);
+                } else {
+                    this.selectedCriteria.push(crits);
+                }
+            }) 
+            //Has the user selected all the criteria?
+            this.allCriteriaUsed = this.criteriaSelectGridData.every(row => {
+                return row.consumed === true;
+            });
+            $log.info('All criteria used? ', this.allCriteriaUsed);
+            this.generateNC();
+        }
+    }
+
+    generateNC() {          
+        $log.info('Selected Criteria: ', this.selectedCriteria);                   
+        //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
+        let prevCrit = {};
+        var uniqueCriteriaList = [];
+        //JPC 4/8/16 ID#31949 Sort criteria by critCode, critSn, and critType so finding unique list works.
+        this.sortSelectedByCriteria();
+        this.selectedCriteria.forEach(row => {   
+            var crit = {
+                critCode: row.critCode, 
+                critSN: row.critSN, 
+                critType: row.critType
+            };
+            var diff = !angular.equals(crit, prevCrit);
+            if (diff){
+                prevCrit = crit;
+                var currentCriteria = this.selectedCriteria.filter(r =>{
+                    return (r.critCode === row.critCode) && (r.critSN === row.critSN) && (r.critType === row.critType) && (r.serialNumber)
+                })
+                var serials = [];
+                if (this.traceableRecord) {                    
+                    var c = currentCriteria.forEach(r =>{
+                        serials.push(r.serialNumber)
+                    })
+                    serials = lodash.uniq(serials);
+                }                                      
+                row.serials = serials;
+                uniqueCriteriaList.push(row);                     
+            }             
+        });
+
+        $log.info('GenerateNC, unique Criteria selected: ', uniqueCriteriaList);
+        if (this.inspectionData.ipTypeObj.critInstToNc === 'T') {
+            //Get instructions for each unique criteria.
+            let insturctionsListRequest = {
+                instructions: []
+            };            
+            //Build the request for each row.  Only one call to the server for all the Instruction memo text.  
+            uniqueCriteriaList.forEach(row =>{
+                if (row.instructionsMTSN != null && row.instructionsMTSN > 0) {                    
+                    let instructionParams = {
+                        critType: row.critType,
+                        critSN: row.critSN,
+                        critCode: row.critCode,
+                        critRev: row.critRev,
+                        businessUnit: row.originatingBusinessUnit,
+                        reqCritApproval: this.inspectionData.ipSetup.reqCritApproval,
+                        memoRequestDTO: {
+                            rStatus: 'A',
+                            mtsn: row.instructionsMTSN,
+                            moduleType: 'IP'
+                        }
+                    };
+                    insturctionsListRequest.instructions.push(instructionParams);
+                };
+            });
+            //Call server using insturctionsListRequest.
+            this.dataService.getIPInstructionsTextList(insturctionsListRequest).then(response =>{
+                if (response.data.message) {
+                    this.warningMessage = response.message;
+                    angular.element('#warningMessage').modal('show');                    
+                } else {
+                    this.createNC(uniqueCriteriaList, response.data);                        
+                }
+            });                                
+        } else {
+            this.createNC(uniqueCriteriaList, null);
+        }
+    }
+
+    createNC(uniqueCriteriaList, instructionsList){
+        //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
+        //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
+        // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
+        //     this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
+        //     this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
+        //      this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
+        //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.    
+        // }        
+        let serials = [];
+        this.selectedCriteria.forEach(row =>{
+            if(row.serialNumber){
+                serials.push(row.serialNumber)                    
+            }
+        });
+        serials = lodash.uniq(serials);
+        
+        //Make a list of unique serial numbers for the TraceableElements. 
+        var traceableElements = [];
+        serials.forEach(sn => {
+            const transactSN = lodash.find(this.serialList, {'serialNum': sn});
+            traceableElements.push({
+                businessUnit: this.inspectionData.ipRec.businessUnit,
+                transactSn: 0,
+                serialNumber: sn,
+                dateCode: null,
+                heatCode: null,
+                lotCode: null,
+                traceCode: null,
+                quantity: 1,
+                modLinkTransactSn: transactSN.ipTransactSn,
+                modLinkFrom: "IP"
+            })                            
+        })
+        
+        var defects = [];                
+        
+        uniqueCriteriaList.forEach(row =>{
+            if (instructionsList) {  //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+
+                const arow = instructionsList.instructions.filter(textRow =>{
+                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
+                })
+                row.instructions = "";                
+                if(angular.isArray(arow) && arow.length > 0){
+                    if (this.inspectionData.ipTypeObj.critInstHeaderToNc === 'T') {
+                        row.instructions = "Criteria Instructions: \n";
+                    }
+                    let htmlText = arow[0].memoHtml;
+                    let wrapped = $("<div>" + htmlText + "</div>");
+                    wrapped.find("meta").remove();
+                    wrapped.find("title").remove();
+                    row.instructions = row.instructions.concat(wrapped.html());                          
+                }
+            } else {
+                row.instructions = "";
+            }
+            let resultText = "";
+            if (this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
+                if (this.inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
+                    resultText = "Remarks: \n";
+                }
+                resultText = resultText.concat(row.result ? row.result : "");
+            }
+            let serials = null;
+            serials = row.serials;  //Pass serials for A or V measurementType. 
+            var critHeader = "";
+            if (row.measurementType === 'V'){
+//                serials = row.serials;
+                critHeader = "Criteria Code: ".concat(row.critCode).concat(" | Criteria Description: ")
+                    .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target)
+                    .concat(" | Max: ").concat(row.specMax).concat("\n");
+                let measurements = this.measurementRows.filter( c => {
+                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;                    
+                })
+                measurements.forEach(m =>{
+                    if (m.serialNumber) {
+                        critHeader = critHeader.concat("SN: ").concat(m.serialNumber).concat(" | ");    
+                    }
+                    critHeader = critHeader.concat("Piece: ").concat(m.piece)
+                        .concat(" |  Variable: ").concat(m.measure).concat("\n");
+                })
+            }
+            defects.push({
+                critCode: row.critCode,
+                critSN: row.critSN,
+                critType: row.critType,
+                defectCode: row.defectCode,
+                failQty: row.failQty,
+                instructions: row.instructions,
+                defectLocation: "",
+                remarks: resultText,
+                measurementText: critHeader,
+                loginId: this.inspectionData.ipRec.loginId,
+                modLinkFrom: "IP",
+                modLinkSn: this.inspectionData.ipRec.ipsn,
+                serials: serials                        
+            })
+        })
+        const nonconformanceListDto = {
+            modLinkSn: this.inspectionData.ipRec.ipsn,
+            modLinkFrom: "IP",
+            isSerialized: this.domain.inspectDetails.ipRec.isSerialized == "T",
+            lotQty: this.inspectionData.ipRec.lotQty,
+            ncType: this.selectedNcType ? this.selectedNcType.typeCode : "",
+            ncTypeRev: this.selectedNcType ? this.selectedNcType.typeRev : 0,
+            traceableElements: traceableElements,
+            defects: defects,
+            factoryCode: this.inspectionData.ipRec.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+            location: this.inspectionData.ipRec.location,
+            programCode: this.inspectionData.ipRec.programCode,
+            workCenter: this.inspectionData.ipRec.workCenter,
+            contract: this.inspectionData.ipRec.contract,
+            commRefNum: this.inspectionData.ipRec.commRefNum,
+            project: this.inspectionData.ipRec.project,
+            partCriticalityCode: this.inspectionData.ipRec.partCriticalityCode,
+            drawingRev: this.inspectionData.ipRec.drawingRev
+        }
+        if (this.isSerialized) {
+            //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
+            if(this.processMode == "update"){
+                // super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);
+            } else{
+                // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
+            }                                    
+        } else {
+            //JPC 4/15/16 ID#32326 If non-serialized then 
+            // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria. 
+            if (nonconformanceListDto.defects.length == 1) {
+                nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
+            } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty. 
+                let failedFullQty = nonconformanceListDto.defects.some(defect =>{
+                    return defect.failQty == this.ipRecordData.lotQty;                     
+                });
+                if (failedFullQty) {
+                    nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
+                }
+            }
+            // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit; 
+            // this.entryStateParams.ipsn = this.ipRecordData.ipsn; 
+            // this.navigateToQtySelect(nonconformanceListDto, this.inspectionData);
+        }
+    }
+
+    sortSelectedByCriteria() {  //JPC 4/6/16 ID#31949
+        this.selectedCriteria.sort((a,b) =>{
+            let v1 = 0;
+            if (a.critCode > b.critCode){
+                v1 = 1;
+            }
+            if (a.critCode < b.critCode){
+                v1 = -1;
+            }
+            if (v1 === 0) {
+                let v2 = a.critSN - b.critSN;
+                if (v2 === 0) {
+                    if(a.critType > b.critType){
+                        return 1;
+                    }
+                    if (a.critType < b.critType){
+                        return -1;
+                    }
+                    return 0;
+                } else {
+                    return v2;
+                }
+            } 
+            return v1;
+        });                  
+    }  
     
 }
 

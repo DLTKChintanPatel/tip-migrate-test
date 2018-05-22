@@ -29,6 +29,7 @@ class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
+        this.$state = $state;
         this.name = 'ncIdentification';
         $log.info( this.$state.includes.params );
         this.stateParams = $stateParams;
@@ -78,6 +79,10 @@ class NcIdentificationController extends NonconformanceController {
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
         this.serialsAlreadyAssigned = false;
+        // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
+        //     this.domain.setNcType(this.stateParams.ncType);
+        //     this.isFrom
+        // }
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncIdent tip:logout" );
