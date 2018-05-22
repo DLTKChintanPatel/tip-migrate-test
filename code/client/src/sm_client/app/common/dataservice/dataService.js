@@ -2677,7 +2677,19 @@ class DataService {
     }
 
     ipInspectionSave(params){
-        return this.doPut('/IPInspection/save', params)
+        return this.doPut('/IPInspection/save', params);
+    }
+
+    getAllCustomElements ( params ) {
+        return this.doPut('dataCapture/getAllElements', params);
+    }
+
+    createElement ( params ) {
+        return this.doPut('dataCapture/createElement', params);
+    }
+
+    deleteElement ( params ) {
+        return this.doPut('dataCapture/deleteElement', params);
     }
 
 
