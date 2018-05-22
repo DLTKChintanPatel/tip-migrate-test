@@ -2169,7 +2169,7 @@ LINE_SEPARATOR = Line Separator
 SECTION_HEADER = Section Header
 RADIO_SELECT = Radio Select
 INSPQTY_WARRING = Inspection Quantity should not be a greater than the Work Order Lot Quantity.CSV_CREATED = A.csv label file has been created in Downloads folder.ENABLE_CUSTOM_DATA_CAPTURE_OPERATION = Enable Custom Data Capture for this Operation
-PREVENT_PROCESS_OPEN_NC_SN = One or more open Nonconformance exist for one or more Serial Numbers (%serialNumbers%) associated with this Work Order. Inspection and/or Shop Floor Manufacturing transactions are not allowed until the Nonconformance are closed
+PREVENT_PROCESS_OPEN_NC_SN = One or more open Nonconformance exist for one or more Serial Numbers (%1%) associated with this Work Order. Inspection and/or Shop Floor Manufacturing transactions are not allowed until the Nonconformance are closed
 LEFT_CNT_REQUIRED = Left pane must contain at least: %1%
 RIGHT_CNT_REQUIRED = Right pane must contain at least: %1%
 NO_SERIALNUM_FOR_YOU = No serial numbers are available at this time.
@@ -2178,3 +2178,9 @@ NO_USE_SERIALS = The selected Serial Number(s) (%1%) have been dispositioned as 
 MAX_NC_LINES = You have already created the maximum number of NC Lines. Please delete one and try again.
 NC_REQUIRES_SERIAL_NUMBERS = NC Type requires Serial Numbers but Work Order has none assigned.
 PRINT_A_LABEL = Print a label?
+SN_OPERATIONS_NOT_COMPLETED = One or more prior operation steps have not been completed for one or more Serial Numbers selected. This Operation Code does not allow out of sequence work until all prior operations are complete.\n Additional Data:
+NEEDS_MFG_AND_INSPECTION_SIGNOFF = needs to be signed off by Inspection and Manufacturing
+NEEDS_INSPECTION_SIGNOFF = needs to be signed off by Inspection
+NEEDS_MANUFACTURE_SIGNOFF = needs to be signed off by Manufacturing
+NEEDS_TO_BE_COMPLETED = needs to be completed
+
