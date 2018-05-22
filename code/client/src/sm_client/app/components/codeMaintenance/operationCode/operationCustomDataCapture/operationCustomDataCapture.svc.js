@@ -500,8 +500,8 @@ class OperationCustomDataCaptureService {
         return this.dataService.getAllCustomElements( params ).then( result => result.data );
     }
 
-    createElement ( params ) {
-        return this.dataService.createElement( params ).then( result => result.data );
+    updateElement ( params ) {
+        return this.dataService.updateElement( params ).then( result => result.data );
     }
 
     deleteElement ( params ) {

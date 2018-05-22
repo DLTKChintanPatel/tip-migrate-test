@@ -2684,8 +2684,8 @@ class DataService {
         return this.doPut('dataCapture/getAllElements', params);
     }
 
-    createElement ( params ) {
-        return this.doPut('dataCapture/createElement', params);
+    updateElement ( params ) {
+        return this.doPut('dataCapture/createOrUpdateElement', params);
     }
 
     deleteElement ( params ) {

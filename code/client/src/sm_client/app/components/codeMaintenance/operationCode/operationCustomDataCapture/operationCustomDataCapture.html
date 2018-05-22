@@ -103,12 +103,16 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label>
                             <input type="text" class="form-control" ng-model="vm.radioGroupOptions">    
                         </div>
+                        <div class="col-md-6 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label>
+                            <input type="text" class="form-control" ng-model="vm.dropDownOptions">    
+                        </div>
                         <div class="row col-md-6 col-sm-6">
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
                                 <input type="checkbox" ng-model="vm.isRequired"  ng-attr-title="{{vm.vari[0].REQUIRED}}"/> <label>{{vm.vari[0].REQUIRED}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
-                                <input type="checkbox" ng-model="vm.isMruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
+                                <input type="checkbox" ng-model="vm.mruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
                             </div>
                         </div>
                     </div>
@@ -140,5 +144,6 @@
         </div>
     </div>
 </div>
+
 
     

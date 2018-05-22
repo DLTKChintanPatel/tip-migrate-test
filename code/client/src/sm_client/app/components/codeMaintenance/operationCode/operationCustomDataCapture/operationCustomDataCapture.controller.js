@@ -11,21 +11,21 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
         this.domain = operationcodedomain;
-
+        let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
-            self1.vari = self.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
-            self1.initializeVariables();
+            self.initializeVariables();
         } );
         super.activate();
-        this.loadElements();
         this.initializeVariables();
+        this.loadElements();
     }
 
     loadElements () {
         let params = {
-            moduleFk: this.operationRecord.GOperationPk,
+            moduleFk: this.operationRecord.goperationPk,
             moduleRev: this.operationRecord.revision
         };
         this.customDataCaptureView = {};
@@ -33,8 +33,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if ( data && data.length > 0 ) {
                 this.customDataCaptureView = data;
                 for(let i=0; i< this.customDataCaptureView.length; i++){
+                    //
+                    this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T"? true : false;
+                    this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T"? true : false;
+                    this.customDataCaptureView[i].isReadOnly = false;  
+                    this.customDataCaptureView[i].isVisible = true;
+                    //Convert String to JSON object
                     if(this.customDataCaptureView[i].attributes){
-                        let lData = JSON.parse(data.ldata);
+                        let lData = JSON.parse(this.customDataCaptureView[i].attributes);
                         for(var key in lData) {
                             this.customDataCaptureView[i][key] = lData[key];
                         }
@@ -42,37 +48,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 }
             }
         });
-        // [
-        //     {
-        //         "id":            "PART_NUMBER",
-        //         "elementType":   "input",
-        //         "label":         "Part Number",
-        //         "isVisible":     true,
-        //         "isReadOnly":    false,
-        //         "isRequired":    false,
-        //         "drawRedBorder": false,
-        //         "maxlength":     '255'
-        //     },
-        //     {
-        //         "id":            "SUPPLIER",
-        //         "elementType":   "input",
-        //         "label":         "Supplier",
-        //         "isVisible":     true,
-        //         "isReadOnly":    false,
-        //         "isRequired":    false,
-        //         "drawRedBorder": false
-        //     },
-        //     {
-        //         "id":            "SITE_CODE",
-        //         "elementType":   "input",
-        //         "label":         "Site Code",
-        //         "isVisible":     true,
-        //         "isReadOnly":    false,
-        //         "isRequired":    false,
-        //         "drawRedBorder": false
-        //     }
-        // ];
-
         this.initUISortingOptions();
     }
 
@@ -97,8 +72,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.maxlength = "";
         this.defaultSelectedOption = "";
         this.isRequired = false;
-        this.isMruCapable = false;
+        this.mruCapable = false;
         this.radioGroupOptions = "";
+        this.dropDownOptions = "";
         this.elementTypes = [
             { "id": 'input', "name": this.vari[0].TEXT_FIELD },
             { "id": 'textarea', "name": this.vari[0].TEXT_BOX },
@@ -119,15 +95,26 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     addCustomElement () {
         let newElement = {};
-        newElement.id = this.label; //must
+        newElement.moduleName = "SN";
+        newElement.moduleFk = this.operationRecord.goperationPk;
+        newElement.moduleRev = this.operationRecord.revision;
+        newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id;
         newElement.label = this.label;
         newElement.isVisible = true; //must
         // newElement.isReadOnly = false;  
         newElement.isRequired = this.isRequired;
-        // newElement.maxlength = this.maxlength;
-        // newElement.value = this.defaultSelectedOption;
-        // newElement.radioGroupOptions = this.radioGroupOptions.split( ',' );
+        newElement.mruCapable = this.mruCapable;
+        newElement.maxlength = this.maxlength;
+        newElement.numMaxValue = this.numMaxValue;
+        newElement.numMinValue = this.numMinValue;
+        newElement.defaultSelectedOption = this.defaultSelectedOption;
+        newElement.radioGroupOptions = this.radioGroupOptions.split( ',' );
+        newElement.dropdownselection = this.dropDownOptions.split( ',' );
+
+        //Prepare data to send to server-- start
+        let params = angular.copy(newElement);
+        //create clob---Start
         let customAttributes = {};
         if(this.maxlength){
             customAttributes.maxlength = this.maxlength;
@@ -144,19 +131,29 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if(this.radioGroupOptions){
             customAttributes.radioGroupOptions = this.radioGroupOptions.split( ',' );
         }
-        newElement.customAttributesString = JSON.stringify(customAttributes);
-        this.operationCustomDataCaptureService.createElement( params ).then(data => {
+        if(this.dropDownOptions){
+            customAttributes.dropdownselection = this.dropDownOptions.split( ',' );
+        }
+        params.attributes = JSON.stringify(customAttributes);
+        //create clob---End
+        params.isRequired = newElement.isRequired? "T" : "F";
+        params.mruCapable = newElement.mruCapable? "T" : "F";
+        //Prepare data to send to server-- end
+        this.operationCustomDataCaptureService.updateElement( params ).then(data => {
             let message = data.message;
             if(message){    
                 this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
-                angular.element('#warningMess').modal('show');                       
+                angular.element('#operationCustomDataCaptureWarningModal').modal('show');                       
             }
             else{
                 if(data.element){
-                    angular.merge(newElement, data.element);
-                    this.customDataCaptureView.push( newElement );
-                    this.initializeVariables();
+                    newElement.guiElementsPk = data.element.guiElementsPk;
+                    newElement.id = newElement.guiElementsPk;
+                    newElement.guiCustomRecordsFk = data.element.guiCustomRecordsFk;
                 } 
+                // angular.merge(newElement, data.element);
+                this.customDataCaptureView.push( newElement );
+                this.initializeVariables();
             }
             angular.element( '#addCustomElement' ).modal( 'hide' );
         });

@@ -33,21 +33,21 @@ class OperationCodeQueryController extends OperationCodeController {
         }
         this.launchExternalType = ""
         this.activeRecords = "A"
-        this.appliesToIp ="F"
+        this.appliesToIp ="T"
         this.appliesToNc = "F"
-        this.appliesToRouting = "F"
+        this.appliesToRouting = "T"
         this.appliesToSpc = "F"
         this.useAsDevhistRec = "F"
         this.opControlFromHost = "F"
         this.opControlInspection = "F"
-        this.opControlManufacturing = "F"
+        this.opControlManufacturing = "T"
         this.opControlOsp = "F"
         this.reworkStep = "F"
 
         this.operationCode = ""
         this.operationDesc = ""
         this.routeCode = ""
-        this.useForFaiProcessing = "F"
+        this.useForFaiProcessing = "T"
 
 
         this.domain.deleteDisable = true
