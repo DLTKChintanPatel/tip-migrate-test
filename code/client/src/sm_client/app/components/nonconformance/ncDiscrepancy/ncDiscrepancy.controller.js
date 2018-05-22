@@ -1,4 +1,4 @@
-// LINT_TAG 6C47AFE8BEAF5D19B3C7F9600C69A5B46CDCFCE7DDA87B11F38FB714C79C637
+// LINT_TAG 9DDE4869BED0B88A506D09412FEAE83F797C98B1661A34765C22D7C580F11F28
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1224,17 +1224,18 @@ class ncDiscrepancyController extends NonconformanceController {
 
     clickAdd () {
         $log.info( 'clickAdd' );
+        let self = this;
         if ( this.scope.letterHighest === 'ZZ' ) {
             this.warningMessage = this.vari[0].MAX_NC_LINES;
             angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
             return;
         }
         this.saveData().then( function () {
-            this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter( this.scope.letterHighest ) + 1 : 0;
-            this.ncLineItem =
+            self.scope.currentNumber = self.scope.currentNumber != -1 ? self.getNumberFromLetter( self.scope.letterHighest ) + 1 : 0;
+            self.ncLineItem =
                 {
-                    "ncsn":                       this.ncRecord.ncsn,
-                    "ncLetter":                   this.getLetterFromNumber( this.scope.currentNumber ),
+                    "ncsn":                       self.ncRecord.ncsn,
+                    "ncLetter":                   self.getLetterFromNumber( self.scope.currentNumber ),
                     "lineQty":                    0,
                     "causeCode":                  '',
                     "disposition":                '',
@@ -1247,7 +1248,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     "popupComplete":              'F',
                     "defectQty":                  0,
                     "attachmentGrp":              0,
-                    "businessUnit":               this.userData.businessUnit,
+                    "businessUnit":               self.userData.businessUnit,
                     "defectLocation":             '',
                     "complainCode":               '',
                     "revision":                   1,
@@ -1258,7 +1259,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     "processCode":                '',
                     "isPopupRevised":             'F',
                     "isAttachmentRevised":        'F',
-                    "detailTaskPlanReq":          this.ncType.activateDis == 'F' ? this.ncType.activateTaskPlanningDis : 'F',
+                    "detailTaskPlanReq":          self.ncType.activateDis == 'F' ? self.ncType.activateTaskPlanningDis : 'F',
                     "isLetterDeleted":            'F',
                     "referenceDesignator":        null,
                     "investigationMtsn":          0,
@@ -1274,24 +1275,28 @@ class ncDiscrepancyController extends NonconformanceController {
                     "ncDesc":                     '',
                     "ncInvestigation":            ''
                 };
-            if ( this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' ) {
-                this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
-                this.ncLineItem.isTextRevised = 'T';
+            if ( self.ncType.autofillNcdescWithSummary == 'T' && self.ncLineItem.ncLetter == 'A' ) {
+                self.ncLineItem.ncDesc = self.ncRecord.ncSummary;
+                self.ncLineItem.isTextRevised = 'T';
             }
-            if ( this.ncType.forceCcPre ) {
-                this.ncLineItem.causeCode = this.ncType.forceCcPre;
+            if ( self.ncType.forceCcPre ) {
+                self.ncLineItem.causeCode = self.ncType.forceCcPre;
             }
-            if ( this.ncType.forceDisPre ) {
-                this.ncLineItem.disposition = this.ncType.forceDisPre;
+            if ( self.ncType.forceDisPre ) {
+                self.ncLineItem.disposition = self.ncType.forceDisPre;
             }
-            if ( this.ncType.forceProcessPre ) {
-                this.ncLineItem.processCode = this.ncType.forceProcessPre;
+            if ( self.ncType.forceProcessPre ) {
+                self.ncLineItem.processCode = self.ncType.forceProcessPre;
             }
-            this.ncData.nclines.push( this.ncLineItem );
-            this.scope.letterHighest = this.ncLineItem.ncLetter;
-            this.updateViews();
-            this.creatingNc = false;
+            self.ncData.nclines.push( self.ncLineItem );
+            self.scope.letterHighest = self.ncLineItem.ncLetter;
+            self.updateViews();
+            self.creatingNc = false;
         } );
+    }
+
+    canDeleteLetter () {
+        return this.canEditThisStatus && this.scope.currentNumber > -1;
     }
 
     clickDelete () {
@@ -1535,7 +1540,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getIsStatusViewOnly () {
-        return this.isStatusViewOnly || super.objectIsEmpty( this.ncLineItem );
+        return this.isStatusViewOnly;
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */

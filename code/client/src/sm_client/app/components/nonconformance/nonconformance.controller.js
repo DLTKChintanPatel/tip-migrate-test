@@ -1,4 +1,4 @@
-// LINT_TAG 9C2279E9350C03A60F92DB0A0770E7266E99DD3A234D8FDF34B276E9299E34F4
+// LINT_TAG 52EEF4AAC7DF890C1A727AFE63920E25B2E096B40327AD6DA1FF6B4F673EF22A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -583,49 +583,8 @@ class NonconformanceController extends ComponentController {
             "drilldownType":  type
         };
 
-        // let params = {
-        //     drilldownValue: this.userData.loginId,
-        //     businessUnit: this.userData.businessUnit,
-        //     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
-        // }
-
         showInfoDrilldown( this, caption, params );
     }
-
-    // showAssignToDetailsModal() {
-    //     if (this.domain.getNcData().ncRecord && !this.isNullOrEmpty(this.domain.getNcData().ncRecord.ncWhoResp)) {
-    //         let whoResp = this.domain.getNcData().ncRecord.ncWhoResp;
-    //         let params = {
-    //             isSearchByPerson: true,
-    //             isSearchByCommCode: false,
-    //             isSearchByEndUsePartModelNumber: false,
-    //             loginId: whoResp == whoResp.toLowerCase()? whoResp: null,
-    //             apprGrp: whoResp == whoResp.toUpperCase()? whoResp: null,
-    //             businessUnit: this.userData.businessUnit,
-    //         }
-    //         this.dataService.findAssigneeList(params).then(data => {
-    //             if(data.data.message){
-    //                 this.warningMessage = data.message;
-    //                 angular.element('#warningMess').modal('show');
-    //             }
-    //             else{
-    //                 // this.assigneeListGridData = data.data.assigneeRecordList;
-
-    //             }
-    //         })
-    //     }
-    // }
-
-    // updateNcRecordFieldAfterReassign(ncRecord){
-    //     this.ncRecord.whoModified = ncRecord.whoModified
-    //     this.ncRecord.dateModified = ncRecord.dateModified
-    //     this.ncRecord.revision = ncRecord.revision
-    //     this.ncRecord.nextEscDate = ncRecord.nextEscDate
-    //     this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId
-    //     this.ncRecord.ncWhoResp = ncRecord.ncWhoResp
-    //     this.ncRecord.nonconformPk = ncRecord.nonconformPk
-    //     super.setHeaderInfo(this.ncRecord, this.parentScope);
-    // }
 }
 
 export default NonconformanceController;

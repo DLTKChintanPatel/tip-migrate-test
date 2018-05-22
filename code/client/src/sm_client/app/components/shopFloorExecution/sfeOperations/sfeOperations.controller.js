@@ -55,7 +55,7 @@ class SfeListController extends ShopFloorExecutionController {
 
         //this.loadOperationsList();
         this.hideSideBar();
-        this.domain.fullScreenDisable = true
+        this.domain.fullScreenDisable = true;
     }
 
     // loadOperationsList(){
@@ -138,7 +138,7 @@ class SfeListController extends ShopFloorExecutionController {
     // }
 
     openWarningModel(){
-        angular.element("#sfeOperationListWarnModel").modal("show")
+        angular.element("#sfeOperationListWarnModel").modal("show");
     }
 
     priorStepOrdersIncomplete(row){
@@ -146,12 +146,12 @@ class SfeListController extends ShopFloorExecutionController {
             let selectedRowIndex = this.workOrderOperationsList.indexOf(row)
             for(let i=0;i<selectedRowIndex;i++){
                 if(this.workOrderOperationsList[i].operationStatus != "C"){
-                    break
+                    break;
                 }
             }
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     warningClickOk(){

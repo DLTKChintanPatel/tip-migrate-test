@@ -1,4 +1,4 @@
-// LINT_TAG 7B7A6CEDDA5852FE9D7057AF1985CA8298B53CE80BE14E2B82AC227810F3BC50
+// LINT_TAG FDDF1EC9837EBABB6676CC470269CECEB8CA485FFEA5928431098614979E225F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -77,6 +77,7 @@ class NcIdentificationController extends NonconformanceController {
         this.dataLoading = false;
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
+        this.serialsAlreadyAssigned = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncIdent tip:logout" );
@@ -115,8 +116,6 @@ class NcIdentificationController extends NonconformanceController {
 
     activate () {
         super.activate();
-        // this.domain.isNcCreating = false;
-        // this.domain.isNcUpdating = false;
         this.isWorkflowEnabled = false;
 
         //physical Accountability checks
@@ -179,9 +178,30 @@ class NcIdentificationController extends NonconformanceController {
                 } );
         } else {
             this.ncData = this.domain.getNcData();
+            this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
             this.initUISortingOptions();
             this.loadNcIdentificationData();
+            this.serialsAlreadyAssigned = false;
+            if ( this.domain.isNcCreating && this.isLinkedSerializedNc() ) {
+                // Creating new NC from ShopFloor
+                this.ncRecord.ncnumber = '';
+                this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
+                this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
+                this.isTraceBySerial = true;
+                this.handleLinkedSerializedAssignment();
+            }
+        }
+    }
+
+    isLinkedSerializedNc () {
+        return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
+    }
+
+    handleLinkedSerializedAssignment () {
+        if ( this.ncType.autoAllocateWoSn == "F" ) {
+            this.openAllocateDeallocateWorkOrderModal( this.ncRecord.workOrder, false );
         }
     }
 
@@ -262,8 +282,12 @@ class NcIdentificationController extends NonconformanceController {
             this.ncIdentificationService.getPartDetail( params ).then( data => {
                 this.partInfo = data;
             } );
-            if ( this.domain.isNcCreating ) {
-                this.popUpTracebilityModal();
+            if ( this.domain.isNcCreating && !this.serialsAlreadyAssigned ) {
+                if ( this.isLinkedSerializedNc() ) {
+                    this.handleLinkedSerializedAssignment ();
+                } else {
+                    this.popUpTracebilityModal();
+                }
             } else {
                 this.saveNcDataToDb();
             }
@@ -443,10 +467,10 @@ class NcIdentificationController extends NonconformanceController {
 
     getNcRecordInfo ( data ) {
         let reqParams = {
-            "ncnumber":       data ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
+            "ncnumber":       data && data.nonconformance ? data.nonconformance.ncnumber : this.ncRecord.ncnumber,
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
-            "ncsn":           data ? data.nonconformance.ncsn : this.ncRecord.ncsn,
+            "ncsn":           data && data.nonconformance ? data.nonconformance.ncsn : this.ncRecord.ncsn,
             "siteCode":       this.ncRecord.siteCode,
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
@@ -718,6 +742,7 @@ class NcIdentificationController extends NonconformanceController {
 
     traceBySerialOk () {
         // validation
+        $log.info( 'traceBySerialOk' );
         if ( this.validateTraceBySerial() ) {
             angular.element( '#traceBySerial' ).modal( 'hide' );
             this.processNextFromSerialModel();
@@ -937,7 +962,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.setIsStatusViewOnly( true );
                 this.isFromNcUIConfig = true;
             } else {
-                let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && ( this.domain.isNcCreating || !this.ncData.recordAlreadyLocked ) );
                 this.canEditWithoutReverse = false;
                 this.canEditThisStatus = false;
                 if ( userCanEdit ) {
@@ -1852,6 +1877,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
+            this.ncRecord.ncStatus = 'NEW';
         }
         this.formatDate();
         this.loadUILayout();
@@ -3334,9 +3360,9 @@ class NcIdentificationController extends NonconformanceController {
                 }
             } else {
                 if ( this.ncType.autoAllocateWoSn == "F" ) {
-                    this.openAllocateDeallocateWorkOrderModal();
+                    this.openAllocateDeallocateWorkOrderModal( self.assocWo, true );
                 } else {
-                    this.autoAllocateWorkOrderTracebility();
+                    this.autoAllocateWorkOrderTracebility( this.assocWo.workOrder );
                 }
             }
         }
@@ -3425,13 +3451,13 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    openAllocateDeallocateWorkOrderModal () {
+    openAllocateDeallocateWorkOrderModal ( workOrder, defaultAssigned ) {
         this.tracebilityMode = 'WO';
         angular.element( "#allocateDeallocateTraceableModal" ).modal( "show" );
 
         let params = {
             "partNumber":   this.ncRecord.ncPn,
-            "workOrder":    this.assocWo.workOrder,
+            "workOrder":    workOrder,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -3441,9 +3467,15 @@ class NcIdentificationController extends NonconformanceController {
                 angular.element( '#warningMessNcIdent' ).modal( 'show' );
             } else {
                 this.traceGridConfig = this.getTraceableGridConfig( this.tracebilityMode );
-                this.traceGridData = [];
                 this.assignGridConfig = this.getTraceableGridConfig( this.tracebilityMode );
-                this.assignGridData = data.data.serialAssignList;
+
+                if ( defaultAssigned ) {
+                    this.traceGridData = [];
+                    this.assignGridData = data.data.serialAssignList;
+                } else {
+                    this.traceGridData = data.data.serialAssignList;
+                    this.assignGridData = [];
+                }
             }
         } );
     }
@@ -3466,17 +3498,21 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
-        this.woQtyToAdd = this.assignGridData.length;
-        this.assocWo.addedWoQty = this.woQtyToAdd;
-        this.appendAssocWO( this.assocWo );
-        this.updateAssociatedWO( selectedNcLetterLines, serialNumbers );
+        if ( this.domain.isNcCreating && this.isLinkedSerializedNc () ) {
+            this.addLinkedSerials ( serialNumbers );
+        } else {
+            this.woQtyToAdd = this.assignGridData.length;
+            this.assocWo.addedWoQty = this.woQtyToAdd;
+            this.appendAssocWO( this.assocWo );
+            this.updateAssociatedWO( selectedNcLetterLines, serialNumbers );
+        }
     }
 
-    autoAllocateWorkOrderTracebility () {
+    autoAllocateWorkOrderTracebility ( workOrder ) {
         $log.info( "autoAllocateWorkOrderTracebility" );
         let params = {
             "partNumber":   this.ncRecord.ncPn,
-            "workOrder":    this.assocWo.workOrder,
+            "workOrder":    workOrder,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -3490,14 +3526,40 @@ class NcIdentificationController extends NonconformanceController {
                 for ( let i = 0; i < serials.length; i++ ) {
                     serialNumbers.push( serials[i].serialnum );
                 }
-                let selectedNcLetterLines = [];
-                if ( this.ncData.nclines && this.ncData.nclines.length > 0 ) {
-                    selectedNcLetterLines.push( this.ncData.nclines[0].ncLetter );
+                if ( this.isLinkedSerializedNc() ) {
+                    this.addLinkedSerials ( serialNumbers );
+                } else {
+                    let selectedNcLetterLines = [];
+                    if ( this.ncData.nclines && this.ncData.nclines.length > 0 ) {
+                        selectedNcLetterLines.push( this.ncData.nclines[0].ncLetter );
+                    }
+                    this.appendAssocWO( this.assocWo );
+                    this.updateAssociatedWO( selectedNcLetterLines, serialNumbers );
                 }
-                this.appendAssocWO( this.assocWo );
-                this.updateAssociatedWO( selectedNcLetterLines, serialNumbers );
             }
         } );
+    }
+
+    addLinkedSerials ( serialNumbers ) {
+        let qty = serialNumbers.length;
+        this.ncRecord.ncLotQty = qty;
+        this.ncRecord.ncQtyInsp = qty;
+        this.ncRecord.ncQtyNc = qty;
+        this.serialsAlreadyAssigned = ( qty > 0 );
+        for ( let i = 0; i < serialNumbers.length; i++ ) {
+            let element = {
+                "businessUnit":      this.userData.businessUnit,
+                "transactSn":        0,
+                "serialNumber":      serialNumbers[i],
+                "dateCode":          null,
+                "heatCode":          null,
+                "lotCode":           null,
+                "quantity":          1,
+                "modLinkTransactSn": null,
+                "modLinkFrom":       null
+            };
+            this.serialMasterList.push( element );
+        }
     }
 
     updateAssociatedWO ( selectedNcLetterLines, serialNumbers ) {
