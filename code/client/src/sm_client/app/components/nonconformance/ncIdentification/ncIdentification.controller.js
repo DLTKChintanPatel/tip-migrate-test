@@ -1,4 +1,4 @@
-// LINT_TAG FDDF1EC9837EBABB6676CC470269CECEB8CA485FFEA5928431098614979E225F
+// LINT_TAG 899B0CF6EE87CA949B28F05C11470EB4D696CB4B7F130725F05FA105B6796EFA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -183,19 +183,33 @@ class NcIdentificationController extends NonconformanceController {
             this.initUISortingOptions();
             this.loadNcIdentificationData();
             this.serialsAlreadyAssigned = false;
-            if ( this.domain.isNcCreating && this.isLinkedSerializedNc() ) {
+            if ( this.domain.isNcCreating && this.domain.isShopFloorNc && this.domain.sfeWorkOrder ) {
                 // Creating new NC from ShopFloor
                 this.ncRecord.ncnumber = '';
                 this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
                 this.ncRecord.ncPn = this.domain.sfeWorkOrder.partNumber;
                 this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
-                this.isTraceBySerial = true;
-                this.handleLinkedSerializedAssignment();
+                this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
+                this.ncRecord.modLinkFrom = 'SFE';
+                this.ncRecord.modLinkTransactSn = 0;
+                this.ncRecord.ncLotQty = this.domain.sfeWorkOrder.orderQty;
+                this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
+                if ( this.ncRecord.ncLotQty == 1 ) {
+                    this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                }
+
+                this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
+                this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
+                this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
+                this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                if ( this.isSfeLinkedSerializedNc() ) {
+                    this.handleLinkedSerializedAssignment();
+                }
             }
         }
     }
 
-    isLinkedSerializedNc () {
+    isSfeLinkedSerializedNc () {
         return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
     }
 
@@ -283,7 +297,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.partInfo = data;
             } );
             if ( this.domain.isNcCreating && !this.serialsAlreadyAssigned ) {
-                if ( this.isLinkedSerializedNc() ) {
+                if ( this.isSfeLinkedSerializedNc() ) {
                     this.handleLinkedSerializedAssignment ();
                 } else {
                     this.popUpTracebilityModal();
@@ -729,12 +743,14 @@ class NcIdentificationController extends NonconformanceController {
 
     traceByLotOk () {
         let dataGrid = getGridInstance( this.traceByLotGridContainer );
+        let self = this;
+        $log.info( 'traceByLotOk' );
         dataGrid.saveEditData().then( function () {
-            if ( this.validateTraceByLot() ) {
-                if ( this.traceByLotGridData && this.traceByLotGridData.length > 0 ) {
+            if ( self.validateTraceByLot() ) {
+                if ( self.traceByLotGridData && self.traceByLotGridData.length > 0 ) {
                     angular.element( '#traceByLot' ).modal( 'hide' );
-                    this.populateNcSerialMaster( this.traceByLotGridData );
-                    this.saveNcDataToDb();
+                    self.populateNcSerialMaster( self.traceByLotGridData );
+                    self.saveNcDataToDb();
                 }
             }
         } );
@@ -2062,6 +2078,25 @@ class NcIdentificationController extends NonconformanceController {
                 };
                 this.traceByLotGridData.push( element );
             }
+        }
+    }
+
+    lotTraceAdd () {
+        let dataGrid = getGridInstance( this.traceByLotGridContainer );
+        dataGrid.addRow();
+    }
+
+    lotTraceDelete () {
+        let dataGrid = getGridInstance( this.traceByLotGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows ) {
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            angular.forEach( rowKeys, ( row ) => {
+                $log.info( 'lotTraceDelete row', row );
+                let rIndex = gridGetRowIndexByKey( self.traceByLotGridContainer, row );
+                gridDeleteRow( self.traceByLotGridContainer, rIndex );
+            } );
         }
     }
 
@@ -3498,7 +3533,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
-        if ( this.domain.isNcCreating && this.isLinkedSerializedNc () ) {
+        if ( this.domain.isNcCreating && this.isSfeLinkedSerializedNc() ) {
             this.addLinkedSerials ( serialNumbers );
         } else {
             this.woQtyToAdd = this.assignGridData.length;
@@ -3526,7 +3561,7 @@ class NcIdentificationController extends NonconformanceController {
                 for ( let i = 0; i < serials.length; i++ ) {
                     serialNumbers.push( serials[i].serialnum );
                 }
-                if ( this.isLinkedSerializedNc() ) {
+                if ( this.isSfeLinkedSerializedNc() ) {
                     this.addLinkedSerials ( serialNumbers );
                 } else {
                     let selectedNcLetterLines = [];
@@ -3542,10 +3577,9 @@ class NcIdentificationController extends NonconformanceController {
 
     addLinkedSerials ( serialNumbers ) {
         let qty = serialNumbers.length;
-        this.ncRecord.ncLotQty = qty;
-        this.ncRecord.ncQtyInsp = qty;
         this.ncRecord.ncQtyNc = qty;
         this.serialsAlreadyAssigned = ( qty > 0 );
+        this.isTraceBySerial = true;
         for ( let i = 0; i < serialNumbers.length; i++ ) {
             let element = {
                 "businessUnit":      this.userData.businessUnit,
