@@ -154,8 +154,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.componentDetails = data.componentDetails;
         }
         if (data.selectedSerials && data.selectedSerials.length > 0) {
-            this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
+        }
+        if(this.dataObject.isTraceBySerialNumber){
+            if(this.assignedSerialNumbers && this.assignedSerialNumbers > 0){
+                this.inspQty = this.assignedSerialNumbers.length;
+            }else{
+                this.inspQty = 0;
+            }
         } else {
             this.inspQty = data.gWorkOrders.orderQty;
             this.workOrderQty = data.gWorkOrders.orderQty;
@@ -1194,7 +1200,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     arrayFrom.splice(elementIndex, 1);
                 }
             }
+            this.inspQty = this.assignedSerialNumbers.length;
         }
+       
     }
 
     snCompletionRight(){
@@ -1914,7 +1922,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     
     validateInspQty(){
         if(this.inspQty > this.workOrderQty){
-            this.warningMessage = this.vari[0].INSPQTY_WARRING;
+            this.warningMessage = this.vari[0].INSPQTY_WARNING;
             angular.element('#warningMess').modal('show');
             this.inspQty = this.workOrderQty;
         }
