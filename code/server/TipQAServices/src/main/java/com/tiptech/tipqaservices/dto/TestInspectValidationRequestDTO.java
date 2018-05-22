@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
+import java.math.BigDecimal;
 import java.util.List;
 
 public class TestInspectValidationRequestDTO {
@@ -21,6 +22,7 @@ public class TestInspectValidationRequestDTO {
     private List<String> toolNums;
     private OperationCustomPopupDTO operationCustomPopupDTO;
     private Boolean fromIframe;
+    private BigDecimal inspectionQty;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -132,6 +134,14 @@ public class TestInspectValidationRequestDTO {
 
     public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO) {
         this.operationCustomPopupDTO = operationCustomPopupDTO;
+    }
+
+    public BigDecimal getInspectionQty() {
+        return inspectionQty;
+    }
+
+    public void setInspectionQty(BigDecimal inspectionQty) {
+        this.inspectionQty = inspectionQty;
     }
 
     public Boolean getFromIframe() {

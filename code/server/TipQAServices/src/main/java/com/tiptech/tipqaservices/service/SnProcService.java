@@ -562,6 +562,7 @@ public class SnProcService {
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
             snTransHist.setOperation(aRequest.getOperationCode());
             snTransHist.setOpcodeRevision(aRequest.getOpCodeRevision());
+            snTransHist.setDateCodeQuantity(aRequest.getDateCodeQuantity());
             snTransHist.setDefectnum(aRequest.getDefectCode());
             snTransHist.setDefectQty(aRequest.getDefectQty());
             snTransHist.setRetestInsp(aRequest.getReinspect() != null && aRequest.getReinspect() ? "T" : "F");
