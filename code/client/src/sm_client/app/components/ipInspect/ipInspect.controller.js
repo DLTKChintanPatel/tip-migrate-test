@@ -35,6 +35,7 @@ class IpInspectController extends ComponentController {
         this.newRec = {};
         this.banner = "";
         
+        this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
         
         // this.activate();

@@ -26,6 +26,37 @@ class ipInspectResultService {
         return deferred.promise;
     }
 
+    getNcTypeList ( modLinkFrom, typeSrClass ) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  modLinkFrom,
+            "typeSrClass":  typeSrClass ? typeSrClass : "",
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
+    }
+
+    getNcTypeListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.NC_TYPE_DESCRIPTION
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'typeSrClass',
+            //     "caption":   lang.TYPE_CLASSIFICATION
+            // }
+        ];
+        return columns;
+    }
+
     getCreateNcPromptGridColumns(lang){
         return [
             {
