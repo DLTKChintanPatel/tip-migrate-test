@@ -1268,48 +1268,112 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         $log.info(this.assignedSerialNumbers);
         this.serialNumberList = this.assignedSerialNumbers;
         this.openNcSnList = [];
-        let params = {
-            workOrder: this.dataObject.gWorkOrders.workOrder,
-            businessUnit: this.dataObject.gWorkOrders.businessUnit,
-            serialNumbers: this.serialNumberList,                
-        };
-        this.dataService.getOpenNcSnList(params).then(result =>{
-            this.openNcSnList = result.data.openNcList;
-            if(this.openNcSnList){
-                this.disOkButton = false;
+        // let params = {
+        //     workOrder: this.dataObject.gWorkOrders.workOrder,
+        //     businessUnit: this.dataObject.gWorkOrders.businessUnit,
+        //     serialNumbers: this.serialNumberList,                
+        // };
+        // this.dataService.getOpenNcSnList(params).then(result =>{
+        //     this.openNcSnList = result.data.openNcList;
+        //     if(this.openNcSnList != null && this.openNcSnList.length == 0){
+        //         //if no openSn, just complete
+        //         if (this.serialNumberList) {
+        //             this.selectedSerialNumberListUpdate(this.serialNumberList);
+        //         }
+        //     }
+        //     else{
+        //         //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
+        //         if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+        //             this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",this.openNcSnList.toString());
+        //             angular.element("#openNCSNproceedModal").modal("show");
+        //         }
+        //         //if warn is true allowOpen is false, show "not allowed" modal
+        //         else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+        //         this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+        //             angular.element("#openNCSNNotAllowedModal").modal("show");
+        //         }
+        //         //if allowOpen is still false show "not allowed" modal
+        //         else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+        //             this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+        //             angular.element("#openNCSNNotAllowedModal").modal("show");
+        //         }
+        //         //if warn is false, and allow is true, just do it.
+        //         else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+        //             if (this.serialNumberList) {
+        //                 this.selectedSerialNumberListUpdate(this.serialNumberList);
+        //             }
+        //         }
+        //     }
+        // let openParams = {
+        //     workOrder: this.domain.selectedWorkOrderData,
+        //     routeRev: this.domain.selectedWorkOrderDatarouteRev,
+        //     businessUnit: this.userData.businessUnit,
+            
+        //     serialNumList: this.assignedSerialNumbers,
+        //     operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+        //     stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+        //     stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+        // };
+            
+            let openParams ={
+                workOrder: "AF.3",
+                routeRev: 2,
+                businessUnit: "ERP",
+                serialNumList: [
+                    "MK3471"
+                ],
+                operationCode: "AFOP5",
+                stepOrder: 7,
+                stepOrderSub: 1
             }
-            if(this.openNcSnList != null && this.openNcSnList.length == 0){
-                //if no openSn, just complete
-                if (this.serialNumberList) {
-                    this.selectedSerialNumberListUpdate(this.serialNumberList);
-                }
+
+            this.dataService.getNotCompleteSnOperations(openParams).then(result =>{
+                this.warningMessage = "";
+                if(result.data.snOperationList.length > 0){
+                    var snOpList = this.sortSerialNum(result.data.snOperationList);
+                    for(var i = 0; i < snOpList.length;i++){//go through the list
+                        var serialNum = snOpList[i].serialNum;
+                        var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
+                        var message = "";
+                        if(serialNumOpList){
+                            message +="Serial Number " + serialNum + ":";
+                            for(var j=0; j<serialNumOpList.length; j++){
+                                var opMessage = " Operation: " + serialNumOpList[j].operationCode
+                                            + " StepOrder: " + serialNumOpList[j].stepOrder
+                                            + " Sub Step: " + serialNumOpList[j].stepOrderSub;
+                                if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
+                                && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing)
+                                    opMessage += " needs to be signed off by Inspection and Manufacturing";
+                                else if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection){
+                                    opMessage += " needs to be signed off by Inspection";
             }
-            else{
-                //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
-                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",this.openNcSnList.toString());
-                    angular.element("#openNCSNproceedModal").modal("show");
+                                else if(serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing){
+                                    opMessage += " needs to be signed off by Manufacturing";
+                                }else{
+                                    opMessage += " needs to be completed";
                 }
-                //if warn is true allowOpen is false, show "not allowed" modal
-                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
-                this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
-                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                                opMessage += "\n"
+                                message += opMessage;
                 }
-                //if allowOpen is still false show "not allowed" modal
-                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
-                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
-                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                            this.warningMessage += message;
                 }
-                //if warn is false, and allow is true, just do it.
-                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
-                    if (this.serialNumberList) {
-                        this.selectedSerialNumberListUpdate(this.serialNumberList);
                     }
                 }
+                if(this.warningMessage += ""){
+                    angular.element("#popupWarningMess").modal("show");                
             }
         });
+     // });
+    }    
+    sortSerialNum(snOpList){
+        snOpList.sort(function(a,b){
+            if(a.serialNum < b.serialNum)
+            return -1;
+            if(a.serialNum > b.serialNum)
+            return 1;
+        })
+        return snOpList;
     }
-
     warnOpenSNOK(){
         $log.info('');
         if (this.serialNumberList) {

@@ -14,6 +14,7 @@ class IpInspectDomain {
         this.ipInspectListGridData = [];
         this.flagChange = false;
         this.ncPwAdmin = {}
+        this.isShopFloorIP = false
     }
 
     clear() {
