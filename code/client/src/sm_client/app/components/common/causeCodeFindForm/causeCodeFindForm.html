@@ -32,7 +32,10 @@
                                 <label for="CauseCode">{{vm.lang.CAUSE_CODE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.causeCode" />
+                                <input type="text" class="form-control input-sm " list="causeCodeMRUList" ng-model="vm.findForm.causeCode" />
+                                <datalist id="causeCodeMRUList">
+                                    <option ng-repeat="mruData in vm.causeCodeMRUValues" value="{{mruData}}"></option>
+                                </datalist>
                             </div>
                         </div> 
                         <div class="row">

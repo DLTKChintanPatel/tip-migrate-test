@@ -32,7 +32,10 @@
                             <label for="AlternatePart">{{vm.lang.PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" />
+                            <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber" />
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row">
@@ -53,7 +56,10 @@
                             <label for="AlternatePart">{{vm.lang.SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplier" />
+                            <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" />
+                            <datalist id="supplierMRUList">
+                                <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row">

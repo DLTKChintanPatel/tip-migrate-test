@@ -32,7 +32,10 @@
                                 <label for="ModelNumber">{{vm.lang.MODEL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.modelNumber" />
+                                <input type="text" class="form-control input-sm " list="modelNumberMRUList" ng-model="vm.findForm.modelNumber" />
+                                <datalist id="modelNumberMRUList">
+                                    <option ng-repeat="mruData in vm.modelNumberMRUValues" value="{{mruData}}"></option>
+                                </datalist>
                             </div>
                         </div>  
                         <div class="row">
