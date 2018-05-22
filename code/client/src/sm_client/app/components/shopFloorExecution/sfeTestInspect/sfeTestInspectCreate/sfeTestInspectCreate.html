@@ -43,7 +43,7 @@
                 </div>
             </div>
             <div class="col-sm-1 zeroRightPadding zeroLeftPadding">
-                <button class="btn btn-md btn-md btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-md btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly || vm.disOkButton" ng-click="vm.okButtonClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
         <hr>
@@ -429,7 +429,7 @@
     </div>
     
     <!-- warring message model -->
-    <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal3 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
@@ -742,5 +742,22 @@
             </div>
         </div>
     </div>
-
+    <!-- notCompleteSnOperations warning modal-->
+    <div class="modal3 fade" id="#notCompleteSnOperations" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                    <div>
+                        {{vm.warningMessage}}
+                    </div>
+                    <div>
+                        <textarea id="additionalInfo" class="form-control" ng-readonly="true" ng-model="vm.additionalDataMessage"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
