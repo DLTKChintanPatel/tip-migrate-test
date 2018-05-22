@@ -32,7 +32,10 @@
                             <label for="DefectLocation">{{vm.lang.DEFECT_LOCATION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.defectLocation" />
+                            <input type="text" class="form-control input-sm " list="defectLocationMRUList" ng-model="vm.findForm.defectLocation" />
+                            <datalist id="defectLocationMRUList">
+                                <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
+                            </datalist>
                         </div>
                     </div>  
                     <div class="row">

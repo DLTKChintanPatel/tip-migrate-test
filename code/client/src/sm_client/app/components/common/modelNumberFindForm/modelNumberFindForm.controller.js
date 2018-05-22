@@ -19,7 +19,7 @@ class ModelNumberFindFormController{
         this.modelNumberListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
+        this.modelNumberMRUValues = this.dataService.getMRUList("modelNumberMRU");
     }
 
     isNullOrEmpty(field){
@@ -31,6 +31,10 @@ class ModelNumberFindFormController{
 
     findModelNumber(){
         angular.element('#modelNumberListTab').trigger('click');
+
+        if(this.findForm.modelNumber) {
+            parentScope.addToArray(this.modelNumberMRUValues, this.findForm.modelNumber, 10);
+        }
 
         this.modelNumberListGridData = [];
         let params ={

@@ -22,7 +22,7 @@ class CauseCodeFindFormController{
         this.causeCodeListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
+        this.causeCodeMRUValues = this.dataService.getMRUList("causeCodeMRU");
     }
 
     isNullOrEmpty(field){
@@ -34,6 +34,10 @@ class CauseCodeFindFormController{
 
     findCauseCode(){
         angular.element('#causeCodeListTab').trigger('click');
+
+        if(this.findForm.causeCode) {
+            parentScope.addToArray(this.causeCodeMRUValues, this.findForm.causeCode, 10);
+        }
 
         this.causeCodeListGridData = [];
         let params ={
