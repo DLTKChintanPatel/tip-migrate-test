@@ -11,15 +11,15 @@ import { openOperationFindForm } from '../common/operationFindForm/operationFind
 import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterFindForm.controller';
 import { openProgramFindForm } from '../common/programFindForm/programFindForm.controller';
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
+import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
-import Enums from '../common/enums'
+import Enums from '../common/enums';
 
 class IpInspectController extends ComponentController {
-
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor(name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope)   
+    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
+        super( name, dataService, $state, $q, $scope );
 
         this.dataService = dataService;
         this.domain = ipinspectdomain;
@@ -27,118 +27,136 @@ class IpInspectController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
-        $log.info("IPAccess: ", this.domain.IPAccess);
+        $log.info( "IPAccess: ", this.domain.IPAccess );
 
         this.$stateParams = $stateParams;
-        $log.info("IPInspect Constructor for[",name,"]");
-
+        $log.info( "IPInspect Constructor for[", name, "]" );
         this.enums = new Enums();
         this.newRec = {};
         this.banner = "";
-        
+
+        this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
-        
+
         // this.activate();
         var self = this;
         this.getIPTypeList().then( data => {
-            $log.info("IPTypeList: ", data);
+            $log.info( "IPTypeList: ", data );
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
-                    self.setIpInspectMessage(self.vari[0][data.message]);
+                    self.setIpInspectMessage( self.vari[0][data.message] );
                 } else {
-                    self.setIpInspectMessage(data.message);
+                    self.setIpInspectMessage( data.message );
                 }
-                angular.element('#ipInspectWarn').modal('show');
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.domain.ipTypes = data.types;
             }
-        });
+        } );
 
+        this.getNcPwAdmin();
     }
 
-    getIPTypeList() {
-        return this.dataService.getIPTypeList().then(result => result.data);
+    getNcPwAdmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getNcPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.ncPwAdmin = data.data.ncPwAdmin;
+                }
+            } );
     }
 
-    activate() {
+    getIPTypeList () {
+        return this.dataService.getIPTypeList().then( result => result.data );
+    }
+
+    activate () {
         super.activate();
     }
 
-    setHasChanged() {
-        this.setFlagChange(true);
+    setHasChanged () {
+        this.setFlagChange( true );
     }
 
-    setFlagChange(newVal) {
-        this.domain.setFlagChange(newVal);
+    setFlagChange ( newVal ) {
+        this.domain.setFlagChange( newVal );
     }
 
-    getFlagChange() {
+    getFlagChange () {
         return this.domain.getFlagChange();
     }
 
-    noSaveCancel() {
+    noSaveCancel () {
         let result = this.domain.getFlagChange() ? false : true;
-        $log.info("noSaveCancel: ", result);
+        $log.info( "noSaveCancel: ", result );
         return result;
     }
 
-    saveIpChanges() {
+    saveIpChanges () {
         this.saveFunc = this.saveIpChanges;
-        this.scope.$broadcast('IP_RECORD_SAVE');
+        this.scope.$broadcast( 'IP_RECORD_SAVE' );
     }
 
-    cancelIpChanges() {
-        this.scope.$broadcast('IP_RECORD_CANCEL');
+    cancelIpChanges () {
+        this.scope.$broadcast( 'IP_RECORD_CANCEL' );
     }
 
-    setIpDto(val) {
+    setIpDto ( val ) {
         this.domain.ipDto = val;
     }
 
-    setLookupObj(val) {
+    setLookupObj ( val ) {
         this.domain.lookupObj = val;
     }
 
-    getLookupObj() {
+    getLookupObj () {
         return this.domain.lookupObj;
     }
 
-    setIpInspectMessage(val) {
+    setIpInspectMessage ( val ) {
         this.domain.ipInspectMessage = val;
     }
 
-    getIpInspectMessage() {
+    getIpInspectMessage () {
         return this.domain.ipInspectMessage;
     }
 
-    setIpInspectYesNoMessage(val) {
+    setIpInspectYesNoMessage ( val ) {
         this.domain.ipInspectYesNoMessage = val;
     }
 
-    getIpInspectYesNoMessage() {
+    getIpInspectYesNoMessage () {
         return this.domain.ipInspectYesNoMessage;
     }
 
-    loadCreateUILayout(){    
+    loadCreateUILayout () {
         this.createUiFields();
-            
-        this.assignCreateDataSources(this.createView);
-        let combinedArrayOfAllSection = [this.createView];
-        this.lookUpCreateElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);   
-       
-        this.myType = this.getIPType(this.newRec.typeCode);
-        this.setConditionalAttributes(this, this.newRec, this.lookUpCreateElementById);
+
+        this.assignCreateDataSources( this.createView );
+        let combinedArrayOfAllSection = [ this.createView ];
+        this.lookUpCreateElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+
+        this.myType = this.getIPType( this.newRec.typeCode );
+        this.setConditionalAttributes( this, this.newRec, this.lookUpCreateElementById );
         this.setConditionalValues();
     }
 
-    typeCodeShift() {
-        this.myType = this.getIPType(this.newRec.typeCode);
-        this.setConditionalAttributes(this, this.newRec, this.lookUpCreateElementById);
+    typeCodeShift () {
+        this.myType = this.getIPType( this.newRec.typeCode );
+        this.setConditionalAttributes( this, this.newRec, this.lookUpCreateElementById );
         this.setConditionalValues();
     }
 
-    setConditionalValues() {
-        this.myType = this.getIPType(this.newRec.typeCode);
+    setConditionalValues () {
+        this.myType = this.getIPType( this.newRec.typeCode );
 
         if ( this.myType.defaultManProcRefToWo === 'T' ) {
             this.newRec.mfgProcessRef = this.newRec.workOrder;
@@ -147,15 +165,15 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    setConditionalAttributes(self, rec, luobj) {
-        $log.info("setConditionalAttributes", self.myType);
+    setConditionalAttributes ( self, rec, luobj ) {
+        $log.info( "setConditionalAttributes", self.myType );
         let item;
-            
+
         if ( self.myType ) {
             rec.typeRev = self.myType.typeRev;
             //
             // work order
-            item = luobj['workOrder'];
+            item = luobj.workOrder;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.woValidate === 'V' ) {
@@ -165,26 +183,26 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // part number
-            item = luobj['partNumber'];
+            item = luobj.partNumber;
             item.isVisible = true;
-            luobj['partDesc'].isVisible = true;
-            luobj['partRevision'].isVisible = true;
+            luobj.partDesc.isVisible = true;
+            luobj.partRevision.isVisible = true;
             item.isRequired = false;
             if ( self.myType.pnValidate === 'V' ) {
                 item.isRequired = true;
             }
             if ( self.myType.pnValidate === 'D' ) {
                 item.isVisible = false;
-                luobj['partDesc'].isVisible = false;
-                luobj['partRevision'].isVisible = false;
+                luobj.partDesc.isVisible = false;
+                luobj.partRevision.isVisible = false;
             }
             if ( self.myType.editPn === 'T' ) {
                 item.isReadOnly = false;
             } else {
                 item.isReadOnly = true;
             }
-            // operation code 
-            item = luobj['operationCode'];
+            // operation code
+            item = luobj.operationCode;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.operationValidate === 'V' ) {
@@ -194,29 +212,29 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // step order
-            item = luobj['stepOrder'];
+            item = luobj.stepOrder;
             item.isVisible = true;
             item.isRequired = false;
-            if ( self.myType.operationValidate === 'D' ) { 
+            if ( self.myType.operationValidate === 'D' ) {
                 item.isVisible = false;
             }
-            if (self.myType.requireStepOrder === 'T' ) {
+            if ( self.myType.requireStepOrder === 'T' ) {
                 item.isRequired = true;
                 item.isVisible = true;
             }
             // sub step order
-            item = luobj['stepOrderSub'];
+            item = luobj.stepOrderSub;
             item.isVisible = true;
             item.isRequired = false;
-            if ( self.myType.operationValidate === 'D' ) { 
+            if ( self.myType.operationValidate === 'D' ) {
                 item.isVisible = false;
             }
-            if (self.myType.requireStepOrderSub === 'T' ) {
+            if ( self.myType.requireStepOrderSub === 'T' ) {
                 item.isRequired = true;
                 item.isVisible = true;
             }
-            // factoryCode 
-            item = luobj['factoryCode'];
+            // factoryCode
+            item = luobj.factoryCode;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.factoryValidate === 'V' ) {
@@ -226,7 +244,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // warehouse
-            item = luobj['warehouse'];
+            item = luobj.warehouse;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.warehouseValidate === 'V' ) {
@@ -236,7 +254,7 @@ class IpInspectController extends ComponentController {
                 item.isVisible = false;
             }
             // work center
-            item = luobj['workCenter'];
+            item = luobj.workCenter;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.wcValidate === 'D' ) {
@@ -246,7 +264,7 @@ class IpInspectController extends ComponentController {
                 item.isRequired = true;
             }
             // program
-            item = luobj['programCode'];
+            item = luobj.programCode;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.programValidate === 'D' ) {
@@ -256,7 +274,7 @@ class IpInspectController extends ComponentController {
                 item.isRequired = true;
             }
             // project
-            item = luobj['project'];
+            item = luobj.project;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.projectValidate === 'D' ) {
@@ -271,7 +289,7 @@ class IpInspectController extends ComponentController {
                 item.isReadOnly = true;
             }
             // contract
-            item = luobj['contract'];
+            item = luobj.contract;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.contractValidate === 'D' ) {
@@ -286,7 +304,7 @@ class IpInspectController extends ComponentController {
                 item.isReadOnly = true;
             }
             // location
-            item = luobj['location'];
+            item = luobj.location;
             item.isVisible = true;
             item.isRequired = false;
             if ( self.myType.locationValidate === 'D' ) {
@@ -296,73 +314,72 @@ class IpInspectController extends ComponentController {
                 item.isRequired = true;
             }
             // part revision
-            item = luobj['partRevision'];
+            item = luobj.partRevision;
             if ( self.myType.allowModPartRev === 'T' ) {
                 item.isReadOnly = false;
                 item.isVisible = true;
             } else {
                 item.isReadOnly = true;
             }
-            
         }
 
         if ( self.domain.locus === 'SFE' ) {
             // part number
-            item = luobj['partNumber'];
+            item = luobj.partNumber;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.partNumber ) {
                 item.isReadOnly = false;
             }
             // factory code
-            item = luobj['factoryCode'];
+            item = luobj.factoryCode;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.factoryCode ) {
                 item.isReadOnly = false;
             }
             // warehouse
-            item = luobj['warehouse'];
+            item = luobj.warehouse;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.warehouse ) {
                 item.isReadOnly = false;
             }
             // project
-            item = luobj['project'];
+            item = luobj.project;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.project ) {
                 item.isReadOnly = false;
             }
             // work order
-            item = luobj['workOrder'];
+            item = luobj.workOrder;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.workOrder ) {
                 item.isReadOnly = false;
             }
             // operation code
-            item = luobj['operationCode'];
+            item = luobj.operationCode;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.operationCode ) {
                 item.isReadOnly = false;
             }
             // step order
-            item = luobj['stepOrder'];
+            item = luobj.stepOrder;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.stepOrder ) {
                 item.isReadOnly = false;
             }
             // sub step order
-            item = luobj['stepOrderSub'];
+            item = luobj.stepOrderSub;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.stepOrderSub ) {
                 item.isReadOnly = false;
             }
             // work center
-            item = luobj['workCenter'];
+            item = luobj.workCenter;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.workCenter ) {
                 item.isReadOnly = false;
             }
             // contract
-            item = luobj['contract']
+            item = luobj.contract;
             item.isReadOnly = true;
             if ( item.isRequired && !rec.contract ) {
                 item.isReadOnly = false;
@@ -370,457 +387,469 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    assignCreateDataSources(createView) {
-        this.assignUILayoutDataSources(createView);
+    assignCreateDataSources ( createView ) {
+        this.assignUILayoutDataSources( createView );
     }
 
-    createUiFields() { 
-        this.createView = [         
+    createUiFields () {
+        this.createView = [
             {
-                id: "typeCode",
-                elementType: "dropdownOper",
-                displayLabelID: "IP_TYPE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "typeCode",
-                dropdownselection: "ipTypes",
-                ngChangeEventName: "typeCodeShift"
+                "id":                "typeCode",
+                "elementType":       "dropdownOper",
+                "displayLabelID":    "IP_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        true,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "typeCode",
+                "dropdownselection": "ipTypes",
+                "ngChangeEventName": "typeCodeShift"
             },
             {
-                id: "lotQty",
-                elementType: "number",
-                displayLabelID: "INSPQTY",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "lotQty",
-                min: 1,
-                max: 9999999999
+                "id":             "lotQty",
+                "elementType":    "number",
+                "displayLabelID": "INSPQTY",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "lotQty",
+                "min":            1,
+                "max":            9999999999
             },
             {
-                id: "iptype",
-                elementType: "dropdown",
-                displayLabelID: "INSPECTION_TYPE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "iptype",
-                dropdownselection: "enumTypes",
-                ngChangeEventName: "headerText",
+                "id":                "iptype",
+                "elementType":       "dropdown",
+                "displayLabelID":    "INSPECTION_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        true,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "iptype",
+                "dropdownselection": "enumTypes",
+                "ngChangeEventName": "headerText",
             },
             {
-                id: "partNumber",
-                elementType: "searchableinput",
-                displayLabelID: "PART_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "partNumber",
-                ngClickEventName: "openPartFind",
-                maxlength: "50"
+                "id":               "partNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openPartFind",
+                "maxlength":        "50"
             },
             {
-                id: "partDesc",
-                elementType: "input",
-                displayLabelID: "PART_DESCRIPTION",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "partDesc",
+                "id":             "partDesc",
+                "elementType":    "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "partDesc",
             },
             {
-                id: "partRevision",
-                elementType: "input",
-                displayLabelID: "PART_REVISION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "partRevision",
-                maxlength: "10"
+                "id":             "partRevision",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "partRevision",
+                "maxlength":      "10"
             },
             {
-                id: "location",
-                elementType: "searchableinput",
-                displayLabelID: "LOCATION_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "location",
-                ngClickEventName: "openLocationFind",
-                maxlength: "60"
+                "id":               "location",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "LOCATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "location",
+                "ngClickEventName": "openLocationFind",
+                "maxlength":        "60"
             },
             {
-                id: "factoryCode",
-                elementType: "searchableinput",
-                displayLabelID: "FACTORY_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "factoryCode",
-                ngClickEventName: "openFactoryFind",
-                maxlength: "10"
+                "id":               "factoryCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "FACTORY_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "factoryCode",
+                "ngClickEventName": "openFactoryFind",
+                "maxlength":        "10"
             },
             {
-                id: "warehouse",
-                elementType: "searchableinput",
-                displayLabelID: "WAREHOUSE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "warehouse",
-                ngClickEventName: "openWarehouseFind",
-                maxlength: "8"
+                "id":               "warehouse",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WAREHOUSE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "warehouse",
+                "ngClickEventName": "openWarehouseFind",
+                "maxlength":        "8"
             },
             {
-                id: "project",
-                elementType: "searchableinput",
-                displayLabelID: "PROJECT",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "project",
-                ngClickEventName: "openProjectFind",
-                maxlength: "50"
+                "id":               "project",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PROJECT",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "project",
+                "ngClickEventName": "openProjectFind",
+                "maxlength":        "50"
             },
             {
-                id: "workOrder",
-                elementType: "searchableinput",
-                displayLabelID: "WORK_ORDER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "workOrder",
-                ngClickEventName: "openWorkOrderFind",
-                maxlength: "50"
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openWorkOrderFind",
+                "maxlength":        "50"
             },
             {
-                id: "operationCode",
-                elementType: "searchableinput",
-                displayLabelID: "OPERATION_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: true,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "operationCode",
-                ngClickEventName: "openOperationFind",
-                maxlength: "15"
+                "id":               "operationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind",
+                "maxlength":        "15"
             },
             {
-                id: "stepOrder",
-                elementType: "number",
-                displayLabelID: "STEP_ORDER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "stepOrder",
-                maxlength: "10"
+                "id":             "stepOrder",
+                "elementType":    "number",
+                "displayLabelID": "STEP_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "stepOrder",
+                "maxlength":      "10"
             },
             {
-                id: "stepOrderSub",
-                elementType: "number",
-                displayLabelID: "SUB_STEP_ORDER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "stepOrderSub",
-                maxlength: "10"
+                "id":             "stepOrderSub",
+                "elementType":    "number",
+                "displayLabelID": "SUB_STEP_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "stepOrderSub",
+                "maxlength":      "10"
             },
             {
-                id: "workCenter",
-                elementType: "searchableinput",
-                displayLabelID: "WORK_CENTER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "workCenter",
-                ngClickEventName: "openWorkCenterFind",
-                maxlength: "30"
+                "id":               "workCenter",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_CENTER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "workCenter",
+                "ngClickEventName": "openWorkCenterFind",
+                "maxlength":        "30"
             },
             {
-                id: "drawingRev",
-                elementType: "input",
-                displayLabelID: "DRAWING_REVISION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "drawingRev",
-                maxlength: "10"
+                "id":             "drawingRev",
+                "elementType":    "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "drawingRev",
+                "maxlength":      "10"
             },
             {
-                id: "programCode",
-                elementType: "searchableinput",
-                displayLabelID: "PROGRAM_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "programCode",
-                ngClickEventName: "openProgramFind",
-                maxlength: "20"
+                "id":               "programCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PROGRAM_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "programCode",
+                "ngClickEventName": "openProgramFind",
+                "maxlength":        "20"
             },
             {
-                id: "salesOrderNumber",
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_NUM",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "salesOrderNumber",
-                maxlength: "20"
+                "id":             "salesOrderNumber",
+                "elementType":    "input",
+                "displayLabelID": "SALES_ORDER_NUM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "salesOrderNumber",
+                "maxlength":      "20"
             },
             {
-                id: "salesOrderLineNumber",
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_LINE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "salesOrderLineNumber",
-                maxlength: "10"
+                "id":             "salesOrderLineNumber",
+                "elementType":    "input",
+                "displayLabelID": "SALES_ORDER_LINE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "salesOrderLineNumber",
+                "maxlength":      "10"
             },
             {
-                id: "contract",
-                elementType: "searchableinput",
-                displayLabelID: "CONTRACT",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "contract",
-                ngClickEventName: "openContractFind",
-                maxlength: "130"
+                "id":               "contract",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "CONTRACT",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "contract",
+                "ngClickEventName": "openContractFind",
+                "maxlength":        "130"
             },
             {
-                id: "reinspect",
-                elementType: "checkbox",
-                displayLabelID: "REINSPECTION",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "newRec",
-                bindValue: "reinspect"
+                "id":                "reinspect",
+                "elementType":       "checkbox",
+                "displayLabelID":    "REINSPECTION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "reinspect",
+                "ngChangeEventName": "reinspectChanged"
             },
         ];
 
         //this.viewlooker = this.createView;
     }
 
-    saveNewIpRecord() {
+    saveNewIpRecord () {
         var self = this;
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
-            this.createIpRecord(this.domain.ipDto).then(data =>{
-                $log.info("saveNewIpRecord: ", data);
+            this.createIpRecord( this.domain.ipDto ).then( data =>{
+                $log.info( "saveNewIpRecord: ", data );
                 if ( data.message ) {
-                    self.setLookupObj(self.lookUpCreateElementById);
-                    self.handleValidationErrors(data.message);
+                    self.setLookupObj( self.lookUpCreateElementById );
+                    self.handleValidationErrors( data.message );
                 } else {
-                    angular.element("#ipCreateModal").modal("hide");
+                    angular.element( "#ipCreateModal" ).modal( "hide" );
                     if ( data.ipRec ) {
-                        self.domain.ipInspectListGridData.push(data.ipRec);
+                        self.domain.ipInspectListGridData.push( data.ipRec );
                     }
-                    //TODO 
+                    //TODO
                     this.navigateToListTab();
                 }
-            });
+            } );
         }
     }
 
-    handleValidationErrors(message){
+    handleValidationErrors ( message ) {
         let errors;
         let isJson = true;
         var self = this;
         try {
-            errors = JSON.parse(message);
-        } catch (e) {
+            errors = JSON.parse( message );
+        } catch ( e ) {
             isJson = false;
         }
-        if (message.indexOf("exception") >= 0 || !isJson ) {
+        if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             if ( this.vari[0][message] ) {
-                this.setIpInspectMessage(this.vari[0][message]);
+                this.setIpInspectMessage( this.vari[0][message] );
             } else {
-                this.setIpInspectMessage(message);
+                this.setIpInspectMessage( message );
             }
-            angular.element('#ipInspectWarn').modal('show');
+            angular.element( '#ipInspectWarn' ).modal( 'show' );
         } else {
-            this.setIpInspectMessage('');
+            this.setIpInspectMessage( '' );
             this.domain.focusId = "";
             this.validData = true;
             this.domain.savedDataWarningMsgs = [];
             this.domain.ipDto.userAcceptedWarnings = [];
-            
+
             let str = "";
             let warnMsg = "";
             let errorMsg = "";
             let ekey = "";
             let dkey = "";
 
-            Object.keys(errors).forEach(key => {
+            Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
-                if (valType == 'V' || valType == 'N') {
+                if ( valType == 'V' || valType == 'N' ) {
                     self.validData = false;
                     self.getLookupObj()[key].drawRedBorder = true;
-                    // 
+                    //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey]
+                    str = self.vari[0][ekey];
                     dkey = self.getLookupObj()[key].displayLabelID;
-                    errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
-                    if (self.domain.focusId == "") {
+                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    if ( self.domain.focusId == "" ) {
                         self.domain.focusId = key;
                     }
-                 } else {
+                } else {
                     ekey = errors[key][1];
-                    let pair = [key, ekey];
-                    self.domain.savedDataWarningMsgs.push(pair);
+                    let pair = [ key, ekey ];
+                    self.domain.savedDataWarningMsgs.push( pair );
                 }
-            });
+            } );
 
-            if (!this.validData) {
+            if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
-                this.setIpInspectMessage(errorMsg);
-                angular.element('#ipInspectWarn').modal('show');
+                this.setIpInspectMessage( errorMsg );
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (this.domain.savedDataWarningMsgs != []) {
+                if ( this.domain.savedDataWarningMsgs != [] ) {
                     this.showNextWarningMessage();
                 }
             }
         }
     }
 
-    showNextWarningMessage() {
-        if (this.domain.savedDataWarningMsgs.length) {
+    showNextWarningMessage () {
+        if ( this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.getLookupObj()[key].displayLabelID;
-            
+
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-            this.setIpInspectYesNoMessage(createWarningMessage);
-            angular.element('#warningMessYesNo').modal('show');
+            createWarningMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            this.setIpInspectYesNoMessage( createWarningMessage );
+            angular.element( '#warningMessYesNo' ).modal( 'show' );
             return false;
         } else {
-            $log.info("showNextWarn-save: ", this.domain.ipDto);
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
             this.saveFunc();
             return true;
         }
     }
 
-    clickWarningYes(){
+    clickWarningYes () {
         var self = this;
-        let index = this.domain.savedDataWarningMsgs.findIndex(function(element) {
+        let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
             return element[0] == self.domain.focusId;
-          });
-        
-        if(index > -1){
-            this.domain.savedDataWarningMsgs.splice(index,1);
-            this.domain.ipDto.userAcceptedWarnings.push(this.domain.focusId);
+        } );
+
+        if ( index > -1 ) {
+            this.domain.savedDataWarningMsgs.splice( index, 1 );
+            this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
         }
 
-        angular.element('#warningMessYesNo').modal('hide');
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
         this.showNextWarningMessage();
     }
 
-    clickWarningNo(){
-        angular.element('#warningMessYesNo').modal('hide');
+    clickWarningNo () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
         this.doFocus();
     }
 
-    warningClickOk(){
+    warningClickOk () {
         this.doFocus();
+        if ( this.createFail ) {
+            angular.element( "#ipCreateModal" ).modal( "hide" );
+        }
     }
 
-    doFocus() {
-        if (this.domain.focusId) { //set focus for validation.
+    doFocus () {
+        if ( this.domain.focusId ) { //set focus for validation.
             //this.scope.$broadcast('IP_FOCUS',this.domain.focusId);
-            $('#' + this.domain.focusId).focus();
+            $( '#' + this.domain.focusId ).focus();
             this.domain.focusId = "";
         }
     }
 
-    createIpRecord(params) {
-        return this.dataService.createIpRecord(params).then(result => result.data);
+    createIpRecord ( params ) {
+        return this.dataService.createIpRecord( params ).then( result => result.data );
     }
 
-    localCreateValidate() {
+    localCreateValidate () {
         let list = "";
         for ( let key in this.lookUpCreateElementById ) {
             let item = this.lookUpCreateElementById[key];
             if ( item.isRequired === true && !item.dataSource[item.bindValue] ) {
-                list = list ? list + ', ' : list ; 
-                list = list + this.vari[0][item.displayLabelID]; 
+                list = list ? list + ', ' : list ;
+                list = list + this.vari[0][item.displayLabelID];
                 item.drawRedBorder = true;
             } else {
                 item.drawRedBorder = false;
             }
         }
-        
+
         if ( list ) {
-            this.setIpInspectMessage(this.vari[0].MISSING + ": " + list);
-            angular.element("#ipInspectWarn").modal("show");
+            this.setIpInspectMessage( this.vari[0].MISSING + ": " + list );
+            angular.element( "#ipInspectWarn" ).modal( "show" );
             return false;
-        } 
-    
+        }
+
+        if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 ) {
+            this.setIpInspectMessage( this.vari[0].SELECT_AT_LEAST_ONE_SN );
+            angular.element( "#ipInspectWarn" ).modal( "show" );
+            return false;
+        }
+
         return true;
     }
 
-
-    createIPInspect() {
-        $log.info("createIPInspect");
+    // User pushed the + button on the IP Inspect nav bar
+    createIPInspect () {
+        $log.info( "createIPInspect" );
 
         this.banner = "";
+
         this.domain.ipDto = {};
+        this.domain.ipDto.serialList = [];
         this.newRec = {};
         this.domain.ipDto.ipRec = this.newRec;
         this.domain.ipDto.userAcceptedWarnings = [];
-        
+
         this.newRec.workOrder = this.domain.step.workOrder;
         this.newRec.operationCode = this.domain.step.operationCode;
         this.newRec.stepOrder = this.domain.step.stepOrder;
         this.newRec.stepOrderSub = this.domain.step.stepOrderSub;
         this.newRec.workCenter = this.domain.step.workCenter;
-        
+
         this.newRec.contract = this.domain.woInfo.contract;
         this.newRec.partNumber = this.domain.woInfo.partNumber;
         this.newRec.partDesc = this.domain.woInfo.partDesc;
@@ -829,60 +858,176 @@ class IpInspectController extends ComponentController {
         this.newRec.warehouse = this.domain.woInfo.warehouse;
         this.newRec.project = this.domain.woInfo.project;
         this.newRec.lotQty = 0;
-        
+        this.newRec.reinspect = 'F';
+
         this.newRec.ipTypes = [];
-        for ( let i = 0 ; i < this.domain.ipTypes.length; i++) {
-            this.newRec.ipTypes.push({ "id": this.domain.ipTypes[i].typeCode,
-                                       "name": this.domain.ipTypes[i].typeDesc } );
+        for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
+            this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
+                "name": this.domain.ipTypes[i].typeDesc } );
         }
         if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
             this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
         }
-        
+
         this.newRec.enumTypes = this.enums.iptype;
-        
+
         this.loadCreateUILayout();
-        angular.element("#ipCreateModal").modal("show");
+        angular.element( "#ipCreateModal" ).modal( "show" );
 
+        if ( this.isSerialized() ) {
+            let self = this;
+            this.getSerialNums().then( data => {
+                let single = false;
+                if ( self.unassigned.length == 1 ) {
+                    self.assigned.push( self.unassigned.pop() );
+                    self.twoPaneDone();
+                }
+
+                if ( !self.domain.ipInspectListGridData || self.domain.ipInspectListGridData.length < 1 ) {
+                    self.serialNum();
+                }
+            } );
+        }
     }
 
-    serialNum() {
-        $log.info("serialNum");
+    reinspectChanged () {
+        if ( this.domain.ipDto.serialList.length > 0 ) {
+            this.domain.ipDto.serialList = [];
+            this.serialNum();
+        }
+    }
+
+    getSerialNums () {
+        $log.info( "getSerialNums" );
+
+        this.unassigned = [];
+        this.assigned = [];
+
+        //get serial numbers
+        let params = {
+            "workOrder":     this.newRec.workOrder,
+            "businessUnit":  this.userData.businessUnit,
+            "partNumber":    this.newRec.partNumber,
+            "operationCode": this.newRec.operationCode,
+            "stepOrder":     this.newRec.stepOrder,
+            "stepOrderSub":  this.newRec.stepOrderSub,
+            "reinspect":     this.newRec.reinspect
+        };
+        var self = this;
+        this.resP = this.dataService.getWorkOrderSerialList( params ).then( data => {
+            $log.info( "serialNum: ", data );
+            if ( data.data.message ) {
+                if ( self.vari[0][data.data.message] ) {
+                    self.setIpInspectMessage( self.vari[0][data.data.message] );
+                } else {
+                    self.setIpInspectMessage( data.data.message );
+                }
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+            } else {
+                self.unassigned = data.data.serialList;
+            }
+        } );
+        return this.resP;
+    }
+
+    serialNum () {
+        $log.info( "serialNum" );
+        var self = this;
+        this.resP.then( data => {
+            if ( ( self.unassigned && self.unassigned.length > 0 ) ||
+                 ( self.assigned && self.assigned.length > 0 ) ) {
+                let minLeft = 0;
+                let minRight = 1;
+                let lrparams = {
+                    "title":        self.vari[0].Allocated_SN_FROM_WO,
+                    "itemOneTitle": self.vari[0].PART_NUMBER,
+                    "itemOne":      self.newRec.partNumber,
+                    "itemTwoTitle": self.vari[0].WORK_ORDER,
+                    "itemTwo":      self.newRec.workOrder,
+                    "leftTitle":    self.vari[0].UNASSIGNED,
+                    "leftItems":    self.unassigned,
+                    "rightTitle":   self.vari[0].ASSIGNED,
+                    "rightItems":   self.assigned,
+                    "minLeft":      minLeft,
+                    "minRight":     minRight,
+                };
+                openTwoPaneForm( self, lrparams );
+                angular.element( "#twoPaneForm" ).modal( "show" );
+            } else {
+                self.setIpInspectMessage( self.vari[0].NO_SERIALNUM_FOR_YOU );
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+            }
+        } );
+    }
+
+    twoPaneDone () {
+        // TODO?
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.partNumber = this.newRec.partNumber;
+        params.serialList = this.assigned;
+        var self = this;
+        this.dataService.getSerialDispositionFail( params ).then( data => {
+            $log.info( "twoPaneDone results: ", data );
+            if ( data.data.serialList && data.data.serialList.length > 0 ) {
+                let str = self.vari[0].NO_USE_SERIALS;
+                self.setIpInspectMessage( str.replace( "%1%", data.data.serialList ) );
+                self.createFail = true;
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+            } else {
+                self.domain.ipDto.serialList = [];
+                for ( let i = 0 ; i < self.assigned.length ; i++ ) {
+                    let obj = {
+                        "serialNum": self.assigned[i]
+                    };
+                    self.domain.ipDto.serialList.push( obj );
+                }
+                self.newRec.lotQty = this.assigned.length;
+            }
+        } );
+    }
+
+    isSerialized () {
+        if ( this.domain.locus === 'SFE' ) {
+            return this.domain.woInfo.woSerialCount ? true : false ;
+        } else {
+            //TODO figure out for standalone
+            return false;
+        }
+    }
+
+    traceability () {
+        $log.info( "traceability" );
         //TODO
     }
 
-    traceability() {
-        $log.info("traceability");
+    processCodes () {
+        $log.info( "processCodes" );
         //TODO
     }
 
-    processCodes() {
-        $log.info("processCodes");
-        //TODO
-    }
-
-    getIPType(findType) {
+    getIPType ( findType ) {
         for ( let i = 0; i < this.domain.ipTypes.length; i++ ) {
             let ipType = this.domain.ipTypes[i];
-            if ( ipType.typeCode === findType) {
+            if ( ipType.typeCode === findType ) {
                 return ipType;
             }
         }
     }
 
-    fullScreenModal(){
-        if(angular.element('#pageContent').hasClass("no-margin")){
-            angular.element("#stickySidebar").show();
-            angular.element("#shopFloorUiTop").show();
-            angular.element('#pageContent').removeClass("no-margin");
-        }else{
-            angular.element("#stickySidebar").hide();
-            angular.element("#shopFloorUiTop").hide();
-            angular.element('#pageContent').addClass("no-margin");
+    fullScreenModal () {
+        if ( angular.element( '#pageContent' ).hasClass( "no-margin" ) ) {
+            angular.element( "#stickySidebar" ).show();
+            angular.element( "#shopFloorUiTop" ).show();
+            angular.element( '#pageContent' ).removeClass( "no-margin" );
+        } else {
+            angular.element( "#stickySidebar" ).hide();
+            angular.element( "#shopFloorUiTop" ).hide();
+            angular.element( '#pageContent' ).addClass( "no-margin" );
         }
     }
 
-    canEditIP() {
+    canEditIP () {
         if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'E' ) {
             return false;
         }
@@ -893,8 +1038,8 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    headerText() {
-        $log.info("headerText", this.newRec.iptype );
+    headerText () {
+        $log.info( "headerText", this.newRec.iptype );
         switch ( this.newRec.iptype ) {
             case 'F':
                 this.banner = "** " + this.vari[0].FAI_REQUIRED + " **";
@@ -909,44 +1054,44 @@ class IpInspectController extends ComponentController {
                 this.banner = "** " + this.vari[0].ENGINEER_INSPECT + " **";
                 break;
             default:
-                this.banner = ""
+                this.banner = "";
         }
-        $log.info("headerText", this.banner);
+        $log.info( "headerText", this.banner );
     }
 
-    openPartFind() {
-        openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show');
+    openPartFind () {
+        openPartNumberFindForm( this, true );
+        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
-    partNumberFindFormGridClickOK(rowData) {
-        angular.element('#partNumberQuery').modal('hide');
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
         this.newRec.partNumber = rowData[0].partNumber;
         this.newRec.partDesc = rowData[0].partDesc;
     }
 
-    openFactoryFind() {
-        openFactoryFindForm(this, 'IP');
-        angular.element('#factoryQuery').modal('show');
+    openFactoryFind () {
+        openFactoryFindForm( this, 'IP' );
+        angular.element( '#factoryQuery' ).modal( 'show' );
     }
 
-    factoryFindFormGridClickOK(rowData) {
-        angular.element('#factoryQuery').modal('hide');
+    factoryFindFormGridClickOK ( rowData ) {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
         this.newRec.factoryCode = rowData[0].factoryCode;
     }
 
-    openLocationFind() {
+    openLocationFind () {
         let params = {};
         params.moduleType = 'IP';
         if ( this.newRec.contract ) {
             params.contract = this.newRec.contract;
         }
-        openLocationFindForm(this, params);
-        angular.element('#locationQuery').modal('show');
+        openLocationFindForm( this, params );
+        angular.element( '#locationQuery' ).modal( 'show' );
     }
 
-    locationFindFormGridClickOK(rowData) {
-        angular.element('#locationQuery').modal('hide');
+    locationFindFormGridClickOK ( rowData ) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
         this.newRec.location = rowData[0].locateCode;
     }
 
@@ -960,55 +1105,55 @@ class IpInspectController extends ComponentController {
     //     this.newRec.warehouse = rowData[0].warehouse;
     // }
 
-    openProjectFind() {
+    openProjectFind () {
         let params = {};
         params.programCode = this.newRec.programCode;
-        openProjectFindForm(this, params);
-        angular.element('#projectQuery').modal('show');
+        openProjectFindForm( this, params );
+        angular.element( '#projectQuery' ).modal( 'show' );
     }
 
-    projectFindFormGridClickOK(rowData) {
-        angular.element('#projectQuery').modal('hide');
-        this.newRec.project = this.rowData.project;
+    projectFindFormGridClickOK ( rowData ) {
+        angular.element( '#projectQuery' ).modal( 'hide' );
+        this.newRec.project = rowData.project;
     }
 
-    openWorkOrderFind() {
-        openWorkOrderFindForm(this);
-        angular.element('#workOrderQuery').modal('show');
+    openWorkOrderFind () {
+        openWorkOrderFindForm( this );
+        angular.element( '#workOrderQuery' ).modal( 'show' );
     }
 
-    selectWorkOrderFind(rowData) {
-        angular.element('#workOrderQuery').modal('hide');
-        this.newRec.workOrder = rowData.workOrder
+    selectWorkOrderFind ( rowData ) {
+        angular.element( '#workOrderQuery' ).modal( 'hide' );
+        this.newRec.workOrder = rowData.workOrder;
     }
 
-    openOperationFind() {
+    openOperationFind () {
         let findFormParams = {};
         findFormParams.appliesTo = [];
         if ( this.myType && this.myType.filterOpcodeFindForm === 'T' ) {
-            findFormParams.appliesTo.push("APPLIES_TO_ROUTING")
+            findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
         }
-        findFormParams.appliesTo.push("APPLIES_TO_IP");
-        openOperationFindForm(this, findFormParams);
-        angular.element('#operationQuery').modal('show');
+        findFormParams.appliesTo.push( "APPLIES_TO_IP" );
+        openOperationFindForm( this, findFormParams );
+        angular.element( '#operationQuery' ).modal( 'show' );
     }
 
-    selectOperationFind(rowData) {
-        angular.element('#operationQuery').modal('hide');
+    selectOperationFind ( rowData ) {
+        angular.element( '#operationQuery' ).modal( 'hide' );
         this.newRec.operation = rowData.operationCode;
     }
 
-    openWorkCenterFind() {
-        openWorkCenterFindForm(this);
-        angular.element('#workCenterQuery').modal('show');
+    openWorkCenterFind () {
+        openWorkCenterFindForm( this );
+        angular.element( '#workCenterQuery' ).modal( 'show' );
     }
 
-    workCenterFindFormGridClickOK(rowData) {
-        angular.element('#workCenterQuery').modal('hide');
+    workCenterFindFormGridClickOK ( rowData ) {
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
         this.newRec.workCenter = rowData[0].workCenter;
     }
 
-    openProgramFind() {
+    openProgramFind () {
         let params = {};
         params.moduleType = 'IP';
         if ( this.newRec.contract ) {
@@ -1017,79 +1162,124 @@ class IpInspectController extends ComponentController {
         if ( this.newRec.project ) {
             params.project = this.newRec.project;
         }
-        openProgramFindForm(this, params);
-        angular.element('#programQuery').modal('show');
+        openProgramFindForm( this, params );
+        angular.element( '#programQuery' ).modal( 'show' );
     }
 
-    programFindFormGridClickOK(rowData) {
-        angular.element('#programQuery').modal('hide');
+    programFindFormGridClickOK ( rowData ) {
+        angular.element( '#programQuery' ).modal( 'hide' );
         this.newRec.programCode = rowData[0].programCode;
     }
 
-    openContractFind() {
-        openContractFindForm(this, 'IP');
-        angular.element('#contractQuery').modal('show');
+    openContractFind () {
+        openContractFindForm( this, 'IP' );
+        angular.element( '#contractQuery' ).modal( 'show' );
     }
 
-    contractFindFormGridClickOK(rowData) {
-        angular.element('#contractQuery').modal('hide');
+    contractFindFormGridClickOK ( rowData ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
         this.newRec.contract = rowData[0].contract;
     }
 
-    navigateToListTab() {
+    navigateToListTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist', params);
+            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist', params );
         } else {
-            this.$state.go('app.ipinspect.ipinspectlist', params);
+            this.$state.go( 'app.ipinspect.ipinspectlist', params );
         }
     }
 
-    navigateToIdentTab() {
+    navigateToIdentTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectident', params);
+            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
         } else {
-            this.$state.go('app.ipinspect.ipinspectident', params);
+            this.$state.go( 'app.ipinspect.ipinspectident', params );
         }
     }
 
-    allowPrevIP() {
+    allowPrevIP () {
         if ( this.domain.currentIpRecordIndex > 0 ) {
             return true;
         }
         return false;
     }
 
-    allowNextIP() {
-        if ( this.domain.currentIpGridResults && this.domain.currentIpRecordIndex < (this.domain.currentIpGridResults.length - 1) ) {
+    allowNextIP () {
+        if ( this.domain.currentIpGridResults && this.domain.currentIpRecordIndex < ( this.domain.currentIpGridResults.length - 1 ) ) {
             return true;
         }
         return false;
     }
 
-    firstIP() {
+    firstIP () {
         this.domain.currentIpRecordIndex = 0;
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast('IP_RECORD_CHANGED');
+        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
     }
 
-    prevIP() {
+    prevIP () {
         this.domain.currentIpRecordIndex--;
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast('IP_RECORD_CHANGED');
+        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
     }
 
-    nextIP() {
+    nextIP () {
         this.domain.currentIpRecordIndex++;
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast('IP_RECORD_CHANGED');
+        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
     }
 
-    lastIP() {
+    lastIP () {
         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast('IP_RECORD_CHANGED');
+        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+    }
+
+    checkClockOff () {
+        if ( this.sfeRO == true && this.domain.clockState != null && this.domain.clockState.transactType == "I" ) {
+            let clock = this.domain.step;
+            this.warnClock = this.vari[0].CLOCKED_ON_WARNING + " " + clock.operationCode;
+            this.warnClock = this.warnClock + ", " + clock.stepOrder + ", " + clock.stepOrderSub;
+            this.warnClock = this.warnClock + ". " + this.vari[0].WISH_TO_CLOCK_OFF;
+            angular.element( '#warnClockIp' ).modal( 'show' );
+        }
+    }
+
+    clockOffYes () {
+        angular.element( '#warnClockIp' ).modal( 'hide' );
+        let clock = this.domain.step;
+        let sfeClock = {
+            "clockSn":        0,
+            "loginid":        this.userData.loginId,
+            "workOrder":      clock.workOrder,
+            "operationCode":  clock.operationCode,
+            "transactType":   "O",
+            "stepOrder":      clock.stepOrder,
+            "stepOrderSub":   clock.stepOrderSub,
+            "workCenter":     clock.workCenter,
+            "clockInOutTime": null,
+            "businessUnit":   clock.businessUnit,
+            "laborType":      clock.laborType,
+            "rejectDocument": clock.rejectDocument,
+            "deptNum":        clock.deptNum
+        };
+        let gWorkOrderStep = {};
+        let params = {
+            "sfeClock":       sfeClock,
+            "gWorkOrderStep": gWorkOrderStep
+        };
+        this.dataService.saveClockOnClockOffData( params ).then( data => {
+            if ( data.data.message ) {
+                if ( self.vari[0][data.data.message] ) {
+                    self.setIpInspectMessage( self.vari[0][data.data.message] );
+                } else {
+                    self.setIpInspectMessage( data.data.message );
+                }
+                angular.element( "#ipInspectWarn" ).modal( "show" );
+            }
+        } );
     }
 }
 

@@ -7,8 +7,8 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import ncIdentificationComponent from './ncIdentification.component';
 import ncIdentificationService from './ncIdentification.svc';
+import ncIdentificationComponent from './ncIdentification.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import AlternatePartFindForm from '../../common/alternatePartFindForm/alternatePartFindForm';
@@ -16,7 +16,7 @@ import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
-import LocationFindForm from '../../common/locationFindForm/locationFindForm.controller';
+import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import OperationFindForm from '../../common/operationFindForm/operationFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
@@ -26,8 +26,9 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import RecieverFindForm from '../../common/receiverFindForm/receiverFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+
 import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
-import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 

@@ -88,13 +88,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isSerialized()" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
@@ -136,7 +136,9 @@
 
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcontractfindform>
 
-<!-- <tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform> -->
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
+
+<tiptwopaneform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiptwopaneform>
 
 <!-- General warning modal -->
 <div class="modal" id="ipInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 2100;">
@@ -162,6 +164,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clock warning model -->
+<div class="modal" id="warnClockIp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warnClock}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clockOffYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
             </div>
         </div>
     </div>

@@ -3,13 +3,13 @@ import $log from 'hlog';
 
 const NC = new WeakMap();
 class NonconformanceDomain {
-    constructor(){
-        NC.set(this,{});
+    constructor () {
+        NC.set( this, {} );
         this.ncResults = [];
         this.ncData = {};
-        this.siState= null;
+        this.siState = null;
         this.ncType = {};
-        this.ncSerailMasterList = {}
+        this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
@@ -26,166 +26,164 @@ class NonconformanceDomain {
         this.lockedNcsn = 0;
     }
 
-    dumpToLog(){
+    dumpToLog () {
         /*
         angular.forEach(this.getTcData(), (value,key) => {
             $log.info('ipDomain [',key,'] [',value,']');
         });
         */
-        $log.info('ncDomain ',NC.get(this));
+        $log.info( 'ncDomain ', NC.get( this ) );
     }
 
-    clear() {
-        NC.set(this, {});
+    clear () {
+        NC.set( this, {} );
         // this.setNcList({});
         // this.setNcData({});
         this.ncType = {};
         this.ncData = {};
         this.siState = null;
         this.ncRecord = {};
-        this.ncSerailMasterList = {}
+        this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
-        this.highestLetter ='';
+        this.highestLetter = '';
         this.clearMemoText();
     }
 
-    setPwadmin(pwadmin){
+    setPwadmin ( pwadmin ) {
         this.pwAdmin = pwadmin;
     }
 
-    getPwadmin(){
+    getPwadmin () {
         return this.pwAdmin;
     }
 
-    setCurrentGridResults(results){
+    setCurrentGridResults ( results ) {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults () {
         return this.currentGridResults;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow () {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow ( selectedListRow ) {
         this.selectedListRow = selectedListRow;
     }
 
-
-    setNcList(ncList) {
+    setNcList ( ncList ) {
         this.ncResults = ncList;
     }
 
-    getNcList(){
+    getNcList () {
         return this.ncResults;
     }
 
-    setNcData(result){
+    setNcData ( result ) {
         this.ncData = result;
     }
 
-    getNcData(){
+    getNcData () {
         return this.ncData;
     }
 
-    setSiStateData(result){
+    setSiStateData ( result ) {
         this.siState = result;
     }
 
-    getSiStateData(){
+    getSiStateData () {
         return this.siState;
     }
 
-    setNcType(type){
+    setNcType ( type ) {
         this.ncType = type;
     }
 
-    getNcType(){
+    getNcType () {
         return this.ncType;
     }
 
-    setIsStateFromNcUIConfig(value){
+    setIsStateFromNcUIConfig ( value ) {
         this.isStateFromNcUIConfig = value;
     }
 
-    getIsStateFromNcUIConfig(){
-        return this.isStateFromNcUIConfig
+    getIsStateFromNcUIConfig () {
+        return this.isStateFromNcUIConfig;
     }
 
-    getNcSerialMasterList(){
+    getNcSerialMasterList () {
         this.ncSerailMasterList;
     }
 
-    setNcSerialMasterList(list){
+    setNcSerialMasterList ( list ) {
         this.ncSerailMasterList = list;
     }
 
-    setIsNcSerialized(isNcSerialized){
+    setIsNcSerialized ( isNcSerialized ) {
         this.isNcSerialized = isNcSerialized;
     }
 
-    getIsNcSerialized(){
+    getIsNcSerialized () {
         return this.isNcSerialized;
     }
 
-    setIsNcLotControlled(isNcLotControlled){
+    setIsNcLotControlled ( isNcLotControlled ) {
         this.isNcLotControlled = isNcLotControlled;
     }
 
-    getIsNcLotControlled(){
+    getIsNcLotControlled () {
         return this.isNcLotControlled;
     }
 
-    setIsNcNonTraceble(isNcNonTraceble){
+    setIsNcNonTraceble ( isNcNonTraceble ) {
         this.isNcNonTraceble = isNcNonTraceble;
     }
 
-    getIsNcNonTraceble(){
+    getIsNcNonTraceble () {
         return this.isNcNonTraceble;
     }
 
-    setHighestLetter(highestLetter){
-        this.highestLetter = highestLetter
+    setHighestLetter ( highestLetter ) {
+        this.highestLetter = highestLetter;
     }
 
-    getHighestLetter(){
-        return this.highestLetter
+    getHighestLetter () {
+        return this.highestLetter;
     }
 
-    getMemoText(keyString){
-      if (this.memoMap.has(keyString)) {
-          return this.memoMap.get(keyString)
-      } else {
-          return null
-      }
+    getMemoText ( keyString ) {
+        if ( this.memoMap.has( keyString ) ) {
+            return this.memoMap.get( keyString );
+        } else {
+            return null;
+        }
     }
 
-    setMemoText(keyString, keyValue){
-        this.memoMap.set(keyString, keyValue)
+    setMemoText ( keyString, keyValue ) {
+        this.memoMap.set( keyString, keyValue );
     }
 
-    clearMemoText() {
+    clearMemoText () {
         this.memoMap.clear();
     }
 
-
-    getProcessEnabled() {
+    getProcessEnabled () {
         return this.processEnabled;
     }
 
-    setProcessEnabled(processEnabled) {
+    setProcessEnabled ( processEnabled ) {
         this.processEnabled = processEnabled;
     }
 
-    getReassignEnabled() {
+    getReassignEnabled () {
         return this.reassignEnabled;
     }
 
-    setReassignEnabled(reassignEnabled) {
+    setReassignEnabled ( reassignEnabled ) {
         this.reassignEnabled = reassignEnabled;
     }
 
