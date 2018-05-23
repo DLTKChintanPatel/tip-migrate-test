@@ -145,5 +145,21 @@
     </div>
 </div>
 
+<!--Custom Element Delete Conformation -->
+<div class="modal" id="customElementDeleteConfirm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteElement(vm.elemetToDelete, true)">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
     

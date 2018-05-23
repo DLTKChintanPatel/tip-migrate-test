@@ -28,7 +28,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             moduleFk: this.operationRecord.goperationPk,
             moduleRev: this.operationRecord.revision
         };
-        this.customDataCaptureView = {};
+        this.customDataCaptureView = [];
         this.operationCustomDataCaptureService.getAllCustomElements( params ).then(data => {
             if ( data && data.length > 0 ) {
                 this.customDataCaptureView = data;
@@ -38,6 +38,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T"? true : false;
                     this.customDataCaptureView[i].isReadOnly = false;  
                     this.customDataCaptureView[i].isVisible = true;
+                    this.customDataCaptureView[i].canDelete = true;
+                    this.customDataCaptureView[i].ngClickEvent = (element) => { this['openCustomElementEditingModal'](element) };
+                    this.customDataCaptureView[i].deleteClickEvent = (element) => { this['deleteElement'](element) };
                     //Convert String to JSON object
                     if(this.customDataCaptureView[i].attributes){
                         let lData = JSON.parse(this.customDataCaptureView[i].attributes);
@@ -70,6 +73,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.numMinValue = "";
         this.numMaxValue = "";
         this.maxlength = "";
+        this.guiElementsPk = 0;
         this.defaultSelectedOption = "";
         this.isRequired = false;
         this.mruCapable = false;
@@ -93,15 +97,67 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         angular.element( '#addCustomElement' ).modal( 'show' );
     }
 
+    openCustomElementEditingModal(element){
+        for(let i =0; i< this.elementTypes.length; i++){
+            if(this.elementTypes[0].id == element.elementType){
+                this.selectedElementType = this.elementTypes[0];
+            }
+        }
+        this.guiElementsPk = element.guiElementsPk;
+        this.label = element.label;
+        this.isRequired = element.isRequired;
+        this.mruCapable = element.mruCapable;
+        this.maxlength = element.maxlength;
+        this.numMaxValue = element.numMaxValue;
+        this.numMinValue = element.numMinValue;
+        this.defaultSelectedOption = element.defaultSelectedOption;
+        this.radioGroupOptions = element.radioGroupOptions && element.radioGroupOptions.length > 0? element.radioGroupOptions.join() : "";
+        this.dropDownOptions = element.dropdownselection && element.dropdownselection.length > 0? element.dropdownselection.join() : "";
+        angular.element( '#addCustomElement' ).modal( 'show' );
+    }
+
+    deleteElement(element, confirm){
+        let params = {
+            guiElementsPk : element.guiElementsPk,
+            loginId : this.userData.loginId
+        }
+        if(confirm){
+            this.operationCustomDataCaptureService.deleteElement( params ).then(data => {
+                let message = data.message;
+                if(message){    
+                    this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                    angular.element('#operationCustomDataCaptureWarningModal').modal('show');                       
+                }
+                else{
+                    if(data.success){
+                        for (var i =0; i < this.customDataCaptureView.length; i++){
+                            if (this.customDataCaptureView[i].guiElementsPk === element.guiElementsPk) {
+                                this.customDataCaptureView.splice(i,1);
+                                break;
+                            }
+                        }
+                    } 
+                    this.initializeVariables();
+                }
+                angular.element( '#customElementDeleteConfirm' ).modal( 'hide' );
+            });
+        }else{
+            this.elemetToDelete = element;
+            angular.element('#customElementDeleteConfirm').modal('show');   
+        }
+    }
+
     addCustomElement () {
         let newElement = {};
         newElement.moduleName = "SN";
         newElement.moduleFk = this.operationRecord.goperationPk;
         newElement.moduleRev = this.operationRecord.revision;
+        newElement.guiElementsPk = this.guiElementsPk;
         newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id;
         newElement.label = this.label;
         newElement.isVisible = true; //must
+        newElement.canDelete = true; //must
         // newElement.isReadOnly = false;  
         newElement.isRequired = this.isRequired;
         newElement.mruCapable = this.mruCapable;
@@ -146,13 +202,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 angular.element('#operationCustomDataCaptureWarningModal').modal('show');                       
             }
             else{
+                let isNewElement = newElement.guiElementsPk? false : true;
                 if(data.element){
                     newElement.guiElementsPk = data.element.guiElementsPk;
-                    newElement.id = newElement.guiElementsPk;
+                    newElement.id = newElement.elementId;
                     newElement.guiCustomRecordsFk = data.element.guiCustomRecordsFk;
                 } 
-                // angular.merge(newElement, data.element);
-                this.customDataCaptureView.push( newElement );
+                newElement.ngClickEvent = (element) => { this['openCustomElementEditingModal'](element) };
+                //Add only if it's new
+                if(isNewElement){
+                    this.customDataCaptureView.push( newElement );
+                }
                 this.initializeVariables();
             }
             angular.element( '#addCustomElement' ).modal( 'hide' );
