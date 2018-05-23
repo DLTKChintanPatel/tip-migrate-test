@@ -1,4 +1,4 @@
-// LINT_TAG 52EEF4AAC7DF890C1A727AFE63920E25B2E096B40327AD6DA1FF6B4F673EF22A
+// LINT_TAG C86BEF1CD3F1A8DEFBA65E2626B116367F01EB505A79B42FE55F604F0B3ED737
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -219,7 +219,8 @@ class NonconformanceController extends ComponentController {
     }
 
     unlockNc ( ncsn, cleanup ) {
-        if ( this.domain.lockedNcsn != 0 ) {
+        // if ( this.domain.lockedNcsn != 0 ) {
+        if ( ncsn != 0 ) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,

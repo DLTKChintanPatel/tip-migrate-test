@@ -148,21 +148,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.isTraceBySerialNumber = data.traceBySerialNumber == "T";
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
+        this.loadSerials();
         if (data.componentDetails === null) {
             data.componentDetails = this.componentDetails;
         } else {
             this.componentDetails = data.componentDetails;
         }
         if (data.selectedSerials && data.selectedSerials.length > 0) {
-            this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
-        } else {
+        }
+        if(!this.dataObject.isTraceBySerialNumber) {
             this.inspQty = data.gWorkOrders.orderQty;
             this.workOrderQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
-        }
-        if(!this.assignedSerialNumbers && this.dataObject.isTraceBySerialNumber){
-            this.disOkButton = true;
         }
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
@@ -1156,7 +1154,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.resultRemarks = input.value || '';
     }
 
-    showSerials(){
+    loadSerials(){
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             workOrder: this.domain.selectedWorkOrderData.workOrder,
@@ -1177,11 +1175,29 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
                     this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                    angular.element("#serialCompletionModal").modal("show");
-
+                    if (this.serialNumbers && this.serialNumbers.length > 0) {
+                        if(this.serialNumbers.length == 1){
+                            this.assignedSerialNumbers = angular.copy(this.serialNumbers);
+                            this.serialNumbers.splice(0);
+                        }
+                    }
+                    if(this.dataObject.isTraceBySerialNumber){
+                        if(this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0){
+                            this.inspQty = this.assignedSerialNumbers.length;
+                        }else{
+                            this.inspQty = 0;
+                        }
+                        if(!this.assignedSerialNumbers){
+                            this.disOkButton = true;
+                        }
+                    }
                 }
             }
         });
+    }
+
+    showSerials(){
+        angular.element("#serialCompletionModal").modal("show");
     }
 
     manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts){
@@ -1194,7 +1210,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     arrayFrom.splice(elementIndex, 1);
                 }
             }
+            this.inspQty = this.assignedSerialNumbers.length;
         }
+       
     }
 
     snCompletionRight(){
@@ -1914,7 +1932,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     
     validateInspQty(){
         if(this.inspQty > this.workOrderQty){
-            this.warningMessage = this.vari[0].INSPQTY_WARRING;
+            this.warningMessage = this.vari[0].INSPQTY_WARNING;
             angular.element('#warningMess').modal('show');
             this.inspQty = this.workOrderQty;
         }
