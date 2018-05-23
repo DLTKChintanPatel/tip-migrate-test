@@ -162,8 +162,8 @@ class ipInspectInspectService {
                 alignment: "center",
                 dataField: 'piece',
                 caption: lang.PIECE, 
-                allowEditing: false,
-                cssClass: 'readonly',
+                //allowEditing: false,
+                //cssClass: 'readonly',
             },
             {
                 alignment: "center",
@@ -478,7 +478,7 @@ class ipInspectInspectService {
         ];
     }
 
- ipInspectionSave(request){
+    ipInspectionSave(request){
         return this.dataService.ipInspectionSave(request).then(result => result.data);
     }
 
