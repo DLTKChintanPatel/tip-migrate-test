@@ -1,3 +1,4 @@
+// LINT_TAG 1E04F453CD862354047B946ACA6E2C33F827E6BC960F3971E7DC017C3DF6F520
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -59,7 +60,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.serialNumberList = [];
     }
     initAttachSettingsObjects(){
-        let attachSettings = this.service.getAttachSettings()
+        let attachSettings = this.service.getAttachSettings();
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
@@ -97,7 +98,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     }
     initMiscObjects(){
-        let miscObjects = this.service.getMiscObjects()
+        let miscObjects = this.service.getMiscObjects();
         this.componentDetails = miscObjects.componentDetails;
         this.componentItem = miscObjects.componentItem;
         this.toolNumEntry = miscObjects.toolNumEntry;
@@ -114,7 +115,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
             loginId: super.getUser().getUserData().loginId
         };
-        this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => { this.thenSetupData(data) });
+        this.service.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => { this.thenSetupData(data); });
         this.userData = this.dataService.getUser().getUserData();
         this.sfeTestAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
         if(this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'S'){
@@ -153,13 +154,22 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.componentDetails = data.componentDetails;
         }
         if (data.selectedSerials && data.selectedSerials.length > 0) {
-            this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
+        }
+        if(this.dataObject.isTraceBySerialNumber){
+            if(this.assignedSerialNumbers && this.assignedSerialNumbers > 0){
+                this.inspQty = this.assignedSerialNumbers.length;
+            }else{
+                this.inspQty = 0;
+            }
         } else {
             this.inspQty = data.gWorkOrders.orderQty;
+            this.workOrderQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
         }
-
+        if(!this.assignedSerialNumbers && this.dataObject.isTraceBySerialNumber){
+            this.disOkButton = true;
+        }
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
@@ -169,7 +179,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
         this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
         this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
-        this.allowPrintLabel = this.userData.printCsvLblFile === "T";
+        this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "T";
         //this.setVisibleComponent();
         this.isOperationFail = data.operation.passFail === "F";
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
@@ -177,7 +187,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
         this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
-        this.hideDateCodeEntry = !(data.snSetup.allowDateCodeEntry === "T")
+        this.hideDateCodeEntry = !(data.snSetup.allowDateCodeEntry === "T");
         //this.disableDateCodeEntry = data.inspectionQuantity > 1;
         this.setStandardButton();
         this.multiDefectGridConfig = this.getGridConfiguration();
@@ -193,14 +203,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (angular.isDefined(this.dataObject.ncsn)) {
             if (this.dataObject.ncsn == 0 && (!this.isMultiple)) {
                 this.warningMessage = `The Test/Inspection record requires that a Nonconformance be created. \n 
-                                       Please create a Nonconformance for this Test/Inspection.`
+                                       Please create a Nonconformance for this Test/Inspection.`;
                 angular.element('#warningMess').modal('show');
             }
             if (this.dataObject.ncsn > 0) {
                 this.doTestInspectComplete();
             }
         }
-        this.inspQtyMax = this.inspQty;
         this.dataObject.loginId = this.userData.loginId;
         this.readOnlyPasswordField = true;
         if(this.dataObject.isTraceBySerialNumber){
@@ -227,29 +236,29 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             allowColumnReordering: true,
             columnAutoWidth: false,
             rowAlternationEnabled: true,
-        }
+        };
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-        }
+        };
         gridConfig['selection'] = {
             mode: 'single'
-        }
+        };
         gridConfig['export'] = {
             enabled: true
-        }
+        };
         gridConfig['paging'] = {
             pageSize: 5
-        }
+        };
         gridConfig['onCellPrepared'] = (e) => { 
-            this.cellPrepared(e) 
-        }
+            this.cellPrepared(e);
+        };
         gridConfig['onEditorPreparing'] = (e) => { 
-            this.editorPreparing(e) 
-        }
+            this.editorPreparing(e);
+        };
         gridConfig['onEditorPrepared'] = (e) => { 
-            this.editorPrepared(e)
-        }
+            this.editorPrepared(e);
+        };
         gridConfig['height'] = 250;
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart');
@@ -261,7 +270,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             if (e.key) {
                 getGridInstance(this.multiDefectGridContainer).selectRows(e.key);
             }
-        }
+        };
 
         return gridConfig;
     }
@@ -270,7 +279,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         //clearing fields one by one. commented out lines are fields, 
         //this.dataObject.loginId; //operator
         //this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-        this.serialNumberList = null //this.serialNumberList[0] = null;
+        this.serialNumberList = null; //this.serialNumberList[0] = null;
         //this.dataObject.password;
         //this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
         //this.serialNumberList[this.serialNumberList.length-1] = null; //don't need if serialNumberList is being reset
@@ -418,7 +427,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         getGridInstance(this.multiDefectGridContainer).saveEditData();
         let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
         if (keys[0]) {
-            this.service.defectToCase(keys[0])
+            this.service.defectToCase(keys[0]);
             getGridInstance(this.multiDefectGridContainer).saveEditData();
         }
     }
@@ -559,7 +568,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 quantity: 1,
                 modLinkTransactSn: 0,
                 modLinkFrom: "SN"
-                })  
+                });
             });
         }
 
@@ -582,7 +591,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     supplier: null,
                     siteCode: null,
                     isNcRequired: row.isNcRequired
-                }
+                };
                 if(param.isNcRequired == true){
                     defects.push(this.service.createNCDefectRecord(param));
                 }
@@ -601,7 +610,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 refDesignator: this.componentDetails.refDesignator,
                 supplier: this.componentDetails.supplier,
                 siteCode: this.componentDetails.siteCode
-            }
+            };
             defects.push(this.service.createNCDefectRecord(param));
         }
         
@@ -621,7 +630,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 lineNumber: 0,
                 releaseNumber: 0
-        }
+        };
         //if (this.isSerialized){
             setTimeout(()=>{
                 this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate');
@@ -723,7 +732,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             isPass: this.dataObject.isPass,
             inspectionPartRev: this.dataObject.inspPartRevision,
             toolNums: temp,
-            operationCustomPopupDTO: customPopupData
+            operationCustomPopupDTO: customPopupData,
+            inspectionQty : this.inspQty
         };
     }
     isNeedsFailChain() {
@@ -841,7 +851,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 serialnum: this.componentDetails.serialNumber.toUpperCase(),
                 partNumber: this.componentDetails.partNumber.toUpperCase(),
                 businessUnit: this.userData.businessUnit
-            }
+            };
             this.service.getSupplierFromReceiver(params).then(results => {
                 this.componentDetails.supplier = results.supplier;
                 this.setSiteCodes(results.siteCode);
@@ -926,7 +936,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.isMultiple = false;
             this.dataObject.defectQty = null;
             this.disabledNCCreate = true;
-            this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F"
+            this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
         } else {
             this.dataObject.defectQty = this.inspQty;
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
@@ -1080,10 +1090,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     clearPopups(){
         if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
-            this.dataObject.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; })
+            this.dataObject.operationCustomPopup.numericFields.forEach(function (item) { item.value = null; });
         }
         if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.textFields) {
-            this.dataObject.operationCustomPopup.textFields.forEach(function (item) { item.value = null; })
+            this.dataObject.operationCustomPopup.textFields.forEach(function (item) { item.value = null; });
         }
         this.dataObject.tIPopup = {
                     chamber: null,
@@ -1117,7 +1127,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             range.moveStart ("character", -input.value.length);
             pos = range.text.length;
          }
-         else  { pos = input.selectionStart };
+         else  { pos = input.selectionStart; }
 
          // if the text in this.resultRemarks does not have a line break 
          // at the end, put one there.
@@ -1149,7 +1159,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
         input.scrollTop = scrollPos;
         $log.info(angular.element(input).val());
-        this.dataObject.resultRemarks = input.value || ''
+        this.dataObject.resultRemarks = input.value || '';
     }
 
     showSerials(){
@@ -1161,12 +1171,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             stepOrder: currentOp.woOperationStepRecord.stepOrder,
             subStepOrder: currentOp.woOperationStepRecord.stepOrderSub,
             controlMfg: currentOp.operation.opControlManufacturing
-        }
+        };
 
         this.dataService.getGSerialAssignRecords(params).then(data =>{
             if (data.data.message) {
-                this.warningMessage = data.data.message
-                angular.element("#warningModalParent").modal("show")
+                this.warningMessage = data.data.message;
+                angular.element("#warningModalParent").modal("show");
             } else {
                 if(data.data.serializedWorkOrder == true){
                     this.serialNumbers = [];
@@ -1181,16 +1191,18 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts){
-        let selectedSerials = []
+        let selectedSerials = [];
         if(selectedOpts){
             for(let i=0;i<selectedOpts.length;i++){
-                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value)
+                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
                 if(elementIndex > -1){
-                    arrayTo.push(arrayFrom[elementIndex])
-                    arrayFrom.splice(elementIndex, 1)
+                    arrayTo.push(arrayFrom[elementIndex]);
+                    arrayFrom.splice(elementIndex, 1);
                 }
             }
+            this.inspQty = this.assignedSerialNumbers.length;
         }
+       
     }
 
     snCompletionRight(){
@@ -1271,10 +1283,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         };
         this.dataService.getOpenNcSnList(params).then(result =>{
             this.openNcSnList = result.data.openNcList;
-            if(this.openNcSnList != null && this.openNcSnList.length == 0){
+            if(this.openNcSnList && this.openNcSnList.length == 0){
                 //if no openSn, just complete
                 if (this.serialNumberList) {
-                    this.selectedSerialNumberListUpdate(this.serialNumberList);
+                    this.checkforNotCompeteSnOperations(this.serialNumberList);
                 }
             }
             else{
@@ -1285,24 +1297,92 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
                 //if warn is true allowOpen is false, show "not allowed" modal
                 else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
-                this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+                this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%",this.openNcSnList.toString());
                     angular.element("#openNCSNNotAllowedModal").modal("show");
                 }
                 //if allowOpen is still false show "not allowed" modal
                 else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
-                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%serialNumbers%",this.openNcSnList.toString());
+                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%",this.openNcSnList.toString());
                     angular.element("#openNCSNNotAllowedModal").modal("show");
                 }
                 //if warn is false, and allow is true, just do it.
                 else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
                     if (this.serialNumberList) {
-                        this.selectedSerialNumberListUpdate(this.serialNumberList);
+                        this.checkforNotCompeteSnOperations(this.serialNumberList);
                     }
                 }
             }
+        
+        });     
+    }
+    checkforNotCompeteSnOperations(serialNumberList){
+        if(("T").equals(this.domain.currentOperationInfo.operation.preventIfPriorIncomplete)){
+            let openParams = {
+                workOrder: this.domain.selectedWorkOrderData,
+                routeRev: this.domain.selectedWorkOrderDatarouteRev,
+                businessUnit: this.userData.businessUnit,
+                
+                serialNumList: this.assignedSerialNumbers,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            };
+                
+            this.dataService.getNotCompleteSnOperations(openParams).then(result =>{
+                this.warningMessage = "";
+                this.additionalDataMessage = "";
+                if(result.data.snOperationList.length > 0){
+                    var snOpList = this.sortSerialNum(result.data.snOperationList);
+                    for(var i = 0; i < snOpList.length;i++){//go through the list
+                        var serialNum = snOpList[i].serialNum;
+                        var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
+                        var message = "";
+                        if(serialNumOpList){
+                            message += this.vari[0].SERIAL_NUMBER  + " " + serialNum + ":\n";
+                            for(var j=0; j<serialNumOpList.length; j++){
+                                var opMessage = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
+                                            + vm.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
+                                            + vm.vari[0].SUB_STEP+ ": " + serialNumOpList[j].stepOrderSub;
+                                if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
+                                && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing)
+                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
+                                else if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection){
+                                    opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
+            }
+                                else if(serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing){
+                                    opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
+                                }else{
+                                    opMessage += " " + this.vari[0].NEEDS_TO_BE_COMPLETED;
+                }
+                                opMessage += "\n";
+                                message += opMessage;
+                }
+                            this.additionalDataMessage += message;
+                }
+                    }
+                    if(this.additionalDataMessage != ""){
+                        this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED
+                        angular.element("#notCompleteSnOperations").modal("show");                
+                    }
+                }
+                else{
+                    this.selectedSerialNumberListUpdate(serialNumberList)
+            }
         });
+        }else{
+            this.selectedSerialNumberListUpdate(serialNumberList);
+        }
     }
 
+    sortSerialNum(snOpList){
+        snOpList.sort(function(a,b){
+            if(a.serialNum < b.serialNum)
+            return -1;
+            if(a.serialNum > b.serialNum)
+            return 1;
+        })
+        return snOpList;
+    }
     warnOpenSNOK(){
         $log.info('');
         if (this.serialNumberList) {
@@ -1334,7 +1414,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         angular.element('#tiBomRefDes').modal('hide');
         let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
         if(keys[0]) {
-            this.setGridRefDesignator(keys[0].llRefDesignator)
+            this.setGridRefDesignator(keys[0].llRefDesignator);
         }
     }
     setGridRefDesignator(refDes){
@@ -1350,7 +1430,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             };
             return this.dataService.checkPartNumber(qryParams).then(data => {
                 if (data.data.message){
-                    this.warningMessage = data.data.message
+                    this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 } else if(!data.data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')){
                     this.warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
@@ -1463,7 +1543,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             partNumber: this.dataObject.partNumber,
             component: e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
             businessUnit: this.dataService.getUser().getUserData().businessUnit
-        }
+        };
         this.fromGridRefDes = 'true';
         this.service.getComponentRefDesFromBOM(qryParams).then(data => {
             if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
@@ -1654,7 +1734,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 businessUnit: this.userData.businessUnit
-            }
+            };
             this.dataService.sfeDeleteTool(params).then(result => result.data);   //Delete from database.
             shopToolsGridData.splice(index,1);  //Delete tool from tool storage array.
         }
@@ -1704,7 +1784,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             let params = {
                 loginId: this.dataObject.loginId,
                 password: this.dataObject.password
-            }
+            };
             this.dataService.supervisorAuthenticate(params).then(data => {
                 if (data.data.message == "INVALID_LOGIN_PASS") {
                     this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
@@ -1721,7 +1801,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 else {
                     this.readOnlyPasswordField = true;
                 }
-            })
+            });
         }
         else {
             if(!this.readOnlyPasswordField){
@@ -1741,7 +1821,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 partNumber: this.domain.selectedWorkOrderData.partNumber,
                 workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
-            }
+            };
             this.dataService.getShopRecordToolsData(params)
                 .then(data => {
                     $log.info('get shopTools Data: ', data);
@@ -1795,7 +1875,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     constructDownloadForm() {
         this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/downloadCSV';
+        var url = this.API_BASE_URL + '/sn/downloadCSV';
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
@@ -1839,7 +1919,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     return params;
     }
-
+    
+    validateInspQty(){
+        if(this.inspQty > this.workOrderQty){
+            this.warningMessage = this.vari[0].INSPQTY_WARNING;
+            angular.element('#warningMess').modal('show');
+            this.inspQty = this.workOrderQty;
+        }
+    }
 }
 
 export default SfeTestInspectCreateController;

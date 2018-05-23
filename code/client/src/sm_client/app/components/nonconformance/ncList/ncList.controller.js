@@ -1,3 +1,4 @@
+// LINT_TAG 21E73184F847FE057FD6E8832D020ED12196B3EC82B92E476F29C59116605445
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,12 +13,10 @@ class NcListController extends NonconformanceController {
         this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
-        // this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = ( this.userData.restrictSupplier == null ? true : false );
         this.parentScope = $scope.$parent.$parent.vm;
         this.pivotGridConfig = null;
-        // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled( false );
         this.selectedCheckedStatus = null;
@@ -26,11 +25,14 @@ class NcListController extends NonconformanceController {
         this.lastRowCLickedId = null;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
-        //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder
-        if ( this.domain.listGridLoadModule != this.getCurrentModule( this.$state.current.name ) ) {
+        //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
+        // Also want to force a reload of NC list when we switch back to NC from SFE
+        let prevState = this.$state.previousState.name;
+        if ( this.domain.listGridLoadModule != this.getCurrentModule( this.$state.current.name ) || !prevState.includes( "nonconformance" ) ) {
             this.domain.setNcList( {} );
             this.domain.query = '';
-            this.sfeWorkOrder = '';
+            this.domain.sfeWorkOrder = {};
+            this.domain.sfeOperation = {};
         }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
@@ -38,7 +40,7 @@ class NcListController extends NonconformanceController {
 
         if ( this.domain.isShopFloorNc && this.externalDomain ) {
             this.externalDomain.tab = 'NC';
-            this.loadSfeQuery ( this.externalDomain.selectedWorkOrderData.workOrder );
+            this.loadSfeQuery ( this.externalDomain.selectedWorkOrderData );
         }
 
         this.firstLoad = true;
@@ -116,7 +118,7 @@ class NcListController extends NonconformanceController {
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function () {
-            self.loadSfeQuery ( self.externalDomain.selectedWorkOrderData.workOrder );
+            self.loadSfeQuery ( self.externalDomain.selectedWorkOrderData );
             self.domain.setSelectedListRow( null );
             self.loadNcListGrid( self.domain.query );
         } );
@@ -149,7 +151,7 @@ class NcListController extends NonconformanceController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
@@ -260,9 +262,9 @@ class NcListController extends NonconformanceController {
                 "location": "after",
                 "widget":   "dxButton",
                 "options":  {
-                    "hint": self.vari[0].REFRESH,
-                    "icon": "refresh",
-                    "onClick": function () {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": () => {
                         self.refreshData();
                     }
                 }
@@ -328,7 +330,7 @@ class NcListController extends NonconformanceController {
                 "securityGroups": self.userData.securityGroups,
                 "siteCode":       self.userData.restrictSupplierSite,
                 "supplierNumber": self.userData.restrictSupplier,
-                "isNcViewOnly":   rowData.isNcViewOnly
+                "isNcViewOnly":   navigateToPage ? rowData.isNcViewOnly : true
             };
             this.dataService.getNcRecord( request )
                 .then( data => {
@@ -432,7 +434,7 @@ class NcListController extends NonconformanceController {
                 .then( data => {
                     if ( data.data.message ) {
                         this.warningMessage = data.data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessNcList' ).modal( 'show' );
                     } else {
                         this.refreshData();
                     }
@@ -485,8 +487,8 @@ class NcListController extends NonconformanceController {
     }
 
     loadSfeQuery ( workOrder ) {
-        if ( this.sfeWorkOrder != workOrder ) {
-            this.sfeWorkOrder = workOrder;
+        if ( this.domain.sfeWorkOrder != workOrder ) {
+            this.domain.sfeWorkOrder = workOrder;
             let params = {};
             let tempCondition = {};
             let crit = [ tempCondition ];
@@ -494,7 +496,7 @@ class NcListController extends NonconformanceController {
             params.queryType = "NC";
             tempCondition.columnValue = 121;
             tempCondition.operationValue = "1";
-            tempCondition.criteriaValue = [ this.sfeWorkOrder ];
+            tempCondition.criteriaValue = [ this.domain.sfeWorkOrder.workOrder ];
             let q = {
                 "conditions": crit
             };
@@ -502,9 +504,11 @@ class NcListController extends NonconformanceController {
             params.ignoreSupplierRestriction = true;
 
             this.domain.setNcList( {} );
+            this.domain.currentGridResults = [];
             this.domain.query = params;
-            this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus == 'S' ) ? true : false;
         }
+        this.domain.sfeOperation = this.externalDomain.currentOperationInfo;
+        this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
     }
 }
 

@@ -33,7 +33,10 @@
                                     <label for="CommonCriteria">{{vm.lang.COMMON_CRITERIA}}</label>
                                 </div>
                                 <div class="col-sm-9">
-                                    <input type="text" class="form-control input-sm " ng-model="vm.findForm.critCode" />
+                                    <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" />
+                                    <datalist id="commonCriteriaMRUList">
+                                        <option ng-repeat="mruData in vm.commonCriteriaMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             <div class="row">

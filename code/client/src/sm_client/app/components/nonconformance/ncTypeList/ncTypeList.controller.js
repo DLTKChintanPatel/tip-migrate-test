@@ -2,15 +2,14 @@
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class NcTypeListController extends NonconformanceController {
-    constructor(ncTypeListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope) {
-        super('ncTypeListService', dataService, nonconformancedomain,ncTypeListService, $state, $stateParams, $q, $scope);
-        
+    constructor ( ncTypeListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope ) {
+        super( 'ncTypeListService', dataService, nonconformancedomain, ncTypeListService, $state, $stateParams, $q, $scope );
+
         this.ncTypeListGridContainerUI = 'ncTypeListGridContainerUI';
         this.ncTypeListGridConfig = null;
-        
+
         this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.ncTypeListService = ncTypeListService;
@@ -18,53 +17,52 @@ class NcTypeListController extends NonconformanceController {
         this.getNcTypeList();
     }
 
-    getNcTypeList(){
+    getNcTypeList () {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         this.ncTypeListService.getNcTypeList()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     // angular.element('#NcTypeSelect').modal('show');
                 }
-                
-            });
-    };
+            } );
+    }
 
-    getNcTypeListGridConfigs(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ncTypeListService.getNcTypeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] =  {
-            mode: 'row'
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+    getNcTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncTypeListService.getNcTypeListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(keys.length == 0){
-                e.component.selectRowsByIndexes(0);
-            }         
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.navigateToIdentificationTab(e.data);
-        }
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.navigateToIdentificationTab( e.data );
+        };
         return gridConfig;
     }
 
-    navigateToIdentificationTab(typeData) {
-        $log.info('navigateToAuditIdentification', typeData);
+    navigateToIdentificationTab ( typeData ) {
+        $log.info( 'navigateToAuditIdentification', typeData );
         this.domain.clear();
-        this.domain.setNcType(typeData);
-        this.domain.setIsStateFromNcUIConfig(true);
-        this.navigateToIdentification(typeData);
+        this.domain.setNcType( typeData );
+        this.domain.setIsStateFromNcUIConfig( true );
+        this.navigateToIdentification( typeData );
     }
 }
 

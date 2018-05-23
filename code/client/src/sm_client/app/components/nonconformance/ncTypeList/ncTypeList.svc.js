@@ -1,46 +1,44 @@
 'use strict';
-import $log from 'hlog';
 
 class NcTypeListService {
-    constructor(dataService) {
+    constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    getNcTypeList() {
+    getNcTypeList () {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            businessUnit: userData.businessUnit
-        }
-        return this.dataService.getNcTypeList(request).then(result => result.data);
+            "businessUnit": userData.businessUnit
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
 
-    getNcTypeListGridColumns(lang){
+    getNcTypeListGridColumns ( lang ) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'typeCode',
-               caption: lang.NC_TYPE
-           }, 
-           {
-               alignment: 'center',
-               dataField: 'typeDesc',
-               caption: lang.NC_TYPE_DESCRIPTION
-           },
-           {
-               alignment: 'center',
-               dataField: 'typeSrClass',
-               caption: lang.TYPE_CLASSIFICATION
-           } 
-       ];
-       return columns;
-   }
-    
-    static factory(dataService) {
-        return new NcTypeListService(dataService);
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.NC_TYPE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeSrClass',
+                "caption":   lang.TYPE_CLASSIFICATION
+            }
+        ];
+        return columns;
+    }
+
+    static factory ( dataService ) {
+        return new NcTypeListService( dataService );
     }
 }
 
-NcTypeListService.factory.$inject = ['dataService'];
+NcTypeListService.factory.$inject = [ 'dataService' ];
 export default NcTypeListService;
-
 

@@ -1,3 +1,4 @@
+// LINT_TAG C86BEF1CD3F1A8DEFBA65E2626B116367F01EB505A79B42FE55F604F0B3ED737
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -25,7 +26,7 @@ class NonconformanceController extends ComponentController {
 
         this.domain.isShopFloorNc = ( $state.current.name.includes( 'shopfloorexecution' ) );
         // for standalone this should always be true, from external need to set according to their rules
-        this.externalCreateFlag = ( !this.domain.isShopFloorNc );
+        this.domain.externalCreateFlag = ( !this.domain.isShopFloorNc );
 
         this.domain.isNcUpdating = false;
         this.domain.isNcCreating = false;
@@ -218,7 +219,8 @@ class NonconformanceController extends ComponentController {
     }
 
     unlockNc ( ncsn, cleanup ) {
-        if ( this.domain.lockedNcsn != 0 ) {
+        // if ( this.domain.lockedNcsn != 0 ) {
+        if ( ncsn != 0 ) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -324,27 +326,20 @@ class NonconformanceController extends ComponentController {
     }
 
     saveOrCancelData () {
-        // let canSave = false
-        // if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
-        //     if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
-        //         canSave = true;
-        //     }
-        //     if(!this.domain.getNcData().ncsn){
-        //         canSave = true;
-        //     }
-        // }
-        // return canSave;
         return this.isEditingRecord();
     }
 
     cancelChanges () {
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow() ) {
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
             this.setRecord( this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope );
             this.scope.$broadcast( 'NC_RECORD_CHANGED' );
         } else {
             this.domain.clear();
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
             this.navigateToPage( 'nclist' );
-            //            this.$state.go('app.nonconformance.nclist');
         }
     }
 
@@ -417,9 +412,11 @@ class NonconformanceController extends ComponentController {
     }
 
     createNc () {
-        //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.nonconformanceservice.getNcTypeList()
+        let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
+        let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
+
+        this.nonconformanceservice.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -480,6 +477,7 @@ class NonconformanceController extends ComponentController {
         $log.info( 'Submit NC type' );
         let dataGrid = getGridInstance( this.ncTypeListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let pass = true;
 
         if ( selectedRows.length > 0 ) {
             if ( this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn ) {
@@ -491,10 +489,26 @@ class NonconformanceController extends ComponentController {
             let ncType = selectedRows[0];
             this.domain.setSelectedListRow( null );
             this.domain.clear();
-            this.domain.setNcType( ncType );
             angular.element( '#NcTypeSelect' ).modal( 'hide' );
-            this.navigateToIdentification();
+
+            // WR-II-35481-0174.04, WR-II-35481-0174.05
+            if ( this.domain.isShopFloorNc ) {
+                if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+                    pass = false;
+                    this.domain.isNcCreating = false;
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    angular.element ( '#warningMessNc' ).modal ( 'show' );
+                }
+            }
+            if ( pass ) {
+                this.domain.setNcType( ncType );
+                this.navigateToIdentification();
+            }
         }
+    }
+
+    ncTypeSelectCancelClick () {
+        this.domain.isNcCreating = false;
     }
 
     navigateToPage ( pageName, params, reloadPage ) {
@@ -525,14 +539,14 @@ class NonconformanceController extends ComponentController {
         if ( !this.isNullOrEmpty( this.ncRecord.ncsn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#warningMessNc' ).modal( 'show' );
             } else {
                 angular.element( '#reassignModel' ).modal( 'show' );
                 openReassignModal( this.ncType, this, "NC" );
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNc' ).modal( 'show' );
         }
     }
 
@@ -549,18 +563,17 @@ class NonconformanceController extends ComponentController {
             this.dataService.reassignNc( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessNc' ).modal( 'show' );
                 } else {
                     // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
                     this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    // angular.element('#warningMess').modal('show');
                     this.scope.$broadcast( 'NC_RECORD_CHANGED' );
                 }
             } );
         } else {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
-            angular.element( '#warningMess' ).modal( 'show' );
+            angular.element( '#warningMessNc' ).modal( 'show' );
         }
     }
 
@@ -571,49 +584,8 @@ class NonconformanceController extends ComponentController {
             "drilldownType":  type
         };
 
-        // let params = {
-        //     drilldownValue: this.userData.loginId,
-        //     businessUnit: this.userData.businessUnit,
-        //     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO
-        // }
-
         showInfoDrilldown( this, caption, params );
     }
-
-    // showAssignToDetailsModal() {
-    //     if (this.domain.getNcData().ncRecord && !this.isNullOrEmpty(this.domain.getNcData().ncRecord.ncWhoResp)) {
-    //         let whoResp = this.domain.getNcData().ncRecord.ncWhoResp;
-    //         let params = {
-    //             isSearchByPerson: true,
-    //             isSearchByCommCode: false,
-    //             isSearchByEndUsePartModelNumber: false,
-    //             loginId: whoResp == whoResp.toLowerCase()? whoResp: null,
-    //             apprGrp: whoResp == whoResp.toUpperCase()? whoResp: null,
-    //             businessUnit: this.userData.businessUnit,
-    //         }
-    //         this.dataService.findAssigneeList(params).then(data => {
-    //             if(data.data.message){
-    //                 this.warningMessage = data.message;
-    //                 angular.element('#warningMess').modal('show');
-    //             }
-    //             else{
-    //                 // this.assigneeListGridData = data.data.assigneeRecordList;
-
-    //             }
-    //         })
-    //     }
-    // }
-
-    // updateNcRecordFieldAfterReassign(ncRecord){
-    //     this.ncRecord.whoModified = ncRecord.whoModified
-    //     this.ncRecord.dateModified = ncRecord.dateModified
-    //     this.ncRecord.revision = ncRecord.revision
-    //     this.ncRecord.nextEscDate = ncRecord.nextEscDate
-    //     this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId
-    //     this.ncRecord.ncWhoResp = ncRecord.ncWhoResp
-    //     this.ncRecord.nonconformPk = ncRecord.nonconformPk
-    //     super.setHeaderInfo(this.ncRecord, this.parentScope);
-    // }
 }
 
 export default NonconformanceController;
