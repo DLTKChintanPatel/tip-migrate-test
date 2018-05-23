@@ -1,3 +1,62 @@
+# do_pmd.py 1.0.0
+# 
+# 1.0.0 Initial release version by Travis Bemann
+#
+# This is a script for running pmd against Java files by directory or individually, which
+# have been either mentioned individually, are modified in git or are unversioned, or for
+# which -f/--force is specified. One note is that when -f/--force is used, pmd will be run
+# against every single .java file in the specified directory tree(s) and any that pass will
+# be (re)tagged, so use it with care.
+# 
+# When a file passes pmd, a comment containing a tag with a random value is placed/updated
+# in the file which will be recognized by a pre-commit hook that one can install to ensure
+# that all of one's commits have been checked with pmd. The script will output on standard
+# output a list of files that have passed and on standard error a list of files that have
+# failed, and will also pass on the output of pmd for both standard output and standard
+# error.
+#
+# It should be noted that this script has pmd check files individually; it does not have
+# pmd check entire directory trees even when directories are specified as parameters to
+# this script. Hence individual files pass or fail checking independent of one another,
+# rather than all the files specified passing or failing together.
+#
+# The script is invoked from the base of the server repository with:
+#
+# python scripts\dev\do_pmd.py [-f|--force] FILES/DIRECTORIES
+#
+# Note that globs are not expanded, due to issues with Python 2.7.15's glob module on
+# Windows systems.
+#
+# The script requires Python 2.7 to be installed and in one's PATH. There is an installer
+# for Python 2.7.15 in the dependencies repository at:
+#
+# tools/web development/Python/python-2.7.15.amd64.msi
+#
+# The script requires git to be installed and in one's PATH: There is an installer at for
+# git at:
+#
+# U:\RoadToWeb\Tools\git\Git-xxxx-64-bit.exe
+#
+# where XXXX is some given version. If there is more than one such file, use the one with
+# the more recent version.
+#
+# The script requires PMD 6.3.0 to be installed at the root of one's C:\ directory. There
+# is a .zip file in the dependencies repository that should be unpacked into one's C:\
+# directory at:
+# 
+# tools/web development/PMD/pmd-bin-6.3.0.zip 
+#
+# The precommit hook script is the server repository at:
+#
+# scripts/dev/pre-commit
+#
+# It is to be installed in one's local clone of the server repository at:
+#
+# .git/hooks/pre-commit
+#
+# Note that one can ignore a warning for a line by placing //NOPMD at the end of the line
+# in question.
+
 import sys
 import os
 import os.path
@@ -8,7 +67,7 @@ import random
 PMD_PATH = 'C:\\pmd-bin-6.3.0\\bin\\pmd.bat'
 PMD_RULESET = 'rulesets/java/basic.xml,rulesets/java/imports.xml,rulesets/java/unusedcode.xml'
 
-changeRegex = re.compile('^.M\\ (.*\\.java)$')
+changeRegex = re.compile(r'^(?:.M|\?\?)\ (.*\.java|.*/)$')
 
 def getChangedFiles():
     paths = []
@@ -24,9 +83,20 @@ def getChangedFiles():
             if match != None:
                 paths.append(os.path.normpath(match.group(1)))
     else:
-        sys.stderr.write("git status failed!\n")
+        sys.stderr.write('git status failed!\n')
     readFile.close()
     return paths
+
+def checkChangedFiles(path, changedPaths):
+    path = os.path.normpath(path)
+    for changedPath in changedPaths:
+        if path == changedPath:
+            return True
+        elif os.path.isdir(changedPath):
+            changedPath = os.path.join(changedPath, '')
+            if os.path.commonprefix([path, changedPath]) == changedPath:
+                return True
+    return False
 
 def findFiles(initPaths, force):
     changedPaths = []
@@ -45,7 +115,7 @@ def findFiles(initPaths, force):
         for name in names:
             path = os.path.normpath(os.path.join(dirname, name))
             root, ext = os.path.splitext(path)
-            if ext == '.java' and (force or path in changedPaths):
+            if ext == '.java' and (force or checkChangedFiles(path, changedPaths)):
                 paths.append(path)
     for path in dirPaths:
         os.path.walk(path, visit, None)
@@ -67,7 +137,7 @@ def lintFiles(paths):
             sys.stderr.write("pmd failed!")
     return (passPaths, failPaths)
 
-tagRegex = re.compile('^//.*LINT_TAG.*$')
+tagRegex = re.compile(r'^//.*LINT_TAG.*$')
 
 def tagFile(path):
     lines = []
