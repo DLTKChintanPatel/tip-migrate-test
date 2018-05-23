@@ -12,11 +12,11 @@ import java.util.List;
  *
  * @author Paul
  */
-public class IPWorkOrderSerialListResponseDTO extends BaseDTO {
+public class SerialListResponseDTO extends BaseDTO {
 
     private List<String> serialList;
 
-    public IPWorkOrderSerialListResponseDTO () {
+    public SerialListResponseDTO () {
     }
 
     public List<String> getSerialList () {

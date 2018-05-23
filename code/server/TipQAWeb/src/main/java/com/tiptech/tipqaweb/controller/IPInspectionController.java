@@ -11,7 +11,7 @@ import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
@@ -106,8 +106,8 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
-    public IPWorkOrderSerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
-        IPWorkOrderSerialListResponseDTO response = null;
+    public SerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
+        SerialListResponseDTO response = null;
         
         try {
             if (req != null && req.validate()) {
@@ -116,7 +116,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
-            response = new IPWorkOrderSerialListResponseDTO();
+            response = new SerialListResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
