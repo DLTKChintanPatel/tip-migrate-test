@@ -71,17 +71,17 @@ class sfeTestInspectCreateService {
 
     //******************************************************************************************
     // grid configurations
-    getStandardRemarkColumns() {
+    getStandardRemarkColumns(lang) {
         return [
             {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Description',
+                caption: lang.DESCRIPTION,
                 dataField: 'shortDesc'
             }, {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Business Unit',
+                caption: lang.BUSINESS_UNIT,
                 dataField: 'businessUnit'
             }
         ];

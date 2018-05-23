@@ -22,6 +22,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         this.multiDefectGridContainer = 'multiDefectGridContainer';
         this.shopToolsGridContainer = "shopToolsGridContainer";
+        this.standardTextGridContainer = 'standardTextGridContainer';
         this.shopToolsGridData =[];
         this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
@@ -73,7 +74,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.isSerialized = false;
         this.inspQty = null;
         this.standardRemarkModalValue = null;
-        this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;
         this.parentSerialNumber = null;
         this.isRetest = false;
@@ -133,7 +133,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }else{ 
             this.inspectionViewOnly = true;
         }
-        this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
@@ -424,32 +423,31 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
     }
 
-    // Standard Remarks functions
-    renderStandardRemarkGrid() {
-        var gridConfig = {
-            bindingOptions: {
-                dataSource: 'vm.dataObject.standardRemarksList'
-            },
-            columns: this.service.getStandardRemarkColumns(),
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            editing: {
-                mode: 'cell',
-                allowUpdating: false
-            },
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-            },
-            paging: { pageSize: 3 },
-            wordWrapEnabled: true,
-            selection: { mode: 'single' },
-            onSelectionChanged: (e) => {
-                if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-                    this.getStandardRemarkMemo(e.selectedRowsData[0]);
-                }
+    showStandardText() {
+        this.standardTextGridConfig = this.geStandardTextGridConfig();
+        this.standardTextGridData = this.dataObject.standardRemarksList;
+        angular.element('#standardTextSelect').modal('show');
+    }
+
+    geStandardTextGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.service.getStandardRemarkColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['paging'] = {
+            pageSize: 3
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardRemarkMemo(e.selectedRowsData[0]);
             }
-        };
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
         return gridConfig;
     }
     getStandardRemarkMemo(selectedRowData) {
@@ -465,11 +463,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
             this.service.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
         }
-    }
-    getStandardRemarkGridAndData() {
-        $log.info('TestInspectCreateController::getStandardRemarkGridAndData()');
-        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
-        return this.standardRemarkGridConfiguration;
     }
 
     //settings that need the selected defect for correct calculations
