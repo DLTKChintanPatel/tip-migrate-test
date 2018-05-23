@@ -2156,6 +2156,7 @@ NUMERIC_MAXIMUM_VALUE = Numeric Maximum Value
 FIELD_SIZE = Field Size
 DEFAULT_RADIO_GROUP_OPTION = Default Radio Group Option
 RADIO_GROUP_OPTIONS = Radio Group Options
+DROP_DOWN_OPTIONS = Drop Down Select Options
 REQUIRED = Required
 MRU_CAPABLE = MRU capable
 TEXT_FIELD = Text Field

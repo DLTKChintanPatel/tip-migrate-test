@@ -1,0 +1,73 @@
+// LINT_TAG F9518B52E51D8945ABE355DC617F89529F9454237ADC9EB69549C0B447EDAB8B
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.service.CustomDataCaptureService;
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController(value = "CustomDataCaptureController")
+public class CustomDataCaptureController {
+    
+    final static Logger logger = LogManager.getLogger(CustomDataCaptureController.class);
+
+    @Autowired
+    CustomDataCaptureService customDataCaptureService;
+    
+    @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
+    public @ResponseBody List<CustomElementDTO> getAllElements(@RequestBody CustomElementGetRequestDTO request){
+        List<CustomElementDTO> response = new ArrayList<>();
+        try {
+            response = customDataCaptureService.getAllElements(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/createOrUpdateElement", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementCreateResponseDTO createOrUpdateElement(@RequestBody CustomElementCreateRequestDTO request) {
+        CustomElementCreateResponseDTO response = null;
+        try {
+            response = customDataCaptureService.createOrUpdateElement(request);
+        } catch (Exception e) {
+            response = new CustomElementCreateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/deleteElement", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementDeleteResponseDTO deleteElement(@RequestBody CustomElementDeleteRequestDTO request) {
+        CustomElementDeleteResponseDTO response = null;
+        try {
+            response = customDataCaptureService.deleteElement(request);
+        } catch (Exception e) {
+            response = new CustomElementDeleteResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+}
