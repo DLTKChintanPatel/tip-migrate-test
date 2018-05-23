@@ -1266,7 +1266,7 @@ class IpInspectController extends ComponentController {
             //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
             this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
                 if(response){
-                    this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType); 
+                    // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType); 
                 }
             })
         } else{

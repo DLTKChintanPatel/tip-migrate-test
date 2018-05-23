@@ -663,7 +663,7 @@ class IpInspectResultController extends IpInspectController{
             if (this.traceableRecord && this.serialList.length === 1) {
                 this.ipInspectResultService.getOpenNcData(this.domain.inspectDetails.ipRec.workOrder, this.serialList[0].serialNum, this.domain.inspectDetails.ipRec.businessUnit).then(result => {
                     if (result.nonconformanceList && result.nonconformanceList.length > 0 && this.domain.ncPwAdmin.allowLinkIpToNc == "T") {
-                        this.openNcData = result.nonconformanceList;
+                        this.openNcList = result.nonconformanceList;
                         this.promptForNcCreation("save");
                     } else {
                         setTimeout(() => {
@@ -1204,10 +1204,10 @@ class IpInspectResultController extends IpInspectController{
             partCriticalityCode: this.inspectionData.ipRec.partCriticalityCode,
             drawingRev: this.inspectionData.ipRec.drawingRev
         }
-        if (this.isSerialized) {
+        if (this.traceableRecord) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if(this.processMode == "update"){
-                // super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);
+                super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);
             } else{
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
             }                                    
