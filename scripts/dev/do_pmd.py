@@ -32,7 +32,7 @@
 #
 # tools/web development/Python/python-2.7.15.amd64.msi
 #
-# The script requires git to be installed and in one's PATH: There is an installer at for
+# The script requires git to be installed and in one's PATH. There is an installer at for
 # git at:
 #
 # U:\RoadToWeb\Tools\git\Git-xxxx-64-bit.exe
