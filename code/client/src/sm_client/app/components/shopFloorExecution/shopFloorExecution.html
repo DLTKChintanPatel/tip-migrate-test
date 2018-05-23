@@ -175,7 +175,7 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li>
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType !== 'I' || !vm.sfeIPAccess" ng-hide = "!vm.sfeTestAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
@@ -235,7 +235,7 @@
 <tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
 
 <!-- Warning Modal -->
-<div class="modal" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal3" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -247,21 +247,32 @@
         </div>
     </div>
 </div>
-
-<!-- Warning Open NC Modal -->
-<div class="modal" id="openNcWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <span>{{ vm.warningMessage  }}</span>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.openNcWarningModalClickNo()">{{vm.vari[0].NO}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.openNcWarningModalClickYes()">{{vm.vari[0].YES}}</button>
-                </div>
+<div class="modal2 fade" id="dispSerialMessModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
+</div>
+<!-- Warning Open NC Modal -->
+<div class="modal" id="openNcWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.openNcWarningModalClickNo()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.openNcWarningModalClickYes()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Skill Level Warning Modal -->
 <div class="modal" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -398,7 +409,6 @@
         </div>
     </div>
 </div>
-
 <!-- Clock On Modal -->
 <div class="modal" id="clockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -535,7 +545,7 @@
     </div>
 </div>
 <!-- info Model -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

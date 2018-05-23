@@ -22,6 +22,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         this.multiDefectGridContainer = 'multiDefectGridContainer';
         this.shopToolsGridContainer = "shopToolsGridContainer";
+        this.standardTextGridContainer = 'standardTextGridContainer';
         this.shopToolsGridData =[];
         this.multiDefectGridCanEdit = true;
         this.initShowHideFlags();
@@ -73,7 +74,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.isSerialized = false;
         this.inspQty = null;
         this.standardRemarkModalValue = null;
-        this.standardRemarkGridConfiguration = null;
         this.tiToolUsageGridConfiguration = null;
         this.parentSerialNumber = null;
         this.isRetest = false;
@@ -133,7 +133,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }else{ 
             this.inspectionViewOnly = true;
         }
-        this.getStandardRemarkGridAndData();
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
@@ -148,21 +147,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.isTraceBySerialNumber = data.traceBySerialNumber == "T";
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
+        this.loadSerials();
         if (data.componentDetails === null) {
             data.componentDetails = this.componentDetails;
         } else {
             this.componentDetails = data.componentDetails;
         }
         if (data.selectedSerials && data.selectedSerials.length > 0) {
-            this.inspQty = data.selectedSerials.length;
             this.setRetestReinspect(data.selectedSerials);
-        } else {
+        }
+        if(!this.dataObject.isTraceBySerialNumber) {
             this.inspQty = data.gWorkOrders.orderQty;
             this.workOrderQty = data.gWorkOrders.orderQty;
             this.hideSerialBtn = true;
-        }
-        if(!this.assignedSerialNumbers && this.dataObject.isTraceBySerialNumber){
-            this.disOkButton = true;
         }
         this.BOMulPartRev = data.snSetup.substPartRev;  
         this.isSerialized = data.isSerialized;  
@@ -426,32 +423,31 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
     }
 
-    // Standard Remarks functions
-    renderStandardRemarkGrid() {
-        var gridConfig = {
-            bindingOptions: {
-                dataSource: 'vm.dataObject.standardRemarksList'
-            },
-            columns: this.service.getStandardRemarkColumns(),
-            allowColumnReordering: true,
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            editing: {
-                mode: 'cell',
-                allowUpdating: false
-            },
-            onContentReady: (e) => {
-                e.component.selectRowsByIndexes(0);
-            },
-            paging: { pageSize: 3 },
-            wordWrapEnabled: true,
-            selection: { mode: 'single' },
-            onSelectionChanged: (e) => {
-                if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-                    this.getStandardRemarkMemo(e.selectedRowsData[0]);
-                }
+    showStandardText() {
+        this.standardTextGridConfig = this.geStandardTextGridConfig();
+        this.standardTextGridData = this.dataObject.standardRemarksList;
+        angular.element('#standardTextSelect').modal('show');
+    }
+
+    geStandardTextGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.service.getStandardRemarkColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['paging'] = {
+            pageSize: 3
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardRemarkMemo(e.selectedRowsData[0]);
             }
-        };
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
         return gridConfig;
     }
     getStandardRemarkMemo(selectedRowData) {
@@ -467,11 +463,6 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
             this.service.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
         }
-    }
-    getStandardRemarkGridAndData() {
-        $log.info('TestInspectCreateController::getStandardRemarkGridAndData()');
-        this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
-        return this.standardRemarkGridConfiguration;
     }
 
     //settings that need the selected defect for correct calculations
@@ -1156,7 +1147,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.dataObject.resultRemarks = input.value || '';
     }
 
-    showSerials(){
+    loadSerials(){
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             workOrder: this.domain.selectedWorkOrderData.workOrder,
@@ -1177,11 +1168,29 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
                     this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                    angular.element("#serialCompletionModal").modal("show");
-
+                    if (this.serialNumbers && this.serialNumbers.length > 0) {
+                        if(this.serialNumbers.length == 1){
+                            this.assignedSerialNumbers = angular.copy(this.serialNumbers);
+                            this.serialNumbers.splice(0);
+                        }
+                    }
+                    if(this.dataObject.isTraceBySerialNumber){
+                        if(this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0){
+                            this.inspQty = this.assignedSerialNumbers.length;
+                        }else{
+                            this.inspQty = 0;
+                        }
+                        if(!this.assignedSerialNumbers){
+                            this.disOkButton = true;
+                        }
+                    }
                 }
             }
         });
+    }
+
+    showSerials(){
+        angular.element("#serialCompletionModal").modal("show");
     }
 
     manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts){
@@ -1194,7 +1203,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     arrayFrom.splice(elementIndex, 1);
                 }
             }
+            this.inspQty = this.assignedSerialNumbers.length;
         }
+       
     }
 
     snCompletionRight(){
@@ -1914,7 +1925,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     
     validateInspQty(){
         if(this.inspQty > this.workOrderQty){
-            this.warningMessage = this.vari[0].INSPQTY_WARRING;
+            this.warningMessage = this.vari[0].INSPQTY_WARNING;
             angular.element('#warningMess').modal('show');
             this.inspQty = this.workOrderQty;
         }

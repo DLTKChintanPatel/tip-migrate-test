@@ -45,7 +45,8 @@ class IpInspectInspectController extends IpInspectController{
 
         var self = this;
         $scope.$on('IP_RECORD_SAVE', function(event,arg){
-            self.validateCriteria();
+            //self.validateCriteria();
+            self.saveRow(self.selectedCriteria);
         });
         
     }
@@ -102,7 +103,7 @@ class IpInspectInspectController extends IpInspectController{
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.inspectDetails = data; // TODO
+                    this.domain.inspectDetails = data; 
                     angular.copy(this.domain.inspectDetails, this.domain.origDetails);
                     this.inspectionData = this.domain.inspectDetails;
                     this.modified = false;
@@ -158,6 +159,7 @@ class IpInspectInspectController extends IpInspectController{
             this.gridInstance = getGridInstance(this.ipInspectInspectionGridContainer);
             var keys = this.gridInstance.getSelectedRowKeys();
             if (keys.length == 0) {
+                this.selectedCriteria = this.ipInspectInspectionGridData[0];
                 e.component.selectRowsByIndexes(0);
                 this.selectedRowIndex = 0;
             }
@@ -165,14 +167,27 @@ class IpInspectInspectController extends IpInspectController{
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e); 
                 if(this.reqSerialMeasurement() && this.recordEdited == false){
-                    let currentRow = gridGetRowIndexByKey(this.ipInspectInspectionGridContainer, e.selectedRowsData[0]);
+                    let currentRow = this.ipInspectInspectionGridData.indexOf(e.selectedRowsData[0]);
                     this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
                     this.selectedRowIndex = currentRow;
                     this.loadInspectionData();
                 }else{
                     e.component.selectRowsByIndexes(this.selectedRowIndex);
-                }
-                
+                    this.defer = $.Deferred();                
+                    this.validateCriteria(); 
+                    this.defer.done(data => {
+                       if(data == true){
+                        var saveDefer = this.saveRow(this.selectedCriteria);
+                        saveDefer.then(data => {
+                            let currentRow = this.ipInspectInspectionGridData.indexOf(e.selectedRowsData[0]);
+                            this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
+                            this.selectedRowIndex = currentRow;
+                            e.component.selectRowsByIndexes(this.selectedRowIndex);
+                            this.loadInspectionData();
+                        })
+                       }
+                    });  
+                }  
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);  
@@ -180,21 +195,39 @@ class IpInspectInspectController extends IpInspectController{
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing', e);
 
-            // if (e.dataField == "measure") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-                   
-            //         this.recordEdited = true;
-            //     }
-            // }
+            if (e.dataField == "serialNumber") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.serialNumber = args.value;
+                    self.setHasChanged();
+                    self.recordEdited = true;
+                }
+            }
 
-            // if (e.dataField == "attribute") {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         e.row.data.passQty = args.value;
-            //         this.recordEdited = true;
-            //     }
-            // }
+            if (e.dataField == "measure") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if(e.row.data.measurementType === 'A'){
+                        e.cancel = true;       
+                    }
+                    e.row.data.measure = args.value;
+                    self.setHasChanged();
+                    self.recordEdited = true;
+                    
+                }
+            }
+
+            if (e.dataField == "attribute") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if(e.row.data.measurementType === 'V'){
+                        e.cancel = true;       
+                    }
+                    e.row.data.attribute = args.value;
+                    self.setHasChanged();
+                    self.recordEdited = true;
+                }
+            }
 
             if (e.dataField == "passQty") {
                 e.editorOptions.onValueChanged = function (args) {
@@ -231,12 +264,23 @@ class IpInspectInspectController extends IpInspectController{
             //had issues with focus after grid was updating
             e.component.selectRowsByIndexes(this.selectedRowIndex);
             this.criteriaStatusUpdate(e);
+            
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
-            let currentRow = gridGetRowIndexByKey(this.ipInspectInspectionGridContainer, e.data);
-            e.component.selectRowsByIndexes(currentRow);
+            if (e.column.dataField == "measure") {
+                if(e.data.measurementType === 'A'){
+                    e.cancel = true;       
+                }
+            }
 
+            if (e.column.dataField == "attribute") {
+                if(e.data.measurementType === 'V'){
+                    e.cancel = true;       
+                }     
+            }
+            let currentRow = this.ipInspectInspectionGridData.indexOf(e.data);
+            e.component.selectRowsByIndexes(currentRow);
         }    
         return gridConfig;   
     }
@@ -391,7 +435,7 @@ class IpInspectInspectController extends IpInspectController{
             angular.element('#ipInspectInspectWarn').modal('show');
         }else{
             //if all validations pass
-            this.saveCriteriaResults();
+            this.defer.resolve(true);
         }
     }
 
@@ -425,42 +469,6 @@ class IpInspectInspectController extends IpInspectController{
         }
     }
 
-    saveCriteriaResults(){
-
-        let params = {
-            ipsn: this.inspectionData.ipRec.ipsn,
-            isCompleting: false,
-            isSaving: true,
-            isCriteriaRowSaving: true,
-            inspStatus: this.inspectionData.ipRec.inspStatus,
-            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
-            qtyRejected: this.inspectionData.ipRec.qtyScrap,
-            qtyMrb: this.inspectionData.ipRec.qtyMrb,
-            whoModified: this.userData.loginId,
-            //dateModified: new Date(),
-            hostOrderNumber: this.inspectionData.ipRec.hostOrganization,
-            ipCrit: this.ipInspectInspectionGridData,
-            serialNumbers: this.inspectionData.serialList,
-            inspBy: this.inspectionData.ipRec.inspBy,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId
-        }
-
-        this.ipInspectService.ipInspectionSave(params).then(data =>{
-            if (data.message) {
-                this.warningMessage = data.message
-                angular.element("#ipInspectWarn").modal("show")
-            } else {
-                //update inspection data
-                this.inspectionData.specificCriteriaDTOList = this.ipInspectInspectionGridData;
-                this.domain.inspectDetails = this.inspectionData;
-                this.recordEdited = false;
-                this.setFlagChange(false);
-                this.checkClockOff();
-            }
-        });
-  
-    }
 
     faiDetailOpen(){
         this.ipFaiDetailGridConfig = this.getFaiGridConfig(this.vari[0]);
@@ -734,11 +742,11 @@ class IpInspectInspectController extends IpInspectController{
     memoTextFindFormGridClickOK(data){
         angular.element("#memoTextQuery").modal("hide");
 
-        if(this.resultMemo){
-            this.resultMemo = data + this.resultMemo;
+        if(this.ipInspectInspectionGridData[this.selectedRowIndex].result){
+            this.ipInspectInspectionGridData[this.selectedRowIndex].result = data + this.ipInspectInspectionGridData[this.selectedRowIndex].result;
         }
         else{
-            this.resultMemo = data;
+            this.ipInspectInspectionGridData[this.selectedRowIndex].result = data;
         }
     }
 
@@ -765,7 +773,7 @@ class IpInspectInspectController extends IpInspectController{
 
         // if the text in this.resultRemarks does not have a line break 
         // at the end, put one there.
-        let remarks = this.resultMemo;
+        let remarks = this.ipInspectInspectionGridData[this.selectedRowIndex].result;
         if (remarks && remarks.indexOf('\n') < remarks.length - 1) {
             remarks = remarks + '\n';
             if (pos != 0) {
@@ -793,17 +801,19 @@ class IpInspectInspectController extends IpInspectController{
         }
         input.scrollTop = scrollPos;
         $log.info(angular.element(input).val());
-        this.resultMemo = input.value || ''
+        this.ipInspectInspectionGridData[this.selectedRowIndex].result = input.value || ''
     }
 
     saveResultRemarksAttachments(attachmentGrp){
         this.selectedCriteria.resultAttachmentGrp = attachmentGrp;
     }
 
-	    changedMemotext(){
+    changedMemotext(){
         this.recordEdited = true;
         this.setHasChanged();
+        this.processResultsRemarks(this.ipInspectInspectionGridData[this.selectedRowIndex]);
         this.ipInspectInspectionGridData[this.selectedRowIndex].isTextRevised = true;
+        this.processResultsRemarks(this.ipInspectInspectionGridData[this.selectedRowIndex]);
     }   
     
     getIPRecordToolsGridSettings() {
@@ -926,6 +936,339 @@ class IpInspectInspectController extends IpInspectController{
     }
 
 
+   addRemainingMeasurement(){
+        let row = gridGetSelectedRowsDataAll(this.ipInspectInspectionGridContainer);
+
+        //get critlist to tell amount of current rows;
+        var critList = this.ipInspectInspectionGridData.filter(c =>{
+            return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
+        });
+
+        
+   }
+
+    addMeasurement() {
+        //Find current row
+        let row = gridGetSelectedRowsDataAll(this.ipInspectInspectionGridContainer);
+        // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+        let insertCopyRow = row[0];
+
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.ipInspectInspectionGridData.indexOf(insertCopyRow);
+        var newRow = angular.merge({}, this.ipInspectInspectionGridData[rowIndex]);  //SHALLOW COPY the row.
+        this.appendMeasurement(newRow, rowIndex); 
+        newRow.isNewMeasurement = true; 
+        this.saveRow(newRow).then(()=> {
+            this.recalculateRowOrder();                      
+        })       
+    }
+
+    addRemainingMeasureRows(){
+         //Find current row
+         let row = gridGetSelectedRowsDataAll(this.ipInspectInspectionGridContainer);
+         // let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
+         let insertCopyRow = row[0];
+        //copy the values from the current row.
+        $log.info("Insert row.  Previous row is:", insertCopyRow);
+        let rowIndex = this.ipInspectInspectionGridData.indexOf(insertCopyRow);
+        var newRow = angular.merge({}, this.ipInspectInspectionGridData[rowIndex]);  //SHALLOW COPY the row.
+
+        //get total number of rows
+        var critList = this.ipInspectInspectionGridData.filter(c =>{
+            return (c.critCode === newRow.critCode) && (c.critSN === newRow.critSN) && (c.critType === newRow.critType);
+        });
+        
+        var rowList = [];
+        var remainingRows = this.inspectionData.ipRec.lotQty - critList.length;
+        for(var i=0;i<remainingRows;i++){
+            this.appendMeasurement(newRow, rowIndex); 
+            newRow.isNewMeasurement = true;
+            rowList.push(newRow);
+        }
+
+        if(rowList.length > 0){
+            this.saveMultiRow(rowList).then(()=> {
+                this.recalculateRowOrder();                      
+            })  
+        }
+        
+
+    }
+
+    appendMeasurement(newRow, rowIndex) {
+        //set numResultSN to maximum and set insert flag to make sure server inserts the row in ip_num_result.
+        this.ipInspectInspectionGridData.forEach(row =>{
+            if (newRow.numResultSn < row.numResultSn) {
+                newRow.numResultSn = row.numResultSn;
+            }    
+        })
+        newRow.numResultSn += 1;  //Next unique number. 
+        newRow.attribute = "";
+        newRow.measure = null;
+        newRow.passQty = 0;
+        newRow.failQty = 0;
+        newRow.serialNumber = null;
+        newRow.piece = null;
+        //newRow.serialNumber = ""; 
+        //Auto fill serial number if serial count = 1.
+        if (this.serialList) {
+            if (this.serialList.length === 1 && this.data.ipTypeObj.requireSerialMeasurements === 'T') {
+                newRow.serialNumber = this.serialList[0].serialNum;    
+            }            
+        }
+        this.ipInspectInspectionGridData.splice(rowIndex+1, 0, newRow);  //Insert row into the grid after the selected row.  
+        this.recalculateRowOrder();                      
+    }
+    deleteMeasurement() {
+        //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
+        //Find current row
+        // let dataGrid = $('#gridContainer').dxDataGrid('instance');
+        let rows = gridGetSelectedRowsDataAll(this.ipInspectInspectionGridContainer); //dataGrid.getSelectedRowsData();
+        let selectedRow = rows[0];
+        let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
+        let measurementRows = 0;
+        this.ipInspectInspectionGridData.forEach(c =>{
+            if ((c.critCode === selectedRow.critCode) && (c.critSN === selectedRow.critSN) && (c.critType === selectedRow.critType)){
+                measurementRows++;
+            }
+        });     
+        //Allow delete if the number of rows for the criteria is above the minimum requirement. 
+        if (measurementRows > numRows) {
+            let deleteRequest = {
+                deleteCriteria: false,   //Delete row not the entire criteria. 
+                businessUnit: this.inspectionData.ipRec.businessUnit,
+                ipsn: this.inspectionData.ipRec.ipsn,
+                numResultSn: selectedRow.numResultSn,
+                critCode: selectedRow.critCode,
+                critRev: selectedRow.critRev,
+                critSn: selectedRow.critSN,
+                critType: selectedRow.critType     
+            };
+            this.ipInspectService.ipDeleteCriteria(deleteRequest);
+
+            let rowIndex = gridGetRowIndexByKey(this.ipInspectInspectionGridContainer, selectedRow); //dataGrid.getRowIndexByKey(selectedRow);            
+            gridDeleteRow(this.ipInspectInspectionGridContainer, rowIndex);  //dataGrid.deleteRow(rowIndex);
+            gridSaveEditData(this.ipInspectInspectionGridContainer);  //dataGrid.saveEditData();
+            let indexes = [];
+            indexes.push(rowIndex-1);
+            this.recalculateRowOrder();
+            gridRefresh(this.ipInspectInspectionGridContainer);  //dataGrid.refresh();
+            gridSelectRowsByIndexes(this.ipInspectInspectionGridContainer, indexes);  //dataGrid.selectRowsByIndexes(indexes);            
+        } else {
+            this.warningMessage = "The row cannot be deleted.";
+            angular.element('#warningMess').modal('show');            
+        }
+    }
+
+    saveRow(rowData) {
+        $log.info('saveRow');
+
+        let saveInspectionRowRequestDTO = {
+            ipsn: this.inspectionData.ipRec.ipsn,
+            businessUnit: this.inspectionData.ipRec.businessUnit,
+            isCompleting: false,
+            isSaving: false,
+            isCriteriaRowSaving: false,
+            inspStatus: this.inspectionData.ipRec.inspStatus,
+            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
+            qtyRejected: this.inspectionData.ipRec.qtyScrap,
+            qtyMrb: this.inspectionData.ipRec.qtyMrb,
+            whoModified: this.userData.loginId,
+            //dateModified: null,
+            hostOrderNumber: this.inspectionData.ipRec.hostOrganization,
+            ipCrit: [],
+            serialNumbers: this.inspectionData.serialList,
+            inspBy: this.inspectionData.ipRec.inspBy,
+        };
+
+        if (rowData) {
+            var saveChecks = {
+                isNewCriteriaRow: false,
+                isNewMeasurement: false,
+                isTextRevised: false,
+                isBlankInstRevised: false,
+                isSuppressedCriteriaClearing: false
+            }
+            if (!rowData.isNewCriteriaRow)
+                rowData.isNewCriteriaRow = false;
+            if (!rowData.isNewMeasurement)
+                rowData.isNewMeasurement = false;
+            if (!rowData.isTextRevised)
+                rowData.isTextRevised = false;
+            if (!rowData.isBlankInstRevised)
+                rowData.isBlankInstRevised = false;
+            if (!rowData.isSuppressedCriteriaClearing) 
+                rowData.isSuppressedCriteriaClearing = false; 
+                
+            this.processResultsRemarks(rowData); 
+
+            saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+            
+            rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
+            saveInspectionRowRequestDTO.ipCrit.push(rowData);
+        }
+        $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+        //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        
+        return this.ipInspectService.ipInspectionSave(saveInspectionRowRequestDTO).then(result =>{
+        saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+        if (rowData) {
+            if(angular.isArray(result.ipCrit)) {
+                angular.merge(rowData, result.ipCrit[0])                
+            }  
+        }             
+        rowData.isSuppressedCriteriaClearing = false;
+        angular.merge(rowData, saveChecks);  //Reset criteria save state.
+        this.recordEdited = false;
+         this.domain.setFlagChange(false);
+        this.resetSaveChecks();
+        
+        });
+        
+    }
+
+    saveMultiRow(rowData) {
+        $log.info('saveRow');
+
+        let saveInspectionRowRequestDTO = {
+            ipsn: this.inspectionData.ipRec.ipsn,
+            businessUnit: this.inspectionData.ipRec.businessUnit,
+            isCompleting: false,
+            isSaving: false,
+            isCriteriaRowSaving: false,
+            inspStatus: this.inspectionData.ipRec.inspStatus,
+            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
+            qtyRejected: this.inspectionData.ipRec.qtyScrap,
+            qtyMrb: this.inspectionData.ipRec.qtyMrb,
+            whoModified: this.userData.loginId,
+            //dateModified: null,
+            hostOrderNumber: this.inspectionData.ipRec.hostOrganization,
+            ipCrit: [],
+            serialNumbers: this.inspectionData.serialList,
+            inspBy: this.inspectionData.ipRec.inspBy,
+        };
+
+        for(var i=0;i<rowData.length;i++){
+            if (rowData[i]) {
+                var saveChecks = {
+                    isNewCriteriaRow: false,
+                    isNewMeasurement: false,
+                    isTextRevised: false,
+                    isBlankInstRevised: false,
+                    isSuppressedCriteriaClearing: false
+                }
+                if (!rowData[i].isNewCriteriaRow)
+                    rowData[i].isNewCriteriaRow = false;
+                if (!rowData[i].isNewMeasurement)
+                    rowData[i].isNewMeasurement = false;
+                if (!rowData[i].isTextRevised)
+                    rowData[i].isTextRevised = false;
+                if (!rowData[i].isBlankInstRevised)
+                    rowData[i].isBlankInstRevised = false;
+                if (!rowData[i].isSuppressedCriteriaClearing) 
+                    rowData[i].isSuppressedCriteriaClearing = false; 
+                    
+                this.processResultsRemarks(rowData[i]); 
+    
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+                
+                rowData[i] = angular.merge({}, saveChecks, rowData[i]);  //set some defaults. 
+                saveInspectionRowRequestDTO.ipCrit.push(rowData[i]);
+            }
+            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        }
+        
+        
+        return this.ipInspectService.ipInspectionSave(saveInspectionRowRequestDTO).then(result =>{
+        saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+        if (rowData) {
+            if(angular.isArray(result.ipCrit)) {
+                angular.merge(rowData, result.ipCrit[0])                
+            }  
+            angular.merge(rowData, saveChecks);  //Reset criteria save state.
+            
+
+        }             
+        rowData.isSuppressedCriteriaClearing = false;
+        this.recordEdited = false;
+        this.domain.setFlagChange(false);
+        this.resetSaveChecks();
+        });
+        
+    }
+
+
+    recalculateRowOrder(){
+        for(let i=0; i < this.ipInspectInspectionGridData.length; i++) {
+            this.ipInspectInspectionGridData[i].rowOrder = i+1;
+        }              
+    }
+
+    getMeasurementQtyRows(criteria) {
+        let preLoad = "";
+        if (criteria.preloadQtyType) {
+            preLoad = criteria.preloadQtyType.toUpperCase();        
+        }
+        let sampleSize = criteria.sampleSize < 1 ? 1 : criteria.sampleSize;
+        let rowsPerPiece = criteria.numberRowsPerPiece ? criteria.numberRowsPerPiece : 0;
+        let numRows = 0;
+        let rpp = 1;
+        switch (preLoad) {
+            case "1":
+                numRows = ( this.inspectionData.ipRec.isSerialized === 'T') ? sampleSize : 1;
+            break;
+            case "M":
+                numRows = sampleSize;
+            break;
+            case "S":            
+                numRows = sampleSize * rowsPerPiece;
+                rpp = rowsPerPiece;
+            break;
+            default:
+                $log.warn("Unknown preloadQtyType value when evaluating deletion of measurement row.");                            
+        }                 
+        if (numRows < 1)
+            numRows = 1;
+        let response = {
+            numRows: numRows,
+            rowsPerPiece: rpp   //For looping, to count pieces. 
+        }   
+        return response;                 
+    }
+
+    processResultsRemarks(rowData) {
+        
+        rowData.isTextRevised = true;
+        //rowData.result = this.resultRemarks;
+        //set text to all other criteria lines?  Work around for master/detail issue. 
+        var critList = this.ipInspectInspectionGridData.filter(c =>{
+            return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
+        });
+        critList.forEach(e => {
+            e.result = rowData.result;
+        });
+               
+    }
+
+    resetSaveChecks(){
+        for(var i=0;i<this.ipInspectInspectionGridData.length;i++){
+            var saveChecks = {
+                isNewCriteriaRow: false,
+                isNewMeasurement: false,
+                isTextRevised: false,
+                isBlankInstRevised: false,
+                isSuppressedCriteriaClearing: false
+            }
+            this.ipInspectInspectionGridData[i] =  angular.merge(this.ipInspectInspectionGridData[i], saveChecks);
+        }
+    }
+
+    manageRows(){
+        angular.element('#ipInspectManageRows').modal('show');
+        
+    }
 
 }
 
