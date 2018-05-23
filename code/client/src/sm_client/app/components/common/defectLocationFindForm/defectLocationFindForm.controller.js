@@ -35,7 +35,7 @@ class DefectLocationFindFormController{
         angular.element('#defectLocationListTab').trigger('click');
         
         if(this.findForm.defectLocation) {
-            parentScope.addToArray(this.defectLocationMRUValues, this.findForm.defectLocation, 10);
+            this.dataService.addMRUEntry("defectLocationMRU", this.findForm.defectLocation);
         }
 
         this.defectLocationListGridData = [];

@@ -27,16 +27,16 @@ class CauseCodeFindFormController{
 
     isNullOrEmpty(field){
         if(field == '' || field == null || field == 0){
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findCauseCode(){
         angular.element('#causeCodeListTab').trigger('click');
 
         if(this.findForm.causeCode) {
-            parentScope.addToArray(this.causeCodeMRUValues, this.findForm.causeCode, 10);
+            this.dataService.addMRUEntry("causeCodeMRU", this.findForm.causeCode);
         }
 
         this.causeCodeListGridData = [];

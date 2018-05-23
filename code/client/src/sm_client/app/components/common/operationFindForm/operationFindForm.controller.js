@@ -59,7 +59,7 @@ class OperationFindFormController extends ComponentController {
         this.operationListGridData = [];
 
         if (this.findForm.operationCode) {
-            this.addToArray(this.ocMRU, this.findForm.operationCode, 10);
+            this.dataService.addMRUEntry("operationMRU", this.findForm.operationCode);
         }
         let params = {
             businessUnit: this.userData.businessUnit,

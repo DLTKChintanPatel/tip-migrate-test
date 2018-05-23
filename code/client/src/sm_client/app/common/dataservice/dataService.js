@@ -1,5 +1,7 @@
+// LINT_TAG 5E83190DA7CE6BF7AD7916134ADAEF8A6427C1D7EFCCD48D512C8D5F74E2204B
 ﻿'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -18,7 +20,6 @@ class DataService {
         HTTP.set( this, $http );
         this.xhr = 0;
         this.languageObject = null;
-        this.MRU;
         this.woListSelectedRowKey = 0;
         this.pageIndex;
         this.childIndex = 0;
@@ -28,6 +29,7 @@ class DataService {
 
         this.systemDelimiter = '';
         this.listDelimiters = ',';
+        this.mruMapLoaded = false;
     }
 
     isUndefinedOrNull ( obj ) {
@@ -58,6 +60,9 @@ class DataService {
     }
 
     getMRUList ( mapname ) {
+        if(!this.mruMapLoaded) {
+            this.readMRUItems();
+        }
         if ( mapname ) {
             let rmap = MruMap.get( mapname );
             if ( !rmap ) {
@@ -65,6 +70,64 @@ class DataService {
                 MruMap.set( mapname, rmap );
             }
             return rmap;
+        }
+    }
+
+    addMRUEntry(mapName, entry) {
+        let mruValues = this.getMRUList(mapName);
+        this.addToArray(mruValues, entry, 10);
+        this.setMRUItems(MruMap);
+    }
+
+    setMRUItems(map) {
+        let req = {
+            loginId: this.getUser().getUserData().loginId,
+            ldata: JSON.stringify([...map])
+        };
+        this.doPut("web/setMRUItems", req);
+    }
+
+    readMRUItems() {
+        let req = {
+            loginId: this.getUser().getUserData().loginId,
+            ldata: JSON.stringify([])
+        };
+        this.doPut("web/getMRUItems", req).then(resp => {
+            console.log(`GOT GETMRUITEMS ${JSON.stringify(resp)}`);
+            if(resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
+                let pairArray = JSON.parse(resp.data.ldata);
+                for(pair of pairArray) {
+                    let rmap = MruMap.get(pair[0]);
+                    if(!rmap) {
+                        rmap = [];
+                        MruMap.set(pair[0], rmap);
+                    }
+                    let copy = [...rmap];
+                    rmap.splice(0, rmap.length);
+                    for(entry of pair[1]) {
+                        addToArray(rmap, entry, 10);
+                    }
+                    for(entry of copy) {
+                        addToArray(rmap, entry, 10);
+                    }
+                }
+                this.mruMapLoaded = true;
+            } else {
+                return new Map();
+            }
+        });
+    }
+
+    addToArray(arr, val, limit) {
+        let idx = lodash.indexOf(arr, val);
+        if ( idx >= 0 ) {
+            arr.splice(idx,1);
+        }
+        arr.unshift(val);
+        if ( limit && limit > 0 ) {
+            while ( arr.length > limit ) {
+                arr.pop();
+            }
         }
     }
 
@@ -150,43 +213,6 @@ class DataService {
 
     getEnabledLanguages ( user ) {
         return this.doPut( 'getLanguagePreferance', { "loginId": user } );
-    }
-
-    setMRUToDataService ( mruData ) {
-        this.MRU = mruData;
-    }
-
-    setMRU ( mruType, mruInfo ) {
-        console.log( "SETTTTT" );
-        console.log( "mruData2: ", this.MRU );
-        if ( mruType == "workorder" ) {
-            if ( this.MRU.workorder.length < 8 ) {
-                if ( !( this.MRU.workorder.includes( mruInfo ) ) && mruInfo ) {
-                    this.MRU.workorder.unshift( mruInfo );
-                }
-            } else {
-                if ( !( this.MRU.workorder.includes( mruInfo ) ) && mruInfo ) {
-                    this.MRU.workorder.unshift( mruInfo );
-                    this.MRU.workorder.pop();
-                }
-            }
-        }
-    }
-
-    getMRU () {
-        return this.MRU;
-    }
-
-    setMRUToDb () {
-        var abs = JSON.stringify( this.MRU );
-        let a = {
-            "lData": abs
-        };
-        return this.doPut( 'setMRUList', a );
-    }
-
-    getMRUfromDb () {
-        return this.doPut( 'getMRUList' );
     }
 
     changePassword ( userInfo ) {

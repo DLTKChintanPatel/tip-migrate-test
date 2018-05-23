@@ -108,7 +108,7 @@ class ComponentController {
                         this.dataService.getUser().getUserData().hasLangObj = true;
                         this.setLanguage();
                     });
-                    this.dataService.setMRUToDataService(tempLData);
+                    //this.dataService.setMRUToDataService(tempLData);
                 });
             } else {
                 this.setLanguage();

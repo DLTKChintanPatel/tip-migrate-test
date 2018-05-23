@@ -74,10 +74,10 @@ class WorkOrderFindFormController extends ComponentController {
         this.workOrderListGridData = [];
 
         if (this.findForm.workOrder) {
-            this.addToArray(this.woMRU, this.findForm.workOrder, 10);
+            this.dataService.addMRUEntry("workOrderMRU", this.findForm.workOrder);
         }
         if (this.findForm.partNumber) {
-            this.addToArray(this.pnMRU, this.findForm.partNumber, 10);
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
         }
         let params = {
             "workOrder": this.findForm.workOrder,

@@ -202,7 +202,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.originalOperationGridData = [];
         if ( this.QEValue ) {
             // add item to the MRU list
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
 
             // TODO what do we do when querying?
             let params = {};
@@ -323,6 +323,30 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    addQEMRUEntry(entry) {
+        if(entry) {
+            switch ( this.domain.QEChoice ) {
+                case "SN":
+                    self.dataService.addMRUEntry("serialNumberMRU", entry);
+                    break;
+                case "PN":
+                    self.dataService.addMRUEntry("partNumberMRU", entry);
+                    break;
+                case "LO":
+                    self.dataService.addMRUEntry("operationMRU", entry);
+                    break;
+                case "NO":
+                    self.dataService.addMRUEntry("operationMRU", entry);
+                    break;
+                case "WO":
+                    self.dataService.addMRUEntry("workOrderMRU", entry);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
     opListGetGridConfig () {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -426,7 +450,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "selectWorkOrderFind" );
         if ( selectedRow ) {
             this.QEValue = selectedRow.workOrder;
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
         }
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
     }
@@ -439,7 +463,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "selectOperationFind" );
         if ( selectedRow ) {
             this.QEValue = selectedRow.operationCode;
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
         }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
@@ -448,7 +472,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "partNumberFindFormGridClickOK" );
         if ( selectedRows && selectedRows.length > 0 ) {
             this.QEValue = selectedRows[0].partNumber;
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
         }
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
