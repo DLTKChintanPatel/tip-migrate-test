@@ -23,6 +23,8 @@ class AlternatePartFindFormController{
         this.alternatePartListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
     }
 
     isNullOrEmpty(field){
@@ -46,6 +48,13 @@ class AlternatePartFindFormController{
 
     findAlternatePart(){
         angular.element('#alternatePartListTab').trigger('click');
+        
+        if (this.findForm.supplier) {
+            parentScope.addToArray(this.supplierMRUValues, this.findForm.supplier, 10);
+        }
+        if (this.findForm.partNumber) {
+            parentScope.addToArray(this.partNumberMRUValues, this.findForm.partNumber, 10);
+        }
 
         this.alternatePartListGridData = [];
         let params ={

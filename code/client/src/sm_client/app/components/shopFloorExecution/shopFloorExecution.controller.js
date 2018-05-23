@@ -653,8 +653,14 @@ class ShopFloorExecutionController extends ComponentController {
         } else if ( currPath.includes( 'sfeipinspect' ) ) {
             if ( opMethod != 'I' ) {
                 newPath = 'app.shopfloorexecution.sfeoperations';
-            } else if ( !currPath.includes( 'sfenclist' ) ) {
+            } else if ( !currPath.includes( 'sfeipinspectlist' ) ) {
                 newPath = 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist';
+            }
+        } else if ( currPath.includes( 'sfetestinspect' ) ) {
+            if ( opMethod != 'S' ) {
+                newPath = 'app.shopfloorexecution.sfeoperations';
+            } else if ( !currPath.includes( 'sfetestinspectlist' ) ) {
+                newPath = 'app.shopfloorexecution.sfetestinspect.sfetestinspectlist';
             }
         }
 
