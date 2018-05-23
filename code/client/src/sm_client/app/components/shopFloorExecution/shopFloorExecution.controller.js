@@ -1399,7 +1399,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } );
     }
-
+    
     openNcWarningModalClickYes () {
         angular.element( "#openNcWarningModal" ).modal( "hide" );
         if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
@@ -1972,8 +1972,31 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if ( serialNumberList.length > 0 ) {
             this.completionQty = serialNumberList.length;
-            this.updateCompletionQuantities( serialNumberList );
+            this.checkForDispositions( serialNumberList );
         }
+    }
+
+    checkForDispositions(assignedSerialNumbers){
+        let params = {
+            partNumber: this.domain.selectedWorkOrderData.partNumber,
+            businessUnit: this.userData.businessUnit,
+            serialList: assignedSerialNumbers
+        }
+        this.dataService.getSerialDispositionFail(params).then(data =>{
+            if( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element( "#warningModalParent" ).modal( "show" );
+            } else {
+                var serialDispList = data.data.serialList;
+                if(serialDispList && serialDispList.length > 0){
+                    this.warningMessage = this.vari[0].SERIAL_NUMBER_DISPOSITIONS_WARN.replace( "%1%", serialDispList.toString() );
+                    angular.element( "#dispSerialMessModal" ).modal( "show" );
+                }
+                else{
+                    this.updateCompletionQuantities( assignedSerialNumbers );
+                }
+            }
+        });
     }
 
     inputSerial () {
