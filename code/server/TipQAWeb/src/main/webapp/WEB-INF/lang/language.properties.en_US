@@ -2178,3 +2178,7 @@ NO_USE_SERIALS = The selected Serial Number(s) (%1%) have been dispositioned as 
 MAX_NC_LINES = You have already created the maximum number of NC Lines. Please delete one and try again.
 NC_REQUIRES_SERIAL_NUMBERS = NC Type requires Serial Numbers but Work Order has none assigned.
 PRINT_A_LABEL = Print a label?
+EXISTING_NONCOFORMANCES = Existing Nonconformances
+CREATE_NEW_NC = Create New NC
+SELECT_CRITERIA_TO_CREATE_NC = Select Criteria to Create NC
+CREATE_NC = Create NC
