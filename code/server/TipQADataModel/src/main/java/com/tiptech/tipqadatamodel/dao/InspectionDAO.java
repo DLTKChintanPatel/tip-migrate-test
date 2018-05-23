@@ -724,14 +724,18 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public IPInspectRecord getIPInspect( Long pk, List busUnits ) {
+        
+        if(pk == null  || busUnits == null) {
+            throw new IllegalArgumentException("The input arguments cannot be null : PK: "+pk+",Business Units: "+busUnits);
+        }
         StringBuilder sb = new StringBuilder( 4096 );
         ipInspectSelect(sb);
-        sb.append( "FROM IP_RECORD \n" );
-        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sb.append( " FROM IP_RECORD \n" );
+        sb.append( " LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append( "WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
+        sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -742,12 +746,9 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
         
         IPInspectRecord newRec = null;
-        
-        for ( Object item[] : qList ) {
-            newRec = arrayToIPInspectRecord(item);
-            break;
+        if(qList != null && !qList.isEmpty()) {
+            newRec = arrayToIPInspectRecord(qList.get(0));
         }
-        
         return newRec;
     }
 
@@ -1597,5 +1598,34 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
         return (ipTransactList.size() > 0);  
+    }
+    
+    public IpTransact getLastIpTransact(List<String> buList, List<String> partList, String serialNum) {
+        StringBuilder sb = new StringBuilder(256);
+        
+        sb.append("SELECT * \n");
+        sb.append("FROM IP_TRANSACT \n");
+        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND PART_NUMBER IN ( :partList ) \n");
+        sb.append("AND SERIAL_NUM = :serialNum \n");
+        sb.append("AND R_STATUS = 'A' \n");
+        sb.append("ORDER BY DATE_TRANSACT DESC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity(IpTransact.class);
+
+        query.setParameterList( "buList", buList );
+        query.setParameterList( "partList", partList );
+        query.setParameter( "serialNum", serialNum );
+        
+        List<IpTransact> qlist = query.list();
+        IpTransact response = null;
+        if ( qlist != null && qlist.size() > 0 ) {
+            // most recent record
+            response = qlist.get( 0 );
+        } 
+        return response;
     }
 }
