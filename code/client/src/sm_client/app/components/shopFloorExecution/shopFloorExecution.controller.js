@@ -1995,7 +1995,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 var serialDispList = data.data.serialList;
                 if(serialDispList && serialDispList.length > 0){
-                    this.warningMessage = this.vari[0].SERIAL_NUMBER_DISPOSITIONS_WARN.replace( "%1%", serialDispList.toString() );
+                    this.warningMessage = this.vari[0].NO_USE_SERIALS.replace( "%1%", serialDispList.toString() );
                     angular.element( "#dispSerialMessModal" ).modal( "show" );
                 }
                 else{

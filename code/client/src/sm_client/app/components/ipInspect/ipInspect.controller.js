@@ -962,10 +962,113 @@ class IpInspectController extends ComponentController {
 
     twoPaneDone () {
         // TODO?
-        let params = {};
-        params.businessUnit = this.userData.businessUnit;
-        params.partNumber = this.newRec.partNumber;
-        params.serialList = this.assigned;
+        $log.info(this.assigned);
+        this.serialNumberList = this.assigned;
+        this.openNcSnList = [];
+        let params = {
+            workOrder: this.dataObject.gWorkOrders.workOrder,
+            businessUnit: this.dataObject.gWorkOrders.businessUnit,
+            serialNumbers: this.serialNumberList,                
+        };
+        this.dataService.getOpenNcSnList(params).then(result =>{
+            this.openNcSnList = result.data.openNcList;
+            if(this.openNcSnList && this.openNcSnList.length == 0){
+                //if no openSn, just complete
+                if (this.serialNumberList) {
+                    this.checkforNotCompeteSnOperations(this.serialNumberList);
+                }
+            }
+            else{
+                //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
+                if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%serialNumbers%",this.openNcSnList.toString());
+                    angular.element("#openNCSNproceedModal").modal("show");
+                }
+                //if warn is true allowOpen is false, show "not allowed" modal
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+                this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%",this.openNcSnList.toString());
+                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                }
+                //if allowOpen is still false show "not allowed" modal
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F"){
+                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%",this.openNcSnList.toString());
+                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                }
+                //if warn is false, and allow is true, just do it.
+                else if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T"){
+                    if (this.serialNumberList) {
+                        this.checkforNotCompeteSnOperations(this.serialNumberList);
+                    }
+                }
+            }
+        
+        });     
+    }
+    checkforNotCompeteSnOperations(serialNumberList){
+        if(("T").equals(this.domain.currentOperationInfo.operation.preventIfPriorIncomplete)){
+            let openParams = {
+                workOrder: this.domain.selectedWorkOrderData,
+                routeRev: this.domain.selectedWorkOrderDatarouteRev,
+                businessUnit: this.userData.businessUnit,
+                
+                serialNumList: this.assigned,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            };
+                
+            this.dataService.getNotCompleteSnOperations(openParams).then(result =>{
+                this.warningMessage = "";
+                this.additionalDataMessage = "";
+                if(result.data.snOperationList.length > 0){
+                    var snOpList = this.sortSerialNum(result.data.snOperationList);
+                    for(var i = 0; i < snOpList.length;i++){//go through the list
+                        var serialNum = snOpList[i].serialNum;
+                        var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
+                        var message = "";
+                        if(serialNumOpList){
+                            message += this.vari[0].SERIAL_NUMBER  + " " + serialNum + ":\n";
+                            for(var j=0; j<serialNumOpList.length; j++){
+                                var opMessage = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
+                                            + vm.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
+                                            + vm.vari[0].SUB_STEP+ ": " + serialNumOpList[j].stepOrderSub;
+                                if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
+                                && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing)
+                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
+                                else if(serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection){
+                                    opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
+            }
+                                else if(serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing){
+                                    opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
+                                }else{
+                                    opMessage += " " + this.vari[0].NEEDS_TO_BE_COMPLETED;
+                }
+                                opMessage += "\n";
+                                message += opMessage;
+                }
+                            this.additionalDataMessage += message;
+                }
+                    }
+                    if(this.additionalDataMessage != ""){
+                        this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED
+                        angular.element("#notCompleteSnOperations").modal("show");                
+                    }
+                }
+                else{
+                    this.selectedSerialNumberListUpdate();
+            }
+        });
+        }else{
+            this.selectedSerialNumberListUpdate();
+        }
+    }
+    
+    selectedSerialNumberListUpdate(){
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            partNumber : this.newRec.partNumber,
+            serialList : this.assigned,
+        };
         var self = this;
         this.dataService.getSerialDispositionFail( params ).then( data => {
             $log.info( "twoPaneDone results: ", data );
