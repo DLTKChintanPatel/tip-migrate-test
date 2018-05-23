@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
@@ -240,4 +241,15 @@ public class GSerialAssignDAO {
         return records;
     }
     
+    public List<SnTransHist> getMultSnOperationTransHist(List<String> serialNums, String workOrder, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.in("serialnum", serialNums));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<SnTransHist> transHistory = cr.list();
+        
+        return transHistory;        
+    }
 }

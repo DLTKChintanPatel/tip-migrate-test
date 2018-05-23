@@ -79,11 +79,15 @@ import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SnOperationsDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -934,6 +938,114 @@ public class ShopFloorService {
         List<SnTransactionsDTO> transactionList = shopFloorDAO.getTransactionsHistory(businessUnitList, req.getBusinessUnit(), req.getPartNumber(), req.getStepOrder(), req.getSubStepOrder(), req.getWorkOrder());
         response.setSnTransHist(transactionList);
         return response;
+    }
+    
+    public WorkOrderSnOperationsListResponseDTO getOpenSnOperations(WorkOrderSnOperationsListRequestDTO req){
+        //need workORder, routeRev, businessUnit, serialNumList, operation, operationStep, operationSubStep
+        WorkOrderSnOperationsListResponseDTO response = new WorkOrderSnOperationsListResponseDTO();
+        List<String> serialNumList = req.getSerialNumList();
+        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SnTransHist> finishedOperations = gSerialAssignDAO.getMultSnOperationTransHist(serialNumList, req.getWorkOrder(), businessUnitList);
+        List<WorkOrderOperationsResponseDTO> allOperations = workOrderDAO.getWorkOrderOperationsList(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev()).getWorkOrderOperationsList();
+
+        List<WorkOrderOperationsResponseDTO> operationsToCheck = new ArrayList<WorkOrderOperationsResponseDTO>();
+        
+            //create a list of operations that are before the current operation. all we need to check. do not need to add ones that are completed ("C")
+        for(WorkOrderOperationsResponseDTO operation : allOperations){
+            if((operation.getStepOrder() < req.getStepOrder() || (operation.getStepOrder() == req.getStepOrder() && operation.getStepOrderSub() < req.getStepOrderSub()))
+                 && !operation.getOperationStatus().equals("C")){
+                operationsToCheck.add(operation);   
+            }
+        }
+
+        WorkOrderSnOperationsListResponseDTO snCheckDTO = new WorkOrderSnOperationsListResponseDTO();
+        WorkOrderSnOperationsListResponseDTO snCompleteDTO = new WorkOrderSnOperationsListResponseDTO();
+        WorkOrderSnOperationsListResponseDTO snNotCompleteDTO = new WorkOrderSnOperationsListResponseDTO();
+
+        for(String serialNum : serialNumList){//for each serial number
+            WorkOrderSnOperationsDTO checkSnOpList = new WorkOrderSnOperationsDTO();
+            checkSnOpList.setSerialNum(serialNum);
+            
+            WorkOrderSnOperationsDTO completeSnOpList = new WorkOrderSnOperationsDTO();
+            completeSnOpList.setSerialNum(serialNum);
+            
+            for(WorkOrderOperationsResponseDTO checkOperation : operationsToCheck){ //go through each operation that needs to be checked
+                SnOperationsDTO temp = new SnOperationsDTO();//create operation for checkList
+                temp.setIsNeedsOpControlInsp(checkOperation.getOpControlInspection().equals("T"));
+                temp.setIsNeedsOpControlMfg(checkOperation.getOpControlManufacturing().equals("T"));
+                temp.setOperationCode(checkOperation.getOperationCode());
+                temp.setStepOrder(checkOperation.getStepOrder());
+                temp.setStepOrderSub(checkOperation.getStepOrderSub());
+                checkSnOpList.getOperationList().add(temp);
+                
+                for(SnTransHist transaction : finishedOperations){
+                    if(transaction.getSerialnum().compareTo(serialNum)== 0 &&
+                            transaction.getWorkOrder().compareTo(checkOperation.getWorkOrder()) == 0 &&
+                            transaction.getStepOrder() == checkOperation.getStepOrder() &&
+                            transaction.getStepOrderSub() == checkOperation.getStepOrderSub() &&
+                            transaction.getDefectQty() == 0){
+                        //for(SnOperations transactionRecorded)  add check if it was already added to the list, and update the "control flags"
+                        SnOperationsDTO completeTemp = new SnOperationsDTO(); //create operation for complete List
+                        completeTemp.setOperationCode(transaction.getOperation());
+                        completeTemp.setStepOrder(transaction.getStepOrder());
+                        completeTemp.setStepOrderSub(transaction.getStepOrderSub());
+                        completeTemp.setOpControlInspection(transaction.getOpControlInspection());
+                        completeTemp.setOpControlManufacturing(transaction.getOpControlManufacturing());
+                        completeSnOpList.getOperationList().add(completeTemp);
+                    }
+                }
+            }
+            snCompleteDTO.getSnOperationList().add(completeSnOpList);
+            snCheckDTO.getSnOperationList().add(checkSnOpList);
+        }
+        String checkSerialNum;
+        for(WorkOrderSnOperationsDTO snOpListResponse : snCheckDTO.getSnOperationList()){//for each serial number
+            checkSerialNum = snOpListResponse.getSerialNum();
+            WorkOrderSnOperationsDTO notCompleteSnOpList = new WorkOrderSnOperationsDTO(); 
+            notCompleteSnOpList.setSerialNum(checkSerialNum);
+            
+            for(SnOperationsDTO checkOperation : snOpListResponse.getOperationList()){//for each operation in the checklist
+                //each operation has a "isNeedsOpControlInsp" and "isNeedsOpControlMfg"
+                
+                for(WorkOrderSnOperationsDTO completeSnOpListResponse : snCompleteDTO.getSnOperationList()){//check the completed list
+                    boolean isNotComplete = true;
+                    if(completeSnOpListResponse.getSerialNum().compareTo(checkSerialNum) == 0){
+                        isNotComplete = true;
+                        //check for completed operations that match the current checked operation 
+                        for(SnOperationsDTO completeOperation : completeSnOpListResponse.getOperationList()){
+                            if(checkOperation.getOperationCode().compareTo(completeOperation.getOperationCode()) == 0
+                                    && checkOperation.getStepOrder() == completeOperation.getStepOrder()
+                                    && checkOperation.getStepOrderSub() == completeOperation.getStepOrderSub()){
+                                isNotComplete = false;
+                                if(completeOperation.getOpControlInspection().equals("T")){
+                                    checkOperation.setOpControlInspection("T");
+                                }
+                                if(completeOperation.getOpControlManufacturing().equals("T")){
+                                    checkOperation.setOpControlManufacturing("T"); 
+                                }
+                            }
+                        }
+                        if(isNotComplete){//if there was no completed operation, add the check Operation to the list
+                            boolean onNotCompleteList = false;
+                            for(SnOperationsDTO notCompleteOperation : notCompleteSnOpList.getOperationList()){
+                                if(checkOperation.getOperationCode().compareTo(notCompleteOperation.getOperationCode()) == 0
+                                    && checkOperation.getStepOrder() == notCompleteOperation.getStepOrder()
+                                    && checkOperation.getStepOrderSub() == notCompleteOperation.getStepOrderSub()){
+                                    onNotCompleteList = true;
+                                }
+                            }
+                            if(!onNotCompleteList){
+                                notCompleteSnOpList.getOperationList().add(checkOperation); //because the checkOperations are included by Reference, do not need multiples to change the "Insp and mfg flags" in the list.
+                            }
+                        }
+                    }
+                }
+            }
+            snNotCompleteDTO.getSnOperationList().add(notCompleteSnOpList);
+        }
+        response = snNotCompleteDTO;
+        return response;        
     }
     
     public SFEClockOnValidationsResponseDTO clockOnValidation(SFEClockOnValidationsRequestDTO req){

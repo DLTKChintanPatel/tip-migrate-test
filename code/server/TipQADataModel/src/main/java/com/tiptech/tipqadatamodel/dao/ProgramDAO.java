@@ -46,7 +46,7 @@ public class ProgramDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GProgramCode.class);
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));;
+        cr.add(Restrictions.eq("RStatus", "A"));
 
         if ("T".equals(req.getUseContractToProgram())) {
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GContractProgramRel.class);

@@ -42,6 +42,8 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
@@ -241,7 +243,19 @@ public class ShopFloorController {
 
         return response;
     }
-    
+    @RequestMapping( value = "sf/getNoncompleteSnOperations")
+    public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations( @RequestBody WorkOrderSnOperationsListRequestDTO req){
+        WorkOrderSnOperationsListResponseDTO response = new WorkOrderSnOperationsListResponseDTO();
+        try{
+            response = shopFloorService.getOpenSnOperations(req);
+        }catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WorkOrderSnOperationsListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
     @RequestMapping( value = "sf/updateOperationNotes", method = RequestMethod.PUT )
     public SFEOperationNotesResponseDTO updateOperationNotes ( @RequestBody SFEUpdateOperationNotesRequestDTO req ) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
