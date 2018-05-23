@@ -2183,4 +2183,4 @@ NEEDS_MFG_AND_INSPECTION_SIGNOFF = needs to be signed off by Inspection and Manu
 NEEDS_INSPECTION_SIGNOFF = needs to be signed off by Inspection
 NEEDS_MANUFACTURE_SIGNOFF = needs to be signed off by Manufacturing
 NEEDS_TO_BE_COMPLETED = needs to be completed
-
+SERIAL_NUMBER_DISPOSITIONS_WARN = The selected Serial Number(s) (%1%) have been dispositioned as scrap, Destroyed in Test, or Returned to Vendor and cannot be transacted.
