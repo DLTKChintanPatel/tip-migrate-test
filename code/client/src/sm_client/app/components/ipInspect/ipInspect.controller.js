@@ -37,7 +37,6 @@ class IpInspectController extends ComponentController {
 
         this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
-
         // this.activate();
         var self = this;
         this.getIPTypeList().then( data => {
@@ -53,7 +52,7 @@ class IpInspectController extends ComponentController {
                 self.domain.ipTypes = data.types;
             }
         } );
-
+        
         this.getNcPwAdmin();
     }
 

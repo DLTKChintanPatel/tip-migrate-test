@@ -214,7 +214,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     getGridConfiguration() {
         $log.info('getGridConfiguration');
-        let data = this.dataObject.defectCodeList;
+        let data = this.dataObject;
 
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.service.getMultDefectColumns(this.vari[0], data);
@@ -243,6 +243,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         };
         gridConfig['onCellPrepared'] = (e) => { 
             this.cellPrepared(e);
+            if(e.column.dataField == 'partNumber' && e.data){
+                this.selectedRowPartNumber = e.data.partNumber;
+                this.validatePartNumber(e);
+            }
         };
         gridConfig['onEditorPreparing'] = (e) => { 
             this.editorPreparing(e);
@@ -718,7 +722,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             inspectionPartRev: this.dataObject.inspPartRevision,
             toolNums: temp,
             operationCustomPopupDTO: customPopupData,
-            inspectionQty : this.inspQty
+            inspectionQty : this.inspQty,
+            skipPartValidation : this.skipPartValidation,
+            skipSupplierValidation : this.skipSupplierValidation
         };
     }
     isNeedsFailChain() {
@@ -861,17 +867,26 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             if(results.message){
                 if(results.message == "Invalid Supplier"){
                     if(this.dataObject.snSetup.supplierValidate === 'V' || this.dataObject.snSetup.supplierValidate === 'N'){
-                        this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER_SITECODE;
+                        this.validationWarningMessage = this.vari[0].ENTER_VALID_SUPPLIER_SITECODE;
                         this.componentDetails.supplier = "";
-                        angular.element('#warningMess').modal('show');
+                        this.supplierNumberField = true;
+                        angular.element('#validationWarningMess').modal('show');
+                        angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                            $('#supplier').focus();
+                        });
                     }
                     if(this.dataObject.snSetup.supplierValidate === 'L'){
-                        this.warningMessage = this.vari[0].YES_NO_SUPPLIER_SITECODE;
-                        angular.element('#warningMessYesNo').modal('show');            
+                        this.validationWarningMessage = this.vari[0].YES_NO_SUPPLIER_SITECODE;
+                        this.supplierNumberField = true;
+                        angular.element('#validationWarningMessYesNo').modal('show');            
                     }
                 }else{ 
-                    this.warningMessage = results.message;
-                    angular.element('#warningMess').modal('show');
+                    this.validationWarningMessage = results.message;
+                    this.supplierNumberField = true;
+                    angular.element('#validationWarningMess').modal('show');
+                    angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                        $('#supplier').focus();
+                    });
                 }
             }else{
                 if (selectSiteCode) {
@@ -1397,7 +1412,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     // start BOM events
     partNumberExit() {
         $log.info("partNumberExit");
-        this.validatePartNumber();
+        if (this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0 && this.componentDetails.partNumber !== this.lastPartNumber) {    
+            this.validatePartNumber();
+        }
         this.setComponentRefDesFromBOM();
     }
     refDesGrid() {
@@ -1426,24 +1443,86 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             gridKeys[0].refDesignator = refDes;
         }        
     }
-    validatePartNumber(){
-        if(!this.dataObject.snSetup.componentValidate === 'D' || !this.dataObject.snSetup.componentValidate === 'O' || this.componentDetails.partNumber){
+    validatePartNumber(e){
+        if((this.dataObject.snSetup.componentValidate === 'L' || this.dataObject.snSetup.componentValidate === 'V' || this.dataObject.snSetup.componentValidate === 'N') && (this.componentDetails.partNumber || this.selectedRowPartNumber)){
             let qryParams = {
-                partNumber: this.componentDetails.partNumber
+                partNumber: this.componentDetails.partNumber? this.componentDetails.partNumber : this.selectedRowPartNumber
             };
+            this.lastPartNumber = qryParams.partNumber;
             return this.dataService.checkPartNumber(qryParams).then(data => {
                 if (data.data.message){
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                } else if(!data.data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')){
-                    this.warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
-                    angular.element('#warningMess').modal('show');
+                    this.validationWarningMessage = data.data.message;
                     this.componentDetails.partNumber = "";
+                    if(this.selectedRowPartNumber){
+                        e.data.partNumber = "";
+                        e.component.cancelEditData();
+                    } 
+                    this.partNumberField = false;
+                    angular.element('#validationWarningMess').modal('show');
+                    angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                        $('#partNumber').focus();
+                    });
+                } else if(!data.data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')){
+                    this.validationWarningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
+                    this.componentDetails.partNumber = "";
+                    if(this.selectedRowPartNumber){
+                        e.data.partNumber = "";
+                        e.component.cancelEditData();
+                    } 
+                    this.partNumberField = false;
+                    angular.element('#validationWarningMess').modal('show');
+                    angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                        $('#partNumber').focus();
+                    });
                 } else if(!data.data.isValid && this.dataObject.snSetup.componentValidate == 'L'){
-                    this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
-                    angular.element('#warningMessYesNo').modal('show');
+                    this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
+                    angular.element('#validationWarningMessYesNo').modal('show');
+                    this.partNumberField = true;
                 }
             });     
+        }
+    }
+
+    warningResponse(){
+        if(this.partNumberField){
+            this.componentDetails.partNumber = "";
+            if(this.dataObject.snSetup.componentValidate == 'L'){
+                angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                    $('#partNumber').focus();
+                });
+            }else{ 
+                angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                    $('#partNumber').focus();
+                });
+            }
+            this.skipPartValidation = false;
+        }
+        if(this.supplierNumberField){
+            if(this.dataObject.snSetup.supplierValidate === 'L'){
+                angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                    $('#supplier').focus();
+                });
+            }else{
+                angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                    $('#supplier').focus();
+                });
+            }
+            this.skipSupplierValidation = false;
+        }
+    }
+
+    modalResponseYes(){
+        if(this.partNumberField){
+            angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                $('#partNumber').blur();
+            });
+            this.skipPartValidation = true;
+        }
+        if(this.supplierNumberField){
+            angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                $('#supplier').blur();
+            });
+            this.skipSupplierValidation = true;
         }
     }
 

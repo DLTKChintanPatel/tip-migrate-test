@@ -425,7 +425,7 @@ class ComponentController {
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, ...elementWithoutDataSources } = element;
 
         return elementWithoutDataSources;
     }
@@ -526,9 +526,9 @@ class ComponentController {
         1) User should be able to see newly added element in default layout which is not present in saved layout
         2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element
         3) Element is moved from other section in saved layout.
-        4) Element is moved to other section in saved layout.
+        4) Element is moved to other section in saved layout. 
         **/
-
+        
         let mergedLayout = angular.copy(defaultLayout);
 
         //Case 1
@@ -539,7 +539,7 @@ class ComponentController {
             //Before adding into missing array, need to check if element is present in other sections
             if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]){
                 //It means element is newly added in current section which is not available in saved layout
-                missingElementInSavedLayout.push(defaultLayoutTemp[i]);
+                missingElementInSavedLayout.push(defaultLayoutTemp[i]); 
             }
         }
         //Case 2 - This case is handled automaticaly
@@ -563,7 +563,7 @@ class ComponentController {
             }
         }
         //Add newly added missing elements found in case 1
-        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout);
+        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout); 
 
         //Sort the final layout using the order of saved layout "savedLayoutIds"
         mergedLayout.sort(function(x,y){
@@ -883,7 +883,7 @@ class ComponentController {
         if(!moduleName || !moduleSn){
             $log.error('Select record to view audit trail.');
             return;
-        }
+}
 
         this.allAuditTrails = [];
         this.getAllAuditTrails(moduleName, moduleSn).then(data => {
@@ -924,28 +924,28 @@ class ComponentController {
         this.auditTrailGridHeaders = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName;
-        }
+        } 
     }
 
     initAuditTrailGridContainers(){
         this.auditTrailGridContainers = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
-        }
+        } 
     }
 
     initAuditTrailGridConfigs(){
         this.auditTrailGridConfigs = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i);
-        }
+        } 
     }
 
     initAuditTrailGridData(){
         this.auditTrailGridData = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
-        }
+        } 
     }
 
     initAuditTrailMemoAttach() {
@@ -978,7 +978,7 @@ class ComponentController {
                 self.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName;
                 let gridInstance  = getGridInstance(self.auditTrailGridContainers[i]);
                 gridInstance.refresh();
-            }
+            } 
         }
     }
 
