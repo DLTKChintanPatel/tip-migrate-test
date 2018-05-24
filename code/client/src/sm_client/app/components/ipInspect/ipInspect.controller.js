@@ -1287,6 +1287,7 @@ class IpInspectController extends ComponentController {
             //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
             this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
                 if(response){
+                    this.getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn);
                     // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType); 
                 }
             })
@@ -1295,18 +1296,92 @@ class IpInspectController extends ComponentController {
             this.dataService.reverseNonconformance(ncNumber, businessUnit, loginId).then(response =>{
                 if(response){
                      this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
-                         this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);    
-                     })
+                            this.getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn);
+                            // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);    
+                    });
                 }
-            })
+            });
         }    
     }
 
-    navigateToCreate(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType){
-        var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, fromStateData: ipStateData, ncType:ncType};
-        $log.info('app.shopfloorexecution.sfenonconformance.sfencidentification', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType]);
-        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+    // navigateToCreate(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType){
+    //     var params = { ncCreateObj: ncCreateObj, nonconformanceListDto: nonconformanceListDto, ncSerial: ncSerial, fromStateData: ipStateData, ncType:ncType};
+    //     $log.info('app.shopfloorexecution.sfenonconformance.sfencidentification', [ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType]);
+    //     this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+    // };
+
+    getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, ncsn){
+        let reqParams = {
+            "ncnumber":       ncNumber,
+            "loginId":        loginId,
+            "businessUnit":   businessUnit,
+            "ncsn":           ncsn? ncsn: 0,
+            "siteCode":       null,
+            "supplierNumber": null,
+            "securityGroups": this.userData.securityGroups
+        };
+        this.dataService.getNcRecord( reqParams )
+            .then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                } 
+                else{ 
+                    this.navigateToCreate( data.data );
+                }
+            })
+    }
+
+    navigateToCreate(ncData){
+        let params = { ncData: ncData};
+        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params);
     };
+
+    createNewNCFromIP(ncNumber, inspectionData, nonconformanceListDto, selectedNcType){
+        let ncQtyNc = 0
+        let ncLotQty = 0
+        let ncInspQty = 0
+        if(inspectionData.ipRec.isSerialized == "T"){
+            for(let i =0; i< nonconformanceListDto.defects.length ;i++){
+                ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty
+            }
+            ncLotQty = nonconformanceListDto.lotQty
+            ncInspQty = ncQtyNc
+        }
+        else{
+            ncQtyNc = nonconformanceListDto.ncQty
+            ncInspQty = nonconformanceListDto.inspectionQty
+            ncLotQty = nonconformanceListDto.lotQty
+        }
+        let params = {
+            "ncnumber":          "",
+            "businessUnit":      inspectionData.ipRec.businessUnit,
+            "loginId":           this.userData.loginId,
+            "modLinkFrom":       "IP",
+            "modLinkSn":         inspectionData.ipRec.ipsn,
+            "defects":           nonconformanceListDto.defects,
+            "traceableElements": nonconformanceListDto.traceableElements,
+            "operationCode":     inspectionData.ipRec.operationCode,
+            "stepOrder":         inspectionData.ipRec.stepOrder,
+            "stepOrderSub":      inspectionData.ipRec.stepOrderSub,
+            "workOrder":         inspectionData.ipRec.workOrder,
+            "ncType":            selectedNcType.typeCode,
+            "ncTypeRev":         selectedNcType.typeRev,
+            "ncQtyInsp":         ncInspQty,
+            "ncQtyNc":           ncQtyNc,
+            "ncLotQty":          ncLotQty,
+        };
+        this.dataService.nonconformanceCreateFromLinked(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element("#ipInspectWarn").modal('show');
+            }
+            else{
+                this.getNcRecordInfoAndNavigate(data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn);
+            }
+        })
+    }
+    
 
 }
 

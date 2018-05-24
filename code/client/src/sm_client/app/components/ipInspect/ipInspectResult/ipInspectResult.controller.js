@@ -667,13 +667,13 @@ class IpInspectResultController extends IpInspectController{
                         this.promptForNcCreation("save");
                     } else {
                         setTimeout(() => {
-                            this.openIpNcCriteriaSelect("save", null, null, "save");
+                            this.openIpNcCriteriaSelect("save", null, null, null, "save");
                         }, 250);
                     }
                 })
             } else {
                 setTimeout(() => {
-                    this.openIpNcCriteriaSelect("save", null, null, "save");
+                    this.openIpNcCriteriaSelect("save", null, null, null,"save");
                 }, 250);
             }
         }
@@ -716,9 +716,10 @@ class IpInspectResultController extends IpInspectController{
         let rows = dataGrid.getSelectedRowsData();
         let currentRow = rows[0];
         if (currentRow) {
+
             angular.element('#createNcPrompt').modal('hide');
             setTimeout(() => {
-                this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, this.saveMode);
+                this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, currentRow.ncsn, this.saveMode);
             }, 250);
         } else {
             this.warningMessage = "Cannot add to existing NC.  A Nonconformance record was not selected.";
@@ -730,29 +731,30 @@ class IpInspectResultController extends IpInspectController{
     createNewNC() {
         angular.element('#createNcPrompt').modal('hide');
         setTimeout(() => {
-            this.openIpNcCriteriaSelect("save", null, null, this.saveMode);
+            this.openIpNcCriteriaSelect("save", null, null, null,this.saveMode);
         }, 250);        
     }
 
     //Added the parameters - processMode (can be save or update - update indicates we want to update an existing NC),
     //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
     //is used to indicate if we are saving the inspection or trying to complete the inspection.
-    openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode){
+    openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, ncsn, saveMode){
         this.ncStatus = ncStatus
         this.ncNumber = ncNumber
         this.processMode = processMode
+        this.ncsn = ncsn
         //If we are looping back from NC Create, exculde NCs already used. 
         let unUsed = this.failedCriteria.filter(row =>{
             return row.consumed === false;
         });
         this.criteriaSelectGridData = unUsed;
-        // if(this.criteriaSelectGridData.length != 1){
+        if(this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1){
             angular.element('#ipCriteriaSelectModal').modal('show');
-        // }
-        this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
-        setTimeout(() => {
-            getGridInstance(this.selectCriteriaGridContainer).refresh();}
-        ,2000);
+            this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
+            setTimeout(() => {
+                getGridInstance(this.selectCriteriaGridContainer).refresh();}
+            ,2000);
+        }
         
         // const param = {
         //     ipDetailEntryStateParameters: this.entryStateParameters,
@@ -802,13 +804,19 @@ class IpInspectResultController extends IpInspectController{
        this.allCriteriaUsed = false
         if (!this.traceableRecord) {  //For Non-serialized W/O all criteria are used to generate the NC.
             this.allCriteriaUsed = true; 
-            this.selectedCriteria = angular.merge([], this.failedCriteria);
+            this.selectedCriteria = angular.merge([], this.criteriaSelectGridData);
             this.generateNC();
         } else {
-            //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
-            setTimeout(()=>{
-                getGridInstance(this.selectCriteriaGridContainer).selectAll();                       
-            }, 250);             
+            if(this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1){
+                this.addToExistingNcOrCreateNC()
+            }
+            else{
+                //JPC 3/14/16 ID#32159 Had to use this timeout solution with dxdatagrid version 15.2.5 and 15.2.7. With 15.2.4 the onInitialized event was used. 
+                setTimeout(()=>{
+                    getGridInstance(this.selectCriteriaGridContainer).selectAll();                       
+                }, 250);  
+            }
+           
         } 
     }
 
@@ -902,8 +910,17 @@ class IpInspectResultController extends IpInspectController{
         }        
     }
 
+    addToExistingNcOrCreateNC(){
+        if(this.processMode == "save"){
+            this.getNcTypeListForNCCreation()
+        }
+        else{
+            this.onclickCreateNC();
+        }
+        
+    }
+
     getNcTypeListForNCCreation(){
-        this.selectedCriteriaList = gridGetSelectedRowsData(this.selectCriteriaGridContainer);
         angular.element("#ipCriteriaSelectModal").modal("hide");
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         let typeSrClass = this.domain.isShopFloorIP ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -973,13 +990,20 @@ class IpInspectResultController extends IpInspectController{
         return gridConfig;
     }
 
-    ncTypeSelectOkClick(){
-        this.selectedNcType = gridGetSelectedRowsData(this.selectCriteriaGridContainer)[0]
-    }
-
     onclickCreateNC() {
+        if(this.ncTypeListGridData.length > 1){
+            let ncTypes = gridGetSelectedRowKeys(this.ncTypeListGridContainer)
+            this.selectedNcType = ncTypes[0]
+        }
         $log.info('Create NC Onclick');
-        let selectedKeys = gridGetSelectedRowKeys(this.selectCriteriaGridContainer)  //Only gives the Key row. 
+        let selectedKeys = []
+        if(this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1){
+            selectedKeys = this.criteriaSelectGridData
+        }
+        else{
+            selectedKeys = gridGetSelectedRowKeys(this.selectCriteriaGridContainer)  //Only gives the Key row. 
+        }
+        
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {            
             //Get the rest of the criteria rows from the serial key.
@@ -1186,6 +1210,7 @@ class IpInspectResultController extends IpInspectController{
             })
         })
         const nonconformanceListDto = {
+            ncsn: this.ncsn? this.ncsn : 0,
             modLinkSn: this.inspectionData.ipRec.ipsn,
             modLinkFrom: "IP",
             isSerialized: this.domain.inspectDetails.ipRec.isSerialized == "T",
@@ -1209,6 +1234,7 @@ class IpInspectResultController extends IpInspectController{
             if(this.processMode == "update"){
                 super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);
             } else{
+                super.createNewNCFromIP(this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType);
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
             }                                    
         } else {
@@ -1224,9 +1250,23 @@ class IpInspectResultController extends IpInspectController{
                     nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
                 }
             }
+
+            if(nonconformanceListDto.lotQty == 1){
+                nonconformanceListDto.ncQty = 1
+                nonconformanceListDto.inspectionQty = 1
+                if(this.processMode =="update"){
+                    super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);
+                }
+                else{
+                    super.createNewNCFromIP(this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType);
+                }
+            }else{
+                this.quantitySelectPrompt(this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType);
+            }
+            
             // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit; 
             // this.entryStateParams.ipsn = this.ipRecordData.ipsn; 
-            // this.navigateToQtySelect(nonconformanceListDto, this.inspectionData);
+            
         }
     }
 
@@ -1256,6 +1296,60 @@ class IpInspectResultController extends IpInspectController{
             return v1;
         });                  
     }  
+
+
+    quantitySelectPrompt(ncNumber, inspectionData, nonconformanceListDto, selectedNcType){
+        angular.element("#ncQtySelect").modal("show");
+        this.lotQty = 0
+        this.inspectionQty = 0
+        this.ncQty = 0
+        if (nonconformanceListDto && nonconformanceListDto.lotQty) {
+            $log.info("using Lot Qty from IP record.");
+            this.lotQty = nonconformanceListDto.lotQty;     
+            if (nonconformanceListDto.ncQty) {
+                $log.info("using NC Qty from IP record.");
+                this.ncQty = nonconformanceListDto.ncQty;
+            }       
+        }
+
+        this.inspectionQty = this.lotQty
+        this.tempNonconformanceListDto = nonconformanceListDto
+    }
+
+    createNonSNNCFromIP(){
+        $log.info('Create NC Onclick');
+        let errorMessage = "";
+        if (this.inspectionQty < 1) {
+            errorMessage = errorMessage.concat("Inspection Quantity must be greater than zero. \n");
+        }
+        if (this.ncQty < 1) {
+            errorMessage = errorMessage.concat("Nonconforming Quantity must be greater than zero. \n");            
+        }
+        if (this.inspectionQty > this.lotQty) {
+            errorMessage = errorMessage.concat("Inspection Quantity must be less than or equal to the Lot Quantity.");
+        }
+        if (this.ncQty > this.lotQty) {
+            errorMessage = errorMessage.concat("Nonconforming Quantity must be less than or equal to the Lot Quantity.");            
+        }
+        if (errorMessage === ""){
+            if (this.tempNonconformanceListDto) {
+                this.tempNonconformanceListDto.inspectionQty = this.inspectionQty;
+                this.tempNonconformanceListDto.ncQty = this.ncQty;          
+            }
+            //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
+            if(this.processMode == "update"){
+                super.updateNC(this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);    
+            } else{       
+                this.createNewNCFromIP(this.ncNumber, this.inspectionData, this.tempNonconformanceListDto, this.selectedNcType);
+            }
+        }
+        else{
+            this.warningMessage = errorMessage
+            angular.element("#warningMessage").modal("show");
+        }
+
+
+    }
     
 }
 

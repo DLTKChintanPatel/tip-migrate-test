@@ -212,7 +212,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm"  ng-click="vm.getNcTypeListForNCCreation()" ng-disabled="!vm.hasSelected">{{ vm.vari[0].CREATE_NC }}</button> 
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.addToExistingNcOrCreateNC()" ng-disabled="!vm.hasSelected">{{ vm.vari[0].CREATE_NC }}</button> 
             </div>
         </div>
     </div>
@@ -240,6 +240,53 @@
         </div>
     </div>
 </div>
+
+<!-- NC Qty Select for Non-Serialized WO -->
+<div class="modal" id="ncQtySelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-xs-12 h2 text-center">Establish Nonconformance Quantities</div>              
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12 h4 text-center">Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance</div>               
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 form-group">
+                        <label class="control-label col-sm-5 text-right">Lot Quantity</label>
+                        <div class="col-sm-2">
+                            <input class="form-control input-sm" style="" ng-model="vm.lotQty" readonly></input>
+                        </div>
+                    </div>    
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 form-group">
+                        <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
+                        <div class="col-sm-2">
+                            <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.inspectionQty" readonly></input>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 form-group">
+                        <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
+                        <div class="col-sm-2">
+                            <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.ncQty"></input>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.onClickCancel()">Cancel</button>
+                <button id="createOrUpdateNc" type="button" class="btn btn-default" ng-click="vm.createNonSNNCFromIP()">Create NC</button>            
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Warning Yes/No Modal -->
 <div class="modal" id="warningMessageYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
