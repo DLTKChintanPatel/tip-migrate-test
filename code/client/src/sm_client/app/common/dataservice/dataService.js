@@ -1,5 +1,5 @@
-// LINT_TAG 5E83190DA7CE6BF7AD7916134ADAEF8A6427C1D7EFCCD48D512C8D5F74E2204B
-﻿'use strict';
+// LINT_TAG DFCB3BDB81F7F01D1EB7DB4882164D755CF212203C685880FE61FE7AD4AEAE6B
+'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 
@@ -60,7 +60,7 @@ class DataService {
     }
 
     getMRUList ( mapname ) {
-        if(!this.mruMapLoaded) {
+        if ( !this.mruMapLoaded ) {
             this.readMRUItems();
         }
         if ( mapname ) {
@@ -73,56 +73,56 @@ class DataService {
         }
     }
 
-    addMRUEntry(mapName, entry) {
-        let mruValues = this.getMRUList(mapName);
-        this.addToArray(mruValues, entry, 10);
-        this.setMRUItems(MruMap);
+    addMRUEntry ( mapName, entry ) {
+        let mruValues = this.getMRUList( mapName );
+        this.addToArray( mruValues, entry, 10 );
+        this.setMRUItems( MruMap );
     }
 
-    setMRUItems(map) {
+    setMRUItems ( map ) {
         let req = {
-            loginId: this.getUser().getUserData().loginId,
-            lData: JSON.stringify([...map])
+            "loginId": this.getUser().getUserData().loginId,
+            "lData":   JSON.stringify( [ ...map ] )
         };
-        this.doPut("web/setMRUItems", req);
+        this.doPut( "web/setMRUItems", req );
     }
 
-    readMRUItems() {
+    readMRUItems () {
         let req = {
-            loginId: this.getUser().getUserData().loginId,
-            lData: JSON.stringify([])
+            "loginId": this.getUser().getUserData().loginId,
+            "lData":   JSON.stringify( [] )
         };
-        this.doPut("web/getMRUItems", req).then(resp => {
-            if(resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
-                let pairArray = JSON.parse(resp.data.ldata)
-                for(let pair of pairArray) {
-                    let rmap = MruMap.get(pair[0]);
-                    if(!rmap) {
+        this.doPut( "web/getMRUItems", req ).then( resp => {
+            if ( resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "" ) {
+                let pairArray = JSON.parse( resp.data.ldata );
+                for ( let pair of pairArray ) {
+                    let rmap = MruMap.get( pair[0] );
+                    if ( !rmap ) {
                         rmap = [];
-                        MruMap.set(pair[0], rmap);
+                        MruMap.set( pair[0], rmap );
                     }
-                    let copy = [...rmap];
-                    rmap.splice(0, rmap.length);
-                    for(let entry of pair[1]) {
-                        this.addToArray(rmap, entry, 10);
+                    let copy = [ ...rmap ];
+                    rmap.splice( 0, rmap.length );
+                    for ( let entry of pair[1] ) {
+                        this.addToArray( rmap, entry, 10 );
                     }
-                    for(let entry of copy) {
-                        this.addToArray(rmap, entry, 10);
+                    for ( let entry of copy ) {
+                        this.addToArray( rmap, entry, 10 );
                     }
                 }
                 this.mruMapLoaded = true;
             } else {
                 return new Map();
             }
-        });
+        } );
     }
 
-    addToArray(arr, val, limit) {
-        let idx = lodash.indexOf(arr, val);
+    addToArray ( arr, val, limit ) {
+        let idx = lodash.indexOf( arr, val );
         if ( idx >= 0 ) {
-            arr.splice(idx,1);
+            arr.splice( idx, 1 );
         }
-        arr.unshift(val);
+        arr.unshift( val );
         if ( limit && limit > 0 ) {
             while ( arr.length > limit ) {
                 arr.pop();
@@ -299,7 +299,6 @@ class DataService {
     }
     doGet ( api, queryData, hideLoadPanel ) {
         const url = this.API_BASE_URL + api;
-        const queryJson = angular.toJson( queryData );
         $log.info( 'DataService::doGet and parameters: ', [ url, queryData ] );
         this.updateRequests( hideLoadPanel );
 
@@ -817,19 +816,24 @@ class DataService {
     saveTestInspect ( params ) {
         return this.doPut( '/testInspect/saveTestInspect', params, false );
     }
-    saveInspection ( saveRequest, hideLoadPanel, sync ) {
-        if ( sync ) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut( 'IPInspection/cleanup', saveRequest, hideLoadPanel ); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
-        } else {
-            return this.doPut( 'IPInspection/save', saveRequest, hideLoadPanel ); //Supress loading panel if just rowsaving.
-        }
-    }
-    deleteInspectionRow ( saveRequest ) {
-        return this.doPut( 'IPInspection/delete', saveRequest );
-    }
+
+    // unused: see ipInspectionSave, ipDeleteCriteria
+    // saveInspection ( saveRequest, hideLoadPanel, sync ) {
+    //     if ( sync ) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+    //         return this.doSyncPut( 'IPInspection/cleanup', saveRequest, hideLoadPanel ); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
+    //     } else {
+    //         return this.doPut( 'IPInspection/save', saveRequest, hideLoadPanel ); //Supress loading panel if just rowsaving.
+    //     }
+    // }
+    // deleteInspectionRow ( saveRequest ) {
+    //     return this.doPut( 'IPInspection/delete', saveRequest );
+    // }
+
+    // duplicate? see ipInsertCommonCriteria
     setInsertCommonCriteria ( qryParms ) {
         return this.doPut( 'IPInspection/insertcommoncriteria', qryParms );
     }
+
     applyChangesToTcConfiguration ( saveRequest, sync ) {
         if ( sync ) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut( 'traceableConfiguration/cleanup', saveRequest ); //cleanup performs apply changes, unlock and logout.
@@ -896,7 +900,6 @@ class DataService {
 
     getGridLayoutConfigList ( user, gridName ) {
         let d = $.Deferred();
-        let state = {};
         const params = {
             "loginId":      user.getLoginId(),
             "moduleId":     'WEB',
@@ -1097,7 +1100,7 @@ class DataService {
 	    return this.doPut( 'testInspect/serialRework', params, false );
     }
     getSerialScrapOrDestroyed ( params ) {
-        return this.doPut( 'testInspect/serialDestroyedScrap', prams );
+        return this.doPut( 'testInspect/serialDestroyedScrap', params );
     }
     getSerialRework ( params ) {
 	    return this.doPut( 'testInspect/serialRework', params, false );
@@ -1114,8 +1117,8 @@ class DataService {
     getOpenNcSnList ( params ) {
         return this.doPut( 'testInspect/getOpenNcSnList', params );
     }
-    getNotCompleteSnOperations(params){
-        return this.doPut('sf/getNoncompleteSnOperations', params);
+    getNotCompleteSnOperations ( params ) {
+        return this.doPut( 'sf/getNoncompleteSnOperations', params );
     }
 
     getUserFromServer () {
@@ -1605,7 +1608,7 @@ class DataService {
     saveTaskPlans ( params, hideLoadPanel, sync ) {
         if ( sync ) {
             return this.doSyncPut( 'ca/saveTaskPlans', params, hideLoadPanel );
-        } else{
+        } else {
             return this.doPut( 'ca/saveTaskPlans', params, hideLoadPanel );
         }
     }
@@ -1743,7 +1746,7 @@ class DataService {
     saveNcTaskPlans ( params, hideLoadPanel, sync ) {
         if ( sync ) {
             return this.doSyncPut( 'nc/saveNcTaskPlans', params, hideLoadPanel );
-        }else {
+        } else {
             return this.doPut( 'nc/saveNcTaskPlans', params, hideLoadPanel );
         }
     }
