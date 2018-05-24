@@ -186,7 +186,7 @@ public class TestInspectValidateService {
         List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
         if (isSuccessful) {
             if ("F".equals(snSetup.getDisableCompDetails())) {
-                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass());
+                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(), requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
                 if (!validateDTO.getIsSuccessful()) {
                     message.append(validateDTO.getMessage());
                     isSuccessful = false;
@@ -546,7 +546,7 @@ public class TestInspectValidateService {
         return result;
     }
 
-    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList, boolean isFailure) {
+    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList, boolean isFailure , boolean isSkipPartNumber, boolean isSkipSupplier) {
         if (isNull(components)) {
             throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
         }
@@ -579,37 +579,38 @@ public class TestInspectValidateService {
                             + "Component Part Number and a Component Reference Designator.");
                     return responseDTO;
                 }
-
+                
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
-                ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
+                    if (!isSkipPartNumber && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
+
                 //if (!"".equals(component.getSupplier())) {
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
-                resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                    if (!isSkipSupplier && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
                 //}
                 if (!resultPair.isSuccessful) {
                     return responseDTO;
                 }
             } else {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
-                ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
+                    if (!isSkipPartNumber && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
-                resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                    if (!isSkipSupplier && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
                 if (!resultPair.isSuccessful) {
                     return responseDTO;
                 }

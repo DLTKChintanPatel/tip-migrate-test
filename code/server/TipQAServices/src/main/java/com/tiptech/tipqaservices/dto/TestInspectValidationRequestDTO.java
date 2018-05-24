@@ -23,6 +23,8 @@ public class TestInspectValidationRequestDTO {
     private OperationCustomPopupDTO operationCustomPopupDTO;
     private Boolean fromIframe;
     private BigDecimal inspectionQty;
+    private Boolean skipPartValidation;
+    private Boolean skipSupplierValidation;
 
     public List<String> getSelectedSerials() {
         return selectedSerials;
@@ -151,8 +153,22 @@ public class TestInspectValidationRequestDTO {
     public void setFromIframe(Boolean fromIframe) {
         this.fromIframe = fromIframe;
     }
-    
-    
+
+    public Boolean getSkipPartValidation() {
+        return skipPartValidation;
+    }
+
+    public void setSkipPartValidation(Boolean skipPartValidation) {
+        this.skipPartValidation = skipPartValidation;
+    }
+
+    public Boolean getSkipSupplierValidation() {
+        return skipSupplierValidation;
+    }
+
+    public void setSkipSupplierValidation(Boolean skipSupplierValidation) {
+        this.skipSupplierValidation = skipSupplierValidation;
+    }
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
