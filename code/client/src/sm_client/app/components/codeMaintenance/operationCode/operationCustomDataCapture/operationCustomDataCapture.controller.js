@@ -83,6 +83,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     this.customDataCaptureView = data.elements;
                     for(let i=0; i< this.customDataCaptureView.length; i++){
                         //
+                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
                         this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T"? true : false;
                         this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T"? true : false;
                         this.customDataCaptureView[i].isReadOnly = false;  
@@ -98,6 +99,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             }
                         }
                     }
+                    this.loadUILayout();
                 }
             }
         });
@@ -289,6 +291,55 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if(angular.equals(this.operationRecord, {})){
             this.screenIsViewOnly = true;
         }
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let operationCode = this.operationRecord.operationCode
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: operationCode,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.customDataCaptureView]);
+                    if(uiLayoutObj.customDataCaptureView) {
+                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
+                    }
+                }
+            }
+        });
+    }
+
+    saveConfiguration() {
+        let operationCode = this.operationRecord.operationCode
+
+        let customDataCaptureView = this.getViewWithoutDataSources(this.customDataCaptureView);
+
+        let uiLayout = {customDataCaptureView: customDataCaptureView};
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : this.name,
+            typeCode: operationCode,
+           // typeRev: revision,    //TODO
+            businessUnit: this.userData.businessUnit,
+            layoutObject: uiLayoutString
+        }
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if(result.message){
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 
     cleanup(eventType, event) {

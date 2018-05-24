@@ -27,7 +27,7 @@
                         <input type="number" class="form-control" ng-model="vm.customRecordRev" readonly>    
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.saveUiConfig()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
             </div>
@@ -46,7 +46,7 @@
     </div>
     <div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView">
-            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
@@ -122,6 +122,11 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+<div class="fixed-footer-button">
+    <div class="div-display-inline">
+        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
     </div>
 </div>
     
