@@ -11,7 +11,7 @@ import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
-import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
@@ -21,6 +21,7 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
 import org.apache.logging.log4j.Logger;
@@ -80,6 +81,23 @@ public class IPInspectionController {
         return response;
     }
     
+    @RequestMapping(value = "ip/findFaiRecord", method = RequestMethod.PUT)
+    public IpFaiDetaillistResponseDTO findFaiIpRecord(@RequestBody IPFaiRecordRequestDTO req) {
+        IpFaiDetaillistResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.findFaiIpRecord(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IpFaiDetaillistResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
         InspectionResponseDTO inspectionResponseDTO = null;
@@ -106,8 +124,8 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
-    public IPWorkOrderSerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
-        IPWorkOrderSerialListResponseDTO response = null;
+    public SerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
+        SerialListResponseDTO response = null;
         
         try {
             if (req != null && req.validate()) {
@@ -116,7 +134,7 @@ public class IPInspectionController {
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
-            response = new IPWorkOrderSerialListResponseDTO();
+            response = new SerialListResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -85,13 +86,13 @@ public class RiTransactDAO extends BaseDAO{
     public boolean isRIHasReturnedAndAcceptedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
         StringBuilder sb = new StringBuilder( 1048 );
         sb.append( "Select * from RI_TRANSACT WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
-                    " AND RI_TRANSACT.R_STATUS = 'A'\n" +
+                    " AND RI_TRANSACT.R_STATUS = 'A' \n" +
                     " AND RI_TRANSACT.BEGINNING_SN = :serialNumber \n" +
                     " AND RI_TRANSACT_SN IN \n" +
-                        " (SELECT MAX(RI_TRANSACT_SN)\n" +
+                        " (SELECT MAX(RI_TRANSACT_SN) \n" +
                         " FROM RI_TRANSACT\n" +
                         " WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
-                        " AND RI_TRANSACT.R_STATUS = 'A'\n" +
+                        " AND RI_TRANSACT.R_STATUS = 'A' \n" +
                         " AND RI_TRANSACT.BEGINNING_SN = :serialNumber) \n" );
         
         // Session session = sessionFactory.openSession();
@@ -99,7 +100,7 @@ public class RiTransactDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( RiTransact.class );
         query.setParameter( "businessUnit", businessUnit );
-        query.setParameter( "beginningSn", serialNumber );
+        query.setParameter( "serialNumber", serialNumber );
         
         RiTransact result = (RiTransact) query.uniqueResult();
         if(isNull(result)){
@@ -113,5 +114,35 @@ public class RiTransactDAO extends BaseDAO{
                 return false;
             }
         }
+    }
+    
+    public RiTransact getLastRiTransact(List<String> buList, List<String> partList, String serialNum) {
+        StringBuilder sb = new StringBuilder( 256 );
+        
+        sb.append("SELECT * \n");
+        sb.append("FROM RI_TRANSACT \n");
+        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND PART_NUMBER IN ( :partList ) \n");
+        sb.append("AND BEGINNING_SN = :serialNum \n");
+        sb.append("AND R_STATUS = 'A' \n");
+        sb.append("ORDER BY DATE_TRANSACT DESC \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity(RiTransact.class);
+
+        query.setParameterList( "buList", buList );
+        query.setParameterList( "partList", partList );
+        query.setParameter( "serialNum", serialNum );
+        
+        List<RiTransact> qlist = query.list();
+        RiTransact response = null;
+        if ( qlist != null && qlist.size() > 0 ) {
+            // most recent record
+            response = qlist.get( 0 );
+        } 
+        return response;
+
     }
 }

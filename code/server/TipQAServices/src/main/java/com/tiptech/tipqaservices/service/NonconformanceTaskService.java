@@ -250,6 +250,7 @@ public class NonconformanceTaskService {
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                     ncRecord.setNcWhoResp(ncRecord.getNcInspector());
                 }
+                
                 if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T")){
                     if (nonconformanceService.isPventClsWOpenCaOk(ncResponse, ncTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncResponse, ncTypeHist)) {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
@@ -257,12 +258,14 @@ public class NonconformanceTaskService {
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false);                        
                     }
-                }else{
-                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
-                        ncRecord.setNcStatus("CLS");
-                        ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
-                    }
+// rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
+//  Why would we process to closed if autoprocess isn't enabled?
+//                }else{
+//                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
+//                        ncRecord.setNcStatus("CLS");
+//                        ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
+//                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
+//                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
@@ -272,6 +275,8 @@ public class NonconformanceTaskService {
                 ncRecord.setNcWhoResp(whoResp);
                 ncResponse = nonconformanceService.updateNc(ncRecord, null, true);                
             }
+        }
+        
         if(isNull(ncResponse)){
             return ncRecord;
         }else{

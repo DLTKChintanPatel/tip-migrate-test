@@ -13,14 +13,18 @@ import java.util.List;
  *
  * @author rs
  */
-public class IpFaiDetaillistResponseDTO extends BaseDTO{
-    private List<IpFirstReceipt> failDetailList;
+public class IpFaiDetaillistResponseDTO extends BaseDTO {
 
-    public List<IpFirstReceipt> getFailDetailList() {
-        return failDetailList;
+    private List<IpFirstReceipt> faiDetailList;
+
+    public IpFaiDetaillistResponseDTO () {
     }
 
-    public void setFailDetailList(List<IpFirstReceipt> failDetailList) {
-        this.failDetailList = failDetailList;
+    public List<IpFirstReceipt> getFaiDetailList () {
+        return faiDetailList;
+    }
+
+    public void setFaiDetailList ( List<IpFirstReceipt> faiDetailList ) {
+        this.faiDetailList = faiDetailList;
     }
 }
