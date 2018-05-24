@@ -46,5 +46,16 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
     }
+    
+    public boolean validate() throws Exception {
+        boolean result;
+        if (this.getModuleFk() == 0 || this.getModuleRev() == 0) {
+            String message = "Custom Element delete request expects a value for the following : \nReceived the values :\nmoduleFk : " + getModuleFk()
+                    +"\nmoduleRev : "+getModuleRev();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        return result;
+    }
 
 }

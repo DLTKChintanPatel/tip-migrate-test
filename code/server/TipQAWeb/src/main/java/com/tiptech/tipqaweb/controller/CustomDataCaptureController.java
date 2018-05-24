@@ -37,7 +37,9 @@ public class CustomDataCaptureController {
     public @ResponseBody List<CustomElementDTO> getAllElements(@RequestBody CustomElementGetRequestDTO request){
         List<CustomElementDTO> response = new ArrayList<>();
         try {
-            response = customDataCaptureService.getAllElements(request);
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getAllElements(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
         }
@@ -48,7 +50,9 @@ public class CustomDataCaptureController {
     public @ResponseBody CustomElementCreateResponseDTO createOrUpdateElement(@RequestBody CustomElementCreateRequestDTO request) {
         CustomElementCreateResponseDTO response = null;
         try {
-            response = customDataCaptureService.createOrUpdateElement(request);
+            if(request != null && request.validate()){
+                response = customDataCaptureService.createOrUpdateElement(request);
+            }
         } catch (Exception e) {
             response = new CustomElementCreateResponseDTO();
             logger.error(e.getMessage(), e);
@@ -61,7 +65,9 @@ public class CustomDataCaptureController {
     public @ResponseBody CustomElementDeleteResponseDTO deleteElement(@RequestBody CustomElementDeleteRequestDTO request) {
         CustomElementDeleteResponseDTO response = null;
         try {
-            response = customDataCaptureService.deleteElement(request);
+            if(request != null && request.validate()){
+                response = customDataCaptureService.deleteElement(request);
+            }
         } catch (Exception e) {
             response = new CustomElementDeleteResponseDTO();
             logger.error(e.getMessage(), e);

@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.dto;
 
 public class CustomElementDTO {
     
-    private long id;  //NOPMD
+    private long elementId;
     private long GUiElementsPk;
     private String label;
     private String elementType;
@@ -20,12 +20,12 @@ public class CustomElementDTO {
     private String groupName;
     private long GUiCustomRecordsFk;
 
-    public long getId() {
-        return GUiElementsPk;   
+    public long getElementId() {
+        return elementId;
     }
 
-    public void setId(long id1) {
-        id = id1;
+    public void setElementId(long elementId) {
+        this.elementId = elementId;
     }
 
     public long getGUiElementsPk() {

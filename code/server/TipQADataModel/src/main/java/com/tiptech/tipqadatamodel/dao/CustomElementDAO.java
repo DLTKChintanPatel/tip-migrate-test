@@ -41,6 +41,14 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
+    public GUiCustomRecords getCustomRecordByPk(long customRecordsPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUiCustomRecords.class);
+        cr.add(Restrictions.eq("GUiCustomRecordsPk", customRecordsPk));
+        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
+        return result;
+    }
+    
     public GUiElements getUiElementByPk(long elementPk) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiElements.class);
@@ -54,14 +62,14 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("SELECT alpha.*\n" +
                     "FROM G_UI_ELEMENTS alpha\n" +
                     "INNER JOIN\n" +
-                    "  (SELECT G_UI_ELEMENTS_PK,\n" +
+                    "  (SELECT ELEMENT_ID,\n" +
                     "    MAX(REVISION) REVISION\n" +
                     "  FROM G_UI_ELEMENTS\n" +
                     "  WHERE G_UI_CUSTOM_RECORDS_FK IN (:gUiCustomRecordsFk)\n" +
                     "  AND R_STATUS                  = 'A'\n" +
-                    "  GROUP BY G_UI_ELEMENTS_PK\n" +
+                    "  GROUP BY ELEMENT_ID\n" +
                     "  ) beta\n" +
-                    "ON alpha.G_UI_ELEMENTS_PK = beta.G_UI_ELEMENTS_PK\n" +
+                    "ON alpha.ELEMENT_ID = beta.ELEMENT_ID\n" +
                     "   AND alpha.REVISION        = beta.REVISION ");
             
         //Get current session and create query:
@@ -109,6 +117,9 @@ public class CustomElementDAO extends BaseDAO {
            tx = session.beginTransaction();
            tx.setTimeout(1000);
            session.saveOrUpdate(uiEelement);
+           if(uiEelement.getElementId() == 0){
+                uiEelement.setElementId(uiEelement.getGUiElementsPk());
+           }
            tx.commit();
            session.close();
            success = true;

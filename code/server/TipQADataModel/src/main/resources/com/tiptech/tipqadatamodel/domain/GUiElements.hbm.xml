@@ -10,6 +10,9 @@
                 <param name="sequence">G_UI_ELEMENTS_SEQ</param>
             </generator>
         </id>
+        <property name="elementId" type="long">
+            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true" />
+        </property>
         <property name="label" type="string">
             <column name="LABEL" length="160" not-null="true" />
         </property>

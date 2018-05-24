@@ -11,6 +11,15 @@ package com.tiptech.tipqaservices.dto;
 public class CustomElementDeleteRequestDTO {
     
     private long GUiElementsPk;
+    private String loginId;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 
     public long getGUiElementsPk() {
         return GUiElementsPk;
@@ -18,6 +27,16 @@ public class CustomElementDeleteRequestDTO {
 
     public void setGUiElementsPk(long GUiElementsPk) {
         this.GUiElementsPk = GUiElementsPk;
+    }
+    
+    public boolean validate() throws Exception {
+        boolean result;
+        if (this.getGUiElementsPk() == 0) {
+            String message = "Custom Element delete request expects a value for the following : \nReceived the values :\nGUiElementsPk : " + getGUiElementsPk();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        return result;
     }
 
 }

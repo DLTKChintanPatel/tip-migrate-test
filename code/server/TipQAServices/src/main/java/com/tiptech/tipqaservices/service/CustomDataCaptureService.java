@@ -91,7 +91,7 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    public CustomElementDeleteResponseDTO deleteElement(CustomElementDeleteRequestDTO request){
+    public CustomElementDeleteResponseDTO deleteElement(CustomElementDeleteRequestDTO request) throws SQLException{
         CustomElementDeleteResponseDTO response = new CustomElementDeleteResponseDTO();
         GUiElements uiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());
         if(uiElement == null){
@@ -103,7 +103,13 @@ public class CustomDataCaptureService {
             PropertyHelper.copyProperties(uiElement, newUiElement, propertiesToIgnore);
             newUiElement.setRevision(newUiElement.getRevision() + 1);
             newUiElement.setRStatus("I");
-            boolean success = customElementDao.createCustomElement(uiElement, null);
+            boolean success = customElementDao.createCustomElement(newUiElement, null);
+            if(success){
+                GUiCustomRecords customRecord = customElementDao.getCustomRecordByPk(newUiElement.getGUiCustomRecordsFk());
+                customRecord.setWhoModified(request.getLoginId());
+                customRecord.setDateModified(dateUtils.getCurrentDBDate());
+                customElementDao.createOrUpdateCustomRecord(customRecord);
+            }
             response.setSuccess(success);
         }
         return response;
@@ -135,9 +141,14 @@ public class CustomDataCaptureService {
     }
     
     public void updateElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response, GUiCustomRecords customRecord){
-        GUiElements oldUiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());        
+        GUiElements oldUiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());   
+        //Set old element rstatus to 'I'
+//        oldUiElement.setRStatus("I");
+//        customElementDao.createCustomElement(oldUiElement, null);
+        //Create new element with updated data
         GUiElements uiElement = new GUiElements();
         uiElement.setLabel(request.getLabel()); 
+        uiElement.setElementId(oldUiElement.getGUiElementsPk());
         uiElement.setElementType(request.getElementType());
         uiElement.setRevision(oldUiElement.getRevision()+1);
         uiElement.setRStatus("A");

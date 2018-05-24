@@ -11,6 +11,7 @@ public class GUiElements  implements java.io.Serializable {
 
 
      private long GUiElementsPk;
+     private long elementId;
      private String label;
      private String elementType;
      private Clob attributes;
@@ -119,8 +120,13 @@ public class GUiElements  implements java.io.Serializable {
         this.GUiCustomRecordsFk = GUiCustomRecordsFk;
     }
 
+    public long getElementId() {
+        return elementId;
+    }
 
-
+    public void setElementId(long elementId) {
+        this.elementId = elementId;
+    }
 
 }
 

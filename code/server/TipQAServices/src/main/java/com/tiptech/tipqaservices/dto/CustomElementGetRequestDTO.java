@@ -29,4 +29,15 @@ public class CustomElementGetRequestDTO {
         this.moduleRev = moduleRev;
     }
     
+    public boolean validate() throws Exception {
+        boolean result;
+        if (this.getModuleFk() == 0 || this.getModuleRev() == 0) {
+            String message = "Custom Element get request expects a value for the following : \nReceived the values :\nmoduleFk : " + getModuleFk()
+                    +"\nmoduleRev : "+getModuleRev();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        return result;
+    }
+    
 }
