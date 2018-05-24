@@ -1,9 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
+// LINT_TAG 4C8F4FDD07E92282D8267AF1B8F074052D1633386EB6BF3C3DC422091874B66C
 package com.tiptech.tipqaservices.dto;
 
 import java.util.List;

@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+// LINT_TAG FE462F54AF5F3AEC65D017FFBEECB880388FFFCC0653D0CEE8636F80518129DB
 package com.tiptech.tipqaservices.dto;
 
 public class AuditTrailMemoAttachDTO {
