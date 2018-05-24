@@ -429,19 +429,19 @@
     </div>
     
     <!-- warring message model -->
-    <div class="modal3 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal3" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
                     {{vm.warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">OK</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
     </div>
-    <div class="modal fade" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
@@ -455,8 +455,35 @@
         </div>
     </div>
 
+    <!-- Validation warring message model -->
+    <div class="modal3" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.validationWarningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="validationWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.validationWarningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalResponseYes()">{{vm.vari[0].YES}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].NO}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- Standard Remark Modal -->
-    <div class="modal fade" id="standardRemark" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="standardRemark" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -555,7 +582,7 @@
     </div>
 
     <!-- BOM Ref Designator -->
-    <div class="modal fade" id="tiBomRefDes" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal" id="tiBomRefDes" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -612,7 +639,7 @@
     </div>
 
     <!-- Select BOM Part Revision -->
-    <div class="modal fade" id="tiBomPartRevision" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal" id="tiBomPartRevision" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -667,7 +694,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="dateCodeEntry" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="dateCodeEntry" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -716,7 +743,7 @@
         </div>
     </div>
     <!-- openNCSN proceed warning modal -->
-    <div class="modal2 fade" id="openNCSNproceedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal2" id="openNCSNproceedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
@@ -730,7 +757,7 @@
         </div>
     </div>
     <!-- openNCSN not allowed to proceed warning modal-->
-    <div class="modal2 fade" id="openNCSNNotAllowedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal2" id="openNCSNNotAllowedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
@@ -743,7 +770,7 @@
         </div>
     </div>
     <!-- notCompleteSnOperations warning modal-->
-    <div class="modal3 fade" id="#notCompleteSnOperations" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal3" id="#notCompleteSnOperations" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
