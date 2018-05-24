@@ -82,7 +82,7 @@ class DataService {
     setMRUItems(map) {
         let req = {
             loginId: this.getUser().getUserData().loginId,
-            ldata: JSON.stringify([...map])
+            lData: JSON.stringify([...map])
         };
         this.doPut("web/setMRUItems", req);
     }
@@ -90,13 +90,12 @@ class DataService {
     readMRUItems() {
         let req = {
             loginId: this.getUser().getUserData().loginId,
-            ldata: JSON.stringify([])
+            lData: JSON.stringify([])
         };
         this.doPut("web/getMRUItems", req).then(resp => {
-            console.log(`GOT GETMRUITEMS ${JSON.stringify(resp)}`);
             if(resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
-                let pairArray = JSON.parse(resp.data.ldata);
-                for(pair of pairArray) {
+                let pairArray = JSON.parse(resp.data.ldata)
+                for(let pair of pairArray) {
                     let rmap = MruMap.get(pair[0]);
                     if(!rmap) {
                         rmap = [];
@@ -104,11 +103,11 @@ class DataService {
                     }
                     let copy = [...rmap];
                     rmap.splice(0, rmap.length);
-                    for(entry of pair[1]) {
-                        addToArray(rmap, entry, 10);
+                    for(let entry of pair[1]) {
+                        this.addToArray(rmap, entry, 10);
                     }
-                    for(entry of copy) {
-                        addToArray(rmap, entry, 10);
+                    for(let entry of copy) {
+                        this.addToArray(rmap, entry, 10);
                     }
                 }
                 this.mruMapLoaded = true;
