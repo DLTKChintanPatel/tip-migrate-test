@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
-                <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+                <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
         <div class="col-md-3 col-sm-3">
@@ -14,7 +14,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.operationRecord.whoModified" readonly>    
+                        <input type="text" class="form-control" ng-model="vm.whoModified" readonly>    
                     </div>
                 </div>
             </div>
@@ -24,7 +24,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
-                        <input type="number" class="form-control" ng-model="vm.operationRecord.revision" readonly>    
+                        <input type="number" class="form-control" ng-model="vm.customRecordRev" readonly>    
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
@@ -38,12 +38,6 @@
                     <div class="pull-right" style="margin-bottom:5px; padding-top: 20px">
                         <button class="btn btn-default" ng-disabled="" ng-click="vm.clickPlus()">
                             <span class="glyphicon glyphicon-plus"></span>
-                        </button>
-                        <button class="btn btn-default" ng-disabled="" ng-click="vm.clickDelete()">
-                            <span class="glyphicon glyphicon-minus"></span>
-                        </button>
-                        <button class="btn btn-default" ng-disabled="" ng-click="vm.clickCancel()">
-                            <span class="glyphicon glyphicon-remove"></span>
                         </button>
                     </div>
                 </div>
@@ -132,7 +126,7 @@
 </div>
     
 <!-- Warning Modal -->
-<div class="modal fade" id="operationCustomDataCaptureWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="operationCustomDataCaptureWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >

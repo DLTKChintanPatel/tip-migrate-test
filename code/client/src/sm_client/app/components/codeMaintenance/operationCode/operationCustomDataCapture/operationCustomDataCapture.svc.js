@@ -508,6 +508,10 @@ class OperationCustomDataCaptureService {
         return this.dataService.deleteElement( params ).then( result => result.data );
     }
 
+    updateCustomDataCaptureActivationStatus ( params) {
+        return this.dataService.updateCustomDataCaptureActivationStatus( params ).then( result => result.data );
+    }
+
     static factory ( dataService ) {
         return new OperationCustomDataCaptureService( dataService );
     }

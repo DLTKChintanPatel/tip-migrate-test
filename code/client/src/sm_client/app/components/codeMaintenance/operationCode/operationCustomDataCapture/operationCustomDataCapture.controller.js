@@ -12,15 +12,52 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
         this.domain = operationcodedomain;
         let self = this;
+        this.enableCustomDataCapture = false;
+        this.dateModified = "";
+        this.whoModified = "";
+        this.customRecordRev = "";
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
             self.initializeVariables();
         } );
+        $scope.$on('SAVE_DATA', function(event,arg){
+            self.updateCustomDataCaptureActivation();
+        });
+        $scope.$on('CANCEL_DATA', function(event,arg){
+            self.cancelChanges();
+        });
         super.activate();
         this.initializeVariables();
         this.loadElements();
+    }
+
+    updateCustomDataCaptureActivation() {
+        if(this.isDataModified){
+            let params = {
+                enableDataCapture: this.enableCustomDataCapture,
+                moduleFk: this.operationRecord.goperationPk,
+                moduleRev: this.operationRecord.revision,
+                moduleName: "SN",
+                loginId: this.userData.loginId
+            };
+            this.operationCustomDataCaptureService.updateCustomDataCaptureActivationStatus( params ).then(data => {
+                let message = data.message;
+                if(message){    
+                    this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                    angular.element('#operationCustomDataCaptureWarningModal').modal('show');                       
+                }else{
+                    if(data.customRecordDetail){
+                        this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T'? true : false;
+                        this.dateModified = data.customRecordDetail.dateModified;
+                        this.whoModified = data.customRecordDetail.whoModified;
+                        this.customRecordRev = data.customRecordDetail.revision;
+                    }
+                    this.isDataModified = false;
+                }
+            });
+        }
     }
 
     loadElements () {
@@ -30,28 +67,46 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         };
         this.customDataCaptureView = [];
         this.operationCustomDataCaptureService.getAllCustomElements( params ).then(data => {
-            if ( data && data.length > 0 ) {
-                this.customDataCaptureView = data;
-                for(let i=0; i< this.customDataCaptureView.length; i++){
-                    //
-                    this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T"? true : false;
-                    this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T"? true : false;
-                    this.customDataCaptureView[i].isReadOnly = false;  
-                    this.customDataCaptureView[i].isVisible = true;
-                    this.customDataCaptureView[i].canDelete = true;
-                    this.customDataCaptureView[i].ngClickEvent = (element) => { this['openCustomElementEditingModal'](element) };
-                    this.customDataCaptureView[i].deleteClickEvent = (element) => { this['deleteElement'](element) };
-                    //Convert String to JSON object
-                    if(this.customDataCaptureView[i].attributes){
-                        let lData = JSON.parse(this.customDataCaptureView[i].attributes);
-                        for(var key in lData) {
-                            this.customDataCaptureView[i][key] = lData[key];
+            let message = data.message;
+            if(message){    
+                this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                angular.element('#operationCustomDataCaptureWarningModal').modal('show');                       
+            }else{
+                if(data.customRecordDetail) {
+                    this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T'? true : false;
+                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T'? true : false;
+                    this.dateModified = data.customRecordDetail.dateModified;
+                    this.whoModified = data.customRecordDetail.whoModified;
+                    this.customRecordRev = data.customRecordDetail.revision;
+                }
+                if ( data.elements && data.elements.length > 0 ) {
+                    this.customDataCaptureView = data.elements;
+                    for(let i=0; i< this.customDataCaptureView.length; i++){
+                        //
+                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T"? true : false;
+                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T"? true : false;
+                        this.customDataCaptureView[i].isReadOnly = false;  
+                        this.customDataCaptureView[i].isVisible = true;
+                        this.customDataCaptureView[i].canDelete = true;
+                        this.customDataCaptureView[i].ngClickEvent = (element) => { this['openCustomElementEditingModal'](element) };
+                        this.customDataCaptureView[i].deleteClickEvent = (element) => { this['deleteElement'](element) };
+                        //Convert String to JSON object
+                        if(this.customDataCaptureView[i].attributes){
+                            let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                            for(var key in lData) {
+                                this.customDataCaptureView[i][key] = lData[key];
+                            }
                         }
                     }
                 }
             }
         });
         this.initUISortingOptions();
+    }
+
+    dataModified(){
+        this.isDataModified = true;
+        this.domain.saveDataDisable = false;
     }
 
     initUISortingOptions () {
@@ -156,9 +211,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id;
         newElement.label = this.label;
-        newElement.isVisible = true; //must
-        newElement.canDelete = true; //must
-        // newElement.isReadOnly = false;  
+        newElement.isVisible = true;
+        newElement.canDelete = true;
         newElement.isRequired = this.isRequired;
         newElement.mruCapable = this.mruCapable;
         newElement.maxlength = this.maxlength;
@@ -209,14 +263,60 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     newElement.guiCustomRecordsFk = data.element.guiCustomRecordsFk;
                 } 
                 newElement.ngClickEvent = (element) => { this['openCustomElementEditingModal'](element) };
-                //Add only if it's new
+                newElement.deleteClickEvent = (element) => { this['deleteElement'](element) };
                 if(isNewElement){
+                    //Add only if it's new
                     this.customDataCaptureView.push( newElement );
+                }else{
+                    //Replace with existing
+                    for (var i =0; i < this.customDataCaptureView.length; i++){
+                        if (this.customDataCaptureView[i].guiElementsPk === params.guiElementsPk) {
+                            this.customDataCaptureView[i] = newElement;
+                            break;
+                        }
+                    }
                 }
                 this.initializeVariables();
             }
             angular.element( '#addCustomElement' ).modal( 'hide' );
         });
+    }
+
+    cancelChanges(){
+        this.enableCustomDataCapture = angular.copy(this.enableCustomDataCaptureOriginal);
+        this.isDataModified = false;
+        this.domain.saveDataDisable = true;
+        if(angular.equals(this.operationRecord, {})){
+            this.screenIsViewOnly = true;
+        }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+            switch(eventType) {
+                case "stateChange":
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    if(this.isDataModified){
+                        event.preventDefault();
+                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        angular.element('#operationCustomDataCaptureWarningModal').modal('show');
+                    }
+                    doLogout = false;
+                    break;
+                case "tip:download":
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    this.saveData();
+                    doLogout = false;
+                    break;
+            }
+        return doLogout;
     }
 }
 

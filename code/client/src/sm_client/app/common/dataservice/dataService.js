@@ -2692,6 +2692,14 @@ class DataService {
         return this.doPut('dataCapture/deleteElement', params);
     }
 
+    getCustomDataCaptureActivationStatus ( params ) {
+        return this.doPut('dataCapture/activation', params);
+    }
+
+    updateCustomDataCaptureActivationStatus ( params ) {
+        return this.doPut('dataCapture/activate', params);
+    }
+
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
