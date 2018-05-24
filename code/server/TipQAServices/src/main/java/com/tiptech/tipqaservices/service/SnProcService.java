@@ -55,13 +55,7 @@ public class SnProcService {
     
     @Autowired
     private OperationDAO operationDAO;
-    
-    @Autowired
-    private ValidationService validationService;
-    
-    @Autowired
-    private UserService userService;
-    
+
     @Autowired
     DateUtils dateUtils;
     
@@ -519,13 +513,11 @@ public class SnProcService {
         if (result.isEmpty() && "T".equals(snSetup.getSnGtrThanWoQty())) {
             Boolean isPhantomPart = itemDAO.isPhantomPart(aRequest.getPartNumber(), aRequest.getBusinessUnit());
         
-            if (isPhantomPart) {
-                if (snProcDAO.assignQtyExceedOrderQty(aRequest, snSetup.getDfltUnAsgnOpcde())) {
-                    result = "Warning: You cannot assign more Serial Numbers than the Work Order has Ordered. " +
-                            " Serial Number: " + serialNum + 
-                            ", Part Number: " + aRequest.getPartNumber() +
-                            ", Work Order: " + aRequest.getWorkOrder();
-                }
+            if (isPhantomPart && snProcDAO.assignQtyExceedOrderQty(aRequest, snSetup.getDfltUnAsgnOpcde())) {
+                result = "Warning: You cannot assign more Serial Numbers than the Work Order has Ordered. " +
+                        " Serial Number: " + serialNum + 
+                        ", Part Number: " + aRequest.getPartNumber() +
+                        ", Work Order: " + aRequest.getWorkOrder();                
             }
         }
         
@@ -840,6 +832,11 @@ public class SnProcService {
             }         
         }
         return quantityToUpdate;
+    }
+    
+    public boolean getIsReinspect(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit) throws Exception {
+        SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
+        return (snTransHist != null);
     }
     
     public long getNextFailureSn(String businessUnit){
