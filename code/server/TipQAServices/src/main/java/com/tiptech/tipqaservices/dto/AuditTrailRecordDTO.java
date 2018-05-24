@@ -12,6 +12,7 @@ public class AuditTrailRecordDTO {
     
     public String tableName;
     public List<AuditTrailColumnDTO> columnNames;
+    public List<AuditTrailMemoAttachDTO> memoAttachments;
     public List<Object> rowData;
 
     public String getTableName() {
@@ -36,6 +37,14 @@ public class AuditTrailRecordDTO {
 
     public void setRowData(List<Object> rowData) {
         this.rowData = rowData;
+    }
+
+    public List<AuditTrailMemoAttachDTO> getMemoAttachments() {
+        return memoAttachments;
+    }
+
+    public void setMemoAttachments(List<AuditTrailMemoAttachDTO> memoAttachments) {
+        this.memoAttachments = memoAttachments;
     }
     
 }
