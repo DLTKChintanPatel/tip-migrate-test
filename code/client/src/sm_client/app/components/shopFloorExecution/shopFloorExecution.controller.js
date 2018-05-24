@@ -327,19 +327,19 @@ class ShopFloorExecutionController extends ComponentController {
         if(entry) {
             switch ( this.domain.QEChoice ) {
                 case "SN":
-                    self.dataService.addMRUEntry("serialNumberMRU", entry);
+                    this.dataService.addMRUEntry("serialNumberMRU", entry);
                     break;
                 case "PN":
-                    self.dataService.addMRUEntry("partNumberMRU", entry);
+                    this.dataService.addMRUEntry("partNumberMRU", entry);
                     break;
                 case "LO":
-                    self.dataService.addMRUEntry("operationMRU", entry);
+                    this.dataService.addMRUEntry("operationMRU", entry);
                     break;
                 case "NO":
-                    self.dataService.addMRUEntry("operationMRU", entry);
+                    this.dataService.addMRUEntry("operationMRU", entry);
                     break;
                 case "WO":
-                    self.dataService.addMRUEntry("workOrderMRU", entry);
+                    this.dataService.addMRUEntry("workOrderMRU", entry);
                     break;
                 default:
                     break;
