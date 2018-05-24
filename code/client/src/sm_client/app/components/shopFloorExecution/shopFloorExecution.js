@@ -21,6 +21,7 @@ import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterCon
 import sfeTransactions from './sfeTransactions/sfeTransactions';
 import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
+import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 
 import 'angular-ui-sortable';
 
@@ -38,7 +39,8 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     itemMasterControlForm.name,
     sfeNonconformance.name,
     sfeTransactions.name,
-    sfeIpInspect.name
+    sfeIpInspect.name,
+    'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

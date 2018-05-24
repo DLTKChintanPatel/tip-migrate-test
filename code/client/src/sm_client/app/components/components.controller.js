@@ -7,6 +7,7 @@ import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
 import GridController from './grid/grid.controller';
 import Enums from './common/enums'
+import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -1049,6 +1050,16 @@ class ComponentController {
         return dataFromDb.rowData;
     }
 
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            "drilldownValue": value,
+            "businessUnit":   userData.businessUnit,
+            "drilldownType":  type
+        };
+        showInfoDrilldown( this, caption, params );
+    }
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

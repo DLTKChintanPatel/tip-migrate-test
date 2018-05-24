@@ -7,9 +7,9 @@ var infoDrilldownData = {};
 var formCaption = '';
 var warningMessage = '';
 
-class InfoDrilldownFormController extends ComponentController {
+class InfoDrilldownFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
-        super('InfoDrilldownFormController', dataService, $state, $q, $scope);
+        //super('InfoDrilldownFormController', dataService, $state, $q, $scope);
         $log.info("InfoDrilldownFormController");
         this.name = 'infoDrilldownForm';
         this.dataService = dataService

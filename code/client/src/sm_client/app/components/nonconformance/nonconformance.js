@@ -19,6 +19,7 @@ import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
 import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
+import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 
 let nonconformanceComponent = function () {
     return {
