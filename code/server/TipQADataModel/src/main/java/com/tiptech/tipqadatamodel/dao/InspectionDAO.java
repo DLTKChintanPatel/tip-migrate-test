@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
@@ -32,7 +33,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -53,6 +56,29 @@ import org.springframework.transaction.annotation.Transactional;
 public class InspectionDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( InspectionDAO.class );
+    
+    public void resaveIpRecord( IpRecord ipRecord ) throws Exception {
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( ipRecord );
+            IpRecordAudit ipRecordAudit = getIpRecordAudit( ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision() );
+            PropertyHelper.copyProperties( ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames( ipRecord ) );
+            session.saveOrUpdate( ipRecordAudit );
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
 
     public void saveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
@@ -143,6 +169,35 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames( ipResult ) );
             session.saveOrUpdate( ipResult );
             session.save( ipResultAudit );
+            tx.commit();
+            session.close();
+
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveIpFirstReceipt( IpFirstReceipt ipFirstReceipt ) throws Exception {
+        Transaction tx = null;
+        
+        if ( ipFirstReceipt.getIpFirstRecptId() == 0 ) {
+            ZNextId zNextIdIpRecord = getNext( "IP_FIRST_RECEIPT", ipFirstReceipt.getBusinessUnit(), "IP_FIRST_RECPT_ID" );
+            ipFirstReceipt.setIpFirstRecptId(zNextIdIpRecord.getNextId() );
+        }
+        
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+
+            IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
+            PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
+            session.saveOrUpdate( ipFirstReceipt );
+            session.save( ipFirstReceiptAudit );
             tx.commit();
             session.close();
 
@@ -396,6 +451,21 @@ public class InspectionDAO extends BaseDAO {
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
         return ipRecord;
     }
+    
+    public List<IpFirstReceipt> getFaiIpRecords ( String partNumber, String partRevision, String operationCode, List<String> buList ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecordAudit.class );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.in( "businessUnit", buList ) );
+        if ( StringUtils.isNotEmpty( partRevision ) ) {
+            cr.add( Restrictions.eq( "partRevision", partRevision ) );
+        }
+        if ( StringUtils.isNotEmpty( operationCode ) ) {
+            cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        }
+        List<IpFirstReceipt> list = (List<IpFirstReceipt>) cr.list();
+        return list;
+    }
 
     public IpRecordAudit getIpRecordAudit ( String businessUnit, long ipsn, long revision ) {
         Session session = sessionFactory.getCurrentSession();
@@ -414,7 +484,26 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         List<IpResult> ipResultList = cr.list();
         return ipResultList;
-
+    }
+    
+    public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpResult.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        
+        Iterator it = criteria.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry pair = (Map.Entry)it.next();
+            System.out.println(pair.getKey() + " = " + pair.getValue());
+            cr.add( Restrictions.eq( (String)pair.getKey(), pair.getValue() ) );
+        }
+        
+        List<IpResult> ipResultList = cr.list();
+        if ( ipResultList == null ) {
+            ipResultList = new ArrayList<>();
+        }
+        return ipResultList;
     }
 
     public List<GDefectCodes> getDefectCodeList (
@@ -921,7 +1010,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
         sb.append( " and a.business_unit = :BUSINESS_UNIT " );
 
-        SQLQuery query = session.createSQLQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( IpSetup.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
 

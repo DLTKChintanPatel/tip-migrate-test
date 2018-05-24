@@ -21,6 +21,7 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
 import org.apache.logging.log4j.Logger;
@@ -74,6 +75,23 @@ public class IPInspectionController {
             System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/findFaiRecord", method = RequestMethod.PUT)
+    public IpFaiDetaillistResponseDTO findFaiIpRecord(@RequestBody IPFaiRecordRequestDTO req) {
+        IpFaiDetaillistResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.findFaiIpRecord(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IpFaiDetaillistResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
