@@ -34,7 +34,7 @@ class ComponentController {
         this.configListMap = {};
         this.securityGroups = {};
         this.enums = new Enums();
-
+        this.auditTrailModule = "";
 
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
@@ -108,7 +108,7 @@ class ComponentController {
                         this.dataService.getUser().getUserData().hasLangObj = true;
                         this.setLanguage();
                     });
-                    this.dataService.setMRUToDataService(tempLData);
+                    //this.dataService.setMRUToDataService(tempLData);
                 });
             } else {
                 this.setLanguage();
@@ -423,7 +423,9 @@ class ComponentController {
     /** getViewElementWithoutDataSources removes object references from a view array element. */
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, ...elementWithoutDataSources } = element;
+        //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, ...elementWithoutDataSources } = element;
+
         return elementWithoutDataSources;
     }
 
@@ -881,12 +883,15 @@ class ComponentController {
             $log.error('Select record to view audit trail.');
             return;
 }
+
         this.allAuditTrails = [];
         this.getAllAuditTrails(moduleName, moduleSn).then(data => {
+            this.auditTrailModule = moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
             this.initAuditTrailGridConfigs();
             this.initAuditTrailGridData();
+            this.initAuditTrailMemoAttach();
         });
     }
 
@@ -924,7 +929,7 @@ class ComponentController {
     initAuditTrailGridContainers(){
         this.auditTrailGridContainers = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
-            this.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
+            this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
         } 
     }
 
@@ -942,11 +947,34 @@ class ComponentController {
         } 
     }
 
+    initAuditTrailMemoAttach() {
+        let self = this;
+        self.auditTrailMemoAttach = {};
+
+        for(let i =0; i< self.allAuditTrails.length; i++){
+            self.auditTrailMemoAttach[i] = self.allAuditTrails[i].memoAttachments;
+            for (let x =0; x < self.auditTrailMemoAttach[i].length; x++) {
+                self.auditTrailMemoAttach[i][x].memoText = "";
+                self.auditTrailMemoAttach[i][x].attachmentSettings = {
+                    isViewOnly: true,
+                    moduleType: self.auditTrailModule,
+                    canInsertAttachment: false,
+                    maxAttachmentSize: 0,
+                    allowProprietary: false,
+                    canShowProprietary: false,
+                    businessUnit: "",
+                    attachmentGrp: 0,
+                    viewingDoc: false
+                }
+            };
+        }
+    }
+
     refreshGrids() {
         let self = this;
         if(self.allAuditTrails){
             for(let i =0; i< self.allAuditTrails.length; i++){
-                self.auditTrailGridContainers[i] = 'auditTrailContainer'+ i;
+                self.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName;
                 let gridInstance  = getGridInstance(self.auditTrailGridContainers[i]);
                 gridInstance.refresh();
             } 
@@ -956,7 +984,59 @@ class ComponentController {
     getAuditTrailGridConfig(index){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getAuditTrailGridColumns(index);
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            this.loadAuditGridMemoAttach( e );
+        };
+
         return gridConfig;
+    }
+
+    loadAuditGridMemoAttach(e){
+        $log.info( 'loadAuditGridMemoAttach ', e );
+        let self = this;
+        let table = e.model.vm.gridcontainer.slice(14);
+        let user = this.getUser();
+        let data = e.selectedRowsData[0];
+
+        for (let i =0; i< self.allAuditTrails.length; i++) {
+            if (self.allAuditTrails[i].tableName == table) {
+                for (let x =0; x < self.auditTrailMemoAttach[i].length; x++) {
+                    self.loadMemoText(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
+                    self.setupAttachment(data, self.auditTrailMemoAttach[i][x], user.getBusinessUnit());
+                }
+            }
+        }
+    }
+
+    setupAttachment(data, attachment, businessUnit) {
+        let value = (data.hasOwnProperty(attachment.attachmentGrp)) ? data[attachment.attachmentGrp] : 0;
+        attachment.attachmentSettings.attachmentGrp = value;
+        attachment.attachmentSettings.businessUnit = businessUnit;
+    }
+
+    loadMemoText(data, attachment, businessUnit) {
+        let value = (data.hasOwnProperty(attachment.memoMtsn)) ? data[attachment.memoMtsn] : 0;
+        if (value == 0) {
+            attachment.memoText = "";
+        } else {
+            let params = {
+                "businessUnit": businessUnit,
+                "moduleType":   this.auditTrailModule,
+                "rStatus":      'A',
+                "mtsn":         value
+            };
+            this.dataService.getMemoText( params ).then( data => {
+                if ( data.data.message ) {
+                    // this.warningMessage = data.data.message; //may need to change later
+                    // angular.element( '#warningMessNcIdent' ).modal( 'show' );
+                } else {
+                    if ( data.data ) {
+                        attachment.memoText = data.data.text;
+                    }
+                }
+            } );
+        }
     }
 
     getAuditTrailGridColumns(index) {
