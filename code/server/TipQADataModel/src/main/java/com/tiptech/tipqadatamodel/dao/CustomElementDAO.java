@@ -66,11 +66,11 @@ public class CustomElementDAO extends BaseDAO {
                     "    MAX(REVISION) REVISION\n" +
                     "  FROM G_UI_ELEMENTS\n" +
                     "  WHERE G_UI_CUSTOM_RECORDS_FK IN (:gUiCustomRecordsFk)\n" +
-                    "  AND R_STATUS                  = 'A'\n" +
                     "  GROUP BY ELEMENT_ID\n" +
                     "  ) beta\n" +
                     "ON alpha.ELEMENT_ID = beta.ELEMENT_ID\n" +
-                    "   AND alpha.REVISION        = beta.REVISION ");
+                    "   AND alpha.REVISION = beta.REVISION "+
+                    "   AND alpha.R_STATUS = 'A' ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();

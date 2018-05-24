@@ -7,6 +7,8 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
 public class CustomElementCreateRequestDTO extends CustomElementDTO{
     
     private long moduleFk;
@@ -49,9 +51,10 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getModuleFk() == 0 || this.getModuleRev() == 0) {
+        if (this.getModuleFk() == 0 || this.getModuleRev() == 0 || StringHelper.isNullorEmpty(this.getModuleName())) {
             String message = "Custom Element delete request expects a value for the following : \nReceived the values :\nmoduleFk : " + getModuleFk()
-                    +"\nmoduleRev : "+getModuleRev();
+                    +"\nmoduleRev : "+getModuleRev()
+                    +"\nmoduleName : "+getModuleName();
             throw new IllegalArgumentException(message);
         } 
         result = true;

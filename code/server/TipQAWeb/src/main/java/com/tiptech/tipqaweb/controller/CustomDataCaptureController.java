@@ -7,12 +7,16 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,15 +37,48 @@ public class CustomDataCaptureController {
     @Autowired
     CustomDataCaptureService customDataCaptureService;
     
+    
+    @RequestMapping(value = "/dataCapture/activationStatus", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementActivationResponseDTO getActivationStatus(@RequestBody CustomElementActivationRequestDTO request){
+        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getActivationStatus(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementActivationResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/activate", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementActivationResponseDTO updateActivationStatus(@RequestBody EnableCustomDataCaptureRequestDTO request){
+        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.updateActivationStatus(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementActivationResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
-    public @ResponseBody List<CustomElementDTO> getAllElements(@RequestBody CustomElementGetRequestDTO request){
-        List<CustomElementDTO> response = new ArrayList<>();
+    public @ResponseBody CustomElementGetResponseDTO getAllElements(@RequestBody CustomElementGetRequestDTO request){
+        CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.getAllElements(request);
             }
         } catch (Exception e) {
+            response = new CustomElementGetResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

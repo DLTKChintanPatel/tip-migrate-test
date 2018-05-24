@@ -12,12 +12,16 @@ import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -41,7 +45,31 @@ public class CustomDataCaptureService {
     @Autowired
     private DateUtils dateUtils;
     
-    public List<CustomElementDTO> getAllElements(CustomElementGetRequestDTO request) throws SQLException {
+    public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
+        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+        response.setCustomRecordDetail(customRecord);
+        return response;
+    }
+    
+    public CustomElementActivationResponseDTO updateActivationStatus(EnableCustomDataCaptureRequestDTO request) throws SQLException{
+        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+        if(customRecord == null){
+            //create one
+            customRecord = new GUiCustomRecords();
+            this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
+        }
+        customRecord.setEnableCustomDataCapture(request.isEnableDataCapture()? "T" : "F");
+        customRecord.setWhoModified(request.getLoginId());
+        customRecord.setDateModified(dateUtils.getCurrentDBDate());
+        customElementDao.createOrUpdateCustomRecord(customRecord);
+        response.setCustomRecordDetail(customRecord);
+        return response;
+    }
+    
+    public CustomElementGetResponseDTO getAllElements(CustomElementGetRequestDTO request) throws SQLException {
+        CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         List<GUiCustomRecords> allCustomRecords = customElementDao.getAllCustomRecord(request.getModuleFk(), request.getModuleRev());
         List<Long> allCustomRecordsPk = allCustomRecords.stream().map(GUiCustomRecords::getGUiCustomRecordsPk).collect(Collectors.toList());
         List<GUiElements> elementsByModule = new ArrayList<>();
@@ -60,7 +88,10 @@ public class CustomDataCaptureService {
             }
             customElementsDto.add(customElement);
         }
-        return customElementsDto;
+        GUiCustomRecords latestCustomRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+        response.setElements(customElementsDto);
+        response.setCustomRecordDetail(latestCustomRecord);
+        return response;
     }
     
     public CustomElementCreateResponseDTO createOrUpdateElement(CustomElementCreateRequestDTO request) throws SQLException{
@@ -69,13 +100,9 @@ public class CustomDataCaptureService {
         if(customRecord == null){
             //create one
             customRecord = new GUiCustomRecords();
-            customRecord.setRevision(1);
+            this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
             customRecord.setWhoModified(request.getLoginId());
             customRecord.setDateModified(dateUtils.getCurrentDBDate());
-            customRecord.setRStatus("A");
-            customRecord.setModuleName(request.getModuleName());
-            customRecord.setModuleFk(request.getModuleFk());
-            customRecord.setModuleRev(request.getModuleRev());
             boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
             if(success){
                 this.saveElement(request, response, customRecord);
@@ -142,13 +169,10 @@ public class CustomDataCaptureService {
     
     public void updateElement(CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response, GUiCustomRecords customRecord){
         GUiElements oldUiElement = customElementDao.getUiElementByPk(request.getGUiElementsPk());   
-        //Set old element rstatus to 'I'
-//        oldUiElement.setRStatus("I");
-//        customElementDao.createCustomElement(oldUiElement, null);
         //Create new element with updated data
         GUiElements uiElement = new GUiElements();
         uiElement.setLabel(request.getLabel()); 
-        uiElement.setElementId(oldUiElement.getGUiElementsPk());
+        uiElement.setElementId(oldUiElement.getElementId());
         uiElement.setElementType(request.getElementType());
         uiElement.setRevision(oldUiElement.getRevision()+1);
         uiElement.setRStatus("A");
@@ -161,5 +185,14 @@ public class CustomDataCaptureService {
         PropertyHelper.copyProperties(uiElement, elementDto);
         response.setElement(elementDto);
         response.setSuccess(success);
+    }
+    
+    public void initNewCustomRecord(GUiCustomRecords customRecord, String moduleName, long moduleFk, long moduleRev) {
+        customRecord.setRevision(1);
+        customRecord.setRStatus("A");
+        customRecord.setEnableCustomDataCapture("F");   //Default
+        customRecord.setModuleName(moduleName);
+        customRecord.setModuleFk(moduleFk);
+        customRecord.setModuleRev(moduleRev);
     }
 }

@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordRespons
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingTemplateListResponseDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -51,10 +52,15 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION,\n" +
                     "                  G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING,\n" +
                     "                  G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP,\n" +
-                    "                  G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP,\n" +
-                    "                  CAST ('F' AS VARCHAR2 (1)) AS SELECTED,\n" +
-                    "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED\n" +
-                    "    FROM G_WORK_ORDERS\n" +
+                    "                  G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP,\n");
+                if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                    sb.append("                  CAST ('F' AS VARCHAR2 (1)) AS SELECTED,\n" +
+                              "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED\n");
+                }else{
+                    sb.append("                  CAST ('F' AS NVARCHAR (1)) AS SELECTED,\n" +
+                              "                  CAST ('F' AS NVARCHAR (1)) AS UPDATED\n");
+                }
+                    sb.append("    FROM G_WORK_ORDERS\n" +
                     "         LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n" +
                     "             ON     (G_WORK_ORDERS.WORK_ORDER =\n" +
                     "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER)\n" +
@@ -95,9 +101,15 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         List<RouteCodeTemplateResponseDTO>  response = new ArrayList<>();
         
         StringBuilder sb = new StringBuilder(1024);
-        sb.append("  SELECT DISTINCT CAST ('T' AS VARCHAR2 (1)) AS SELECTED,\n" +
-                    "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED,\n" +
-                    "                  G_ROUTE_CODE.ROUTE_CODE,\n" +
+        sb.append("  SELECT DISTINCT ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append(" CAST ('T' AS VARCHAR2 (1)) AS SELECTED,\n" +
+                      " CAST ('F' AS VARCHAR2 (1)) AS UPDATED,\n");
+        }else{
+            sb.append(" CAST ('T' AS NVARCHAR (1)) AS SELECTED,\n" +
+                      " CAST ('F' AS NVARCHAR (1)) AS UPDATED,\n");
+        };
+        sb.append(  "                  G_ROUTE_CODE.ROUTE_CODE,\n" +
                     "                  G_ROUTE_CODE.ROUTE_DESC,\n" +
                     "                  G_ROUTE_CODE.ROUTE_REV,\n" +
                     "                  G_ROUTE_CODE.ROUTE_NUMBER,\n" +
