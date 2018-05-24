@@ -1,3 +1,4 @@
+// LINT_TAG E64EF22E6F3B124BE669D69939C02181957AE5256A361B799CB17018BA2F5801
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 import com.tiptech.tipqaservices.service.UserSettingsService;
@@ -60,6 +59,43 @@ public class UserSettingsController {
                     response = new UserSettingsResponseDTO();
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     response.setMessage("The UserPreference Update was not successfull");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserSettingsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "web/getMRUItems", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO getMRUItems(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return userSettingsService.getMRUItems(req);
+            }
+        } catch (Exception e) {
+            response = new UserSettingsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "web/setMRUItems", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO setMRUItems(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = userSettingsService.setMRUItems(req);
+                if (result == false) {
+                    response = new UserSettingsResponseDTO();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage("The MRU Items Update was not successfull");
                 }
             }
         } catch (Exception e) {

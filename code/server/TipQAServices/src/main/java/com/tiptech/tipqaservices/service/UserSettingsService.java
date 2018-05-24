@@ -1,3 +1,4 @@
+// LINT_TAG 6EBA4162AE99614EB31A104168678B4C887691E08BDA266DCCAB1FEE0667E315
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +46,38 @@ public class UserSettingsService {
         final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
         final String specificName = "USER_PREFERENCES";
+        String lData = req.getlData();
+        String loginId = req.getLoginId();
+        boolean response;
+        response = gUserSettingDAO.updateGUserSettings(loginId, settingType, genericName, specificName, lData);
+            
+        return response;
+    }
+    
+    public UserSettingsResponseDTO getMRUItems(UserSettingsRequestDTO request) throws Exception {
+        final String settingType = "4";
+        final String genericName = "GLOBAL_SETTING";
+        final String specificName = "MRU_ITEMS";
+        
+        String loginId = request.getLoginId();
+        UserSettingsResponseDTO response = new UserSettingsResponseDTO();
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(loginId, settingType, genericName, specificName);
+        if(gUserSettings != null){
+            Clob lData = gUserSettings.getLData();
+            if(lData != null) {
+                String s = lData.getSubString(1, (int) lData.length());
+                response.setLData(s);        
+            } else {
+                response.setLData("[]");
+            }
+        }
+        return response;
+    }
+
+    public boolean setMRUItems(UserSettingsRequestDTO req) {
+        final String settingType = "4";
+        final String genericName = "GLOBAL_SETTING";
+        final String specificName = "MRU_ITEMS";
         String lData = req.getlData();
         String loginId = req.getLoginId();
         boolean response;
