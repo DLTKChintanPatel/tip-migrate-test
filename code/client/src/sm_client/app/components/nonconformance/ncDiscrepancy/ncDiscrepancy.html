@@ -17,7 +17,7 @@
                 <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="!vm.canEditThisStatus" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="!vm.canDeleteLetter()" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickCancel()">

@@ -71,17 +71,17 @@ class sfeTestInspectCreateService {
 
     //******************************************************************************************
     // grid configurations
-    getStandardRemarkColumns() {
+    getStandardRemarkColumns(lang) {
         return [
             {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Description',
+                caption: lang.DESCRIPTION,
                 dataField: 'shortDesc'
             }, {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Business Unit',
+                caption: lang.BUSINESS_UNIT,
                 dataField: 'businessUnit'
             }
         ];
@@ -352,7 +352,9 @@ class sfeTestInspectCreateService {
     getOpenNcSnList(params){
         return this.dataService.getOpenNcSnList(params).then(result => result.data);
     }
-
+    getNotCompleteSnOperations(params){
+        return this.dataService.getNotCompleteSnOperations(params).then(result => result.data);
+    }
     validateTestInspect(params) {
         return this.dataService.validateTestInspect(params);
     }

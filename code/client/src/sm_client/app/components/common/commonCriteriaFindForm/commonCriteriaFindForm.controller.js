@@ -22,14 +22,14 @@ class CommonCriteriaFindFormController{
         this.commonCriteriaListGridConfig = this.getCommonCriteriaListGridConfig();
         this.commonCriteriaListGridData = [];
         this.findForm = {};
-
+        this.commonCriteriaMRUValues = this.dataService.getMRUList("commonCriteriaMRU");
     }
 
     isNullOrEmpty(field){
         if(field == '' || field == null || field == 0){
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findCommonCriteria(){
@@ -37,6 +37,9 @@ class CommonCriteriaFindFormController{
         this.updateColumns();
         this.commonCriteriaListGridData = [];
         if(moduleType == "IP"){
+            if(this.findForm.critCode) {
+                this.dataService.addMRUEntry("commonCriteriaMRU", this.findForm.critCode);
+            }
             let params ={
                 critCode: this.findForm.critCode,
                 critDesc: this.findForm.critDesc,

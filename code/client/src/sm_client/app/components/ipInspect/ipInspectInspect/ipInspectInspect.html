@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
-    <div id="IPInspectInspect" class="white-bk">
+    <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6">
@@ -65,7 +65,7 @@
             <div style='display:inline-block; margin-left:15px;'> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.selectedCriteria.measurementType == 'A'" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.inspectionData.ipPwadmin.inspectionData == 'F'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
@@ -131,7 +131,7 @@
                 <div class="row margin-btn-rows" style="text-align: center">
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType == 'D'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
                         <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
                         <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(flase)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
@@ -276,6 +276,43 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Row Modal -->
+<div class="modal" style="margin-top: 160px" id="ipInspectManageRows" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MANAGE_ROWS_TO_RECORD }}"><div class="fixed-length">{{ vm.vari[0].MANAGE_ROWS_TO_RECORD }}</div> </h4>
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].VARIABLE_DATA }}"><div class="fixed-length">{{ vm.vari[0].VARIABLE_DATA }}</div></h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ADDITIONAL_ROW}}</div></button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addRemainingMeasureRows()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ALL_ADDITIONAL }}</div></button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].REMOVE_ADDED_ROW }}</div></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>

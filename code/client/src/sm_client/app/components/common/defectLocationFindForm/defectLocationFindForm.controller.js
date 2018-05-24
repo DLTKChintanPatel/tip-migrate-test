@@ -21,6 +21,7 @@ class DefectLocationFindFormController{
         this.defectLocationListGridConfig = this.getDefectLocationListGridConfig();
         this.defectLocationListGridData = [];
         this.findForm = {};
+        this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
     }
 
     isNullOrEmpty(field){
@@ -32,6 +33,10 @@ class DefectLocationFindFormController{
 
     findDefectLocation(){
         angular.element('#defectLocationListTab').trigger('click');
+        
+        if(this.findForm.defectLocation) {
+            this.dataService.addMRUEntry("defectLocationMRU", this.findForm.defectLocation);
+        }
 
         this.defectLocationListGridData = [];
         let params ={

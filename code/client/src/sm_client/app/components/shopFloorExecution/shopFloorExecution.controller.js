@@ -102,6 +102,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeOperationQuickGridData = [];
         this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
 
+        $(document).keyup(function(e) {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 27) {
+                angular.element( "#stickySidebar" ).show();
+                angular.element( "#shopFloorUiTop" ).show();
+                angular.element( '#pageContent' ).removeClass( "no-margin" );
+            }
+        });
+        
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
@@ -193,7 +202,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.originalOperationGridData = [];
         if ( this.QEValue ) {
             // add item to the MRU list
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
 
             // TODO what do we do when querying?
             let params = {};
@@ -314,6 +323,30 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    addQEMRUEntry(entry) {
+        if(entry) {
+            switch ( this.domain.QEChoice ) {
+                case "SN":
+                    this.dataService.addMRUEntry("serialNumberMRU", entry);
+                    break;
+                case "PN":
+                    this.dataService.addMRUEntry("partNumberMRU", entry);
+                    break;
+                case "LO":
+                    this.dataService.addMRUEntry("operationMRU", entry);
+                    break;
+                case "NO":
+                    this.dataService.addMRUEntry("operationMRU", entry);
+                    break;
+                case "WO":
+                    this.dataService.addMRUEntry("workOrderMRU", entry);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
     opListGetGridConfig () {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -417,7 +450,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "selectWorkOrderFind" );
         if ( selectedRow ) {
             this.QEValue = selectedRow.workOrder;
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
         }
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
     }
@@ -430,7 +463,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "selectOperationFind" );
         if ( selectedRow ) {
             this.QEValue = selectedRow.operationCode;
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
         }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
@@ -439,7 +472,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "partNumberFindFormGridClickOK" );
         if ( selectedRows && selectedRows.length > 0 ) {
             this.QEValue = selectedRows[0].partNumber;
-            this.addToArray( this.mruValues, this.QEValue, 10 );
+            this.addQEMRUEntry(this.QEValue);
         }
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
@@ -644,8 +677,14 @@ class ShopFloorExecutionController extends ComponentController {
         } else if ( currPath.includes( 'sfeipinspect' ) ) {
             if ( opMethod != 'I' ) {
                 newPath = 'app.shopfloorexecution.sfeoperations';
-            } else if ( !currPath.includes( 'sfenclist' ) ) {
+            } else if ( !currPath.includes( 'sfeipinspectlist' ) ) {
                 newPath = 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist';
+            }
+        } else if ( currPath.includes( 'sfetestinspect' ) ) {
+            if ( opMethod != 'S' ) {
+                newPath = 'app.shopfloorexecution.sfeoperations';
+            } else if ( !currPath.includes( 'sfetestinspectlist' ) ) {
+                newPath = 'app.shopfloorexecution.sfetestinspect.sfetestinspectlist';
             }
         }
 
@@ -1390,7 +1429,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } );
     }
-
+    
     openNcWarningModalClickYes () {
         angular.element( "#openNcWarningModal" ).modal( "hide" );
         if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
@@ -1963,8 +2002,31 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if ( serialNumberList.length > 0 ) {
             this.completionQty = serialNumberList.length;
-            this.updateCompletionQuantities( serialNumberList );
+            this.checkForDispositions( serialNumberList );
         }
+    }
+
+    checkForDispositions(assignedSerialNumbers){
+        let params = {
+            partNumber: this.domain.selectedWorkOrderData.partNumber,
+            businessUnit: this.userData.businessUnit,
+            serialList: assignedSerialNumbers
+        }
+        this.dataService.getSerialDispositionFail(params).then(data =>{
+            if( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element( "#warningModalParent" ).modal( "show" );
+            } else {
+                var serialDispList = data.data.serialList;
+                if(serialDispList && serialDispList.length > 0){
+                    this.warningMessage = this.vari[0].NO_USE_SERIALS.replace( "%1%", serialDispList.toString() );
+                    angular.element( "#dispSerialMessModal" ).modal( "show" );
+                }
+                else{
+                    this.updateCompletionQuantities( assignedSerialNumbers );
+                }
+            }
+        });
     }
 
     inputSerial () {

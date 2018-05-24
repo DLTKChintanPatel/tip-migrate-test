@@ -2,8 +2,9 @@
 import $log from 'hlog';
 
 class ipInspectResultService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
 
     getIPInspectDTO(params) {
@@ -16,6 +17,102 @@ class ipInspectResultService {
 
     getTotalNcQtyForLinkedNC(params){
         return this.dataService.getTotalNcQtyForLinkedNC(params).then( data =>  data.data);
+    }
+
+    getOpenNcData(orderNum, serialNumber, businessUnit){
+        var deferred = this.$q.defer();
+        this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
+            deferred.resolve(response.data);
+        });
+        return deferred.promise;
+    }
+
+    getNcTypeList ( modLinkFrom, typeSrClass ) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "businessUnit": userData.businessUnit,
+            "modLinkFrom":  modLinkFrom,
+            "typeSrClass":  typeSrClass ? typeSrClass : "",
+        };
+        return this.dataService.getNcTypeList( request ).then( result => result.data );
+    }
+
+    getNcTypeListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.NC_TYPE_DESCRIPTION
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'typeSrClass',
+            //     "caption":   lang.TYPE_CLASSIFICATION
+            // }
+        ];
+        return columns;
+    }
+
+    getCreateNcPromptGridColumns(lang){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Serial Number',
+                dataField: 'sn'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Number',
+                dataField: 'ncnumber'
+            },{
+                alignment: "center",
+                allowEditing: false,
+                caption: 'NC Summary',
+                dataField: 'ncSummary'
+            },{
+                alignment: "center",
+                allowEditing: false,
+                caption: 'Status',
+                dataField: 'ncStatus'
+            }
+        ];
+    }
+
+    getSelectCriteriaGridColumns(lang, isTraceble){
+        return [
+            {
+                caption: 'Serial Number',
+                alignment: "center",
+                dataField: 'serialNumber',
+                sortIndex: 0,
+                sortOrder: "asc",
+                visible: isTraceble               
+            }, {
+                caption: 'Criteria Code',
+                alignment: "center",
+                dataField: 'critCode',
+                sortIndex: 1,
+                sortOrder: "asc"
+            }, {
+                caption: 'Description',
+                alignment: "center",
+                dataField: 'critDesc'
+            }, {
+                caption: 'Quantity',
+                alignment: "center",
+                dataField: 'failQty'
+            }, {
+                caption: 'Defect Code',
+                alignment: "center",
+                dataField: 'defectCode'
+            }
+        ];
     }
 
     getDispositionListColumns(lang){
@@ -97,10 +194,10 @@ class ipInspectResultService {
             }
         ]
     }
-    static factory(dataService) {
-        return new ipInspectResultService(dataService);
+    static factory(dataService, $q) {
+        return new ipInspectResultService(dataService, $q);
     }
 }
 
-ipInspectResultService.factory.$inject = ['dataService'];
+ipInspectResultService.factory.$inject = ['dataService', '$q'];
 export default ipInspectResultService;
