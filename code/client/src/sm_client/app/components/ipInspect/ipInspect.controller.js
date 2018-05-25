@@ -1,7 +1,6 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openFactoryFindForm } from '../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../common/locationFindForm/locationFindForm.controller';
@@ -18,7 +17,7 @@ import Enums from '../common/enums';
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope ) {
         super( name, dataService, $state, $q, $scope );
 
         this.dataService = dataService;
@@ -53,7 +52,7 @@ class IpInspectController extends ComponentController {
                 self.domain.ipTypes = data.types;
             }
         } );
-        
+
         this.getNcPwAdmin();
     }
 
@@ -679,6 +678,7 @@ class IpInspectController extends ComponentController {
                         self.domain.ipInspectListGridData.push( data.ipRec );
                     }
                     //TODO
+                    this.ipDataWasSaved();
                     this.navigateToListTab();
                 }
             } );
@@ -709,7 +709,6 @@ class IpInspectController extends ComponentController {
             this.domain.ipDto.userAcceptedWarnings = [];
 
             let str = "";
-            let warnMsg = "";
             let errorMsg = "";
             let ekey = "";
             let dkey = "";
@@ -992,7 +991,7 @@ class IpInspectController extends ComponentController {
         }
 
         if ( this.isSerialized() ) {
-            this.getSerialNums().then( data => {
+            this.getSerialNums().then( () => {
                 if ( self.unassigned.length == 1 ) {
                     self.assigned.push( self.unassigned.pop() );
                     self.twoPaneDone();
@@ -1010,7 +1009,7 @@ class IpInspectController extends ComponentController {
         if ( this.domain.ipDto.serialList.length > 0 ) {
             this.domain.ipDto.serialList = [];
             let self = this;
-            this.getSerialNums().then( data => {
+            this.getSerialNums().then( () => {
                 self.setTpTrans ( "ipCreate" );
                 self.serialNum();
             } );
@@ -1050,16 +1049,16 @@ class IpInspectController extends ComponentController {
         return this.resP;
     }
 
-    openSerial ( ) {
+    openSerial () {
         this.setTpTrans ( "ipCreate" );
         this.serialNum();
     }
 
     // open serial selection pane
-    serialNum ( ) {
+    serialNum () {
         $log.info( "serialNum", this.getTpTrans() );
         var self = this;
-        self.resP.then( data => {
+        self.resP.then( () => {
             if ( ( self.unassigned && self.unassigned.length > 0 ) ||
                  ( self.assigned && self.assigned.length > 0 ) ) {
                 let minLeft = 0;
@@ -1113,19 +1112,16 @@ class IpInspectController extends ComponentController {
                         if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
                             this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.openNcSnList.toString() );
                             angular.element( "#openNCSNproceedModal" ).modal( "show" );
-                        }
-                        //if warn is true allowOpen is false, show "not allowed" modal
-                        else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
+                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
+                            //if warn is true allowOpen is false, show "not allowed" modal
                             this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
                             angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
-                        }
-                        //if allowOpen is still false show "not allowed" modal
-                        else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
+                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
+                            //if allowOpen is still false show "not allowed" modal
                             this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
                             angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
-                        }
-                        //if warn is false, and allow is true, just do it.
-                        else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
+                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
+                            //if warn is false, and allow is true, just do it.
                             if ( this.serialNumberList ) {
                                 this.checkforNotCompeteSnOperations( this.serialNumberList );
                             }
@@ -1137,7 +1133,7 @@ class IpInspectController extends ComponentController {
         this.setTpTrans( "" );
     }
 
-    checkforNotCompeteSnOperations ( serialNumberList ) {
+    checkforNotCompeteSnOperations () {
         if ( ( "T" ).equals( this.domain.currentOperationInfo.operation.preventIfPriorIncomplete ) ) {
             let openParams = {
                 "workOrder":    this.domain.selectedWorkOrderData,
@@ -1166,13 +1162,13 @@ class IpInspectController extends ComponentController {
                                             + vm.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
                                             + vm.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
                                 if ( serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
-                                && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing )
-                                    {opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;}
-                                else if ( serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection ) {
+                                && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing ) {
+                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
+                                } else if ( serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection ) {
                                     opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
                                 } else if ( serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing ) {
                                     opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
-                                } else{
+                                } else {
                                     opMessage += " " + this.vari[0].NEEDS_TO_BE_COMPLETED;
                                 }
                                 opMessage += "\n";
@@ -1189,7 +1185,7 @@ class IpInspectController extends ComponentController {
                     this.selectedSerialNumberListUpdate();
                 }
             } );
-        }else {
+        } else {
             this.selectedSerialNumberListUpdate();
         }
     }
@@ -1540,7 +1536,7 @@ class IpInspectController extends ComponentController {
             //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
             this.dataService.reverseNonconformance( ncNumber, businessUnit, loginId ).then( response =>{
                 if ( response ) {
-                    this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( resp =>{
+                    this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( () =>{
                         this.navigateToCreate( null, nonconformanceListDto, null, inspectionData, selectedNcType );
                     } );
                 }
@@ -1548,10 +1544,10 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    getTpTrans() {
+    getTpTrans () {
         return this.tpTrans;
     }
-    setTpTrans(val) {
+    setTpTrans ( val ) {
         this.tpTrans = val;
     }
 
@@ -1561,6 +1557,11 @@ class IpInspectController extends ComponentController {
         this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencidentification', params );
     }
 
+    ipDataWasSaved () {
+        if ( this.domain.externalDomain ) {
+            this.domain.externalDomain.refreshData = true;
+        }
+    }
 }
 
 export default IpInspectController;

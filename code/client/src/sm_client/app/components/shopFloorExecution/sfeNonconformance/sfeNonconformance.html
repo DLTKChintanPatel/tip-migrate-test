@@ -103,6 +103,9 @@
                 {{vm.vari[0].ACTION_HISTORY}}
             </a>
         </li>
+        <li style="float:right">
+            <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+        </li>
         </ul>
     </div>
     <ui-view></ui-view>
@@ -220,6 +223,23 @@
                                         results= "vm.auditTrailGridData[$index]"
                                         gridcanedit= "false">
                                     </tipgrid>
+                                    <!-- rjw 5/24/18 : implement Memo & Attachment history -->
+                                    <div class="col-md-12" ng-repeat="memo in vm.auditTrailMemoAttach[$index]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vm.vari[0][memo.caption]}}</label>
+                                                    <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
+                                                    <textarea id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" ng-readonly="true"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-12" style="height:24px;">
+                                                    <attachmentbar class="dropdown" settings="memo.attachmentSettings"></attachmentbar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

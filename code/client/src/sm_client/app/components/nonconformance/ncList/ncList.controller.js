@@ -36,12 +36,13 @@ class NcListController extends NonconformanceController {
         }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
-        this.domain.externalDomain = null;
         if ( this.domain.isShopFloorNc ) {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'NC';
             }
+        } else {
+            this.domain.externalDomain = null;
         }
 
         if ( this.domain.isShopFloorNc && this.domain.externalDomain ) {
