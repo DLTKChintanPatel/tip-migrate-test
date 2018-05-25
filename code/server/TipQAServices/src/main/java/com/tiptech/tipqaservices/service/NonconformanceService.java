@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -72,6 +73,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
@@ -295,6 +297,9 @@ public class NonconformanceService {
 
     @Autowired
     InspectionUtilService inspectionUtilService;
+    
+    @Autowired
+    SnProcDAO snProcDAO;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -716,6 +721,28 @@ public class NonconformanceService {
         }
 
         nonconformanceDAO.saveNonconformance(nonconformance);
+        if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
+            BigDecimal inspectQty = BigDecimal.ZERO;
+            for(TraceableElementDTO traceableElement : aRequest.getSerialMaster()){
+                SnTransHist snTransHist = snProcDAO.getSnTransHist(nonconformance.getNcPn(), traceableElement.getSerialNumber(), nonconformance.getBusinessUnit(), nonconformance.getWorkOrder(), nonconformance.getStepOrder(), nonconformance.getStepOrderSub());
+                inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
+                snTransHist.setAccepted("F");
+                snProcDAO.changeAcceptanceInSnTransHist(snTransHist);
+            }
+            inspectQty = inspectQty.negate();
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+                    inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                        nonconformance.getWorkOrder(),
+                        nonconformance.getBusinessUnit(),
+                        nonconformance.getOperationCode(),
+                        Math.toIntExact(nonconformance.getStepOrder()),
+                        Math.toIntExact(nonconformance.getStepOrderSub()),
+                        inspectQty,
+                        null,
+                        nonconformance.getNcQtyNc(),
+                        userInfo.getLoginId(),
+                        currentDBDate);
+        }
         agingService.saveAgingInfo("NC", nonconformance.getNcsn(), "-", nonconformance.getNcStatus(),
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
                             null, userInfo.getLoginId(), nonconformance.getBusinessUnit());

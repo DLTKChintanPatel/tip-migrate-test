@@ -40,7 +40,7 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
     public void setDefects(List<DefectDTO> defects) {
         this.defects = defects;
     }
-
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
