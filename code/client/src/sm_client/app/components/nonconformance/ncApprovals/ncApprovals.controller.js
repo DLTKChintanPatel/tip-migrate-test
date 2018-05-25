@@ -457,6 +457,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     sortApprovals () {
+        let self = this;
         let sortApprovalsReqDto = {
             "ncsn":         this.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
@@ -464,7 +465,7 @@ class NcApprovalsController extends NonconformanceController {
         };
         this.ncApprovalsService.sortApprovals( sortApprovalsReqDto )
             .then( function () {
-                this.loadNCApprovalsGrid();
+                self.loadNCApprovalsGrid();
             } );
     }
 

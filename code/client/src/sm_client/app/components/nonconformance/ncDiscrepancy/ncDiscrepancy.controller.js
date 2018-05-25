@@ -1176,10 +1176,11 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     changeState () {
+        $log.info ( 'changeState from ' + this.ncRecord.ncStatus );
         if ( this.ncRecord.ncStatus == 'WCA' ) {
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage( 'nccausecorrectiveaction' );
-        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncIdentificationData.ncPwadminObject.allowViewWdPriorToWcl == 'F' ) {
+        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F' ) {
             this.$state.go( 'app.nonconformance.ncidentification' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             // this.$state.go('app.nonconformance.ncdisposition');

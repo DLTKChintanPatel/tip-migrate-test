@@ -358,9 +358,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     process () {
+        let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            this.validateNclinesData();
+            self.validateNclinesData();
         } );
     }
 
@@ -586,6 +587,7 @@ class ncClosureController extends NonconformanceController {
     setActiveRecord ( index ) {
         $log.info( 'setActiveRecord' );
         if ( !this.isNullOrEmpty( this.ncData.nclinesCls ) && index != this.scope.currentNumber && index >= 0 && index < this.ncData.nclinesCls.length ) {
+            let self = this;
             // No need to hit the server if we can't edit the data
             if ( this.isStatusViewOnly ) {
                 this.ncLineItem = this.getNCLine( index );
@@ -593,9 +595,9 @@ class ncClosureController extends NonconformanceController {
                 this.updateViews();
             } else {
                 this.saveData().then( function () {
-                    this.ncLineItem = this.getNCLine( index );
-                    this.getAllocatedBasedOnLetter();
-                    this.updateViews();
+                    self.ncLineItem = self.getNCLine( index );
+                    self.getAllocatedBasedOnLetter();
+                    self.updateViews();
                 } );
             }
         }
