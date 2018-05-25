@@ -2141,6 +2141,14 @@ return item.enableStatus;
             this.inspQty = this.workOrderQty;
         }
     }
+
+    updatePartNumber(partNumber) {
+        this.componentDetails.partNumber = partNumber;
+    }
+
+    updateSerialNumber(serialNumber) {
+        this.componentDetails.serialNumber = serialNumber;
+    }
 }
 
 export default SfeTestInspectCreateController;
