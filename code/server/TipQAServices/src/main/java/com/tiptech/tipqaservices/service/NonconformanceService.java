@@ -578,6 +578,9 @@ public class NonconformanceService {
         if (isNew) {
             nonconformance.setNcDateCreat(dateUtils.getCurrentDBDate());
             nonconformance.setNcInspector(aRequest.getLoginId());
+            if(isNull(nonconformance.getNcWhoResp())){
+                nonconformance.setNcWhoResp(aRequest.getLoginId());
+            }
             nonconformance.setOriginatingWorkOrder(aRequest.getWorkOrder());
             nonconformance.setTypeSrClass(aRequest.getNcTypeObject().getTypeSrClass());
             nonconformance.setCheckedStatus("O"); //lgh - 12/17/2015: This is being defaulted to O in udmNcProcess in Delphi. Not sure where and if it is ever changed.
