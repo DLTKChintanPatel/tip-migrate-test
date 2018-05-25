@@ -35,7 +35,113 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.disableStartingSN = false;
 
         this.activate();
+        this.loadCustomElements();
     }
+
+    loadCustomElements() {
+        let params = {
+            moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
+            moduleRev: this.domain.currentOperationInfo.operation.revision
+            //moduleFk: 694,
+            //moduleRev: 3
+        };
+        this.customDataCaptureView = [];
+        this.customElementData = {};
+        this.enableCustomDataCapture = false;
+        this.service.getAllCustomElements( params ).then(data => {
+            let message = data.message;
+            if(message){    
+                this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                angular.element('#warningMess').modal('show');                       
+            }else{
+                if(data.customRecordDetail) {
+                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T'? true : false;
+                }
+                if ( data.elements && data.elements.length > 0 ) {
+                    this.customDataCaptureView = data.elements;
+                    for(let i=0; i< this.customDataCaptureView.length; i++){
+                        //
+                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
+                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T"? true : false;
+                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T"? true : false;
+                        this.customDataCaptureView[i].isReadOnly = false;  
+                        this.customDataCaptureView[i].isVisible = true;
+                        this.customDataCaptureView[i].canDelete = false;
+                        this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                        this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                        //Convert String to JSON object
+                        if(this.customDataCaptureView[i].attributes){
+                            let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                            for(var key in lData) {
+                                this.customDataCaptureView[i][key] = lData[key];
+                            }
+                        }
+                    }
+                    this.loadUILayout();
+                }
+            }
+        });
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let operationCode = this.domain.currentOperationInfo.operation.operationCode;
+        //let operationCode = 'OPCODE1'
+        let params = {
+            loginId : this.userData.loginId,
+            screenName : 'operationCustomDataCapture',
+            typeCode: operationCode,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result =>{
+            if(result && angular.isString(result.layoutObject)){
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if(uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.customDataCaptureView]);
+                    if(uiLayoutObj.customDataCaptureView) {
+                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
+                    }
+                }
+            }
+            if(this.inspectionViewOnly){
+                super.setScreenViewOnly([this.customDataCaptureView]);
+            }
+            this.assignUILayoutDataSources(this.customDataCaptureView);
+        });
+    }
+
+    validateCustomElementData() {
+        let isValid = true;
+        if(this.enableCustomDataCapture){
+            this.warningMessage = this.vari[0].VALIDATION_FAILED_FOR_CUSTOM_ELEMENT;
+            for(let i=0; i< this.customDataCaptureView.length; i++){
+                if(this.customDataCaptureView[i].isRequired && this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].id])){
+                    this.warningMessage = this.warningMessage.concat("\n"+this.customDataCaptureView[i].label);
+                    isValid = false;
+                }
+            }
+            if(!isValid) {
+                angular.element('#warningMess').modal('show');     
+            }
+        }
+        return isValid;
+    }
+
+    getCustomElementDataToSave() {
+        let customElementDataDTO = [];
+        if(this.customElementData){
+            for(var key in this.customElementData) {
+                let data = {};
+                data.guiElementsFk = key;
+                data.elementValue = this.customElementData[key];
+                customElementDataDTO.push(data);
+            }
+        }
+        return customElementDataDTO;
+    }
+
     initShowHideFlags() {
         //Show/Hide flags
         this.showCustom = false;
@@ -211,6 +317,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.hideWorkOrderPartRev = true;
             }
         }
+        this.sortableOptionsCustomDataCaptureView = {
+            "connectWith": '#CAIdentificationParentId .tipitem',
+            'ui-floating': true,
+            'disabled' : true
+        };
     }
     getGridConfiguration() {
         $log.info('getGridConfiguration');
@@ -762,7 +873,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             inspectionQty: this.inspQty,
             snPopupType: this.dataObject.operation.snPopupType,
             customPopupRevision: customPopupRevision,
-            itemMasterPartRev:this.dataObject.itemMasterPartRev
+            itemMasterPartRev:this.dataObject.itemMasterPartRev,
+            customElementsData: this.getCustomElementDataToSave(),
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
@@ -771,6 +883,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         $log.info("okButtonClick");
         if (this.isMultiple) {
             getGridInstance(this.multiDefectGridContainer).saveEditData();
+        }
+        if( !this.validateCustomElementData() ){
+            //Return if validation for custom elements fails
+            return;
         }
         if (this.isMissingCompSNPNForFailChain()){
             this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';

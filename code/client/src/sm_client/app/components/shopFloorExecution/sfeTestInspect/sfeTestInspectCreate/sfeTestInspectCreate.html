@@ -205,8 +205,16 @@
                     </div>
                 </div>
             </div>
+            <div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                    <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
             <!-- Test/Inspection Popup -->
-            <div class="row margin-btn-rows form-horizontal" style="border:1px solid black;padding:10px" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
+            <!-- <div class="row margin-btn-rows form-horizontal" style="border:1px solid black;padding:10px" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
                 <div class="col-sm-12">
                     <label>{{vm.vari[0].TEST_INSPECTION_POPUP}}</label>
                 </div>
@@ -260,7 +268,7 @@
                         <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.tIPopup.notes"></textarea>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <!-- Defect Header -->
             <div class="row margin-btn-rows form-horizontal" style="height: 40px;">
                 <div class="row margin-btn-rows form-horizontal" style="height: 40px;padding:10px">
