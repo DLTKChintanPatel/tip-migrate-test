@@ -233,7 +233,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caRecord",
-                bindValue: "caFlwWho"
+                bindValue: "caFlwWho",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownCaFlwWho"
             },
             {
                 id: "caFlwActionDue",
@@ -252,6 +254,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caRecord",
                 bindValue: "whoModified",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownWhoModified"
             },
             {
                 id: "dateModified",
@@ -356,7 +360,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caRecord",
-                bindValue: "pcaVerifiedBy"
+                bindValue: "pcaVerifiedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownPCAVerifiedBy"
             },
             {
                 id: "datePcaVerified",
@@ -388,7 +394,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caRecord",
-                bindValue: "effectVerifiedBy"
+                bindValue: "effectVerifiedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownEffectVerifiedBy"
             },
             {
                 id: "dateEffectVerified",
@@ -415,6 +423,22 @@ class CaFollowUpController extends CorrectiveActionController {
             },
 
         ];
+    }
+
+    drilldownCaFlwWho() {
+        this.viewInfoDrilldown(this.caRecord.caFlwWho, this.vari[0].VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+    
+    drilldownWhoModified() {
+        this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownPCAVerifiedBy() {
+        this.viewInfoDrilldown(this.caRecord.pcaVerifiedBy, this.vari[0].PCA_REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownEffectVerifiedBy() {
+        this.viewInfoDrilldown(this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */

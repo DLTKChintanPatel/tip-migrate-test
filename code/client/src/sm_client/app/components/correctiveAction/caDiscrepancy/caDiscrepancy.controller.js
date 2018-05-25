@@ -246,6 +246,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "revisedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRevisedBy"
             },
             {
                 id: "revisedDate",
@@ -356,6 +358,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "eraPerformedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownERAPerformedBy"
             },
         ];
         this.containmentActionView = [
@@ -389,6 +393,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "containPerformedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownContainPerformedBy"
             },
             {
                 id: "dateContainComplete",
@@ -433,6 +439,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "riskCompletedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRiskCompletedBy"
             },
              {
                 id: "riskAssessmentLevel",
@@ -465,6 +473,22 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "setResetRiskAssessment",
             },
         ];
+    }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownERAPerformedBy() {
+        this.viewInfoDrilldown(this.caLineItem.eraPerformedBy, this.vari[0].ERA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownContainPerformedBy() {
+        this.viewInfoDrilldown(this.caLineItem.containPerformedBy, this.vari[0].CONTAINMENT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownRiskCompletedBy() {
+        this.viewInfoDrilldown(this.caLineItem.riskCompletedBy, this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     loadCADiscrepancyData() {

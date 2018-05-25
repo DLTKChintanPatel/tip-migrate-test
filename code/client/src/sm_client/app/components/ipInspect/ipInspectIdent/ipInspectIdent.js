@@ -23,12 +23,13 @@ import WorkCenterFindForm from '../../common/workCenterFindForm/workCenterFindFo
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let IpInspectIdent = angular.module( 'ipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', 'workcenterfindform',
-    'projectfindform', 'contractfindform'
+    'projectfindform', 'contractfindform', 'infodrilldownform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
