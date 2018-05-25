@@ -245,7 +245,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.cellPrepared(e);
             if(e.column.dataField == 'partNumber' && e.data){
                 this.selectedRowPartNumber = e.data.partNumber;
-                this.validatePartNumber(e);
+                if(this.selectedRowPartNumber !== this.lastPartNumber){
+                    this.validatePartNumber(e);
+                }
             }
         };
         gridConfig['onEditorPreparing'] = (e) => { 
@@ -723,8 +725,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             toolNums: temp,
             operationCustomPopupDTO: customPopupData,
             inspectionQty : this.inspQty,
-            skipPartValidation : this.skipPartValidation,
-            skipSupplierValidation : this.skipSupplierValidation
+            skipPartValidation : this.skipPartValidation ? this.skipPartValidation : false,
+            skipSupplierValidation : this.skipSupplierValidation ? this.skipSupplierValidation : false
         };
     }
     isNeedsFailChain() {
@@ -1475,6 +1477,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         $('#partNumber').focus();
                     });
                 } else if(!data.data.isValid && this.dataObject.snSetup.componentValidate == 'L'){
+                    this.gridInstanceTemp = e;
                     this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
                     angular.element('#validationWarningMessYesNo').modal('show');
                     this.partNumberField = true;
@@ -1483,13 +1486,19 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
     }
 
-    warningResponse(){
+    warningResponse(gridInstance){
         if(this.partNumberField){
             this.componentDetails.partNumber = "";
             if(this.dataObject.snSetup.componentValidate == 'L'){
-                angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
-                    $('#partNumber').focus();
-                });
+                if(this.selectedRowPartNumber){
+                    gridInstance.data.partNumber = "";
+                    gridInstance.component.cancelEditData();
+                    this.gridInstanceTemp = "";
+                } else{
+                    angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                        $('#partNumber').focus();
+                    });
+                }
             }else{ 
                 angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
                     $('#partNumber').focus();
@@ -1513,9 +1522,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     modalResponseYes(){
         if(this.partNumberField){
-            angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
-                $('#partNumber').blur();
-            });
+            if(this.componentDetails.partNumber){
+                angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                    $('#partNumber').blur();
+                });
+            } 
             this.skipPartValidation = true;
         }
         if(this.supplierNumberField){
