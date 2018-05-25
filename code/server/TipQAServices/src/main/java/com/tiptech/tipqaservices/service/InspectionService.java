@@ -580,7 +580,11 @@ public class InspectionService {
         PropertyHelper.copyProperties( reqRec, ipRec, ignoreArray );
         List<String> buList =  businessUnitService.getBusinessUnitList( reqRec.getBusinessUnit() );
         
-        String[] procCodes = (String[]) req.getProcessCodeList().toArray();
+        List<String> procList = req.getProcessCodeList();
+        String[] procCodes =  new String[0];
+        if ( procList != null ) {
+            procCodes = procList.toArray( procCodes );
+        }
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRec.getBusinessUnit() );
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
         
@@ -1321,6 +1325,18 @@ public class InspectionService {
             inspectionCriteriaDTO.setDefectLocation(ipResult.getDefectLocation());
 
             inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
+            
+            // get firstarticle flag
+            ipCriteria = null;
+            ipCriteria = inspectionDAO.getCriteria ( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit() );
+            if ( ipCriteria == null ) {
+                ipCriteria = inspectionDAO.getCriteria( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true );
+            }
+            if ( ipCriteria != null ) {
+                inspectionCriteriaDTO.setFirstarticle( ipCriteria.getFirstarticle() );
+            } else {
+                inspectionCriteriaDTO.setFirstarticle( "F" );
+            }
 
             // get Memo Text
             if (!isNull(inspectionCriteriaDTO.getResultMtsn()) && inspectionCriteriaDTO.getResultMtsn() != 0) {
