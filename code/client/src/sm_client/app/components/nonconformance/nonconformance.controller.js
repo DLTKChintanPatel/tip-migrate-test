@@ -388,27 +388,29 @@ class NonconformanceController extends ComponentController {
     }
 
     setRecord ( record, scope ) {
-        this.domain.setSelectedListRow( record );
-        this.setReassignButton();
+        if ( record ) {
+            this.domain.setSelectedListRow( record );
+            this.setReassignButton();
 
-        let request = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "ncsn":           record.ncsn,
-            "ncnumber":       record.ncNumber,
-            "securityGroups": this.userData.securityGroups,
-            "siteCode":       this.userData.restrictSupplierSite,
-            "supplierNumber": this.userData.restrictSupplier,
-            "isNcViewOnly":   record.isNcViewOnly
-        };
-        this.dataService.getNcRecord( request )
-            .then( data => {
-                if ( !data.message || data.messageType === 'INFO' ) {
-                    this.domain.setNcData( data.data );
-                    this.setHeaderInfo( data.data.ncRecord, scope );
-                    this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
-                }
-            } );
+            let request = {
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           record.ncsn,
+                "ncnumber":       record.ncNumber,
+                "securityGroups": this.userData.securityGroups,
+                "siteCode":       this.userData.restrictSupplierSite,
+                "supplierNumber": this.userData.restrictSupplier,
+                "isNcViewOnly":   record.isNcViewOnly
+            };
+            this.dataService.getNcRecord( request )
+                .then( data => {
+                    if ( !data.message || data.messageType === 'INFO' ) {
+                        this.domain.setNcData( data.data );
+                        this.setHeaderInfo( data.data.ncRecord, scope );
+                        this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
+                    }
+                } );
+        }
     }
 
     createNc () {
