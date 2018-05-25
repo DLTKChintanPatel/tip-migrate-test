@@ -802,6 +802,7 @@ return item.enableStatus;
         let params = this.setBaseParams();
         this.service.validateTestInspect( params ).then( validRtn => {
             this.validRtn = validRtn;
+            this.isToolsValidationFail = validRtn.data.toolsValidationFail ? validRtn.data.toolsValidationFail : false;
             if ( !validRtn.data.validated && ( validRtn.data.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED" ) ) {
                 let stringOfFailedSerials = "";
                 for ( let i = 0; i < validRtn.data.failedSerialNumList.length; i++ ) {
@@ -963,6 +964,9 @@ return item.enableStatus;
     }
     defaultWarningOkEvent () {}
     warningMessOkClick () {
+        if(this.isToolsValidationFail){
+            angular.element( "#shopDataModal" ).modal( "show" );
+        }
         this.warningMessOkEvent();
         this.warningMessOkEvent = this.defaultWarningOkEvent;
     }
