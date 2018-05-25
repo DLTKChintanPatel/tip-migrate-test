@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -13,11 +17,14 @@ public class GUiCustomRecords  implements java.io.Serializable {
      private long GUiCustomRecordsPk;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String RStatus;
      private String moduleName;
      private long moduleFk;
      private long moduleRev;
+     private String enableCustomDataCapture;
 
     public GUiCustomRecords() {
     }
@@ -99,9 +106,13 @@ public class GUiCustomRecords  implements java.io.Serializable {
         this.moduleRev = moduleRev;
     }
 
+    public String getEnableCustomDataCapture() {
+        return enableCustomDataCapture;
+    }
 
-
-
+    public void setEnableCustomDataCapture(String enableCustomDataCapture) {
+        this.enableCustomDataCapture = enableCustomDataCapture;
+    }
 }
 
 

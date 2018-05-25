@@ -151,6 +151,7 @@ import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -291,6 +292,9 @@ public class NonconformanceService {
 
     @Autowired
     private RiTransactDAO riTransactDAO;
+
+    @Autowired
+    InspectionUtilService inspectionUtilService;
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2004,6 +2008,8 @@ public class NonconformanceService {
             String previousResp ="";
             String previousStatus ="";
             long ncPkTemp = 0;
+            BigDecimal previousNcQtyNc = BigDecimal.ZERO;
+
             if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
                 if(ncRecord == null){
@@ -2014,6 +2020,7 @@ public class NonconformanceService {
                     previousResp = ncRecord.getNcWhoResp();
                     previousStatus = ncRecord.getNcStatus();
                     ncPkTemp = ncRecord.getNonconformPk();
+                    previousNcQtyNc = ncRecord.getNcQtyNc();
                     request.setRevision(ncRecord.getRevision()+1);
                 }
             }else if(req.isIsNcCreating()){
@@ -2033,6 +2040,7 @@ public class NonconformanceService {
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
                 }
+
                 if(req.isIsNcCreating()){
 //                    if("T".equals(ncType.getUseSerialFromSn()) && "T".equals(ncType.getForceSerialUse()) && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() <= 0)){
 //                        if("T".equals(part.getTraceBySerialNumber())){
@@ -2055,6 +2063,7 @@ public class NonconformanceService {
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(),
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
+
                 }
                 else if(req.isIsNcUpdating()){
                     if(req.isIsPaCommentsUpdating()){
@@ -2093,7 +2102,32 @@ public class NonconformanceService {
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), ncRecord.getBusinessUnit());
                     }
+
+
                 }
+
+                // rjw 5/24/18: WR-II-35481-0176.07 & 08
+                String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
+                String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
+                int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
+                int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
+                BigDecimal qtyNcr = ncRecord.getNcQtyNc().subtract(previousNcQtyNc);
+
+                if (modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !operationCode.equals("") && stepOrder > 0 && stepOrderSub > 0 ) {
+                    Date currentDBDate = dateUtils.getCurrentDBDate();
+                    inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
+                        ncRecord.getWorkOrder(),
+                        ncRecord.getBusinessUnit(),
+                        operationCode,
+                        stepOrder,
+                        stepOrderSub,
+                        null,
+                        null,
+                        qtyNcr,
+                        userInfo.getLoginId(),
+                        currentDBDate);
+                }
+
                 req.setNonconformance(ncRecord);
             }
         }else{
@@ -4477,7 +4511,7 @@ public class NonconformanceService {
                     List<NcSerialMaster> serialMasterList =  nonconformanceDAO.getNcSerialMasterByWorkOrder(workOrder.getWorkOrder(), businessUnit, ncsn);
                     serialMasters.addAll(serialMasterList);
                 }
-                nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, businessUnit, serialMasters);                
+                nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, businessUnit, serialMasters);
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
@@ -4486,7 +4520,7 @@ public class NonconformanceService {
                 nonconform.setNcQtyInsp(newCount);
                 newCount = nonconform.getNcQtyNc().subtract(deleteWoQty);
                 nonconform.setNcQtyNc(newCount);
-                nonconformanceDAO.updateNonconformance(nonconform);                
+                nonconformanceDAO.updateNonconformance(nonconform);
             }
         }
 
@@ -4501,7 +4535,7 @@ public class NonconformanceService {
                         serialMaster.setQuantity(BigDecimal.ONE);
                         serialMaster.setSn(item);
                         serialMasterList.add(serialMaster);
-                    }                
+                    }
                     nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines());
                 }
             } else {
@@ -4512,7 +4546,7 @@ public class NonconformanceService {
                 nonconform.setNcQtyInsp(newCount);
                 newCount = nonconform.getNcQtyNc().add(addedWoQty);
                 nonconform.setNcQtyNc(newCount);
-                nonconformanceDAO.updateNonconformance(nonconform);                
+                nonconformanceDAO.updateNonconformance(nonconform);
             }
         }
 
@@ -4523,7 +4557,7 @@ public class NonconformanceService {
 
         return response;
     }
-    
+
     public GetTotalNcQtyForLinkedNCResponseDTO getNonconformanceQtyTotalForLinkedNC(GetTotalNcQtyForLinkedNCRequestDTO request){
         GetTotalNcQtyForLinkedNCResponseDTO response = new GetTotalNcQtyForLinkedNCResponseDTO();
         BigDecimal totalNcQty = nonconformanceDAO.getNonconformanceQtyTotalForLinkedNC(request.getBusinessUnit(), request.getModLinkFrom(), request.getModLinkSN());

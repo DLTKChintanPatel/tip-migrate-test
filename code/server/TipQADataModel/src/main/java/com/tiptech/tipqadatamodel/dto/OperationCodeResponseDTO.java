@@ -5,8 +5,8 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class OperationCodeResponseDTO extends BaseDTO{
-    
+public class OperationCodeResponseDTO extends BaseDTO {
+
     private Long GOperationPk;
     private String operationCode;
     private String operationDesc;
@@ -43,12 +43,13 @@ public class OperationCodeResponseDTO extends BaseDTO{
     private String opControlOsp;
     private Long revision;
     private Long customPopupRevision;
+    private String useForFaiProcessing;
 
-    public OperationCodeResponseDTO(){
-        
+    public OperationCodeResponseDTO () {
+
     }
-    
-    public OperationCodeResponseDTO(GOperation gOp){
+
+    public OperationCodeResponseDTO ( GOperation gOp ) {
         GOperationPk = gOp.getGOperationPk();
         operationCode = gOp.getOperationCode();
         operationDesc = gOp.getOperationDesc();
@@ -85,293 +86,303 @@ public class OperationCodeResponseDTO extends BaseDTO{
         opControlOsp = gOp.getOpControlOsp();
         revision = gOp.getRevision();
         customPopupRevision = gOp.getCustomPopupRevision();
+        useForFaiProcessing = gOp.getUseForFaiProcessing();
     }
-    
-    public Long getGOperationPk() {
+
+    public Long getGOperationPk () {
         return GOperationPk;
     }
 
-    public void setGOperationPk(Long GOperationPk) {
+    public void setGOperationPk ( Long GOperationPk ) {
         this.GOperationPk = GOperationPk;
     }
 
-    public String getOperationCode() {
+    public String getOperationCode () {
         return operationCode;
     }
 
-    public void setOperationCode(String operationCode) {
+    public void setOperationCode ( String operationCode ) {
         this.operationCode = operationCode;
     }
 
-    public String getOperationDesc() {
+    public String getOperationDesc () {
         return operationDesc;
     }
 
-    public void setOperationDesc(String operationDesc) {
+    public void setOperationDesc ( String operationDesc ) {
         this.operationDesc = operationDesc;
     }
 
-    public String getPassFail() {
+    public String getPassFail () {
         return passFail;
     }
 
-    public void setPassFail(String passFail) {
+    public void setPassFail ( String passFail ) {
         this.passFail = passFail;
     }
 
-    public String getWarnOfOpenNc() {
+    public String getWarnOfOpenNc () {
         return warnOfOpenNc;
     }
 
-    public void setWarnOfOpenNc(String warnOfOpenNc) {
+    public void setWarnOfOpenNc ( String warnOfOpenNc ) {
         this.warnOfOpenNc = warnOfOpenNc;
     }
 
-    public String getAllowProWOpennc() {
+    public String getAllowProWOpennc () {
         return allowProWOpennc;
     }
 
-    public void setAllowProWOpennc(String allowProWOpennc) {
+    public void setAllowProWOpennc ( String allowProWOpennc ) {
         this.allowProWOpennc = allowProWOpennc;
     }
 
-    public String getAllowModsByUsr() {
+    public String getAllowModsByUsr () {
         return allowModsByUsr;
     }
 
-    public void setAllowModsByUsr(String allowModsByUsr) {
+    public void setAllowModsByUsr ( String allowModsByUsr ) {
         this.allowModsByUsr = allowModsByUsr;
     }
 
-    public BigDecimal getOperationOffset() {
+    public BigDecimal getOperationOffset () {
         return operationOffset;
     }
 
-    public void setOperationOffset(BigDecimal operationOffset) {
+    public void setOperationOffset ( BigDecimal operationOffset ) {
         this.operationOffset = operationOffset;
     }
 
-    public Long getOperationOrder() {
+    public Long getOperationOrder () {
         return operationOrder;
     }
 
-    public void setOperationOrder(Long operationOrder) {
+    public void setOperationOrder ( Long operationOrder ) {
         this.operationOrder = operationOrder;
     }
 
-    public String getRStatus() {
+    public String getRStatus () {
         return RStatus;
     }
 
-    public void setRStatus(String RStatus) {
+    public void setRStatus ( String RStatus ) {
         this.RStatus = RStatus;
     }
 
-    public Long getDefectPopupSn() {
+    public Long getDefectPopupSn () {
         return defectPopupSn;
     }
 
-    public void setDefectPopupSn(Long defectPopupSn) {
+    public void setDefectPopupSn ( Long defectPopupSn ) {
         this.defectPopupSn = defectPopupSn;
     }
 
-    public String getAppliesToIp() {
+    public String getAppliesToIp () {
         return appliesToIp;
     }
 
-    public void setAppliesToIp(String appliesToIp) {
+    public void setAppliesToIp ( String appliesToIp ) {
         this.appliesToIp = appliesToIp;
     }
 
-    public String getAppliesToRouting() {
+    public String getAppliesToRouting () {
         return appliesToRouting;
     }
 
-    public void setAppliesToRouting(String appliesToRouting) {
+    public void setAppliesToRouting ( String appliesToRouting ) {
         this.appliesToRouting = appliesToRouting;
     }
 
-    public String getAppliesToNc() {
+    public String getAppliesToNc () {
         return appliesToNc;
     }
 
-    public void setAppliesToNc(String appliesToNc) {
+    public void setAppliesToNc ( String appliesToNc ) {
         this.appliesToNc = appliesToNc;
     }
 
-    public String getAppliesToSpc() {
+    public String getAppliesToSpc () {
         return appliesToSpc;
     }
 
-    public void setAppliesToSpc(String appliesToSpc) {
+    public void setAppliesToSpc ( String appliesToSpc ) {
         this.appliesToSpc = appliesToSpc;
     }
 
-    public String getBusinessUnit() {
+    public String getBusinessUnit () {
         return businessUnit;
     }
 
-    public void setBusinessUnit(String businessUnit) {
+    public void setBusinessUnit ( String businessUnit ) {
         this.businessUnit = businessUnit;
     }
 
-    public String getUseAsDevhistRec() {
+    public String getUseAsDevhistRec () {
         return useAsDevhistRec;
     }
 
-    public void setUseAsDevhistRec(String useAsDevhistRec) {
+    public void setUseAsDevhistRec ( String useAsDevhistRec ) {
         this.useAsDevhistRec = useAsDevhistRec;
     }
 
-    public String getPreventIfPriorIncomplete() {
+    public String getPreventIfPriorIncomplete () {
         return preventIfPriorIncomplete;
     }
 
-    public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
+    public void setPreventIfPriorIncomplete ( String preventIfPriorIncomplete ) {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
 
-    public String getWhoModified() {
+    public String getWhoModified () {
         return whoModified;
     }
 
-    public void setWhoModified(String whoModified) {
+    public void setWhoModified ( String whoModified ) {
         this.whoModified = whoModified;
     }
 
-    public Date getDateModified() {
+    public Date getDateModified () {
         return dateModified;
     }
 
-    public void setDateModified(Date dateModified) {
+    public void setDateModified ( Date dateModified ) {
         this.dateModified = dateModified;
     }
 
-    public String getSnPopupType() {
+    public String getSnPopupType () {
         return snPopupType;
     }
 
-    public void setSnPopupType(String snPopupType) {
+    public void setSnPopupType ( String snPopupType ) {
         this.snPopupType = snPopupType;
     }
 
-    public Long getAttachmentGrpTemplate() {
+    public Long getAttachmentGrpTemplate () {
         return attachmentGrpTemplate;
     }
 
-    public void setAttachmentGrpTemplate(Long attachmentGrpTemplate) {
+    public void setAttachmentGrpTemplate ( Long attachmentGrpTemplate ) {
         this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
 
-    public String getRouteCode() {
+    public String getRouteCode () {
         return routeCode;
     }
 
-    public void setRouteCode(String routeCode) {
+    public void setRouteCode ( String routeCode ) {
         this.routeCode = routeCode;
     }
 
-    public String getReqToolUsage() {
+    public String getReqToolUsage () {
         return reqToolUsage;
     }
 
-    public void setReqToolUsage(String reqToolUsage) {
+    public void setReqToolUsage ( String reqToolUsage ) {
         this.reqToolUsage = reqToolUsage;
     }
 
-    public Long getMinToolsRequired() {
+    public Long getMinToolsRequired () {
         return minToolsRequired;
     }
 
-    public void setMinToolsRequired(Long minToolsRequired) {
+    public void setMinToolsRequired ( Long minToolsRequired ) {
         this.minToolsRequired = minToolsRequired;
     }
 
-    public String getLimitConfigAccess() {
+    public String getLimitConfigAccess () {
         return limitConfigAccess;
     }
 
-    public void setLimitConfigAccess(String limitConfigAccess) {
+    public void setLimitConfigAccess ( String limitConfigAccess ) {
         this.limitConfigAccess = limitConfigAccess;
     }
 
-    public String getHostMrpType() {
+    public String getHostMrpType () {
         return hostMrpType;
     }
 
-    public void setHostMrpType(String hostMrpType) {
+    public void setHostMrpType ( String hostMrpType ) {
         this.hostMrpType = hostMrpType;
     }
 
-    public String getHostOrganization() {
+    public String getHostOrganization () {
         return hostOrganization;
     }
 
-    public void setHostOrganization(String hostOrganization) {
+    public void setHostOrganization ( String hostOrganization ) {
         this.hostOrganization = hostOrganization;
     }
 
-    public Date getHostLastImportDate() {
+    public Date getHostLastImportDate () {
         return hostLastImportDate;
     }
 
-    public void setHostLastImportDate(Date hostLastImportDate) {
+    public void setHostLastImportDate ( Date hostLastImportDate ) {
         this.hostLastImportDate = hostLastImportDate;
     }
 
-    public String getLaunchExternalType() {
+    public String getLaunchExternalType () {
         return launchExternalType;
     }
 
-    public void setLaunchExternalType(String launchExternalType) {
+    public void setLaunchExternalType ( String launchExternalType ) {
         this.launchExternalType = launchExternalType;
     }
 
-    public String getOpControlFromHost() {
+    public String getOpControlFromHost () {
         return opControlFromHost;
     }
 
-    public void setOpControlFromHost(String opControlFromHost) {
+    public void setOpControlFromHost ( String opControlFromHost ) {
         this.opControlFromHost = opControlFromHost;
     }
 
-    public String getOpControlInspection() {
+    public String getOpControlInspection () {
         return opControlInspection;
     }
 
-    public void setOpControlInspection(String opControlInspection) {
+    public void setOpControlInspection ( String opControlInspection ) {
         this.opControlInspection = opControlInspection;
     }
 
-    public String getOpControlManufacturing() {
+    public String getOpControlManufacturing () {
         return opControlManufacturing;
     }
 
-    public void setOpControlManufacturing(String opControlManufacturing) {
+    public void setOpControlManufacturing ( String opControlManufacturing ) {
         this.opControlManufacturing = opControlManufacturing;
     }
 
-    public String getOpControlOsp() {
+    public String getOpControlOsp () {
         return opControlOsp;
     }
 
-    public void setOpControlOsp(String opControlOsp) {
+    public void setOpControlOsp ( String opControlOsp ) {
         this.opControlOsp = opControlOsp;
     }
 
-    public Long getRevision() {
+    public Long getRevision () {
         return revision;
     }
 
-    public void setRevision(Long revision) {
+    public void setRevision ( Long revision ) {
         this.revision = revision;
     }
 
-    public Long getCustomPopupRevision() {
+    public Long getCustomPopupRevision () {
         return customPopupRevision;
     }
 
-    public void setCustomPopupRevision(Long customPopupRevision) {
+    public void setCustomPopupRevision ( Long customPopupRevision ) {
         this.customPopupRevision = customPopupRevision;
     }
+
+    public String getUseForFaiProcessing () {
+        return useForFaiProcessing;
+    }
+
+    public void setUseForFaiProcessing ( String useForFaiProcessing ) {
+        this.useForFaiProcessing = useForFaiProcessing;
+    }
+
 }

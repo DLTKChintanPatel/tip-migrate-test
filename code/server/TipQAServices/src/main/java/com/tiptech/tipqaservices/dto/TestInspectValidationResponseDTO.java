@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import java.util.List;
 
 public class TestInspectValidationResponseDTO extends BaseDTO {
@@ -10,6 +11,7 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
     private boolean askToContinue;
     private boolean createNc;
     private List<String> failedSerialNumList;
+    private List<WorkOrderOperationsResponseDTO> workOrderOperationsList;
 
     public boolean getValidated() {
         return validated;
@@ -43,6 +45,12 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
         this.failedSerialNumList = failedSerialNumList;
     }
 
+    public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsList() {
+        return workOrderOperationsList;
+    }
 
-    
+    public void setWorkOrderOperationsList(List<WorkOrderOperationsResponseDTO> workOrderOperationsList) {
+        this.workOrderOperationsList = workOrderOperationsList;
+    }
+
 }
