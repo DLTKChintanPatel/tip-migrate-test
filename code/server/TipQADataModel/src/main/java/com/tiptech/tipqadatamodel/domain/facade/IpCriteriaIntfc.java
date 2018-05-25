@@ -12,5 +12,9 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public Long getMinimumDecimalPrecision();
     
     public void setMinimumDecimalPrecision(Long minDecimalPrecision);
+    
+    public String getFirstarticle();
+    
+    public void setFirstarticle( String firstarticle );
 }
 
