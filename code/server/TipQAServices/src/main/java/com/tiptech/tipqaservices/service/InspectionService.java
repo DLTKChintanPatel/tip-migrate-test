@@ -2399,8 +2399,23 @@ public class InspectionService {
                     long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
                     inspectionSaveCritDTO.setNumResultSn(numResultSn);                    
                 }
-            }
+            }    
+
+            // rjw: WR-II-35481-0100.01 > not sure how we're getting to this state
+            //  where you can edit Results without it being started but it's 
+            //  happening. This should be reviewed for value once the kinks are
+            //  worked out of IP
+            if ("W".equals(ipRecord.getInspStatus())) {
+                ipRecord.setRevision(ipRecord.getRevision() + 1);
+                ipRecord.setInspStatus("S");
+                ipRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
+                ipRecord.setDateModified(currentDBDate);
+                ipRecord.setStartedBy(saveInspectionRowRequestDTO.getLoginId());
+                ipRecord.setDateInsp(dateUtils.getCurrentDBDate());                
+                inspectionDAO.saveIpRecord(ipRecord);
+            }                        
         }
+        
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
             logger.debug("saveInspectionRow Attempting to release the record lock in IP");
             RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
