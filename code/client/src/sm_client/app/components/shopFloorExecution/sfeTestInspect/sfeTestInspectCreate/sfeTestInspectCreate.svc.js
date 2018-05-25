@@ -589,6 +589,12 @@ class sfeTestInspectCreateService {
             }
         };
     }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    
     // End controller init functions
     //******************************************************************************************
     static factory(dataService, $q) {
