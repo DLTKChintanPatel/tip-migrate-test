@@ -1038,7 +1038,8 @@ class DataService {
             "traceableElements": traceableElements,
             "operationCode":     operationCode,
             "stepOrder":         stepOrder,
-            "stepOrderSub":      stepOrderSub
+            "stepOrderSub":      stepOrderSub,
+            "isFromSFE":         true
         };
         return this.doPut( 'appendToNonconformance', params, true );
     }

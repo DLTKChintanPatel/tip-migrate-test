@@ -89,6 +89,9 @@ class IpInspectResultController extends IpInspectController{
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 self.modified = false;
                 this.bindDataToScreen();
+                // if(this.state.previousState.name == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy"){
+                //     create
+                // }
             }
         });
     }
@@ -805,7 +808,7 @@ class IpInspectResultController extends IpInspectController{
         if (!this.traceableRecord) {  //For Non-serialized W/O all criteria are used to generate the NC.
             this.allCriteriaUsed = true; 
             this.selectedCriteria = angular.merge([], this.criteriaSelectGridData);
-            this.generateNC();
+            this.addToExistingNcOrCreateNC();
         } else {
             if(this.criteriaSelectGridData && this.criteriaSelectGridData.length == 1){
                 this.addToExistingNcOrCreateNC()
@@ -915,9 +918,22 @@ class IpInspectResultController extends IpInspectController{
             this.getNcTypeListForNCCreation()
         }
         else{
+            if(this.traceableRecord){
+                this.onclickCreateNC();
+            }
+            else{
+                this.generateNC()
+            }
+        }
+    }
+
+    ncTypeSelectClickOk(){
+        if(this.traceableRecord){
             this.onclickCreateNC();
         }
-        
+        else{
+            this.generateNC();
+        }
     }
 
     getNcTypeListForNCCreation(){
@@ -939,7 +955,7 @@ class IpInspectResultController extends IpInspectController{
                         }
                         else if(data.ncTypeList.length == 1){
                             this.selectedNcType = this.ncTypeListGridData[0]
-                            this.onclickCreateNC();
+                            this.ncTypeSelectClickOk();
                         }
                     }
                     else{
@@ -1332,6 +1348,7 @@ class IpInspectResultController extends IpInspectController{
             errorMessage = errorMessage.concat("Nonconforming Quantity must be less than or equal to the Lot Quantity.");            
         }
         if (errorMessage === ""){
+            angular.element("#ncQtySelect").modal("hide");
             if (this.tempNonconformanceListDto) {
                 this.tempNonconformanceListDto.inspectionQty = this.inspectionQty;
                 this.tempNonconformanceListDto.ncQty = this.ncQty;          

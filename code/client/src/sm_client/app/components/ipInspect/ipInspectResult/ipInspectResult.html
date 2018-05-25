@@ -49,7 +49,7 @@
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ng-disabled="vm.isCreateNcDisable"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
@@ -138,7 +138,7 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()" ng-disabled="vm.isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].REVERSE}}</div></button>
@@ -280,7 +280,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.onClickCancel()">Cancel</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
                 <button id="createOrUpdateNc" type="button" class="btn btn-default" ng-click="vm.createNonSNNCFromIP()">Create NC</button>            
             </div>
         </div>

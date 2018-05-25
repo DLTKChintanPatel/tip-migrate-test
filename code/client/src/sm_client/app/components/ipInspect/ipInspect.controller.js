@@ -1323,7 +1323,7 @@ class IpInspectController extends ComponentController {
         this.dataService.getNcRecord( reqParams )
             .then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.setIpInspectMessage(data.data.message);
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
                 } 
                 else{ 
@@ -1370,10 +1370,12 @@ class IpInspectController extends ComponentController {
             "ncQtyInsp":         ncInspQty,
             "ncQtyNc":           ncQtyNc,
             "ncLotQty":          ncLotQty,
+            "isFromSFE":         true,
+            "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
         };
         this.dataService.nonconformanceCreateFromLinked(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message
+                this.setIpInspectMessage(data.data.message);
                 angular.element("#ipInspectWarn").modal('show');
             }
             else{
