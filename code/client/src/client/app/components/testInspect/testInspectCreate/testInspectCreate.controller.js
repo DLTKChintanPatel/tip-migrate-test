@@ -857,6 +857,9 @@ class TestInspectCreateController extends TestInspectController {
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( response => {
             this.dataObject.ncsn = null;  //Clear out any saved nonconformance.
+            if (response.data.messageType && response.data.messageType == "ERROR") {
+                this.$state.go('error', { data: response.data.message });
+            } else {
             if (this.needsFailChain){  //TI record needs to generate a Fail Chain (FC)
                 if (this.isMultiple && !this.dataObject.isMultipleDefectFC){  //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
                     this.dataObject.isMultipleDefectFC = true;
@@ -937,6 +940,7 @@ class TestInspectCreateController extends TestInspectController {
                     this.navBack();
                 }
             }
+        }
         });
     }
     clearComponents(){
