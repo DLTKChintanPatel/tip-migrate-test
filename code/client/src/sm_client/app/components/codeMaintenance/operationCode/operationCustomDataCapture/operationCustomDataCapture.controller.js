@@ -17,7 +17,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             self.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
+            self.screenIsViewOnly = false;
             self.initializeVariables();
+            self.loadElements();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.updateCustomDataCaptureActivation();
@@ -112,9 +114,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                             }
                         }
                     }
-                    this.applyUserAccess();
                     this.loadUILayout();
                 }
+                this.applyUserAccess();
+                let self = this;
+                setTimeout(function(){ 
+                    self.isDataModified = false;
+                }, 250);
             }
         } );
         this.initUISortingOptions();
@@ -171,8 +177,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     openCustomElementEditingModal ( element ) {
         for ( let i = 0; i < this.elementTypes.length; i++ ) {
-            if ( this.elementTypes[0].id == element.elementType ) {
-                this.selectedElementType = this.elementTypes[0];
+            if ( this.elementTypes[i].id == element.elementType ) {
+                this.selectedElementType = this.elementTypes[i];
             }
         }
         this.guiElementsPk = element.guiElementsPk;
