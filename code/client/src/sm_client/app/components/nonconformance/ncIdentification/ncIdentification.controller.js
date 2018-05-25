@@ -477,6 +477,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.handleValidationErrors( message );
                         } else {
                             this.getNcRecordInfo( data );
+                            super.ncDataWasSaved ();
                         }
                     } );
             }

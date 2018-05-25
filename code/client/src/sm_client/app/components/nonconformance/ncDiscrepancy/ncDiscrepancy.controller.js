@@ -1014,8 +1014,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             self.ncData.nclines = data.ncLineList;
                             self.ncLineItem = self.getNCLine( self.scope.currentNumber );
-                            self.domain.isNcUpdating = false;
-                            self.domain.isNcCreating = false;
+                            super.ncDataWasSaved ();
                             self.dataLoading = true;
                             self.updateViews();
                             setTimeout( function () {
@@ -1916,7 +1915,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData ) {
+        if ( this.serialAssignGridData && this.ncData.serialized) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
