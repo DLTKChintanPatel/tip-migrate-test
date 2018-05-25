@@ -451,28 +451,28 @@ class ComponentController {
                     this.assignUILayoutAttachmentBarSettings(element);
                 }
                 if (element.attachmentSaveEventName) {
-                    element.attachmentSaveEvent = (attachmentGrp) => { this[element.attachmentSaveEventName](attachmentGrp) };
+                    element.attachmentSaveEvent = (attachmentGrp) => { this[element.attachmentSaveEventName](attachmentGrp); };
                 }
                 if (element.ngChangeEventName) {
-                    element.ngChangeEvent = (bindValue, id) => { this[element.ngChangeEventName](bindValue, id) };
+                    element.ngChangeEvent = (bindValue, id) => { this[element.ngChangeEventName](bindValue, id); };
                 }
                 if (element.ngBlurEventName) {
-                    element.ngBlurEvent = () => { this[element.ngBlurEventName]() };
+                    element.ngBlurEvent = () => { this[element.ngBlurEventName](); };
                 }
                 if (element.ngClickEventName) {
-                    element.ngClickEvent = (id) => { this[element.ngClickEventName](id) };
+                    element.ngClickEvent = (id) => { this[element.ngClickEventName](id); };
                 }
                 if (element.ngClickEvent2Name) {
-                    element.ngClickEvent2 = (id) => { this[element.ngClickEvent2Name](id) };
+                    element.ngClickEvent2 = (id) => { this[element.ngClickEvent2Name](id); };
                 }
                 if (element.zoomMemoEventName) {
-                    element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id) };
+                    element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id); };
                 }
                 if (element.drilldownClickEventName) {
-                    element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id) };
+                    element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id); };
                 }
                 if (element.ngEnterEventName) {
-                    element.ngEnterEvent = (id) => { this[element.ngEnterEventName](id) };
+                    element.ngEnterEvent = (id) => { this[element.ngEnterEventName](id); };
                 }
             });
         }
