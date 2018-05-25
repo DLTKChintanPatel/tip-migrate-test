@@ -64,11 +64,11 @@ export function showInfoDrilldown(pageScope, caption, params){
 
     return pageScope.dataService.getInfoDrilldownData(params).then(data =>{
         let result = [];
-
+        console.log(`DRILLDOWN SUCCESS: ${JSON.stringify(data)}`);
 
         if(data.data.message){
             warningMessage = data.data.message;
-            angular.element('#warningMessage').modal('show');
+            angular.element('#drilldownWarningMessage').modal('show');
             return result;
         } else {
             infoDrilldownData = data.data.items;
@@ -76,6 +76,8 @@ export function showInfoDrilldown(pageScope, caption, params){
 
             return result;
         }
+    }, data => {
+        console.log(`DRILLDOWN ERROR: ${JSON.stringify(data)}`);
     });
 }
 
