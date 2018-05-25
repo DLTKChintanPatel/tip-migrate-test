@@ -58,7 +58,6 @@ public class CustomDataCaptureService {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
         if(customRecord == null){
-            //create one
             customRecord = new GUiCustomRecords();
             this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
         }
@@ -93,6 +92,32 @@ public class CustomDataCaptureService {
         GUiCustomRecords latestCustomRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
+        return response;
+    }
+    
+    public CustomElementCreateResponseDTO copyElementsToNewRecord(List<CustomElementDTO> oldElements, long moduleFk, long moduleRev, String moduleName, String loginId, String enableCustomDataCapture) throws SQLException{
+        CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
+        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(moduleFk, moduleRev);
+        if(customRecord == null){
+            //create one
+            customRecord = new GUiCustomRecords();
+            this.initNewCustomRecord(customRecord, moduleName, moduleFk, moduleRev);
+            customRecord.setWhoModified(loginId);
+            customRecord.setEnableCustomDataCapture(enableCustomDataCapture);
+            customRecord.setDateModified(dateUtils.getCurrentDBDate());
+            boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
+            if(success){
+                for(CustomElementDTO oldElement : oldElements){
+                    GUiElements newElement = new GUiElements();
+                    String[] propertiesToIgnore = { "GUiElementsPk", "elementId" , "revision", "attributes"};
+                    PropertyHelper.copyProperties(oldElement, newElement, propertiesToIgnore);
+                    newElement.setGUiCustomRecordsFk(customRecord.getGUiCustomRecordsPk());
+                    newElement.setRevision(1);
+                    newElement.setRStatus("A");
+                    customElementDao.createCustomElement(newElement, oldElement.getAttributes());
+                }
+            }
+        }
         return response;
     }
     
