@@ -3,6 +3,7 @@ import angular from 'angular';
 import 'angular-ui-router';
 import sfeTestInspectCreateComponent from './sfetestinspectcreate.component';
 import sfeTestInspectCreateService from './sfetestinspectcreate.svc';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -12,7 +13,8 @@ import attachmentBarModule from '../../../attachmentBar/attachmentBar';
 
 let sfeTestInspectCreateModule = angular.module('sfetestinspectcreate', [
 	'attachmentBar', 
-    'ui.router'
+    'ui.router',
+    'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -310,6 +310,8 @@
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
+                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                    </div
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -660,3 +662,5 @@
         </div>
     </div>
 </div>
+
+<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>

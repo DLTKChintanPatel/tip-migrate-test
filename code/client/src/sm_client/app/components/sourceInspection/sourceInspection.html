@@ -23,6 +23,9 @@
     <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
     <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.whoResp}}">{{vm.whoResp}}</div>
     <div class="hidden-xs" style="display: inline-block;">
+        <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.whoResp, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
+    </div>
+    <div class="hidden-xs" style="display: inline-block;">
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div>
     <div class="pull-right">
@@ -227,6 +230,7 @@
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.internalContact" class="form-control" maxlength="8">
+                                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.internalContact, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                                     </div>
                                 </div>
                                 <div class="col-sm-12" ng-if="vm.invalidContacts">
@@ -262,6 +266,9 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
+                    </div>
+                    <div class="hidden-xs" style="display: inline-block;">
+                        <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.newWhoResp, vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
                     </div>
                 </div>
                 <div>
@@ -347,3 +354,5 @@
         </div>
     </div>
 </div>
+
+<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>

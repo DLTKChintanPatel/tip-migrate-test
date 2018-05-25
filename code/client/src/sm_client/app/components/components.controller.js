@@ -7,6 +7,7 @@ import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
 import GridController from './grid/grid.controller';
 import Enums from './common/enums'
+import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
 
 /** Contains the USER information */
 const USER = new WeakMap();
@@ -525,9 +526,9 @@ class ComponentController {
         1) User should be able to see newly added element in default layout which is not present in saved layout
         2) If we remove element from default layout, we don't need to display it in screen even though saved layout has that element
         3) Element is moved from other section in saved layout.
-        4) Element is moved to other section in saved layout. 
+        4) Element is moved to other section in saved layout.
         **/
-        
+
         let mergedLayout = angular.copy(defaultLayout);
 
         //Case 1
@@ -538,7 +539,7 @@ class ComponentController {
             //Before adding into missing array, need to check if element is present in other sections
             if(savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements[defaultLayoutTemp[i]]){
                 //It means element is newly added in current section which is not available in saved layout
-                missingElementInSavedLayout.push(defaultLayoutTemp[i]); 
+                missingElementInSavedLayout.push(defaultLayoutTemp[i]);
             }
         }
         //Case 2 - This case is handled automaticaly
@@ -562,7 +563,7 @@ class ComponentController {
             }
         }
         //Add newly added missing elements found in case 1
-        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout); 
+        savedLayoutIds = savedLayoutIds.concat(missingElementInSavedLayout);
 
         //Sort the final layout using the order of saved layout "savedLayoutIds"
         mergedLayout.sort(function(x,y){
@@ -844,13 +845,7 @@ class ComponentController {
 
 
     isNullOrEmpty(field){
-        if(!field){
-            if(field == 0){
-                return false;
-            }
-            return true;
-        }
-        return false
+        return (field == null || field == '' || field == 0);
     }
 
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/
@@ -923,28 +918,28 @@ class ComponentController {
         this.auditTrailGridHeaders = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName;
-        } 
+        }
     }
 
     initAuditTrailGridContainers(){
         this.auditTrailGridContainers = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
-        } 
+        }
     }
 
     initAuditTrailGridConfigs(){
         this.auditTrailGridConfigs = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i);
-        } 
+        }
     }
 
     initAuditTrailGridData(){
         this.auditTrailGridData = {};
         for(let i =0; i< this.allAuditTrails.length; i++){
             this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
-        } 
+        }
     }
 
     initAuditTrailMemoAttach() {
@@ -977,7 +972,7 @@ class ComponentController {
                 self.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName;
                 let gridInstance  = getGridInstance(self.auditTrailGridContainers[i]);
                 gridInstance.refresh();
-            } 
+            }
         }
     }
 
@@ -1049,6 +1044,18 @@ class ComponentController {
         return dataFromDb.rowData;
     }
 
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if (!this.isNullOrEmpty(value) && type != null ) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown( this, caption, params );
+        }
+    }
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

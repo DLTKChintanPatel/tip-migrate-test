@@ -23,7 +23,6 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -2685,22 +2684,6 @@ class NcIdentificationController extends NonconformanceController {
     openReleasedByLoginFindForm () {
         this.physicalAccountLoginIdCaller = "releasedBy";
         this.openPhysicalAccountabilityLoginFindForm();
-    }
-
-    showLoginInfoDrilldown () {
-        $log.info( 'infoDrillDown' );
-        angular.element( '#infoDrilldownModal' ).modal( 'show' );
-        showLoginDrilldown( this );
-    }
-
-    viewInfoDrilldown ( value, caption, type ) {
-        //caption is the title for said drilldown
-        let params = {
-            "drilldownValue": value,
-            "businessUnit":   this.userData.businessUnit,
-            "drilldownType":  type
-        };
-        showInfoDrilldown( this, caption, params );
     }
 
     openLocationForm () {

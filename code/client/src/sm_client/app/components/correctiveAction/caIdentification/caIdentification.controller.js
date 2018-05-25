@@ -460,6 +460,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caInspector",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownCaInspector"
             },
              {
                 id: "caDrawRev",
@@ -559,6 +561,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "whoModified",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownWhoModified"
             },
             {
                 id: "dateModified",
@@ -609,6 +613,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 ngClickEventName: "projectFindForm",
             },
         ];
+    }
+
+    drilldownCaInspector() {
+        this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownWhoModified() {
+        this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     loadCAIdentificationData() {
