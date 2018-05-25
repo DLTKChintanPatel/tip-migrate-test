@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
-import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -130,9 +129,6 @@ public class InspectionService {
     @Autowired
     private DateUtils dateUtils;
     
-    @Autowired
-    private DispositionCodesDAO dispositionCodesDAO;
-
     @Autowired
     private InspectionDAO inspectionDAO;
 
@@ -584,7 +580,11 @@ public class InspectionService {
         PropertyHelper.copyProperties( reqRec, ipRec, ignoreArray );
         List<String> buList =  businessUnitService.getBusinessUnitList( reqRec.getBusinessUnit() );
         
-        String[] procCodes = (String[]) req.getProcessCodeList().toArray();
+        List<String> procList = req.getProcessCodeList();
+        String[] procCodes =  new String[0];
+        if ( procList != null ) {
+            procCodes = procList.toArray( procCodes );
+        }
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRec.getBusinessUnit() );
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
         
@@ -1325,6 +1325,18 @@ public class InspectionService {
             inspectionCriteriaDTO.setDefectLocation(ipResult.getDefectLocation());
 
             inspectionCriteriaDTO.setAttachmentGrp(ipResult.getInstAttachmentGrp());
+            
+            // get firstarticle flag
+            ipCriteria = null;
+            ipCriteria = inspectionDAO.getCriteria ( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit() );
+            if ( ipCriteria == null ) {
+                ipCriteria = inspectionDAO.getCriteria( ipResult.getCritSn(), ipResult.getCritRev(), ipResult.getOriginatingBusinessUnit(), true );
+            }
+            if ( ipCriteria != null ) {
+                inspectionCriteriaDTO.setFirstarticle( ipCriteria.getFirstarticle() );
+            } else {
+                inspectionCriteriaDTO.setFirstarticle( "F" );
+            }
 
             // get Memo Text
             if (!isNull(inspectionCriteriaDTO.getResultMtsn()) && inspectionCriteriaDTO.getResultMtsn() != 0) {
@@ -1530,7 +1542,6 @@ public class InspectionService {
                 throw new IllegalArgumentException(DebugUtility.objToString(ipType, IpType.class));
             }
             if ( "T".equals( ipType.getUseDefIfnoCrit() ) ) {
-                String businessUnitForCriteria = null;
                 int idx = buList.size() - 1;
                 List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( buList.get( idx ), ipRec.getIptype() );
                 criteriaDTOList.addAll( loadDefaultCriteria(defaultCriteriaList, lotQty, ipType, buList.get( 0 ) ) );
@@ -2122,6 +2133,8 @@ public class InspectionService {
         logger.log(Level.DEBUG, "saveInspectionRow Start. Business Unit=" + saveInspectionRowRequestDTO.getBusinessUnit() + " IPSN="+saveInspectionRowRequestDTO.getIpsn());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
+        IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());
+
         if (ipRecord == null) {
             logger.debug("saveInspectionRow, Did not find IP Record.");                   
             ipRecord = new IpRecord();
@@ -2223,7 +2236,8 @@ public class InspectionService {
                 transactionDAO.saveIpTransact(ipTransact);
                 //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                 //SnTrans record when the NC is completed.
-                if (saveInspectionRowRequestDTO.isIsCompleting() && !"N".equals(ipTransact.getMrpStatus())) {
+                // WR-II-35481-0098.02 - only create if ipType param enabled
+                if (saveInspectionRowRequestDTO.isIsCompleting() && "T".equals(ipType.getCreateSnTransRecord()) && !"N".equals(ipTransact.getMrpStatus())) {
                     logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
                     writeSnTestInspectRecord(ipRecord, ipTransact);
                 }
@@ -2502,9 +2516,16 @@ public class InspectionService {
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-         if (!"".equals(ipTransact.getSerialNum())) {
+        boolean isReinspect = ("T".equals(ipRecord.getReinspect()) || ipTransact.getChildNcsn() != null);
+        if (!"".equals(ipTransact.getSerialNum())) {
                 snProcRequestDTO.getSerialnum().add(ipTransact.getSerialNum());
-         }
+                if (isReinspect) {
+                    isReinspect = snProcService.getIsReinspect(ipRecord.getWorkOrder(), 
+                            ipRecord.getOperationCode(), ipRecord.getStepOrder(), 
+                            ipRecord.getStepOrderSub(), ipTransact.getSerialNum(),
+                            businessUnit);
+                }
+        }
         snProcRequestDTO.setBusinessUnit(businessUnit);
         snProcRequestDTO.setPartNumber(ipRecord.getPartNumber());
         snProcRequestDTO.setWorkOrder(ipRecord.getWorkOrder());
@@ -2513,7 +2534,8 @@ public class InspectionService {
         //mwi 4/26/2016 #32380 added check for Child NCSN.  For failed crit rows, we will write the SnTrans record 
         //out when the NC is completed at which point the reinspect is True for the SnTrans record.  The IpRecord 
         //should not be updated.
-        snProcRequestDTO.setReinspect("T".equals(ipRecord.getReinspect()) || ipTransact.getChildNcsn() != null);
+        // WR-II-35481-0098.04
+        snProcRequestDTO.setReinspect(isReinspect);
         snProcRequestDTO.setStepOrder(ipRecord.getStepOrder());
         snProcRequestDTO.setStepOrderSub(ipRecord.getStepOrderSub());
         if (ipRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 1) {
