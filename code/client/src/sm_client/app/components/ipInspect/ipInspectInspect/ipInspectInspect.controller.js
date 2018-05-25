@@ -3,7 +3,7 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import moment from 'moment';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
@@ -44,7 +44,7 @@ class IpInspectInspectController extends IpInspectController {
         }
 
         var self = this;
-        $scope.$on( 'IP_RECORD_SAVE', function ( event, arg ) {
+        $scope.$on( 'IP_RECORD_SAVE', function () {
             //self.validateCriteria();
             self.saveRow( self.selectedCriteria );
         } );
@@ -185,7 +185,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.defer.done( data => {
                     if ( data == true ) {
                         var saveDefer = this.saveRow( this.selectedCriteria );
-                        saveDefer.then( dat => {
+                        saveDefer.then( () => {
                             let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                             this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
                             this.selectedRowIndex = currentRow;
@@ -782,7 +782,7 @@ class IpInspectInspectController extends IpInspectController {
         pos = pos + timeStamp.length;
         if ( browser == "ie" ) { // pre IE9
             input.focus();
-            var range = document.selection.createRange();
+            range = document.selection.createRange();
             range.moveStart( "character", -input.value.length );
             range.moveStart( "character", pos );
             range.moveEnd( "character", 0 );
@@ -847,7 +847,6 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     getIpToolUsageGridConfig ( lang ) {
-        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ipInspectService.getIpToolUsageColumns( lang );
         gridConfig.columnAutoWidth = true;
@@ -928,10 +927,8 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     addRemainingMeasurement () {
-        let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
-
         //get critlist to tell amount of current rows;
-        var critList = this.ipInspectInspectionGridData.filter( c =>{
+        this.ipInspectInspectionGridData.filter( c =>{
             return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
         } );
     }
@@ -1077,20 +1074,21 @@ class IpInspectInspectController extends IpInspectController {
                 "isBlankInstRevised":           false,
                 "isSuppressedCriteriaClearing": false
             };
-            if ( !rowData.isNewCriteriaRow ) {rowData.isNewCriteriaRow = false;
-}
-            if ( !rowData.isNewMeasurement )
-            {
-rowData.isNewMeasurement = false;
-}
-            if ( !rowData.isTextRevised )
-            {
-rowData.isTextRevised = false;
-}
-            if ( !rowData.isBlankInstRevised ) {rowData.isBlankInstRevised = false;
-}
-            if ( !rowData.isSuppressedCriteriaClearing ) {rowData.isSuppressedCriteriaClearing = false;
-}
+            if ( !rowData.isNewCriteriaRow ) {
+                rowData.isNewCriteriaRow = false;
+            }
+            if ( !rowData.isNewMeasurement ) {
+                rowData.isNewMeasurement = false;
+            }
+            if ( !rowData.isTextRevised ) {
+                rowData.isTextRevised = false;
+            }
+            if ( !rowData.isBlankInstRevised ) {
+                rowData.isBlankInstRevised = false;
+            }
+            if ( !rowData.isSuppressedCriteriaClearing ) {
+                rowData.isSuppressedCriteriaClearing = false;
+            }
 
             this.processResultsRemarks( rowData );
 
@@ -1114,6 +1112,7 @@ rowData.isTextRevised = false;
             this.recordEdited = false;
             this.domain.setFlagChange( false );
             this.resetSaveChecks();
+            super.ipDataWasSaved();
         } );
     }
 
@@ -1147,22 +1146,21 @@ rowData.isTextRevised = false;
                     "isBlankInstRevised":           false,
                     "isSuppressedCriteriaClearing": false
                 };
-                if ( !rowData[i].isNewCriteriaRow ) {rowData[i].isNewCriteriaRow = false;
-}
-                if ( !rowData[i].isNewMeasurement ) {rowData[i].isNewMeasurement = false;
-}
-                if ( !rowData[i].isTextRevised )
-                {
-rowData[i].isTextRevised = false;
-}
-                if ( !rowData[i].isBlankInstRevised )
-                {
-rowData[i].isBlankInstRevised = false;
-}
-                if ( !rowData[i].isSuppressedCriteriaClearing )
-                {
-rowData[i].isSuppressedCriteriaClearing = false;
-}
+                if ( !rowData[i].isNewCriteriaRow ) {
+                    rowData[i].isNewCriteriaRow = false;
+                }
+                if ( !rowData[i].isNewMeasurement ) {
+                    rowData[i].isNewMeasurement = false;
+                }
+                if ( !rowData[i].isTextRevised ) {
+                    rowData[i].isTextRevised = false;
+                }
+                if ( !rowData[i].isBlankInstRevised ) {
+                    rowData[i].isBlankInstRevised = false;
+                }
+                if ( !rowData[i].isSuppressedCriteriaClearing ) {
+                    rowData[i].isSuppressedCriteriaClearing = false;
+                }
 
                 this.processResultsRemarks( rowData[i] );
 
@@ -1187,6 +1185,7 @@ rowData[i].isSuppressedCriteriaClearing = false;
             this.recordEdited = false;
             this.domain.setFlagChange( false );
             this.resetSaveChecks();
+            super.ipDataWasSaved();
         } );
     }
 
@@ -1219,8 +1218,9 @@ rowData[i].isSuppressedCriteriaClearing = false;
             default:
                 $log.warn( "Unknown preloadQtyType value when evaluating deletion of measurement row." );
         }
-        if ( numRows < 1 ) {numRows = 1;
-}
+        if ( numRows < 1 ) {
+            numRows = 1;
+        }
         let response = {
             "numRows":      numRows,
             "rowsPerPiece": rpp //For looping, to count pieces.
