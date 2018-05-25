@@ -752,8 +752,7 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         let self = this;
                         this.ncData.nclinesD = data.ncLineDList;
-                        this.domain.isNcUpdating = false;
-                        this.domain.isNcCreating = false;
+                        super.ncDataWasSaved ();
                         self.dataLoading = true;
 
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );

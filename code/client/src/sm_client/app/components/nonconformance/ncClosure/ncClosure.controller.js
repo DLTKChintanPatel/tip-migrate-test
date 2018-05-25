@@ -419,8 +419,7 @@ class ncClosureController extends NonconformanceController {
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.ncData.nclinesCls = data.ncLineClsList;
-                        this.domain.isNcUpdating = false;
-                        this.domain.isNcCreating = false;
+                        super.ncDataWasSaved ();
                         self.dataLoading = true;
 
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );

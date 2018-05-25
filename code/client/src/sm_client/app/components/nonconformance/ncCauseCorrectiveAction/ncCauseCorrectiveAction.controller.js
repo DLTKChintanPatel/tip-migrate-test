@@ -364,8 +364,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     } else {
                         let self = this;
                         this.ncDomainData.nclinesCaCo = data.ncLineCList;
-                        this.domain.isNcUpdating = false;
-                        this.domain.isNcCreating = false;
+                        super.ncDataWasSaved ();
                         self.dataLoading = true;
                         this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
                         this.updateViews();

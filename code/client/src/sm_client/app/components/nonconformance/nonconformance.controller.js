@@ -244,6 +244,7 @@ class NonconformanceController extends ComponentController {
     }
 
     saveAndCleanup ( request, cleanup ) {
+        this.ncDataWasSaved() ;
         return this.dataService.saveAndCleanupNc( request, cleanup );
     }
 
@@ -573,6 +574,14 @@ class NonconformanceController extends ComponentController {
         } else {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
             angular.element( '#warningMessNc' ).modal( 'show' );
+        }
+    }
+
+    ncDataWasSaved () {
+        this.domain.isNcCreating = false;
+        this.domain.isNcUpdating = false;
+        if ( this.domain.externalDomain ) {
+            this.domain.externalDomain.refreshData = true;
         }
     }
 }
