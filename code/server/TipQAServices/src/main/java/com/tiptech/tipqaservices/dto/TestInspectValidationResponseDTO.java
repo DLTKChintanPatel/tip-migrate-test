@@ -12,6 +12,7 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
     private boolean createNc;
     private List<String> failedSerialNumList;
     private List<WorkOrderOperationsResponseDTO> workOrderOperationsList;
+    private boolean toolsValidationFail;
 
     public boolean getValidated() {
         return validated;
@@ -53,4 +54,12 @@ public class TestInspectValidationResponseDTO extends BaseDTO {
         this.workOrderOperationsList = workOrderOperationsList;
     }
 
+    public boolean isToolsValidationFail() {
+        return toolsValidationFail;
+    }
+
+    public void setToolsValidationFail(boolean toolsValidationFail) {
+        this.toolsValidationFail = toolsValidationFail;
+    }
+    
 }

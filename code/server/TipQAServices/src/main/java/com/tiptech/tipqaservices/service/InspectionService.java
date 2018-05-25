@@ -1,4 +1,4 @@
-// LINT_TAG 27DC08401F3A93BF4DF029253DC79312376288BC64F50DBAC06DD2BEAE34EABA
+// LINT_TAG 9AE7FBE79C7C701514DB5BAD68E26790A53DE3EB71F37160DCDE79F82301E1A3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2134,6 +2134,8 @@ public class InspectionService {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         IpRecord ipRecord = inspectionDAO.getIpRecord(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
         IpType ipType = inspectionDAO.getIpType(ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit());
+        boolean isSerializedInspection = (saveInspectionRowRequestDTO.getSerialNumbers() != null && !saveInspectionRowRequestDTO.getSerialNumbers().isEmpty());
+        boolean writeWoUpdates = false;
 
         if (ipRecord == null) {
             logger.debug("saveInspectionRow, Did not find IP Record.");                   
@@ -2163,7 +2165,7 @@ public class InspectionService {
             inspectionDAO.saveIpRecord(ipRecord);
             logger.debug("IPRecord saved successfully :"+ipRecord);
             BigDecimal inspectionQtyToAddOrRemove = new BigDecimal(BigInteger.ZERO);
-            if(saveInspectionRowRequestDTO.getSerialNumbers() != null && !saveInspectionRowRequestDTO.getSerialNumbers().isEmpty()){
+            if (isSerializedInspection) {
                 for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()){
                //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
                 //    BigDecimal tempQtyDifference = (ipRecord.getQtyAccepted().subtract(saveInspectionRowRequestDTO.getQtyAccepted())).abs();
@@ -2172,12 +2174,7 @@ public class InspectionService {
                 //    }else if(ipRecord.getQtyAccepted().compareTo(saveInspectionRowRequestDTO.getQtyAccepted()) == 1){
                 //        acceptedQty = BigDecimal.ZERO.subtract(tempQtyDifference);
                 //    }
-                    boolean isPassed = false;
-                    if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
-                        isPassed = true;
-                    }else if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A")){
-                        isPassed = false;
-                    }
+                    boolean isPassed = (serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A"));
                     if(serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("A") || serialNumberSaveDTO.getMrpStatus().equalsIgnoreCase("S")){
                         BigDecimal qty = snProcService.quantityToAddOrRemoveForIp(
                             ipRecord.getWorkOrder(), 
@@ -2188,18 +2185,10 @@ public class InspectionService {
                             ipRecord.getBusinessUnit(), 
                             isPassed);
                         inspectionQtyToAddOrRemove = inspectionQtyToAddOrRemove.add(qty);
-//                        if(isPassed){
-//                            inspectionQtyToAddOrRemove = 
-//                        }
                     }    
                 }
             }else{
-                boolean isPassed = false;
-                if(saveInspectionRowRequestDTO.getQtyAccepted() != null && saveInspectionRowRequestDTO.getQtyAccepted().compareTo(BigDecimal.ZERO) > 0){
-                    isPassed = true;
-                }else{
-                    isPassed = false;
-                }
+                boolean isPassed = (saveInspectionRowRequestDTO.getQtyAccepted() != null && saveInspectionRowRequestDTO.getQtyAccepted().compareTo(BigDecimal.ZERO) > 0);
                 inspectionQtyToAddOrRemove = snProcService.quantityToAddOrRemoveForIp(
                             ipRecord.getWorkOrder(), 
                             ipRecord.getOperationCode(), 
@@ -2222,28 +2211,48 @@ public class InspectionService {
             }
             
             logger.log(Level.DEBUG, "saveInspectionRow UpdateIpTransact");
-            for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
-                IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
-                if (ipTransact == null) {
-                    ipTransact = new IpTransact();
+            if (isSerializedInspection) {            
+                for (SerialNumberSaveDTO serialNumberSaveDTO : saveInspectionRowRequestDTO.getSerialNumbers()) {
+                    IpTransact ipTransact = transactionDAO.getIpTransact(saveInspectionRowRequestDTO.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn());
+                    if (ipTransact == null) {
+                        ipTransact = new IpTransact();
+                    }
+                    BeanUtils.copyProperties(ipTransact, ipRecord);
+                    BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
+                    ipTransact.setDateTransact(currentDBDate);
+                    ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
+                    ipTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
+                    ipTransact.setUidConfirmed("F");
+                    transactionDAO.saveIpTransact(ipTransact);
+                    //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
+                    //SnTrans record when the NC is completed.
+                    // WR-II-35481-0098.02 - only create if ipType param enabled                    
+                    if (saveInspectionRowRequestDTO.isIsCompleting() && "T".equals(ipType.getCreateSnTransRecord()) && !"N".equals(ipTransact.getMrpStatus())) {
+                        logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
+                        writeSnTestInspectRecord(ipRecord, ipTransact);
+                        writeWoUpdates = true;
+                    }
                 }
-                BeanUtils.copyProperties(ipTransact, ipRecord);
-                BeanUtils.copyProperties(ipTransact, serialNumberSaveDTO);
-                ipTransact.setDateTransact(currentDBDate);
-                ipTransact.setMrpStatus(serialNumberSaveDTO.getMrpStatus());
-                ipTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
-                ipTransact.setUidConfirmed("F");
-                transactionDAO.saveIpTransact(ipTransact);
-                //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
-                //SnTrans record when the NC is completed.
-                // WR-II-35481-0098.02 - only create if ipType param enabled
-                if (saveInspectionRowRequestDTO.isIsCompleting() && "T".equals(ipType.getCreateSnTransRecord()) && !"N".equals(ipTransact.getMrpStatus())) {
-                    logger.log(Level.DEBUG, "saveInspectionRow WriteSnTestInspectRecord");
-                    writeSnTestInspectRecord(ipRecord, ipTransact);
+            } else {
+                // WR-II-35481-0099.1
+                if (saveInspectionRowRequestDTO.isIsCompleting() && "T".equals(ipType.getCreateWorkorderTransRecord())) {
+                    IpTransact ipTransact = transactionDAO.getIpTransactByIpsn(saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getIpsn());
+                    if (ipTransact == null) {
+                        ipTransact = new IpTransact();
+                        BeanUtils.copyProperties(ipTransact, ipRecord);                    
+                    }                    
+
+                    ipTransact.setDateTransact(currentDBDate);
+                    ipTransact.setMrpStatus("A");
+                    ipTransact.setWhoResp(saveInspectionRowRequestDTO.getInspBy());
+                    ipTransact.setUidConfirmed("F");
+                    ipTransact.setQuantity(ipRecord.getLotQty());
+                    transactionDAO.saveIpTransact(ipTransact);
+                    writeWoUpdates = true;
                 }
             }
             
-            if(saveInspectionRowRequestDTO.isIsCompleting() && !inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO)){
+            if(writeWoUpdates && !inspectionQtyToAddOrRemove.equals(BigDecimal.ZERO) ){
                 inspectionUtilService.updateWOAndWOOperationStepRecords(
                     ipRecord.getWorkOrder(),
                     ipRecord.getBusinessUnit(),
@@ -2390,8 +2399,23 @@ public class InspectionService {
                     long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
                     inspectionSaveCritDTO.setNumResultSn(numResultSn);                    
                 }
-            }
+            }    
+
+            // rjw: WR-II-35481-0100.01 > not sure how we're getting to this state
+            //  where you can edit Results without it being started but it's 
+            //  happening. This should be reviewed for value once the kinks are
+            //  worked out of IP
+            if ("W".equals(ipRecord.getInspStatus())) {
+                ipRecord.setRevision(ipRecord.getRevision() + 1);
+                ipRecord.setInspStatus("S");
+                ipRecord.setWhoModified(saveInspectionRowRequestDTO.getWhoModified());
+                ipRecord.setDateModified(currentDBDate);
+                ipRecord.setStartedBy(saveInspectionRowRequestDTO.getLoginId());
+                ipRecord.setDateInsp(dateUtils.getCurrentDBDate());                
+                inspectionDAO.saveIpRecord(ipRecord);
+            }                        
         }
+        
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
             logger.debug("saveInspectionRow Attempting to release the record lock in IP");
             RecordLockingResponseDTO recordUnlockDTO = recordLockingService.unLockRecord(saveInspectionRowRequestDTO.getIpsn(), "IP", saveInspectionRowRequestDTO.getWhoModified(), saveInspectionRowRequestDTO.getBusinessUnit());
