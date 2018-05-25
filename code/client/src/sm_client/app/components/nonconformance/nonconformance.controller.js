@@ -584,6 +584,18 @@ class NonconformanceController extends ComponentController {
             this.domain.externalDomain.refreshData = true;
         }
     }
+
+    fullScreenModal () {
+        if ( angular.element( '#pageContent' ).hasClass( "no-margin" ) ) {
+            angular.element( "#stickySidebar" ).show();
+            angular.element( "#shopFloorUiTop" ).show();
+            angular.element( '#pageContent' ).removeClass( "no-margin" );
+        } else {
+            angular.element( "#stickySidebar" ).hide();
+            angular.element( "#shopFloorUiTop" ).hide();
+            angular.element( '#pageContent' ).addClass( "no-margin" );
+        }
+    }
 }
 
 export default NonconformanceController;
