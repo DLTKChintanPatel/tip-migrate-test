@@ -5,7 +5,6 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { showInfoDrilldown } from '../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NonconformanceController extends ComponentController {
     constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -575,16 +574,6 @@ class NonconformanceController extends ComponentController {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
             angular.element( '#warningMessNc' ).modal( 'show' );
         }
-    }
-
-    viewInfoDrilldown ( value, caption, type ) {
-        let params = {
-            "drilldownValue": value,
-            "businessUnit":   this.userData.businessUnit,
-            "drilldownType":  type
-        };
-
-        showInfoDrilldown( this, caption, params );
     }
 }
 

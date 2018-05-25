@@ -13,11 +13,12 @@ import Grid from '../grid/grid';
 import TipAdminUIDrawer from '../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../common/tipqaUi/tipqaUi';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import 'angular-ui-sortable';
 
 let supplierCategory = angular.module('app.suppliercategory', [
 'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap','ui.sortable','adminuidrawer',
-'tipqauicomponent','zoommemoform'
+'tipqauicomponent','zoommemoform','infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -102,15 +102,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeOperationQuickGridData = [];
         this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
 
-        $(document).keyup(function(e) {
+        $( document ).keyup( function ( e ) {
             var keyCode = e.keyCode || e.which;
-            if (keyCode == 27) {
+            if ( keyCode == 27 ) {
                 angular.element( "#stickySidebar" ).show();
                 angular.element( "#shopFloorUiTop" ).show();
                 angular.element( '#pageContent' ).removeClass( "no-margin" );
             }
-        });
-        
+        } );
+
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
@@ -202,7 +202,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.originalOperationGridData = [];
         if ( this.QEValue ) {
             // add item to the MRU list
-            this.addQEMRUEntry(this.QEValue);
+            this.addQEMRUEntry( this.QEValue );
 
             // TODO what do we do when querying?
             let params = {};
@@ -323,23 +323,23 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    addQEMRUEntry(entry) {
-        if(entry) {
+    addQEMRUEntry ( entry ) {
+        if ( entry ) {
             switch ( this.domain.QEChoice ) {
                 case "SN":
-                    this.dataService.addMRUEntry("serialNumberMRU", entry);
+                    this.dataService.addMRUEntry( "serialNumberMRU", entry );
                     break;
                 case "PN":
-                    this.dataService.addMRUEntry("partNumberMRU", entry);
+                    this.dataService.addMRUEntry( "partNumberMRU", entry );
                     break;
                 case "LO":
-                    this.dataService.addMRUEntry("operationMRU", entry);
+                    this.dataService.addMRUEntry( "operationMRU", entry );
                     break;
                 case "NO":
-                    this.dataService.addMRUEntry("operationMRU", entry);
+                    this.dataService.addMRUEntry( "operationMRU", entry );
                     break;
                 case "WO":
-                    this.dataService.addMRUEntry("workOrderMRU", entry);
+                    this.dataService.addMRUEntry( "workOrderMRU", entry );
                     break;
                 default:
                     break;
@@ -450,7 +450,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "selectWorkOrderFind" );
         if ( selectedRow ) {
             this.QEValue = selectedRow.workOrder;
-            this.addQEMRUEntry(this.QEValue);
+            this.addQEMRUEntry( this.QEValue );
         }
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
     }
@@ -463,7 +463,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "selectOperationFind" );
         if ( selectedRow ) {
             this.QEValue = selectedRow.operationCode;
-            this.addQEMRUEntry(this.QEValue);
+            this.addQEMRUEntry( this.QEValue );
         }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
@@ -472,7 +472,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "partNumberFindFormGridClickOK" );
         if ( selectedRows && selectedRows.length > 0 ) {
             this.QEValue = selectedRows[0].partNumber;
-            this.addQEMRUEntry(this.QEValue);
+            this.addQEMRUEntry( this.QEValue );
         }
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
@@ -1411,7 +1411,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element( "#warningMess" ).modal( "show" );
                 } else {
                     if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && ( data.data.openNcList.length > 0 ) ) {
-                        this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%serialNumbers%", data.data.openNcList.toString() );
+                        this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", data.data.openNcList.toString() );
                         angular.element( "#clockOnModal" ).modal( "hide" );
                         angular.element( "#openNcWarningModal" ).modal( "show" );
                     } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && ( data.data.openNcList.length > 0 ) ) {
@@ -1429,10 +1429,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         } );
     }
-    
+
     openNcWarningModalClickYes () {
         angular.element( "#openNcWarningModal" ).modal( "hide" );
-        if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
+        if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
             this.clockOnOrClockOff( true );
             this.domain.currentOperationInfo.isOperationEditable = true;
             this.domain.currentOperationInfo.isOperationReadOnly = false;
@@ -2006,27 +2006,26 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    checkForDispositions(assignedSerialNumbers){
+    checkForDispositions ( assignedSerialNumbers ) {
         let params = {
-            partNumber: this.domain.selectedWorkOrderData.partNumber,
-            businessUnit: this.userData.businessUnit,
-            serialList: assignedSerialNumbers
-        }
-        this.dataService.getSerialDispositionFail(params).then(data =>{
-            if( data.data.message ) {
+            "partNumber":   this.domain.selectedWorkOrderData.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "serialList":   assignedSerialNumbers
+        };
+        this.dataService.getSerialDispositionFail( params ).then( data =>{
+            if ( data.data.message ) {
                 this.warningMessage = data.data.message;
                 angular.element( "#warningModalParent" ).modal( "show" );
             } else {
                 var serialDispList = data.data.serialList;
-                if(serialDispList && serialDispList.length > 0){
+                if ( serialDispList && serialDispList.length > 0 ) {
                     this.warningMessage = this.vari[0].NO_USE_SERIALS.replace( "%1%", serialDispList.toString() );
                     angular.element( "#dispSerialMessModal" ).modal( "show" );
-                }
-                else{
+                } else {
                     this.updateCompletionQuantities( assignedSerialNumbers );
                 }
             }
-        });
+        } );
     }
 
     inputSerial () {
