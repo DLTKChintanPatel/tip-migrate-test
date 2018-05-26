@@ -585,10 +585,12 @@ class CaFollowUpController extends CorrectiveActionController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
         let caType = this.caType ? this.caType.type : null;
+        let caTypeRev = this.caType ? this.caType.typeRev : null;
         let params = {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: caType,
+            typeRev: caTypeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result => {
@@ -650,8 +652,8 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let caType = this.caType.type
-
+        let caType = this.caType.type;
+        let typeRev = this.caType.typeRev;
         let followUpView = this.getViewWithoutDataSources(this.followUpView);
         let reinspectionResultView = this.getViewWithoutDataSources(this.reinspectionResultView);
         let effectivityView = this.getViewWithoutDataSources(this.effectivityView);
@@ -666,6 +668,7 @@ class CaFollowUpController extends CorrectiveActionController {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: caType,
+            typeRev: typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

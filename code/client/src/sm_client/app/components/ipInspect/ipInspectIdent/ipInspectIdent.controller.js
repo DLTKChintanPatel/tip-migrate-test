@@ -131,10 +131,12 @@ class IpInspectIdentController extends IpInspectController{
     loadUILayout(self){
         self.myType = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType : self.domain.inspectDetails.ipTypeObj;
         let tcode = self.myType.typeCode;
+        let typeRev = self.myType.typeRev;
         let params = {
             loginId : self.userData.loginId,
             screenName : 'ipInspectIdent',
             typeCode: tcode,
+            typeRev: typeRev,
             businessUnit: self.userData.businessUnit
         }
         //var self = this;
@@ -919,7 +921,7 @@ class IpInspectIdentController extends IpInspectController{
 
     saveConfiguration() {
         let tCode = this.domain.ipType.typeCode;
-
+        let typeRev = this.domain.ipType.typeRev;
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
@@ -930,6 +932,7 @@ class IpInspectIdentController extends IpInspectController{
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: tCode,
+            typeRev: typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

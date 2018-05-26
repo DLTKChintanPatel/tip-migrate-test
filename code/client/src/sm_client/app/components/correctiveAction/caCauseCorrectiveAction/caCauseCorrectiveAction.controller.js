@@ -985,10 +985,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType()? this.domain.getCaType().type : null);
+        let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType()? this.domain.getCaType().typeRev : null);
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: caType,
+            typeRev: caTypeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -1070,6 +1072,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: this.caType.type,
+            typeRev: this.caType.typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

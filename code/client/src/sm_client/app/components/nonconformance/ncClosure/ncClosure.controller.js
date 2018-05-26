@@ -715,10 +715,12 @@ class ncClosureController extends NonconformanceController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit
         };
         super.loadUILayout( params ).then( result => {
@@ -829,6 +831,7 @@ class ncClosureController extends NonconformanceController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
         let generalView = this.getViewWithoutDataSources( this.generalView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
@@ -840,6 +843,7 @@ class ncClosureController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };

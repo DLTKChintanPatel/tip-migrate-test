@@ -762,10 +762,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit
         };
         super.loadUILayout( params ).then( result => {
@@ -857,6 +859,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     this.ncType.typeCode,
+            "typeRev":      this.ncType.typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };

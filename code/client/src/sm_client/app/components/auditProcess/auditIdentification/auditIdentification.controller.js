@@ -45,7 +45,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.domain.setAuditIdentificationParams(this.auditParams);
         }
         if(this.domain.getAuditIdentificationParams().auditTypeCode){
-            this.loadUILayout(this.domain.getAuditIdentificationParams().auditTypeCode);
+            this.loadUILayout(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
         }
         let self = this;
         if (this.vari) {
@@ -233,11 +233,12 @@ class AuditIdentificationController extends AuditProcessController {
     /** loadUILayout will attempt to load any custom layout from the server and apply it to the 3 ui areas.  If no result is found on the server then
      * the layout is set to the default layout.
      */
-    loadUILayout(auditType) {
+    loadUILayout(auditType, revision) {
         let params = {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: auditType,
+            typeRev: revision,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result => {
@@ -360,7 +361,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     }
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
-    saveUILayout(auditType) {
+    saveUILayout(auditType, auditTypeRev) {
         //remove dataSource so the object is not saved in the json string in the database.
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
@@ -373,6 +374,7 @@ class AuditIdentificationController extends AuditProcessController {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: auditType,
+            typeRev: auditTypeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }
@@ -389,7 +391,8 @@ class AuditIdentificationController extends AuditProcessController {
     saveConfiguration() {
 		//Get auditType eigther from audit record or domain
         let auditType = this.auditIdentificationData.amRecord? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
-        this.saveUILayout(auditType);
+        let auditTypeRev = this.auditIdentificationData.auditTypeRev? this.auditIdentificationData.amRecord.auditTypeRev : this.domain.getAuditIdentificationParams().auditTypeRev;
+        this.saveUILayout(auditType, auditTypeRev);
     }
     defaultUiFields() {
 
@@ -880,7 +883,7 @@ class AuditIdentificationController extends AuditProcessController {
     bindDataToScreen(data) {
         this.assignDataToElements(data);
         this.loadAndPopulateCodesInDomain();
-        this.loadUILayout(data.amRecord.auditType);
+        this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev);
         this.updateViews();
     }
 
@@ -1954,7 +1957,7 @@ class AuditIdentificationController extends AuditProcessController {
             else{
                 this.auditIdentificationData.amRecord = data.amRecord
                 this.amRecord = data.amRecord
-                this.loadUILayout(data.amRecord.auditType)
+                this.loadUILayout(data.amRecord.auditType, data.amRecord.auditTypeRev)
                 this.updateViews();
                 this.setHeaderInfo(this.amRecord, this.parentScope);
                 this.dataChanged = false;

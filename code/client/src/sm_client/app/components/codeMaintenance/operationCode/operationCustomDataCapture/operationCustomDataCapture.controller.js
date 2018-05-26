@@ -1,3 +1,4 @@
+// LINT_TAG F1B21CBE497C161E0927725100DC967D2877FB44444435E81C7FEC867C2A562C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -13,18 +14,18 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.dateModified = "";
         this.whoModified = "";
         this.customRecordRev = "";
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+        $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.screenIsViewOnly = false;
             self.initializeVariables();
             self.loadElements();
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA', function () {
             self.updateCustomDataCaptureActivation();
         } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        $scope.$on( 'CANCEL_DATA', function () {
             self.cancelChanges();
         } );
         super.activate();
@@ -118,9 +119,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 }
                 this.applyUserAccess();
                 let self = this;
-                setTimeout(function(){ 
+                setTimeout( function () {
                     self.isDataModified = false;
-                }, 250);
+                }, 250 );
             }
         } );
         this.initUISortingOptions();
@@ -287,7 +288,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     this.openCustomElementEditingModal( element );
                 };
                 newElement.deleteClickEvent = ( element ) => {
-                    this.deleteElement( element ); 
+                    this.deleteElement( element );
                 };
                 if ( isNewElement ) {
                     //Add only if it's new
@@ -319,10 +320,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let operationCode = this.operationRecord.operationCode;
+        let revision = this.operationRecord.revision;
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     operationCode,
+            "typeRev":      revision,
             "businessUnit": this.userData.businessUnit
         };
         super.loadUILayout( params ).then( result =>{
@@ -349,7 +352,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     saveConfiguration () {
         let operationCode = this.operationRecord.operationCode;
-
+        let revision = this.operationRecord.revision;
         let customDataCaptureView = this.getViewWithoutDataSources( this.customDataCaptureView );
 
         let uiLayout = { "customDataCaptureView": customDataCaptureView };
@@ -359,7 +362,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     operationCode,
-            // typeRev: revision,    //TODO
+            "typeRev":      revision,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
