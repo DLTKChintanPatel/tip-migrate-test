@@ -76,6 +76,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String defectLocation;
     private String classification;
     private byte[] attachment;
+    private String firstarticle;
 
     public byte[] getAttachment() {
         return attachment;
@@ -558,6 +559,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+
+    public String getFirstarticle () {
+        return firstarticle;
+    }
+
+    public void setFirstarticle ( String firstarticle ) {
+        this.firstarticle = firstarticle;
     }
     
     @Override

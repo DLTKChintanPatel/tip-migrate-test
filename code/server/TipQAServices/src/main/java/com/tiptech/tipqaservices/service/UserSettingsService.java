@@ -1,4 +1,4 @@
-// LINT_TAG 13FD8906972B083D7A3F1DC76DE8606D05B71528FA708D42D1313079DAA7631C
+// LINT_TAG 6EBA4162AE99614EB31A104168678B4C887691E08BDA266DCCAB1FEE0667E315
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,8 +64,12 @@ public class UserSettingsService {
         GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(loginId, settingType, genericName, specificName);
         if(gUserSettings != null){
             Clob lData = gUserSettings.getLData();
-            String s = lData.getSubString(1, (int) lData.length());
-            response.setLData(s);
+            if(lData != null) {
+                String s = lData.getSubString(1, (int) lData.length());
+                response.setLData(s);        
+            } else {
+                response.setLData("[]");
+            }
         }
         return response;
     }

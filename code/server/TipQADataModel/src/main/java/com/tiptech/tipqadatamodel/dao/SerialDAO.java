@@ -6,6 +6,7 @@ package com.tiptech.tipqadatamodel.dao;
  */
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -262,6 +263,29 @@ public class SerialDAO extends BaseDAO {
         result.setWorkCenter( (String) item[113] );
         result.setWorkOrder( (String) item[114] );
 
+        return result;
+    }
+    
+    public long getIntSnTransTmpCount(List<String> buList, List<String> partList, String serialNum, String opCode ) {
+        StringBuilder sb = new StringBuilder( 256 );
+        
+        sb.append( "SELECT COUNT(1) \n" );
+        sb.append( "FROM INT_SN_TRANS_TMP \n" );
+        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
+        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append( "AND SERIALNUM = :serialNum \n" );
+        sb.append( "AND OPERATION = :operation ");
+        
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameterList( "buList", buList );
+        query.setParameterList( "partList", partList );
+        query.setParameter( "serialNum", serialNum );
+        query.setParameter( "operation", opCode );
+        
+        long result = ((BigDecimal) query.uniqueResult()).longValueExact();
+        
         return result;
     }
 

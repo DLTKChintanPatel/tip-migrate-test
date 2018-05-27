@@ -38,6 +38,9 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<GSkillsToEmp> gSkillsToEmpList;
     private List<String> userAcceptedWarnings;
 
+    // used if we shouldn't repeat faiComplete items
+    private Long faiIpsn;
+
     public IPInspectionResponseDTO () {
         gOperationStatusList = new ArrayList<>();
         serialList = new ArrayList<>();
@@ -141,4 +144,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
     public void setUserAcceptedWarnings ( List<String> userAcceptedWarnings ) {
         this.userAcceptedWarnings = userAcceptedWarnings;
     }
+
+    public Long getFaiIpsn () {
+        return faiIpsn;
+    }
+
+    public void setFaiIpsn ( Long faiIpsn ) {
+        this.faiIpsn = faiIpsn;
+    }
+
 }

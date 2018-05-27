@@ -119,12 +119,13 @@ public class SerialService {
         // prep work done, time to iterate the sn list
         for ( int i = 0; i < serialList.size(); i++ ) {
             String serialNum = serialList.get( i );
-            //
-//            IntSnTransTmp istt = serialDAO.getLastSnTransTmp( buList, partList, serialNum );
-//            if ( istt != null && scrapOpCode.equals( istt.getOperation() ) ) {
-//                response.add( serialNum );
-//                continue;
-//            }
+            
+            long cnt = serialDAO.getIntSnTransTmpCount( buList, partList, serialNum, scrapOpCode );
+            
+            if ( cnt > 0 ) {
+                response.add( serialNum );
+                continue;
+            }
             //
             SnTransCurr stc = serialDAO.getSnTransCurr( buList, partList, serialNum );
             if ( scrapOpCode.equals( stc.getLastOperation() ) ) {
