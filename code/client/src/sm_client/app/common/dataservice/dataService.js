@@ -2573,6 +2573,10 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
+    getItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getItemMaster', params );
+    }
+
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
     }
