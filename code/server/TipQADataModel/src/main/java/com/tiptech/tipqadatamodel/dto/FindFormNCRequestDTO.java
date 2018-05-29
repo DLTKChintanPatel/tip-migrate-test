@@ -32,6 +32,15 @@ public class FindFormNCRequestDTO extends BaseRequestDTO{
     private String programCode;
     private String partCriticalityCode;
     private String productGroup;
+    private String serialNumber;
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
 
     public String getNcNumber() {
         return ncNumber;
