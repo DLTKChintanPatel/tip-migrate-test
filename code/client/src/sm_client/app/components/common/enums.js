@@ -9,6 +9,7 @@ class Enums {
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
         this.MODULE_NAME.DM = 'DM';
+        this.MODULE_NAME.SFE = 'SFS';   //Need to rename from 'SFS' to something else when we have have name for Web SFE
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
