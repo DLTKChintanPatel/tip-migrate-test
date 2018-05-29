@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -398,6 +400,22 @@ public class IPInspectionController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IpFaiDetaillistResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/IPInspection/getIpNcHistory", method = RequestMethod.PUT)
+    public IpNcHistoryResponseDTO getIpNcHistory(@RequestBody IpNcHistoryRequestDTO req) {
+        IpNcHistoryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIpNcHistory(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpNcHistoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
