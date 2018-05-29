@@ -64,86 +64,86 @@ import org.springframework.stereotype.Service;
 @Service(value = "NonconformanceClosureService")
 @Scope("singleton")
 public class NonconformanceClosureService {
-    
+
     final static Logger logger = LogManager.getLogger(NonconformanceClosureService.class);
     //Services
     @Autowired
     private NonconformanceService nonconformanceService;
-    
+
     @Autowired
     private RecordLockingService recordLockingService;
-    
+
     //DAOs
     @Autowired
     private NonconformanceClosureDAO nonconformanceClosureDAO;
-    
+
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
-    
+
     @Autowired
     private NcTypeDAO ncTypeDAO;
-    
+
     @Autowired
     private NonconformanceTaskDAO nonconformanceTaskDAO;
-    
+
     @Autowired
     private MemosDAO memosDAO;
-    
+
     @Autowired
     private TipqaNotificationsDAO tipquaNotificationsDAO;
-    
+
     @Autowired
     private UserDAO userDAO;
-    
+
     @Autowired
     private InspectionDAO inspectionDAO;
-    
+
     @Autowired
     private UtilDAO utilDAO;
-    
+
     @Autowired
     private SnProcService snProcService;
-    
+
     @Autowired
-    private DateUtils dateUtils;  
-    
+    private DateUtils dateUtils;
+
     @Autowired
     private AgingService agingService;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private InspectionService inspectionService;
-        
+
     @Autowired
-    private ToolUsageService toolUsageService;   
-    
+    private ToolUsageService toolUsageService;
+
     @Autowired
-    private ContractDAO contractDAO;    
-    
+    private ContractDAO contractDAO;
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private SnProcDAO snProcDAO;
-    
+
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
-    @Autowired 
+
+    @Autowired
     InspectionUtilService inspectionUtilService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
-        
+
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformCloseRequestDTO.class));
         }
-        
+
         List<String> businessUnits = null;
-        
+
         String businessUnit = request.getBusinessUnit();
         String loginId = request.getLoginId();
         String ncNumber = request.getNcNumber();
@@ -158,16 +158,16 @@ public class NonconformanceClosureService {
         NonconformCloseResponseDTO response = new NonconformCloseResponseDTO();
         Nonconform nonconform = nonconformanceClosureDAO.getNonconformanceInfo(businessUnit, ncNumber);
         if (ncsn == null) ncsn = nonconform.getNcsn();
-        
+
         pushHeaderInfoToResponse(nonconform, response);
-        
+
         List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnits, ncsn);
         for (NCLetterDTO ncLetter : ncLetters){
             nonconformanceClosureDAO.populateNCLetterSerials(businessUnit, ncsn, ncLetter);
         }
         response.setNcLineLetters(ncLetters);
         response.setHighestLetter(nonconformanceClosureDAO.getHighestLetter(ncLetters));
-        NcType ncType = ncTypeDAO.getNcType(nonconform.getNcType(), nonconform.getNcTypeRev(), businessUnit); 
+        NcType ncType = ncTypeDAO.getNcType(nonconform.getNcType(), nonconform.getNcTypeRev(), businessUnit);
         response.setNcType(new NCTypeDTO(ncType));
         response.setSecApprGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));
         List<NcSerialMaster> ncSerialMasters = nonconformanceClosureDAO.getNcSerialMasters(ncsn, businessUnit);
@@ -184,17 +184,17 @@ public class NonconformanceClosureService {
         response.setAllowProcWcl(pwAdminSecurity.getAllowProcWcl());
         return response;
     }
-    
+
     public NonconformCloseSaveResponseDTO nonconformanceClosureSave(NonconformCloseSaveRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformCloseSaveRequestDTO.class));
         }
-        
+
         long ncLineClsPk = request.getNcLineClsPk();
         long ncsn = request.getNcsn();
         String businessUnit = request.getBusinessUnit();
         String closureText = request.getClosureText();
-        String isTextRevised = request.getIsTextRevised(); 
+        String isTextRevised = request.getIsTextRevised();
         String loginId = request.getLoginId();
         long revision = request.getRevision();
         long closeMtsn = request.getCloseMtsn();
@@ -210,13 +210,13 @@ public class NonconformanceClosureService {
         }
         response.setCloseMtsn(closeMtsn);
         revision++;  //JPC 4/6/16
-        response.setRevision(revision);   
-        Date dateRevised = dateUtils.getCurrentDBDate();  //JPC 4/6/16 
+        response.setRevision(revision);
+        Date dateRevised = dateUtils.getCurrentDBDate();  //JPC 4/6/16
         boolean result = nonconformanceClosureDAO.updateNCLineCls(ncLineClsPk, closeMtsn, isTextRevised, revision, loginId, attachmentGrp, dateRevised);
         if (!result){
             response.setMessage("Memo failed to update.");
         }
-        
+
         Nonconform nonconformToUpdate = nonconformanceClosureDAO.getNonconformToUpdate(businessUnit, ncsn);
         nonconformToUpdate.setNcWhoResp(request.getNcWhoResp());
         nonconformToUpdate.setRevision(nonconformToUpdate.getRevision() + 1); //lgh - 4/9/2016 - 32305
@@ -224,23 +224,23 @@ public class NonconformanceClosureService {
         if(result) {
             /**Save Audit Trail */
             /**
-             * TODO : The correct way to save audit trail is based on the setting in GBUsiness Unit. 
+             * TODO : The correct way to save audit trail is based on the setting in GBUsiness Unit.
              * This setting says whether to write to NonConformHist or not. The setting is ->activateNcAudit.
-             * 
+             *
              */
             NonconformHist auditTrailRecord = new NonconformHist();
             BeanUtils.copyProperties(auditTrailRecord, nonconformToUpdate);
             nonconformanceClosureDAO.commitChanges(auditTrailRecord);
-            
+
         }
         return response;
     }
-    
+
     public NonconformProcessToCloseResponseDTO processToClose(NonconformProcessToCloseRequestDTO request) throws Exception{
         if (isNull(request)){
             throw new IllegalArgumentException(DebugUtility.objToString(request, NonconformProcessToCloseRequestDTO.class));
         }
-        
+
         NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
         Long ncsn = request.getNcsn();
         String businessUnit = request.getBusinessUnit();
@@ -250,7 +250,7 @@ public class NonconformanceClosureService {
         String ncWhoResp = request.getNcWhoResp();
         boolean canCloseIP = false;
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-        
+
         //If task plan is not complete, we can not continue.
         if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnits, ncsn)){
             response.setSuccess("F");
@@ -273,11 +273,11 @@ public class NonconformanceClosureService {
         nonconformToUpdate.setNcStatus("CLS");
         nonconformToUpdate.setNcDateCls(dateUtils.getCurrentDBDate());
         nonconformToUpdate.setNcDeptResp(userDAO.getDeptForUser(businessUnit, loginId));
-        
+
         nonconformanceService.doMrbUploadClose(nonconformToUpdate);
-        
+
         if (nonconformToUpdate.getModLinkSn() != null && nonconformToUpdate.getModLinkSn() > 0 && "F".equals(nonconformToUpdate.getModLinkBroken())){
-            //TODO: rjw - Only did IP for the GE iFrame, need to implement the 
+            //TODO: rjw - Only did IP for the GE iFrame, need to implement the
             //  close functionality for RI also.
             if ("IP".equals(nonconformToUpdate.getModLinkFrom())){
                 processingClosingIP(response, nonconformToUpdate, businessUnit, masterBusinessUnit, ncsn, loginId, canCloseIP);
@@ -289,15 +289,15 @@ public class NonconformanceClosureService {
         nonconformToUpdate.setLastEscLoginid("");
         nonconformToUpdate.setEscsn(null);
         nonconformanceClosureDAO.commitChanges(nonconformToUpdate);
-        
-        agingService.saveAgingInfo("NC", nonconformToUpdate.getNcsn(), originalStatus, nonconformToUpdate.getNcStatus(), 
+
+        agingService.saveAgingInfo("NC", nonconformToUpdate.getNcsn(), originalStatus, nonconformToUpdate.getNcStatus(),
                             nonconformToUpdate.getNcWhoResp(), nonconformToUpdate.getNcDeptResp(), nonconformToUpdate.getNcRev(),
                             null, loginId, nonconformToUpdate.getBusinessUnit());
-        
+
         response.setSuccess("T");
         return response;
     }
-    
+
     public BaseDTO writeSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String loginId, String dispCode, String serialNum) throws Exception {
         if (isNull(nonconform)){
             throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
@@ -305,13 +305,13 @@ public class NonconformanceClosureService {
         if (isNull(ipRecord)){
             throw new IllegalArgumentException(DebugUtility.objToString(ipRecord, IpRecord.class));
         }
-        
+
         BaseDTO response = null;
         String businessUnit = nonconform.getBusinessUnit();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-        
+
         long ncsn = nonconform.getNcsn();
-        
+
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
         snProcRequestDTO.setBusinessUnit(businessUnit);
         snProcRequestDTO.setPartNumber(nonconform.getNcPn());
@@ -326,11 +326,11 @@ public class NonconformanceClosureService {
             snProcRequestDTO.setAccepted(Boolean.TRUE);
         } else {
             snProcRequestDTO.setAccepted(Boolean.FALSE);
-        }        
-        
+        }
+
         //TODO: rjw - need to implement things like TGTMasterToolUsage, TFlowSpc,
         //  and the MRBUploads.
-        List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipRecord.getIpsn(), ipRecord.getBusinessUnit(), "N");                
+        List<IpTransact> ipTransacts = inspectionDAO.getIpTransactsByMRP(ipRecord.getIpsn(), ipRecord.getBusinessUnit(), "N");
 
         for (IpTransact ipTransact: ipTransacts) {
             snProcRequestDTO.setHeatCode(ipTransact.getHeatCode());
@@ -362,14 +362,14 @@ public class NonconformanceClosureService {
                 }
                 response = snProcService.executeSnProc(snProcRequestDTO, false);
             }
-            
+
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
             ipTransact.setMrpStatus("M".equals(dispCode) ? "N" : dispCode);
             ipTransact.setWhoResp(userInfo.getLoginId());
             ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
-            
+
             nonconformanceClosureDAO.commitChanges(ipTransact);
-            
+
             inspectionService.writeSnTestInspectRecord(ipRecord, ipTransact);
         }
         if (response == null) {
@@ -377,9 +377,9 @@ public class NonconformanceClosureService {
         }
         return response;
     }
-    
+
     public void recordAgingInfo(){}//Stub to be implemented later.
-    
+
     private void pushHeaderInfoToResponse(Nonconform nonconform, NonconformCloseResponseDTO response) throws Exception{
         if (isNull(nonconform)){
             throw new IllegalArgumentException(DebugUtility.objToString(nonconform, Nonconform.class));
@@ -387,9 +387,9 @@ public class NonconformanceClosureService {
         if (isNull(response)){
             throw new IllegalArgumentException(DebugUtility.objToString(response, NonconformCloseResponseDTO.class));
         }
-        
+
         PropertyHelper.copyProperties(nonconform, response, PropertyHelper.getNullPropertyNames(nonconform));
-  
+
         GItemMaster part = nonconformanceService.getItemMaster(response.getNcPn(), response.getBusinessUnit());
         if (nonNull(part)) {
             response.setNcPnDesc(part.getPartDesc());
@@ -406,14 +406,14 @@ public class NonconformanceClosureService {
         if (isNull(params)){
             throw new IllegalArgumentException(DebugUtility.objToString(params, NonconformProcessToCloseRequestDTO.class));
         }
-        
+
         String businessUnit = params.getBusinessUnit();
         Long ncsn = params.getNcsn();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
-        
+
         return nonconformanceClosureDAO.isTaskPlanComplete(businessUnits, ncsn);
     }
-    
+
     private void processingClosingIP(NonconformProcessToCloseResponseDTO response, Nonconform nonconformToUpdate, String businessUnit, String masterBusinessUnit, Long ncsn, String loginId, Boolean canCloseIP) throws Exception{
         String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
@@ -443,28 +443,28 @@ public class NonconformanceClosureService {
                 else if("A".equals(serial[0])){
                     isPass = true;
                 }
-                
+
                 BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
-                    ipInspection.getWorkOrder(), 
-                    ipInspection.getOperationCode(), 
-                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0), 
-                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0), 
-                    serial[1], 
-                    businessUnit, 
+                    ipInspection.getWorkOrder(),
+                    ipInspection.getOperationCode(),
+                    ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0),
+                    ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0),
+                    serial[1],
+                    businessUnit,
                    isPass);
-                
+
                 if(isPass){
                     acceptQty = acceptQty.add(inspectionQtyToAcceptOrScrap);
                 }else{
                     rejectQty = rejectQty.add(inspectionQtyToAcceptOrScrap);
                 }
             }
-           
 
-           
+
+
 //         }
 //        BigDecimal inspectionQuantitiesToChange = new BigDecimal(BigInteger.ZERO);
-        
+
             long scrap = 0, accept = 0, mrb = 0;
             for (String[] affectedSerial : affectedSerials){
                 if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:
@@ -483,7 +483,7 @@ public class NonconformanceClosureService {
                     BaseDTO snResponse = writeSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit, loginId,
                             affectedSerial[0], affectedSerial[1]);
 
-                    if (snResponse.getMessage() != null) {                               
+                    if (snResponse.getMessage() != null) {
                         response.setSuccess("F");
                         response.setErrorMessage("WriteSnTestInspectRecord failed: " + snResponse.getMessage());
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -507,7 +507,7 @@ public class NonconformanceClosureService {
             ipInspection.setRevision(ipInspection.getRevision()+1);//Increment revision.
             ipInspection.setWhoModified(loginId);
             ipInspection.setInspBy(loginId);
-            ipInspection.setDateModified(utilDAO.getDBCurrentDate());      
+            ipInspection.setDateModified(utilDAO.getDBCurrentDate());
         }
         //mwi 6/9/2016 #31965 - if we can complete the inspection, set the Date Completed and the Inspection Status
         if(canCloseIP){
@@ -520,20 +520,21 @@ public class NonconformanceClosureService {
             if("T".equals(ipInspection.getIsSerialized())){
                 Date currentDBDate = dateUtils.getCurrentDBDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
-                ipInspection.getWorkOrder(), 
-                businessUnit, 
-                ipInspection.getOperationCode(), 
-                ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0), 
+                ipInspection.getWorkOrder(),
+                businessUnit,
+                ipInspection.getOperationCode(),
+                ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0),
                 ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
                 acceptQty,
                 rejectQty,
+                BigDecimal.ZERO,
                 loginId,
                 currentDBDate);
             }
             else{
                inspectionUtilService.updateWOAndWOOperationStepRecordsForNonSerializedIP(businessUnit, masterBusinessUnit, ncsn,ipInspection, loginId);
             }
-            
+
         }
         if (nonconformanceClosureDAO.queryRecordAudit(businessUnit, nonconformToUpdate.getModLinkSn(), ipInspection.getRevision()) == null){
             nonconformanceClosureDAO.updateRecordAudit(ipInspection);
@@ -592,13 +593,13 @@ public class NonconformanceClosureService {
             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnit);
             if(!isNull(acIdsBum)) {
                 req.setDeptNumber(acIdsBum.getDeptNum());
-            }              
-            toolUsageService.updateToolUsageIP(req);                    
+            }
+            toolUsageService.updateToolUsageIP(req);
         }
     }
-    
-    
-    
+
+
+
     private void processClosingSN(Nonconform nonconform, String masterBusinessUnit, String loginId) throws Exception{
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit());
         if ("F".equals(gBusinessUnit.getActivateOutboundTestInsp())){
@@ -611,11 +612,11 @@ public class NonconformanceClosureService {
                     writeNonSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit, loginId);
                 } else {
                     writeSerializedSNOutboundRecord(nonconform, snTransHist, masterBusinessUnit, loginId);
-                }   
+                }
             }
         }
     }
-    
+
     private void saveSnGHostTrans(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit, long accept, long reject, long scrap, long destroy) throws Exception{
         if ((accept + scrap + reject + destroy) > 0){
             GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(snTransHist.getWorkOrder(), snTransHist.getOperation(), Long.toString(snTransHist.getStepOrder()), Long.toString(snTransHist.getStepOrderSub()), snTransHist.getBusinessUnit(), masterBusinessUnit);
@@ -655,17 +656,17 @@ public class NonconformanceClosureService {
             inspectionDAO.saveGHostTrans(gHostTrans);
         }
     }
-    
+
     private void writeSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit , String loginId) throws Exception{
         Long ncsn = nonconform.getNcsn();
         String businessUnit = nonconform.getBusinessUnit();
-        
+
         List<Object[]> queryResponse = nonconformanceClosureDAO.getNcClsSerialDisp(businessUnit, masterBusinessUnit, ncsn);
-        
+
         if (queryResponse.isEmpty()){
             return;
         }
-        
+
         long accept = 0;
         long reject = 0;
         long scrap = 0;
@@ -687,14 +688,14 @@ public class NonconformanceClosureService {
                 destroy++;
             }
         }
-        
+
         BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
         BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
         for(Object[] serial : queryResponse){
-                boolean isPass = false; 
+                boolean isPass = false;
                 boolean isAcceptOrScrap = false;
 
-                
+
                 if("S".equals(serial[1])){
                     isPass = false;
                     isAcceptOrScrap = true;
@@ -703,15 +704,15 @@ public class NonconformanceClosureService {
                     isPass = true;
                     isAcceptOrScrap = true;
                 }
-                
+
                 if(isAcceptOrScrap){
                     BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
-                        nonconform.getWorkOrder(), 
-                        nonconform.getOperationCode(), 
-                        ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
-                        ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
-                        serial[1].toString(), 
-                        businessUnit, 
+                        nonconform.getWorkOrder(),
+                        nonconform.getOperationCode(),
+                        ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0),
+                        ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0),
+                        serial[1].toString(),
+                        businessUnit,
                        isPass);
 
                     if(isPass){
@@ -722,22 +723,23 @@ public class NonconformanceClosureService {
                 }
 
             }
-           
+
             Date currentDBDate = dateUtils.getCurrentDBDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
-                nonconform.getWorkOrder(), 
-                businessUnit, 
-                nonconform.getOperationCode(), 
-                ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0), 
+                nonconform.getWorkOrder(),
+                businessUnit,
+                nonconform.getOperationCode(),
+                ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0),
                 ((nonconform.getStepOrderSub() != null) ? Math.toIntExact(nonconform.getStepOrderSub()): 0),
                 acceptQty,
                 rejectQty,
+                BigDecimal.ZERO,
                 loginId,
                 currentDBDate);
-           
-        
+
+
         saveSnGHostTrans(nonconform, snTransHist, masterBusinessUnit, accept, reject, scrap, destroy);
-        
+
         for (Object[] row : queryResponse){
             GHostTransDisp gHostTransDisp = new GHostTransDisp();
             gHostTransDisp.setModuleCode("SN");
@@ -751,22 +753,22 @@ public class NonconformanceClosureService {
             inspectionDAO.saveGHostTransDisp(gHostTransDisp);
         }
     }
-    
+
     private void  writeNonSerializedSNOutboundRecord(Nonconform nonconform, SnTransHist snTransHist, String masterBusinessUnit, String loginId) throws Exception{
         Long ncsn = nonconform.getNcsn();
         String businessUnit = nonconform.getBusinessUnit();
-        
+
         List<Object[]> queryResponse = nonconformanceClosureDAO.getNcClsNonserialDisp(businessUnit, masterBusinessUnit, ncsn);
-        
+
         if (queryResponse.isEmpty()){
             return;
         }
-        
+
         long accept = 0;
         long reject = 0;
         long scrap = 0;
         long destroy = 0;
-        
+
         for (Object[] row : queryResponse){
             if (isNull(row[1])) {;
                 logger.debug("MRP Disposition code is null for this nonconformance :"+ nonconform);
@@ -792,13 +794,13 @@ public class NonconformanceClosureService {
                     break;
             }
         }
-        
+
         BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
         BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
 //        for(Object[] serial : queryResponse){
                 boolean isPass = false;
                 boolean isAcceptOrScrap = false;
-                
+
                 if(accept > 0){
                     isPass = true;
                     isAcceptOrScrap = true;
@@ -807,19 +809,19 @@ public class NonconformanceClosureService {
                     isPass = false;
                     isAcceptOrScrap = true;
                 }
-                
+
                 if(isAcceptOrScrap){
                     BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
-                        nonconform.getWorkOrder(), 
-                        nonconform.getOperationCode(), 
-                        ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0), 
-                        ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0), 
-                        null, 
-                        businessUnit, 
+                        nonconform.getWorkOrder(),
+                        nonconform.getOperationCode(),
+                        ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0),
+                        ((nonconform.getStepOrderSub() != null) ? nonconform.getStepOrderSub(): 0),
+                        null,
+                        businessUnit,
                        isPass);
                     BigDecimal acceptedQty = new BigDecimal(accept);
                     BigDecimal scrapedQty = new BigDecimal(scrap);
-                    
+
                     if(isPass){
                         if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
                             acceptQty = acceptQty.add(acceptedQty);
@@ -829,18 +831,19 @@ public class NonconformanceClosureService {
                          if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
                             rejectQty = rejectQty.add(scrapedQty);
                         }
-                        
+
                     }
-                    
+
                     Date currentDBDate = dateUtils.getCurrentDBDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
-                        nonconform.getWorkOrder(), 
-                        businessUnit, 
-                        nonconform.getOperationCode(), 
-                        ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0), 
+                        nonconform.getWorkOrder(),
+                        businessUnit,
+                        nonconform.getOperationCode(),
+                        ((nonconform.getStepOrder() != null) ? Math.toIntExact(nonconform.getStepOrder()): 0),
                         ((nonconform.getStepOrderSub() != null) ? Math.toIntExact(nonconform.getStepOrderSub()): 0),
                         acceptQty,
                         rejectQty,
+                        BigDecimal.ZERO,
                         loginId,
                         currentDBDate);
                 }

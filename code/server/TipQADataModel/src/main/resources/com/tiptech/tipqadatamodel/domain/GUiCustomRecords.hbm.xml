@@ -1,9 +1,9 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
 "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-    <class name="com.tiptech.tipqadatamodel.domain.GUiCustomRecords" table="G_UI_CUSTOM_RECORDS" schema="TEST_710" optimistic-lock="version">
+    <class name="com.tiptech.tipqadatamodel.domain.GUiCustomRecords" table="G_UI_CUSTOM_RECORDS" optimistic-lock="version">
         <id name="GUiCustomRecordsPk" type="long">
             <column name="G_UI_CUSTOM_RECORDS_PK" precision="10" scale="0" />
             <generator class="native">
@@ -30,6 +30,9 @@
         </property>
         <property name="moduleRev" type="long">
             <column name="MODULE_REV" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="enableCustomDataCapture" type="string">
+            <column length="1" name="ENABLE_CUSTOM_DATA_CAPTURE" not-null="true" default="F"/>
         </property>
     </class>
 </hibernate-mapping>

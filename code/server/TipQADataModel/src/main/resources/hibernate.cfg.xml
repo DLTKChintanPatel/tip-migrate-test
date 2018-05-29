@@ -292,9 +292,12 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GContractProgramRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectProgramRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GFactoryOperationRel.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramProjectRel.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMultipleReceivers.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/IpFirstReceipt.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMultipleWorkOrders.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GProgramProjectRel.hbm.xml"/>     
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMultipleReceivers.hbm.xml"/>    
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpFirstReceipt.hbm.xml"/>      
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcMultipleWorkOrders.hbm.xml"/>      
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GUiElements.hbm.xml"/>     
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GUiElementsData.hbm.xml"/>     
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GUiCustomRecords.hbm.xml"/>     
     </session-factory>
 </hibernate-configuration>
