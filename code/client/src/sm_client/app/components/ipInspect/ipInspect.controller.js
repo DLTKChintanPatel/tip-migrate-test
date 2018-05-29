@@ -11,20 +11,22 @@ import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterF
 import { openProgramFindForm } from '../common/programFindForm/programFindForm.controller';
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
+import { openProcessCodeFindForm } from '../common/processFindForm/processFindForm';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
-import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope ) {
         super( name, dataService, $state, $q, $scope );
-
+        this.name = "ipInspect"
         this.dataService = dataService;
         this.domain = ipinspectdomain;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.performNextOperation = null
 
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -670,6 +672,11 @@ class IpInspectController extends ComponentController {
     // user pushed OK on create modal
     saveNewIpRecord () {
         var self = this;
+        let processCodeList = []
+        for(let i =0;i<this.inspectionProcessCodeGridData.length;i++){
+            processCodeList.push(this.inspectionProcessCodeGridData[i].processCode)
+        }
+        this.domain.ipDto.processCodeList = processCodeList
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
@@ -1487,9 +1494,151 @@ class IpInspectController extends ComponentController {
         angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
     }
 
-    processCodes () {
-        $log.info( "processCodes" );
-        //TODO
+    openInpspectionProcessCodeModal() {
+        angular.element( '#inspectionProcessCodeModal' ).modal( 'show' );
+        this.inspectionProcessCodeGridData = []
+        this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig()
+
+    }
+
+    openProcessCodeFindFormModal () {
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+        this.performNextOperation = this.addProcessCodesToInspectionProcessCode;
+    }
+
+    processCodeFindFormGridClickOK(selectedProcessCodeRows){
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.performNextOperation(selectedProcessCodeRows);
+    }
+
+    addProcessCodesToInspectionProcessCode(selectedProcessCodeRows){
+        if(selectedProcessCodeRows){
+            self = this;
+            let isProcessCodeExist = false;
+            let duplicateGroup = ""
+            parentLoop: for(let j=0;j<selectedProcessCodeRows.length;j++){
+            childLoop:      for(let i=0;i<this.inspectionProcessCodeGridData.length; i++){
+                        if(selectedProcessCodeRows[j].processCode == this.inspectionProcessCodeGridData[i].processCode){
+                            isProcessCodeExist = true
+                            duplicateGroup = selectedProcessCodeRows[j].processCode
+                            break parentLoop;
+                        }
+                }
+            }
+
+            if(isProcessCodeExist){
+                this.setIpInspectMessage("A duplicate Process Code already entered. Please re-enter.");
+                angular.element("#ipInspectWarn").modal("show");
+            }
+            else{
+                for(let i=0;i<selectedProcessCodeRows.length;i++){
+                    let element = {
+                        ipsn: 0,
+                        processCode: selectedProcessCodeRows[i].processCode,
+                        businessUnit: this.userData.businessUnit,
+                        whoModified: this.userData.loginId,
+                        dateModified: null,
+                        ipRecordToProcPk:0
+                    }
+                    this.inspectionProcessCodeGridData.push(element)
+                }
+            }
+        }
+    }
+
+    removeProcessCode(){
+        let dataGrid = getGridInstance(this.inspectionProcessCodeGridContainer);
+        let rowKeys = dataGrid.getSelectedRowKeys();
+
+        let self = this;
+        angular.forEach(rowKeys, (row, key) => {
+            $log.info('clickDelete row', row);
+            let rIndex = gridGetRowIndexByKey(self.inspectionProcessCodeGridContainer, row);
+            gridDeleteRow(self.inspectionProcessCodeGridContainer, rIndex);
+        });
+    }
+
+    getInspectionProcessCodeConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getInspectionProcessCodeColumns( this.vari[0] );
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.height = 400;
+        gridConfig.scrolling = {
+            "mode": 'virtual',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            // this.selectReceiverRowFromList( e );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            //On grid data update this event is getting fired with null selected data
+        };
+        gridConfig.onRowRemoved = ( e ) => {
+            $log.info( 'onRowRemoved', e );
+            // this.saveReceiversData();
+            // this.selectReceiverRowFromList( e );
+            //On grid data update this event is getting fired with null selected data
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        
+        };
+        // gridConfig['onRowRemoving'] = (e) => {
+        //     $log.info('onRowRemoving', e);
+        // }
+        // gridConfig['onInitNewRow'] = (e) => {
+        //     $log.info('onInitNewRow', e);
+        // }
+        // gridConfig['onRowUpdating'] =(e) => {
+        //     $log.info('onRowUpdating');
+        // }
+
+        return gridConfig;
+    }
+
+    getInspectionProcessCodeColumns(lang){
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    "processCode",
+                "caption":      lang.PROCESS_CODE,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "processDesc",
+                "caption":      lang.DESCRIPTION,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "processSpec",
+                "caption":      lang.SPECIFICATION,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "customerApproval",
+                "caption":      lang.CUSTOMER_APPROVAL_VARIFICATION,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "specialProcess",
+                "caption":      lang.SPECIAL_PROCESS_SUPPLIER_CODE,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "whoModified",
+                "caption":      lang.REVISED_BY,
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "dateModified",
+                "caption":      lang.DATE_REVISED,
+            }
+        ];
     }
 
     getIPType ( findType ) {

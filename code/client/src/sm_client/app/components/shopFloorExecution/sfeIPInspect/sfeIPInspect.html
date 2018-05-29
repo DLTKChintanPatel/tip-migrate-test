@@ -95,7 +95,7 @@
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isTraceable()" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="false" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
                     </div>
                     <div class="col-sm-2"></div>
                     <div class="col-sm-2">
@@ -319,3 +319,45 @@
         </div>
     </div>
 </div>
+
+<!-- Process Code for new IP modal -->
+<div class="modal" id="inspectionProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].INSPECTION_PROCESS_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-ms-12">
+                        <button class="btn"  ng-attr-title="{{vm.vari[0].NEW}}">
+                            <i class="glyphicon glyphicon-plus noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}">
+                            <i class="glyphicon glyphicon-minus noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}"  >
+                            <i class="glyphicon glyphicon-ok noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"  >
+                            <i class="glyphicon glyphicon-remove noMargin"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.inspectionProcessCodeGridContainer" gridconfig="vm.inspectionProcessCodeGridConfig" results="vm.inspectionProcessCodeGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.ipClockOnWarningMessYes()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.ipClockOnWarningMessNo()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Code find Form -->
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+
