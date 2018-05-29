@@ -1121,8 +1121,8 @@ class DataService {
     getOpenNcSnList ( params ) {
         return this.doPut( 'testInspect/getOpenNcSnList', params );
     }
-    getNotCompleteSnOperations ( params ) {
-        return this.doPut( 'sf/getNoncompleteSnOperations', params );
+    getNotCompleteSnOperations(params){
+        return this.doPut('sf/getNoncompleteSnOperations', params);
     }
 
     getUserFromServer () {
@@ -1612,7 +1612,7 @@ class DataService {
     saveTaskPlans ( params, hideLoadPanel, sync ) {
         if ( sync ) {
             return this.doSyncPut( 'ca/saveTaskPlans', params, hideLoadPanel );
-        } else {
+        } else{
             return this.doPut( 'ca/saveTaskPlans', params, hideLoadPanel );
         }
     }
@@ -1750,7 +1750,7 @@ class DataService {
     saveNcTaskPlans ( params, hideLoadPanel, sync ) {
         if ( sync ) {
             return this.doSyncPut( 'nc/saveNcTaskPlans', params, hideLoadPanel );
-        } else {
+        }else {
             return this.doPut( 'nc/saveNcTaskPlans', params, hideLoadPanel );
         }
     }
@@ -2573,6 +2573,10 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
+    getItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getItemMaster', params );
+    }
+
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
     }
@@ -2722,7 +2726,13 @@ class DataService {
         return this.doPut( '/IPInspection/save', params );
     }
 
-    getAllCustomElements ( params ) {
+    getIpNcHistory ( params ) {
+        return this.doPut( '/IPInspection/getIpNcHistory', params);
+    }
+
+    getNonconformList( params ) {
+        return this.doPut( '/nc/getNonconformList',params);
+    }    getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 

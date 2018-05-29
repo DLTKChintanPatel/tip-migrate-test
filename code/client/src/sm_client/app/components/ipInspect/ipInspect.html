@@ -3,7 +3,7 @@
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp;</div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
 
         <div class="pull-right">
             <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
@@ -91,7 +91,7 @@
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isSerialized()" ng-click="vm.openSerial()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.isTraceable()" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
                     <div class="col-sm-2">
                         <button class="btn btn-md btn-sm btn-primary" ng-disabled="true" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
@@ -111,6 +111,82 @@
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">&nbsp;</div>
+        </div>
+    </div>
+</div>
+
+<!-- traceability -->
+<div class="modal" id="ipTraceabilityModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row" style="font-size: 20px;">
+                    <span>{{vm.traceabilityTitle}}</span>
+                </div>
+                <div class="row">
+                    <div class="col-sm-8" ng-if="!vm.isSerialized();"></div>
+                    <div class="col-sm-8" ng-if="vm.isSerialized();">
+                        <div class="col-sm-3">
+                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.defaultTraceable()">{{vm.vari[0].DEFAULT_ALL}}</button>
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label >{{vm.vari[0].DATE_CODE}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input id="tDateCode" type="text" class="form-control input-sm" ng-model="vm.dateCode" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label >{{vm.vari[0].LOT_CODE}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input id="tLotCode" type="text" class="form-control input-sm" ng-model="vm.lotCode" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label >{{vm.vari[0].HEAT_CODE}}</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input id="tHeatCode" type="text" class="form-control input-sm" ng-model="vm.heatCode" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="pull-right">
+                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized();">
+                                <i class="glyphicon glyphicon-plus noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.removeTraceRow()">
+                                <i class="glyphicon glyphicon-minus noMargin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="container-fluid white-bk" >
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <tipgrid
+                                gridcontainer= "vm.ipTraceGridContainer" 
+                                gridconfig=    "vm.ipTraceGridConfig" 
+                                results=       "vm.ipTraceGridData" 
+                                gridcanedit=   "vm.ipTraceGridCanEdit"
+                                lang=          "vm.vari[0]"
+                                pagescope=     "vm">
+                            </tipgrid>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">&nbsp;</div>

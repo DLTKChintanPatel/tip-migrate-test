@@ -513,6 +513,7 @@ class CaClosureController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: this.caType ? this.caType.type : null,
+            typeRev: this.caType ? this.caType.typeRev : null,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -574,6 +575,7 @@ class CaClosureController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: this.caType.type,
+            typeRev: this.caType.typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

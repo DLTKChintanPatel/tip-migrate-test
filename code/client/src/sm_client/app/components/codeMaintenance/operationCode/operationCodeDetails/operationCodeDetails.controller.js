@@ -557,7 +557,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             angular.element( "#operationCodeNoChangesWarningModal" ).modal( "hide" );
             angular.element( "#updateOperationCodeModal" ).modal( "show" );
         } else if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
-            $( "#operationCodeField" ).focus();
+            setTimeout(function(){ 
+                $( "#operationCodeField" ).focus();
+            }, 250);
         }
     }
 

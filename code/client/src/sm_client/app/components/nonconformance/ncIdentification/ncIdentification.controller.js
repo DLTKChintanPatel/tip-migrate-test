@@ -941,6 +941,7 @@ class NcIdentificationController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   'ncIdentification',
             "typeCode":     this.ncType.typeCode,
+            "typeRev":      this.ncType.typeRev,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -2043,7 +2044,7 @@ class NcIdentificationController extends NonconformanceController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         let ncType = this.ncType.typeCode;
-
+        let typeRev = this.ncType.typeRev;
         let criticalView = this.getViewWithoutDataSources( this.criticalView );
         let quantityView = this.getViewWithoutDataSources( this.quantityView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
@@ -2057,6 +2058,7 @@ class NcIdentificationController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
