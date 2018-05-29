@@ -2,234 +2,227 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-
+import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 
 class SfeTransactionsController extends ShopFloorExecutionController {
-    constructor(sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sfeTransactions', dataService, shopfloorexecutiondomain, sfeTransactionsService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'sfeTransactions', dataService, shopfloorexecutiondomain, sfeTransactionsService, $state, $stateParams, $q, $scope, $timeout, $location );
 
         this.sfeTransactionsService = sfeTransactionsService;
         this.transGridContainer = 'transGridContainer';
         this.transGenericName = this.enums.TRANS_GENERIC_NAME;
         this.transDataGridResults = [];
         this.transGridData = [];
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.transGridData,
-            paginate: false
-        });
+        this.mapSource = new DevExpress.data.DataSource( {
+            "store":    this.transGridData,
+            "paginate": false
+        } );
 
         this.domain.tab = 'TR';
-        
-        this.activate()
+
+        this.activate();
 
         var self = this;
-        $scope.$on('OPERATION_CHANGED',function(event,arg){
+        $scope.$on( 'OPERATION_CHANGED', function () {
             self.activate();
-        });
+        } );
     }
 
-    activate(){
+    activate () {
         this.currentRow = 0;
-        this.transGridConfig = this.listGetGridConfig(this);
+        this.transGridConfig = this.listGetGridConfig( this );
         this.selectedGridRow = {};
-        if(this.domain.currentOperationInfo.isOperationEditable == true || this.domain.currentOperationInfo.isOperationReadOnly == true){
-            this.getTransactionsData(this.domain.currentOperationInfo);       
-        }else{
-            this.warningMessage = "Need Required Skills to See Transactions"
-            angular.element('#warningMess').modal('show');
+        if ( this.domain.userHasSkill ) {
+            this.getTransactionsData( this.domain.currentOperationInfo );
+        } else {
+            this.warningMessage = "Need Required Skills to See Transactions";
+            angular.element( '#warningMess' ).modal( 'show' );
         }
         this.defaultUiFields();
-        this.updateViews()
-       
+        this.updateViews();
     }
 
-    getTransactionsData(){
+    getTransactionsData () {
         let params = {
-            partNumber: this.domain.selectedWorkOrderData.partNumber,
-            workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-            stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            businessUnit: this.userData.businessUnit
-        }
-        this.sfeTransactionsService.getTransactionsHistory(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    
-                }
-                else {
+            "partNumber":   this.domain.selectedWorkOrderData.partNumber,
+            "workOrder":    this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+            "stepOrder":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "subStepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.sfeTransactionsService.getTransactionsHistory( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message && data.messageType == 'ERROR' ) {
+
+                } else {
                     this.transGridData = data.data.snTransHist;
-                    this.mapSource = new DevExpress.data.DataSource({
-                        store: this.transGridData,
-                        paginate: false
-                    });
+                    this.mapSource = new DevExpress.data.DataSource( {
+                        "store":    this.transGridData,
+                        "paginate": false
+                    } );
                     this.transDataGridResults = this.transGridData;
                 }
-            });
+            } );
     }
 
-    listGetGridConfig(self) {
-            let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-            gridConfig['columns'] = this.sfeTransactionsService.getListGridColumns(this.vari[0]);
-            gridConfig['columnAutoWidth'] = true;
-            gridConfig['wordWrapEnabled'] = true;
-            gridConfig['editing'] = {
-                mode: 'row'
-            }
-            gridConfig['export'] = {
-                enabled: true
-            }
-            gridConfig['paging'] = {
-                pageSize: 10
-            }
-            gridConfig['height'] = 500
-            gridConfig['bindingOptions'] = {
-                dataSource: 'vm.results',
-            }
-            gridConfig['onContentReady'] = (e) => {
-                $log.info('onContentReady', e);
-                var dataGrid = getGridInstance(this.transGridContainer);
+    listGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeTransactionsService.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var dataGrid = getGridInstance( this.transGridContainer );
 
-                e.component.selectRowsByIndexes(0);
-                if (e.component.getSelectedRowsData(0)[0]) {
-                    this.currentRow = 0;
-                    this.selectedGridRow = e.component.getSelectedRowsData(0)[0];
-                    this.updateViews();
-                }
+            e.component.selectRowsByIndexes( 0 );
+            if ( e.component.getSelectedRowsData( 0 )[0] ) {
+                this.currentRow = 0;
+                this.selectedGridRow = e.component.getSelectedRowsData( 0 )[0];
+                this.updateViews();
+            }
 
-                let filter =  dataGrid.getCombinedFilter();
-                let sortOptions =  dataGrid.getDataSource().sort();
+            let filter = dataGrid.getCombinedFilter();
+            let sortOptions = dataGrid.getDataSource().sort();
 
-                this.mapSource.filter(filter ? filter: null);
-                this.mapSource.sort(sortOptions ? sortOptions:null);
+            this.mapSource.filter( filter ? filter : null );
+            this.mapSource.sort( sortOptions ? sortOptions : null );
 
-                var self_ = this;
-                if (filter || sortOptions){
-                    this.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
+            var self_ = this;
+            if ( filter || sortOptions ) {
+                this.mapSource.load()
+                    .done( function ( items ) {
+                        $log.info( 'My filtered datasource', items );
                         self_.currentRow = 0;
                         self_.transDataGridResults = items;
                         self_.selectedGridRow = items[0];
-                        dataGrid.selectRows(self_.selectedGridRow, false);
+                        dataGrid.selectRows( self_.selectedGridRow, false );
                         self_.updateViews();
-                    });
-                }    
-               
+                    } );
             }
-            gridConfig['onSelectionChanged'] = (e) => {
-                $log.info('onSelectionChanged', e);
-               
-            }
-            gridConfig['onRowClick'] = (e) => {
-                $log.info('onRowClick', e);
-                this.currentRow = e.dataIndex
-                this.selectedGridRow = e.data
-                this.updateViews();
-            }
-            gridConfig['stateStoring'] = initGridStateStoring(self, self.transGridContainer, self.transListGenericName);
-            // gridConfig['onToolbarPreparing'] = (e) => {
-            //     getToolBarConfig(e, self, self.transGridContainer, self.transListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-            // }
-            return gridConfig;
-        }
-
-        defaultUiFields() {
-            this.standardView = [
-                {
-                    id: 1,
-                    elementType: "input",
-                    displayLabelID: "SERIAL_NUMBER",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "selectedGridRow",
-                    bindValue: "snsn",
-                },
-                {
-                    id: 2,
-                    elementType: "input",
-                    displayLabelID: "LOT_CODE",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "selectedGridRow",
-                    bindValue: "lotCode",
-                },
-                {
-                    id: 3,
-                    elementType: "input",
-                    displayLabelID: "DATE_CODE",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "selectedGridRow",
-                    bindValue: "dateCode",
-                },
-                {
-                    id: 4,
-                    elementType: "input",
-                    displayLabelID: "HEAT_CODE",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "selectedGridRow",
-                    bindValue: "heatCode",
-                },
-                {
-                    id: 5,
-                    elementType: "input",
-                    displayLabelID: "TRACE_CODE",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "selectedGridRow",
-                    bindValue: "traceCode",
-                },
-                
-            ]
-        }
-
-        updateViews(){
-            $log.info('updateViews');
-            this.assingViewDataSources(this.standardView);
-        }
-        assingViewDataSources(standardView) {
-            this.assignUILayoutDataSources(standardView);
-        }
-        
-        firstSn(){
-            if (this.transDataGridResults && this.transDataGridResults.length > 1) {
-                this.currentRow = 0;
-                this.changeSelectedRow();
-            }
-        }
-
-        prevSn(){
-            if (this.transDataGridResults && this.transDataGridResults.length > 1) {
-                this.currentRow--;
-                this.changeSelectedRow();
-            }
-        }
-
-        nextSn(){
-            if (this.transDataGridResults && this.transDataGridResults.length > 1) {
-                this.currentRow++;
-                this.changeSelectedRow();
-            }
-        }
-
-        lastSn(){
-            if (this.transDataGridResults && this.transDataGridResults.length > 1) {
-                this.currentRow = this.transDataGridResults.length-1;
-                this.changeSelectedRow();
-            }
-        }
-
-        changeSelectedRow(){
-            this.selectedGridRow = this.transDataGridResults[this.currentRow];
-            var dataGrid = getGridInstance(this.transGridContainer);
-            dataGrid.selectRows(this.selectedGridRow, false);
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.currentRow = e.dataIndex;
+            this.selectedGridRow = e.data;
             this.updateViews();
-        }
-    
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transListGenericName );
+        // gridConfig['onToolbarPreparing'] = (e) => {
+        //     getToolBarConfig(e, self, self.transGridContainer, self.transListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        // }
+        return gridConfig;
+    }
 
+    defaultUiFields () {
+        this.standardView = [
+            {
+                "id":             1,
+                "elementType":    "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "selectedGridRow",
+                "bindValue":      "snsn",
+            },
+            {
+                "id":             2,
+                "elementType":    "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "selectedGridRow",
+                "bindValue":      "lotCode",
+            },
+            {
+                "id":             3,
+                "elementType":    "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "selectedGridRow",
+                "bindValue":      "dateCode",
+            },
+            {
+                "id":             4,
+                "elementType":    "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "selectedGridRow",
+                "bindValue":      "heatCode",
+            },
+            {
+                "id":             5,
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "selectedGridRow",
+                "bindValue":      "traceCode",
+            },
+
+        ];
+    }
+
+    updateViews () {
+        $log.info( 'updateViews' );
+        this.assingViewDataSources( this.standardView );
+    }
+    assingViewDataSources ( standardView ) {
+        this.assignUILayoutDataSources( standardView );
+    }
+
+    firstSn () {
+        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
+            this.currentRow = 0;
+            this.changeSelectedRow();
+        }
+    }
+
+    prevSn () {
+        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
+            this.currentRow--;
+            this.changeSelectedRow();
+        }
+    }
+
+    nextSn () {
+        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
+            this.currentRow++;
+            this.changeSelectedRow();
+        }
+    }
+
+    lastSn () {
+        if ( this.transDataGridResults && this.transDataGridResults.length > 1 ) {
+            this.currentRow = this.transDataGridResults.length - 1;
+            this.changeSelectedRow();
+        }
+    }
+
+    changeSelectedRow () {
+        this.selectedGridRow = this.transDataGridResults[this.currentRow];
+        var dataGrid = getGridInstance( this.transGridContainer );
+        dataGrid.selectRows( this.selectedGridRow, false );
+        this.updateViews();
+    }
 }
 
 export default SfeTransactionsController;

@@ -28,7 +28,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.getClockState();
-        this.getPwadmin();
+        let promisePwadmin = this.getPwadmin();
         this.getSnSetup();
         this.completionsVisible = false;
         this.viewTimeGridContainer = "viewTimeGridContainer";
@@ -85,7 +85,6 @@ class ShopFloorExecutionController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
             self.buildQuickEntry( self.vari[0] );
         } );
-        this.getPwadmin();
 
         this.allowQEFind = true;
 
@@ -108,6 +107,15 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element( "#stickySidebar" ).show();
                 angular.element( "#shopFloorUiTop" ).show();
                 angular.element( '#pageContent' ).removeClass( "no-margin" );
+            }
+        } );
+
+        // rjw: need to reload the WO & operations when something changes in NC, IP or TI
+        promisePwadmin.then( function () {
+            if ( !self.domain.refreshData ) {
+                self.domain.refreshData = false;
+            } else {
+                self.refreshCurrentData();
             }
         } );
 
@@ -615,7 +623,7 @@ class ShopFloorExecutionController extends ComponentController {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getSFEPwAdmin( params )
+        return this.dataService.getSFEPwAdmin( params )
             .then( data => {
                 $log.info( 'get sfepwadmin: ', data.data );
                 if ( data.data.message ) {
@@ -629,6 +637,11 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             } );
+    }
+
+    refreshCurrentData () {
+        this.setSelectedWorkOrderData ( this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex );
+        this.domain.refreshData = false;
     }
 
     setSelectedWorkOrderData ( rowData, thisScope, showItemHoldWarning, rowIndex ) {
@@ -854,6 +867,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if ( !data.clockOn ) {
                     self.activeClockOn( self, false );
                     self.domain.currentOperationInfo.operation = data.operationRecord;
+                    self.domain.userHasSkill = true;
 
                     if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
                         if ( selectedRow.operationStatus != "C" ) {
@@ -872,6 +886,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
+                        self.domain.userHasSkill = false;
                         self.openSkillLevelModal( data, self );
                         self.disableSubMenu( self );
                     }
@@ -1027,6 +1042,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentOperationInfo.hasBeenOverridden = true;
             this.domain.currentOperationInfo.overrideComments = this.overrideComments;
             this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp;
+            this.domain.userHasSkill = true;
             this.drawRedBorder = false;
             this.enableCompletion( this, true );
             this.enableShopData( this, true );
@@ -2176,51 +2192,18 @@ class ShopFloorExecutionController extends ComponentController {
 
     firstRecord () {
         this.navigateSfeRecord( 0 );
-        // if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
-        //     this.domain.current.recordIndex = 0;
-        //     $log.info("first recordIndex: ", this.domain.current.recordIndex);
-        //     let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-        //     $log.info("rowData: " + rowData.workOrder);
-        //     this.setSelectedWorkOrderData(rowData, this);
-        //     this.scope.$broadcast('SFE_RECORD_CHANGED');
-        // }
     }
 
     prevRecord () {
         this.navigateSfeRecord( -1 );
-        // if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex > 0 ) {
-        //     this.domain.current.recordIndex--;
-        //     $log.info("prev recordIndex: ", this.domain.current.recordIndex);
-        //     let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-        //     $log.info("rowData: ", rowData.workOrder);
-        //     this.setSelectedWorkOrderData(rowData, this);
-        //     this.scope.$broadcast('SFE_RECORD_CHANGED');
-        // }
     }
 
     nextRecord () {
         this.navigateSfeRecord( 1 );
-        // if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
-        //     $log.info("recordIndex: ", this.domain.current.recordIndex);
-        //     this.domain.current.recordIndex++;
-        //     $log.info("next recordIndex: ", this.domain.current.recordIndex);
-        //     let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-        //     $log.info("rowData: ", rowData.workOrder);
-        //     this.setSelectedWorkOrderData(rowData, this);
-        //     this.scope.$broadcast('SFE_RECORD_CHANGED');
-        // }
     }
 
     lastRecord () {
         this.navigateSfeRecord( this.domain.current.gridResults.length );
-        // if ( this.domain.current.gridResults && this.domain.current.gridResults.length > 1 && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1) ) {
-        //     this.domain.current.recordIndex = this.domain.current.gridData.length -1;
-        //     $log.info("last recordIndex: ", this.domain.current.recordIndex);
-        //     let rowData = this.domain.current.gridResults[this.domain.current.recordIndex];
-        //     $log.info("rowData: ", rowData.workOrder);
-        //     this.setSelectedWorkOrderData(rowData, this);
-        //     this.scope.$broadcast('SFE_RECORD_CHANGED');
-        // }
     }
 
     // WO Operation Navigation
@@ -2232,40 +2215,37 @@ class ShopFloorExecutionController extends ComponentController {
         return ( this.domain.opGridResults && this.domain.opResIndex < ( this.domain.opGridResults.length - 1 ) );
     }
 
-    moveToFirstOperation () {
-        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex > 0 ) {
-            this.domain.opResIndex = 0;
+    navigateOperations ( indexMove ) {
+        if ( this.domain.opGridResults ) {
+            let index = 0;
+            if ( indexMove == 0 ) {
+                index = 0;
+            } else if ( indexMove >= this.domain.opGridResults.length - 1 ) {
+                index = this.domain.opGridResults.length - 1;
+            } else {
+                index = this.domain.opResIndex + indexMove;
+            }
+            this.domain.opResIndex = index;
             let rowData = this.domain.opGridResults[this.domain.opResIndex];
             this.setCurrentOperation( rowData, this );
             this.changeSelectedOpRow( rowData );
         }
+    }
+
+    moveToFirstOperation () {
+        this.navigateOperations( 0 );
     }
 
     movePrevOperation () {
-        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex > 0 ) {
-            this.domain.opResIndex--;
-            let rowData = this.domain.opGridResults[this.domain.opResIndex];
-            this.setCurrentOperation( rowData, this );
-            this.changeSelectedOpRow( rowData );
-        }
+        this.navigateOperations( -1 );
     }
 
     moveNextOperation () {
-        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex < ( this.domain.opGridResults.length - 1 ) ) {
-            this.domain.opResIndex++;
-            let rowData = this.domain.opGridResults[this.domain.opResIndex];
-            this.setCurrentOperation( rowData, this );
-            this.changeSelectedOpRow( rowData );
-        }
+        this.navigateOperations( 1 );
     }
 
     moveToLastOperation () {
-        if ( this.domain.opGridResults && this.domain.opGridResults.length > 1 && this.domain.opResIndex < ( this.domain.opGridResults.length - 1 ) ) {
-            this.domain.opResIndex = this.domain.opGridResults.length - 1;
-            let rowData = this.domain.opGridResults[this.domain.opResIndex];
-            this.setCurrentOperation( rowData, this );
-            this.changeSelectedOpRow( rowData );
-        }
+        this.navigateOperations( this.domain.opGridResults.length );
     }
 
     // Legend Modal

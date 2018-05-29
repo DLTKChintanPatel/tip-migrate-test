@@ -36,11 +36,17 @@ class NcListController extends NonconformanceController {
         }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
-        this.externalDomain = shopfloorexecutiondomain;
+        if ( this.domain.isShopFloorNc ) {
+            this.domain.externalDomain = shopfloorexecutiondomain;
+            if ( this.domain.externalDomain ) {
+                this.domain.externalDomain.tab = 'NC';
+            }
+        } else {
+            this.domain.externalDomain = null;
+        }
 
-        if ( this.domain.isShopFloorNc && this.externalDomain ) {
-            this.externalDomain.tab = 'NC';
-            this.loadSfeQuery ( this.externalDomain.selectedWorkOrderData );
+        if ( this.domain.isShopFloorNc && this.domain.externalDomain ) {
+            this.loadSfeQuery ( this.domain.externalDomain.selectedWorkOrderData );
         }
 
         this.firstLoad = true;
@@ -118,7 +124,7 @@ class NcListController extends NonconformanceController {
         } );
 
         $scope.$on( 'SFE_RECORD_CHANGED', function () {
-            self.loadSfeQuery ( self.externalDomain.selectedWorkOrderData );
+            self.loadSfeQuery ( self.domain.externalDomain.selectedWorkOrderData );
             self.domain.setSelectedListRow( null );
             self.loadNcListGrid( self.domain.query );
         } );
@@ -507,8 +513,8 @@ class NcListController extends NonconformanceController {
             this.domain.currentGridResults = [];
             this.domain.query = params;
         }
-        this.domain.sfeOperation = this.externalDomain.currentOperationInfo;
-        this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
+        this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
+        this.domain.externalCreateFlag = ( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
     }
 }
 

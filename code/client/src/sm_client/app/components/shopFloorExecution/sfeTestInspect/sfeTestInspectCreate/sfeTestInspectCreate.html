@@ -208,8 +208,16 @@
                     </div>
                 </div>
             </div>
+            <div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                    <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
             <!-- Test/Inspection Popup -->
-            <div class="row margin-btn-rows form-horizontal" style="border:1px solid black;padding:10px" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
+            <!-- <div class="row margin-btn-rows form-horizontal" style="border:1px solid black;padding:10px" ng-show="vm.showTestInspection" id="testInspectionPopupDiv">
                 <div class="col-sm-12">
                     <label>{{vm.vari[0].TEST_INSPECTION_POPUP}}</label>
                 </div>
@@ -263,7 +271,7 @@
                         <textarea id="testNotes" class="form-control textarea-smaller" rows="3" ng-model="vm.dataObject.tIPopup.notes"></textarea>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <!-- Defect Header -->
             <div class="row margin-btn-rows form-horizontal" style="height: 40px;">
                 <div class="row margin-btn-rows form-horizontal" style="height: 40px;padding:10px">
@@ -305,11 +313,11 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">{{vm.vari[0].PART_NUMBER}}</label><span ng-show="vm.validations.comPartNumber.required" class="required">*</span>
-                                <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly">
+                                <input class="form-control  text-uppercase input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber" ng-enter="vm.handleBarcode(vm.componentDetails.partNumber, vm.updatePartNumber, vm.updateSerialNumber)" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label>
-                                <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
+                                <input class="form-control text-uppercase input-sm" id="serialNumber" ng-model="vm.componentDetails.serialNumber" ng-enter="vm.handleBarcode(vm.componentDetails.serialNumber, vm.updatePartNumber, vm.updateSerialNumber)" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'" ng-disabled="vm.inspectionViewOnly">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="operatorResp">{{vm.vari[0].OPERATOR_RESPONSIBLE}}</label>
@@ -457,7 +465,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modelNo()">{{vm.vari[0].NO}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">{{vm.vari[0].NO}}</button>
                 </div>
             </div>
         </div>
@@ -484,7 +492,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalResponseYes()">{{vm.vari[0].YES}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].NO}}</button>
+                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse(vm.gridInstanceTemp)">{{vm.vari[0].NO}}</button>
                 </div>
             </div>
         </div>
@@ -797,4 +805,4 @@
     </div>
 </div>
 
-<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

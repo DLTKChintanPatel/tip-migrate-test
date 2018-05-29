@@ -146,6 +146,8 @@ class CaClosureController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 bindValue: "revisedBy",
                 width: "col-xs-6 col-sm-3 col-md-2",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRevisedBy"
             },
             {
                 id: "revisedDate",
@@ -199,10 +201,20 @@ class CaClosureController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
-                bindValue: "teamRecognizedBy"
+                bindValue: "teamRecognizedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownTeamRecognizedBy"
             }
         ];
      }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownTeamRecognizedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
 
      initAttachmentBars() {
         this.closureAttachSettings = {
@@ -501,6 +513,7 @@ class CaClosureController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: this.caType ? this.caType.type : null,
+            typeRev: this.caType ? this.caType.typeRev : null,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -562,6 +575,7 @@ class CaClosureController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: this.caType.type,
+            typeRev: this.caType.typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }
