@@ -640,6 +640,8 @@ public class InspectionService {
             ipRecord.setDateModified( dateModified );
             
             inspectionDAO.saveIpRecord( ipRecord );
+            inspectionDAO.saveIpRecordToProc(ipRecord, req.getProcessCodeList());
+            
             //TODO do actual save additional items
             List<IpTransact> list = req.getSerialList();
             if ( list == null ) {
