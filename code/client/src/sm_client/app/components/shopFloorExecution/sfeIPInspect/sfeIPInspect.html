@@ -18,7 +18,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.lastIP()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" ng-click="vm.ipCreateSfeClockOnCheck()" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='I' && vm.domain.preventIPInspectionCreation)" ng-click="vm.createIPInspect()">
+            <button class="btn" ng-click="vm.ipCreateSfeClockOnCheck()" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='I' && vm.domain.preventIPInspectionCreation)">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">

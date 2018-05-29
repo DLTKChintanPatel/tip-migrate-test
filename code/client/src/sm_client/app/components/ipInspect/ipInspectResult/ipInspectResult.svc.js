@@ -2,21 +2,21 @@
 import $log from 'hlog';
 
 class ipInspectResultService {
-    constructor(dataService, $q) {
+    constructor ( dataService, $q ) {
         this.dataService = dataService;
         this.$q = $q;
     }
 
-    getIPInspectDTO(params) {
-        return this.dataService.getIpInspectionDetails(params).then( data =>  data.data);
+    getIPInspectDTO ( params ) {
+        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
     }
 
-    getIpMemoText(request){
-        return this.dataService.getMemoText(request).then(result => result.data);
+    getIpMemoText ( request ) {
+        return this.dataService.getMemoText( request ).then( result => result.data );
     }
 
-    getTotalNcQtyForLinkedNC(params){
-        return this.dataService.getTotalNcQtyForLinkedNC(params).then( data =>  data.data);
+    getTotalNcQtyForLinkedNC ( params ) {
+        return this.dataService.getTotalNcQtyForLinkedNC( params ).then( data => data.data );
     }
 
     getIpNcHistory(params){
@@ -29,9 +29,9 @@ class ipInspectResultService {
 
     getOpenNcData(orderNum, serialNumber, businessUnit){
         var deferred = this.$q.defer();
-        this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
-            deferred.resolve(response.data);
-        });
+        this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
+            deferred.resolve( response.data );
+        } );
         return deferred.promise;
     }
 
@@ -66,64 +66,64 @@ class ipInspectResultService {
         return columns;
     }
 
-    getCreateNcPromptGridColumns(lang){
+    getCreateNcPromptGridColumns ( lang ) {
         return [
             {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Serial Number',
-                dataField: 'sn'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.SERIAL_NUMBER,
+                "dataField":    'sn'
             }, {
-                alignment: "center",
-                allowEditing: false,
-                caption: 'NC Number',
-                dataField: 'ncnumber'
-            },{
-                alignment: "center",
-                allowEditing: false,
-                caption: 'NC Summary',
-                dataField: 'ncSummary'
-            },{
-                alignment: "center",
-                allowEditing: false,
-                caption: 'Status',
-                dataField: 'ncStatus'
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.NCNUMBER,
+                "dataField":    'ncnumber'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.NC_SUMMARY,
+                "dataField":    'ncSummary'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.STATUS,
+                "dataField":    'ncStatus'
             }
         ];
     }
 
-    getSelectCriteriaGridColumns(lang, isTraceble){
+    getSelectCriteriaGridColumns ( lang, isTraceble ) {
         return [
             {
-                caption: 'Serial Number',
-                alignment: "center",
-                dataField: 'serialNumber',
-                sortIndex: 0,
-                sortOrder: "asc",
-                visible: isTraceble               
+                "caption":   lang.SERIAL_NUMBER,
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "sortIndex": 0,
+                "sortOrder": "asc",
+                "visible":   isTraceble
             }, {
-                caption: 'Criteria Code',
-                alignment: "center",
-                dataField: 'critCode',
-                sortIndex: 1,
-                sortOrder: "asc"
+                "caption":   lang.CRITERIA_CODE,
+                "alignment": "center",
+                "dataField": 'critCode',
+                "sortIndex": 1,
+                "sortOrder": "asc"
             }, {
-                caption: 'Description',
-                alignment: "center",
-                dataField: 'critDesc'
+                "caption":   lang.DESCRIPTION,
+                "alignment": "center",
+                "dataField": 'critDesc'
             }, {
-                caption: 'Quantity',
-                alignment: "center",
-                dataField: 'failQty'
+                "caption":   lang.QUANTITY,
+                "alignment": "center",
+                "dataField": 'failQty'
             }, {
-                caption: 'Defect Code',
-                alignment: "center",
-                dataField: 'defectCode'
+                "caption":   lang.DEFECT_CODE,
+                "alignment": "center",
+                "dataField": 'defectCode'
             }
         ];
     }
 
-    getDispositionListColumns(lang){
+    getDispositionListColumns ( lang ) {
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE
         //G_ITEM_MASTER
@@ -135,72 +135,72 @@ class ipInspectResultService {
         //if work order is locked and nobody is using. delete the lock from G_LOCK_FILE
         return [
             {
-                alignment: "center",
-                dataField: 'a', //
-                caption: lang.CONFIGURATION_CREATED
+                "alignment": "center",
+                "dataField": 'a', //
+                "caption":   lang.CONFIGURATION_CREATED
             },
             {
-                alignment: "center",
-                dataField: 'b', //IP_TRANSACT.SERIAL_NUM
-                caption: lang.SERIAL_NUMBER
+                "alignment": "center",
+                "dataField": 'serialNum', //IP_TRANSACT.SERIAL_NUM
+                "caption":   lang.SERIAL_NUMBER
             },
             {
-                alignment: "center",
-                dataField: 'c', //IP_TRANSACT.HEAT_CODE 
-                caption: lang.HEAT_CODE
+                "alignment": "center",
+                "dataField": 'heatCode', //IP_TRANSACT.HEAT_CODE
+                "caption":   lang.HEAT_CODE
             },
             {
-                alignment: "center",
-                dataField: 'd', //IP_TRANSACT.DATE_CODE
-                caption: lang.DATE_CODE
+                "alignment": "center",
+                "dataField": 'dateCode', //IP_TRANSACT.DATE_CODE
+                "caption":   lang.DATE_CODE
             },
             {
-                alignment: "center",
-                dataField: 'e', //IP_TRANSACT.LOT_CODE
-                caption: lang.LOT_CODE
+                "alignment": "center",
+                "dataField": 'lotCode', //IP_TRANSACT.LOT_CODE
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: "center",
-                dataField: 'f', //IP_TRANSACT.QUANTITY
-                caption: lang.QUANTITY
+                "alignment": "center",
+                "dataField": 'quantity', //IP_TRANSACT.QUANTITY
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: "center",
-                dataField: 'g', //IP_TRANSACT.MRP_STATUS
-                caption: lang.DISPOSITION_CODE
+                "alignment": "center",
+                "dataField": 'mrpStatus', //IP_TRANSACT.MRP_STATUS
+                "caption":   lang.DISPOSITION_CODE
             },
             {
-                alignment: "center",
-                dataField: 'h', 
-                caption: lang.REVISED_BY
+                "alignment": "center",
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: "center",
-                dataField: 'i', //IP_TRANSACT.DATE_TRANSACT
-                caption: lang.DATE_TRANSACTED
+                "alignment": "center",
+                "dataField": 'dateTransacted', //IP_TRANSACT.DATE_TRANSACT
+                "caption":   lang.DATE_TRANSACTED
                 //need hours/min/seconds
             },
             {
-                alignment: "center",
-                dataField: 'j',
-                caption: lang.NC_NUMBER
+                "alignment": "center",
+                "dataField": 'childNcsn',
+                "caption":   lang.NC_NUMBER
             },
             {
-                alignment: "center",
-                dataField: 'k', //IP_TRANSACT.STORED_UID
-                caption: lang.STORED_UID
+                "alignment": "center",
+                "dataField": 'storedUid', //IP_TRANSACT.STORED_UID
+                "caption":   lang.STORED_UID
             },
             {
-                alignment: "center",
-                dataField: 'k', //IP_TRANSACT.CONCATENATED_UID
-                caption: lang.CONCAT_UID
+                "alignment": "center",
+                "dataField": 'concatenatedUid', //IP_TRANSACT.CONCATENATED_UID
+                "caption":   lang.CONCAT_UID
             },
             {
-                alignment: "center",
-                dataField: 'k', //IP_TRANSACT.UID_CONFIRMED
-                caption: lang.UID_CONFIRMED
+                "alignment": "center",
+                "dataField": 'uidConfirmed', //IP_TRANSACT.UID_CONFIRMED
+                "caption":   lang.UID_CONFIRMED
             }
-        ]
+        ];
     }
 
     getIpHistoryGridColumns ( lang ) {
@@ -304,5 +304,5 @@ class ipInspectResultService {
     }
 }
 
-ipInspectResultService.factory.$inject = ['dataService', '$q'];
+ipInspectResultService.factory.$inject = [ 'dataService', '$q' ];
 export default ipInspectResultService;

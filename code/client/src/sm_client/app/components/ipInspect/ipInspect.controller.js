@@ -13,6 +13,7 @@ import { openContractFindForm } from '../common/contractFindForm/contractFindFor
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
+import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
@@ -1733,6 +1734,16 @@ class IpInspectController extends ComponentController {
         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
         this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+    }
+
+    ipCreateSfeClockOnCheck(){
+        if(this.domain.isShopFloorIP){
+            if(this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode){
+                this.checkClockOn();
+            }
+        }else{
+            this.createIPInspect();
+        }
     }
 
     checkClockOff () {

@@ -72,6 +72,8 @@ class Enums {
         this.IP_LIST_GRID_GENERIC_NAME = 'iplist';
         this.IP_TRACEABLE_GRID_CONTAINER = 'ipTraceGridContainer';
         this.IP_TRACEABLE_GRID_GENERIC_NAME = 'ipTraceList';
+        this.IP_RESULT_TRACEABLE_CONTAINER = 'ipResultTraceGridContainer';
+        this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
 
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
