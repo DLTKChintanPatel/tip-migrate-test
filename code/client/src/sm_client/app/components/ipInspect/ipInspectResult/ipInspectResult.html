@@ -304,3 +304,40 @@
         </div>
     </div>
 </div>
+<!-- validateToolsWarnModal -->
+<div class="modal3 fade" id="#validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+                <div>
+                    <textarea id="additionalToolsWarnInfo" class="form-control" ng-readonly="true" ng-model="vm.critListMessage"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.toolWarnContinue()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- validateToolsPreventModal-->
+<div class="modal3 fade" id="#validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+                <div>
+                    <textarea id="additionalToolsPrevInfo" class="form-control" ng-readonly="true" ng-model="vm.critListMessage"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

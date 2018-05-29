@@ -638,7 +638,42 @@ class IpInspectResultController extends IpInspectController{
             });
         }
     }
-
+    completeInspection(){
+        this.critListMessage = "";
+        this.warnMessage = "";
+        let validateToolsEntered = this.domain.ipSetup.toolNumbersEntered ? this.domain.ipSetup.toolNumbersEntered : null;
+        for(criteria in this.specificCriteriaDTOList){
+            if(criteria.toolNumbersRequired =="T"){
+                let toolCount = 0;
+                for(ipToolUsage in this.inspectionData.ipToolUsageData){
+                    if(ipToolUsage.critSN == criteria.critSN){
+                        toolUsedCount++;
+                    }
+                }
+                if(criteria.minimumNumberToolsRequired && toolCount < criteria.minimumNumberToolsRequired){
+                    //criteria.SerialNumber, in case we need to include the SN
+                    this.critListMessage += this.vari[0].CRITERIA_CODE + ": " + criteria.critCode + ", " + 
+                                            this.vari[0].DESCRIPTION + ": " + criteria.critDesc + "\n";
+                }
+            }
+        }
+        if(this.critListMessage && validateToolsEntered){
+            if(validateToolsEntered == "M"){
+                this.warnMessage = this.vari[0].CRITERIA_MINIMUM_TOOLS_WARN;                
+                angular.element('#validateToolsWarnModal').modal("show");
+            }else if(validateToolsEntered == "P"){
+                this.warnMessage = this.vari[0].CRITERIA_MINIMUM_TOOLS_PREVENT;
+                angular.element('#validateToolsPreventModal').modal("show");
+            }else{
+                this.saveInspectionRecord(); // change this to the function that records the completed inspection
+            }
+        }else{
+            this.saveInspectionRecord(); //change this to the function that records the completed inspection
+        }
+    }
+    saveInspectionRecord(){
+        //TODO
+    }
     createNcEnableDisable(){
         this.isCreateNcDisable = false;
         if(this.domain.ncPwAdmin.allowDocumentCreation == "F" || !this.domain.inspectDetails.ipRec.qtyMrb || this.domain.inspectDetails.ipRec.qtyMrb <= 0 

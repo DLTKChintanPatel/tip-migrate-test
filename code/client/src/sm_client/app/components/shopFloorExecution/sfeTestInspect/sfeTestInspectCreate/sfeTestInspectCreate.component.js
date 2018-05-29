@@ -1,7 +1,6 @@
 'use strict';
 import template from './sfeTestInspectCreate.html!text';
 import controller from './sfeTestInspectCreate.controller';
-import './sfeTestInspectCreate.css!';
 
 let sfeTestInspectCreateComponent = function(){
 	return {
