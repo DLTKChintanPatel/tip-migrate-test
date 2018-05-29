@@ -66,16 +66,16 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}" ng-disabled="!vm.tAccept" ng-click="vm.acceptTraceable()"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}" ng-disabled="!vm.tNcr" ng-click="vm.ncrTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}" ng-disabled="!vm.tScrap" ng-click="vm.scrapTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}" ng-disabled="!vm.tOpen" ng-click="vm.openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
                 </div>
             </div>
         </div>
