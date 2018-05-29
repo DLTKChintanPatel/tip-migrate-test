@@ -315,6 +315,8 @@
         <security:csrf disabled="true"/>
         <security:intercept-url pattern="/sqm/home.html" access="permitAll"/>
         <security:intercept-url pattern="/sqm/login.html" access="permitAll"/>
+        <security:intercept-url pattern="/sfe/home.html" access="permitAll"/>
+        <security:intercept-url pattern="/sfe/login.html" access="permitAll"/>
         <security:intercept-url pattern="/sqm/login1.html" access="permitAll"/>
         <security:intercept-url pattern="/countdowntimer/getCountdownInfo" access="permitAll"/>
         <security:intercept-url pattern="/sqm/clock_assets/**" access="permitAll"/>

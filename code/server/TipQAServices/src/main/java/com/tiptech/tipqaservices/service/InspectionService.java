@@ -492,7 +492,7 @@ public class InspectionService {
         return response;
     }
     
-    public IPInspectionResponseDTO createIpRecord(IPInspectionResponseDTO req) throws Exception {
+    public IPInspectionResponseDTO createIpRecord( IPInspectionResponseDTO req ) throws Exception {
         
         // Do Defaults for IpRecord
         IPInspectRecord reqRec = req.getIpRec();
@@ -521,7 +521,13 @@ public class InspectionService {
             reqRec.setIsLotControlled( "F" );
         }
         if ( reqRec.getIsSerialized() == null ) {
-            reqRec.setIsSerialized( "F" );
+            List<IpTransact> serialList = req.getSerialList();
+            if ( serialList != null && serialList.size() > 0 && 
+                    StringUtils.isNotEmpty( serialList.get( 0 ).getSerialNum() ) ) {
+                reqRec.setIsSerialized( "T" );
+            } else {
+                reqRec.setIsSerialized( "F" );
+            }
         }
         if ( reqRec.getOperationCode() == null ) {
             reqRec.setOperationCode( "N/A" );
