@@ -904,6 +904,7 @@ class IpInspectController extends ComponentController {
                 break;
             }
         }
+    }
  faiCheckAdjust ( self ) {        $log.info( "faiCheckAdjust" );
         if ( self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
