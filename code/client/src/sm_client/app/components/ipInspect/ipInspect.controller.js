@@ -13,6 +13,7 @@ import { openContractFindForm } from '../common/contractFindForm/contractFindFor
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
+import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
