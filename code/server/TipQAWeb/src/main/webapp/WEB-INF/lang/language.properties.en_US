@@ -2184,4 +2184,10 @@ NEEDS_MFG_AND_INSPECTION_SIGNOFF = needs to be signed off by Inspection and Manu
 NEEDS_INSPECTION_SIGNOFF = needs to be signed off by Inspection
 NEEDS_MANUFACTURE_SIGNOFF = needs to be signed off by Manufacturing
 NEEDS_TO_BE_COMPLETED = needs to be completed
-
+BEGIN_CHARGING_FOR_OPERATION = Do you wish to begin time charging for the selected Operation? 
+REQ_ONE_ATTACHMENT = At least one file attachment is required on the Inspectors Remarks prior to completion of the inspection.
+OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE = Open Nonconformance exist for the following Serial Numbers (%1%). Do you wish to continue to complete the Inspection?
+OPEN_NC_EXIST_FOR_INSPECTION = Open Nonconformance exist for the following Serial Numbers (%1%). The Inspection cannot be completed with Open Nonconformance
+CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY = The Inspection cannot be completed with an open Nonconforming Quantity.
+CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT = The inspection cannot be completed with "Failed" criteria (%1%) and no linked Nonconformance 
+CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS = The inspection cannot be completed no Criteria Status entry on Criteria Code  (%1%).

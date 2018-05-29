@@ -1627,4 +1627,15 @@ public class InspectionDAO extends BaseDAO {
         } 
         return response;
     }
+    
+    public List<IpRecord> getIpResultPerPartNum (List<String> businessUnit, String partNumber ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+
+        List<IpRecord> ipRecord = cr.list();
+        return ipRecord;
+    }
 }
