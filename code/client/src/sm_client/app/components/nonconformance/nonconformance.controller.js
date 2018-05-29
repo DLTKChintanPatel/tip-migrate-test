@@ -388,27 +388,29 @@ class NonconformanceController extends ComponentController {
     }
 
     setRecord ( record, scope ) {
-        this.domain.setSelectedListRow( record );
-        this.setReassignButton();
+        if ( record ) {
+            this.domain.setSelectedListRow( record );
+            this.setReassignButton();
 
-        let request = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "ncsn":           record.ncsn,
-            "ncnumber":       record.ncNumber,
-            "securityGroups": this.userData.securityGroups,
-            "siteCode":       this.userData.restrictSupplierSite,
-            "supplierNumber": this.userData.restrictSupplier,
-            "isNcViewOnly":   record.isNcViewOnly
-        };
-        this.dataService.getNcRecord( request )
-            .then( data => {
-                if ( !data.message || data.messageType === 'INFO' ) {
-                    this.domain.setNcData( data.data );
-                    this.setHeaderInfo( data.data.ncRecord, scope );
-                    this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
-                }
-            } );
+            let request = {
+                "loginId":        this.userData.loginId,
+                "businessUnit":   this.userData.businessUnit,
+                "ncsn":           record.ncsn,
+                "ncnumber":       record.ncNumber,
+                "securityGroups": this.userData.securityGroups,
+                "siteCode":       this.userData.restrictSupplierSite,
+                "supplierNumber": this.userData.restrictSupplier,
+                "isNcViewOnly":   record.isNcViewOnly
+            };
+            this.dataService.getNcRecord( request )
+                .then( data => {
+                    if ( !data.message || data.messageType === 'INFO' ) {
+                        this.domain.setNcData( data.data );
+                        this.setHeaderInfo( data.data.ncRecord, scope );
+                        this.ncscope.$broadcast( 'NC_RECORD_CHANGED' );
+                    }
+                } );
+        }
     }
 
     createNc () {
@@ -582,6 +584,18 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcUpdating = false;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.refreshData = true;
+        }
+    }
+
+    fullScreenModal () {
+        if ( angular.element( '#pageContent' ).hasClass( "no-margin" ) ) {
+            angular.element( "#stickySidebar" ).show();
+            angular.element( "#shopFloorUiTop" ).show();
+            angular.element( '#pageContent' ).removeClass( "no-margin" );
+        } else {
+            angular.element( "#stickySidebar" ).hide();
+            angular.element( "#shopFloorUiTop" ).hide();
+            angular.element( '#pageContent' ).addClass( "no-margin" );
         }
     }
 }

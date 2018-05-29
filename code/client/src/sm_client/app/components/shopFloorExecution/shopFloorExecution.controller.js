@@ -867,6 +867,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if ( !data.clockOn ) {
                     self.activeClockOn( self, false );
                     self.domain.currentOperationInfo.operation = data.operationRecord;
+                    self.domain.userHasSkill = true;
 
                     if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
                         if ( selectedRow.operationStatus != "C" ) {
@@ -885,6 +886,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
+                        self.domain.userHasSkill = false;
                         self.openSkillLevelModal( data, self );
                         self.disableSubMenu( self );
                     }
@@ -1040,6 +1042,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.currentOperationInfo.hasBeenOverridden = true;
             this.domain.currentOperationInfo.overrideComments = this.overrideComments;
             this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp;
+            this.domain.userHasSkill = true;
             this.drawRedBorder = false;
             this.enableCompletion( this, true );
             this.enableShopData( this, true );
@@ -2220,7 +2223,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else if ( indexMove >= this.domain.opGridResults.length - 1 ) {
                 index = this.domain.opGridResults.length - 1;
             } else {
-                index = this.domain.current.recordIndex + indexMove;
+                index = this.domain.opResIndex + indexMove;
             }
             this.domain.opResIndex = index;
             let rowData = this.domain.opGridResults[this.domain.opResIndex];

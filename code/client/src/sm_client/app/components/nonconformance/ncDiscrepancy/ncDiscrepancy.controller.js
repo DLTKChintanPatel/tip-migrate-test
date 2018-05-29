@@ -309,7 +309,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":   "ncLineItem",
                 "ngBlurEventName":  "validatePartNum",
                 "bindValue":        "dispPn",
-                "ngClickEventName": "insertPartNumber"
+                "ngClickEventName": "insertPartNumber",
+                "ngEnterEventName": "handleNcLineItemPartNumberBarcode"
             },
             {
                 "id":                "defectLocation",
@@ -345,6 +346,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
+                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode"
             },
             {
                 "id":                "referenceDesignator",
@@ -442,6 +444,18 @@ class ncDiscrepancyController extends NonconformanceController {
                 "zoomMemoEventName":       "openZoomMemoForm"
             },
         ];
+    }
+
+    handleNcLineItemPartNumberBarcode() {
+        this.handleBarcode(this.ncLineItem.dispPn,
+                           value => { this.ncLineItem.dispPn = value; },
+                           value => { this.ncLineItem.dispPnSn = value; });
+    }
+
+    handleNcLineItemSerialNumberBarcode() {
+        this.handleBarcode(this.ncLineItem.dispPnSn,
+                           value => { this.ncLineItem.dispPn = value; },
+                           value => { this.ncLineItem.dispPnSn = value; });
     }
 
     loadDefectCodeBasedOnDefLocation () {
@@ -1162,10 +1176,11 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     changeState () {
+        $log.info ( 'changeState from ' + this.ncRecord.ncStatus );
         if ( this.ncRecord.ncStatus == 'WCA' ) {
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage( 'nccausecorrectiveaction' );
-        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncIdentificationData.ncPwadminObject.allowViewWdPriorToWcl == 'F' ) {
+        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F' ) {
             this.$state.go( 'app.nonconformance.ncidentification' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             // this.$state.go('app.nonconformance.ncdisposition');

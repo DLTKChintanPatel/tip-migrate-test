@@ -146,6 +146,8 @@ class CaClosureController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 bindValue: "revisedBy",
                 width: "col-xs-6 col-sm-3 col-md-2",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRevisedBy"
             },
             {
                 id: "revisedDate",
@@ -199,10 +201,20 @@ class CaClosureController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
-                bindValue: "teamRecognizedBy"
+                bindValue: "teamRecognizedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownTeamRecognizedBy"
             }
         ];
      }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownTeamRecognizedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
 
      initAttachmentBars() {
         this.closureAttachSettings = {

@@ -338,6 +338,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     saveData ( cleanup ) {
         let ncLineList = angular.copy( this.ncDomainData.nclinesCaCo );
+        let self = this;
         let params = {
             "ncLineCList":  ncLineList,
             "ncsn":         this.ncRecord.ncsn,
@@ -356,21 +357,20 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     let message = data.message;
                     if ( message ) {
                         if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
+                            self.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            self.warningMessage = self.vari[0][message];
                         }
                         angular.element( '#warningMessNcCause' ).modal( 'show' );
                     } else {
-                        let self = this;
-                        this.ncDomainData.nclinesCaCo = data.ncLineCList;
+                        self.ncDomainData.nclinesCaCo = data.ncLineCList;
                         super.ncDataWasSaved ();
                         self.dataLoading = true;
-                        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-                        this.updateViews();
-                        this.resetMemoTextFlags();
-                        if ( !this.processClick ) {
-                            this.checkFromState();
+                        self.ncLineItem = self.getNCLine( self.ncDomainData.nclinesCaCo, self.getLetterFromNumber( self.scope.currentNumber ) );
+                        self.updateViews();
+                        self.resetMemoTextFlags();
+                        if ( !self.processClick ) {
+                            self.checkFromState();
                         }
                         setTimeout( function () {
                             self.dataLoading = false;
@@ -466,6 +466,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     loadMemoTextForLetter () {
+        let self = this;
         let causeMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -481,8 +482,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             } else {
                 this.ncCaCoService.getMemoText( causeMemoReqDto )
                     .then( data => {
-                        this.ncLineItem.causeDescription = data.text;
-                        this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        self.ncLineItem.causeDescription = data.text;
+                        self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
                     } );
             }
         } else {
@@ -504,8 +505,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             } else {
                 this.ncCaCoService.getMemoText( correctMemoReqDto )
                     .then( data => {
-                        this.ncLineItem.correctiveActionDescription = data.text;
-                        this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        self.ncLineItem.correctiveActionDescription = data.text;
+                        self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
                     } );
             }
         } else {
@@ -574,10 +575,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     process () {
+        let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            if ( this.validateNcLinesCaCo() ) {
-                this.processToNextNcStatus();
+            if ( self.validateNcLinesCaCo() ) {
+                self.processToNextNcStatus();
             }
         } );
     }
@@ -634,6 +636,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     processToNextNcStatus () {
+        let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
@@ -644,38 +647,38 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         };
         this.ncCaCoService.getNextStatusAssignTo( params ).then( data => {
             if ( data.message ) {
-                this.warningMessage = data.message;
+                self.warningMessage = data.message;
                 angular.element( '#warningMessNcCause' ).modal( 'show' );
             } else {
                 if ( data.approvalGroup && data.approvalGroup.length > 0 ) {
-                    this.nextStatusAssignee = data.approvalGroup;
-                    if ( this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase() ) {
-                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
-                        this.processToNextStatus();
+                    self.nextStatusAssignee = data.approvalGroup;
+                    if ( self.nextStatusAssignee === self.nextStatusAssignee.toLowerCase() ) {
+                        self.ncRecord.ncWhoResp = self.nextStatusAssignee;
+                        self.processToNextStatus();
                     } else {
                         params = {
-                            "businessUnit":  this.userData.businessUnit,
-                            "approvalGroup": this.nextStatusAssignee
+                            "businessUnit":  self.userData.businessUnit,
+                            "approvalGroup": self.nextStatusAssignee
                         };
-                        this.ncCaCoService.getApprovalData( params )
+                        self.ncCaCoService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    this.warningMessage = result.message;
+                                    self.warningMessage = result.message;
                                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                                 } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
-                                        this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                    self.loginIdGridData = result.loginIdList;
+                                    if ( self.loginIdGridData && self.loginIdGridData.length > 0 ) {
+                                        self.loginIdGridConfig = self.getLoginIdGridConfig();
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
-                                        this.ncRecord.ncWhoResp = result.approvalGroup;
-                                        this.processToNextStatus();
+                                        self.ncRecord.ncWhoResp = result.approvalGroup;
+                                        self.processToNextStatus();
                                     }
                                 }
                             } );
                     }
                 } else {
-                    this.processToNextStatus();
+                    self.processToNextStatus();
                 }
             }
         } );
@@ -698,6 +701,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     processToNextStatus () {
+        let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
@@ -709,33 +713,33 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncCaCoService.processToNextNcStatus( params )
             .then( data => {
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    self.warningMessage = self.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     if ( data.isCreateApprovalGroup ) {
-                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         openPersonApprovalGroupModal( this, "NC_APPROVALS" );
                     } else {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,
-                            "loginId":        this.userData.loginId,
-                            "businessUnit":   this.userData.businessUnit,
+                            "loginId":        self.userData.loginId,
+                            "businessUnit":   self.userData.businessUnit,
                             "ncsn":           data.ncRecord.ncsn,
                             "siteCode":       data.ncRecord.siteCode,
                             "supplierNumber": data.ncRecord.ncSupplier,
-                            "securityGroups": this.userData.securityGroups
+                            "securityGroups": self.userData.securityGroups
                         };
-                        this.ncCaCoService.getNcRecord( reqParams )
+                        self.ncCaCoService.getNcRecord( reqParams )
                             .then( ncData => {
                                 if ( ncData.message ) {
 
                                 } else {
-                                    this.domain.setNcData( ncData );
-                                    this.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo( this.ncRecord, this.parentScope );
-                                    // this.eraseRedBorders();
+                                    self.domain.setNcData( ncData );
+                                    self.ncRecord = ncData.ncRecord;
+                                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                                    // self.eraseRedBorders();
                                     // Based on NC status change the state
-                                    this.changeState();
+                                    self.changeState();
                                 }
                             } );
                     }
@@ -883,6 +887,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     getDefaultContacts () {
         if ( this.ncRecord ) {
+            let self = this;
             let params = {
                 "supplier":     this.ncRecord.ncSupplier,
                 "siteCode":     this.isNullOrEmpty( this.ncRecord.siteCode ) ? 'N/A' : this.ncRecord.siteCode,
@@ -890,13 +895,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             };
             this.dataService.getSupplierDefaultContacts( params ).then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    self.warningMessage = self.vari[0].VIEW_PERSON_APPR_GRP;
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     if ( data.data.contactList.length > 0 ) {
-                        this.defaultContacts[0] = data.data.contactList[0];
+                        self.defaultContacts[0] = data.data.contactList[0];
                         if ( data.data.contactList[1] ) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                            self.defaultContacts[1] = data.data.contactList[1];
                         }
                     }
                 }
@@ -982,6 +987,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     /**Used when WD status is disabled and while processing from WCA to WA */
     createNCApprovalGroup ( newWhoResp ) {
         if ( newWhoResp ) {
+            let self = this;
             let params = {
 
                 "ncsn":                       this.ncRecord.ncsn,
@@ -995,21 +1001,21 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "isCreateApprovalGroup":      true,
 
             };
-            this.createApproval( params ).then( data => {
+            self.createApproval( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
                     if ( message.indexOf( "exception" ) >= 0 ) {
-                        this.warningMessage = message;
+                        self.warningMessage = message;
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        self.warningMessage = self.vari[0][message];
                     }
                     angular.element( '#warningMessNcCause' ).modal( 'show' );
                 } else {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
-                    this.ncRecord = data.ncRecord;
-                    this.ncData.ncRecord = data.ncRecord;
-                    super.setHeaderInfo( this.ncRecord, this.parentScope );
-                    // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    self.ncRecord = data.ncRecord;
+                    self.ncData.ncRecord = data.ncRecord;
+                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                    // self.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     super.navigateToPage( 'ncapprovals', {}, true );
                 }
             } );
