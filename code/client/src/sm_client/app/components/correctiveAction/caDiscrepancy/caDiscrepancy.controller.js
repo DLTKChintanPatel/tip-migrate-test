@@ -1180,10 +1180,12 @@ class caDiscrepancyController extends CorrectiveActionController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let caType = this.caRecord? this.caRecord.caType: (this.domain.getCaType()? this.domain.getCaType().type : null);
+        let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType()? this.domain.getCaType().typeRev : null);
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: caType,
+            typeRev: caTypeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -1241,6 +1243,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         let caType = this.caIdentificationData.caTypes.type;
+        let typeRev = this.caIdentificationData.caTypes.typeRev;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
         let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
@@ -1254,6 +1257,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: caType,
+            typeRev: typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

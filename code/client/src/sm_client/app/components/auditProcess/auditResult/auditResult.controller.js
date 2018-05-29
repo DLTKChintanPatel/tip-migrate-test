@@ -140,7 +140,7 @@ class AuditResultController extends AuditProcessController {
             this.offlineStatus(this.params);
             this.loadCriteria(this.params);
         } else {
-            this.loadUILayout(this.params.auditTypeCode);
+            this.loadUILayout(this.params.auditTypeCode, this.params.auditTypeRev);
         }
         this.selRowKey = null;
         this.selRowData = null;
@@ -510,11 +510,12 @@ class AuditResultController extends AuditProcessController {
             });
     }
 
-    loadUILayout(auditType) {
+    loadUILayout(auditType, revision) {
         let params = {
             loginId: this.userData.loginId,
             screenName: 'auditResult',
             typeCode: auditType,
+            typeRev: revision,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result => {
@@ -649,7 +650,7 @@ class AuditResultController extends AuditProcessController {
 
     }
 
-    saveUILayout(auditType) {
+    saveUILayout(auditType, auditTypeRev) {
         //remove dataSource so the object is not saved in the json string in the database.
         let criticalView = this.getViewWithoutDataSources(this.criteriaSectionElements);
         let standardView = this.getViewWithoutDataSources(this.resultSectionElements);
@@ -661,6 +662,7 @@ class AuditResultController extends AuditProcessController {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: auditType,
+            typeRev: auditTypeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }
@@ -675,7 +677,8 @@ class AuditResultController extends AuditProcessController {
 
     saveConfiguration() {
         let auditType = this.uiDataSource.auditType ? this.uiDataSource.auditType : this.params.auditTypeCode;
-        this.saveUILayout(auditType);
+        let auditTypeRev = this.uiDataSource.auditTypeRev ? this.uiDataSource.auditTypeRev : this.params.auditTypeRev;
+        this.saveUILayout(auditType, auditTypeRev);
     }
 
     applyMenuItemAccess() {
@@ -751,7 +754,7 @@ class AuditResultController extends AuditProcessController {
                     }
                     this.auditCriteriaAndDetails = data;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
-                    this.loadUILayout(data.auditRecord.auditType)
+                    this.loadUILayout(data.auditRecord.auditType, data.auditRecord.auditTypeRev)
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
@@ -799,6 +802,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.amsn = auditRecord.amsn;
         this.uiDataSource.inspMtsn = auditRecord.inspMtsn;
         this.uiDataSource.auditType = auditRecord.auditType;
+        this.uiDataSource.auditTypeRev = auditRecord.auditTypeRev;
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.completedByName = auditRecord.completedByName;
