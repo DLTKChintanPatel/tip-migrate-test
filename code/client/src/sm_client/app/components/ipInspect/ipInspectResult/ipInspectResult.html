@@ -17,6 +17,7 @@
             <div class="col-xs-12">
                 <div class="col-xs-12" id="resultInstructionsContainer">
                     <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                    <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
         </div>
@@ -40,7 +41,7 @@
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length" style="width: 135px;" ng-click="vm.openIpNcHistory()" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
@@ -52,7 +53,7 @@
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}" ><div class="fixed-length" style="width: 100%; font-size:12px" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
@@ -114,13 +115,13 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory()" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
@@ -130,6 +131,7 @@
                 <div class="col-xs-12">
                     <div class="col-xs-12" id="resultInstructionsContainer">
                         <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                        <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -251,6 +253,90 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="ipWarningMessageResult" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- IP/NC History -->
+<div class="modal" id="ipNcHistoryModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid
+                             gridcontainer="vm.ipHistoryListGridContainer" 
+                             gridconfig="vm.ipHistoryListGridConfig" 
+                             results="vm.ipHistoryListGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.ncHistoryListGridContainer" 
+                            gridconfig="vm.ncHistoryListGridConfig" 
+                            results="vm.ncHistoryListGridData">
+                       </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- validateToolsWarnModal -->
+<div class="modal3 fade" id="#validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+                <div>
+                    <textarea id="additionalToolsWarnInfo" class="form-control" ng-readonly="true" ng-model="vm.critListMessage"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.toolWarnContinue()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- validateToolsPreventModal-->
+<div class="modal3 fade" id="#validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+                <div>
+                    <textarea id="additionalToolsPrevInfo" class="form-control" ng-readonly="true" ng-model="vm.critListMessage"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
