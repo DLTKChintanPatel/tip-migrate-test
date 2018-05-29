@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
@@ -51,6 +52,7 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
+import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -1307,6 +1309,22 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new GetTotalNcQtyForLinkedNCResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "/nc/getNonconformList", method = RequestMethod.PUT)
+    public @ResponseBody NonconformListResponseDTO getNonconformList(@RequestBody NonconformListRequestDTO req) {
+        NonconformListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNonconformList(req);
+            }
+        } catch (Exception e) {
+            response = new NonconformListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

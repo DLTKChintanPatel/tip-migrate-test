@@ -73,7 +73,7 @@ public class GSerialAssignDAO {
                     "       G_SERIAL_ASSIGN.ASSET_ID,\n" +
                     "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" +
                     "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" +
-                    "       (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
+                    "       (SELECT CASE COUNT (*) WHEN 0 THEN 'F' ELSE 'T' END\n" +
                     "          FROM SN_UPPER_LEVEL\n" +
                     "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
                     "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +

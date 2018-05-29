@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
@@ -17,6 +18,9 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.CustomElementDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
@@ -46,6 +50,9 @@ public class OperationCodeService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit){
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
@@ -318,6 +325,13 @@ public class OperationCodeService {
                 operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
                 saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
             }
+            
+            //Copy custom elements
+            CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+            customElementRequest.setModuleFk(oldOperationRecord.getGOperationPk());
+            customElementRequest.setModuleRev(oldOperationRecord.getRevision());
+            CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getAllElements(customElementRequest);
+            customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
             response.setOperationRecord(newOperationRecord);
         }
      

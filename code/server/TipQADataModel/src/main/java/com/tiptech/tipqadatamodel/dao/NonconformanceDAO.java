@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -1954,5 +1955,24 @@ public class NonconformanceDAO extends BaseDAO {
         
         return sumOfNcQty;
         
+    }
+    
+    public List<NcSerialMaster> getNcPerSerials(String serialNum, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialMaster.class);
+        cr.add(Restrictions.eq("sn", serialNum));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcSerialMaster> result = cr.list();
+        return result;
+    }
+    
+    public List<Nonconform> getNonconformList(List<Long> ncsn, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(Nonconform.class);
+        cr.add(Restrictions.in("ncsn", ncsn));
+        cr.add(Restrictions.not(Restrictions.in("ncStatus", "VD")));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<Nonconform> ncList = cr.list();
+        return ncList;
     }
 }

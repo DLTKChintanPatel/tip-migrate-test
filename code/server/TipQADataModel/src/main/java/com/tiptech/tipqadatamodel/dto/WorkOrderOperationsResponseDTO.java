@@ -117,10 +117,10 @@ public class WorkOrderOperationsResponseDTO {
         this.operationDesc = (String)element[40];
         this.workOrderQty = (element[41] != null) ? (BigDecimal)element[41] : BigDecimal.ZERO;
         this.ipCompletedQty = (element[42] != null) ? (BigDecimal)element[42] : BigDecimal.ZERO;
-        this.prevFailedCount = (element[43] != null) ? (BigDecimal)element[43] : BigDecimal.ZERO;
-        this.openNcCount = (element[44] != null) ? (BigDecimal)element[44] : BigDecimal.ZERO;
-        this.closedNcCount = (element[45] != null) ? (BigDecimal)element[45] : BigDecimal.ZERO;
-        this.openFailchainNcCount = (element[46] != null) ? (BigDecimal)element[46] : BigDecimal.ZERO;
+        this.prevFailedCount = (element[43] != null) ? new BigDecimal(((Number)element[43]).toString()) : BigDecimal.ZERO;
+        this.openNcCount = (element[44] != null) ? new BigDecimal(((Number)element[44]).toString()) : BigDecimal.ZERO;
+        this.closedNcCount = (element[45] != null) ? new BigDecimal(((Number)element[45]).toString()) : BigDecimal.ZERO;
+        this.openFailchainNcCount = (element[46] != null) ? new BigDecimal(((Number)element[46]).toString()) : BigDecimal.ZERO;
     }
     
     
