@@ -218,7 +218,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setRStatus( (String) item[45] );
             dto.setTraceBySerialNumber( (String) item[46] );
             if ( item[47] != null ) {
-                dto.setWoSerialCount( ( (BigDecimal) item[47] ).longValue() );
+                dto.setWoSerialCount( ( (Number) item[47] ).longValue() );
             }
 
             response.add( dto );
@@ -401,7 +401,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setRStatus((String) item[42] );  
             if ( item[43] != null ) {
-                dto.setWoSerialCount( ( (BigDecimal) item[43] ).longValue() );
+                dto.setWoSerialCount( ( (Number) item[43] ).longValue() );
             }
             
             response.add( dto );

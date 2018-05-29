@@ -200,8 +200,10 @@ public class TestInspectValidateService {
                 message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). \n");
                 if ("P".equals(snSetup.getToolNumbersEntered())) {
                     isSuccessful = false;
+                    response.setToolsValidationFail(true);
                 } else {
                     response.setAskToContinue(true);
+                    response.setToolsValidationFail(true);
                 }
             }
         }

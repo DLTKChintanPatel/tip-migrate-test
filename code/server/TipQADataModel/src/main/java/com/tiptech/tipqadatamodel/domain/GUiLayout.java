@@ -15,6 +15,7 @@ public class GUiLayout implements java.io.Serializable{
     
     private String screenName;
     private String typeCode;
+    private long typeRev;
     private String businessUnit;
     private Clob layout;
 
@@ -22,9 +23,10 @@ public class GUiLayout implements java.io.Serializable{
     public GUiLayout() {
     }
     
-    public GUiLayout(String screenName, String typeCode, String businessUnit, Clob layout) {
+    public GUiLayout(String screenName, String typeCode, long typeRev, String businessUnit, Clob layout) {
        this.screenName = screenName;
        this.typeCode = typeCode;
+       this.typeRev = typeRev;
        this.businessUnit = businessUnit;
        this.layout = layout;
     }
@@ -60,6 +62,13 @@ public class GUiLayout implements java.io.Serializable{
     public void setLayout(Clob layout) {
         this.layout = layout;
     }
-    
+
+    public long getTypeRev() {
+        return typeRev;
+    }
+
+    public void setTypeRev(long typeRev) {
+        this.typeRev = typeRev;
+    }
     
 }
