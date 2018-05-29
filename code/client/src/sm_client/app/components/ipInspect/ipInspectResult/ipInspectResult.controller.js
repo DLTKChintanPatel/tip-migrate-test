@@ -32,7 +32,7 @@ class IpInspectResultController extends IpInspectController{
         this.currentInspectorRemarks = "";
         this.totalNcQtyInLinkedNC = 0;
         this.quantities = {
-            "openQuanitity":      0,
+            "openQuantity":       0,
             "qtyAcceptedChanged": 0,
             "qtyScrapChanged":    0,
             "qtyMrbChanged":      0,
@@ -54,6 +54,14 @@ class IpInspectResultController extends IpInspectController{
         this.selectedCriteria = [];
         this.openNcList = [];
         this.hasSelected = false;
+        this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
+        this.ipInspectResultgridCanEdit = false;
+        this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
+        this.ipInspectResultGridData = [];
+        this.tOpen = false;
+        this.tScrap = false;
+        this.tNcr = false;
+        this.tAccept = false;
     }
 
     activate(){
@@ -77,13 +85,14 @@ class IpInspectResultController extends IpInspectController{
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.inspectDetails = data; // TODO
-                self.traceableRecord = ( self.domain.inspectDetails.ipRec.isSerialized == 'T' ) ? true : false; //to decide which is serialized
+                self.traceableRecord = ( self.domain.inspectDetails.serialList && self.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is serialized
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
                 self.inspectionData = self.domain.inspectDetails;
                 this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList;
                 this.serialList = this.inspectionData.serialList;
+                this.ipInspectResultGridData = this.serialList;
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 self.modified = false;
                 this.bindDataToScreen();
@@ -94,14 +103,97 @@ class IpInspectResultController extends IpInspectController{
         });
     }
 
-    calculateOpenQuantity(){
-        this.quantities.openQuantity = (parseInt(this.domain.inspectDetails.ipRec.lotQty) - parseInt(this.domain.inspectDetails.ipRec.qtyAccepted)
-                        - parseInt(this.domain.inspectDetails.ipRec.qtyScrap) - parseInt(this.domain.inspectDetails.ipRec.qtyMrb)
-                        - parseInt(this.quantities.qtyAcceptedChanged) - parseInt(this.quantities.qtyScrapChanged)
-                        - parseInt(this.quantities.qtyMrbChanged));
+    getIpInspectResultGridConfig ( lang ) {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ipInspectResultService.getDispositionListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            var dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+
+            var lastSelectedRow = self.ipResultTransRow;
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && lastSelectedRow == null ) {
+                e.component.selectRowsByIndexes( 0 );
+                if ( e.component.getSelectedRowsData( 0 )[0] ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
+                    self.ipResultTransRow = e.component.getSelectedRowsData( 0 )[0];
+                    self.updateButtonStatus( self );
+                }
+            } else if ( lastSelectedRow ) {
+                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if ( e.key ) {
+                self.ipResultTransRow = e.key;
+                self.updateButtonStatus( self );
+            }
+        };
+
+        return gridConfig;
     }
-    getIpInspectorMemo(){
-        if(this.domain.inspectDetails.ipRec.lotResultMtsn){
+
+    updateButtonStatus ( self ) {
+        self.tOpen = false;
+        self.tScrap = false;
+        self.tNcr = false;
+        self.tAccept = false;
+        if ( self.ipResultTransRow && self.ipResultTransRow.mrpStatus ) {
+            switch ( self.ipResultTransRow.mrpStatus ) {
+                case "A":
+                case "N":
+                    if ( !self.ipResultTransRow.childNcsn ) {
+                        self.tOpen = true;
+                    }
+                    break;
+                case "S":
+                    self.tOpen = true;
+                    break;
+                case "O":
+                    self.tAccept = true;
+                    self.tNcr = true;
+                    self.tScrap = true;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    calculateOpenQuantity () {
+        let totRem = this.getNum( this.domain.inspectDetails.ipRec.qtyAccepted );
+        totRem += this.getNum( this.domain.inspectDetails.ipRec.qtyScrap );
+        totRem += this.getNum( this.domain.inspectDetails.ipRec.qtyMrb );
+        totRem += this.getNum( this.quantities.qtyAcceptedChanged );
+        totRem += this.getNum( this.quantities.qtyScrapChanged );
+        totRem += this.getNum( this.quantities.qtyMrbChanged );
+        this.quantities.openQuantity = this.getNum( this.domain.inspectDetails.ipRec.lotQty ) - totRem;
+    }
+
+    getNum ( val ) {
+        val = +val || 0;
+        return val;
+    }
+
+    getIpInspectorMemo () {
+        if ( this.domain.inspectDetails.ipRec.lotResultMtsn ) {
             let ipParams = {
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit,
                 "moduleType":   'IP',
@@ -558,7 +650,7 @@ class IpInspectResultController extends IpInspectController{
             angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyAcceptedChanged = 0;
         }
-        this.quantities.currentOpenQuantity = this.calculateOpenQuantity();    
+        this.calculateOpenQuantity();
     }
 
     updateNewScrappedQuantity(){
@@ -572,7 +664,7 @@ class IpInspectResultController extends IpInspectController{
             angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyScrapChanged = 0;
         }
-        this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
+        this.calculateOpenQuantity();
     }
 
     updateNewNonconformQuantity(){
@@ -586,7 +678,7 @@ class IpInspectResultController extends IpInspectController{
             angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyMrbChanged = 0;
         }
-        this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
+        this.calculateOpenQuantity();
     }
 
     currentSetQuantity(){
@@ -595,36 +687,47 @@ class IpInspectResultController extends IpInspectController{
               + parseInt(this.domain.inspectDetails.ipRec.qtyScrap) + parseInt(this.domain.inspectDetails.ipRec.qtyMrb));
     }
 
-    getTraceableGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        //gridConfig['columns'] = this.ipInspectResultService.get?????(lang); get list of "some" records. that's what i saw in legacy at least
-        gridConfig.columnAutoWidth = true;
-        gridConfig.paging = {
-            "pageSize": 5
-        };
-        gridConfig.height = 200;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info('onContentReady', e);
-        };       
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info('onSelectionChanged', e);     
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info('onRowClick', e);
-        };
-        gridConfig.onRowUpdating = ( e ) => {
-            $log.info('onRowUpdating', e);
-            this.updateFormFields(e);  
-        };     
-        return gridConfig;
-    }
     updateFormFields(){
         //TODO, calculate all rows to populate values properly
     }
 
-    getTotalNcQtyForLinkedNC(){
-        if(this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0){
-            let params={
+    acceptTraceable () {
+        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let qty = selectedRows[0].quantity;
+        selectedRows[0].mrpStatus = "A";
+        this.domain.inspectDetails.ipRec.qtyAccepted += qty;
+        this.calculateOpenQuantity();
+        this.updateButtonStatus( this );
+    }
+
+    ncrTraceable () {
+        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let qty = selectedRows[0].quantity;
+        selectedRows[0].mrpStatus = "N";
+        this.domain.inspectDetails.ipRec.qtyMrb += qty;
+        this.calculateOpenQuantity();
+        this.updateButtonStatus( this );
+    }
+
+    scrapTraceable () {
+        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let qty = selectedRows[0].quantity;
+        selectedRows[0].mrpStatus = "S";
+        this.domain.inspectDetails.ipRec.qtyScrap += qty;
+        this.calculateOpenQuantity();
+        this.updateButtonStatus( this );
+    }
+
+    openTraceable () {
+        $log.info( "openTraceable" );
+    }
+
+    getTotalNcQtyForLinkedNC () {
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0 ) {
+            let params = {
                 "modLinkFrom":  "IP",
                 "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit

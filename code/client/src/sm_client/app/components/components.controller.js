@@ -338,7 +338,11 @@ class ComponentController {
 
     springlogout() {
         this.dataService.springLogout().then(result2 => {
-            window.location.replace("login.html");
+            if(this.userData.moduleId == this.enums.MODULE_NAME.SFE){
+                window.location.replace("./../sfe/login.html");
+            }else{
+                window.location.replace("login.html");
+            }
         });
     }
 

@@ -14,6 +14,7 @@ import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 import { openProcessCodeFindForm } from '../common/processFindForm/processFindForm';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
+import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
@@ -1885,7 +1886,7 @@ class IpInspectController extends ComponentController {
     }
 
     ipCreateSfeClockOnCheck(){
-        if(this.domain.isShopFloorIP){
+        if(this.domain.isShopFloorIP && this.domain.clockState){
             if(this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode){
                 this.checkClockOn();
             }
