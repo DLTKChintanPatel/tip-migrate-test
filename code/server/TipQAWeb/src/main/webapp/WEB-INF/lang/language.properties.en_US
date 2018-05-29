@@ -2195,3 +2195,4 @@ FAI_ON_FILE = A matching partially completed First Article Inspection is on file
 APPROVAL_COMMENTS = Approval Comments
 VALIDATION_FAILED_FOR_CUSTOM_ELEMENT = One or more following required Custom Data Capture fields (Data) have not been populated:
 NOT_AUTHORIZED_G_OPERATION = You are not authorized to access Operation Code maintenance.
+NOT_AUTHORIZED_ANY_PAGE = You are not authorized to access any page of the application. Please contact your System Administrator.
