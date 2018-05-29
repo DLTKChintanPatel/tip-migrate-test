@@ -2193,3 +2193,5 @@ NEEDS_TO_BE_COMPLETED = needs to be completed
 FAI_NOT_ON_FILE = A completed First Article Inspection record is not on file for this (%1%). Should this inspection load as a First Article Inspection?
 FAI_ON_FILE = A matching partially completed First Article Inspection is on file. Instead of loading all First Article Inspection criteria to completely re-do the First Article Inspection, should the system only load First Article Inspection not accounted for highlighted yellow?
 APPROVAL_COMMENTS = Approval Comments
+CRITERIA_MINIMUM_TOOLS_WARN = The following Criteria do not have the minimum number of tools recorded as required by each Criteria Code(s). Do you wish to continue?
+CRITERIA_MINIMUM_TOOLS_PREVENT = The following Criteria do not have the minimum number of tools recorded as required by each Criteria Code(s). Please record the correct number of tools before these Criteria can be completed
