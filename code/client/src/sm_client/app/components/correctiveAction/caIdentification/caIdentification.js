@@ -20,10 +20,12 @@ import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let caIdentification = angular.module('caIdentification', [
     'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
-    'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform', 'locationfindform'
+    'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform', 'locationfindform',
+    'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

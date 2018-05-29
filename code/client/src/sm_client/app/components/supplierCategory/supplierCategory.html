@@ -108,7 +108,12 @@
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" ng-change="vm.updateField()">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" ng-change="vm.updateField()">
+                                    <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.srCategoryRevisionBy, vm.vari[0].REVISION_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                </div>
+                            </div>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
@@ -116,11 +121,21 @@
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
-                            <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()">
+                                    <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact1, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                </div>
+                            </div>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT2}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT2}}</label>
-                            <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()">
+                                    <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact2, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -859,5 +874,7 @@
         </div>
     </div>
 </div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

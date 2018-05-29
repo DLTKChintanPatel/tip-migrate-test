@@ -33,7 +33,7 @@ class ModelNumberFindFormController{
         angular.element('#modelNumberListTab').trigger('click');
 
         if(this.findForm.modelNumber) {
-            parentScope.addToArray(this.modelNumberMRUValues, this.findForm.modelNumber, 10);
+            this.dataService.addMRUEntry("moduleNumberMRU", this.findForm.modelNumber);
         }
 
         this.modelNumberListGridData = [];

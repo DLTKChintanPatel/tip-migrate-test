@@ -203,7 +203,7 @@
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
                                 <input type="text"  class="form-control" ng-disabled="true"ng-model="vm.currentPhysAccountability.checkedOutBy">
-                                <san class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                             </div>
                         </div>
                         <div class="row" style="margin-top:10px; margin-left:0px">
@@ -732,7 +732,7 @@
 </div>
 
 
-<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
 

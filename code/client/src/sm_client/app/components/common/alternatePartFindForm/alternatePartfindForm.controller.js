@@ -50,10 +50,10 @@ class AlternatePartFindFormController{
         angular.element('#alternatePartListTab').trigger('click');
         
         if (this.findForm.supplier) {
-            parentScope.addToArray(this.supplierMRUValues, this.findForm.supplier, 10);
+            this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
         }
         if (this.findForm.partNumber) {
-            parentScope.addToArray(this.partNumberMRUValues, this.findForm.partNumber, 10);
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
         }
 
         this.alternatePartListGridData = [];

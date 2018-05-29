@@ -246,6 +246,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "revisedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRevisedBy"
             },
             {
                 id: "revisedDate",
@@ -356,6 +358,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "eraPerformedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownERAPerformedBy"
             },
         ];
         this.containmentActionView = [
@@ -389,6 +393,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "containPerformedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownContainPerformedBy"
             },
             {
                 id: "dateContainComplete",
@@ -433,6 +439,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "riskCompletedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRiskCompletedBy"
             },
              {
                 id: "riskAssessmentLevel",
@@ -465,6 +473,22 @@ class caDiscrepancyController extends CorrectiveActionController {
                 ngChangeEventName: "setResetRiskAssessment",
             },
         ];
+    }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownERAPerformedBy() {
+        this.viewInfoDrilldown(this.caLineItem.eraPerformedBy, this.vari[0].ERA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownContainPerformedBy() {
+        this.viewInfoDrilldown(this.caLineItem.containPerformedBy, this.vari[0].CONTAINMENT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownRiskCompletedBy() {
+        this.viewInfoDrilldown(this.caLineItem.riskCompletedBy, this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     loadCADiscrepancyData() {
@@ -1156,10 +1180,12 @@ class caDiscrepancyController extends CorrectiveActionController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let caType = this.caRecord? this.caRecord.caType: (this.domain.getCaType()? this.domain.getCaType().type : null);
+        let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType()? this.domain.getCaType().typeRev : null);
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: caType,
+            typeRev: caTypeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -1217,6 +1243,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         let caType = this.caIdentificationData.caTypes.type;
+        let typeRev = this.caIdentificationData.caTypes.typeRev;
         let generalView = this.getViewWithoutDataSources(this.generalView);
         let responseActionView = this.getViewWithoutDataSources(this.responseActionView);
         let containmentActionView = this.getViewWithoutDataSources(this.containmentActionView);
@@ -1230,6 +1257,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: caType,
+            typeRev: typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }
