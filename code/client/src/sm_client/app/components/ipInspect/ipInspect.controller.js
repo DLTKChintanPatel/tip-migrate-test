@@ -1977,12 +1977,6 @@ ipClockOnWarningMessYes(){
         let params = { ncData: ncData};
         this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params);
     };
-    getTpTrans () {
-        return this.tpTrans;
-    }
-    setTpTrans ( val ) {
-        this.tpTrans = val;
-    }
 
     createNewNCFromIP(ncNumber, inspectionData, nonconformanceListDto, selectedNcType){
         let ncQtyNc = 0
@@ -2032,15 +2026,22 @@ ipClockOnWarningMessYes(){
     }
     
 
-    navigateToCreate ( ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ) {
-        var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "fromStateData": ipStateData, "ncType": ncType };
-        $log.info( 'app.shopfloorexecution.sfenonconformance.sfencidentification', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ] );
-        this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencidentification', params );
-    }
+    // navigateToCreate ( ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ) {
+    //     var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "fromStateData": ipStateData, "ncType": ncType };
+    //     $log.info( 'app.shopfloorexecution.sfenonconformance.sfencidentification', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ] );
+    //     this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencidentification', params );
+    // }
     ipDataWasSaved () {
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.refreshData = true;
         }
+    }
+
+    getTpTrans () {
+        return this.tpTrans;
+    }
+    setTpTrans ( val ) {
+        this.tpTrans = val;
     }
 }
 

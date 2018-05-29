@@ -927,12 +927,11 @@ class IpInspectResultController extends IpInspectController{
            
         } 
     }
-    }
 
     getSelectCriteriaGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig.bindingOptions = {
-            "dataSource":                    'vm.results',
+            "dataSource": 'vm.results',
             'editing.allowColumnResizing': true,
             'editing.allowColumnReordering': true
         };
@@ -1107,48 +1106,6 @@ class IpInspectResultController extends IpInspectController{
                     break;
             }
         };
-        return gridConfig;
-    }
-
-    openIpNcHistory(){
-        this.ipHistoryListGridConfig = this.getIpHistoryListGridConfig();
-        this.ncHistoryListGridConfig = this.getNcHistoryListGridConfig();
-        let params = {
-            partNumber: this.domain.inspectDetails.ipRec.partNumber,
-            ncStatus: "",
-            businessUnit: this.userData.businessUnit
-        }
-        this.ipInspectResultService.getIpNcHistory(params).then(data => {
-            if ( data.message ) {
-            }
-            else{
-                this.ipHistoryListGridData = data.ipRecords;
-                this.ncHistoryListGridData = data.nonconform;
-                angular.element('#ipNcHistoryModal').modal('show')
-            }
-		});
-	}
-
-getIpHistoryListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ipInspectResultService.getIpHistoryGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['scrolling'] = {
-            mode: "virtual"
-        }
-        gridConfig['height'] = 250
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }        
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);   
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        gridConfig['onRowUpdating'] = (e) => {
-            $log.info('onRowUpdating', e); 
-        }      
         return gridConfig;
     }
 
@@ -1509,8 +1466,71 @@ getIpHistoryListGridConfig(){
             this.warningMessage = errorMessage
             angular.element("#warningMessage").modal("show");
         }
+    }
 
+    openIpNcHistory(){
+        this.ipHistoryListGridConfig = this.getIpHistoryListGridConfig();
+        this.ncHistoryListGridConfig = this.getNcHistoryListGridConfig();
+        let params = {
+            partNumber: this.domain.inspectDetails.ipRec.partNumber,
+            ncStatus: "",
+            businessUnit: this.userData.businessUnit
+        }
+        this.ipInspectResultService.getIpNcHistory(params).then(data => {
+            if ( data.message ) {
+            }
+            else{
+                this.ipHistoryListGridData = data.ipRecords;
+                this.ncHistoryListGridData = data.nonconform;
+                angular.element('#ipNcHistoryModal').modal('show')
+            }
+		});
+	}
 
+    getIpHistoryListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ipInspectResultService.getIpHistoryGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
+        }
+        gridConfig['height'] = 250
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);   
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e); 
+        }      
+        return gridConfig;
+    }
+
+        getNcHistoryListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ipInspectResultService.getNcHistoryGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
+        }
+        gridConfig['height'] = 250
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);   
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e); 
+        }      
+        return gridConfig;
     }
     
 }
