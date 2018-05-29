@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
@@ -28,6 +29,7 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.security.TipUser;
@@ -69,6 +71,9 @@ public class LoginController {
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private UserInfo userInfo;
        
     public LoginController() {
     }
@@ -257,7 +262,11 @@ public class LoginController {
             try {
                 login.setRemoteHost(request.getRemoteHost());
                 //Todo: Change appplication id when we finalize it for Supplier Management // Using SFS for now
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
+                if(StringHelper.isNullorEmpty(userLoginRequestDTO.getModuleId())){
+                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
+                }else{
+                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS, context.getRealPath(""));
+                }
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -312,7 +321,11 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
-            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
+            if(EnumTypes.APPLICATION_ID.SQM == userInfo.getApplicationId()){
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
+            }else{
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
+            }
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     

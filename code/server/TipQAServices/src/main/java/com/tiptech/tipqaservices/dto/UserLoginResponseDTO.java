@@ -1,7 +1,5 @@
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import java.util.List;
@@ -11,9 +9,6 @@ import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
 
 public class UserLoginResponseDTO extends BaseDTO {
 
@@ -54,6 +49,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private List<SQMDashboardQueryDTO> SQMDashboardQueries;
     private Map<String, Set<String>> approvalGroups;
     private boolean showDashboard;
+    private String moduleId;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -351,5 +347,13 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setShowDashboard ( boolean showDashboard ) {
         this.showDashboard = showDashboard;
     }    
+
+    public String getModuleId() {
+        return moduleId;
+    }
+
+    public void setModuleId(String moduleId) {
+        this.moduleId = moduleId;
+    }
     
 }

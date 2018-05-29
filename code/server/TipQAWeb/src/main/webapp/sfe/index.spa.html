@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TIPSQM</title>
+  <link href="/TipQAWebSQM/sqm/images/icons/TIPSQM.ico" rel="icon" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv='expires' content='0'>
+  <meta http-equiv='pragma' content='no-cache'>
+    <!--<script>
+
+        function listener(event) {
+            if (event.data === 'iframe_close') {
+              //ignore and let the message pass to other listeners.
+              console.log("Received iframe_close message.");
+            } else {
+                var data = JSON.parse(event.data);
+                if (data.command === undefined) {
+                    console.log("Storing data into localStorage " + JSON.stringify(event.data));
+                    localStorage.setItem('ngStorage-initialData', JSON.stringify(event.data));
+                    parent.postMessage('DataReceived', '*');
+                } else {
+                    console.log("Unsupported message received");
+                    return;
+                }
+            }
+        }    
+
+        if (window.addEventListener) {
+            addEventListener("message", listener, false)
+        } else {
+            attachEvent("onmessage", listener)
+        }
+
+    </script>-->
+    <link rel="stylesheet" href="styles/app.css">
+
+</head>
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white" style="overflow-y:hidden">
+        <div id="app-container">
+            <app></app>
+        </div>
+        <script src="./../scripts/jszip.min.js"></script>
+	<script src="./../scripts/globalize.js"></script>
+	<script src="./../app.min.js"></script>
+</body>
+</html>

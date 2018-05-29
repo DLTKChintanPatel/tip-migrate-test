@@ -181,7 +181,7 @@ public class UserService {
         AcIdSupplierRel defaultAcIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
-        String businessUnitName = userLoginRequestDTO.getBusinessUnit();
+        String businessUnitName = userLoginRequestDTO.getBusinessUnit();        
         AcIds acIds =  businessUnitDAO.getLoginAlias(loginId);
         if ( acIds != null ) {
             loginId = acIds.getLoginid();
@@ -328,14 +328,22 @@ public class UserService {
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
 
-         //For iFrame, pbly we can set to WEB for now
-        if (applicationId.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET)) {
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
-        } else if (applicationId.equals(EnumTypes.APPLICATION_ID.IFRAME)) {
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());
-        } else{
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
-            licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
+        //For iFrame, pbly we can set to WEB for now
+        switch (applicationId) {
+            case HANDHELD_ASSET:
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+                break;
+            case IFRAME:
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());
+                break;
+            case SFS:
+            case SFS_AUTHENTICATED:
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFS.toString());
+                break;
+            default:
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+                licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
+                break;
         }
 		
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
@@ -348,7 +356,7 @@ public class UserService {
             userLoginResponseDTO.setMessage(resp);
             userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
             logger.debug("License response message: " + resp);
-            return userLoginResponseDTO;
+//            return userLoginResponseDTO;
         }
 
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
@@ -450,8 +458,8 @@ public class UserService {
         
         //Update the UserInfo object with UserLoginResponseDTO object
         this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
-        userInfo.setApplicationId(applicationId);
-        
+        userInfo.setApplicationId(APPLICATION_ID.valueOf(licenseRequestDTO.getModuleId()));
+        userLoginResponseDTO.setModuleId(licenseRequestDTO.getModuleId());
         // Initialize Export License
         exportLicense.setLoginId(loginId);
         exportLicense.setBusinessUnit(gBusinessUnit.getBusinessUnit());

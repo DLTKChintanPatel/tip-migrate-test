@@ -14,6 +14,7 @@ public class LoadLayoutRequestDTO {
     private String loginId;
     private String screenName;
     private String typeCode;
+    private long typeRev;
     private String businessUnit;
 
     public String getLoginId() {
@@ -46,6 +47,14 @@ public class LoadLayoutRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getTypeRev() {
+        return typeRev;
+    }
+
+    public void setTypeRev(long typeRev) {
+        this.typeRev = typeRev;
     }
 
     public boolean validate() throws Exception {

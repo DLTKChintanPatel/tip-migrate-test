@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import java.sql.Clob;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -120,6 +121,29 @@ public class CustomElementDAO extends BaseDAO {
            if(uiEelement.getElementId() == 0){
                 uiEelement.setElementId(uiEelement.getGUiElementsPk());
            }
+           tx.commit();
+           session.close();
+           success = true;
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            success = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
+    public boolean saveOrUpdateElementData(GUiElementsData uiEelementData) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean success = false;
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+           session.saveOrUpdate(uiEelementData);
            tx.commit();
            session.close();
            success = true;

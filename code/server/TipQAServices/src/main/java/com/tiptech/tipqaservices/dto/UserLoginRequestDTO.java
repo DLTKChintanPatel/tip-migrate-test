@@ -6,6 +6,7 @@ import java.io.Serializable;
 public class UserLoginRequestDTO extends BaseDTO implements Serializable {
     private String loginId;
     private String password;
+    private String moduleId;
     private String businessUnit;
     private String loginSessionID;
     private String remoteHost;
@@ -49,6 +50,14 @@ public class UserLoginRequestDTO extends BaseDTO implements Serializable {
 
     public void setLoginSessionID(String loginSessionID) {
         this.loginSessionID = loginSessionID;
+    }
+
+    public String getModuleId() {
+        return moduleId;
+    }
+
+    public void setModuleId(String moduleId) {
+        this.moduleId = moduleId;
     }
 
     @Override

@@ -56,7 +56,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class InspectionDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( InspectionDAO.class );
-    
+
     public void resaveIpRecord( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
         
@@ -180,7 +180,7 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void saveIpFirstReceipt( IpFirstReceipt ipFirstReceipt ) throws Exception {
         Transaction tx = null;
         
@@ -451,7 +451,7 @@ public class InspectionDAO extends BaseDAO {
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
         return ipRecord;
     }
-    
+
     public List<IpFirstReceipt> getFaiIpRecords ( String partNumber, String partRevision, String operationCode, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecordAudit.class );
@@ -485,7 +485,7 @@ public class InspectionDAO extends BaseDAO {
         List<IpResult> ipResultList = cr.list();
         return ipResultList;
     }
-    
+
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpResult.class );
@@ -497,8 +497,8 @@ public class InspectionDAO extends BaseDAO {
             Map.Entry pair = (Map.Entry)it.next();
             System.out.println(pair.getKey() + " = " + pair.getValue());
             cr.add( Restrictions.eq( (String)pair.getKey(), pair.getValue() ) );
-        }
-        
+    }
+
         List<IpResult> ipResultList = cr.list();
         if ( ipResultList == null ) {
             ipResultList = new ArrayList<>();
@@ -819,12 +819,12 @@ public class InspectionDAO extends BaseDAO {
         }
         StringBuilder sb = new StringBuilder( 4096 );
         ipInspectSelect(sb);
-        sb.append( " FROM IP_RECORD \n" );
-        sb.append( " LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sb.append( "FROM IP_RECORD \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
-        sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
+        sb.append( "WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -1716,5 +1716,16 @@ public class InspectionDAO extends BaseDAO {
             response = qlist.get( 0 );
         } 
         return response;
+    }
+    
+    public List<IpRecord> getIpResultPerPartNum (List<String> businessUnit, String partNumber ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+
+        List<IpRecord> ipRecord = cr.list();
+        return ipRecord;
     }
 }

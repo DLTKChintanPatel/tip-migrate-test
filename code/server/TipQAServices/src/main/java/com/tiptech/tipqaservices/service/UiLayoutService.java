@@ -32,10 +32,11 @@ public class UiLayoutService {
         String loginId = request.getLoginId();
         String screenName =  request.getScreenName();
         String typeCode =  request.getTypeCode();
+        long typeRev = request.getTypeRev();
         String businessUnit =  request.getBusinessUnit();
         
         LoadLayoutResponseDTO response = new LoadLayoutResponseDTO();
-        GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, businessUnit);// change Object to hibernate name
+        GUiLayout temp = uiLayoutDAO.loadUILayout(loginId, screenName, typeCode, typeRev, businessUnit);// change Object to hibernate name
         if(temp !=null){
             Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
             String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
@@ -52,8 +53,9 @@ public class UiLayoutService {
         String screenName =  request.getScreenName();
         String typeCode = request.getTypeCode();
         String businessUnit =  request.getBusinessUnit();
+        long typeRev =  request.getTypeRev();
         String layoutObject =  request.getLayoutObject();
-        isUpdateSuccess = uiLayoutDAO.saveOrUpdateUILayout(loginId, screenName, typeCode, businessUnit, layoutObject);
+        isUpdateSuccess = uiLayoutDAO.saveOrUpdateUILayout(loginId, screenName, typeCode, typeRev, businessUnit, layoutObject);
         if(!isUpdateSuccess){
             response.setMessage("Transaction failed to updated the UI Layout Object");
         }
