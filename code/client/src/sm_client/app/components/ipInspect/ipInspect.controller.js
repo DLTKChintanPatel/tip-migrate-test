@@ -1735,6 +1735,16 @@ class IpInspectController extends ComponentController {
         this.scope.$broadcast( 'IP_RECORD_CHANGED' );
     }
 
+    ipCreateSfeClockOnCheck(){
+        if(this.domain.isShopFloorIP){
+            if(this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode){
+                this.checkClockOn();
+            }
+        }else{
+            this.createIPInspect();
+        }
+    }
+
     checkClockOff () {
         if ( this.sfeRO == true && this.domain.clockState != null && this.domain.clockState.transactType == "I" ) {
             let clock = this.domain.step;
