@@ -40,6 +40,7 @@ class NonconformanceController extends ComponentController {
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
             $state.go( this.$state.previousState.name );
         }
+
     }
 
     getUserHasEditAccess ( thisScope ) {
@@ -414,21 +415,25 @@ class NonconformanceController extends ComponentController {
     }
 
     createNc () {
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
-        let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
+        if(this.domain.isShopFloorNc){
+            this.checkClockOn();
+        }else{       
+            this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+            let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
+            let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
 
-        this.nonconformanceservice.getNcTypeList( modLinkFrom, typeSrClass )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    this.domain.isNcCreating = true;
-                    angular.element( '#NcTypeSelect' ).modal( 'show' );
-                }
-            } );
+            this.nonconformanceservice.getNcTypeList( modLinkFrom, typeSrClass )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
+                    } else {
+                        this.ncTypeListGridData = data.ncTypeList;
+                        this.domain.isNcCreating = true;
+                        angular.element( '#NcTypeSelect' ).modal( 'show' );
+                    }
+                } );
+        }
     }
 
     getNcTypeListGridConfigs () {
@@ -598,6 +603,173 @@ class NonconformanceController extends ComponentController {
             angular.element( '#pageContent' ).addClass( "no-margin" );
         }
     }
+
+    ncTypeSelectCreate(){
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+        let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
+        let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
+
+        this.nonconformanceservice.getNcTypeList( modLinkFrom, typeSrClass )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    this.domain.isNcCreating = true;
+                    angular.element( '#NcTypeSelect' ).modal( 'show' );
+                }
+            } );
+    }
+
+
+    checkClockOn(){
+
+        if( this.domain.sfeClockState.workOrder != this.domain.sfeWorkOrder.workOrder || this.domain.sfeClockState.operationCode != this.domain.sfeOperation.woOperationStepRecord.operationCode){
+            this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
+            angular.element( "#ncClockMessYesNo" ).modal( "show" );
+        }
+        else{
+            this.ncTypeSelectCreate();
+        }
+            
+    }
+
+    ncClockOnWarningMessYes(){
+        angular.element( "#ncClockMessYesNo" ).modal( "hide" );
+        this.performClockOn();
+    }
+
+    ncClockOnWarningMessNo(){
+        angular.element( "#ncClockMessYesNo" ).modal( "hide" );
+        this.ncTypeSelectCreate();
+    }
+
+
+    performClockOn () {
+        if ( this.domain.sfeClockState && this.domain.sfeClockState.transactType == "I" ) {
+            let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
+            this.warningMessage = warningMessage.replace( "%1%", this.domain.sfeClockState.operationCode );
+            angular.element( "#ncAlreadyClockedOnModal" ).modal( "show" );
+        } else {
+            this.openClockOnModal();
+        }
+    }
+
+    ncAlreadyClockedOnYes(){
+        angular.element( "#ncAlreadyClockedOnModal" ).modal( "hide" );
+        this.clockOnOrClockOff(false);
+        this.openClockOnModal();
+    }
+
+    ncAlreadyClockedOnNo(){
+        angular.element( "#ncAlreadyClockedOnModal" ).modal( "hide" );
+        this.ncTypeSelectCreate();
+    }
+
+    openClockOnModal () {
+        this.laborType = "REG";
+        this.isNcNumberDisabled = true;
+        this.laborTypeDisable = false;
+        if ( this.domain.sfeOperation.operation && this.domain.sfeOperation.operation.reworkStep == "T" ) {
+            this.laborType = "REW";
+            this.laborTypeDisable = true;
+        }
+        angular.element( "#ncClockOnModal" ).modal( "show" );
+    }
+
+    ncClockOnClickCancel(){
+        this.ncTypeSelectCreate();
+    }
+
+    ncClockOnClickOk () {
+
+        angular.element( "#ncClockOnModal" ).modal( "hide" );
+
+        let currentOp = this.domain.sfeOperation;
+        let params = {
+            "workOrder":    this.domain.sfeWorkOrder.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operation":    currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
+            "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
+            "controlMfg":   currentOp.operation.opControlManufacturing
+        };
+        this.clockOnOrClockOff( true );
+        this.ncTypeSelectCreate();
+    }
+
+    clockOnOrClockOff ( clockOn ) {
+        if ( this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.workOrder && this.domain.sfeOperation.woOperationStepRecord && this.domain.sfeOperation.woOperationStepRecord.operationCode ) {
+            let sfeClock = {
+                "clockSn":        0,
+                "loginid":        this.userData.loginId,
+                "workOrder":      this.domain.sfeWorkOrder.workOrder,
+                "operationCode":  this.domain.sfeOperation.woOperationStepRecord.operationCode,
+                "transactType":   clockOn == true ? "I" : "O",
+                "stepOrder":      this.domain.sfeOperation.woOperationStepRecord.stepOrder ? this.domain.sfeOperation.woOperationStepRecord.stepOrder : 0,
+                "stepOrderSub":   this.domain.sfeOperation.woOperationStepRecord.stepOrderSub ? this.domain.sfeOperation.woOperationStepRecord.stepOrderSub : 0,
+                "workCenter":     this.domain.sfeOperation.woOperationStepRecord.workCenter,
+                "clockInOutTime": null,
+                "businessUnit":   this.userData.businessUnit,
+                "laborType":      this.laborType? this.laborType : this.domain.sfeClockState.laborType,
+                "rejectDocument": this.ncNumber,
+                "deptNum":        this.domain.sfeOperation.woOperationStepRecord.deptCode
+            };
+            let gWorkOrderStep = {
+                "workOrder":       this.domain.sfeWorkOrder.workOrder,
+                "operationStatus": this.domain.sfeOperation.woOperationStepRecord.operationStatus,
+                "whoModifiedStep": this.userData.loginId,
+                "stepOrder":       this.domain.sfeOperation.woOperationStepRecord.stepOrder ? this.domain.sfeOperation.woOperationStepRecord.stepOrder : 0,
+                "stepOrderSub":    this.domain.sfeOperation.woOperationStepRecord.stepOrderSub ? this.domain.sfeOperation.woOperationStepRecord.stepOrderSub : 0,
+                "businessUnit":    this.userData.businessUnit,
+                "routeRev":        this.domain.sfeOperation.woOperationStepRecord.routeRev ? this.domain.sfeOperation.woOperationStepRecord.routeRev : 0,
+                "mfgQty":          null,
+                "partNumber":      this.domain.sfeWorkOrder.partNumber
+            };
+            let params = {
+                "sfeClock":       sfeClock,
+                "gWorkOrderStep": gWorkOrderStep
+            };
+
+            this.dataService.saveClockOnClockOffData( params ).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    if ( clockOn ) {
+                        
+                    }
+                    // else
+                    angular.element( "#warningMessNc" ).modal( "show" );
+                } else {
+                    if ( clockOn ) {
+                        $log.info( "clocked on" );
+                        this.clockOnActive = true;
+                    } else {
+                        $log.info( "clocked off" );
+                        this.clockOnActive = false;
+                    }
+                    this.getClockState();
+                    // this.scope.$broadcast('LOAD_OPERATIONS');
+                }
+
+                
+            } );
+        }
+    }
+
+    getClockState () {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
+            $log.info( 'getClockState: ', data );
+            if ( data.data.message ) {
+                self.warningMessage = data.data.message;
+                angular.element( '#warningMessNc' ).modal( 'show' );
+            } else {
+                self.domain.sfeClockState = data.data.clock;
+            }
+        } );
+    }
+
 }
 
 export default NonconformanceController;

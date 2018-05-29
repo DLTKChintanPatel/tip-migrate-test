@@ -44,11 +44,12 @@ class IpInspectListController extends IpInspectController {
                 for ( let i = 0; i < result.length; i++ ) {
                     if ( result[i] == this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION ) {
                         this.domain.preventIPInspectionCreation = true;
-                    }
+                this.domain.sfeOperation = this.sfedomain.currentOperationInfo;
+            }
                     if ( result[i] == this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION ) {
                         this.domain.preventIPInspectionCompletion = true;
-                    }
-                }
+            }
+        }
             }
         } );
         this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
@@ -102,7 +103,7 @@ class IpInspectListController extends IpInspectController {
             "mode": 'row'
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
+            "dataSource":              'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
