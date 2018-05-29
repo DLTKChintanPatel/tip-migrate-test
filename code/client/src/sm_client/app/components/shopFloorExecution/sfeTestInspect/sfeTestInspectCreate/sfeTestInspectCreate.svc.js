@@ -71,22 +71,23 @@ class sfeTestInspectCreateService {
 
     //******************************************************************************************
     // grid configurations
-    getStandardRemarkColumns() {
+    getStandardRemarkColumns(lang) {
         return [
             {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Description',
+                caption: lang.DESCRIPTION,
                 dataField: 'shortDesc'
             }, {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Business Unit',
+                caption: lang.BUSINESS_UNIT,
                 dataField: 'businessUnit'
             }
         ];
     }
-    getMultDefectColumns(lang, data) {
+    getMultDefectColumns(lang, dataObject) {
+        let data = dataObject.defectCodeList;
         return [
             {
                 alignment: "center",
@@ -111,14 +112,16 @@ class sfeTestInspectCreateService {
                 caption: 'Ref Designator',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentRefDesigValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'partNumber',
                 caption: 'Part Number',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
-                }
+                },
+                visible:dataObject.snSetup.componentValidate === 'D'? false : true,
             },{
                 alignment: "center",
                 dataField: 'ncRequired',
@@ -145,28 +148,32 @@ class sfeTestInspectCreateService {
                 caption: 'Serial Number',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentSnValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'lotCode',
                 caption: 'Lot Code',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentLotValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'heatCode',
                 caption: 'Heat Code',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentHeatValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'dateCode',
                 caption: 'Date Code',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentDateValidate === 'D'? false : true,
             }
         ];
     }
@@ -582,6 +589,12 @@ class sfeTestInspectCreateService {
             }
         };
     }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    
     // End controller init functions
     //******************************************************************************************
     static factory(dataService, $q) {

@@ -52,7 +52,7 @@ class TransferController extends ComponentController {
                         this.setLanguage();
                     });
                     console.log("tempLData",tempLData);
-                    REST.get(this).setMRUToDataService(tempLData);
+                    //REST.get(this).setMRUToDataService(tempLData);
             });
         } else {
             this.setLanguage();

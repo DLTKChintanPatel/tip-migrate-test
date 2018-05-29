@@ -7,10 +7,11 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import TransferService from './transfer.svc';
+import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import domain from './transfer.domain';
 
 let transferModule = angular.module('transfer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap','infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

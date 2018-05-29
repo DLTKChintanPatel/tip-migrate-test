@@ -88,7 +88,7 @@ class TwoPaneFormController {
     }
 
     sendResult () {
-        parentScope.twoPaneDone();
+        parentScope.twoPaneDone.call ( parentScope );
         angular.element( "#twoPaneForm" ).modal( "hide" );
     }
 }

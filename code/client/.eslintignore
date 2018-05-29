@@ -15,4 +15,5 @@ src/server/*
 src/server/**/*
 src/client/bootstrap.js
 src/generator/component/*
+src/**/*/*.html
 

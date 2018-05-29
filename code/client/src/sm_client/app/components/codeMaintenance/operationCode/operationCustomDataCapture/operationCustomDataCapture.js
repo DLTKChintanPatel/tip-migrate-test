@@ -9,25 +9,23 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import operationCustomDataCaptureService from './operationCustomDataCapture.svc';
 import 'angular-ui-sortable';
-import Grid from '../../../grid/grid';
-import RouteCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let operationCustomDataCapture = angular.module('operationcustomdatacapture', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'routecodefindform'
+let operationCustomDataCapture = angular.module( 'operationcustomdatacapture', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'
     // 'adminuidrawer','tipqauicomponent'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.operationcode.operationcustomdatacapture', {
-                url: '/operationcustomdatacapture',
-                template: '<operationcustomdatacapture></operationcustomdatacapture>'
-            });
-    })
-.directive('operationcustomdatacapture', operationCustomDataCaptureComponent)
-.factory('operationCustomDataCaptureService', operationCustomDataCaptureService.factory);
+            .state( 'app.operationcode.operationcustomdatacapture', {
+                "url":      '/operationcustomdatacapture',
+                "template": '<operationcustomdatacapture></operationcustomdatacapture>'
+            } );
+    } )
+    .directive( 'operationcustomdatacapture', operationCustomDataCaptureComponent )
+    .factory( 'operationCustomDataCaptureService', operationCustomDataCaptureService.factory );
 
 export default operationCustomDataCapture;

@@ -358,9 +358,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     process () {
+        let self = this;
         this.processClick = true;
         this.saveData().then( function () {
-            this.validateNclinesData();
+            self.validateNclinesData();
         } );
     }
 
@@ -419,8 +420,7 @@ class ncClosureController extends NonconformanceController {
                         angular.element( '#warningMessNcClose' ).modal( 'show' );
                     } else {
                         this.ncData.nclinesCls = data.ncLineClsList;
-                        this.domain.isNcUpdating = false;
-                        this.domain.isNcCreating = false;
+                        super.ncDataWasSaved ();
                         self.dataLoading = true;
 
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );
@@ -590,6 +590,7 @@ class ncClosureController extends NonconformanceController {
     setActiveRecord ( index ) {
         $log.info( 'setActiveRecord' );
         if ( !this.isNullOrEmpty( this.ncData.nclinesCls ) && index != this.scope.currentNumber && index >= 0 && index < this.ncData.nclinesCls.length ) {
+            let self = this;
             // No need to hit the server if we can't edit the data
             if ( this.isStatusViewOnly ) {
                 this.ncLineItem = this.getNCLine( index );
@@ -597,9 +598,9 @@ class ncClosureController extends NonconformanceController {
                 this.updateViews();
             } else {
                 this.saveData().then( function () {
-                    this.ncLineItem = this.getNCLine( index );
-                    this.getAllocatedBasedOnLetter();
-                    this.updateViews();
+                    self.ncLineItem = self.getNCLine( index );
+                    self.getAllocatedBasedOnLetter();
+                    self.updateViews();
                 } );
             }
         }
@@ -719,10 +720,12 @@ class ncClosureController extends NonconformanceController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit
         };
         super.loadUILayout( params ).then( result => {
@@ -833,6 +836,7 @@ class ncClosureController extends NonconformanceController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
         let generalView = this.getViewWithoutDataSources( this.generalView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
@@ -844,6 +848,7 @@ class ncClosureController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };

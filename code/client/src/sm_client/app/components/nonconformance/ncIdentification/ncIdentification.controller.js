@@ -23,7 +23,6 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -478,6 +477,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.handleValidationErrors( message );
                         } else {
                             this.getNcRecordInfo( data );
+                            super.ncDataWasSaved ();
                         }
                     } );
             }
@@ -941,6 +941,7 @@ class NcIdentificationController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   'ncIdentification',
             "typeCode":     this.ncType.typeCode,
+            "typeRev":      this.ncType.typeRev,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -2043,7 +2044,7 @@ class NcIdentificationController extends NonconformanceController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         let ncType = this.ncType.typeCode;
-
+        let typeRev = this.ncType.typeRev;
         let criticalView = this.getViewWithoutDataSources( this.criticalView );
         let quantityView = this.getViewWithoutDataSources( this.quantityView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
@@ -2057,6 +2058,7 @@ class NcIdentificationController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -2685,22 +2687,6 @@ class NcIdentificationController extends NonconformanceController {
     openReleasedByLoginFindForm () {
         this.physicalAccountLoginIdCaller = "releasedBy";
         this.openPhysicalAccountabilityLoginFindForm();
-    }
-
-    showLoginInfoDrilldown () {
-        $log.info( 'infoDrillDown' );
-        angular.element( '#infoDrilldownModal' ).modal( 'show' );
-        showLoginDrilldown( this );
-    }
-
-    viewInfoDrilldown ( value, caption, type ) {
-        //caption is the title for said drilldown
-        let params = {
-            "drilldownValue": value,
-            "businessUnit":   this.userData.businessUnit,
-            "drilldownType":  type
-        };
-        showInfoDrilldown( this, caption, params );
     }
 
     openLocationForm () {

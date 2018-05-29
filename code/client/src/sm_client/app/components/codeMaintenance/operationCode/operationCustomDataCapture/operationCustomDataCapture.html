@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
-                <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+                <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
         <div class="col-md-3 col-sm-3">
@@ -14,7 +14,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                        <input type="text" class="form-control" ng-model="vm.operationRecord.whoModified" readonly>    
+                        <input type="text" class="form-control" ng-model="vm.whoModified" readonly>    
                     </div>
                 </div>
             </div>
@@ -24,10 +24,10 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
-                        <input type="number" class="form-control" ng-model="vm.operationRecord.revision" readonly>    
+                        <input type="number" class="form-control" ng-model="vm.customRecordRev" readonly>    
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
-                        <button class="btn btn-md btn-primary" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.saveUiConfig()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
             </div>
@@ -36,14 +36,8 @@
             <div class="equal-margin">
                 <div class="row">
                     <div class="pull-right" style="margin-bottom:5px; padding-top: 20px">
-                        <button class="btn btn-default" ng-disabled="" ng-click="vm.clickPlus()">
+                        <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.clickPlus()">
                             <span class="glyphicon glyphicon-plus"></span>
-                        </button>
-                        <button class="btn btn-default" ng-disabled="" ng-click="vm.clickDelete()">
-                            <span class="glyphicon glyphicon-minus"></span>
-                        </button>
-                        <button class="btn btn-default" ng-disabled="" ng-click="vm.clickCancel()">
-                            <span class="glyphicon glyphicon-remove"></span>
                         </button>
                     </div>
                 </div>
@@ -51,8 +45,8 @@
         </div>
     </div>
     <div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView">
-            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
@@ -83,10 +77,11 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
                             <input type="text" class="form-control" ng-model="vm.numMinValue">    
                         </div>
-                        <div class="col-md-6 col-sm-6">
+                        <!-- Don't know what is the use of group name field-->
+                        <!-- <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
                             <input type="text" class="form-control" ng-model="vm.groupName">    
-                        </div>
+                        </div> -->
                         <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
                             <input type="text" class="form-control" ng-model="vm.numMaxValue">    
@@ -103,12 +98,16 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label>
                             <input type="text" class="form-control" ng-model="vm.radioGroupOptions">    
                         </div>
+                        <div class="col-md-6 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label>
+                            <input type="text" class="form-control" ng-model="vm.dropDownOptions">    
+                        </div>
                         <div class="row col-md-6 col-sm-6">
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
                                 <input type="checkbox" ng-model="vm.isRequired"  ng-attr-title="{{vm.vari[0].REQUIRED}}"/> <label>{{vm.vari[0].REQUIRED}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
-                                <input type="checkbox" ng-model="vm.isMruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
+                                <input type="checkbox" ng-model="vm.mruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
                             </div>
                         </div>
                     </div>
@@ -126,9 +125,14 @@
         </div>
     </div>
 </div>
+<div class="fixed-footer-button">
+    <div class="div-display-inline">
+        <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+    </div>
+</div>
     
 <!-- Warning Modal -->
-<div class="modal fade" id="operationCustomDataCaptureWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="operationCustomDataCaptureWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -140,5 +144,22 @@
         </div>
     </div>
 </div>
+
+<!--Custom Element Delete Conformation -->
+<div class="modal" id="customElementDeleteConfirm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteElement(vm.elemetToDelete, true)">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
     

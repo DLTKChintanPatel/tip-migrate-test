@@ -27,9 +27,9 @@ class CommonCriteriaFindFormController{
 
     isNullOrEmpty(field){
         if(field == '' || field == null || field == 0){
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findCommonCriteria(){
@@ -38,7 +38,7 @@ class CommonCriteriaFindFormController{
         this.commonCriteriaListGridData = [];
         if(moduleType == "IP"){
             if(this.findForm.critCode) {
-                parentScope.addToArray(this.commonCriteriaMRUValues, this.findForm.critCode, 10);
+                this.dataService.addMRUEntry("commonCriteriaMRU", this.findForm.critCode);
             }
             let params ={
                 critCode: this.findForm.critCode,

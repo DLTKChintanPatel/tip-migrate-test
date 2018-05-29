@@ -1,12 +1,10 @@
-// LINT_TAG FA11820B6656C34239E570E119046BBAD1F8B042A6E178FCFC89FD709FB4E6A5
+// LINT_TAG 992CBBA1FA70EC554BBBDEEFBFB4001FAC05B1DFE39C3D912B915725B4B23616
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsData } from '../../grid/grid.controller';
-import dataManager from '../../woList/dataManager/dataManager';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetSelectedRowsData } from '../../grid/grid.controller';
 import lodash from 'lodash';
-
 
 class IpInspectResultController extends IpInspectController{
     constructor(ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
@@ -14,7 +12,7 @@ class IpInspectResultController extends IpInspectController{
 
         this.domain = ipinspectdomain;
         this.restService = restService;
-        this.state = $state
+        this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
 
         this.ipInspectResultService = ipInspectResultService;
@@ -34,28 +32,28 @@ class IpInspectResultController extends IpInspectController{
         this.currentInspectorRemarks = "";
         this.totalNcQtyInLinkedNC = 0;
         this.quantities = {
-            openQuanitity : 0,
-            qtyAcceptedChanged : 0,
-            qtyScrapChanged : 0,
-            qtyMrbChanged : 0,
-            qtyAcceptedNew : 0,
-            qtyScrapNew : 0,
-            qtyMrbNew : 0
+            "openQuanitity":      0,
+            "qtyAcceptedChanged": 0,
+            "qtyScrapChanged":    0,
+            "qtyMrbChanged":      0,
+            "qtyAcceptedNew":     0,
+            "qtyScrapNew":        0,
+            "qtyMrbNew":          0
         };
+        this.attachmentBarSetup();
         this.activate();
         this.getInspectionData();
         //this.bindDataToScreen();
         this.getTotalNcQtyForLinkedNC();
-        this.ncExists = false
-        this.serialList = []
+        this.ncExists = false;
+        this.serialList = [];
         this.failedCriteria = [];
         this.criteriaSelectGridData = [];
         this.ncTypeListGridData = [];
         this.failedCritList = [];
         this.selectedCriteria = [];
-        this.openNcList =[]
+        this.openNcList = [];
         this.hasSelected = false;
-        
     }
 
     activate(){
@@ -76,16 +74,16 @@ class IpInspectResultController extends IpInspectController{
                 } else {
                     self.warningMessage = data.message;
                 }
-                angular.element('#warningMessage').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.inspectDetails = data; // TODO
-                self.traceableRecord = (self.domain.inspectDetails.ipRec.isSerialized == 'T') ? true : false; //to decide which is serialized
+                self.traceableRecord = ( self.domain.inspectDetails.ipRec.isSerialized == 'T' ) ? true : false; //to decide which is serialized
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
                 self.inspectionData = self.domain.inspectDetails;
-                this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList
-                this.serialList = this.inspectionData.serialList
+                this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList;
+                this.serialList = this.inspectionData.serialList;
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 self.modified = false;
                 this.bindDataToScreen();
@@ -105,15 +103,15 @@ class IpInspectResultController extends IpInspectController{
     getIpInspectorMemo(){
         if(this.domain.inspectDetails.ipRec.lotResultMtsn){
             let ipParams = {
-                businessUnit: this.domain.inspectDetails.ipRec.businessUnit,
-                moduleType: 'IP',
-                rStatus: 'A',
-                mtsn: this.domain.inspectDetails.ipRec.lotResultMtsn
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit,
+                "moduleType":   'IP',
+                "rStatus":      'A',
+                "mtsn":         this.domain.inspectDetails.ipRec.lotResultMtsn
             };
             this.dataService.getMemoText(ipParams).then(data =>{
                 if (data.data.message){
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMessage').modal('show');
+                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     if (data.data){
                         this.currentInspectorRemarks = data.data.text;
@@ -136,24 +134,24 @@ class IpInspectResultController extends IpInspectController{
     assignViewDataSources(traceableRecord) {
         this.combinedArrayofAllSection = [];
 
+        var i = 0;
         if(traceableRecord){
-            for(var i = 0; i < this.traceableViewList.length; i++){
+            for ( i = 0; i < this.traceableViewList.length; i++ ) {
                 this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat(this.traceableViewList[i]);
                 this.assignUILayoutDataSources(this.traceableViewList[i]);
             }
         }else{
-            for(var i = 0; i < this.nonTraceableViewList.length; i++){
+            for ( i = 0; i < this.nonTraceableViewList.length; i++ ) {
                 this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat(this.nonTraceableViewList[i]);
                 this.assignUILayoutDataSources(this.nonTraceableViewList[i]);
             }
         }
 
-        this.lookUpIElementById = super.createAndLoadLookUpMap(this.combinedArrayofAllSection);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(this.combinedArrayofAllSection);
         super.setScreenViewOnly(this.combinedArrayofAllSection);
-
     }
 
-    assignViewList(viewList){
+    assignViewList () {
         for(var i = 0; i < this.viewList.length; i++){
             this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat(this.viewList[i]);
             this.assignUILayoutDataSources(this.viewList[i]);
@@ -170,279 +168,394 @@ class IpInspectResultController extends IpInspectController{
             this.traceableViewList = [
                 this.traceableView1 = [
                 {
-                    id: "inspQuantity",
-                    elementType: "number",
-                    displayLabelID: "INSPQTY",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec", 
-                    bindValue: "lotQty",
+                        "id":             "inspQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "INSPQTY",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "lotQty",
                 },
                 {
-                    id: "openQuantity",
-                    elementType: "number",
-                    displayLabelID: "OPEN_QTY",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "quantities",
-                    bindValue: "openQuantity",
+                        "id":             "openQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "OPEN_QTY",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "quantities",
+                        "bindValue":      "openQuantity",
                 },
                 {
-                    id: "AcceptedQuantity",
-                    elementType: "number",
-                    displayLabelID: "QUANTITY_ACCEPTED",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue: "qtyAccepted",
+                        "id":             "AcceptedQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_ACCEPTED",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "qtyAccepted",
                 },
                 {
-                    id: "scrapQuantity",
-                    elementType: "number",
-                    displayLabelID: "QUANTITY_SCRAPPED",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue:"qtyScrap",
+                        "id":             "scrapQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_SCRAPPED",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "qtyScrap",
                 },
                 {
-                    id: "nonconformQuantity",
-                    elementType: "number",
-                    displayLabelID: "QUANTITY_NCR",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue: "qtyMrb",
+                        "id":             "nonconformQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_NCR",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "qtyMrb",
                 },
             ],
             this.traceableView2 = [
                 {
-                    id: "inspectStartDate",
-                    elementType: "date",
-                    displayLabelID: "DATE_INSP_STARTED",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec", 
-                    bindValue: "dateInsp"
+                        "id":             "inspectStartDate",
+                        "elementType":    "date",
+                        "displayLabelID": "DATE_INSP_STARTED",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "dateInsp"
                 },
                 {
-                    id: "inspectCompleteDate",
-                    elementType: "date",
-                    displayLabelID: "DATE_INSP_COMPLETE", 
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue: "dateCompleted"
+                        "id":             "inspectCompleteDate",
+                        "elementType":    "date",
+                        "displayLabelID": "DATE_INSP_COMPLETE",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "dateCompleted"
                 },
                 {
-                    id: "inspectedBy",
-                    elementType: "input",
-                    displayLabelID: "INSPECTED_BY", 
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue: "inspBy"
+                        "id":             "inspectedBy",
+                        "elementType":    "input",
+                        "displayLabelID": "INSPECTED_BY",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "inspBy"
                 },
                 {
-                    id: "countryOrigin",
-                    elementType: "input",
-                    displayLabelID: "COUNTRY_ORIGIN",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue: "country"
+                        "id":             "countryOrigin",
+                        "elementType":    "input",
+                        "displayLabelID": "COUNTRY_ORIGIN",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "country"
                 },
                 {
-                    id: "additionalChanges",
-                    elementType: "input",
-                    displayLabelID: "ADDITIONAL_CHANGES",
-                    isVisible: true,
-                    isReadOnly: true,
-                    dataSourceName: "domain.inspectDetails.ipRec",
-                    bindValue: "additionalChanges"
+                        "id":             "additionalChanges",
+                        "elementType":    "input",
+                        "displayLabelID": "ADDITIONAL_CHANGES",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "additionalChanges"
                 },
             ]
         ];
-            
-        }
-        else{
+        } else {
             //nontraceable view, no SN
             this.nonTraceableViewList = [
                 this.nonTraceableView1 = [
                     {
-                        id: "inspQuantity",
-                        elementType: "number",
-                        displayLabelID: "INSPQTY", 
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec", 
-                        bindValue: "lotQty"
+                        "id":             "inspQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "INSPQTY",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "lotQty"
                     },
                     {
-                        id: "openQuantity",
-                        elementType: "number",
-                        displayLabelID: "QUANTITY_OPEN",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "quantities",
-                        bindValue: "openQuantity",
-                        defaultValue : 0
+                        "id":             "openQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_OPEN",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "quantities",
+                        "bindValue":      "openQuantity",
+                        "defaultValue":   0
                     },
                 ],
                 this.nonTraceableView2 = [
                     {
-                        id: "AcceptedQuantity",
-                        elementType: "number",
-                        displayLabelID: "QUANTITY_ACCEPTED",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "qtyAccepted",
-                        defaultValue : 0
+                        "id":             "AcceptedQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_ACCEPTED",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "qtyAccepted",
+                        "defaultValue":   0
                     },
                     {
-                        id: "AcceptedQuantityChanged",
-                        elementType: "number",
-                        displayLabelID: "ACCEPTED_QUANTITY_CHANGED",
-                        isVisible: true,
-                        dataSourceName: "quantities",
-                        bindValue: "qtyAcceptedChanged",
-                        ngBlurEventName: "updateNewAcceptedQuantity",
-                        defaultValue : 0
+                        "id":              "AcceptedQuantityChanged",
+                        "elementType":     "number",
+                        "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
+                        "isVisible":       true,
+                        "dataSourceName":  "quantities",
+                        "bindValue":       "qtyAcceptedChanged",
+                        "ngBlurEventName": "updateNewAcceptedQuantity",
+                        "defaultValue":    0
                     },
                     {
-                        id: "AcceptedQuantityNew",
-                        elementType: "number",
-                        displayLabelID: "ACCEPTED_QUANTITY_NEW",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "quantities",
-                        bindValue: "qtyAcceptedNew",
-                        defaultValue : 0
+                        "id":             "AcceptedQuantityNew",
+                        "elementType":    "number",
+                        "displayLabelID": "ACCEPTED_QUANTITY_NEW",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "quantities",
+                        "bindValue":      "qtyAcceptedNew",
+                        "defaultValue":   0
                     },
                     {
-                        id: "ScrappedQuantity",
-                        elementType: "number",
-                        displayLabelID: "QUANTITY_SCRAPPED",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "qtyScrap",
-                        defaultValue : 0
+                        "id":             "ScrappedQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_SCRAPPED",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "qtyScrap",
+                        "defaultValue":   0
                     },
                     {
-                        id: "ScrappedQuantityChanged",
-                        elementType: "number",
-                        displayLabelID: "SCRAPPED_QUANTITY_CHANGED",
-                        isVisible: true,
-                        dataSourceName: "quantities",
-                        bindValue: "qtyScrapChanged",
-                        ngBlurEventName: "updateNewScrappedQuantity",
-                        defaultValue : 0
+                        "id":              "ScrappedQuantityChanged",
+                        "elementType":     "number",
+                        "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
+                        "isVisible":       true,
+                        "dataSourceName":  "quantities",
+                        "bindValue":       "qtyScrapChanged",
+                        "ngBlurEventName": "updateNewScrappedQuantity",
+                        "defaultValue":    0
                     },
                     {
-                        id: "ScrappedQuantityNew",
-                        elementType: "number",
-                        displayLabelID: "SCRAPPED_QUANTITY_NEW",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "quantities",
-                        bindValue: "qtyScrapNew",
+                        "id":             "ScrappedQuantityNew",
+                        "elementType":    "number",
+                        "displayLabelID": "SCRAPPED_QUANTITY_NEW",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "quantities",
+                        "bindValue":      "qtyScrapNew",
 
                     },
                     {
-                        id: "NonconformingQuantity",
-                        elementType: "number",
-                        displayLabelID: "QUANTITY_NONCONFORMING",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "qtyMrb",
-                        defaultValue : 0
+                        "id":             "NonconformingQuantity",
+                        "elementType":    "number",
+                        "displayLabelID": "QUANTITY_NONCONFORMING",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "qtyMrb",
+                        "defaultValue":   0
                     },
                     {
-                        id: "NonconformingQuantityChanged",
-                        elementType: "number",
-                        displayLabelID: "NONCONFORMING_QUANTITY_CHANGED",
-                        isVisible: true,
-                        dataSourceName: "quantities",
-                        bindValue: "qtyMrbChanged",
-                        ngBlurEventName: "updateNewNonconformQuantity",
-                        defaultValue : 0
+                        "id":              "NonconformingQuantityChanged",
+                        "elementType":     "number",
+                        "displayLabelID":  "NONCONFORMING_QUANTITY_CHANGED",
+                        "isVisible":       true,
+                        "dataSourceName":  "quantities",
+                        "bindValue":       "qtyMrbChanged",
+                        "ngBlurEventName": "updateNewNonconformQuantity",
+                        "defaultValue":    0
                     },
                     {
-                        id: "NonconformingQuantityNew",
-                        elementType: "number",
-                        displayLabelID: "NONCONFORMING_QUANTITY_NEW",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "quantities",
-                        bindValue: "qtyMrbNew",
-                        defaultValue : 0
+                        "id":             "NonconformingQuantityNew",
+                        "elementType":    "number",
+                        "displayLabelID": "NONCONFORMING_QUANTITY_NEW",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "quantities",
+                        "bindValue":      "qtyMrbNew",
+                        "defaultValue":   0
                     },
                 ],
                 this.nonTraceableView3 = [
                     {
-                        id: "inspectStartDate",
-                        elementType: "date",
-                        displayLabelID: "DATE_INSPECTION_STARTED",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "dateInsp"
+                        "id":             "inspectStartDate",
+                        "elementType":    "date",
+                        "displayLabelID": "DATE_INSPECTION_STARTED",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "dateInsp"
                     },
                     {
-                        id: "inspectCompleteDate",
-                        elementType: "date",
-                        displayLabelID: "DATE_INSP_COMPLETE",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "dateCompleted"
+                        "id":             "inspectCompleteDate",
+                        "elementType":    "date",
+                        "displayLabelID": "DATE_INSP_COMPLETE",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "dateCompleted"
                     },
                     {
-                        id: "inspectedBy",
-                        elementType: "input",
-                        displayLabelID: "INSPECTED_BY",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "inspBy"
+                        "id":             "inspectedBy",
+                        "elementType":    "input",
+                        "displayLabelID": "INSPECTED_BY",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "inspBy"
                     },
                     {
-                        id: "countryOrigin",
-                        elementType: "input",
-                        displayLabelID: "COUNTRY_ORIGIN",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "country"
+                        "id":             "countryOrigin",
+                        "elementType":    "input",
+                        "displayLabelID": "COUNTRY_ORIGIN",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "country"
                     },
                     {
-                        id: "additionalChanges",
-                        elementType: "input",
-                        displayLabelID: "ADDITIONAL_CHANGES",
-                        isVisible: true,
-                        isReadOnly: true,
-                        dataSourceName: "domain.inspectDetails.ipRec",
-                        bindValue: "additionalChanges"
+                        "id":             "additionalChanges",
+                        "elementType":    "input",
+                        "displayLabelID": "ADDITIONAL_CHANGES",
+                        "isVisible":      true,
+                        "isReadOnly":     true,
+                        "dataSourceName": "domain.inspectDetails.ipRec",
+                        "bindValue":      "additionalChanges"
                     },
                 ]
             ];
         }
     }
 
+    attachmentBarSetup(){
+
+        this.inspectorRemarksAttachSettings = {
+            isViewOnly: false,
+            moduleType: "IP",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.setupAttachBars(this.inspectorRemarksAttachSettings);
+    }
+
+    enableDisableFields(){
+        if(this.inspectionData.ipTypeObj.lockInspectedBy == "F"){
+            this.lookUpUIElementById["inspectedBy"].isReadOnly = false;
+        }
+
+        //Todo find inspect start date in typeObject
+        if(this.inspectionData.ipTypeObj.alwDtEntOnLot == "T"){
+            this.lookUpUIElementById["inspectStartDate"].isReadOnly = false;
+        }
+        
+    }
+
+    saveValidations(){
+        var ok = true;
+        //Require 1 more more attachments
+        if(this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0){
+            ok = false;
+            this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
+        }
+
+        //Check NRC QTY
+        if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0){
+            ok = false;
+            this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY;
+        }
+
+        //Check for missing criteria status
+        if(this.inspectionData.ipTypeObj.statusRequired == "T"){
+            //need Actual serial number from grid which is not yet implemented.
+            let criteriaCodes = [];
+            for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
+                if(this.inspectionData.specificCriteriaDTOList[i].critSN == "SN00258" && this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
+                    criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
+                }
+            }
+            if(criteriaCodes.length > 0){
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
+                ok = false;
+            }
+        }
+
+        //check for failed criteria without open nc's
+        if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T"){
+            
+        }
+
+
+        return ok;
+    }
+
+
+    checkOpenNc(){
+        //Check for open Nc's
+
+        let params = {
+            partNumber: this.inspectionData.ipRec.partNumber,
+            //need Actual serial number from grid which is not yet implemented.
+            serialNumber: "SN00258",
+            businessUnit: this.userData.businessUnit
+        } 
+
+        if(this.inspectionData.ipTypeObj.checkForOpenNc = 'M'){
+            this.dataService.getNonconformList(params).then(data =>{
+                if (data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessage').modal('show');
+                } else {
+                   if(data.data.ncList.length > 0){
+                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace("%1%", this.data.data.ncList);
+                       this.modalContinue = () => {
+                        this.modalContinue = () => null;
+                        this.modalNo = () => null;
+                        this.continueWithOpenNc();
+                       };
+                       angular.element('#warningMessageYesNo').modal('show');
+                   }
+                }
+            });   
+        }
+        if(this.inspectionData.ipTypeObj.checkForOpenNc = 'P'){
+            this.dataService.getNonconformList(params).then(data =>{
+                if (data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessage').modal('show');
+                } else {
+                   if(data.data.ncList.length > 0){
+                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace("%1%", this.data.data.ncList);
+                       angular.element('#ipWarningMessageResult').modal('show');
+                   }
+                }
+            });
+
+            
+        }
+
+    }
+
+    //TODO allow continue to completion
+    continueWithOpenNc(){
+        return true;
+    }
+
     updateNewAcceptedQuantity(){
         if(!Number.isInteger(this.quantities.qtyAcceptedChanged) || this.quantities.qtyAcceptedChanged < 0){ //defaulting "" and neg to 0
             this.quantities.qtyAcceptedChanged = 0;
             this.quantities.qtyAcceptedNew = 0;
-        }
-        else if(this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty){
+        } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.quantities.qtyAcceptedNew = parseInt(this.quantities.qtyAcceptedChanged) + parseInt(this.domain.inspectDetails.ipRec.qtyAccepted);
-        }
-        else{
+        } else {
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMessage').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyAcceptedChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();    
@@ -452,13 +565,11 @@ class IpInspectResultController extends IpInspectController{
         if(!Number.isInteger(this.quantities.qtyScrapChanged) || this.quantities.qtyScrapChanged < 0){
             this.quantities.qtyScrapChanged = 0;
             this.quantities.qtyScrapNew = 0;
-        }
-        else if(this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty){
+        } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.quantities.qtyScrapNew = parseInt(this.quantities.qtyScrapChanged) + parseInt(this.domain.inspectDetails.ipRec.qtyScrap);
-        }
-        else{
+        } else {
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMessage').modal('show');            
+            angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyScrapChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
@@ -468,13 +579,11 @@ class IpInspectResultController extends IpInspectController{
         if(!Number.isInteger(this.quantities.qtyMrbChanged) || this.quantities.qtyMrbChanged < 0){
             this.quantities.qtyMrbChanged = 0;
             this.quantities.qtyMrbNew = 0;
-        }
-        else if(this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty){
+        } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.quantities.qtyMrbNew = parseInt(this.quantities.qtyMrbChanged) + parseInt(this.domain.inspectDetails.ipRec.qtyMrb);
-        }
-        else{
+        } else {
             this.warningMessage = "cannot have new quantities greater than open quantities";
-            angular.element('#warningMessage').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyMrbChanged = 0;
         }
         this.quantities.currentOpenQuantity = this.calculateOpenQuantity();
@@ -489,21 +598,21 @@ class IpInspectResultController extends IpInspectController{
     getTraceableGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         //gridConfig['columns'] = this.ipInspectResultService.get?????(lang); get list of "some" records. that's what i saw in legacy at least
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['paging'] = {
-            pageSize: 5
+        gridConfig.columnAutoWidth = true;
+        gridConfig.paging = {
+            "pageSize": 5
         };
-        gridConfig['height'] = 200;
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig.height = 200;
+        gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
         };       
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);     
         };
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = ( e ) => {
             $log.info('onRowClick', e);
         };
-        gridConfig['onRowUpdating'] = (e) => {
+        gridConfig.onRowUpdating = ( e ) => {
             $log.info('onRowUpdating', e);
             this.updateFormFields(e);  
         };     
@@ -516,23 +625,21 @@ class IpInspectResultController extends IpInspectController{
     getTotalNcQtyForLinkedNC(){
         if(this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0){
             let params={
-                modLinkFrom: "IP",
-                modLinkSN: this.domain.inspectDetails.ipRec.ipsn,
-                businessUnit: this.domain.inspectDetails.ipRec.businessUnit
+                "modLinkFrom":  "IP",
+                "modLinkSN":    this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
             };
 
             this.ipInspectResultService.getTotalNcQtyForLinkedNC(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message;
-                    angular.element("#warningMessage").modal("show");
-                }
-                else{
+                    angular.element( "#warningMess" ).modal( "show" );
+                } else {
                     this.totalNcQtyInLinkedNC = data.totalNcQty;
                     this.createNcEnableDisable();                
                 }
             });
         }
-
     }
 
     createNcEnableDisable(){
@@ -553,7 +660,7 @@ class IpInspectResultController extends IpInspectController{
             this.modalNo = () => {
                 this.modalContinue = () => null;
                 this.modalNo = () => null;
-            }
+            };
             this.warningMessage = this.vari[0].PRINT_A_LABEL;
             angular.element('#warningMessageYesNo').modal('show');
         } else {
@@ -579,7 +686,7 @@ class IpInspectResultController extends IpInspectController{
 
         document.body.appendChild(form);
         this.warningMessage = this.vari[0].CSV_CREATED;
-        angular.element('#warningMessage').modal('show');
+        angular.element( '#warningMess' ).modal( 'show' );
         
         return form;
     }
@@ -595,30 +702,28 @@ class IpInspectResultController extends IpInspectController{
 
     prepParamsForReport(){
         return {
-            workOrder: this.inspectionData.ipRec.workOrder,
-            partNumber: this.inspectionData.ipRec.partNumber,
-            partDesc: this.inspectionData.ipRec.partDesc,
-            lotQty: this.inspectionData.ipRec.lotQty,
-            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
-            loginId: this.userData.loginId,
-            remarks: this.currentInspectorRemarks,
-            etiHours: "",
-            modifications: "",
-            serialList: this.inspectionData.serialList.map(entry => {
+            "workOrder":     this.inspectionData.ipRec.workOrder,
+            "partNumber":    this.inspectionData.ipRec.partNumber,
+            "partDesc":      this.inspectionData.ipRec.partDesc,
+            "lotQty":        this.inspectionData.ipRec.lotQty,
+            "qtyAccepted":   this.inspectionData.ipRec.qtyAccepted,
+            "loginId":       this.userData.loginId,
+            "remarks":       this.currentInspectorRemarks,
+            "etiHours":      "",
+            "modifications": "",
+            "serialList":    this.inspectionData.serialList.map( entry => {
                 return {
-                    serialNumber: entry.serialNum,
-                    childNcsn: entry.childNcsn,
-                    childNcsnStatus : entry.childNcsnStatus
+                    "serialNumber":    entry.serialNum,
+                    "childNcsn":       entry.childNcsn,
+                    "childNcsnStatus": entry.childNcsnStatus
                 };
             })
         };
     }
 
-
-
     getAvailableNcCriteria() {
         this.ncExists = false;
-        this.failedCriteria = []
+        this.failedCriteria = [];
         //Create list of all failed criteria not already used in a NC.  
         let critList = this.specificCriteriaDTOList.filter(c => {
             let serialAvailable = false;
@@ -646,10 +751,10 @@ class IpInspectResultController extends IpInspectController{
         //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
         critList.forEach(c => {
             let crit = {
-                critCode: c.critCode,
-                critSN: c.critSN,
-                critType: c.critType,
-                critSerial: c.serialNumber
+                "critCode":   c.critCode,
+                "critSN":     c.critSN,
+                "critType":   c.critType,
+                "critSerial": c.serialNumber
             };
             let diff = !angular.equals(crit, prevCrit);
             if (diff) {
@@ -660,12 +765,12 @@ class IpInspectResultController extends IpInspectController{
         });
     }
 
-    createNCFromIP(){
+    createNCFromIP () {
         this.getAvailableNcCriteria();
         if(this.failedCriteria.length > 0){
             if (this.traceableRecord && this.serialList.length === 1) {
                 this.ipInspectResultService.getOpenNcData(this.domain.inspectDetails.ipRec.workOrder, this.serialList[0].serialNum, this.domain.inspectDetails.ipRec.businessUnit).then(result => {
-                    if (result.nonconformanceList && result.nonconformanceList.length > 0 && this.domain.ncPwAdmin.allowLinkIpToNc == "T") {
+                    if ( result.nonconformanceList && result.nonconformanceList.length > 0 && this.domain.ncPwAdmin.allowLinkIpToNc == "T" ) {
                         this.openNcList = result.nonconformanceList;
                         this.promptForNcCreation("save");
                     } else {
@@ -673,7 +778,7 @@ class IpInspectResultController extends IpInspectController{
                             this.openIpNcCriteriaSelect("save", null, null, null, "save");
                         }, 250);
                     }
-                })
+                } );
             } else {
                 setTimeout(() => {
                     this.openIpNcCriteriaSelect("save", null, null, null,"save");
@@ -691,24 +796,24 @@ class IpInspectResultController extends IpInspectController{
 
     getCreateNcPromptGridConfiguration(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ipInspectResultService.getCreateNcPromptGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['scrolling'] = {
-            mode: "virtual"
-        }
-        gridConfig['height'] = 200
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig.columns = this.ipInspectResultService.getCreateNcPromptGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 200;
+        gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
-        }        
-        gridConfig['onSelectionChanged'] = (e) => {    
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);     
-        }
-        gridConfig['onRowClick'] = (e) => {
+        };
+        gridConfig.onRowClick = ( e ) => {
             $log.info('onRowClick', e);
-        }
-        gridConfig['onRowUpdating'] = (e) => {
+        };
+        gridConfig.onRowUpdating = ( e ) => {
             $log.info('onRowUpdating', e); 
-        }      
+        };
         return gridConfig;
     }
 
@@ -726,7 +831,7 @@ class IpInspectResultController extends IpInspectController{
             }, 250);
         } else {
             this.warningMessage = "Cannot add to existing NC.  A Nonconformance record was not selected.";
-            angular.element('#warningMessage').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
         }
     }
 
@@ -758,7 +863,7 @@ class IpInspectResultController extends IpInspectController{
                 getGridInstance(this.selectCriteriaGridContainer).refresh();}
             ,2000);
         }
-        
+       
         // const param = {
         //     ipDetailEntryStateParameters: this.entryStateParameters,
         //     saveInspectionRowRequestDTO: null,
@@ -822,37 +927,38 @@ class IpInspectResultController extends IpInspectController{
            
         } 
     }
+    }
 
     getSelectCriteriaGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
+        gridConfig.bindingOptions = {
+            "dataSource":                    'vm.results',
             'editing.allowColumnResizing': true,
-            'editing.allowColumnReordering': true,
-        }
-        gridConfig['columns'] = this.ipInspectResultService.getSelectCriteriaGridColumns(this.vari[0], this.traceableRecord);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['selection'] = {
-            mode: 'multiple'
-        }
-        gridConfig['scrolling'] = {
-            mode: "virtual"
-        }
-        gridConfig['height'] = 200
-        gridConfig['onContentReady'] = (e) => {    
+            'editing.allowColumnReordering': true
+        };
+        gridConfig.columns = this.ipInspectResultService.getSelectCriteriaGridColumns( this.vari[0], this.traceableRecord );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 200;
+        gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
-        }        
-        gridConfig['onSelectionChanged'] = (e) => {    
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);   
             this.hasSelected = e.selectedRowsData.length > 0;  
             this.selectAllRelated(e);
-        }
-        gridConfig['onRowClick'] = (e) => {
+        };
+        gridConfig.onRowClick = ( e ) => {
             $log.info('onRowClick', e);
-        }
-        gridConfig['onRowUpdating'] = (e) => {
+        };
+        gridConfig.onRowUpdating = ( e ) => {
             $log.info('onRowUpdating', e); 
-        }      
+        };
         return gridConfig;
     }
 
@@ -870,7 +976,7 @@ class IpInspectResultController extends IpInspectController{
                 if (row.marked) {
                     keys.push(row);
                 }
-            })
+            } );
             getGridInstance(this.selectCriteriaGridContainer).selectRows(keys, true);
         } else {
             this.searchRelations(keyList, e.currentDeselectedRowKeys);
@@ -879,7 +985,7 @@ class IpInspectResultController extends IpInspectController{
                 if (row.marked) {
                     keys.push(row);
                 }
-            })
+            } );
             getGridInstance(this.selectCriteriaGridContainer).deselectRows(keys, true);                  
         }
     }
@@ -893,8 +999,8 @@ class IpInspectResultController extends IpInspectController{
                     row.marked = true;
                     allDone = false;  
                 }
-            })
-        })
+            } );
+        } );
         snList = [];
         if (!allDone) {
             allDone = true; 
@@ -945,21 +1051,19 @@ class IpInspectResultController extends IpInspectController{
         this.ipInspectResultService.getNcTypeList( modLinkFrom, typeSrClass )
             .then( data => {
                 if ( data.message ) {
-                    this.warningMessage = data.message
-                    angular.element("#ncTypeSelectModal").modal("show")
+                    this.warningMessage = data.message;
+                    angular.element( "#ncTypeSelectModal" ).modal( "show" );
                 } else {
                     if(data.ncTypeList){
-                        this.ncTypeListGridData = data.ncTypeList
+                        this.ncTypeListGridData = data.ncTypeList;
                         if(data.ncTypeList.length > 1 || data.ncTypeList.length == 0){
                             angular.element( '#ncTypeSelectModal' ).modal( 'show' );
-                        }
-                        else if(data.ncTypeList.length == 1){
-                            this.selectedNcType = this.ncTypeListGridData[0]
+                        } else if ( data.ncTypeList.length == 1 ) {
+                            this.selectedNcType = this.ncTypeListGridData[0];
                             this.ncTypeSelectClickOk();
                         }
-                    }
-                    else{
-                        this.ncTypeListGridData = []
+                    } else {
+                        this.ncTypeListGridData = [];
                         angular.element( '#ncTypeSelectModal' ).modal( 'show' );
                     }   
                 }
@@ -1006,6 +1110,48 @@ class IpInspectResultController extends IpInspectController{
         return gridConfig;
     }
 
+    openIpNcHistory(){
+        this.ipHistoryListGridConfig = this.getIpHistoryListGridConfig();
+        this.ncHistoryListGridConfig = this.getNcHistoryListGridConfig();
+        let params = {
+            partNumber: this.domain.inspectDetails.ipRec.partNumber,
+            ncStatus: "",
+            businessUnit: this.userData.businessUnit
+        }
+        this.ipInspectResultService.getIpNcHistory(params).then(data => {
+            if ( data.message ) {
+            }
+            else{
+                this.ipHistoryListGridData = data.ipRecords;
+                this.ncHistoryListGridData = data.nonconform;
+                angular.element('#ipNcHistoryModal').modal('show')
+            }
+		});
+	}
+
+getIpHistoryListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ipInspectResultService.getIpHistoryGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['scrolling'] = {
+            mode: "virtual"
+        }
+        gridConfig['height'] = 250
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }        
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);   
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e); 
+        }      
+        return gridConfig;
+    }
+
     onclickCreateNC() {
         if(this.ncTypeListGridData.length > 1){
             let ncTypes = gridGetSelectedRowKeys(this.ncTypeListGridContainer)
@@ -1023,208 +1169,207 @@ class IpInspectResultController extends IpInspectController{
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {            
             //Get the rest of the criteria rows from the serial key.
-            this.selectedCriteria = []; 
-            let crits = []; 
-            selectedKeys.forEach(key =>{
-                if (this.traceableRecord) {
-                    crits = this.criteriaSelectGridData.filter(row =>{
-                        if (row.serialNumber == key.serialNumber) {
-                            row.consumed = true; 
+            this.selectedCriteria = [];
+            let crits = [];
+            selectedKeys.forEach( key =>{
+                if ( this.traceableRecord ) {
+                    crits = this.criteriaSelectGridData.filter( row =>{
+                        if ( row.serialNumber == key.serialNumber ) {
+                            row.consumed = true;
                         }
                         return row.serialNumber === key.serialNumber;
-                    });
+                    } );
                 } else {
-                    crits = this.criteriaSelectGridData.filter(row =>{
-                        if (row.critCode === key.critCode) {
-                            row.consumed = true; 
+                    crits = this.criteriaSelectGridData.filter( row =>{
+                        if ( row.critCode === key.critCode ) {
+                            row.consumed = true;
                         }
                         return row.critCode === key.critCode;
-                    });                    
+                    } );
                 }
-                if (angular.isArray(crits)) {
-                    this.selectedCriteria = this.selectedCriteria.concat(crits);
+                if ( angular.isArray( crits ) ) {
+                    this.selectedCriteria = this.selectedCriteria.concat( crits );
                 } else {
-                    this.selectedCriteria.push(crits);
+                    this.selectedCriteria.push( crits );
                 }
-            }) 
+            } );
             //Has the user selected all the criteria?
-            this.allCriteriaUsed = this.criteriaSelectGridData.every(row => {
+            this.allCriteriaUsed = this.criteriaSelectGridData.every( row => {
                 return row.consumed === true;
-            });
-            $log.info('All criteria used? ', this.allCriteriaUsed);
+            } );
+            $log.info( 'All criteria used? ', this.allCriteriaUsed );
             this.generateNC();
         }
     }
 
-    generateNC() {          
-        $log.info('Selected Criteria: ', this.selectedCriteria);                   
+    generateNC () {
+        $log.info( 'Selected Criteria: ', this.selectedCriteria );
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};
         var uniqueCriteriaList = [];
         //JPC 4/8/16 ID#31949 Sort criteria by critCode, critSn, and critType so finding unique list works.
         this.sortSelectedByCriteria();
-        this.selectedCriteria.forEach(row => {   
+        this.selectedCriteria.forEach( row => {
             var crit = {
-                critCode: row.critCode, 
-                critSN: row.critSN, 
-                critType: row.critType
+                "critCode": row.critCode,
+                "critSN":   row.critSN,
+                "critType": row.critType
             };
-            var diff = !angular.equals(crit, prevCrit);
-            if (diff){
+            var diff = !angular.equals( crit, prevCrit );
+            if ( diff ) {
                 prevCrit = crit;
-                var currentCriteria = this.selectedCriteria.filter(r =>{
-                    return (r.critCode === row.critCode) && (r.critSN === row.critSN) && (r.critType === row.critType) && (r.serialNumber)
-                })
+                var currentCriteria = this.selectedCriteria.filter( r =>{
+                    return ( r.critCode === row.critCode ) && ( r.critSN === row.critSN ) && ( r.critType === row.critType ) && ( r.serialNumber );
+                } );
                 var serials = [];
-                if (this.traceableRecord) {                    
-                    var c = currentCriteria.forEach(r =>{
-                        serials.push(r.serialNumber)
-                    })
-                    serials = lodash.uniq(serials);
-                }                                      
+                if ( this.traceableRecord ) {
+                    currentCriteria.forEach( r =>{
+                        serials.push( r.serialNumber );
+                    } );
+                    serials = lodash.uniq( serials );
+                }
                 row.serials = serials;
-                uniqueCriteriaList.push(row);                     
-            }             
-        });
+                uniqueCriteriaList.push( row );
+            }
+        } );
 
-        $log.info('GenerateNC, unique Criteria selected: ', uniqueCriteriaList);
-        if (this.inspectionData.ipTypeObj.critInstToNc === 'T') {
+        $log.info( 'GenerateNC, unique Criteria selected: ', uniqueCriteriaList );
+        if ( this.inspectionData.ipTypeObj.critInstToNc === 'T' ) {
             //Get instructions for each unique criteria.
             let insturctionsListRequest = {
-                instructions: []
-            };            
-            //Build the request for each row.  Only one call to the server for all the Instruction memo text.  
-            uniqueCriteriaList.forEach(row =>{
-                if (row.instructionsMTSN != null && row.instructionsMTSN > 0) {                    
+                "instructions": []
+            };
+            //Build the request for each row.  Only one call to the server for all the Instruction memo text.
+            uniqueCriteriaList.forEach( row =>{
+                if ( row.instructionsMTSN != null && row.instructionsMTSN > 0 ) {
                     let instructionParams = {
-                        critType: row.critType,
-                        critSN: row.critSN,
-                        critCode: row.critCode,
-                        critRev: row.critRev,
-                        businessUnit: row.originatingBusinessUnit,
-                        reqCritApproval: this.inspectionData.ipSetup.reqCritApproval,
-                        memoRequestDTO: {
-                            rStatus: 'A',
-                            mtsn: row.instructionsMTSN,
-                            moduleType: 'IP'
+                        "critType":        row.critType,
+                        "critSN":          row.critSN,
+                        "critCode":        row.critCode,
+                        "critRev":         row.critRev,
+                        "businessUnit":    row.originatingBusinessUnit,
+                        "reqCritApproval": this.inspectionData.ipSetup.reqCritApproval,
+                        "memoRequestDTO":  {
+                            "rStatus":    'A',
+                            "mtsn":       row.instructionsMTSN,
+                            "moduleType": 'IP'
                         }
                     };
-                    insturctionsListRequest.instructions.push(instructionParams);
-                };
-            });
-            //Call server using insturctionsListRequest.
-            this.dataService.getIPInstructionsTextList(insturctionsListRequest).then(response =>{
-                if (response.data.message) {
-                    this.warningMessage = response.message;
-                    angular.element('#warningMessage').modal('show');                    
-                } else {
-                    this.createNC(uniqueCriteriaList, response.data);                        
+                    insturctionsListRequest.instructions.push( instructionParams );
                 }
-            });                                
+            } );
+            //Call server using insturctionsListRequest.
+            this.dataService.getIPInstructionsTextList( insturctionsListRequest ).then( response =>{
+                if ( response.data.message ) {
+                    this.warningMessage = response.message;
+                    angular.element( '#warningMessage' ).modal( 'show' );
+                } else {
+                    this.createNC( uniqueCriteriaList, response.data );
+                }
+            } );
         } else {
-            this.createNC(uniqueCriteriaList, null);
+            this.createNC( uniqueCriteriaList, null );
         }
     }
 
-    createNC(uniqueCriteriaList, instructionsList){
+    createNC ( uniqueCriteriaList, instructionsList ) {
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
         // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
-        //     this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;  
-        //     this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;                   
+        //     this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+        //     this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
         //      this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-        //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.    
-        // }        
+        //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+        // }
         let serials = [];
-        this.selectedCriteria.forEach(row =>{
-            if(row.serialNumber){
-                serials.push(row.serialNumber)                    
+        this.selectedCriteria.forEach( row =>{
+            if ( row.serialNumber ) {
+                serials.push( row.serialNumber );
             }
-        });
-        serials = lodash.uniq(serials);
-        
-        //Make a list of unique serial numbers for the TraceableElements. 
-        var traceableElements = [];
-        serials.forEach(sn => {
-            const transactSN = lodash.find(this.serialList, {'serialNum': sn});
-            traceableElements.push({
-                businessUnit: this.inspectionData.ipRec.businessUnit,
-                transactSn: 0,
-                serialNumber: sn,
-                dateCode: null,
-                heatCode: null,
-                lotCode: null,
-                traceCode: null,
-                quantity: 1,
-                modLinkTransactSn: transactSN.ipTransactSn,
-                modLinkFrom: "IP"
-            })                            
-        })
-        
-        var defects = [];                
-        
-        uniqueCriteriaList.forEach(row =>{
-            if (instructionsList) {  //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+        } );
+        serials = lodash.uniq( serials );
 
-                const arow = instructionsList.instructions.filter(textRow =>{
+        //Make a list of unique serial numbers for the TraceableElements.
+        var traceableElements = [];
+        serials.forEach( sn => {
+            const transactSN = lodash.find( this.serialList, { 'serialNum': sn } );
+            traceableElements.push( {
+                "businessUnit":      this.inspectionData.ipRec.businessUnit,
+                "transactSn":        0,
+                "serialNumber":      sn,
+                "dateCode":          null,
+                "heatCode":          null,
+                "lotCode":           null,
+                "traceCode":         null,
+                "quantity":          1,
+                "modLinkTransactSn": transactSN.ipTransactSn,
+                "modLinkFrom":       "IP"
+            } );
+        } );
+
+        var defects = [];
+
+        uniqueCriteriaList.forEach( row =>{
+            if ( instructionsList ) { //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+                const arow = instructionsList.instructions.filter( textRow =>{
                     return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
-                })
-                row.instructions = "";                
-                if(angular.isArray(arow) && arow.length > 0){
-                    if (this.inspectionData.ipTypeObj.critInstHeaderToNc === 'T') {
+                } );
+                row.instructions = "";
+                if ( angular.isArray( arow ) && arow.length > 0 ) {
+                    if ( this.inspectionData.ipTypeObj.critInstHeaderToNc === 'T' ) {
                         row.instructions = "Criteria Instructions: \n";
                     }
                     let htmlText = arow[0].memoHtml;
-                    let wrapped = $("<div>" + htmlText + "</div>");
-                    wrapped.find("meta").remove();
-                    wrapped.find("title").remove();
-                    row.instructions = row.instructions.concat(wrapped.html());                          
+                    let wrapped = $( "<div>" + htmlText + "</div>" );
+                    wrapped.find( "meta" ).remove();
+                    wrapped.find( "title" ).remove();
+                    row.instructions = row.instructions.concat( wrapped.html() );
                 }
             } else {
                 row.instructions = "";
             }
             let resultText = "";
-            if (this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
-                if (this.inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
+            if ( this.inspectionData.ipTypeObj.critRmrkToNc === 'T' ) {
+                if ( this.inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
                     resultText = "Remarks: \n";
                 }
-                resultText = resultText.concat(row.result ? row.result : "");
+                resultText = resultText.concat( row.result ? row.result : "" );
             }
-            let serials = null;
-            serials = row.serials;  //Pass serials for A or V measurementType. 
+            let serials_ = null;
+            serials_ = row.serials; //Pass serials for A or V measurementType.
             var critHeader = "";
-            if (row.measurementType === 'V'){
-//                serials = row.serials;
-                critHeader = "Criteria Code: ".concat(row.critCode).concat(" | Criteria Description: ")
-                    .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target)
-                    .concat(" | Max: ").concat(row.specMax).concat("\n");
+            if ( row.measurementType === 'V' ) {
+                //                serials = row.serials;
+                critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
+                    .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
+                    .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
                 let measurements = this.measurementRows.filter( c => {
-                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;                    
-                })
-                measurements.forEach(m =>{
-                    if (m.serialNumber) {
-                        critHeader = critHeader.concat("SN: ").concat(m.serialNumber).concat(" | ");    
+                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
+                } );
+                measurements.forEach( m =>{
+                    if ( m.serialNumber ) {
+                        critHeader = critHeader.concat( "SN: " ).concat( m.serialNumber ).concat( " | " );
                     }
-                    critHeader = critHeader.concat("Piece: ").concat(m.piece)
-                        .concat(" |  Variable: ").concat(m.measure).concat("\n");
-                })
+                    critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
+                        .concat( " |  Variable: " ).concat( m.measure ).concat( "\n" );
+                } );
             }
-            defects.push({
-                critCode: row.critCode,
-                critSN: row.critSN,
-                critType: row.critType,
-                defectCode: row.defectCode,
-                failQty: row.failQty,
-                instructions: row.instructions,
-                defectLocation: "",
-                remarks: resultText,
-                measurementText: critHeader,
-                loginId: this.inspectionData.ipRec.loginId,
-                modLinkFrom: "IP",
-                modLinkSn: this.inspectionData.ipRec.ipsn,
-                serials: serials                        
-            })
-        })
+            defects.push( {
+                "critCode":        row.critCode,
+                "critSN":          row.critSN,
+                "critType":        row.critType,
+                "defectCode":      row.defectCode,
+                "failQty":         row.failQty,
+                "instructions":    row.instructions,
+                "defectLocation":  "",
+                "remarks":         resultText,
+                "measurementText": critHeader,
+                "loginId":         this.inspectionData.ipRec.loginId,
+                "modLinkFrom":     "IP",
+                "modLinkSn":       this.inspectionData.ipRec.ipsn,
+                "serials":         serials_
+            } );
+        } );
         const nonconformanceListDto = {
             ncsn: this.ncsn? this.ncsn : 0,
             modLinkSn: this.inspectionData.ipRec.ipsn,
@@ -1247,22 +1392,22 @@ class IpInspectResultController extends IpInspectController{
         }
         if (this.traceableRecord) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
-            if(this.processMode == "update"){
-                super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType);
-            } else{
+            if ( this.processMode == "update" ) {
+                super.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+            } else {
                 super.createNewNCFromIP(this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType);
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
-            }                                    
+            }
         } else {
-            //JPC 4/15/16 ID#32326 If non-serialized then 
-            // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria. 
-            if (nonconformanceListDto.defects.length == 1) {
+            //JPC 4/15/16 ID#32326 If non-serialized then
+            // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria.
+            if ( nonconformanceListDto.defects.length == 1 ) {
                 nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
-            } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty. 
-                let failedFullQty = nonconformanceListDto.defects.some(defect =>{
-                    return defect.failQty == this.ipRecordData.lotQty;                     
-                });
-                if (failedFullQty) {
+            } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty.
+                let failedFullQty = nonconformanceListDto.defects.some( defect =>{
+                    return defect.failQty == this.ipRecordData.lotQty;
+                } );
+                if ( failedFullQty ) {
                     nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
                 }
             }
@@ -1286,29 +1431,29 @@ class IpInspectResultController extends IpInspectController{
         }
     }
 
-    sortSelectedByCriteria() {  //JPC 4/6/16 ID#31949
-        this.selectedCriteria.sort((a,b) =>{
+    sortSelectedByCriteria () { //JPC 4/6/16 ID#31949
+        this.selectedCriteria.sort( ( a, b ) =>{
             let v1 = 0;
-            if (a.critCode > b.critCode){
+            if ( a.critCode > b.critCode ) {
                 v1 = 1;
             }
-            if (a.critCode < b.critCode){
+            if ( a.critCode < b.critCode ) {
                 v1 = -1;
             }
-            if (v1 === 0) {
+            if ( v1 === 0 ) {
                 let v2 = a.critSN - b.critSN;
-                if (v2 === 0) {
-                    if(a.critType > b.critType){
+                if ( v2 === 0 ) {
+                    if ( a.critType > b.critType ) {
                         return 1;
                     }
-                    if (a.critType < b.critType){
+                    if ( a.critType < b.critType ) {
                         return -1;
                     }
                     return 0;
                 } else {
                     return v2;
                 }
-            } 
+            }
             return v1;
         });                  
     }  

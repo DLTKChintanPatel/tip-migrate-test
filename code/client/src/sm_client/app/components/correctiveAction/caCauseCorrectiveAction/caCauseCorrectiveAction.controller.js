@@ -276,6 +276,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "revisedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRevisedBy"
             },
             {
                 id: "revisedDate",
@@ -447,8 +449,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "rcaPerformedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownRCAPerformedBy"
             },
-             {
+            {
                 id: "dateRcaDefined",
                 elementType: "input",
                 displayLabelID: "DATE_RCA_DEFINED",
@@ -459,8 +463,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         ];
 
-         this.permanentView = [
-              {
+        this.permanentView = [
+            {
                 id: "pcaDefined",
                 elementType: "checkbox",
                 displayLabelID: "PCA_DEFINED",
@@ -470,7 +474,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 bindValue: "pcaDefined",
                 ngChangeEventName: "setResetPcaDefined",
             },
-             {
+            {
                 id: "pcaPerformedBy",
                 elementType: "input",
                 displayLabelID: "PCA_PERFORMED_BY",
@@ -478,8 +482,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caLineItem",
                 bindValue: "pcaPerformedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownPcaPerformedBy"
             },
-             {
+            {
                 id: "datePcaDefined",
                 elementType: "input",
                 displayLabelID: "DATE_PCA_COMPLETE",
@@ -490,6 +496,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
 
         ];
+    }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownRcaPerformedBy() {
+        this.viewInfoDrilldown(this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+    
+    drilldownPcaPerformedBy() {
+        this.viewInfoDrilldown(this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     loadCaDomainData() {
@@ -985,10 +1003,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType()? this.domain.getCaType().type : null);
+        let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType()? this.domain.getCaType().typeRev : null);
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: caType,
+            typeRev: caTypeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -1070,6 +1090,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             loginId : this.userData.loginId,
             screenName : this.name,
             typeCode: this.caType.type,
+            typeRev: this.caType.typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

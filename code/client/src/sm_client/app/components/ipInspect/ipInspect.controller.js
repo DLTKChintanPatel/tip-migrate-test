@@ -1,7 +1,6 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openFactoryFindForm } from '../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../common/locationFindForm/locationFindForm.controller';
@@ -14,11 +13,12 @@ import { openContractFindForm } from '../common/contractFindForm/contractFindFor
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
+import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope ) {
         super( name, dataService, $state, $q, $scope );
 
         this.dataService = dataService;
@@ -34,10 +34,10 @@ class IpInspectController extends ComponentController {
         this.enums = new Enums();
         this.newRec = {};
         this.banner = "";
+        this.resP = {};
 
         this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
-
         // this.activate();
         var self = this;
         this.getIPTypeList().then( data => {
@@ -53,6 +53,10 @@ class IpInspectController extends ComponentController {
                 self.domain.ipTypes = data.types;
             }
         } );
+
+        this.ipTraceGridContainer = this.enums.IP_TRACEABLE_GRID_CONTAINER;
+        this.ipTraceGenericName = this.enums.IP_TRACEABLE_GRID_GENERIC_NAME;
+        this.ipTraceGridCanEdit = true;
 
         this.getNcPwAdmin();
     }
@@ -153,6 +157,7 @@ class IpInspectController extends ComponentController {
         this.myType = this.getIPType( this.newRec.typeCode );
         this.setConditionalAttributes( this, this.newRec, this.lookUpCreateElementById );
         this.setConditionalValues();
+        this.faiCheckAdjust( this );
     }
 
     setConditionalValues () {
@@ -430,7 +435,7 @@ class IpInspectController extends ComponentController {
                 "dataSourceName":    "newRec",
                 "bindValue":         "iptype",
                 "dropdownselection": "enumTypes",
-                "ngChangeEventName": "headerText",
+                "ngChangeEventName": "iptypeChange",
             },
             {
                 "id":               "partNumber",
@@ -662,6 +667,7 @@ class IpInspectController extends ComponentController {
         //this.viewlooker = this.createView;
     }
 
+    // user pushed OK on create modal
     saveNewIpRecord () {
         var self = this;
         this.saveFunc = this.saveNewIpRecord;
@@ -677,6 +683,7 @@ class IpInspectController extends ComponentController {
                         self.domain.ipInspectListGridData.push( data.ipRec );
                     }
                     //TODO
+                    this.ipDataWasSaved();
                     this.navigateToListTab();
                 }
             } );
@@ -707,7 +714,6 @@ class IpInspectController extends ComponentController {
             this.domain.ipDto.userAcceptedWarnings = [];
 
             let str = "";
-            let warnMsg = "";
             let errorMsg = "";
             let ekey = "";
             let dkey = "";
@@ -766,6 +772,18 @@ class IpInspectController extends ComponentController {
     }
 
     clickWarningYes () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            case "ipTypeWarn":
+                this.newRec.iptype = 'F';
+                this.headerText ();
+                break;
+            case "faiNotComplete":
+                this.domain.ipDto.faiIpsn = this.faiRecs[0].ipsn;
+                this.newRec.iptype = 'F';
+                this.headerText ();
+                break;
+            default:
         var self = this;
         let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
             return element[0] == self.domain.focusId;
@@ -775,14 +793,28 @@ class IpInspectController extends ComponentController {
             this.domain.savedDataWarningMsgs.splice( index, 1 );
             this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
         }
-
-        angular.element( '#warningMessYesNo' ).modal( 'hide' );
         this.showNextWarningMessage();
+                break;
+    }
+        this.ynSelect = "";
     }
 
     clickWarningNo () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            case "ipTypeWarn":
+                this.domain.ipDto.faiIpsn = null;
+                this.domain.focusId = "iptype";
         this.doFocus();
+                break;
+            case "faiNotComplete":
+                this.domain.ipDto.faiIpsn = null;
+                break;
+            default:
+                this.doFocus();
+                break;
+    }
+        this.ynSelect = "";
     }
 
     warningClickOk () {
@@ -829,12 +861,164 @@ class IpInspectController extends ComponentController {
             return false;
         }
 
+        if ( this.domain.part ) {
+            if ( this.domain.part.traceByDateCode === 'T' ) {
+                let str = this.doTraceableCheckWarn( "dateCode", this.vari[0].DATE_CODE );
+                if ( str ) {
+                    list = list ? list + ', ' + str : str;
+                }
+            }
+            if ( this.domain.part.traceByHeatCode === 'T' ) {
+                let str = this.doTraceableCheckWarn( "heatCode", this.vari[0].HEAT_CODE );
+                if ( str ) {
+                    list = list ? list + ', ' + str : str;
+                }
+            }
+            if ( this.domain.part.traceByLotCode === 'T' ) {
+                let str = this.doTraceableCheckWarn( "lotCode", this.vari[0].LOT_CODE );
+                if ( str ) {
+                    list = list ? list + ', ' + str : str;
+                }
+            }
+            if ( this.domain.part.traceBySerialNumber === 'T' ) {
+                let str = this.doTraceableCheckWarn( "serialNum", this.vari[0].SERIAL_NUMBER );
+                if ( str ) {
+                    list = list ? list + ', ' + str : str;
+                }
+            }
+            if ( list ) {
+                let str = this.vari[0].TRACEABLE_REQUIRED.replace( "%1%", list );
+                this.setIpInspectMessage( str );
+                angular.element( "#ipInspectWarn" ).modal( "show" );
+                return false;
+            }
+        }
+
         return true;
+    }
+
+    doTraceableCheckWarn ( field, etype ) {
+        for ( let i = 0; i < this.domain.ipDto.serialList.length; i++ ) {
+            if ( this.domain.ipDto.serialList[i][field] ) {
+                etype = "";
+                break;
+            }
+        }
+    }
+ faiCheckAdjust ( self ) {        $log.info( "faiCheckAdjust" );
+        if ( self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
+            // get ipType
+            let ipType = self.getIPType( self.newRec.typeCode );
+            if ( !ipType ) {
+                return;
+            }
+            self.myType = ipType;
+
+            // get fai ip records if any
+            let ipparam = {
+                "partNumber":    self.newRec.partNumber,
+                "partRevision":  self.newRec.partRevision,
+                "operationCode": self.newRec.operationCode,
+                "businessUnit":  self.userData.businessUnit,
+                "typeCode":      self.newRec.typeCode
+            };
+            $log.info( "Get fai ip records if any" );
+            self.dataService.findFaiIpRecords( ipparam ).then ( res => {
+                $log.info( "faiFindIpRecords data: ", res );
+                self.faiRecs = res.data.faiDetailList;
+                let fai_complete = false;
+                for ( let i = 0; i < self.faiRecs.length; i++ ) {
+                    if ( self.faiRecs[i].faiComplete === 'T' ) {
+                        fai_complete = true;
+                    }
+                }
+                if ( ipType.firstReceipt === 'T' && !fai_complete ) {
+                    self.newRec.iptype = 'F';
+                    self.iptypeSetFlag = true;
+                }
+                if ( ipType.forceFiIfFirst === 'T' && !fai_complete ) {
+                    self.newRec.enumTypes = [ 'F' ];
+                    self.newRec.iptype = 'F';
+                } else {
+                    self.newRec.enumTypes = self.enums.iptype;
+                }
+
+                this.loadCreateUILayout ();
+                this.headerText();
+                angular.element ( "#ipCreateModal" ).modal( "show" );
+
+                if ( self.faiRecs.length > 0 && !fai_complete ) {
+                    let msg = self.vari[0].FAI_ON_FILE;
+                    self.setIpInspectYesNoMessage( msg );
+                    self.ynSelect = "faiNotComplete";
+                    angular.element ( "#warningMessYesNo" ).modal( "show" );
+                }
+            } );
+        } else {
+            self.newRec.enumTypes = self.enums.iptype;
+            self.iptypeSetFlag = false;
+            self.domain.ipDto.faiIpsn = null;
+
+            self.loadCreateUILayout();
+            this.headerText();
+            angular.element ( "#ipCreateModal" ).modal( "show" );
+        }
     }
 
     // User pushed the + button on the IP Inspect nav bar
     createIPInspect () {
         $log.info( "createIPInspect" );
+
+        let woInfo;
+        let step;
+        if ( this.domain.locus == 'SFE' ) {
+            woInfo = this.domain.woInfo;
+            step = this.domain.step;
+        } else {
+            //TODO figure out standalone version
+        }
+        var self = this;
+
+        this.domain.partObj = {};
+        let pparam = {};
+        pparam.partNumber = woInfo.partNumber;
+        pparam.businessUnit = woInfo.businessUnit;
+        this.dataService.getItemMaster ( pparam ).then( idata => {
+            $log.info ( "part data: ", idata );
+            if ( idata.data.message ) {
+                if ( self.vari[0][idata.data.message] ) {
+                    self.setIpInspectMessage( self.vari[0][idata.data.message] );
+                } else {
+                    self.setIpInspectMessage( idata.data.message );
+                }
+                this.domain.part = null;
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+            } else {
+                this.domain.part = idata.data.itemMaster;
+            }
+        } );
+
+        let opProm;
+        if ( step.operationCode ) {
+            let oparm = {
+                "operation":    step.operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            opProm = this.dataService.getOperation ( oparm ).then( data => {
+                $log.info ( "op data: ", data );
+                if ( data.data.message ) {
+                    if ( self.vari[0][data.data.message] ) {
+                        self.setIpInspectMessage( self.vari[0][data.data.message] );
+                    } else {
+                        self.setIpInspectMessage( data.data.message );
+                    }
+                    this.domain.operation = null;
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                } else {
+                    this.domain.operation = data.data;
+                }
+            } );
+        }
 
         this.banner = "";
 
@@ -844,19 +1028,19 @@ class IpInspectController extends ComponentController {
         this.domain.ipDto.ipRec = this.newRec;
         this.domain.ipDto.userAcceptedWarnings = [];
 
-        this.newRec.workOrder = this.domain.step.workOrder;
-        this.newRec.operationCode = this.domain.step.operationCode;
-        this.newRec.stepOrder = this.domain.step.stepOrder;
-        this.newRec.stepOrderSub = this.domain.step.stepOrderSub;
-        this.newRec.workCenter = this.domain.step.workCenter;
+        this.newRec.workOrder = step.workOrder;
+        this.newRec.operationCode = step.operationCode;
+        this.newRec.stepOrder = step.stepOrder;
+        this.newRec.stepOrderSub = step.stepOrderSub;
+        this.newRec.workCenter = step.workCenter;
 
-        this.newRec.contract = this.domain.woInfo.contract;
-        this.newRec.partNumber = this.domain.woInfo.partNumber;
-        this.newRec.partDesc = this.domain.woInfo.partDesc;
-        this.newRec.partRevision = this.domain.woInfo.partRevision;
-        this.newRec.factoryCode = this.domain.woInfo.factoryCode;
-        this.newRec.warehouse = this.domain.woInfo.warehouse;
-        this.newRec.project = this.domain.woInfo.project;
+        this.newRec.contract = woInfo.contract;
+        this.newRec.partNumber = woInfo.partNumber;
+        this.newRec.partDesc = woInfo.partDesc;
+        this.newRec.partRevision = woInfo.partRevision;
+        this.newRec.factoryCode = woInfo.factoryCode;
+        this.newRec.warehouse = woInfo.warehouse;
+        this.newRec.project = woInfo.project;
         this.newRec.lotQty = 0;
         this.newRec.reinspect = 'F';
 
@@ -869,21 +1053,24 @@ class IpInspectController extends ComponentController {
             this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
         }
 
-        this.newRec.enumTypes = this.enums.iptype;
-
-        this.loadCreateUILayout();
-        angular.element( "#ipCreateModal" ).modal( "show" );
+        if ( opProm ) {
+            opProm.then ( data => {
+                $log.info ( "data", data );
+                self.faiCheckAdjust( self );
+            } );
+        } else {
+            this.faiCheckAdjust( this );
+        }
 
         if ( this.isSerialized() ) {
-            let self = this;
-            this.getSerialNums().then( data => {
-                let single = false;
+            this.getSerialNums().then( () => {
                 if ( self.unassigned.length == 1 ) {
                     self.assigned.push( self.unassigned.pop() );
                     self.twoPaneDone();
                 }
 
                 if ( !self.domain.ipInspectListGridData || self.domain.ipInspectListGridData.length < 1 ) {
+                    self.setTpTrans ( "ipCreate" );
                     self.serialNum();
                 }
             } );
@@ -893,7 +1080,11 @@ class IpInspectController extends ComponentController {
     reinspectChanged () {
         if ( this.domain.ipDto.serialList.length > 0 ) {
             this.domain.ipDto.serialList = [];
-            this.serialNum();
+            let self = this;
+            this.getSerialNums().then( () => {
+                self.setTpTrans ( "ipCreate" );
+                self.serialNum();
+            } );
         }
     }
 
@@ -930,10 +1121,16 @@ class IpInspectController extends ComponentController {
         return this.resP;
     }
 
+    openSerial () {
+        this.setTpTrans ( "ipCreate" );
+        this.serialNum();
+    }
+
+    // open serial selection pane
     serialNum () {
-        $log.info( "serialNum" );
+        $log.info( "serialNum", this.getTpTrans() );
         var self = this;
-        this.resP.then( data => {
+        self.resP.then( () => {
             if ( ( self.unassigned && self.unassigned.length > 0 ) ||
                  ( self.assigned && self.assigned.length > 0 ) ) {
                 let minLeft = 0;
@@ -962,10 +1159,115 @@ class IpInspectController extends ComponentController {
 
     twoPaneDone () {
         // TODO?
-        let params = {};
-        params.businessUnit = this.userData.businessUnit;
-        params.partNumber = this.newRec.partNumber;
-        params.serialList = this.assigned;
+        $log.info( this.assigned );
+        switch ( this.getTpTrans() ) {
+            case "ipCreate":
+                this.selectedSerialNumberListUpdate();
+                break;
+            default:
+                this.serialNumberList = this.assigned;
+                this.openNcSnList = [];
+                let params = {
+                    "workOrder":     this.dataObject.gWorkOrders.workOrder,
+                    "businessUnit":  this.dataObject.gWorkOrders.businessUnit,
+                    "serialNumbers": this.serialNumberList,
+                };
+                this.dataService.getOpenNcSnList( params ).then( result =>{
+                    this.openNcSnList = result.data.openNcList;
+                    if ( this.openNcSnList && this.openNcSnList.length == 0 ) {
+                        //if no openSn, just complete
+                        if ( this.serialNumberList ) {
+                            this.checkforNotCompeteSnOperations( this.serialNumberList );
+                        }
+                    } else {
+                        //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
+                        if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
+                            this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.openNcSnList.toString() );
+                            angular.element( "#openNCSNproceedModal" ).modal( "show" );
+                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
+                            //if warn is true allowOpen is false, show "not allowed" modal
+                            this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
+                            angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
+                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
+                            //if allowOpen is still false show "not allowed" modal
+                            this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
+                            angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
+                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
+                            //if warn is false, and allow is true, just do it.
+                            if ( this.serialNumberList ) {
+                                this.checkforNotCompeteSnOperations( this.serialNumberList );
+                            }
+                        }
+                    }
+                } );
+                break;
+        }
+        this.setTpTrans( "" );
+    }
+
+    checkforNotCompeteSnOperations () {
+        if ( ( "T" ).equals( this.domain.currentOperationInfo.operation.preventIfPriorIncomplete ) ) {
+            let openParams = {
+                "workOrder":    this.domain.selectedWorkOrderData,
+                "routeRev":     this.domain.selectedWorkOrderDatarouteRev,
+                "businessUnit": this.userData.businessUnit,
+
+                "serialNumList": this.assigned,
+                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            };
+
+            this.dataService.getNotCompleteSnOperations( openParams ).then( result =>{
+                this.warningMessage = "";
+                this.additionalDataMessage = "";
+                if ( result.data.snOperationList.length > 0 ) {
+                    var snOpList = this.sortSerialNum( result.data.snOperationList );
+                    for ( var i = 0; i < snOpList.length;i++ ) {//go through the list
+                        var serialNum = snOpList[i].serialNum;
+                        var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
+                        var message = "";
+                        if ( serialNumOpList ) {
+                            message += this.vari[0].SERIAL_NUMBER + " " + serialNum + ":\n";
+                            for ( var j = 0; j < serialNumOpList.length; j++ ) {
+                                var opMessage = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
+                                            + vm.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
+                                            + vm.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
+                                if ( serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
+                                && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing ) {
+                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
+                                } else if ( serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection ) {
+                                    opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
+                                } else if ( serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing ) {
+                                    opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
+                                } else {
+                                    opMessage += " " + this.vari[0].NEEDS_TO_BE_COMPLETED;
+                                }
+                                opMessage += "\n";
+                                message += opMessage;
+                            }
+                            this.additionalDataMessage += message;
+                        }
+                    }
+                    if ( this.additionalDataMessage != "" ) {
+                        this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED;
+                        angular.element( "#notCompleteSnOperations" ).modal( "show" );
+                    }
+                } else {
+                    this.selectedSerialNumberListUpdate();
+                }
+            } );
+        } else {
+            this.selectedSerialNumberListUpdate();
+        }
+    }
+
+    selectedSerialNumberListUpdate () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "partNumber":   this.newRec.partNumber,
+            "serialList":   this.assigned,
+        };
         var self = this;
         this.dataService.getSerialDispositionFail( params ).then( data => {
             $log.info( "twoPaneDone results: ", data );
@@ -978,11 +1280,12 @@ class IpInspectController extends ComponentController {
                 self.domain.ipDto.serialList = [];
                 for ( let i = 0 ; i < self.assigned.length ; i++ ) {
                     let obj = {
-                        "serialNum": self.assigned[i]
+                        "serialNum": self.assigned[i],
+                        "quantity":  1
                     };
                     self.domain.ipDto.serialList.push( obj );
                 }
-                self.newRec.lotQty = this.assigned.length;
+                self.newRec.lotQty = self.assigned.length;
             }
         } );
     }
@@ -996,9 +1299,192 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    // user pushed traceability button on create screen
     traceability () {
-        $log.info( "traceability" );
-        //TODO
+        // call pop-up based on
+        if ( this.isSerialized() ) {
+            // serialized screen
+            $log.info( "traceability serialized screen" );
+            this.traceabilityTitle = this.vari[0].SERIALIZED_TRACEABLE_TITLE;
+            this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], true );
+            this.ipTraceGridData = [];
+            this.ipTraceGridData = angular.copy( this.domain.ipDto.serialList );
+        } else {
+            // non-serialized screen
+            this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
+            $log.info( "traceability non-serialized screen" );
+            this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], false );
+            this.ipTraceGridData = [];
+            this.ipTraceGridData = angular.copy( this.domain.ipDto.serialList );
+            if ( this.domain.locus == 'SFE' ) {
+                if ( this.ipTraceGridData.length == 0 ) {
+                    this.ipTraceGridData.push( { "quantity": this.domain.woInfo.orderQty } );
+    }
+            } else {
+                //TODO what to do for standalone IP
+            }
+            $log.info( "traceability: ", this.ipTraceGridData );
+        }
+        angular.element( '#ipTraceabilityModal' ).modal( 'show' );
+    }
+
+    defaultTraceable () {
+        if ( this.ipTraceGridData ) {
+            for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
+                if ( this.dateCode ) {
+                    this.ipTraceGridData[i].dateCode = this.dateCode;
+                } else {
+                    delete this.ipTraceGridData[i].dateCode;
+                }
+                if ( this.lotCode ) {
+                    this.ipTraceGridData[i].lotCode = this.lotCode;
+                } else {
+                    delete this.ipTraceGridData[i].lotCode;
+                }
+                if ( this.heatCode ) {
+                    this.ipTraceGridData[i].heatCode = this.heatCode;
+                } else {
+                    delete this.ipTraceGridData[i].heatCode;
+                }
+            }
+            $log.info( "defaultTraceable: ", this.ipTraceGridData );
+            let dataGrid = getGridInstance( this.ipTraceGridContainer );
+            dataGrid.refresh();
+        }
+    }
+
+    isTraceable () {
+        if ( this.isSerialized() ) {
+            if ( this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0 ) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    getSerializedColumns ( lang ) {
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    "serialNum",
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "dateCode",
+                "caption":      lang.DATE_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "lotCode",
+                "caption":      lang.LOT_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "heatCode",
+                "caption":      lang.HEAT_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "quantity",
+                "caption":      lang.QUANTITY,
+                "allowEditing": true
+            }
+        ];
+    }
+
+    getNonSerialColumns ( lang ) {
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    "dateCode",
+                "caption":      lang.DATE_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "lotCode",
+                "caption":      lang.LOT_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "heatCode",
+                "caption":      lang.HEAT_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "quantity",
+                "caption":      lang.QUANTITY,
+                "allowEditing": true
+            }
+        ];
+    }
+
+    getTraceGridConfig ( lang, isSerialized ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        if ( isSerialized ) {
+            gridConfig.columns = this.getSerializedColumns( lang );
+        } else {
+            gridConfig.columns = this.getNonSerialColumns( lang );
+        }
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'cell',
+        //     "allowColumnResizing":   true,
+        //     "columnAutoWidth":       true
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit'
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        // gridConfig.onContentReady = ( e ) => {
+        //     $log.info( 'onSelectionChanged', e );
+        // };
+        // gridConfig.onSelectionChanged = ( e ) => {
+        //     $log.info( 'onSelectionChanged', e );
+        // };
+        // gridConfig.onRowClick = ( e ) => {
+        //     $log.info( 'onRowClick', e );
+        // };
+        return gridConfig;
+    }
+
+    addTraceRow () {
+        this.ipTraceGridData.push( {} );
+        dataGrid.refresh();
+    }
+
+    removeTraceRow () {
+        let dataGrid = getGridInstance( this.ipTraceGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let idx = this.ipTraceGridData.findIndex( function ( tran ) {
+            return tran === selectedRows[0];
+        } );
+        this.ipTraceGridData.splice( idx, 1 );
+        dataGrid.refresh();
+    }
+
+    saveTraceable () {
+        this.domain.ipDto.serialList = [];
+        this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
+        if ( this.isSerialized() ) {
+            this.newRec.lotQty = this.domain.ipDto.serialList.length;
+        }
+        $log.info( "serialList: ", this.domain.ipDto.serialList );
+        angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
     }
 
     processCodes () {
@@ -1035,6 +1521,18 @@ class IpInspectController extends ComponentController {
             return this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
         } else {
             return true;
+        }
+    }
+
+    iptypeChange () {
+        this.headerText();
+        if ( this.iptypeSetFlag && this.newRec.iptype != 'F' && this.myType.notifyFai === 'T' ) {
+            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.newRec.partNumber );
+            this.setIpInspectYesNoMessage( msg );
+            this.ynSelect = "ipTypeWarn";
+            angular.element( '#warningMessYesNo' ).modal( 'show' );
+        } else if ( this.iptypeSetFlag && this.newRec.iptype != 'F' ) {
+            this.domain.ipDto.faiIpsn = null;
         }
     }
 
@@ -1282,16 +1780,159 @@ class IpInspectController extends ComponentController {
         } );
     }
 
-    updateNC(defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType){
-        if(ncStatus == "NEW"){
+    checkClockOn(){
+        this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
+        angular.element( "#ipClockMessYesNo" ).modal( "show" );
+
+
+    }
+
+ipClockOnWarningMessYes(){
+        angular.element( "#ipClockMessYesNo" ).modal( "hide" );
+        this.performClockOn();
+    }
+
+    ipClockOnWarningMessNo(){
+        angular.element( "#ipClockMessYesNo" ).modal( "hide" );
+        this.createIPInspect();
+    }
+
+
+    performClockOn () {
+        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
+            let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
+            this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
+            angular.element( "#ipAlreadyClockedOnModal" ).modal( "show" );
+        } else {
+            this.openClockOnModal();
+        }
+    }
+
+    ipAlreadyClockedOnYes(){
+        angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
+        this.clockOnOrClockOff(false);
+        this.openClockOnModal();
+    }
+
+    ipAlreadyClockedOnNo(){
+        angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
+        this.ipTypeSelectCreate();
+    }
+
+    openClockOnModal () {
+        this.laborType = "REG";
+        this.isNcNumberDisabled = true;
+        this.laborTypeDisable = false;
+        if ( this.domain.sfeOperation.operation && this.domain.sfeOperation.operation.reworkStep == "T" ) {
+            this.laborType = "REW";
+            this.laborTypeDisable = true;
+        }
+        angular.element( "#ipClockOnModal" ).modal( "show" );
+    }
+
+    ipClockOnClickCancel(){
+        this.createIPInspect();
+    }
+
+    ipClockOnClickOk () {
+
+        angular.element( "#ipClockOnModal" ).modal( "hide" );
+
+        let currentOp = this.domain.sfeOperation;
+        let params = {
+            "workOrder":    this.domain.woInfo.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operation":    currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
+            "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
+            "controlMfg":   currentOp.operation.opControlManufacturing
+        };
+        this.clockOnOrClockOff( true );
+        this.createIPInspect();
+
+    }
+
+    clockOnOrClockOff ( clockOn ) {
+        if ( this.domain.woInfo && this.domain.woInfo.workOrder && this.domain.step && this.domain.step.operationCode ) {
+            let sfeClock = {
+                "clockSn":        0,
+                "loginid":        this.userData.loginId,
+                "workOrder":      this.domain.woInfo.workOrder,
+                "operationCode":  this.domain.step.operationCode,
+                "transactType":   clockOn == true ? "I" : "O",
+                "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
+                "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "workCenter":     this.domain.step.workCenter,
+                "clockInOutTime": null,
+                "businessUnit":   this.userData.businessUnit,
+                "laborType":      this.laborType,
+                "rejectDocument": this.ncNumber,
+                "deptNum":        this.domain.step.deptCode
+            };
+            let gWorkOrderStep = {
+                "workOrder":       this.domain.woInfo.workOrder,
+                "operationStatus": this.domain.step.operationStatus,
+                "whoModifiedStep": this.userData.loginId,
+                "stepOrder":       this.domain.step.stepOrder ? this.domain.stepstepOrder : 0,
+                "stepOrderSub":    this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "businessUnit":    this.userData.businessUnit,
+                "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
+                "mfgQty":          null,
+                "partNumber":      this.domain.woInfo.partNumber
+            };
+            let params = {
+                "sfeClock":       sfeClock,
+                "gWorkOrderStep": gWorkOrderStep
+            };
+
+            this.dataService.saveClockOnClockOffData( params ).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    if ( clockOn ) {
+                        angular.element( "#ncClockOnModal" ).modal( "hide" );
+                    }
+                    // else
+                    angular.element( "#warningMessNc" ).modal( "show" );
+                } else {
+                    if ( clockOn ) {
+                        $log.info( "clocked on" );
+                        this.clockOnActive = true;
+                    } else {
+                        $log.info( "clocked off" );
+                        this.clockOnActive = false;
+                    }
+                    angular.element( "#ncClockOnModal" ).modal( "hide" );
+                    this.getClockState();
+                    // this.scope.$broadcast('LOAD_OPERATIONS');
+                }
+            } );
+        }
+    }
+
+    getClockState () {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
+            $log.info( 'getClockState: ', data );
+            if ( data.data.message ) {
+                self.warningMessage = data.data.message;
+                angular.element( '#warningMessNc' ).modal( 'show' );
+            } else {
+                self.domain.clockState = data.data.clock;
+            }
+        } );
+    }
+
+
+    updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
+        if ( ncStatus == "NEW" ) {
             //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
             this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
                 if(response){
                     this.getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn);
                     // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType); 
                 }
-            })
-        } else{
+            } );
+        } else {
             //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
             this.dataService.reverseNonconformance(ncNumber, businessUnit, loginId).then(response =>{
                 if(response){
@@ -1336,6 +1977,12 @@ class IpInspectController extends ComponentController {
         let params = { ncData: ncData};
         this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params);
     };
+    getTpTrans () {
+        return this.tpTrans;
+    }
+    setTpTrans ( val ) {
+        this.tpTrans = val;
+    }
 
     createNewNCFromIP(ncNumber, inspectionData, nonconformanceListDto, selectedNcType){
         let ncQtyNc = 0
@@ -1385,6 +2032,16 @@ class IpInspectController extends ComponentController {
     }
     
 
+    navigateToCreate ( ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ) {
+        var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "fromStateData": ipStateData, "ncType": ncType };
+        $log.info( 'app.shopfloorexecution.sfenonconformance.sfencidentification', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ] );
+        this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencidentification', params );
+    }
+    ipDataWasSaved () {
+        if ( this.domain.externalDomain ) {
+            this.domain.externalDomain.refreshData = true;
+        }
+    }
 }
 
 export default IpInspectController;
