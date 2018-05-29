@@ -14,102 +14,103 @@ import java.util.Date;
  */
 public class GItemMaster  implements java.io.Serializable {
 
-
-     private long GItemMasterPk;
-     private String partNumber;
-     private String partDesc;
-     private String commRefNum;
-     private String partDesc2;
-     private BigDecimal partStdCost;
-     private String classCode;
-     private String invCode;
-     private String partBuyer;
-     private String partPlanner;
-     private String RStatus;
-     private String prodGroup;
-     private String routeCodeSn;
-     private Long shelfLife;
-     private String patternNumber;
-     private String tariffCode;
-     private String partGroup;
-     private String primaryLocation;
-     private String factoryCode;
-     private String partRevision;
-     private String businessUnit;
-     private String traceBySerialNumber;
-     private String traceByLotCode;
-     private String traceByDateCode;
-     private String traceByReceiverNumber;
-     private String whoModified;
-     private Date dateModified;
-     private String unitOfMeasure;
-     private String modelNumber;
-     private String itemMake;
-     private String itemBuy;
-     private String inspRequired;
-     private String riPlanningRequired;
-     private String designAuthority;
-     private String appliesToFracas;
-     private String traceByHeatCode;
-     private String traceByTraceCode;
-     private String autoGenSerialNumber;
-     private String startingSerialNumber;
-     private String lastSerialNumberUsed;
-     private String serialNumberUniqueness;
-     private String partFamily;
-     private String partCriticalityCode;
-     private String itemCfeGfe;
-     private String proprietary;
-     private Long classKDefectLimit;
-     private String countryCode;
-     private String traceByUid;
-     private String drawingNumber;
-     private String traceByWorkOrder;
-     private String configurationRequired;
-     private Long excessiveReworkLimit;
-     private Long excessiveDeliddingLimit;
-     private String prvntWoCloseOpenIp;
-     private String prvntWoCloseOpenNc;
-     private String prvntWoCloseMissingConfig;
-     private String prvntWoCloseIncompConfig;
-     private String prvntWoCloseDeviceConfig;
-     private String prvntWoCloseRoutedQty;
-     private String endingSerialNumber;
-     private String traceByShelfLife;
-     private Long lifeCycleDuration;
-     private String timeControlledItem;
-     private String softwareRequired;
-     private String hazmatControlled;
-     private String msdsNumber;
-     private String nationalStockNumber;
-     private String partIsOnHold;
-     private String itemType;
-     private String softwareType;
-     private String hostMrpType;
-     private String hostOrganization;
+    private long GItemMasterPk;
+    private String partNumber;
+    private String partDesc;
+    private String commRefNum;
+    private String partDesc2;
+    private BigDecimal partStdCost;
+    private String classCode;
+    private String invCode;
+    private String partBuyer;
+    private String partPlanner;
+    private String RStatus;
+    private String prodGroup;
+    private String routeCodeSn;
+    private Long shelfLife;
+    private String patternNumber;
+    private String tariffCode;
+    private String partGroup;
+    private String primaryLocation;
+    private String factoryCode;
+    private String partRevision;
+    private String businessUnit;
+    private String traceBySerialNumber;
+    private String traceByLotCode;
+    private String traceByDateCode;
+    private String traceByReceiverNumber;
+    private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date hostLastImportDate;
-     private String lineReplaceableUnit;
-     private String mslLevel;
-     private String productSubgroup;
-     private String released;
-     private String cotsItem;
-     private String promptCustSnInfo;
-     private String manageByAssetNumber;
-     private String customerReportable;
-     private String externallyManaged;
-     private String allowQtyGreaterThanOne;
-     private Long routeNumber;
-     private Long routingSequenceId;
-     private String allowSnSpecialChars;
-     private String allowDupLlForAQty;//Added for issue 31427.
-     private Long allowDupLlForQty;//Added for issue 31427.
+    private Date dateModified;
+    private String unitOfMeasure;
+    private String modelNumber;
+    private String itemMake;
+    private String itemBuy;
+    private String inspRequired;
+    private String riPlanningRequired;
+    private String designAuthority;
+    private String appliesToFracas;
+    private String traceByHeatCode;
+    private String traceByTraceCode;
+    private String autoGenSerialNumber;
+    private String startingSerialNumber;
+    private String lastSerialNumberUsed;
+    private String serialNumberUniqueness;
+    private String partFamily;
+    private String partCriticalityCode;
+    private String itemCfeGfe;
+    private String proprietary;
+    private Long classKDefectLimit;
+    private String countryCode;
+    private String traceByUid;
+    private String drawingNumber;
+    private String traceByWorkOrder;
+    private String configurationRequired;
+    private Long excessiveReworkLimit;
+    private Long excessiveDeliddingLimit;
+    private String prvntWoCloseOpenIp;
+    private String prvntWoCloseOpenNc;
+    private String prvntWoCloseMissingConfig;
+    private String prvntWoCloseIncompConfig;
+    private String prvntWoCloseDeviceConfig;
+    private String prvntWoCloseRoutedQty;
+    private String endingSerialNumber;
+    private String traceByShelfLife;
+    private Long lifeCycleDuration;
+    private String timeControlledItem;
+    private String softwareRequired;
+    private String hazmatControlled;
+    private String msdsNumber;
+    private String nationalStockNumber;
+    private String partIsOnHold;
+    private String itemType;
+    private String softwareType;
+    private String hostMrpType;
+    private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date hostLastImportDate;
+    private String lineReplaceableUnit;
+    private String mslLevel;
+    private String productSubgroup;
+    private String released;
+    private String cotsItem;
+    private String promptCustSnInfo;
+    private String manageByAssetNumber;
+    private String customerReportable;
+    private String externallyManaged;
+    private String allowQtyGreaterThanOne;
+    private Long routeNumber;
+    private Long routingSequenceId;
+    private String allowSnSpecialChars;
+    private String allowDupLlForAQty;//Added for issue 31427.
+    private Long allowDupLlForQty;//Added for issue 31427.
      // Non db fields
      private boolean itemMakeBoolean;
      private boolean itemBuyBoolean;
      private boolean inspRequiredBoolean;
-     private boolean riPlanningRequiredBooelan;
+     private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
 
     public GItemMaster() {
@@ -761,12 +762,12 @@ public class GItemMaster  implements java.io.Serializable {
         this.inspRequiredBoolean = inspRequiredBoolean;
     }
 
-    public boolean isRiPlanningRequiredBooelan() {
-        return riPlanningRequiredBooelan;
+    public boolean isRiPlanningRequiredBoolean() {
+        return riPlanningRequiredBoolean;
     }
 
-    public void setRiPlanningRequiredBooelan(boolean riPlanningRequiredBooelan) {
-        this.riPlanningRequiredBooelan = riPlanningRequiredBooelan;
+    public void setRiPlanningRequiredBoolean(boolean riPlanningRequiredBoolean) {
+        this.riPlanningRequiredBoolean = riPlanningRequiredBoolean;
     }
 
     public String getItemTypeFullName() {

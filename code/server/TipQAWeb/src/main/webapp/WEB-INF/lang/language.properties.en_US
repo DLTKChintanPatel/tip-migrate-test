@@ -2193,3 +2193,6 @@ NEEDS_TO_BE_COMPLETED = needs to be completed
 FAI_NOT_ON_FILE = A completed First Article Inspection record is not on file for this (%1%). Should this inspection load as a First Article Inspection?
 FAI_ON_FILE = A matching partially completed First Article Inspection is on file. Instead of loading all First Article Inspection criteria to completely re-do the First Article Inspection, should the system only load First Article Inspection not accounted for highlighted yellow?
 APPROVAL_COMMENTS = Approval Comments
+SERIALIZED_TRACEABLE_TITLE = Serialized Traceable Element Entry
+NONSERIAL_TRACEABLE_TITLE = Traceable Element Entry
+TRACEABLE_REQUIRED = The Part Number Associated to the Inspection requires Traceable Elements (%1%) that have not been provided. Please add the required Traceable Elements

@@ -560,7 +560,9 @@ public class InspectionService {
         for ( int i = 0 ; i < list.size() ; i++ ) {
             IpTransact t = list.get( i );
             t.setBusinessUnit( reqRec.getBusinessUnit() );
-            t.setQuantity( BigDecimal.ONE );
+            if ( t.getQuantity() == null || t.getQuantity() == BigDecimal.ZERO ) {
+                t.setQuantity( BigDecimal.ONE );
+            }
             t.setPartNumber( reqRec.getPartNumber() );
             t.setRStatus( "A" );
             t.setUidConfirmed( "F" );
@@ -636,6 +638,9 @@ public class InspectionService {
             inspectionDAO.saveIpRecord( ipRecord );
             //TODO do actual save additional items
             List<IpTransact> list = req.getSerialList();
+            if ( list == null ) {
+                list = new ArrayList<>();
+            }
             
             if ( isCreate ) {
                 // get corred pk
@@ -650,13 +655,12 @@ public class InspectionService {
                 }
             }
             
-            if ( list.size() > 0 ) {
-                for ( int i = 0 ; i < list.size() ; i++ ) {
-                    IpTransact t = list.get( i );
-                    t.setIpsn( ipRecord.getIpsn() );
-                    transactionDAO.saveIpTransact( t );
-                }   
-            }
+            for ( int i = 0 ; i < list.size() ; i++ ) {
+                IpTransact t = list.get( i );
+                t.setIpsn( ipRecord.getIpsn() );
+                transactionDAO.saveIpTransact( t );
+            }   
+            
             //
             // create ip_setup records
             if ( isCreate ) {
