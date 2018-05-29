@@ -18,6 +18,14 @@ class ipInspectResultService {
         return this.dataService.getTotalNcQtyForLinkedNC(params).then( data =>  data.data);
     }
 
+    getIpNcHistory(params){
+        return this.dataService.getIpNcHistory(params).then( data =>  data.data);
+    }
+
+    getNonconformList(params){
+        return this.dataService.getNonconformList(params).then( data =>  data.data);
+    }
+
     getOpenNcData(orderNum, serialNumber, businessUnit){
         var deferred = this.$q.defer();
         this.dataService.getOpenNcData(orderNum, serialNumber, businessUnit).then(response => {
@@ -193,6 +201,104 @@ class ipInspectResultService {
             }
         ]
     }
+
+    getIpHistoryGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.INSPECTION_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateInsp',
+                "caption":   lang.DATE_INSPECTION_STARTED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption":   lang.QUANTITY_ACCEPTED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption":   lang.QUANTITY_SCRAPPED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMrb',
+                "caption":   lang.QUANTITY_NCR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_INSPECTION_COMPLETED
+            },
+        ];
+        return columns;
+    }
+
+    getNcHistoryGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncSupplier',
+                "caption":   lang.SUPPLIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NC_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncQtyNc',
+                "caption":   lang.QUANTITY_NONCONFORMING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncSummary',
+                "caption":   lang.NC_SUMMARY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateCreat',
+                "caption":   lang.DATE_CREATED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPo',
+                "caption":   lang.PO_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "caption":   lang.NC_STATUS
+            },
+        ];
+        return columns;
+    }
+
     static factory(dataService) {
         return new ipInspectResultService(dataService);
     }

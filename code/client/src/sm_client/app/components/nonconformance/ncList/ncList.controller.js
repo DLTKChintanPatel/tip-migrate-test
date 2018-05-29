@@ -508,6 +508,7 @@ class NcListController extends NonconformanceController {
             this.domain.query = params;
         }
         this.domain.sfeOperation = this.externalDomain.currentOperationInfo;
+        this.domain.sfeClockState = this.externalDomain.clockState;
         this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
     }
 }

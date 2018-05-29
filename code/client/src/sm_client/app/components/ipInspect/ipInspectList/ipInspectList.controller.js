@@ -28,6 +28,7 @@ class IpInspectListController extends IpInspectController {
             if ( this.sfedomain.currentOperationInfo && this.sfedomain.currentOperationInfo.woOperationStepRecord ) {
                 this.domain.step = this.sfedomain.currentOperationInfo.woOperationStepRecord;
                 this.domain.clockState = this.sfedomain.clockState;
+                this.domain.sfeOperation = this.sfedomain.currentOperationInfo;
             }
             if ( this.sfedomain.current && this.sfedomain.current.gridResults ) {
                 this.domain.woInfo = this.sfedomain.current.gridResults[this.sfedomain.current.recordIndex];

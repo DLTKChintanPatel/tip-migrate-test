@@ -2687,6 +2687,14 @@ class DataService {
         return this.doPut( '/IPInspection/save', params );
     }
 
+    getIpNcHistory ( params ) {
+        return this.doPut( '/IPInspection/getIpNcHistory', params);
+    }
+
+    getNonconformList( params ) {
+        return this.doPut( '/nc/getNonconformList',params);
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

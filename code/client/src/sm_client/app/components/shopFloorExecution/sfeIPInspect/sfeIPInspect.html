@@ -18,7 +18,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextIP()" ng-click="vm.lastIP()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.ipCreateSfeClockOnCheck()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
@@ -165,6 +165,80 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Open NC Modal -->
+<div class="modal" id="ipAlreadyClockedOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">  
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.ipAlreadyClockedOnYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.ipAlreadyClockedOnNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Model -->
+<div class="modal" id="ipClockMessYesNo" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.ipClockOnWarningMessYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.ipClockOnWarningMessNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clock On Modal -->
+<div class="modal" id="ipClockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TIME_LABOR_COLLECTION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <span><b>{{vm.vari[0].BEGIN_CHARGING_TIME_TO_THIS_OPERATION}}</b></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>
+                            {{vm.vari[0].LABOR_TYPE}}:
+                        </label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5 has-feedback">
+                        <label>{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" ng-click="vm.ipClockOnClickCancel()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.ipClockOnClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

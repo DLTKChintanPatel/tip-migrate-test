@@ -832,6 +832,16 @@ class IpInspectController extends ComponentController {
         return true;
     }
 
+    ipCreateSfeClockOnCheck(){
+        if(this.domain.isShopFloorIP){
+            if(this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode){
+                this.checkClockOn();
+            }
+        }else{
+            this.createIPInspect();
+        }
+    }
+
     // User pushed the + button on the IP Inspect nav bar
     createIPInspect () {
         $log.info( "createIPInspect" );
@@ -1278,6 +1288,147 @@ class IpInspectController extends ComponentController {
                     self.setIpInspectMessage( data.data.message );
                 }
                 angular.element( "#ipInspectWarn" ).modal( "show" );
+            }
+        } );
+    }
+
+
+    checkClockOn(){
+        this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
+        angular.element( "#ipClockMessYesNo" ).modal( "show" );
+    }
+
+    ipClockOnWarningMessYes(){
+        angular.element( "#ipClockMessYesNo" ).modal( "hide" );
+        this.performClockOn();
+    }
+
+    ipClockOnWarningMessNo(){
+        angular.element( "#ipClockMessYesNo" ).modal( "hide" );
+        this.createIPInspect();
+    }
+
+
+    performClockOn () {
+        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
+            let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
+            this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
+            angular.element( "#ipAlreadyClockedOnModal" ).modal( "show" );
+        } else {
+            this.openClockOnModal();
+        }
+    }
+
+    ipAlreadyClockedOnYes(){
+        angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
+        this.clockOnOrClockOff(false);
+        this.openClockOnModal();
+    }
+
+    ipAlreadyClockedOnNo(){
+        angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
+        this.ipTypeSelectCreate();
+    }
+
+    openClockOnModal () {
+        this.laborType = "REG";
+        this.isNcNumberDisabled = true;
+        this.laborTypeDisable = false;
+        if ( this.domain.sfeOperation.operation && this.domain.sfeOperation.operation.reworkStep == "T" ) {
+            this.laborType = "REW";
+            this.laborTypeDisable = true;
+        }
+        angular.element( "#ipClockOnModal" ).modal( "show" );
+    }
+
+    ipClockOnClickCancel(){
+        this.createIPInspect();
+    }
+
+    ipClockOnClickOk () {
+
+        angular.element( "#ipClockOnModal" ).modal( "hide" );
+
+        let currentOp = this.domain.sfeOperation;
+        let params = {
+            "workOrder":    this.domain.woInfo.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operation":    currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
+            "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
+            "controlMfg":   currentOp.operation.opControlManufacturing
+        };
+        this.clockOnOrClockOff( true );
+        this.createIPInspect();
+
+    }
+
+    clockOnOrClockOff ( clockOn ) {
+        if ( this.domain.woInfo && this.domain.woInfo.workOrder && this.domain.step && this.domain.step.operationCode ) {
+            let sfeClock = {
+                "clockSn":        0,
+                "loginid":        this.userData.loginId,
+                "workOrder":      this.domain.woInfo.workOrder,
+                "operationCode":  this.domain.step.operationCode,
+                "transactType":   clockOn == true ? "I" : "O",
+                "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
+                "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "workCenter":     this.domain.step.workCenter,
+                "clockInOutTime": null,
+                "businessUnit":   this.userData.businessUnit,
+                "laborType":      this.laborType,
+                "rejectDocument": this.ncNumber,
+                "deptNum":        this.domain.step.deptCode
+            };
+            let gWorkOrderStep = {
+                "workOrder":       this.domain.woInfo.workOrder,
+                "operationStatus": this.domain.step.operationStatus,
+                "whoModifiedStep": this.userData.loginId,
+                "stepOrder":       this.domain.step.stepOrder ? this.domain.stepstepOrder : 0,
+                "stepOrderSub":    this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "businessUnit":    this.userData.businessUnit,
+                "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
+                "mfgQty":          null,
+                "partNumber":      this.domain.woInfo.partNumber
+            };
+            let params = {
+                "sfeClock":       sfeClock,
+                "gWorkOrderStep": gWorkOrderStep
+            };
+
+            this.dataService.saveClockOnClockOffData( params ).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    if ( clockOn ) {
+                        angular.element( "#ncClockOnModal" ).modal( "hide" );
+                    }
+                    // else
+                    angular.element( "#warningMessNc" ).modal( "show" );
+                } else {
+                    if ( clockOn ) {
+                        $log.info( "clocked on" );
+                        this.clockOnActive = true;
+                    } else {
+                        $log.info( "clocked off" );
+                        this.clockOnActive = false;
+                    }
+                    angular.element( "#ncClockOnModal" ).modal( "hide" );
+                    this.getClockState();
+                    // this.scope.$broadcast('LOAD_OPERATIONS');
+                }
+            } );
+        }
+    }
+
+    getClockState () {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
+            $log.info( 'getClockState: ', data );
+            if ( data.data.message ) {
+                self.warningMessage = data.data.message;
+                angular.element( '#warningMessNc' ).modal( 'show' );
+            } else {
+                self.domain.clockState = data.data.clock;
             }
         } );
     }
