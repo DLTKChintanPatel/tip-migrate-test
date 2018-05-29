@@ -10,7 +10,12 @@ import java.sql.Clob;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,29 +31,41 @@ public class UiLayoutDAO extends BaseDAO{
     @Autowired
     private BusinessUnitDAO businessUnitDAO; // Change the class name to proper table name once table is created
     
-     public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, String businessUnit){
+     public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
         
         Session session = sessionFactory.getCurrentSession();
+        
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiLayout.class);
+        Projection proj = Projections.max("typeRev");
+        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        maxRevisionQuery.add(Restrictions.eq("typeCode", typeCode));
+        maxRevisionQuery.add(Restrictions.le("typeRev", typeRev));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.setProjection(proj);
+
         Criteria cr = session.createCriteria(GUiLayout.class);
         cr.add(Restrictions.eq("screenName", screenName));
         cr.add(Restrictions.eq("typeCode", typeCode));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
+        cr.add(Subqueries.propertyEq("typeRev", maxRevisionQuery));
+        GUiLayout gUILayout = (GUiLayout) cr.uniqueResult();
         return gUILayout;
     }
      
-     public Boolean saveOrUpdateUILayout(String loginId, String screenName, String typeCode, String businessUnit, String layoutObject){
+     public Boolean saveOrUpdateUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit, String layoutObject){
         
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiLayout.class);
         cr.add(Restrictions.eq("screenName", screenName));
         cr.add(Restrictions.eq("typeCode", typeCode));
+        cr.add(Restrictions.eq("typeRev", typeRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GUiLayout gUILayout = (GUiLayout)cr.uniqueResult();
         if (gUILayout == null) {
             gUILayout = new GUiLayout();
             gUILayout.setScreenName(screenName);
             gUILayout.setTypeCode(typeCode);
+            gUILayout.setTypeRev(typeRev);
             gUILayout.setBusinessUnit(businessUnit);
             // rjw: saving as hibernate, we need to convert to clob
 //                Clob clob = new SerialClob(layoutObject.toCharArray());
@@ -67,10 +84,11 @@ public class UiLayoutDAO extends BaseDAO{
             StringBuilder sql = new StringBuilder(2048);
             sql.append("UPDATE G_UI_LAYOUT ");
             sql.append("SET LAYOUT = :layoutObject ");
-            sql.append("WHERE SCREEN_NAME = :screenName AND TYPE_CODE = :typeCode AND BUSINESS_UNIT = :businessUnit ");
+            sql.append("WHERE SCREEN_NAME = :screenName AND TYPE_CODE = :typeCode AND TYPE_REV = :typeRev AND BUSINESS_UNIT = :businessUnit ");
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("screenName", gUILayout.getScreenName());
             query.setParameter("typeCode", gUILayout.getTypeCode());
+            query.setParameter("typeRev", gUILayout.getTypeRev());
             query.setParameter("businessUnit", gUILayout.getBusinessUnit());
             // rjw: doing update via execute, needed to treat as string or 
             //  the L_DATA was getting corrupted.

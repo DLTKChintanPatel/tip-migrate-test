@@ -122,7 +122,7 @@ public class SfeClockDAO extends BaseDAO {
         query.setParameter( "stepOrderSub", new Long( stepOrderSub ) );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "loginId", loginid );
-        long clockOnCount = ( (BigDecimal) query.uniqueResult() ).longValue();
+        long clockOnCount = ( (Number) query.uniqueResult() ).longValue();
 
         StringBuilder sb2 = new StringBuilder( 1048 );
         sb2.append( "SELECT COUNT (*) AS CLOCKED_OFF_COUNT\n"
@@ -141,7 +141,7 @@ public class SfeClockDAO extends BaseDAO {
         query2.setParameter( "stepOrderSub", new Long( stepOrderSub ) );
         query2.setParameter( "businessUnit", businessUnit );
         query2.setParameter( "loginId", loginid );
-        long clockOffCount = ( (BigDecimal) query2.uniqueResult() ).longValue();
+        long clockOffCount = ( (Number) query2.uniqueResult() ).longValue();
         if ( !isNull( clockOnCount ) && !isNull( clockOffCount ) ) {
             clockOn = clockOnCount > clockOffCount;
         }
