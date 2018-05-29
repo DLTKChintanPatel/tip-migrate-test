@@ -242,7 +242,7 @@ public class TestInspectSaveService {
                 }
             }
         }
-        snProcDTO.setReinspect(requestDTO.getRetestInsp());  
+        
         snProcDTO.setOpControlInspection("T");  //Test / Inspection always set this op controll inspection to T
         
         return snProcDTO;

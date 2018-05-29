@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
+import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
@@ -86,6 +88,12 @@ public class SnProcService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private TestInspectListDAO testInspectListDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     private SnSetup snSetup;
     private boolean inspectionOperation;    
@@ -105,6 +113,7 @@ public class SnProcService {
 //        }
                 
         try {
+            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(aRequest.getWorkOrder(), aRequest.getOperationCode(),  Long.toString(aRequest.getStepOrder()), Long.toString(aRequest.getStepOrderSub()), aRequest.getBusinessUnit(), userInfo.getMasterBusinessUnit(), aRequest.getSerialnum());
             //Create G_HOST_TRANS record for this test/inspection.
             long currHostTransPk = insertOutBoundSnHeader(aRequest,isInsertOutbound);  
             
@@ -118,6 +127,16 @@ public class SnProcService {
             }
             for(String serialnum : aRequest.getSerialnum()){
                 try {
+                    if(testInspectList.size() > 0){
+                        for(TestInspectDTO obj: testInspectList){
+                            if(obj.getSerialnum().equals(serialnum)){
+                               aRequest.setReinspect(true);
+                            }else{
+                               aRequest.setReinspect(false);
+                            }
+                        }
+                         
+                    }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum);
                     Long ones = (long)1;
                     snTransSnDTO.setRevision(ones);
@@ -145,7 +164,7 @@ public class SnProcService {
                         responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
                     }
                 }
-                if(isInsertOutbound && !"".equals(serialnum)){
+                if(isInsertOutbound && !"".equals(serialnum) && currHostTransPk != 0){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
