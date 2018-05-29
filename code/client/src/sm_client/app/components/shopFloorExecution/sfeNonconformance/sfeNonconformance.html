@@ -103,6 +103,9 @@
                 {{vm.vari[0].ACTION_HISTORY}}
             </a>
         </li>
+        <li style="float:right">
+            <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+        </li>
         </ul>
     </div>
     <ui-view></ui-view>
@@ -220,6 +223,23 @@
                                         results= "vm.auditTrailGridData[$index]"
                                         gridcanedit= "false">
                                     </tipgrid>
+                                    <!-- rjw 5/24/18 : implement Memo & Attachment history -->
+                                    <div class="col-md-12" ng-repeat="memo in vm.auditTrailMemoAttach[$index]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vm.vari[0][memo.caption]}}</label>
+                                                    <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
+                                                    <textarea id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" ng-readonly="true"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-12" style="height:24px;">
+                                                    <attachmentbar class="dropdown" settings="memo.attachmentSettings"></attachmentbar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -240,6 +260,80 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Open NC Modal -->
+<div class="modal" id="ncAlreadyClockedOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">  
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.ncAlreadyClockedOnYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.ncAlreadyClockedOnNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Model -->
+<div class="modal" id="ncClockMessYesNo" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.ncClockOnWarningMessYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.ncClockOnWarningMessNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clock On Modal -->
+<div class="modal" id="ncClockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TIME_LABOR_COLLECTION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <span><b>{{vm.vari[0].BEGIN_CHARGING_TIME_TO_THIS_OPERATION}}</b></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>
+                            {{vm.vari[0].LABOR_TYPE}}:
+                        </label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5 has-feedback">
+                        <label>{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" ng-click="vm.ncClockOnClickCancel()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.ncClockOnClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

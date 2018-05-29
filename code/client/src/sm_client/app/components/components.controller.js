@@ -425,7 +425,7 @@ class ComponentController {
     getViewElementWithoutDataSources(element) {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, zoomMemoEvent, drilldownClickEvent, ngEnterEvent, elementType, displayLabelID, isVisible, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, ...elementWithoutDataSources } = element;
 
         return elementWithoutDataSources;
     }
@@ -451,25 +451,28 @@ class ComponentController {
                     this.assignUILayoutAttachmentBarSettings(element);
                 }
                 if (element.attachmentSaveEventName) {
-                    element.attachmentSaveEvent = (attachmentGrp) => { this[element.attachmentSaveEventName](attachmentGrp) };
+                    element.attachmentSaveEvent = (attachmentGrp) => { this[element.attachmentSaveEventName](attachmentGrp); };
                 }
                 if (element.ngChangeEventName) {
-                    element.ngChangeEvent = (bindValue, id) => { this[element.ngChangeEventName](bindValue, id) };
+                    element.ngChangeEvent = (bindValue, id) => { this[element.ngChangeEventName](bindValue, id); };
                 }
                 if (element.ngBlurEventName) {
-                    element.ngBlurEvent = () => { this[element.ngBlurEventName]() };
+                    element.ngBlurEvent = () => { this[element.ngBlurEventName](); };
                 }
                 if (element.ngClickEventName) {
-                    element.ngClickEvent = (id) => { this[element.ngClickEventName](id) };
+                    element.ngClickEvent = (id) => { this[element.ngClickEventName](id); };
                 }
                 if (element.ngClickEvent2Name) {
-                    element.ngClickEvent2 = (id) => { this[element.ngClickEvent2Name](id) };
+                    element.ngClickEvent2 = (id) => { this[element.ngClickEvent2Name](id); };
                 }
                 if (element.zoomMemoEventName) {
-                    element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id) };
+                    element.zoomMemoEvent = (id) => { this[element.zoomMemoEventName](id); };
                 }
                 if (element.drilldownClickEventName) {
-                    element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id) };
+                    element.drilldownClickEvent = (id) => { this[element.drilldownClickEventName](id); };
+                }
+                if (element.ngEnterEventName) {
+                    element.ngEnterEvent = (id) => { this[element.ngEnterEventName](id); };
                 }
             });
         }
@@ -1054,6 +1057,18 @@ class ComponentController {
                 "drilldownType":  type
             };
             showInfoDrilldown( this, caption, params );
+        }
+    }
+
+    handleBarcode(barcode, partNumberFunc, serialNumberFunc) {
+        let matches = barcode.match(/^(.*)\|(.*)$/)
+        if(matches.length === 3) {
+            if(partNumberFunc) {
+                partNumberFunc(matches[1]);
+            }
+            if(serialNumberFunc) {
+                serialNumberFunc(matches[2]);
+            }
         }
     }
 }

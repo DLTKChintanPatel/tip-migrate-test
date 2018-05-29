@@ -233,7 +233,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caRecord",
-                bindValue: "caFlwWho"
+                bindValue: "caFlwWho",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownCaFlwWho"
             },
             {
                 id: "caFlwActionDue",
@@ -252,6 +254,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 isReadOnly: true,
                 dataSourceName: "caRecord",
                 bindValue: "whoModified",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownWhoModified"
             },
             {
                 id: "dateModified",
@@ -356,7 +360,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caRecord",
-                bindValue: "pcaVerifiedBy"
+                bindValue: "pcaVerifiedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownPCAVerifiedBy"
             },
             {
                 id: "datePcaVerified",
@@ -388,7 +394,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 isVisible: true,
                 isReadOnly: true,
                 dataSourceName: "caRecord",
-                bindValue: "effectVerifiedBy"
+                bindValue: "effectVerifiedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownEffectVerifiedBy"
             },
             {
                 id: "dateEffectVerified",
@@ -415,6 +423,22 @@ class CaFollowUpController extends CorrectiveActionController {
             },
 
         ];
+    }
+
+    drilldownCaFlwWho() {
+        this.viewInfoDrilldown(this.caRecord.caFlwWho, this.vari[0].VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+    
+    drilldownWhoModified() {
+        this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownPCAVerifiedBy() {
+        this.viewInfoDrilldown(this.caRecord.pcaVerifiedBy, this.vari[0].PCA_REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownEffectVerifiedBy() {
+        this.viewInfoDrilldown(this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
@@ -585,10 +609,12 @@ class CaFollowUpController extends CorrectiveActionController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
         let caType = this.caType ? this.caType.type : null;
+        let caTypeRev = this.caType ? this.caType.typeRev : null;
         let params = {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: caType,
+            typeRev: caTypeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result => {
@@ -650,8 +676,8 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let caType = this.caType.type
-
+        let caType = this.caType.type;
+        let typeRev = this.caType.typeRev;
         let followUpView = this.getViewWithoutDataSources(this.followUpView);
         let reinspectionResultView = this.getViewWithoutDataSources(this.reinspectionResultView);
         let effectivityView = this.getViewWithoutDataSources(this.effectivityView);
@@ -666,6 +692,7 @@ class CaFollowUpController extends CorrectiveActionController {
             loginId: this.userData.loginId,
             screenName: this.name,
             typeCode: caType,
+            typeRev: typeRev,
             businessUnit: this.userData.businessUnit,
             layoutObject: uiLayoutString
         }

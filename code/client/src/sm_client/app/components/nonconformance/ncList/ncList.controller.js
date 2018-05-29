@@ -36,12 +36,13 @@ class NcListController extends NonconformanceController {
         }
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
-        this.domain.externalDomain = null;
         if ( this.domain.isShopFloorNc ) {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'NC';
             }
+        } else {
+            this.domain.externalDomain = null;
         }
 
         if ( this.domain.isShopFloorNc && this.domain.externalDomain ) {
@@ -514,6 +515,8 @@ class NcListController extends NonconformanceController {
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.externalCreateFlag = ( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
+        this.domain.sfeClockState = this.externalDomain.clockState;
+        this.domain.externalCreateFlag = ( this.externalDomain.currentOperationInfo.woOperationStepRecord && this.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
     }
 }
 

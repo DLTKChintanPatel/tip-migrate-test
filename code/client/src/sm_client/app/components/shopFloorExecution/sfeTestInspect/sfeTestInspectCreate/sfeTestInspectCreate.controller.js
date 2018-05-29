@@ -86,11 +86,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let operationCode = this.domain.currentOperationInfo.operation.operationCode;
+        let typeRev = this.domain.currentOperationInfo.operation.revision;
         //let operationCode = 'OPCODE1'
         let params = {
             loginId : this.userData.loginId,
             screenName : 'operationCustomDataCapture',
             typeCode: operationCode,
+            typeRev: typeRev,
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -2140,6 +2142,14 @@ return item.enableStatus;
             angular.element('#warningMess').modal('show');
             this.inspQty = this.workOrderQty;
         }
+    }
+
+    updatePartNumber(partNumber) {
+        this.componentDetails.partNumber = partNumber;
+    }
+
+    updateSerialNumber(serialNumber) {
+        this.componentDetails.serialNumber = serialNumber;
     }
 }
 

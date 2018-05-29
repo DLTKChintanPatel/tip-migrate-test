@@ -175,25 +175,25 @@
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
         </li>
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.sfeTestAccess">
+        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_TEST_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeIPInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.sfeIPAccess">
+        <li id="sfeIPInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
             <a id="ipInspect" ng-attr-title="{{vm.vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_IP_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.sfeNCAccess">
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.domain.userHasSkill && vm.sfeNCAccess">
             <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NONCONFORMANCE}}
                 </a>
         </li>
-        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em">
+        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userHasSkill">
             <a id="sfe_transactions" ng-attr-title="{{vm.vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetransactions"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].TRANSACTIONS}}

@@ -23,17 +23,6 @@ testinspectcreate .btn-wordwrap {
     white-space: normal;
 }
 
-testinspectcreate .dx-datagrid-rowsview td[role=gridcell].readonly {
-    background-color: lightgrey;
-    border-bottom: 1px solid lightgrey;
-    border-top: 1px solid lightgrey;
-}
-
-testinspectcreate .dx-selection td[role=gridcell].readonly {
-    color: #ffffff;
-    background-color: #305496;
-}
-
 testinspectcreate #resultRemarksContainer {
     padding-right: 0px;
 }
@@ -62,15 +51,6 @@ testinspectcreate #instructionsMemo {
 testinspectcreate #resultsMemo {
     height: 70px;
 }
-
-.dx-datagrid-header-panel {
-    visibility: hidden;
-    height: 0px;
-}
-
-testinspectcreate .dx-texteditor-input{
-    text-transform: uppercase;
-} 
 
 testinspectcreate .invisible {
     visibility: hidden;

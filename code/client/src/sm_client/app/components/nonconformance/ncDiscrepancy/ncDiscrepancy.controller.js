@@ -309,7 +309,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":   "ncLineItem",
                 "ngBlurEventName":  "validatePartNum",
                 "bindValue":        "dispPn",
-                "ngClickEventName": "insertPartNumber"
+                "ngClickEventName": "insertPartNumber",
+                "ngEnterEventName": "handleNcLineItemPartNumberBarcode"
             },
             {
                 "id":                "defectLocation",
@@ -345,6 +346,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
+                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode"
             },
             {
                 "id":                "referenceDesignator",
@@ -442,6 +444,18 @@ class ncDiscrepancyController extends NonconformanceController {
                 "zoomMemoEventName":       "openZoomMemoForm"
             },
         ];
+    }
+
+    handleNcLineItemPartNumberBarcode() {
+        this.handleBarcode(this.ncLineItem.dispPn,
+                           value => { this.ncLineItem.dispPn = value; },
+                           value => { this.ncLineItem.dispPnSn = value; });
+    }
+
+    handleNcLineItemSerialNumberBarcode() {
+        this.handleBarcode(this.ncLineItem.dispPnSn,
+                           value => { this.ncLineItem.dispPn = value; },
+                           value => { this.ncLineItem.dispPnSn = value; });
     }
 
     loadDefectCodeBasedOnDefLocation () {
@@ -1162,10 +1176,11 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     changeState () {
+        $log.info ( 'changeState from ' + this.ncRecord.ncStatus );
         if ( this.ncRecord.ncStatus == 'WCA' ) {
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage( 'nccausecorrectiveaction' );
-        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncIdentificationData.ncPwadminObject.allowViewWdPriorToWcl == 'F' ) {
+        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F' ) {
             this.$state.go( 'app.nonconformance.ncidentification' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             // this.$state.go('app.nonconformance.ncdisposition');
@@ -1566,6 +1581,7 @@ class ncDiscrepancyController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     this.ncType.typeCode,
+            "typeRev":      this.ncType.typeRev,
             "businessUnit": this.userData.businessUnit
         };
         super.loadUILayout( params ).then( result =>{
@@ -1651,6 +1667,7 @@ class ncDiscrepancyController extends NonconformanceController {
     /** Save UI layout configuration into the database */
     saveConfiguration () {
         let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
         let generalView = this.getViewWithoutDataSources( this.generalView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
@@ -1662,6 +1679,7 @@ class ncDiscrepancyController extends NonconformanceController {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     ncType,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
