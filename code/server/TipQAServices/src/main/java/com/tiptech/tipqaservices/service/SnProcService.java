@@ -647,10 +647,10 @@ public class SnProcService {
                 else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
                     //When passing re inspection which is previously passed, don't do anything
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null && !snTransHist.getDefectnum().equals("0"))){
                     //When passing re inspection which is previously failed, increment accepted qty by 1
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null && !snTransHist.getDefectnum().equals("0"))){
                             
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                 }
