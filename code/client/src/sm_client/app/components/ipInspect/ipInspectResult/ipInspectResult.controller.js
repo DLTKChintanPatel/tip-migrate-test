@@ -611,13 +611,26 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    saveValidations () {
+
+    //true for accept all open
+    saveValidations(allOpen){
         var ok = true;
-        //Require 1 more more attachments
-        if ( this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0 ) {
-            ok = false;
-            this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
-        }
+
+        // inspector remarks are not currently being brought in
+        // if(allOpen == false){
+        //     //Require 1 more more attachments
+        //     if(this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0){
+        //         ok = false;
+        //         this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
+        //     }
+        // }else if(allOpen == true){
+        //     for(var i=0;i<this.inspectionData.serialNumbers.length;i++){
+        //         if(this.inspectionData.serialNumbers.attachmentGrp == 0){
+        //             ok = false;
+        //             this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
+        //         }
+        //     }
+        // }
 
         //Check NRC QTY
         if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0 ) {
@@ -626,23 +639,64 @@ class IpInspectResultController extends IpInspectController {
         }
 
         //Check for missing criteria status
-        if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
-            //need Actual serial number from grid which is not yet implemented.
-            let criteriaCodes = [];
-            for ( var i = 0;i < this.inspectionData.specificCriteriaDTOList.length;i++ ) {
-                if ( this.inspectionData.specificCriteriaDTOList[i].critSN == "SN00258" && this.inspectionData.specificCriteriaDTOList[i].operationStatus == null ) {
-                    criteriaCodes.push( this.inspectionData.specificCriteriaDTOList[i].critCode );
+        if(allOpen == false){
+            if(this.inspectionData.ipTypeObj.statusRequired == "T"){
+                let criteriaCodes = [];
+                for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
+                    if(this.inspectionData.specificCriteriaDTOList[i].critSN == this.ipResultTransRow.serialNum && this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
+                        criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
+                    }
+                }
+                if(criteriaCodes.length > 0){
+                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
+                    ok = false;
                 }
             }
-            if ( criteriaCodes.length > 0 ) {
-                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace( "%1%", criteriaCodes );
-                ok = false;
+        }else if(allOpen == true){
+            if(this.inspectionData.ipTypeObj.statusRequired == "T"){
+                let criteriaCodes = [];
+                for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
+                    if(this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
+                        criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
+                    }
+                }
+                if(criteriaCodes.length > 0){
+                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
+                    ok = false;
+                }
             }
         }
 
         //check for failed criteria without open nc's
-        if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
+        if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T"){
+            if(allOpen == false){
+                let criteriaCodes = [];
+                if(this.ipResultTransRow.childNcsn == null){
+                    for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
+                        if(this.inspectionData.specificCriteriaDTOList[i].critSN == this.ipResultTransRow.serialNum && this.inspectionData.specificCriteriaDTOList[i].failQty > 0){
+                            criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
+                        }
+                    }
+                }
+                if(criteriaCodes.length > 0){
+                    this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes);
+                    ok = false;
+                }
 
+            }else if(allOpen == true){
+                let criteriaCodes = [];
+                for(var i=0;i<this.ipInspectResultGridData.length;i++){
+                    for(var a=0;a<this.inspectionData.specificCriteriaDTOList.length;a++){
+                        if(ipInspectResultGridData[i].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0){
+                            criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[a].critCode)
+                        }
+                    }
+                }
+                if(criteriaCodes.length > 0){
+                    this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes);
+                    ok = false;
+                }
+            }
         }
 
         return ok;
@@ -653,10 +707,9 @@ class IpInspectResultController extends IpInspectController {
 
         let params = {
             "partNumber":   this.inspectionData.ipRec.partNumber,
-            //need Actual serial number from grid which is not yet implemented.
-            "serialNumber": "SN00258",
-            "businessUnit": this.userData.businessUnit
-        };
+            serialNumber: this.ipResultTransRow.serialNum,
+            businessUnit: this.userData.businessUnit
+        } 
 
         if ( this.inspectionData.ipTypeObj.checkForOpenNc = 'M' ) {
             this.dataService.getNonconformList( params ).then( data =>{
