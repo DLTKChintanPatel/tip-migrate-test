@@ -2216,3 +2216,5 @@ CUSTOMER_CA_NUMBER = Customer CA Number
 CUSTOMER_DUE_DATE = Customer Due Date
 DATE_SUBMITTED_TO_CUSTOMER = Date Submitted to Customer
 WORK_ORDER_COST = Work Order Cost
+INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME = The Inspection cannot be completed at this time due to the following issues (%1%)
+INSPECTION_OPEN_QTY_GREATER_THEN_ZERO = Open Inspection quantity is greater then 0
