@@ -176,6 +176,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     initMiscProperties() {
         this.dataObject = {};
+        this.dataObject.selectedSerials = [];
         this.dataObject.component = [];
         this.userData = {};
         this.isMultiple = false;
@@ -1330,6 +1331,12 @@ return item.enableStatus;
                     if(this.dataObject.isTraceBySerialNumber){
                         if(this.assignedSerialNumbers && this.assignedSerialNumbers.length > 0){
                             this.inspQty = this.assignedSerialNumbers.length;
+                            if(this.dataObject.selectedSerials == undefined){
+                                this.dataObject.selectedSerials = [];
+                            }
+                            for(var i=0; i<this.assignedSerialNumbers.length; i++){
+                                this.dataObject.selectedSerials.push(this.assignedSerialNumbers[i]);
+                            }
                         }else{
                             this.inspQty = 0;
                         }
@@ -1418,7 +1425,6 @@ return item.enableStatus;
             this.disableStartingSN = true;
         }
         
-        this.dataObject.selectedSerials = [];
         for(var i=0; i<selectedSerialNumbers.length; i++){
             this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
         }

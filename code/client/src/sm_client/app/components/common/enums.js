@@ -9,6 +9,7 @@ class Enums {
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
         this.MODULE_NAME.DM = 'DM';
+        this.MODULE_NAME.SFE = 'SFS';   //Need to rename from 'SFS' to something else when we have have name for Web SFE
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
@@ -71,6 +72,8 @@ class Enums {
         this.IP_LIST_GRID_GENERIC_NAME = 'iplist';
         this.IP_TRACEABLE_GRID_CONTAINER = 'ipTraceGridContainer';
         this.IP_TRACEABLE_GRID_GENERIC_NAME = 'ipTraceList';
+        this.IP_RESULT_TRACEABLE_CONTAINER = 'ipResultTraceGridContainer';
+        this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
 
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";

@@ -13,6 +13,7 @@ import { openContractFindForm } from '../common/contractFindForm/contractFindFor
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
+import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
@@ -784,18 +785,18 @@ class IpInspectController extends ComponentController {
                 this.headerText ();
                 break;
             default:
-        var self = this;
-        let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
-            return element[0] == self.domain.focusId;
-        } );
+                var self = this;
+                let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
+                    return element[0] == self.domain.focusId;
+                } );
 
-        if ( index > -1 ) {
-            this.domain.savedDataWarningMsgs.splice( index, 1 );
-            this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
-        }
-        this.showNextWarningMessage();
+                if ( index > -1 ) {
+                    this.domain.savedDataWarningMsgs.splice( index, 1 );
+                    this.domain.ipDto.userAcceptedWarnings.push( this.domain.focusId );
+                }
+                this.showNextWarningMessage();
                 break;
-    }
+        }
         this.ynSelect = "";
     }
 
@@ -805,7 +806,7 @@ class IpInspectController extends ComponentController {
             case "ipTypeWarn":
                 this.domain.ipDto.faiIpsn = null;
                 this.domain.focusId = "iptype";
-        this.doFocus();
+                this.doFocus();
                 break;
             case "faiNotComplete":
                 this.domain.ipDto.faiIpsn = null;
@@ -813,7 +814,7 @@ class IpInspectController extends ComponentController {
             default:
                 this.doFocus();
                 break;
-    }
+        }
         this.ynSelect = "";
     }
 
@@ -905,7 +906,8 @@ class IpInspectController extends ComponentController {
             }
         }
     }
- faiCheckAdjust ( self ) {        $log.info( "faiCheckAdjust" );
+    faiCheckAdjust ( self ) {
+        $log.info( "faiCheckAdjust" );
         if ( self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
             let ipType = self.getIPType( self.newRec.typeCode );
@@ -1319,7 +1321,7 @@ class IpInspectController extends ComponentController {
             if ( this.domain.locus == 'SFE' ) {
                 if ( this.ipTraceGridData.length == 0 ) {
                     this.ipTraceGridData.push( { "quantity": this.domain.woInfo.orderQty } );
-    }
+                }
             } else {
                 //TODO what to do for standalone IP
             }
@@ -1735,6 +1737,16 @@ class IpInspectController extends ComponentController {
         this.scope.$broadcast( 'IP_RECORD_CHANGED' );
     }
 
+    ipCreateSfeClockOnCheck(){
+        if(this.domain.isShopFloorIP && this.domain.clockState){
+            if(this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode){
+                this.checkClockOn();
+            }
+        } else {
+            this.createIPInspect();
+        }
+    }
+
     checkClockOff () {
         if ( this.sfeRO == true && this.domain.clockState != null && this.domain.clockState.transactType == "I" ) {
             let clock = this.domain.step;
@@ -1783,23 +1795,20 @@ class IpInspectController extends ComponentController {
         } );
     }
 
-    checkClockOn(){
+    checkClockOn () {
         this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
         angular.element( "#ipClockMessYesNo" ).modal( "show" );
-
-
     }
 
-ipClockOnWarningMessYes(){
+    ipClockOnWarningMessYes () {
         angular.element( "#ipClockMessYesNo" ).modal( "hide" );
         this.performClockOn();
     }
 
-    ipClockOnWarningMessNo(){
+    ipClockOnWarningMessNo () {
         angular.element( "#ipClockMessYesNo" ).modal( "hide" );
         this.createIPInspect();
     }
-
 
     performClockOn () {
         if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
@@ -1811,13 +1820,13 @@ ipClockOnWarningMessYes(){
         }
     }
 
-    ipAlreadyClockedOnYes(){
+    ipAlreadyClockedOnYes () {
         angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
-        this.clockOnOrClockOff(false);
+        this.clockOnOrClockOff( false );
         this.openClockOnModal();
     }
 
-    ipAlreadyClockedOnNo(){
+    ipAlreadyClockedOnNo () {
         angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
         this.ipTypeSelectCreate();
     }
@@ -1833,12 +1842,11 @@ ipClockOnWarningMessYes(){
         angular.element( "#ipClockOnModal" ).modal( "show" );
     }
 
-    ipClockOnClickCancel(){
+    ipClockOnClickCancel () {
         this.createIPInspect();
     }
 
     ipClockOnClickOk () {
-
         angular.element( "#ipClockOnModal" ).modal( "hide" );
 
         let currentOp = this.domain.sfeOperation;
@@ -1852,7 +1860,6 @@ ipClockOnWarningMessYes(){
         };
         this.clockOnOrClockOff( true );
         this.createIPInspect();
-
     }
 
     clockOnOrClockOff ( clockOn ) {
@@ -1924,7 +1931,6 @@ ipClockOnWarningMessYes(){
             }
         } );
     }
-
 
     updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
         if ( ncStatus == "NEW" ) {

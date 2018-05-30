@@ -257,32 +257,32 @@
                             </li>
                         </ul> -->
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
+                    <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.auditprocess.auditlist">
                             <i class="glyphicon glyphicon-edit"></i>
                             <span class="title">{{vm.vari[0].AM}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.correctiveaction.calist">
                             <i class="glyphicon glyphicon-ok" aria-hidden="true"></i>
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
 
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.nonconformance.nclist">
                             <i class="glyphicon glyphicon-remove-circle"></i>
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.sourceinspection.sourcelist">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].SI}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermaster.supplierquery">
                             <i class="fa fa-truck"></i>
                             <span class="title">{{vm.vari[0].SM}}</span>
@@ -300,37 +300,37 @@
                             <span class="title">{{vm.vari[0].BID_CALCULATOR}}</span>
                         </a>
                     </li> -->
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.letterdistribution">
                             <i class="glyphicon glyphicon-envelope"></i>
                             <span class="title">{{vm.vari[0].LETTER_DISTRIBUTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCalcRating3 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.SRfrmCalcRating3)}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCalcRating3 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.SRfrmCalcRating3)}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.processmonthlyresults.receivingdelivery">
                             <i class="icon-wrench"></i>
                             <span class="title">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.purchasingdetail.gridview">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">{{vm.vari[0].PURCHASING_DETAIL}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.supplierrecovery">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.viewmonthlyresults.suppliergridview">
                             <i class="icon-wrench"></i>
                             <span class="title">{{vm.vari[0].VIEW_MONTHLY_RESULTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.shopfloorexecution.sfelist">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].SHOP_FLOOR }}</span>
