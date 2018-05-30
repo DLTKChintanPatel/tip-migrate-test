@@ -1776,6 +1776,9 @@ class IpInspectController extends ComponentController {
                     self.setIpInspectMessage( data.data.message );
                 }
                 angular.element( "#ipInspectWarn" ).modal( "show" );
+            }else{
+                $log.info( "clocked off" );
+                this.getClockState();
             }
         } );
     }

@@ -54,6 +54,10 @@ class IpInspectResultController extends IpInspectController{
         this.selectedCriteria = [];
         this.openNcList = [];
         this.hasSelected = false;
+        
+        $scope.$on( 'IP_RECORD_SAVE', function () {
+            this.checkClockOff();
+        } );
     }
 
     activate(){
