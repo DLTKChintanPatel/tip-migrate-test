@@ -24,6 +24,7 @@ class IpInspectController extends ComponentController {
 
         this.dataService = dataService;
         this.domain = ipinspectdomain;
+        this.ipInspectService = ipinspectservice;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
 
@@ -39,6 +40,16 @@ class IpInspectController extends ComponentController {
 
         this.domain.isShopFloorIP = ( $state.current.name.includes( 'shopfloorexecution' ) );
         this.domain.flagChange = false;
+
+        this.ipInspectGridContainer = 'ipInspectGridContainer';
+        this.ipInspectGridConfig = null;
+
+        this.ncGridContainer = 'ncGridContainer';
+        this.ncGridConfig = null;
+
+        this.displayIPInspectList = true;
+        this.displayNCList = true;
+        
         // this.activate();
         var self = this;
         this.getIPTypeList().then( data => {
@@ -60,6 +71,133 @@ class IpInspectController extends ComponentController {
         this.ipTraceGridCanEdit = true;
 
         this.getNcPwAdmin();
+
+        this.ipInspectGridData = [];
+        this.ncGridData = [];
+        this.ipInspectGridConfig = this.getGridConfig(this.getIPInspectGridColumns(this.vari[0]));
+        this.ncGridConfig = this.getGridConfig(this.getNCGridColumns(this.vari[0]));
+    }
+
+    getIPInspectGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'left',
+                dataField: 'iptype',
+                caption: lang.INSPECTION_TYPE
+            }, 
+            {
+                alignment: 'left',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            }, 
+            {
+                alignment: 'left',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {
+                alignment: 'left',
+                dataField: 'dateInsp',
+                caption: lang.DATE_INSPECTION_STARTED
+            },
+            {
+                alignment: 'left',
+                dataField: 'qtyAccepted',
+                caption: lang.QUANTITY_ACCEPTED
+            },
+            {
+                alignment: 'left',
+                dataField: 'qtyScrap',
+                caption: lang.QUANTITY_SCRAPPED
+            },
+            {
+                alignment: 'left',
+                dataField: 'qtyMrb',
+                caption: lang.QUANTITY_NCR
+            },
+            {
+                alignment: 'left',
+                dataField: 'workCenter',
+                caption: lang.WORK_CENTER
+            },
+            {
+                alignment: 'left',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'left',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION
+            },
+            {
+                alignment: 'left',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_INSP_COMPLETED
+            }
+       ];
+       return columns;
+    }
+
+    getNCGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'left',
+                dataField: 'typeCode',
+                caption: lang.SUPPLIER
+            }, 
+            {
+                alignment: 'left',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            }, 
+            {
+                alignment: 'left',
+                dataField: 'ncQtyNc',
+                caption: lang.QUANTITY_NONCONFORMING
+            },
+            {
+                alignment: 'left',
+                dataField: 'ncStatus',
+                caption: lang.NC_STATUS
+            },
+            {
+                alignment: 'left',
+                dataField: 'ncSummary',
+                caption: lang.NC_SUMMARY
+            },
+            {
+                alignment: 'left',
+                dataField: 'ncDateCreat',
+                caption: lang.DATE_CREATED
+            },
+            {
+                alignment: 'left',
+                dataField: 'typeRev',
+                caption: lang.PO_NUMBER
+            }
+        ];
+        return columns;
+    }
+    
+    getGridConfig(columns){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = columns;
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        }
+        return gridConfig;
     }
 
     getNcPwAdmin () {
@@ -670,8 +808,39 @@ class IpInspectController extends ComponentController {
 
     // user pushed OK on create modal
     saveNewIpRecord () {
+        if(this.localCreateValidate()) {
+            let ipType = this.getIPType(this.newRec.typeCode);
+            if(ipType) {
+                if(ipType.dispIpNcBthHst === "I") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = false;
+                } else if(ipType.dispIpNcBthHst === "C") {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = true;
+                } else if(ipType.dispIpNcBthHst == "B") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = true;
+                } else {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = false;
+                }
+            } else {
+                this.displayIPInspectList = false;
+                this.displayNCList = false;
+            }
+        
+            if(this.displayIPInspectList || this.displayNCList) {
+                angular.element("#historyModal").modal("show");
+            } else {
+                this.continueSaveNewIpRecord();
+            }
+        }
+    }
+
+    // Actually create a new IP record
+    continueSaveNewIpRecord () {
         var self = this;
-        this.saveFunc = this.saveNewIpRecord;
+        this.saveFunc = this.continueSaveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
                 $log.info( "saveNewIpRecord: ", data );
@@ -1021,6 +1190,22 @@ class IpInspectController extends ComponentController {
                 }
             } );
         }
+
+        this.dataService.getIPInspectListForPartNumber(this.domain.woInfo.partNumber).then(data => {
+            this.ipInspectGridData = data.data.records;
+            $log.info("GOT IP INSPECT LIST", this.ipInspectGridData);
+        }, data => {
+            this.ipInspectGridData = [];
+            $log.info("DID NOT GET IP INSPECT LIST");
+        });
+
+        this.dataService.getNCListForPartNumber(this.domain.woInfo.partNumber).then(data => {
+            this.ncGridData = data.data.nonconformanceList;
+            $log.info("GOT NC LIST", this.ncGridData);
+        }, data => {
+            this.ncGridData = [];
+            $log.info("DID NOT GET NC LIST")
+        });
 
         this.banner = "";
 
