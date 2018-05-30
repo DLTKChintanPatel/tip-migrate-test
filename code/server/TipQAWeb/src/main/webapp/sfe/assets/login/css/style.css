@@ -1,0 +1,111 @@
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+}
+
+.login-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: url('../images/background.jpg') repeat;
+}
+
+.login-wrapper {
+    position: absolute;
+    width: 512px;
+    height: 597px;
+    left: calc(50% - 256px);
+    top: calc(50% - 298px);
+    background: #E1E5EC;
+    color: #67809F;
+    padding: 0 34px;
+}
+
+.login-wrapper img {
+    margin: 40px 0 15px 0;
+}
+
+.login-wrapper h1 {
+    font-size: 28px;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.login-wrapper h3 {
+    font-size: 18px;
+    margin: 0 0 40px 0;
+}
+
+.login-wrapper .input-wrapper {
+    position: relative;
+    height: 83px;
+    text-align: left;
+}
+
+.login-wrapper .input-wrapper .input-icon {
+    display: none;
+    top: 10px;
+}
+
+.login-wrapper .input-wrapper.warning .input-icon {
+    display: block;
+}
+
+.login-wrapper .input-wrapper .fa {
+    color: #e13b2b;
+}
+
+.login-wrapper input[type=text],
+.login-wrapper input[type=password] {
+    width: 445px;
+    height: 55px;
+    line-height: 55px;
+    border: 1px solid #94a0b2;
+    padding: 0 15px;
+}
+
+.login-wrapper .input-wrapper.warning input[type=text], 
+.login-wrapper .input-wrapper.warning input[type=password] {
+    border: 1px solid #e13b2b;
+}
+
+.login-wrapper .validate-lbl {
+    color: #e13b2b;
+    text-align: left;
+    display: none;
+}
+
+.login-wrapper .input-wrapper.warning .validate-lbl {
+    display: block;
+}
+
+.login-wrapper .mt-checkbox span {
+    background: white !important;
+    border: 1px solid #94a0b2 !important;
+}
+
+.login-wrapper .mt-checkbox-list {
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+.login-wrapper .signin-btn {
+    display: block;
+    width: 447px;
+    height: 47px;
+    line-height: 47px;
+    font-size: 18px;
+    background: #e13b2b;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+.login-wrapper .forgot-link {
+    text-decoration: underline;
+}
