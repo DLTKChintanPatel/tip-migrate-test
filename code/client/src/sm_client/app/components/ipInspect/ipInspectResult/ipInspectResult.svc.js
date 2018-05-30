@@ -19,15 +19,15 @@ class ipInspectResultService {
         return this.dataService.getTotalNcQtyForLinkedNC( params ).then( data => data.data );
     }
 
-    getIpNcHistory(params){
-        return this.dataService.getIpNcHistory(params).then( data =>  data.data);
+    getIpNcHistory ( params ) {
+        return this.dataService.getIpNcHistory( params ).then( data => data.data );
     }
 
-    getNonconformList(params){
-        return this.dataService.getNonconformList(params).then( data =>  data.data);
+    getNonconformList ( params ) {
+        return this.dataService.getNonconformList( params ).then( data => data.data );
     }
 
-    getOpenNcData(orderNum, serialNumber, businessUnit){
+    getOpenNcData ( orderNum, serialNumber, businessUnit ) {
         var deferred = this.$q.defer();
         this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
             deferred.resolve( response.data );
@@ -299,8 +299,8 @@ class ipInspectResultService {
         ];
         return columns;
     }
-    static factory(dataService, $q) {
-        return new ipInspectResultService(dataService, $q);
+    static factory ( dataService, $q ) {
+        return new ipInspectResultService( dataService, $q );
     }
 }
 

@@ -56,7 +56,7 @@
                     <button type="button" class="btn btn-primary btn-block" ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}" ng-disabled="vm.serializedRecord || !vm.canSplitRecord()" ng-click="vm.splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
@@ -236,8 +236,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false" ng-click="vm.onclickCreateNC()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false" ng-click="vm.ncTypeSelectClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -290,6 +290,25 @@
 </div>
 
 
+<!-- Split OK/Cancel Modal -->
+<div class="modal" id="splitCountForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].TRACEABLE_SPLIT_QTY}}
+            </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                <label>{{vm.vari[0].QUANTITY}}</label>
+                <input type="number" id="splitCountInput" class="form-control" ng-model="vm.splitCount">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.executeSplit()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Warning Yes/No Modal -->
 <div class="modal" id="warningMessageYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -312,7 +331,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warnClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
