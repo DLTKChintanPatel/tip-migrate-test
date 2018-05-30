@@ -127,7 +127,7 @@ public class SnProcService {
             }
             for(String serialnum : aRequest.getSerialnum()){
                 try {
-                    if(testInspectList.size() > 0){
+                    if(testInspectList.size() > 0 && !serialnum.equals("")){
                         for(TestInspectDTO obj: testInspectList){
                             if(obj.getSerialnum().equals(serialnum)){
                                aRequest.setReinspect(true);

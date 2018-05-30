@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
@@ -226,9 +225,11 @@ public class TestInspectValidateService {
                 for (WorkOrderOperationsResponseDTO workOrderOperation : operationList.getWorkOrderOperationsList()) {
                     if(!requestDTO.getOperationCode().equals(workOrderOperation.getOperationCode())){
                         prevInspQty = prevInspQty + workOrderOperation.getQtyAccepted().intValueExact();
+                    }else{
+                        break;
                     }
                 }
-                if(requestDTO.getInspectionQty().intValueExact() > prevInspQty){
+                if(prevInspQty != 0 && requestDTO.getInspectionQty().intValueExact() > prevInspQty){
                     isSuccessful = false;
                     message.append(" One or more prior operation steps (Data) have not been completed for this Non-Serialized Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete.\n");
                 }            
