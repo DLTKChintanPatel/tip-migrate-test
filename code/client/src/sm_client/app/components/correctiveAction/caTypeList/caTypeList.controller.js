@@ -2,84 +2,82 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CaTypeListController extends CorrectiveActionController {
-    constructor(caTypeListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope) {
-        super('caTypeList', dataService, correctiveactiondomain, caTypeListService, $state, $stateParams, $q, $scope);
-        
+    constructor ( caTypeListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope ) {
+        super( 'caTypeList', dataService, correctiveactiondomain, caTypeListService, $state, $stateParams, $q, $scope );
+
         this.caTypeListGridContainerUI = 'caTypeListGridContainerUI';
         this.caTypeListGridConfig = null;
         this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.caTypeListService = caTypeListService;
         this.fromState = $stateParams.fromState;
-        $scope.$on('tip:logout', (event) => {
-            $log.info("caTypeList tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "caTypeList tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if (doLogout) {
-                this.logout(true);
+            if ( doLogout ) {
+                this.logout( true );
             } else {
                 this.springlogout();
             }
-        });
+        } );
 
         this.getCaTypeList();
     }
 
-    getCaTypeList(){
+    getCaTypeList () {
         this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
         this.caTypeListService.getCaTypeList()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
                     this.caTypeListGridData = data.caTypes;
-                    angular.element('#NcTypeSelect').modal('show');
+                    angular.element( '#NcTypeSelect' ).modal( 'show' );
                 }
-                
-            });
-    };
+            } );
+    }
 
-    getCaTypeListGridConfigs(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caTypeListService.getCaTypeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] =  {
-            mode: 'row'
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+    getCaTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.caTypeListService.getCaTypeListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(keys.length == 0){
-                e.component.selectRowsByIndexes(0);
-            }         
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.navigateToIdentificationTab(e.data);
-        }
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.navigateToIdentificationTab( e.data );
+        };
         return gridConfig;
     }
 
-    navigateToIdentificationTab(typeData) {
-        $log.info('navigateToAuditIdentification', typeData);
+    navigateToIdentificationTab ( typeData ) {
+        $log.info( 'navigateToAuditIdentification', typeData );
         this.domain.clear();
-        this.domain.setCAList({});
-        this.domain.setDomainData({});
-        this.domain.setSelectedListRow(null);
-        this.domain.setCaType(typeData);
-        this.domain.setIsStateFromCaUIConfig(true);
-        this.navigateToIdentification(typeData);
+        this.domain.setCAList( {} );
+        this.domain.setDomainData( {} );
+        this.domain.setSelectedListRow( null );
+        this.domain.setCaType( typeData );
+        this.domain.setIsStateFromCaUIConfig( true );
+        this.navigateToIdentification( typeData );
     }
 }
 
