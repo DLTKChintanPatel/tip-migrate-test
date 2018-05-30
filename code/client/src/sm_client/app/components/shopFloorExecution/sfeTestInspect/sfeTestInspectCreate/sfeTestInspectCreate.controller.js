@@ -36,6 +36,23 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         this.activate();
         this.loadCustomElements();
+
+        let self = this;
+        this.$stateParams = $stateParams;
+        $log.info("TestInspect Constructor for[",name,"]");
+        $scope.$on('tip:logout', (event) => {
+            $log.info("sfeTestInspectCreate tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     loadCustomElements() {
