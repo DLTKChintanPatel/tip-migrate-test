@@ -4,7 +4,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.SnCustomPopup;
 import com.tiptech.tipqadatamodel.domain.SnDefectPopup;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
 import com.tiptech.tipqadatamodel.dto.ComponentPartFromBOMDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
