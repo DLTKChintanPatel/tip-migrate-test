@@ -546,94 +546,78 @@ class IpInspectResultController extends IpInspectController{
         
     }
 
+    AcceptAllTraceable(){
+        for(var i=0;i<this.ipInspectResultGridData.length;i++){
+            let qty = this.ipInspectResultGridData[i].quantity;
+            this.ipInspectResultGridData[i].mrpStatus = "A";
+            this.domain.inspectDetails.ipRec.qtyAccepted += qty;
+        }
+        this.calculateOpenQuantity();
+        this.updateButtonStatus( this );
+        this.completionsClick();
+    }
 
-    //true for accept all open
-    saveValidations(allOpen){
+    completionsClick(){
+
+        if(this.quantities.openQuantity < 1){
+            if(this.completionValidations() == true){
+                //check Open nc's then save
+                this.checkOpenNc();
+            }else{
+                angular.element('#ipWarningMessageResult').modal('show');
+            }
+        }else{
+            //this.warningMessage = this.vari[0];
+            this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
+            angular.element('#ipWarningMessageResult').modal('show');
+        }
+    }
+
+    completionValidations(){
         var ok = true;
+        this.warningMessage = "";
 
         // inspector remarks are not currently being brought in
-        // if(allOpen == false){
-        //     //Require 1 more more attachments
-        //     if(this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0){
-        //         ok = false;
-        //         this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
-        //     }
-        // }else if(allOpen == true){
-        //     for(var i=0;i<this.inspectionData.serialNumbers.length;i++){
-        //         if(this.inspectionData.serialNumbers.attachmentGrp == 0){
-        //             ok = false;
-        //             this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
-        //         }
-        //     }
-        // }
-
+        if(this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0){
+            ok = false;
+            this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage;
+        }
+    
         //Check NRC QTY
         if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0){
             ok = false;
-            this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY;
+            this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY + "\n\n" + this.warningMessage;
         }
 
         //Check for missing criteria status
-        if(allOpen == false){
-            if(this.inspectionData.ipTypeObj.statusRequired == "T"){
-                let criteriaCodes = [];
-                for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
-                    if(this.inspectionData.specificCriteriaDTOList[i].critSN == this.ipResultTransRow.serialNum && this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
-                        criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
-                    }
-                }
-                if(criteriaCodes.length > 0){
-                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
-                    ok = false;
+        if(this.inspectionData.ipTypeObj.statusRequired == "T"){
+            let criteriaCodes = [];
+            for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
+                if(this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
+                    criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
                 }
             }
-        }else if(allOpen == true){
-            if(this.inspectionData.ipTypeObj.statusRequired == "T"){
-                let criteriaCodes = [];
-                for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
-                    if(this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
-                        criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
-                    }
-                }
-                if(criteriaCodes.length > 0){
-                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
-                    ok = false;
-                }
+            if(criteriaCodes.length > 0){
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes) + "\n\n" + this.warningMessage;
+                ok = false;
             }
         }
-
+        
         //check for failed criteria without open nc's
         if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T"){
-            if(allOpen == false){
-                let criteriaCodes = [];
-                if(this.ipResultTransRow.childNcsn == null){
-                    for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
-                        if(this.inspectionData.specificCriteriaDTOList[i].critSN == this.ipResultTransRow.serialNum && this.inspectionData.specificCriteriaDTOList[i].failQty > 0){
-                            criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
-                        }
+            let criteriaCodes = [];
+            for(var i=0;i<this.ipInspectResultGridData.length;i++){
+                for(var a=0;a<this.inspectionData.specificCriteriaDTOList.length;a++){
+                    if(this.ipInspectResultGridData[i].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0){
+                        criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[a].critCode)
                     }
-                }
-                if(criteriaCodes.length > 0){
-                    this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes);
-                    ok = false;
-                }
-
-            }else if(allOpen == true){
-                let criteriaCodes = [];
-                for(var i=0;i<this.ipInspectResultGridData.length;i++){
-                    for(var a=0;a<this.inspectionData.specificCriteriaDTOList.length;a++){
-                        if(ipInspectResultGridData[i].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0){
-                            criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[a].critCode)
-                        }
-                    }
-                }
-                if(criteriaCodes.length > 0){
-                    this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes);
-                    ok = false;
                 }
             }
+            if(criteriaCodes.length > 0){
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes) + "\n\n" + this.warningMessage;
+                ok = false;
+            }   
         }
-
 
         return ok;
     }
@@ -655,7 +639,7 @@ class IpInspectResultController extends IpInspectController{
                     angular.element('#warningMessage').modal('show');
                 } else {
                    if(data.data.ncList.length > 0){
-                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace("%1%", this.data.data.ncList);
+                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace("%1%", data.data.ncList);
                        this.modalContinue = () => {
                         this.modalContinue = () => null;
                         this.modalNo = () => null;
@@ -666,14 +650,14 @@ class IpInspectResultController extends IpInspectController{
                 }
             });   
         }
-        if(this.inspectionData.ipTypeObj.checkForOpenNc = 'P'){
+        else if(this.inspectionData.ipTypeObj.checkForOpenNc = 'P'){
             this.dataService.getNonconformList(params).then(data =>{
                 if (data.message){
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessage').modal('show');
                 } else {
                    if(data.data.ncList.length > 0){
-                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace("%1%", this.data.data.ncList);
+                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace("%1%", data.data.ncList);
                        angular.element('#ipWarningMessageResult').modal('show');
                    }
                 }
@@ -681,12 +665,36 @@ class IpInspectResultController extends IpInspectController{
 
             
         }
+        else{
+            this.inspectionCompletion();
+        }
 
     }
 
-    //TODO allow continue to completion
     continueWithOpenNc(){
-        return true;
+        angular.element('#ipWarningMessageResult').modal('hide');
+        this.inspectionCompletion();
+    }
+
+    inspectionCompletion(){
+        let params = {
+            ipsn: this.inspectionData.ipRec.ipsn,
+            isCompleting: true,
+            inspStatus: this.inspectionData.ipRec.inspStatus,
+            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
+            qtyRejected: this.inspectionData.ipRec.qtyScrap,
+            qtyMrb: this.inspectionData.ipRec.qtyMrb,
+            //whoModified: ,
+            hostOrderNumber: this.inspectionData.ipRec.hostOrderNumber,
+            serialNumbers: this.inspectionData.serialList,
+            inspBy: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.ipInspectResultService.ipInspectionSave( params ).then( result =>{
+            console.log(result);
+        });
+
     }
 
     updateNewAcceptedQuantity(){

@@ -46,14 +46,14 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
@@ -115,7 +115,7 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                    <button type="button" class="btn btn-primary " ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>

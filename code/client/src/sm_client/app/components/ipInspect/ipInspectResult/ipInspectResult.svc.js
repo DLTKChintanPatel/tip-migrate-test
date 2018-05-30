@@ -27,6 +27,10 @@ class ipInspectResultService {
         return this.dataService.getNonconformList(params).then( data =>  data.data);
     }
 
+    ipInspectionSave(request){
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    }
+
     getOpenNcData(orderNum, serialNumber, businessUnit){
         var deferred = this.$q.defer();
         this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
