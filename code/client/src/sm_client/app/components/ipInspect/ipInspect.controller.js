@@ -11,7 +11,7 @@ import { openWorkCenterFindForm } from '../common/workCenterFindForm/workCenterF
 import { openProgramFindForm } from '../common/programFindForm/programFindForm.controller';
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
-import { openProcessCodeFindForm } from '../common/processFindForm/processFindForm';
+import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCodeFindForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
@@ -28,6 +28,9 @@ class IpInspectController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.performNextOperation = null
+        this.inspectionProcessCodeGridContainer ="inspectionProcessCodeGridContainer"
+        this.inspectionProcessCodeGridData = []
+        this.disableProcessCodeDelete = true
 
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -1497,9 +1500,31 @@ class IpInspectController extends ComponentController {
 
     openInpspectionProcessCodeModal() {
         angular.element( '#inspectionProcessCodeModal' ).modal( 'show' );
-        this.inspectionProcessCodeGridData = []
         this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig()
-
+        if(this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0){
+            let ipType = this.getIPType( this.newRec.typeCode );
+            let params = {
+                partNumber: this.domain.woInfo.partNumber,
+                operationCode: this.domain.step.operationCode,
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getAutoFillingInspectionProcessCodes(params).then(data =>{
+                if(data.data.message){
+                    this.setIpInspectMessage(data.data.message);
+                    angular.element("#ipInspectWarn").modal("show");
+                }
+                else{
+                    if(data.data.processCodeList){
+                        this.inspectionProcessCodeGridData = data.data.processCodeList;
+                        for(let i=0;i<this.inspectionProcessCodeGridData.length;i++){
+                            this.inspectionProcessCodeGridData[i].ipsn = 0;
+                            this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
+                            this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true: false;
+                        }
+                    }
+                }
+            })
+        }
     }
 
     openProcessCodeFindFormModal () {
@@ -1517,19 +1542,19 @@ class IpInspectController extends ComponentController {
         if(selectedProcessCodeRows){
             self = this;
             let isProcessCodeExist = false;
-            let duplicateGroup = ""
+            let duplicateProcessCode = ""
             parentLoop: for(let j=0;j<selectedProcessCodeRows.length;j++){
             childLoop:      for(let i=0;i<this.inspectionProcessCodeGridData.length; i++){
                         if(selectedProcessCodeRows[j].processCode == this.inspectionProcessCodeGridData[i].processCode){
                             isProcessCodeExist = true
-                            duplicateGroup = selectedProcessCodeRows[j].processCode
+                            duplicateProcessCode = selectedProcessCodeRows[j].processCode
                             break parentLoop;
                         }
                 }
             }
 
             if(isProcessCodeExist){
-                this.setIpInspectMessage("A duplicate Process Code already entered. Please re-enter.");
+                this.setIpInspectMessage(this.vari[0].DUPLICATE_PROCESS_CODE);
                 angular.element("#ipInspectWarn").modal("show");
             }
             else{
@@ -1540,7 +1565,12 @@ class IpInspectController extends ComponentController {
                         businessUnit: this.userData.businessUnit,
                         whoModified: this.userData.loginId,
                         dateModified: null,
-                        ipRecordToProcPk:0
+                        ipRecordToProcPk:0,
+                        processDesc: selectedProcessCodeRows[i].processDesc,
+                        processSpec: selectedProcessCodeRows[i].processSpec,
+                        customerApproval: selectedProcessCodeRows[i].customerApproval,
+                        specialProcess: selectedProcessCodeRows[i].specialProcess,
+                        canDelete: true
                     }
                     this.inspectionProcessCodeGridData.push(element)
                 }
@@ -1587,7 +1617,7 @@ class IpInspectController extends ComponentController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-        
+            this.canDeleteProcessCode(e.data);
         };
         // gridConfig['onRowRemoving'] = (e) => {
         //     $log.info('onRowRemoving', e);
@@ -1600,6 +1630,21 @@ class IpInspectController extends ComponentController {
         // }
 
         return gridConfig;
+    }
+
+    canDeleteProcessCode(processCodeRowData){
+        if(processCodeRowData){
+            if(processCodeRowData.canDelete == true){
+                this.disableProcessCodeDelete = false
+                
+            }
+            else{
+                this.disableProcessCodeDelete = true
+            }
+        }
+        else{
+            this.disableProcessCodeDelete = true
+        }
     }
 
     getInspectionProcessCodeColumns(lang){

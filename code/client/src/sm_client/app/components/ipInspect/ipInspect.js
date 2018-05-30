@@ -35,7 +35,8 @@ import ipInspectService from './ipInspect.svc';
 let ipInspectModule = angular.module( 'app.ipinspect', [
     'ui.router', 'ui.bootstrap', 'partnumberfindform', 'locationfindform', 'factoryfindform',
     'projectfindform', 'workorderfindform', 'operationfindform', 'workcenterfindform',
-    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 'tipprocesscodefindform',
+    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 
+    'processcodefindform',
     ipTypeList.name,
     ipInspectResult.name,
     ipInspectInspect.name,

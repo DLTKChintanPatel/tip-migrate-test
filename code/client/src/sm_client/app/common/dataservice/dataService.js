@@ -487,6 +487,10 @@ class DataService {
         return this.doPut( 'ip/update', params );
     }
 
+    getAutoFillingInspectionProcessCodes ( params ) {
+        return this.doPut( 'ip/getAutoFillingInspectionProcessCodes', params );
+    }
+
     findFaiIpRecords ( params ) {
         return this.doPut( 'ip/findFaiRecord', params );
     }
