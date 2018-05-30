@@ -2208,3 +2208,5 @@ NONSERIAL_TRACEABLE_TITLE = Traceable Element Entry
 TRACEABLE_REQUIRED = The Part Number Associated to the Inspection requires Traceable Elements (%1%) that have not been provided. Please add the required Traceable Elements
 CRITERIA_MINIMUM_TOOLS_WARN = The following Criteria do not have the minimum number of tools recorded as required by each Criteria Code(s). Do you wish to continue?
 CRITERIA_MINIMUM_TOOLS_PREVENT = The following Criteria do not have the minimum number of tools recorded as required by each Criteria Code(s). Please record the correct number of tools before these Criteria can be completed
+DUPLICATE_PROCESS_CODE = A duplicate Process Code already entered. Please re-enter.
+INSPECTION_PROCESS_CODE = Inspection Process Code

@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -19,6 +20,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -216,6 +218,30 @@ public class GProcessCodesDAO {
         
         List<GProcessCodes> processCodes = cr.list();   
         return processCodes;
+    }
+    
+    public List<GProcessCodes> getAutoFillingInspectionProcessCodes(String partNumber, String operationCode, List<String> businessUnitList){
+        List<GProcessCodes> response = null;
+        StringBuilder sb = new StringBuilder(256);
+        
+        sb.append("SELECT G_PROCESS_CODES.* FROM G_PN_TO_OPERATION LEFT JOIN G_PROCESS_CODES\n" +
+                    " ON G_PROCESS_CODES.PROCESS_CODE = G_PN_TO_OPERATION.PROCESS_CODE\n" +
+                    " WHERE G_PN_TO_OPERATION.PART_NUMBER = :partNumber \n" +
+                    " AND G_PN_TO_OPERATION.OPERATION_CODE = :operationCode \n" +
+                    " AND G_PN_TO_OPERATION.BUSINESS_UNIT IN ( :businessUnitList ) \n" +
+                    " AND G_PN_TO_OPERATION.PROCESS_DEFAULT = 'T' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity(GProcessCodes.class);
+
+        query.setParameter( "partNumber", partNumber );
+        query.setParameter( "operationCode", operationCode );
+        query.setParameterList( "businessUnitList", businessUnitList );
+        
+        response = query.list();
+        return response;
     }
     
 }
