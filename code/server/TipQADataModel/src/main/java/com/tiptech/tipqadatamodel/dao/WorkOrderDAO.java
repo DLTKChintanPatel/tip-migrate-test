@@ -52,6 +52,15 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrders;
     }
 
+    public GWorkOrders getGWorkOrder(String workOrder, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrders.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GWorkOrders gWorkOrders = (GWorkOrders) cr.uniqueResult();
+        return gWorkOrders;
+    }
+    
     public List<GWorkOrderOperationSteps> getGWorkOrderOperationSteps(String workOrder, String businessUnit, Long routeRev) {
 //        Session session = sessionFactory.getCurrentSession();
 //        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);

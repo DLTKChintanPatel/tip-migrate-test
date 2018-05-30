@@ -29,6 +29,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -563,6 +564,47 @@ public class SnProcDAO extends BaseDAO {
 
         SnTransCurr  snTransCurr = (SnTransCurr) cr.uniqueResult();
         return snTransCurr;
+    }
+    
+    public SnTransHist getSnTransHist(String partNumber, String serialNumber, String businessUnit, String wokrOrder, Long stepOrder, Long stepOrderSub) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("serialnum", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("wokrOrder", wokrOrder));
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        cr.add(Restrictions.eq("accepted", "T"));
+
+        SnTransHist  snTranHist = (SnTransHist) cr.uniqueResult();
+        return snTranHist;
+    }
+    
+    public void changeAcceptanceInSnTransHist(SnTransHist snTransHist){
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        snTransHist.setRevision(snTransHist.getRevision() + 1);
+        SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
+        PropertyHelper.copyProperties(snTransHist, snTransHistAudit);
+        try {
+            
+            
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.update( snTransHist );
+            session.save(snTransHistAudit);
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
     }
     
 }

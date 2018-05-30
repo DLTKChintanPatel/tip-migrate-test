@@ -76,6 +76,9 @@ public class BaseNonconformanceDTO extends BaseDTO {
     private String binLocationCode; // WR-II-35481-0160
     private String unitOfMeasure;   // WR-II-35481-0155
     private String mslLevel;        // WR-II-35481-0154
+    
+    private Boolean isFromSFE;
+    private Boolean isIPReinspect;
 
     public long getNcsn() {
         return ncsn;
@@ -541,5 +544,23 @@ public class BaseNonconformanceDTO extends BaseDTO {
     public void setMslLevel(String mslLevel) {
         this.mslLevel = mslLevel;
     }
+
+    public Boolean getIsFromSFE() {
+        return isFromSFE;
+    }
+
+    public void setIsFromSFE(Boolean isFromSFE) {
+        this.isFromSFE = isFromSFE;
+    }
+
+    public Boolean getIsIPReinspect() {
+        return isIPReinspect;
+    }
+
+    public void setIsIPReinspect(Boolean isIPReinspect) {
+        this.isIPReinspect = isIPReinspect;
+    }
+    
+    
     
 }

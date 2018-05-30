@@ -145,7 +145,7 @@ public class InspectionDAO extends BaseDAO {
                 ipRecordToProc.setDateModified( currentDate );
                 session.save( ipRecordToProc );
                 tx.commit();
-                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
+//                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
                 session.clear();
             }
             session.close();
@@ -1734,4 +1734,5 @@ public class InspectionDAO extends BaseDAO {
          List<IpRecord> ipRecord = cr.list();
         return ipRecord;
     }
+    
 }
