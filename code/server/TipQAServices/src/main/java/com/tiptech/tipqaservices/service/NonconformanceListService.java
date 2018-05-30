@@ -123,6 +123,7 @@ public class NonconformanceListService {
         String serialNumber = request.getSerialNumber();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(orderNum)) orderNum = null;
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
         response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(businessUnit, masterBusinessUnit, orderNum, serialNumber));
         return response;

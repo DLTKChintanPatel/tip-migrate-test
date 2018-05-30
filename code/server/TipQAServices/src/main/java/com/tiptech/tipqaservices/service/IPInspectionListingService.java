@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqaservices.dto.IPInspectionListDTO;
 import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.InspectListRequestForPartNumberDTO;
 import com.tiptech.tipqaservices.dto.InspectListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
@@ -103,7 +104,20 @@ public class IPInspectionListingService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             busUnits.add( userInfo.getMasterBusinessUnit() );
         }
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperation(), req.getStepOrder(), req.getStepOrderSub() );
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperation(), req.getStepOrder(), req.getStepOrderSub(), "" );
+        response.setRecords( ipList );
+        
+        return response;
+    }
+    
+    public InspectListResponseDTO getIPInspectListForPartNumber ( InspectListRequestForPartNumberDTO req ) {
+        InspectListResponseDTO response = new InspectListResponseDTO();
+        List<String> busUnits = new ArrayList();
+        busUnits.add( userInfo.getBusinessUnit() );
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            busUnits.add( userInfo.getMasterBusinessUnit() );
+        }
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, "", "", null, null, req.getPartNumber() );
         response.setRecords( ipList );
         
         return response;

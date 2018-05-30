@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.InspectListRequestForPartNumberDTO;
 import com.tiptech.tipqaservices.dto.InspectListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
@@ -71,6 +72,25 @@ public class IPInspectionListingController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ip/getIPInspectListForPartNumber", method = RequestMethod.PUT)
+    public @ResponseBody InspectListResponseDTO ipInspectionListForPartNumber(@RequestBody InspectListRequestForPartNumberDTO req) {
+        InspectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+                response = inspectionListingService.getIPInspectListForPartNumber(req);
+                //return response;
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            
+            response = new InspectListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }   
     
     @RequestMapping(value = "/IPTypeList", method = RequestMethod.PUT)
     public @ResponseBody InspectTypeListResponseDTO ipTypeList(){
