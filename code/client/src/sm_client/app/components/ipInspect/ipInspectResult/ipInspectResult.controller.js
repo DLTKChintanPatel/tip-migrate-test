@@ -1193,7 +1193,6 @@ class IpInspectResultController extends IpInspectController{
            
         } 
     }
-    }
 
     getSelectCriteriaGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
