@@ -14,7 +14,6 @@ import java.util.Date;
  */
 public class Correct  implements java.io.Serializable {
 
-
      private long correctPk;
      private long casn;
      private String canumber;
@@ -185,12 +184,14 @@ public class Correct  implements java.io.Serializable {
      //These is not database field
      private String partDescription;
      private String mslLevel;
+     private BigDecimal partStdCost;
+     private BigDecimal workOrderCost;
 
     public Correct() {
         super();
     }
 
-	
+
     public Correct(long correctPk, long casn, String canumber, long attachGrpFlw, String popupCompleteIdn, String popupCompleteFlw, String businessUnit, long revision, long attachGrpAppr, String taskPlanComplete, String isIdentPopupRevised, String isFollowupPopupRevised, String isFollowupAttachmentRevised, String isApprovalTextRevised, String isApprovalAttachmentRevised, String effectVerified, long effectAttachmentGrp, String isEffectTextRevised, String isEffectAttachmentRevised, String pcaEffectivityVerified, String repeatDiscrepancy, String firstPassYield) {
         this.correctPk = correctPk;
         this.casn = casn;
@@ -335,830 +336,830 @@ public class Correct  implements java.io.Serializable {
        this.salesOrderNumber = salesOrderNumber;
        this.salesOrderLineNumber = salesOrderLineNumber;
     }
-   
+
     public long getCorrectPk() {
         return this.correctPk;
     }
-    
+
     public void setCorrectPk(long correctPk) {
         this.correctPk = correctPk;
     }
     public long getCasn() {
         return this.casn;
     }
-    
+
     public void setCasn(long casn) {
         this.casn = casn;
     }
     public String getCanumber() {
         return this.canumber;
     }
-    
+
     public void setCanumber(String canumber) {
         this.canumber = canumber;
     }
     public String getCaStatus() {
         return this.caStatus;
     }
-    
+
     public void setCaStatus(String caStatus) {
         this.caStatus = caStatus;
     }
     public String getCaPn() {
         return this.caPn;
     }
-    
+
     public void setCaPn(String caPn) {
         this.caPn = caPn;
     }
     public String getCaSupplier() {
         return this.caSupplier;
     }
-    
+
     public void setCaSupplier(String caSupplier) {
         this.caSupplier = caSupplier;
     }
     public String getCaWhoResp() {
         return this.caWhoResp;
     }
-    
+
     public void setCaWhoResp(String caWhoResp) {
         this.caWhoResp = caWhoResp;
     }
     public String getCaDeptResp() {
         return this.caDeptResp;
     }
-    
+
     public void setCaDeptResp(String caDeptResp) {
         this.caDeptResp = caDeptResp;
     }
     public String getCaSummary() {
         return this.caSummary;
     }
-    
+
     public void setCaSummary(String caSummary) {
         this.caSummary = caSummary;
     }
     public BigDecimal getCaPnCost() {
         return this.caPnCost;
     }
-    
+
     public void setCaPnCost(BigDecimal caPnCost) {
         this.caPnCost = caPnCost;
     }
     public BigDecimal getCaQtyNc() {
         return this.caQtyNc;
     }
-    
+
     public void setCaQtyNc(BigDecimal caQtyNc) {
         this.caQtyNc = caQtyNc;
     }
     public BigDecimal getCaLotQty() {
         return this.caLotQty;
     }
-    
+
     public void setCaLotQty(BigDecimal caLotQty) {
         this.caLotQty = caLotQty;
     }
     public BigDecimal getCaQtyInsp() {
         return this.caQtyInsp;
     }
-    
+
     public void setCaQtyInsp(BigDecimal caQtyInsp) {
         this.caQtyInsp = caQtyInsp;
     }
     public Date getCaDateCreat() {
         return this.caDateCreat;
     }
-    
+
     public void setCaDateCreat(Date caDateCreat) {
         this.caDateCreat = caDateCreat;
     }
     public String getCaPo() {
         return this.caPo;
     }
-    
+
     public void setCaPo(String caPo) {
         this.caPo = caPo;
     }
     public Long getCaLn() {
         return this.caLn;
     }
-    
+
     public void setCaLn(Long caLn) {
         this.caLn = caLn;
     }
     public String getCaRecNum() {
         return this.caRecNum;
     }
-    
+
     public void setCaRecNum(String caRecNum) {
         this.caRecNum = caRecNum;
     }
     public String getCaInspector() {
         return this.caInspector;
     }
-    
+
     public void setCaInspector(String caInspector) {
         this.caInspector = caInspector;
     }
     public String getCaSupPn() {
         return this.caSupPn;
     }
-    
+
     public void setCaSupPn(String caSupPn) {
         this.caSupPn = caSupPn;
     }
     public String getCaDrawNum() {
         return this.caDrawNum;
     }
-    
+
     public void setCaDrawNum(String caDrawNum) {
         this.caDrawNum = caDrawNum;
     }
     public String getCaDrawRev() {
         return this.caDrawRev;
     }
-    
+
     public void setCaDrawRev(String caDrawRev) {
         this.caDrawRev = caDrawRev;
     }
     public Date getCaDateReq() {
         return this.caDateReq;
     }
-    
+
     public void setCaDateReq(Date caDateReq) {
         this.caDateReq = caDateReq;
     }
     public Date getCaDateEff() {
         return this.caDateEff;
     }
-    
+
     public void setCaDateEff(Date caDateEff) {
         this.caDateEff = caDateEff;
     }
     public Date getCaDAnswer() {
         return this.caDAnswer;
     }
-    
+
     public void setCaDAnswer(Date caDAnswer) {
         this.caDAnswer = caDAnswer;
     }
     public Date getCaFlwActionDue() {
         return this.caFlwActionDue;
     }
-    
+
     public void setCaFlwActionDue(Date caFlwActionDue) {
         this.caFlwActionDue = caFlwActionDue;
     }
     public String getCaType() {
         return this.caType;
     }
-    
+
     public void setCaType(String caType) {
         this.caType = caType;
     }
     public String getCaActionReq() {
         return this.caActionReq;
     }
-    
+
     public void setCaActionReq(String caActionReq) {
         this.caActionReq = caActionReq;
     }
     public String getCaBuyer() {
         return this.caBuyer;
     }
-    
+
     public void setCaBuyer(String caBuyer) {
         this.caBuyer = caBuyer;
     }
     public String getCaCommodity() {
         return this.caCommodity;
     }
-    
+
     public void setCaCommodity(String caCommodity) {
         this.caCommodity = caCommodity;
     }
     public String getCaContract() {
         return this.caContract;
     }
-    
+
     public void setCaContract(String caContract) {
         this.caContract = caContract;
     }
     public String getCaProject() {
         return this.caProject;
     }
-    
+
     public void setCaProject(String caProject) {
         this.caProject = caProject;
     }
     public String getCaPriority() {
         return this.caPriority;
     }
-    
+
     public void setCaPriority(String caPriority) {
         this.caPriority = caPriority;
     }
     public String getCaPoOrMo() {
         return this.caPoOrMo;
     }
-    
+
     public void setCaPoOrMo(String caPoOrMo) {
         this.caPoOrMo = caPoOrMo;
     }
     public String getCaRev() {
         return this.caRev;
     }
-    
+
     public void setCaRev(String caRev) {
         this.caRev = caRev;
     }
     public String getCaRefNcr() {
         return this.caRefNcr;
     }
-    
+
     public void setCaRefNcr(String caRefNcr) {
         this.caRefNcr = caRefNcr;
     }
     public Date getCaActionBy() {
         return this.caActionBy;
     }
-    
+
     public void setCaActionBy(Date caActionBy) {
         this.caActionBy = caActionBy;
     }
     public Date getCaEffectivity() {
         return this.caEffectivity;
     }
-    
+
     public void setCaEffectivity(Date caEffectivity) {
         this.caEffectivity = caEffectivity;
     }
     public String getCaEffectUnit() {
         return this.caEffectUnit;
     }
-    
+
     public void setCaEffectUnit(String caEffectUnit) {
         this.caEffectUnit = caEffectUnit;
     }
     public BigDecimal getCaEffectQty() {
         return this.caEffectQty;
     }
-    
+
     public void setCaEffectQty(BigDecimal caEffectQty) {
         this.caEffectQty = caEffectQty;
     }
     public BigDecimal getCaReinOh() {
         return this.caReinOh;
     }
-    
+
     public void setCaReinOh(BigDecimal caReinOh) {
         this.caReinOh = caReinOh;
     }
     public BigDecimal getCaReinAcc() {
         return this.caReinAcc;
     }
-    
+
     public void setCaReinAcc(BigDecimal caReinAcc) {
         this.caReinAcc = caReinAcc;
     }
     public BigDecimal getCaReinDiscr() {
         return this.caReinDiscr;
     }
-    
+
     public void setCaReinDiscr(BigDecimal caReinDiscr) {
         this.caReinDiscr = caReinDiscr;
     }
     public String getCaFlwOk() {
         return this.caFlwOk;
     }
-    
+
     public void setCaFlwOk(String caFlwOk) {
         this.caFlwOk = caFlwOk;
     }
     public Date getCaFlwDate() {
         return this.caFlwDate;
     }
-    
+
     public void setCaFlwDate(Date caFlwDate) {
         this.caFlwDate = caFlwDate;
     }
     public String getCaFlwWho() {
         return this.caFlwWho;
     }
-    
+
     public void setCaFlwWho(String caFlwWho) {
         this.caFlwWho = caFlwWho;
     }
     public Long getFollowupMtsn() {
         return this.followupMtsn;
     }
-    
+
     public void setFollowupMtsn(Long followupMtsn) {
         this.followupMtsn = followupMtsn;
     }
     public Date getCaExtension() {
         return this.caExtension;
     }
-    
+
     public void setCaExtension(Date caExtension) {
         this.caExtension = caExtension;
     }
     public String getCaNcrFlag() {
         return this.caNcrFlag;
     }
-    
+
     public void setCaNcrFlag(String caNcrFlag) {
         this.caNcrFlag = caNcrFlag;
     }
     public String getCaNcnumber() {
         return this.caNcnumber;
     }
-    
+
     public void setCaNcnumber(String caNcnumber) {
         this.caNcnumber = caNcnumber;
     }
     public String getFactoryCode() {
         return this.factoryCode;
     }
-    
+
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
     public String getCaFactoryCode() {
         return this.caFactoryCode;
     }
-    
+
     public void setCaFactoryCode(String caFactoryCode) {
         this.caFactoryCode = caFactoryCode;
     }
     public String getCaLocation() {
         return this.caLocation;
     }
-    
+
     public void setCaLocation(String caLocation) {
         this.caLocation = caLocation;
     }
     public String getCaPnRev() {
         return this.caPnRev;
     }
-    
+
     public void setCaPnRev(String caPnRev) {
         this.caPnRev = caPnRev;
     }
     public String getCaProgramcode() {
         return this.caProgramcode;
     }
-    
+
     public void setCaProgramcode(String caProgramcode) {
         this.caProgramcode = caProgramcode;
     }
     public Long getTypeRev() {
         return this.typeRev;
     }
-    
+
     public void setTypeRev(Long typeRev) {
         this.typeRev = typeRev;
     }
     public String getWhoModified() {
         return this.whoModified;
     }
-    
+
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
     public Date getDateModified() {
         return this.dateModified;
     }
-    
+
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
     public String getFlwWhoModified() {
         return this.flwWhoModified;
     }
-    
+
     public void setFlwWhoModified(String flwWhoModified) {
         this.flwWhoModified = flwWhoModified;
     }
     public Date getFlwDateModified() {
         return this.flwDateModified;
     }
-    
+
     public void setFlwDateModified(Date flwDateModified) {
         this.flwDateModified = flwDateModified;
     }
     public Date getProcessDateDis() {
         return this.processDateDis;
     }
-    
+
     public void setProcessDateDis(Date processDateDis) {
         this.processDateDis = processDateDis;
     }
     public Date getProcessDateCca() {
         return this.processDateCca;
     }
-    
+
     public void setProcessDateCca(Date processDateCca) {
         this.processDateCca = processDateCca;
     }
     public Date getProcessDateAppr() {
         return this.processDateAppr;
     }
-    
+
     public void setProcessDateAppr(Date processDateAppr) {
         this.processDateAppr = processDateAppr;
     }
     public Date getProcessDateFlw() {
         return this.processDateFlw;
     }
-    
+
     public void setProcessDateFlw(Date processDateFlw) {
         this.processDateFlw = processDateFlw;
     }
     public Date getProcessDateCls() {
         return this.processDateCls;
     }
-    
+
     public void setProcessDateCls(Date processDateCls) {
         this.processDateCls = processDateCls;
     }
     public String getModLinkFrom() {
         return this.modLinkFrom;
     }
-    
+
     public void setModLinkFrom(String modLinkFrom) {
         this.modLinkFrom = modLinkFrom;
     }
     public Long getModLinkSn() {
         return this.modLinkSn;
     }
-    
+
     public void setModLinkSn(Long modLinkSn) {
         this.modLinkSn = modLinkSn;
     }
     public Date getNextEscDate() {
         return this.nextEscDate;
     }
-    
+
     public void setNextEscDate(Date nextEscDate) {
         this.nextEscDate = nextEscDate;
     }
     public String getLastEscLoginid() {
         return this.lastEscLoginid;
     }
-    
+
     public void setLastEscLoginid(String lastEscLoginid) {
         this.lastEscLoginid = lastEscLoginid;
     }
     public String getPlanner() {
         return this.planner;
     }
-    
+
     public void setPlanner(String planner) {
         this.planner = planner;
     }
     public long getAttachGrpFlw() {
         return this.attachGrpFlw;
     }
-    
+
     public void setAttachGrpFlw(long attachGrpFlw) {
         this.attachGrpFlw = attachGrpFlw;
     }
     public String getPopupCompleteIdn() {
         return this.popupCompleteIdn;
     }
-    
+
     public void setPopupCompleteIdn(String popupCompleteIdn) {
         this.popupCompleteIdn = popupCompleteIdn;
     }
     public String getPopupCompleteFlw() {
         return this.popupCompleteFlw;
     }
-    
+
     public void setPopupCompleteFlw(String popupCompleteFlw) {
         this.popupCompleteFlw = popupCompleteFlw;
     }
     public Date getDateIdentified() {
         return this.dateIdentified;
     }
-    
+
     public void setDateIdentified(Date dateIdentified) {
         this.dateIdentified = dateIdentified;
     }
     public String getBusinessUnit() {
         return this.businessUnit;
     }
-    
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
     public long getRevision() {
         return this.revision;
     }
-    
+
     public void setRevision(long revision) {
         this.revision = revision;
     }
     public String getIsFollowupTextRevised() {
         return this.isFollowupTextRevised;
     }
-    
+
     public void setIsFollowupTextRevised(String isFollowupTextRevised) {
         this.isFollowupTextRevised = isFollowupTextRevised;
     }
     public String getCaEndItemSn() {
         return this.caEndItemSn;
     }
-    
+
     public void setCaEndItemSn(String caEndItemSn) {
         this.caEndItemSn = caEndItemSn;
     }
     public String getCustomerNumber() {
         return this.customerNumber;
     }
-    
+
     public void setCustomerNumber(String customerNumber) {
         this.customerNumber = customerNumber;
     }
     public Long getApprovalMtsn() {
         return this.approvalMtsn;
     }
-    
+
     public void setApprovalMtsn(Long approvalMtsn) {
         this.approvalMtsn = approvalMtsn;
     }
     public long getAttachGrpAppr() {
         return this.attachGrpAppr;
     }
-    
+
     public void setAttachGrpAppr(long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
     }
     public String getLotNumber() {
         return this.lotNumber;
     }
-    
+
     public void setLotNumber(String lotNumber) {
         this.lotNumber = lotNumber;
     }
     public String getTaskPlanComplete() {
         return this.taskPlanComplete;
     }
-    
+
     public void setTaskPlanComplete(String taskPlanComplete) {
         this.taskPlanComplete = taskPlanComplete;
     }
     public String getWorkOrder() {
         return this.workOrder;
     }
-    
+
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
     public String getCaModelNumber() {
         return this.caModelNumber;
     }
-    
+
     public void setCaModelNumber(String caModelNumber) {
         this.caModelNumber = caModelNumber;
     }
     public String getWorkCenter() {
         return this.workCenter;
     }
-    
+
     public void setWorkCenter(String workCenter) {
         this.workCenter = workCenter;
     }
     public String getFracasIdentifier() {
         return this.fracasIdentifier;
     }
-    
+
     public void setFracasIdentifier(String fracasIdentifier) {
         this.fracasIdentifier = fracasIdentifier;
     }
     public Date getDateResponseReceived() {
         return this.dateResponseReceived;
     }
-    
+
     public void setDateResponseReceived(Date dateResponseReceived) {
         this.dateResponseReceived = dateResponseReceived;
     }
     public String getIsIdentPopupRevised() {
         return this.isIdentPopupRevised;
     }
-    
+
     public void setIsIdentPopupRevised(String isIdentPopupRevised) {
         this.isIdentPopupRevised = isIdentPopupRevised;
     }
     public String getIsFollowupPopupRevised() {
         return this.isFollowupPopupRevised;
     }
-    
+
     public void setIsFollowupPopupRevised(String isFollowupPopupRevised) {
         this.isFollowupPopupRevised = isFollowupPopupRevised;
     }
     public String getIsFollowupAttachmentRevised() {
         return this.isFollowupAttachmentRevised;
     }
-    
+
     public void setIsFollowupAttachmentRevised(String isFollowupAttachmentRevised) {
         this.isFollowupAttachmentRevised = isFollowupAttachmentRevised;
     }
     public String getIsApprovalTextRevised() {
         return this.isApprovalTextRevised;
     }
-    
+
     public void setIsApprovalTextRevised(String isApprovalTextRevised) {
         this.isApprovalTextRevised = isApprovalTextRevised;
     }
     public String getIsApprovalAttachmentRevised() {
         return this.isApprovalAttachmentRevised;
     }
-    
+
     public void setIsApprovalAttachmentRevised(String isApprovalAttachmentRevised) {
         this.isApprovalAttachmentRevised = isApprovalAttachmentRevised;
     }
     public String getPcaVerifiedBy() {
         return this.pcaVerifiedBy;
     }
-    
+
     public void setPcaVerifiedBy(String pcaVerifiedBy) {
         this.pcaVerifiedBy = pcaVerifiedBy;
     }
     public Date getDatePcaVerified() {
         return this.datePcaVerified;
     }
-    
+
     public void setDatePcaVerified(Date datePcaVerified) {
         this.datePcaVerified = datePcaVerified;
     }
     public String getEffectVerified() {
         return this.effectVerified;
     }
-    
+
     public void setEffectVerified(String effectVerified) {
         this.effectVerified = effectVerified;
     }
     public String getEffectVerifiedBy() {
         return this.effectVerifiedBy;
     }
-    
+
     public void setEffectVerifiedBy(String effectVerifiedBy) {
         this.effectVerifiedBy = effectVerifiedBy;
     }
     public Date getDateEffectVerified() {
         return this.dateEffectVerified;
     }
-    
+
     public void setDateEffectVerified(Date dateEffectVerified) {
         this.dateEffectVerified = dateEffectVerified;
     }
     public Long getEffectMtsn() {
         return this.effectMtsn;
     }
-    
+
     public void setEffectMtsn(Long effectMtsn) {
         this.effectMtsn = effectMtsn;
     }
     public long getEffectAttachmentGrp() {
         return this.effectAttachmentGrp;
     }
-    
+
     public void setEffectAttachmentGrp(long effectAttachmentGrp) {
         this.effectAttachmentGrp = effectAttachmentGrp;
     }
     public String getIsEffectTextRevised() {
         return this.isEffectTextRevised;
     }
-    
+
     public void setIsEffectTextRevised(String isEffectTextRevised) {
         this.isEffectTextRevised = isEffectTextRevised;
     }
     public String getIsEffectAttachmentRevised() {
         return this.isEffectAttachmentRevised;
     }
-    
+
     public void setIsEffectAttachmentRevised(String isEffectAttachmentRevised) {
         this.isEffectAttachmentRevised = isEffectAttachmentRevised;
     }
     public String getPcaEffectivityVerified() {
         return this.pcaEffectivityVerified;
     }
-    
+
     public void setPcaEffectivityVerified(String pcaEffectivityVerified) {
         this.pcaEffectivityVerified = pcaEffectivityVerified;
     }
     public String getSiteCode() {
         return this.siteCode;
     }
-    
+
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
     public String getRepeatDiscrepancy() {
         return this.repeatDiscrepancy;
     }
-    
+
     public void setRepeatDiscrepancy(String repeatDiscrepancy) {
         this.repeatDiscrepancy = repeatDiscrepancy;
     }
     public String getCustomerCanumber() {
         return this.customerCanumber;
     }
-    
+
     public void setCustomerCanumber(String customerCanumber) {
         this.customerCanumber = customerCanumber;
     }
     public String getCaPartCriticality() {
         return this.caPartCriticality;
     }
-    
+
     public void setCaPartCriticality(String caPartCriticality) {
         this.caPartCriticality = caPartCriticality;
     }
     public String getMfgPartNumber() {
         return this.mfgPartNumber;
     }
-    
+
     public void setMfgPartNumber(String mfgPartNumber) {
         this.mfgPartNumber = mfgPartNumber;
     }
     public Date getCustomerDueDate() {
         return this.customerDueDate;
     }
-    
+
     public void setCustomerDueDate(Date customerDueDate) {
         this.customerDueDate = customerDueDate;
     }
     public Date getDateSubmitToCust() {
         return this.dateSubmitToCust;
     }
-    
+
     public void setDateSubmitToCust(Date dateSubmitToCust) {
         this.dateSubmitToCust = dateSubmitToCust;
     }
     public String getProductGroup() {
         return this.productGroup;
     }
-    
+
     public void setProductGroup(String productGroup) {
         this.productGroup = productGroup;
     }
     public String getProductSubgroup() {
         return this.productSubgroup;
     }
-    
+
     public void setProductSubgroup(String productSubgroup) {
         this.productSubgroup = productSubgroup;
     }
     public Long getEscsn() {
         return this.escsn;
     }
-    
+
     public void setEscsn(Long escsn) {
         this.escsn = escsn;
     }
     public String getFirstPassYield() {
         return this.firstPassYield;
     }
-    
+
     public void setFirstPassYield(String firstPassYield) {
         this.firstPassYield = firstPassYield;
     }
     public Date getFirstPassApprovalDate() {
         return this.firstPassApprovalDate;
     }
-    
+
     public void setFirstPassApprovalDate(Date firstPassApprovalDate) {
         this.firstPassApprovalDate = firstPassApprovalDate;
     }
     public String getWorkSupervisor() {
         return this.workSupervisor;
     }
-    
+
     public void setWorkSupervisor(String workSupervisor) {
         this.workSupervisor = workSupervisor;
     }
     public String getCaDocumentPriority() {
         return this.caDocumentPriority;
     }
-    
+
     public void setCaDocumentPriority(String caDocumentPriority) {
         this.caDocumentPriority = caDocumentPriority;
     }
     public String getSalesOrderNumber() {
         return this.salesOrderNumber;
     }
-    
+
     public void setSalesOrderNumber(String salesOrderNumber) {
         this.salesOrderNumber = salesOrderNumber;
     }
     public String getSalesOrderLineNumber() {
         return this.salesOrderLineNumber;
     }
-    
+
     public void setSalesOrderLineNumber(String salesOrderLineNumber) {
         this.salesOrderLineNumber = salesOrderLineNumber;
     }
@@ -1185,5 +1186,21 @@ public class Correct  implements java.io.Serializable {
 
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
+    }
+
+    public BigDecimal getPartStdCost() {
+        return partStdCost;
+    }
+
+    public void setPartStdCost(BigDecimal partStdCost) {
+        this.partStdCost = partStdCost;
+    }
+
+    public BigDecimal getWorkOrderCost() {
+        return workOrderCost;
+    }
+
+    public void setWorkOrderCost(BigDecimal workOrderCost) {
+        this.workOrderCost = workOrderCost;
     }
 }

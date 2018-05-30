@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
@@ -90,6 +92,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
+import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
@@ -177,6 +181,9 @@ public class InspectionService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private GProcessCodesDAO gProcessCodesDAO;
     
     @Autowired
     private AttachmentsService attachmentService;
@@ -646,6 +653,8 @@ public class InspectionService {
             ipRecord.setDateModified( dateModified );
             
             inspectionDAO.saveIpRecord( ipRecord );
+            inspectionDAO.saveIpRecordToProc(ipRecord, req.getProcessCodeList());
+            
             //TODO do actual save additional items
             List<IpTransact> list = req.getSerialList();
             if ( list == null ) {
@@ -2818,6 +2827,14 @@ public class InspectionService {
         FindFormNCRequestDTO ncFind = new FindFormNCRequestDTO();
         ncFind.setPartNumber(req.getPartNumber());
         response.setNonconform(nonconformanceDAO.getNonconformanceList(ncFind, businessUnits));
+        return response;
+    }
+    
+    public GetProcessCodesResponseDTO getAutoFillingInspectionProcessCodes(AutoFillInspectionProcessCodeRequestDTO request){
+        GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GProcessCodes> processCodeList = gProcessCodesDAO.getAutoFillingInspectionProcessCodes(request.getPartNumber(), request.getOperationCode(), businessUnitList);
+        response.setProcessCodeList(processCodeList);
         return response;
     }
 }

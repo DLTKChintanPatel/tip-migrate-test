@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
@@ -45,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -227,6 +229,9 @@ public class CorrectiveActionService {
     
     @Autowired
     private FactoryDAO factoryDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -434,8 +439,17 @@ public class CorrectiveActionService {
             if(gItem != null){
                 caRecords.setPartDescription(gItem.getPartDesc());
                 caRecords.setMslLevel(gItem.getMslLevel());
+                caRecords.setPartStdCost(gItem.getPartStdCost());
             }
         }
+        
+        if (!isNull(caRecords.getWorkOrder())) {
+            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
+            if (!isNull(gWorkOrder)) {
+                caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
+            }
+        }
+        
         response.setCaClosure(CaClosure);
 //        response.setCaTaskPlan(caTaskPlan);
         response.setCalineCaCo(calineCaCo);
