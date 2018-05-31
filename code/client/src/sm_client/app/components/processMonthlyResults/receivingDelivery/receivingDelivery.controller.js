@@ -64,9 +64,6 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         gridConfig['columns'] = this.receivingDeliveryService.getReceivingDeliveryGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.receivingDeliveryGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.receivingDeliveryGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;   
@@ -76,9 +73,6 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         gridConfig['columns'] = this.receivingDeliveryService.getEarlyLateGridColumns(this.vari[0]);
         //gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         delete gridConfig['export']; 
         delete gridConfig['columnChooser']; 
         return gridConfig;   

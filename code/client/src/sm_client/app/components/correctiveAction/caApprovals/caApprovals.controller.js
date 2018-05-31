@@ -150,8 +150,10 @@ getApprovalsGridConfig(vari){
         $log.info('onRowClick', e);
         this.selectedRowData = e.data;
     }
-    gridConfig['onContentReady'] = (e) => {    
-        $log.info('onContentReady', e);
+    let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+        $log.info('onContentReady');
+        superOnContentReady(e); 
         var dataGrid = getGridInstance(this.caApprovalsGridContainer);
         if(dataGrid){
             var keys = dataGrid.getSelectedRowKeys();

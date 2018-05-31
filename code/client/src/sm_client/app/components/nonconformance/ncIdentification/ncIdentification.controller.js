@@ -2320,9 +2320,6 @@ class NcIdentificationController extends NonconformanceController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-        };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             let currentRow = gridGetRowIndexByKey( this.traceByLotGridContainer, e.key );
@@ -2380,26 +2377,6 @@ class NcIdentificationController extends NonconformanceController {
             'editing.allowUpdating': 'vm.gridcanedit',
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
-        };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            // var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
-            // var keys = dataGrid.getSelectedRowKeys();
-            // if(keys.length == 0){
-            //     e.component.selectRowsByIndexes(0);
-            //     this.caRowData = e.component.getSelectedRowsData(0)[0];
-            //     // if(this.caRowData){
-            //     //     let defer = this.getCA(this.caRowData);
-            //     //     defer.then(data => {
-            //     //         if (!data.message) {
-            //     //             this.domain.setDomainData(data);
-            //     //             let rowData = data.caResults;
-            //     //             super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
-
-            //     //         }
-            //     //     });
-            //     // }
-            // }
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
@@ -2461,7 +2438,10 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
-        gridConfig.onContentReady = () => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             if ( self.repaintGrid ) { // grid isn't always loading showing all data
                 self.repaintGrid = false;
                 var dataGrid = getGridInstance( self.associatedWoListGridContainer );
@@ -2916,8 +2896,10 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.scrolling = {
             "mode": 'virtual',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             this.selectReceiverRowFromList( e );
         };
         gridConfig.onSelectionChanged = ( e ) => {

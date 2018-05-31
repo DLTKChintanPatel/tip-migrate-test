@@ -1293,8 +1293,10 @@ class caDiscrepancyController extends CorrectiveActionController {
     geStandardTextGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.caDiscrepancyService.getStandardTextGridColumns(this.vari[0]);
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes(0);
         }
         gridConfig['paging'] = {

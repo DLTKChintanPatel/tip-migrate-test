@@ -113,8 +113,9 @@ class IpInspectListController extends IpInspectController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            $log.info( 'onContentReady', e );
             var dataGrid = getGridInstance( this.gridContainer );
 
             let filter = dataGrid.getCombinedFilter();

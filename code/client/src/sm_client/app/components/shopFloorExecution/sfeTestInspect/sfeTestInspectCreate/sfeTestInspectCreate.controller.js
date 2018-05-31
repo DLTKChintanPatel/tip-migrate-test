@@ -551,8 +551,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     geStandardTextGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig.columns = this.service.getStandardRemarkColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info('onContentReady', e);
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes(0);
         };
         gridConfig.paging = {

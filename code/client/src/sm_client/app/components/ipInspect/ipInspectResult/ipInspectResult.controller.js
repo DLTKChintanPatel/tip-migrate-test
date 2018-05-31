@@ -118,8 +118,10 @@ class IpInspectResultController extends IpInspectController{
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance( this.ipInspectResultGridContainer );
 
             var lastSelectedRow = self.ipResultTransRow;
@@ -990,9 +992,6 @@ class IpInspectResultController extends IpInspectController{
             "mode": "virtual"
         };
         gridConfig.height = 200;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info('onContentReady', e);
-        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);     
         };
@@ -1125,9 +1124,6 @@ class IpInspectResultController extends IpInspectController{
             "mode": "virtual"
         };
         gridConfig.height = 200;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info('onContentReady', e);
-        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);   
             this.hasSelected = e.selectedRowsData.length > 0;  
@@ -1236,8 +1232,10 @@ class IpInspectResultController extends IpInspectController{
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady();
             var dataGrid = getGridInstance( this.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -1294,10 +1292,7 @@ getIpHistoryListGridConfig(){
         gridConfig['scrolling'] = {
             mode: "virtual"
         }
-        gridConfig['height'] = 250
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }        
+        gridConfig['height'] = 250        
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);   
         }
@@ -1317,10 +1312,7 @@ getIpHistoryListGridConfig(){
         gridConfig['scrolling'] = {
             mode: "virtual"
         }
-        gridConfig['height'] = 250
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }        
+        gridConfig['height'] = 250       
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);   
         }

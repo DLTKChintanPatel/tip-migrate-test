@@ -152,7 +152,10 @@ class PoLineController extends PurchasingDetailController{
             });
         }
 
-        gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             this.mapSource.load();
             $log.info('onContentReady', e);
         }

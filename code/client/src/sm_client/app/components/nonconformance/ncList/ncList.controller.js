@@ -165,8 +165,10 @@ class NcListController extends NonconformanceController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
 
             if ( this.domain.getNcList().length > 0 && this.firstLoad ) {
                 this.firstLoad = false;

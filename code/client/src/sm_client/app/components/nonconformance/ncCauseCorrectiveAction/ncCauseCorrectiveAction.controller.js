@@ -914,8 +914,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         gridConfig.columns = this.ncCaCoService.getLoginIdGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

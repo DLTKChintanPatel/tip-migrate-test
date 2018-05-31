@@ -113,7 +113,10 @@ class CaListController extends CorrectiveActionController {
         gridConfig['paging'] = {
             pageSize: 10
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);
+ 
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.caListGridContainer);
             // var keys = dataGrid.getSelectedRowKeys();

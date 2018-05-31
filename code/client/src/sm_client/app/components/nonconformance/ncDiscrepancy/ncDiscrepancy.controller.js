@@ -1707,8 +1707,10 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes( 0 );
         };
         // gridConfig['paging'] = {
@@ -1969,8 +1971,10 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getStandardDispoGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -2041,8 +2045,10 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getLoginIdGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

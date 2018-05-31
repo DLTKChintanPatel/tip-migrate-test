@@ -50,9 +50,6 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
         gridConfig['columns'] = this.receivingQualityService.getReceivingQualityGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.receivingQualityGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.receivingQualityGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;

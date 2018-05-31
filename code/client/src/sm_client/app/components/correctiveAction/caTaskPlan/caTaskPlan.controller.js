@@ -147,8 +147,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }	  
             }); 
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
@@ -617,9 +619,6 @@ class CaTaskPlanController extends CorrectiveActionController {
     getCaCodesGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.caTaskPlanService.getCaCodesGridColumns(this.vari[0]);
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);    
-        }
         gridConfig['selection'] = {
             mode: "multiple"
         }

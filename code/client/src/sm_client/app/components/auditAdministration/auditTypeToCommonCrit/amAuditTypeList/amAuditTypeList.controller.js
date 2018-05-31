@@ -77,8 +77,9 @@ class AmAuditTypeListController extends AuditAdministrationController {
                 e.component.state(this.auditadministrationdomain.auditTypeGridState);
             }
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);
             let dataGrid = getGridInstance(this.amAuditTypeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource().sort();
