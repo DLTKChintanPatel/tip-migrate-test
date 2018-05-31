@@ -1926,6 +1926,8 @@ class IpInspectController extends ComponentController {
         if(this.domain.isShopFloorIP && this.domain.clockState){
             if(this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode){
                 this.checkClockOn();
+            }else{
+                this.createIPInspect();
             }
         } else {
             this.createIPInspect();
