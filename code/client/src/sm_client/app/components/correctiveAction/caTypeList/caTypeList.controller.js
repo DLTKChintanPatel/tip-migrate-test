@@ -74,9 +74,9 @@ class CaTypeListController extends CorrectiveActionController {
     navigateToIdentificationTab(typeData) {
         $log.info('navigateToAuditIdentification', typeData);
         this.domain.clear();
-        this.domain.setCAList({});
-        this.domain.setDomainData({});
-        this.domain.setSelectedListRow(null);
+        this.domain.setCaData( {} );
+        this.domain.setIsCaCreating( true );
+        this.domain.setIsCaUpdating( false );
         this.domain.setCaType(typeData);
         this.domain.setIsStateFromCaUIConfig(true);
         this.navigateToIdentification(typeData);

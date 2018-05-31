@@ -19,13 +19,14 @@ class CaListController extends CorrectiveActionController {
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.firstLoad = true;
         this.caListGridData = [];
+        this.domain.setProcessEnabled( false );
 
         this.queryArg = {
             "queryType":    'CA',
             "accessName":   '',
             "useDefault":   false,
             "loadFunction": this.loadCAList,
-            "autoLoad":     this.domain.getCaGridList().length > 0 ? false : true,
+            "autoLoad":     this.domain.getCurrentGridResults().length > 0 ? false : true,
             "ctx":          this
         };
 
@@ -66,8 +67,8 @@ class CaListController extends CorrectiveActionController {
             });       
         }        
         this.domain.setIsStateFromCaUIConfig(false);
-        if(this.domain.getCaGridList().length > 0){
-            this.caListGridData = this.domain.getCaGridList();
+        if ( this.domain.getCurrentGridResults().length > 0 ) {
+            this.caListGridData = this.domain.getCurrentGridResults();
             this.pivotGridConfig = updatePivotGridConfig(this.caListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.caListGridData,
@@ -110,7 +111,7 @@ class CaListController extends CorrectiveActionController {
  
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.caListGridContainer);
-            if(this.domain.getCaGridList().length > 0){
+            if ( this.domain.getCurrentGridResults().length > 0 ) {
                 let filter =  dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource().sort();
@@ -127,9 +128,6 @@ class CaListController extends CorrectiveActionController {
                         defer.then(data => {
                             if (!data.message || data.messageType === 'INFO') {
                                 super.updateDomainData( data, this.parentScope );
-                                // this.domain.setDomainData( data );
-                                // let rowData = data.caResults;
-                                // super.setHeaderInfo( rowData, this.parentScope );
                             }
                             
                             this.caRowData.isCaViewOnly = false; 
@@ -178,7 +176,7 @@ class CaListController extends CorrectiveActionController {
                 }else{
                     if(data){
                         this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCaRecordIndex];
+                        this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
                         super.updateDomainData( data, this.parentScope );
                         // this.domain.setDomainData( data );
                         this.navigateToIdentificationTab(data.caResults);
@@ -221,14 +219,13 @@ class CaListController extends CorrectiveActionController {
                     this.caListGridData = data.data.caresponseDTO;
                     this.pivotGridConfig = updatePivotGridConfig(this.caListGridData);
                     this.domain.setSelectedListRow(null);
-                    this.domain.setCaGridList(data.data.caresponseDTO);
+                    this.domain.setCurrentGridResults( data.data.caresponseDTO );
                     this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin(this.caPwadmin);
                     this.mapSource = new DevExpress.data.DataSource({
                         "store":    this.caListGridData,
                         "paginate": false
                     }); 
-                    //this.domain.setCAList(this.caListGridData);
                 }
             });
     }

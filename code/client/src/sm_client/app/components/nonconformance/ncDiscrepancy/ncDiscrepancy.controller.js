@@ -87,6 +87,7 @@ class ncDiscrepancyController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
+
         this.ncStdDisElement = {
             "id":         "tancstddis",
             "isReadOnly": true,
@@ -446,16 +447,24 @@ class ncDiscrepancyController extends NonconformanceController {
         ];
     }
 
-    handleNcLineItemPartNumberBarcode() {
-        this.handleBarcode(this.ncLineItem.dispPn,
-                           value => { this.ncLineItem.dispPn = value; },
-                           value => { this.ncLineItem.dispPnSn = value; });
+    handleNcLineItemPartNumberBarcode () {
+        this.handleBarcode( this.ncLineItem.dispPn,
+            value => {
+                this.ncLineItem.dispPn = value;
+            },
+            value => {
+                this.ncLineItem.dispPnSn = value;
+            } );
     }
 
-    handleNcLineItemSerialNumberBarcode() {
-        this.handleBarcode(this.ncLineItem.dispPnSn,
-                           value => { this.ncLineItem.dispPn = value; },
-                           value => { this.ncLineItem.dispPnSn = value; });
+    handleNcLineItemSerialNumberBarcode () {
+        this.handleBarcode( this.ncLineItem.dispPnSn,
+            value => {
+                this.ncLineItem.dispPn = value;
+            },
+            value => {
+                this.ncLineItem.dispPnSn = value;
+            } );
     }
 
     loadDefectCodeBasedOnDefLocation () {
@@ -1935,7 +1944,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.ncData.serialized) {
+        if ( this.serialAssignGridData && this.ncData.serialized ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
