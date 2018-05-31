@@ -17,6 +17,7 @@ class CorrectiveActionController extends ComponentController {
         this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
         this.getPwadmin();
+        this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -26,6 +27,16 @@ class CorrectiveActionController extends ComponentController {
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         } );
+    }
+
+    getUserHasEditAccess ( thisScope ) {
+        $log.info( 'getUserHasEditAccess: ', thisScope );
+
+        if ( thisScope.userData.restrictSupplier ) {
+            return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.PStsDiscrepancy336 ) && thisScope.userData.menuAccessMap.PStsDiscrepancy336.accessType == 'E' );
+        } else {
+            return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.CAtsDiscrepancy336 ) && thisScope.userData.menuAccessMap.CAtsDiscrepancy336.accessType == 'E' );
+        }
     }
 
     setHeaderInfo ( rowData, thisScope ) {
@@ -43,6 +54,7 @@ class CorrectiveActionController extends ComponentController {
             thisScope.casn = rowData.casn;
         }
     }
+
     getPwadmin () {
         let params = {
             "loginId":      this.userData.loginId,
@@ -198,76 +210,94 @@ class CorrectiveActionController extends ComponentController {
     }
 
     //navigation
-    prevRecord () {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex > 0 ) {
-            this.unlockCa( this.domain.getSelectedListRow().casn );
-            this.domain.currentCaRecordIndex--;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+    navigateCaRecord ( indexMove ) {
+        if ( this.domain.currentGridResults ) {
+            if ( indexMove == 0 ) {
+                this.selectCaGridRow( 0 );
+            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
+                this.selectCaGridRow( this.domain.currentGridResults.length - 1 );
+            } else {
+                this.selectCaGridRow( this.domain.currentCaRecordIndex + indexMove );
+            }
         }
+    }
+
+    selectCaGridRow ( index ) {
+        if ( index > -1 ) {
+            this.unlockCa( this.domain.getSelectedListRow().casn );
+            this.domain.currentCaRecordIndex = index;
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+        }
+    }
+
+    prevRecord () {
+        this.navigateCaRecord ( -1 );
     }
 
     nextRecord () {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex < this.domain.currentGridResults.length - 1 ) {
-            this.unlockCa( this.domain.getSelectedListRow().casn );
-            this.domain.currentCaRecordIndex++;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-        }
+        this.navigateCaRecord ( 1 );
     }
 
     firstRecord () {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-            this.unlockCa( this.domain.getSelectedListRow().casn );
-            this.domain.currentCaRecordIndex = 0;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-        }
+        this.navigateCaRecord ( 0 );
     }
 
     lastRecord () {
-        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-            this.unlockCa( this.domain.getSelectedListRow().casn );
-            this.domain.currentCaRecordIndex = this.domain.currentGridResults.length - 1;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-        }
+        this.navigateCaRecord( this.domain.currentGridResults.length );
     }
 
-    setRecord ( record, scope ) {
-        this.setHeaderInfo( record, scope );
+    setCurrentRecord ( record, scope ) {
+        // this.setHeaderInfo( record, scope );
         this.domain.setSelectedListRow( record );
         this.domain.setCaRecord( "" );
         this.domain.setCaType( "" );
         this.correctiveactionservice.getCaData( record )
             .then( data => {
                 if ( !data.message || data.messageType === 'INFO' ) {
-                    this.domain.setDomainData( data );
+                    this.updateDomainData( data, scope );
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
     }
 
-    allowFirst () {
-        let result = ( this.domain.currentCaRecordIndex > 0 ? true : false );
-        return result;
+    updateDomainData ( data, scope ) {
+        this.formatDatesUX( data.caResults );
+        this.domain.setDomainData( data, scope );
+        this.setHeaderInfo( data.caResults, scope );
+    }
+
+    formatDatesUX ( caRecord ) {
+        if ( caRecord ) {
+            caRecord.dateIdentified = caRecord.dateIdentified ? this.frmtDateToDate( caRecord.dateIdentified ) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? this.frmtDateToDate( caRecord.caDateReq ) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.frmtDateToDate( caRecord.dateResponseReceived ) : null;
+            caRecord.caExtension = caRecord.caExtension ? this.frmtDateToDate( caRecord.caExtension ) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? this.frmtDateToDate( caRecord.customerDueDate ) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.frmtDateToDate( caRecord.dateSubmitToCust ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.frmtDateToDate( caRecord.dateModified ) : null;
+            caRecord.caDateCreat = caRecord.caDateCreat ? this.frmtDateToDate( caRecord.caDateCreat ) : null;
+        }
+    }
+
+    formatDatesDB ( caRecord ) {
+        if ( caRecord ) {
+            caRecord.dateIdentified = caRecord.dateIdentified ? this.dateToFrmtDate( caRecord.dateIdentified ) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? this.dateToFrmtDate( caRecord.caDateReq ) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.dateToFrmtDate( caRecord.dateResponseReceived ) : null;
+            caRecord.caExtension = caRecord.caExtension ? this.dateToFrmtDate( caRecord.caExtension ) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? this.dateToFrmtDate( caRecord.customerDueDate ) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.caDateCreat = caRecord.caDateCreat ? this.dateToFrmtDate( caRecord.caDateCreat ) : null;
+        }
     }
 
     allowPrev () {
-        let result = ( this.domain.currentCaRecordIndex > 0 ? true : false );
-        return result;
+        return ( this.domain.currentGridResults && this.domain.currentCaRecordIndex > 0 ? true : false );
     }
 
     allowNext () {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result = ( this.domain.currentCaRecordIndex < ( this.domain.currentGridResults.length - 1 ) ? true : false );
-        }
-        return result;
-    }
-
-    allowLast () {
-        let result = false;
-        if ( this.domain.currentGridResults ) {
-            result = ( this.domain.currentCaRecordIndex < ( this.domain.currentGridResults.length - 1 ) ? true : false );
-        }
-        return result;
+        return ( this.domain.currentGridResults && this.domain.currentCaRecordIndex < ( this.domain.currentGridResults.length - 1 ) ? true : false );
     }
 
     canSaveOrCancelCA () {
@@ -296,7 +326,7 @@ class CorrectiveActionController extends ComponentController {
 
     cancelChanges () {
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow() ) {
-            this.setRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
             //this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
@@ -336,6 +366,10 @@ class CorrectiveActionController extends ComponentController {
     navigateToIdentificationTab ( caRecord ) {
         this.setHeaderInfo( caRecord, this.Scope );
         this.navigateToIdentification();
+    }
+
+    objectIsEmpty ( obj ) {
+        return ( !obj || Object.keys( obj ).length <= 0 );
     }
 
     caTypeSelectOKClick () {

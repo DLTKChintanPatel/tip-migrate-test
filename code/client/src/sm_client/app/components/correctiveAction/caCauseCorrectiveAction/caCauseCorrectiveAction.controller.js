@@ -2,7 +2,6 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -29,34 +28,34 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.isCaViewOnly = false;
         this.isFromCaUIConfig = false;
         this.standardTextGridContainer = "standardTextGridContainer";
-        this.standardTextGridData = []
+        this.standardTextGridData = [];
         this.defaultContacts = [];
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
         this.isCreateApprovalGroup = false;
-        $scope.$on('tip:logout', (event) => {
+
+        let self = this;
+        $scope.$on( 'tip:logout', () => {
             $log.info("caCause tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {
-                this.logout(true);
+                self.logout( true );
             } else {
-                this.springlogout();
+                self.springlogout();
             }
         });
-        let self = this;
-        $scope.$on('CA_RECORD_CHANGED', function(event,arg){
-            self.$state.go(self.stateName, {}, {reload: self.stateName});
+        $scope.$on( 'CA_RECORD_CHANGED', function () {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             self.activate();
         });
-        $scope.$on('CA_RECORD_SAVE', function(event,arg){
+        $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
         });
-
 
         this.activate();
 
@@ -78,152 +77,152 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawerView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
+            "stop":        () => {
+                this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
         this.sortableOptionsGeneralView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.generalView.map(function (i) {
+            "stop":        () => {
+                this.generalView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
          this.sortableOptionsSubTierSupplierView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.subTierSupplierView.map(function (i) {
+            "stop":        () => {
+                this.subTierSupplierView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
         this.sortableOptionsCauseDescriptionView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.causeDescriptionView.map(function (i) {
+            "stop":        () => {
+                this.causeDescriptionView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
         this.sortableOptionsCorrectiveActionDescView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.correctiveActionDescView.map(function (i) {
+            "stop":        () => {
+                this.correctiveActionDescView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
          this.sortableOptionsPreventiveActionDescView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.preventiveActionDescView.map(function (i) {
+            "stop":        () => {
+                this.preventiveActionDescView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
          this.sortableOptionsRootCauseView = {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.rootCauseView.map(function (i) {
+            "stop":        () => {
+                this.rootCauseView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
          this.sortableOptionsPermanentView= {
-            connectWith: '#CACauseParentId .tipitem',
+            "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.permanentView.map(function (i) {
+            "stop":        () => {
+                this.permanentView.map( function ( i ) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
 
         this.sortableOptionsSubTierSupplierView = {
-            disabled : true
-        }
+            "disabled": true
+        };
         this.sortableOptionsCauseDescriptionView = {
-            disabled : true
-        }
+            "disabled": true
+        };
         this.sortableOptionsCorrectiveActionDescView = {
-            disabled : true
-        }
+            "disabled": true
+        };
         this.sortableOptionsPreventiveActionDescView = {
-            disabled : true
-        }
+            "disabled": true
+        };
         this.sortableOptionsRootCauseView = {
-            disabled : true
-        }
+            "disabled": true
+        };
         this.sortableOptionsPermanentView = {
-            disabled : true
-        }
+            "disabled": true
+        };
 
         //Disable drag and drop when accessType is 'N' or 'V'
         if(this.userData.isWebAdmin == false){
             this.sortableOptionsAdminDrawerView = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableOptionsGeneralView = {
-                disabled : true
+                "disabled": true
+            };
             }
         }
-    }
 
     initAttachmentBars() {
         this.causeAttachSettings = {
-            isViewOnly: false,
-            moduleType: "CA",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.correctiveActionAttachSettings = {
-            isViewOnly: false,
-            moduleType: "CA",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.preventiveActionAttachSettings = {
-            isViewOnly: false,
-            moduleType: "CA",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.standardTextAttachSettings = {
-            isViewOnly: true,
-            moduleType: "CA",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          true,
+            "moduleType":          "CA",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.causeAttachSettings);
@@ -234,7 +233,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, permanentView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
-        this.assignUILayoutDataSources(subTierSupplierView)
+        this.assignUILayoutDataSources( subTierSupplierView );
         this.assignUILayoutDataSources(causeDescriptionView);
         this.assignUILayoutDataSources(correctiveActionDescView);
         this.assignUILayoutDataSources(preventiveActionDescView);
@@ -249,250 +248,249 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         ];
         this.generalView = [
             {
-                id: "caLetter",
-                elementType: "input",
-                displayLabelID: "LETTER",
-                isVisible: true,
-                isReadOnly: true,
-                width: 'col-xs-6 col-sm-3 col-md-2',
-                dataSourceName: "caLineItem",
-                bindValue: "caLetter",
+                "id":             "caLetter",
+                "elementType":    "input",
+                "displayLabelID": "LETTER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-2',
+                "dataSourceName": "caLineItem",
+                "bindValue":      "caLetter",
             },
             {
-                id: "letterHighest",
-                elementType: "input",
-                displayLabelID: "HIGHEST_LETTER",
-                isVisible: true,
-                isReadOnly: true,
-                width: 'col-xs-6 col-sm-3 col-md-2',
-                dataSourceName: "scope",
-                bindValue: "letterHighest",
+                "id":             "letterHighest",
+                "elementType":    "input",
+                "displayLabelID": "HIGHEST_LETTER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "width":          'col-xs-6 col-sm-3 col-md-2',
+                "dataSourceName": "scope",
+                "bindValue":      "letterHighest",
             },
             {
-                id: "revisedBy",
-                elementType: "input",
-                displayLabelID: "REVISED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "revisedBy",
-                isDrilldown: true,
-                drilldownClickEventName: "drilldownRevisedBy"
+                "id":                      "revisedBy",
+                "elementType":             "input",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "revisedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownRevisedBy"
             },
             {
-                id: "revisedDate",
-                elementType: "input",
-                displayLabelID: "DATE_REVISED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "revisedDate",
+                "id":             "revisedDate",
+                "elementType":    "input",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "revisedDate",
             },
             {
-                id: "actionDueDate",
-                elementType: "date",
-                displayLabelID: "ACTION_DUE_DATE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "actionDueDate",
+                "id":             "actionDueDate",
+                "elementType":    "date",
+                "displayLabelID": "ACTION_DUE_DATE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "actionDueDate",
             },
             {
-                id: "causeCode",
-                elementType: "dropdownInputCombo",
-                displayLabelID: "CAUSE_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                dataSourceName: "caLineItem",
-                dropdownselection: "causeCodeList",
-                bindValue: "causeCode",
-                inputBindValue: "causeCodeDescription",
-                ngChangeEventName: "updateCauseCodeDescription",
+                "id":                "causeCode",
+                "elementType":       "dropdownInputCombo",
+                "displayLabelID":    "CAUSE_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "dataSourceName":    "caLineItem",
+                "dropdownselection": "causeCodeList",
+                "bindValue":         "causeCode",
+                "inputBindValue":    "causeCodeDescription",
+                "ngChangeEventName": "updateCauseCodeDescription",
             },
             {
-                id: "correctCode",
-                elementType: "dropdownInputCombo",
-                displayLabelID: "CA_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                dataSourceName: "caLineItem",
-                dropdownselection: "correctCodeList",
-                bindValue: "correctCode",
-                inputBindValue: "correctCodeDescription",
-                ngChangeEventName: "updateCorrectCodeDescription",
+                "id":                "correctCode",
+                "elementType":       "dropdownInputCombo",
+                "displayLabelID":    "CA_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "dataSourceName":    "caLineItem",
+                "dropdownselection": "correctCodeList",
+                "bindValue":         "correctCode",
+                "inputBindValue":    "correctCodeDescription",
+                "ngChangeEventName": "updateCorrectCodeDescription",
             },
             {
-                id: "costOfQuality",
-                elementType: "input",
-                displayLabelID: "COST_OF_QUALITY",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "costOfQuality",
+                "id":             "costOfQuality",
+                "elementType":    "input",
+                "displayLabelID": "COST_OF_QUALITY",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "costOfQuality",
             },
             {
-                id: "preventiveAction",
-                elementType: "checkbox",
-                displayLabelID: "PREVENTIVE_ACTION",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "preventiveAction",
+                "id":             "preventiveAction",
+                "elementType":    "checkbox",
+                "displayLabelID": "PREVENTIVE_ACTION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "preventiveAction",
             },
             {
-                id: "correctiveAction",
-                elementType: "checkbox",
-                displayLabelID: "CORRECTIVE_ACTION",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "correctiveAction",
+                "id":             "correctiveAction",
+                "elementType":    "checkbox",
+                "displayLabelID": "CORRECTIVE_ACTION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "correctiveAction",
             },
             {
-                id: "detailTaskPlanReq",
-                elementType: "checkbox",
-                displayLabelID: "DETAIL_TASK_PLAN",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "detailTaskPlanReq",
-                ngChangeEventName: "activateTaskPlanning",
+                "id":                "detailTaskPlanReq",
+                "elementType":       "checkbox",
+                "displayLabelID":    "DETAIL_TASK_PLAN",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "caLineItem",
+                "bindValue":         "detailTaskPlanReq",
+                "ngChangeEventName": "activateTaskPlanning",
             },
-
 
         ];
         this.subTierSupplierView = [
               {
-                id: "subtierSupplier",
-                elementType: "dropdown",
-                displayLabelID: "SUBTIER_SUPPLIER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                dropdownselection: "subtierSupplierList",
-                bindValue: "subtierSupplier",
+                "id":                "subtierSupplier",
+                "elementType":       "dropdown",
+                "displayLabelID":    "SUBTIER_SUPPLIER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "caLineItem",
+                "dropdownselection": "subtierSupplierList",
+                "bindValue":         "subtierSupplier",
             }
 
         ];
         this.causeDescriptionView = [
             {
-                id: "causeDescription",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "ROOT_CAUSE_ANALYSIS",
-                isVisible: true,
-                isReadOnly: false,
-                width: 'col-xs-12 col-sm-12 col-md-12',
-                dataSourceName: "caLineItem",
-                bindValue: "causeDescription",
-                attachmentSettingsName: "causeAttachSettings",
-                attachmentSaveEventName: "saveCauseAttachments",
-                ngChangeEventName: "updateCauseDescription",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      "causeDescription",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "ROOT_CAUSE_ANALYSIS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "width":                   'col-xs-12 col-sm-12 col-md-12',
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "causeDescription",
+                "attachmentSettingsName":  "causeAttachSettings",
+                "attachmentSaveEventName": "saveCauseAttachments",
+                "ngChangeEventName":       "updateCauseDescription",
+                "zoomMemoEventName":       "openZoomMemoForm"
             },
 
         ];
 
         this.correctiveActionDescView = [
              {
-                id: "correctiveActionDescription",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "CORRECTIVE_ACTION_DESCRIPTION",
-                isVisible: true,
-                isReadOnly: false,
-                width: 'col-xs-12 col-sm-12 col-md-12',
-                dataSourceName: "caLineItem",
-                bindValue: "correctiveActionDescription",
-                attachmentSettingsName: "correctiveActionAttachSettings",
-                attachmentSaveEventName: "saveCorrectiveActionAttachments",
-                ngChangeEventName: "updateCorrectiveActionDescription",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      "correctiveActionDescription",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "CORRECTIVE_ACTION_DESCRIPTION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "width":                   'col-xs-12 col-sm-12 col-md-12',
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "correctiveActionDescription",
+                "attachmentSettingsName":  "correctiveActionAttachSettings",
+                "attachmentSaveEventName": "saveCorrectiveActionAttachments",
+                "ngChangeEventName":       "updateCorrectiveActionDescription",
+                "zoomMemoEventName":       "openZoomMemoForm"
             },
 
         ];
 
          this.preventiveActionDescView = [
              {
-                id: "preventiveActionDescription",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "PREVENTIVE_ACTION_DESCRIPTION",
-                isVisible: true,
-                isReadOnly: false,
-                width: 'col-xs-12 col-sm-12 col-md-12',
-                dataSourceName: "caLineItem",
-                bindValue: "preventiveActionDescription",
-                attachmentSettingsName: "preventiveActionAttachSettings",
-                attachmentSaveEventName: "savePreventiveActionAttachments",
-                ngChangeEventName: "updatePreventiveActionDescription",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      "preventiveActionDescription",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "PREVENTIVE_ACTION_DESCRIPTION",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "width":                   'col-xs-12 col-sm-12 col-md-12',
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "preventiveActionDescription",
+                "attachmentSettingsName":  "preventiveActionAttachSettings",
+                "attachmentSaveEventName": "savePreventiveActionAttachments",
+                "ngChangeEventName":       "updatePreventiveActionDescription",
+                "zoomMemoEventName":       "openZoomMemoForm"
             },
 
         ];
 
          this.rootCauseView = [
             {
-                id: "rcaDefined",
-                elementType: "checkbox",
-                displayLabelID: "RCA_DEFINED",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "rcaDefined",
-                ngChangeEventName: "setResetRcaDefined",
+                "id":                "rcaDefined",
+                "elementType":       "checkbox",
+                "displayLabelID":    "RCA_DEFINED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "caLineItem",
+                "bindValue":         "rcaDefined",
+                "ngChangeEventName": "setResetRcaDefined",
             },
              {
-                id: "rcaPerformedBy",
-                elementType: "input",
-                displayLabelID: "RCA_PERFORMED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "rcaPerformedBy",
-                isDrilldown: true,
-                drilldownClickEventName: "drilldownRCAPerformedBy"
+                "id":                      "rcaPerformedBy",
+                "elementType":             "input",
+                "displayLabelID":          "RCA_PERFORMED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "rcaPerformedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownRCAPerformedBy"
             },
             {
-                id: "dateRcaDefined",
-                elementType: "input",
-                displayLabelID: "DATE_RCA_DEFINED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "dateRcaDefined",
+                "id":             "dateRcaDefined",
+                "elementType":    "input",
+                "displayLabelID": "DATE_RCA_DEFINED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "dateRcaDefined",
             }
         ];
 
         this.permanentView = [
             {
-                id: "pcaDefined",
-                elementType: "checkbox",
-                displayLabelID: "PCA_DEFINED",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "caLineItem",
-                bindValue: "pcaDefined",
-                ngChangeEventName: "setResetPcaDefined",
+                "id":                "pcaDefined",
+                "elementType":       "checkbox",
+                "displayLabelID":    "PCA_DEFINED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "caLineItem",
+                "bindValue":         "pcaDefined",
+                "ngChangeEventName": "setResetPcaDefined",
             },
             {
-                id: "pcaPerformedBy",
-                elementType: "input",
-                displayLabelID: "PCA_PERFORMED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "pcaPerformedBy",
-                isDrilldown: true,
-                drilldownClickEventName: "drilldownPcaPerformedBy"
+                "id":                      "pcaPerformedBy",
+                "elementType":             "input",
+                "displayLabelID":          "PCA_PERFORMED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "pcaPerformedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownPcaPerformedBy"
             },
             {
-                id: "datePcaDefined",
-                elementType: "input",
-                displayLabelID: "DATE_PCA_COMPLETE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "caLineItem",
-                bindValue: "datePcaDefined",
+                "id":             "datePcaDefined",
+                "elementType":    "input",
+                "displayLabelID": "DATE_PCA_COMPLETE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "caLineItem",
+                "bindValue":      "datePcaDefined",
             },
 
         ];
@@ -515,7 +513,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if(this.caRecord && this.caRecord.casn > 0){
             super.lockCa(this.caRecord.casn);
         }
-
     }
 
      /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
@@ -529,44 +526,45 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
         }
         this.loadUILayout();
-
     }
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
         if(this.caType){
             if(this.caType.disableTaskPlan === 'T'){
-                this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+                this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
             }else{
-                this.lookUpUIElementById["detailTaskPlanReq"].isVisible = true;
+                this.lookUpUIElementById.detailTaskPlanReq.isVisible = true;
             }
-            this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = false
+            this.lookUpUIElementById.detailTaskPlanReq.isReadOnly = false;
             if(this.caType.allowTypeEditTaskPlanReq == "F" || this.isCaViewOnly == true){
-                this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
+                this.lookUpUIElementById.detailTaskPlanReq.isReadOnly = true;
             }
-            this.caType.typeStyle === 'T'? this.lookUpUIElementById["causeDescription"].displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById["causeDescription"].displayLabelID = "ROOT_CAUSE_ANALYSIS";
-            this.caType.typeStyle === 'T'? this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
-            this.caType.typeStyle === 'T'? this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
         }
     }
 
     populateCodes() {
         this.caLineItem.causeCodeList = [];
+        var i = 0;
+
         if(this.caDomainData.caCauseCodes){
-            for(var i=0; i < this.caDomainData.caCauseCodes.length; i++){
+            for ( i = 0; i < this.caDomainData.caCauseCodes.length; i++ ) {
                 this.caLineItem.causeCodeList.push(this.caDomainData.caCauseCodes[i].causeCode);
             }
         }
         this.caLineItem.correctCodeList = [];
         if(this.caDomainData.caCode){
-            for(var i=0; i < this.caDomainData.caCode.length; i++){
+            for ( i = 0; i < this.caDomainData.caCode.length; i++ ) {
                 this.caLineItem.correctCodeList.push(this.caDomainData.caCode[i].correctCode);
             }
         }
         this.caLineItem.subtierSupplierList = [];
         if(this.caDomainData.subtierSuppliers){
             this.caLineItem.subtierSupplierList.push("");
-            for(var i=0; i < this.caDomainData.subtierSuppliers.length; i++){
+            for ( i = 0; i < this.caDomainData.subtierSuppliers.length; i++ ) {
                 this.caLineItem.subtierSupplierList.push(this.caDomainData.subtierSuppliers[i]);
             }
         }
@@ -578,11 +576,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
         }
         let params = {
-            calineCaCoList: caLineList,
-            casn:   this.caRecord.casn,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId
-        }
+            "calineCaCoList": caLineList,
+            "casn":           this.caRecord.casn,
+            "businessUnit":   this.userData.businessUnit,
+            "loginId":        this.userData.loginId
+        };
 
         this.domain.clearMemoText();
 
@@ -616,7 +614,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if (this.scope.currentNumber <= 0) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveData().then( () => {
             this.scope.currentNumber--;
             this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
             this.updateViews();
@@ -628,7 +626,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
             return;
         }
-        this.saveData().then(data => {
+        this.saveData().then( () => {
             this.scope.currentNumber++;
             this.caLineItem = this.getCALine(this.caDomainData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
             this.updateViews();
@@ -682,9 +680,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     drawAsterisks() {
-        let caType = this.caIdentificationData.caTypes;
-        this.lookUpUIElementById["causeCode"].isRequired = true;
-        this.lookUpUIElementById["correctCode"].isRequired = this.caLineItem.detailTaskPlanReq === 'T'? false : true;
+        this.lookUpUIElementById.causeCode.isRequired = true;
+        this.lookUpUIElementById.correctCode.isRequired = this.caLineItem.detailTaskPlanReq === 'T' ? false : true;
     }
 
     updateMemosTextForLetter() {
@@ -703,10 +700,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     loadMemoTextForLetter(){
         let causeMemoReqDto = {
-            moduleType: "CA",
-            rStatus: "A",
-            mtsn: this.caLineItem.causeMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "CA",
+            "rStatus":      "A",
+            "mtsn":         this.caLineItem.causeMtsn,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (causeMemoReqDto.mtsn != null && causeMemoReqDto.mtsn != 0) {
@@ -726,10 +723,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
 
         let correctMemoReqDto = {
-            moduleType: "CA",
-            rStatus: "A",
-            mtsn: this.caLineItem.correctMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "CA",
+            "rStatus":      "A",
+            "mtsn":         this.caLineItem.correctMtsn,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (correctMemoReqDto.mtsn != null && correctMemoReqDto.mtsn != 0) {
@@ -749,10 +746,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
 
         let preventMemoReqDto = {
-            moduleType: "CA",
-            rStatus: "A",
-            mtsn: this.caLineItem.preventMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "CA",
+            "rStatus":      "A",
+            "mtsn":         this.caLineItem.preventMtsn,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (preventMemoReqDto.mtsn != null && preventMemoReqDto.mtsn != 0) {
@@ -822,9 +819,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if(this.caLineItem.detailTaskPlanReq === 'T'){
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            this.lookUpUIElementById["correctCode"].isReadOnly = true;
+            this.lookUpUIElementById.correctCode.isReadOnly = true;
         }else{
-            this.lookUpUIElementById["correctCode"].isReadOnly = this.isCaViewOnly;
+            this.lookUpUIElementById.correctCode.isReadOnly = this.isCaViewOnly;
         }
         this.drawAsterisks();
     }
@@ -880,29 +877,27 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             if(!this.userData.restrictSupplier){
                 if(!this.userData.menuAccessMap.CAtsCauseCorrect336){
                     this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WCA;
-                    this.$state.go('error', { data: this.warningMessage });
+                    this.$state.go( 'error', { "data": this.warningMessage } );
                 } else if( this.userData.menuAccessMap.CAtsCauseCorrect336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
-            }
-            else if(this.userData.restrictSupplier){
+            } else if ( this.userData.restrictSupplier ) {
                 if(!this.userData.menuAccessMap.PStsCauseCorrect336){
                     this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WCA;
-                    this.$state.go('error', { data: this.warningMessage });
+                    this.$state.go( 'error', { "data": this.warningMessage } );
                 } else if( this.userData.menuAccessMap.PStsCauseCorrect336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
-
           }
     }
 
     process() {
-        this.saveData().then(data => {
+        this.saveData().then( () => {
             if(this.validateCaLines()){
                 this.processToWA();
             }
-        })
+        } );
     }
 
     validateCaLines() {
@@ -931,17 +926,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     processToWA(){
         let params = {
-            nextState: 'WA',
-            currentState: this.caRecord.caStatus,
-            casn: this.caRecord.casn,
-            caType: this.caType.type,
-            enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
-            locateCode: this.caRecord.caLocation,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            isCreateApprovalGroup: false,
-            isInternalUser: this.internalUser
-        }
+            "nextState":                  'WA',
+            "currentState":               this.caRecord.caStatus,
+            "casn":                       this.caRecord.casn,
+            "caType":                     this.caType.type,
+            "enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true : false,
+            "locateCode":                 this.caRecord.caLocation,
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    this.userData.loginId,
+            "isCreateApprovalGroup":      false,
+            "isInternalUser":             this.internalUser
+        };
         this.processCa(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -957,7 +952,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         openPersonApprovalGroupModal(this,"CA_APPROVALS");
                     }else{
                     this.caIdentificationData.caResults = data.caRecord;
-                    this.$state.go('app.correctiveaction.caapprovals', params)
+                    this.$state.go( 'app.correctiveaction.caapprovals', params );
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                     super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
                     }
@@ -968,19 +963,19 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     createCAApprovalGroup(newWhoResp){
         if(newWhoResp){
             let params = {
-                    nextState: 'WA',
-                    currentState: this.caRecord.caStatus,
-                    casn: this.caRecord.casn,
-                    caType: this.caType.type,
-                    enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
-                    locateCode: this.caRecord.caLocation,
-                    businessUnit: this.userData.businessUnit,
-                    loginId: this.userData.loginId,
-                    isCreateApprovalGroup: true,
-                    groupId: newWhoResp,
-                    isInternalUser: true
+                "nextState":                  'WA',
+                "currentState":               this.caRecord.caStatus,
+                "casn":                       this.caRecord.casn,
+                "caType":                     this.caType.type,
+                "enableApprovalByLocateCode": this.caType.enableApprovalRelation == 'T' ? true : false,
+                "locateCode":                 this.caRecord.caLocation,
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    this.userData.loginId,
+                "isCreateApprovalGroup":      true,
+                "groupId":                    newWhoResp,
+                "isInternalUser":             true
 
-            }
+            };
             this.processCa(params).then(data => {
                     let message = data.message;
                     if (message) {
@@ -994,7 +989,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         angular.element('#findAssigneeModel').modal('hide');
                         this.caIdentificationData.caResults = data.caRecord;
                         super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
-                        this.$state.go('app.correctiveaction.caapprovals', params)
+                    this.$state.go( 'app.correctiveaction.caapprovals', params );
                     }
             });
         }
@@ -1005,12 +1000,12 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType()? this.domain.getCaType().type : null);
         let caTypeRev = this.caRecord ? this.caRecord.typeRev : (this.domain.getCaType()? this.domain.getCaType().typeRev : null);
         let params = {
-            loginId : this.userData.loginId,
-            screenName : this.name,
-            typeCode: caType,
-            typeRev: caTypeRev,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     caType,
+            "typeRev":      caTypeRev,
+            "businessUnit": this.userData.businessUnit
+        };
         super.loadUILayout(params).then(result =>{
             if(result && angular.isString(result.layoutObject)){
                 this.defaultUiFields();
@@ -1044,8 +1039,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         this.permanentView = this.mergeUiLayout(uiLayoutObj.permanentView, this.permanentView, allSavedElements, allDefaultElements);
                     }
                 }
-            }
-            else{
+            } else {
                 this.defaultUiFields();
                 $log.info("using default UI Layout for screen:"+params.screenName+" type:"+caType);
                 if (result && result.message) {
@@ -1057,10 +1051,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.domain.getIsStateFromCaUIConfig() == true){
                 // this.setScreenViewOnly();
-                this.isCaViewOnly = true
+                this.isCaViewOnly = true;
                 this.isFromCaUIConfig = true;
-            }
-            else if(this.caRecord){
+            } else if ( this.caRecord ) {
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
@@ -1083,17 +1076,17 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
         let permanentView = this.getViewWithoutDataSources(this.permanentView);
 
-        let uiLayout = {adminDrawerView: adminDrawerView, generalView: generalView, subTierSupplierView: subTierSupplierView, causeDescriptionView: causeDescriptionView, correctiveActionDescView: correctiveActionDescView, preventiveActionDescView: preventiveActionDescView, rootCauseView: rootCauseView, permanentView: permanentView};
+        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "permanentView": permanentView };
         let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
 
         let params = {
-            loginId : this.userData.loginId,
-            screenName : this.name,
-            typeCode: this.caType.type,
-            typeRev: this.caType.typeRev,
-            businessUnit: this.userData.businessUnit,
-            layoutObject: uiLayoutString
-        }
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.caType.type,
+            "typeRev":      this.caType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
             if(result.message){
@@ -1109,11 +1102,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openTaskPlanning() {
-        this.saveData().then(data => {
+        this.saveData().then( () => {
             let params = {
-                currentLetter: this.caLineItem.caLetter,
-                fromState: this.$state.current.name
-            }
+                "currentLetter": this.caLineItem.caLetter,
+                "fromState":     this.$state.current.name
+            };
             this.$state.go('app.correctiveaction.cataskplan', params);
         });
     }
@@ -1124,10 +1117,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "supplier": this.caRecord.caSupplier,
                 "siteCode": this.caRecord.siteCode,
                 "businessUnit": this.caRecord.businessUnit
-            }
+            };
             this.dataService.getSupplierDefaultContacts(params).then(data =>{
                 if (data.data.message){
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     angular.element('#warningMess').modal('show');
                 } else {
                     if ( data.data.contactList.length > 0 ) {
@@ -1151,7 +1144,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 openReassignModal(this.caType, this, "CA");
             }
         } else {
-            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST;
             angular.element('#warningMess').modal('show');
         }
     }
@@ -1159,60 +1152,57 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     reassignCa(newWhoResp){
         if(!this.isNullOrEmpty(this.caRecord.casn)  && this.caRecord.casn != 0){
             let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: this.caRecord.caSupplier,
-                casn: this.caRecord.casn,
-                reassignComntText: this.reassignComntText? this.reassignComntText : null ,
-                newCaWhoResp: newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
+                "businessUnit":      this.userData.businessUnit,
+                "supplierNumber":    this.caRecord.caSupplier,
+                "casn":              this.caRecord.casn,
+                "reassignComntText": this.reassignComntText ? this.reassignComntText : null,
+                "newCaWhoResp":      newWhoResp,
+                "isSupplier":        this.userData.restrictSupplier ? true : false
+            };
             this.dataService.reassignCa(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
-                }
-                else{
+                } else {
                     this.updateCaRecordFieldAfterReassign(data.data.caRecord);
                     this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element('#warningMess').modal('show');
                 }
             });
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+        } else {
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST;
             angular.element('#warningMess').modal('show');
         }
     }
 
     updateCaRecordFieldAfterReassign(caRecord){
-        this.caRecord.whoModified = caRecord.whoModified
-        this.caRecord.dateModified = caRecord.dataModified
-        this.caRecord.revision = caRecord.revision
-        this.caRecord.nextEscDate = caRecord.nextEscDate
-        this.caRecord.lastEscLoginId = caRecord.lastEscLoginId
-        this.caRecord.caWhoResp = caRecord.caWhoResp
-        this.caRecord.correctPk = caRecord.correctPk
+        this.caRecord.whoModified = caRecord.whoModified;
+        this.caRecord.dateModified = caRecord.dataModified;
+        this.caRecord.revision = caRecord.revision;
+        this.caRecord.nextEscDate = caRecord.nextEscDate;
+        this.caRecord.lastEscLoginId = caRecord.lastEscLoginId;
+        this.caRecord.caWhoResp = caRecord.caWhoResp;
+        this.caRecord.correctPk = caRecord.correctPk;
         super.setHeaderInfo(this.caRecord, this.parentScope);
     }
 
     showStandardText() {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
         let params = {
-            businessUnit : this.userData.businessUnit,
-            caType : this.caIdentificationData.caTypes.type,
-            useCaToStdText : this.caIdentificationData.caTypes.useCaToStdText
-        }
+            "businessUnit":   this.userData.businessUnit,
+            "caType":         this.caIdentificationData.caTypes.type,
+            "useCaToStdText": this.caIdentificationData.caTypes.useCaToStdText
+        };
         this.caCauseCorrectiveActionService.getStandardText(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go( 'error', { "data": data.message } );
                 }else{
                     if(data.standardTexts){
                         this.standardTextGridData = data.standardTexts;
-                    }
-                    else{
-                        this.standardTextGridData = []
+                    } else {
+                        this.standardTextGridData = [];
                     }
                     // this.domain.setCAList(this.caListGridData);
                 }
@@ -1222,35 +1212,35 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     geStandardTextGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caCauseCorrectiveActionService.getStandardTextGridColumns(this.vari[0]);
+        gridConfig.columns = this.caCauseCorrectiveActionService.getStandardTextGridColumns( this.vari[0] );
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             e.component.selectRowsByIndexes(0);
-        }
-        gridConfig['paging'] = {
-            pageSize: 3
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
+        };
+        gridConfig.paging = {
+            "pageSize": 3
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);
             if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                 this.getStandardTextMemo(e.selectedRowsData[0]);
             }
-        }
-        gridConfig['export'] = {
-            enabled: false
-        }
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
         return gridConfig;
     }
 
     getStandardTextMemo(selectedRowData) {
         $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
         let standardTextMemoReqDto = {
-            moduleType: "CA",
-            rStatus: "A",
-            mtsn: selectedRowData.standMessMtsn,
-            businessUnit: selectedRowData.businessUnit
+            "moduleType":   "CA",
+            "rStatus":      "A",
+            "mtsn":         selectedRowData.standMessMtsn,
+            "businessUnit": selectedRowData.businessUnit
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
             this.caCauseCorrectiveActionService.getMemoText(standardTextMemoReqDto)
@@ -1261,7 +1251,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.standardTextModalValue = '';
         }
 
-        this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit
+        this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
@@ -1271,8 +1261,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         if (this.standardTextAttachSettings.attachmentGrp != 0) {
             var copyAttachmentsDTO = {
-                copyFromAttachmentDTO: {},
-                copyToAttachmentDTO: {}
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
             };
 
             copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
@@ -1332,10 +1322,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     openZoomMemoForm(element) {
         $log.info('this.openZoomMemoForm');
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
+        angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm(this);
     }
-
 }
 
 export default caCauseCorrectiveActionController;

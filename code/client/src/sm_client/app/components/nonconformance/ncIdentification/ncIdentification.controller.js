@@ -314,7 +314,6 @@ class NcIdentificationController extends NonconformanceController {
 
     updateViews () {
         $log.info( 'updateViews' );
-        this.lookUpUIElementById.ncSupplier.elementType = this.userData.restrictSupplier ? "dropdown" : "searchableinput";
         this.formatDate();
         this.populateCodes( this.lookUpUIElementById );
         this.ncRecordOrig = angular.copy( this.ncRecord );
@@ -1045,7 +1044,6 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.ncType.editLocationCodeWoReverse );
         this.setElementState( "ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T' );
         this.setElementState( "ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F" );
-        this.setElementState( "ncPnCost", "T", this.ncType.pnValidate, "F" );
         this.setElementState( "ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.ncType.editNcPriorityWoReverse );
         this.setElementState( "ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.ncType.editProgramCodeWoReverse );
         this.setElementState( "ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F" );
@@ -1057,7 +1055,6 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse );
         this.setElementState( "ncSupPn", "F", this.ncType.supplierPartValidate, "F" );
         this.setElementState( "operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F" );
-        this.setElementState( "partExtendedCost", "T", this.ncType.pnValidate, "F" );
         this.setElementState( "partFamily", "F", this.ncType.partFamilyValidate, "F" );
         this.setElementState( "planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F" );
         this.setElementState( "processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.ncType.editProcessCodeWoReverse );
@@ -1076,6 +1073,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
             }
         }
+
+        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? this.ncType.pnValidate : "D";
+        this.setElementState( "ncPnCost", "T", canViewCost, "F" );
+        this.setElementState( "partExtendedCost", "T", canViewCost, "F" );
+
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState( "workOrder", "F", this.ncType.woValidate, "F" );
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
@@ -1607,7 +1609,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        true,
             "dataSourceName":    "ncRecord",
             "bindValue":         "customerNumber",
-            "ngClickEventName":  "openNcCustomerFindForm",
+            "ngClickEventName":  "openCustomerFindForm",
             "ngChangeEventName": "dataModified"
         },
         {
@@ -2628,7 +2630,7 @@ class NcIdentificationController extends NonconformanceController {
         this.dataModified();
     }
 
-    openNcCustomerFindForm () {
+    openCustomerFindForm () {
         angular.element( '#customerQuery' ).modal( 'show' );
         openCustomerFindForm( this );
     }

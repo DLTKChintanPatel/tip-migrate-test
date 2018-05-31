@@ -46,17 +46,17 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}" ng-disabled="vm.serializedRecord || !vm.canSplitRecord()" ng-click="vm.splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
@@ -115,7 +115,7 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                    <button type="button" class="btn btn-primary " ng-click="vm.saveValidations()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
@@ -243,6 +243,25 @@
     </div>
 </div>
 
+<!-- Split OK/Cancel Modal -->
+<div class="modal" id="splitCountForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vm.vari[0].TRACEABLE_SPLIT_QTY}}
+            </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                <label>{{vm.vari[0].QUANTITY}}</label>
+                <input type="number" id="splitCountInput" class="form-control" ng-model="vm.splitCount">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.executeSplit()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Warning Yes/No Modal -->
 <div class="modal" id="warningMessageYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -265,7 +284,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warnClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

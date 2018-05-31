@@ -1093,7 +1093,20 @@ class DataService {
     ipDeleteTool ( params ) {
         return this.doPut( 'IPInspection/deleteTool', params, true );
     }
-
+    getIPInspectListForPartNumber(partNumber) {
+        const params = {
+            "partNumber": partNumber
+        };
+        return this.doPut('ip/getIPInspectListForPartNumber', params, true);
+    }
+    getNCListForPartNumber(partNumber) {
+        const params = {
+            "partNum": partNumber,
+            "businessUnit": this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
+        };
+        return this.doPut('/getNonconformanceList', params, true);
+    }
     sfeSaveTool ( params ) {
         return this.doPut( 'sf/saveTool', params, true );
     }
@@ -1121,8 +1134,8 @@ class DataService {
     getOpenNcSnList ( params ) {
         return this.doPut( 'testInspect/getOpenNcSnList', params );
     }
-    getNotCompleteSnOperations(params){
-        return this.doPut('sf/getNoncompleteSnOperations', params);
+    getNotCompleteSnOperations ( params ) {
+        return this.doPut( 'sf/getNoncompleteSnOperations', params );
     }
 
     getUserFromServer () {
@@ -1612,7 +1625,7 @@ class DataService {
     saveTaskPlans ( params, hideLoadPanel, sync ) {
         if ( sync ) {
             return this.doSyncPut( 'ca/saveTaskPlans', params, hideLoadPanel );
-        } else{
+        } else {
             return this.doPut( 'ca/saveTaskPlans', params, hideLoadPanel );
         }
     }
@@ -1750,7 +1763,7 @@ class DataService {
     saveNcTaskPlans ( params, hideLoadPanel, sync ) {
         if ( sync ) {
             return this.doSyncPut( 'nc/saveNcTaskPlans', params, hideLoadPanel );
-        }else {
+        } else {
             return this.doPut( 'nc/saveNcTaskPlans', params, hideLoadPanel );
         }
     }
@@ -2727,12 +2740,12 @@ class DataService {
     }
 
     getIpNcHistory ( params ) {
-        return this.doPut( '/IPInspection/getIpNcHistory', params);
+        return this.doPut( '/IPInspection/getIpNcHistory', params );
     }
 
-    getNonconformList( params ) {
-        return this.doPut( '/nc/getNonconformList',params);
-    }    getAllCustomElements ( params ) {
+    getNonconformList ( params ) {
+        return this.doPut( '/nc/getNonconformList', params );
+    } getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 

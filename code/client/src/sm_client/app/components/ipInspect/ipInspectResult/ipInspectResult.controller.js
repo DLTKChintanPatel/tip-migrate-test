@@ -26,7 +26,7 @@ class IpInspectResultController extends IpInspectController{
         this.allowPrintLabel = false;
         this.inspectionViewOnly = false;
         this.InspectResultGridContainer = 'ipInspectRedultGridContainer';
-        this.traceableRecord = false;
+        this.serializedRecord = false;
         this.isCreateNcDisable = false;
         this.originalInspectorRemarks = "";
         this.currentInspectorRemarks = "";
@@ -62,6 +62,10 @@ class IpInspectResultController extends IpInspectController{
         this.tScrap = false;
         this.tNcr = false;
         this.tAccept = false;
+        
+        $scope.$on( 'IP_RECORD_SAVE', function () {
+            this.checkClockOff();
+        } );
     }
 
     activate(){
@@ -85,7 +89,15 @@ class IpInspectResultController extends IpInspectController{
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.inspectDetails = data; // TODO
-                self.traceableRecord = ( self.domain.inspectDetails.serialList && self.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is serialized
+                self.traceableRecord = ( self.domain.inspectDetails.serialList && self.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
+                if ( self.traceableRecord ) {
+                    for ( let i = 0; i < self.domain.inspectDetails.serialList.length; i++ ) {
+                        if ( self.domain.inspectDetails.serialList[i].serialNum ) {
+                            self.serializedRecord = true; // are we serialized?
+                            break;
+                        }
+                    }
+                }
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
                 angular.copy(self.domain.inspectDetails, self.domain.origDetails);
@@ -520,76 +532,135 @@ class IpInspectResultController extends IpInspectController{
     }
 
     attachmentBarSetup(){
-
         this.inspectorRemarksAttachSettings = {
-            isViewOnly: false,
-            moduleType: "IP",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.inspectorRemarksAttachSettings);
     }
 
+    canSplitRecord () {
+        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
+            return true;
+        }
+        return false;
+    }
+
+    splitRecord () {
+        angular.element( '#splitCountForm' ).modal( 'show' );
+    }
+
+    executeSplit () {
+        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let selectedQty = selectedRows[0].quantity;
+        let key = selectedRows[0].ipTransactSn;
+        // validate
+        if ( this.splitCount >= selectedQty ) {
+            let str = this.vari[0].TRACEABLE_SPLIT_ERR;
+            this.warningMessage = str.replace( "%1%", selectedQty );
+            angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+            this.domain.focusId = "splitCount";
+            this.warnDispatch = "split";
+            return;
+        }
+        angular.element( '#splitCountForm' ).modal( 'hide' );
+        // do split
+        let newQty = selectedQty - this.splitCount;
+        // create duplicate record
+        // find record
+        let exist = this.domain.inspectDetails.serialList.find ( function ( item ) {
+            return item.ipTransactSn = key;
+        } );
+        // copy
+        let newTrans = angular.copy( exist );
+        // update values
+        newTrans.quantity = this.splitCount;
+        newTrans.ipTransactSn = 0;
+        delete newTrans.ipTransactPk;
+        // add to list
+        this.domain.inspectDetails.serialList.push( newTrans );
+
+        // update existing record
+        exist.quantity = newQty;
+    }
+
+    warnClick () {
+        switch ( this.warnDispatch ) {
+            case "split":
+                setTimeout( "$( '#splitCountInput' ).focus()", 10 );
+                break;
+            default:
+                break;
+        }
+        this.warnDispatch = null;
+    }
+
     enableDisableFields(){
         if(this.inspectionData.ipTypeObj.lockInspectedBy == "F"){
-            this.lookUpUIElementById["inspectedBy"].isReadOnly = false;
+            this.lookUpUIElementById.inspectedBy.isReadOnly = false;
         }
 
         //Todo find inspect start date in typeObject
         if(this.inspectionData.ipTypeObj.alwDtEntOnLot == "T"){
-            this.lookUpUIElementById["inspectStartDate"].isReadOnly = false;
+            this.lookUpUIElementById.inspectStartDate.isReadOnly = false;
         }
+    }
         
+    AcceptAllTraceable(){
+        for(var i=0;i<this.ipInspectResultGridData.length;i++){
+            let qty = this.ipInspectResultGridData[i].quantity;
+            this.ipInspectResultGridData[i].mrpStatus = "A";
+            this.domain.inspectDetails.ipRec.qtyAccepted += qty;
+    }
+        this.calculateOpenQuantity();
+        this.updateButtonStatus( this );
+        this.completionsClick();
     }
 
+    completionsClick(){
 
-    //true for accept all open
-    saveValidations(allOpen){
+        if(this.quantities.openQuantity < 1){
+            if(this.completionValidations() == true){
+                //check Open nc's then save
+                this.checkOpenNc();
+            }else{
+                angular.element('#ipWarningMessageResult').modal('show');
+            }
+        }else{
+            //this.warningMessage = this.vari[0];
+            this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
+            angular.element('#ipWarningMessageResult').modal('show');
+        }
+    }
+
+    completionValidations(){
         var ok = true;
+        this.warningMessage = "";
 
         // inspector remarks are not currently being brought in
-        // if(allOpen == false){
-        //     //Require 1 more more attachments
-        //     if(this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0){
-        //         ok = false;
-        //         this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
-        //     }
-        // }else if(allOpen == true){
-        //     for(var i=0;i<this.inspectionData.serialNumbers.length;i++){
-        //         if(this.inspectionData.serialNumbers.attachmentGrp == 0){
-        //             ok = false;
-        //             this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT;
-        //         }
-        //     }
-        // }
+        if(this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings.attachmentGrp == 0){
+            ok = false;
+            this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage;
+        }
 
         //Check NRC QTY
         if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0){
             ok = false;
-            this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY;
+            this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY + "\n\n" + this.warningMessage;
         }
 
         //Check for missing criteria status
-        if(allOpen == false){
-            if(this.inspectionData.ipTypeObj.statusRequired == "T"){
-                let criteriaCodes = [];
-                for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
-                    if(this.inspectionData.specificCriteriaDTOList[i].critSN == this.ipResultTransRow.serialNum && this.inspectionData.specificCriteriaDTOList[i].operationStatus == null){
-                        criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
-                    }
-                }
-                if(criteriaCodes.length > 0){
-                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
-                    ok = false;
-                }
-            }
-        }else if(allOpen == true){
             if(this.inspectionData.ipTypeObj.statusRequired == "T"){
                 let criteriaCodes = [];
                 for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
@@ -598,54 +669,35 @@ class IpInspectResultController extends IpInspectController{
                     }
                 }
                 if(criteriaCodes.length > 0){
-                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes);
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace("%1%", criteriaCodes) + "\n\n" + this.warningMessage;
                     ok = false;
                 }
             }
-        }
 
         //check for failed criteria without open nc's
         if(this.inspectionData.ipTypeObj.preventCompleteWoNc == "T"){
-            if(allOpen == false){
-                let criteriaCodes = [];
-                if(this.ipResultTransRow.childNcsn == null){
-                    for(var i=0;i<this.inspectionData.specificCriteriaDTOList.length;i++){
-                        if(this.inspectionData.specificCriteriaDTOList[i].critSN == this.ipResultTransRow.serialNum && this.inspectionData.specificCriteriaDTOList[i].failQty > 0){
-                            criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[i].critCode);
-                        }
-                    }
-                }
-                if(criteriaCodes.length > 0){
-                    this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes);
-                    ok = false;
-                }
-
-            }else if(allOpen == true){
                 let criteriaCodes = [];
                 for(var i=0;i<this.ipInspectResultGridData.length;i++){
                     for(var a=0;a<this.inspectionData.specificCriteriaDTOList.length;a++){
-                        if(ipInspectResultGridData[i].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0){
+                    if(this.ipInspectResultGridData[i].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0){
                             criteriaCodes.push(this.inspectionData.specificCriteriaDTOList[a].critCode)
                         }
                     }
                 }
                 if(criteriaCodes.length > 0){
-                    this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes);
+                this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace("%1%", criteriaCodes) + "\n\n" + this.warningMessage;
                     ok = false;
                 }
             }
-        }
-
 
         return ok;
     }
-
 
     checkOpenNc(){
         //Check for open Nc's
 
         let params = {
-            partNumber: this.inspectionData.ipRec.partNumber,
+            "partNumber":   this.inspectionData.ipRec.partNumber,
             serialNumber: this.ipResultTransRow.serialNum,
             businessUnit: this.userData.businessUnit
         } 
@@ -657,7 +709,7 @@ class IpInspectResultController extends IpInspectController{
                     angular.element('#warningMessage').modal('show');
                 } else {
                    if(data.data.ncList.length > 0){
-                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace("%1%", this.data.data.ncList);
+                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace("%1%", data.data.ncList);
                        this.modalContinue = () => {
                         this.modalContinue = () => null;
                         this.modalNo = () => null;
@@ -668,27 +720,49 @@ class IpInspectResultController extends IpInspectController{
                 }
             });   
         }
-        if(this.inspectionData.ipTypeObj.checkForOpenNc = 'P'){
+        else if(this.inspectionData.ipTypeObj.checkForOpenNc = 'P'){
             this.dataService.getNonconformList(params).then(data =>{
                 if (data.message){
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessage').modal('show');
                 } else {
                    if(data.data.ncList.length > 0){
-                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace("%1%", this.data.data.ncList);
+                       this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace("%1%", data.data.ncList);
                        angular.element('#ipWarningMessageResult').modal('show');
                    }
                 }
             });
-
-            
+        }
+        else{
+            this.inspectionCompletion();
         }
 
     }
-
-    //TODO allow continue to completion
+            
     continueWithOpenNc(){
-        return true;
+        angular.element('#ipWarningMessageResult').modal('hide');
+        this.inspectionCompletion();
+        }
+
+    inspectionCompletion(){
+        let params = {
+            ipsn: this.inspectionData.ipRec.ipsn,
+            isCompleting: true,
+            inspStatus: this.inspectionData.ipRec.inspStatus,
+            qtyAccepted: this.inspectionData.ipRec.qtyAccepted,
+            qtyRejected: this.inspectionData.ipRec.qtyScrap,
+            qtyMrb: this.inspectionData.ipRec.qtyMrb,
+            //whoModified: ,
+            hostOrderNumber: this.inspectionData.ipRec.hostOrderNumber,
+            serialNumbers: this.inspectionData.serialList,
+            inspBy: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+    }
+
+        this.ipInspectResultService.ipInspectionSave( params ).then( result =>{
+            console.log(result);
+        });
+
     }
 
     updateNewAcceptedQuantity(){
@@ -829,6 +903,7 @@ class IpInspectResultController extends IpInspectController{
             this.saveInspectionRecord(); //change this to the function that records the completed inspection
         }
     }
+
     saveInspectionRecord(){
         //TODO
     }
@@ -1270,58 +1345,57 @@ class IpInspectResultController extends IpInspectController{
         this.ipHistoryListGridConfig = this.getIpHistoryListGridConfig();
         this.ncHistoryListGridConfig = this.getNcHistoryListGridConfig();
         let params = {
-            partNumber: this.domain.inspectDetails.ipRec.partNumber,
-            ncStatus: "",
-            businessUnit: this.userData.businessUnit
-        }
+            "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
+            "ncStatus":     "",
+            "businessUnit": this.userData.businessUnit
+        };
         this.ipInspectResultService.getIpNcHistory(params).then(data => {
             if ( data.message ) {
-            }
-            else{
+            } else {
                 this.ipHistoryListGridData = data.ipRecords;
                 this.ncHistoryListGridData = data.nonconform;
-                angular.element('#ipNcHistoryModal').modal('show')
+                angular.element( '#ipNcHistoryModal' ).modal( 'show' );
             }
 		});
 	}
 
 getIpHistoryListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ipInspectResultService.getIpHistoryGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['scrolling'] = {
-            mode: "virtual"
-        }
-        gridConfig['height'] = 250        
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig.columns = this.ipInspectResultService.getIpHistoryGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 250;
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);   
-        }
-        gridConfig['onRowClick'] = (e) => {
+        };
+        gridConfig.onRowClick = ( e ) => {
             $log.info('onRowClick', e);
-        }
-        gridConfig['onRowUpdating'] = (e) => {
+        };
+        gridConfig.onRowUpdating = ( e ) => {
             $log.info('onRowUpdating', e); 
-        }      
+        };
         return gridConfig;
     }
 
     getNcHistoryListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ipInspectResultService.getNcHistoryGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['scrolling'] = {
-            mode: "virtual"
-        }
-        gridConfig['height'] = 250       
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig.columns = this.ipInspectResultService.getNcHistoryGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 250;
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);   
-        }
-        gridConfig['onRowClick'] = (e) => {
+        };
+        gridConfig.onRowClick = ( e ) => {
             $log.info('onRowClick', e);
-        }
-        gridConfig['onRowUpdating'] = (e) => {
+        };
+        gridConfig.onRowUpdating = ( e ) => {
             $log.info('onRowUpdating', e); 
-        }      
+        };
         return gridConfig;
     }
               
