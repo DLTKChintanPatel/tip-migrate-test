@@ -19,7 +19,7 @@ class GridController{
                 enabled: true,
                 height: 180,
                 width: 400,
-                mode: 'dragAndDrop',
+                mode: 'select',
                 emptyPanelText: 'A place to hide the columns'
             },
             bindingOptions: {
@@ -52,6 +52,39 @@ class GridController{
             },
             wordWrapEnabled: true
         };
+        DevExpress.ui.dxTreeView.defaultOptions({
+            options: {
+              onInitialized: function(e) {
+                e.component.on("contentReady", function(args) {
+                  args.element
+                    .find(".dx-scrollable")
+                    .data("dxScrollable")
+                    .option("useNative", true);
+                });
+              }
+            }
+          });
+        DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
+            extenders: {
+                controllers: {
+                    columns: {
+                        getChooserColumns: function() {
+                            var result = this._columns;
+                            result.sort(function(column1, column2) {
+                                if(column1.visibleIndex < column2.visibleIndex){
+                                    return -1;
+                                }else if(column1.visibleIndex > column2.visibleIndex){
+                                    return 1;
+                                }else{
+                                    return 0;
+                                }
+                            });
+                            return result;
+                        }
+                    }
+                }
+            } 
+         });
         return this.gridDefaultConfig;
     }
 
