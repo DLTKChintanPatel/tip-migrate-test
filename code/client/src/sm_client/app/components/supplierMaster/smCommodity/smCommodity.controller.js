@@ -123,8 +123,10 @@ activate() {
             'editing.allowDeleting': 'false',//false, 
             'editing.allowAdding': 'false'//false
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smCommodityGridContainer);
             this.gridInstance = e.component;
             var keys = this.gridInstance.getSelectedRowKeys();

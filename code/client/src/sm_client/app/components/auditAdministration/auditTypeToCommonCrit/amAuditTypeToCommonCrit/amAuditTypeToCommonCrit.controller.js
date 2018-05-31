@@ -75,7 +75,9 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
             'editing.allowUpdating': 'vm.gridcanupdate',  
             'editing.allowAdding': false, 
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);   
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amAuditTypeToCommonCritListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
@@ -195,7 +197,9 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);  
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.commonCritListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();

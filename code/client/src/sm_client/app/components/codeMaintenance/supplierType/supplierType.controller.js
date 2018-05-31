@@ -45,15 +45,6 @@ class SupplierTypeController extends CodeMaintenanceController {
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing',e);
             if (e.parentType == 'dataRow' && e.dataField == 'vendorTypeDesc') {

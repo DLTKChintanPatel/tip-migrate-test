@@ -81,8 +81,10 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
             'editing.allowUpdating': 'vm.gridcanupdate',  
             'editing.allowAdding': false, 
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady', e);
+            superOnContentReady(e); 
             let dataGrid = getGridInstance(this.amProcessToCommonCritListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -204,8 +206,10 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             let dataGrid = getGridInstance(this.commonCritListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

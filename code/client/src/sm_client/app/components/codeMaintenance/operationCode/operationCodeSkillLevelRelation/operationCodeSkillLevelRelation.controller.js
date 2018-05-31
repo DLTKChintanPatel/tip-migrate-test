@@ -79,8 +79,10 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             let dataGrid = getGridInstance(this.operationCodeSkillLevelRelationListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
             if(selectedRows && selectedRows.length > 0){

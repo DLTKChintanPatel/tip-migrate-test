@@ -53,9 +53,6 @@ class BidCalculatorController extends ComponentController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] =  { mode: 'cell'};
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',

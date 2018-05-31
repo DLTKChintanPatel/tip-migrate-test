@@ -87,6 +87,7 @@ class ncDiscrepancyController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
+
         this.ncStdDisElement = {
             "id":         "tancstddis",
             "isReadOnly": true,
@@ -446,16 +447,24 @@ class ncDiscrepancyController extends NonconformanceController {
         ];
     }
 
-    handleNcLineItemPartNumberBarcode() {
-        this.handleBarcode(this.ncLineItem.dispPn,
-                           value => { this.ncLineItem.dispPn = value; },
-                           value => { this.ncLineItem.dispPnSn = value; });
+    handleNcLineItemPartNumberBarcode () {
+        this.handleBarcode( this.ncLineItem.dispPn,
+            value => {
+                this.ncLineItem.dispPn = value;
+            },
+            value => {
+                this.ncLineItem.dispPnSn = value;
+            } );
     }
 
-    handleNcLineItemSerialNumberBarcode() {
-        this.handleBarcode(this.ncLineItem.dispPnSn,
-                           value => { this.ncLineItem.dispPn = value; },
-                           value => { this.ncLineItem.dispPnSn = value; });
+    handleNcLineItemSerialNumberBarcode () {
+        this.handleBarcode( this.ncLineItem.dispPnSn,
+            value => {
+                this.ncLineItem.dispPn = value;
+            },
+            value => {
+                this.ncLineItem.dispPnSn = value;
+            } );
     }
 
     loadDefectCodeBasedOnDefLocation () {
@@ -1707,8 +1716,10 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes( 0 );
         };
         // gridConfig['paging'] = {
@@ -1933,7 +1944,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.ncData.serialized) {
+        if ( this.serialAssignGridData && this.ncData.serialized ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
@@ -1969,8 +1980,10 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getStandardDispoGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -2041,8 +2054,10 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = this.ncDiscrepancyService.getLoginIdGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

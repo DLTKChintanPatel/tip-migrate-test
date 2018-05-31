@@ -41,8 +41,10 @@ class ByCommodityCodeController extends ViewMonthlyResultsController{
         gridConfig['columns'] = this.byCommodityCodeService.getCommodityNumberGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e); 
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes(0)
         }
         gridConfig['onSelectionChanged'] = (e) => {    

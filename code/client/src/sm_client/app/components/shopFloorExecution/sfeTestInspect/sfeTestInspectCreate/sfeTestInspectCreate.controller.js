@@ -36,6 +36,23 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         this.activate();
         this.loadCustomElements();
+
+        let self = this;
+        this.$stateParams = $stateParams;
+        $log.info("TestInspect Constructor for[",name,"]");
+        $scope.$on('tip:logout', (event) => {
+            $log.info("sfeTestInspectCreate tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
     }
 
     loadCustomElements() {
@@ -551,8 +568,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     geStandardTextGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig.columns = this.service.getStandardRemarkColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info('onContentReady', e);
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes(0);
         };
         gridConfig.paging = {

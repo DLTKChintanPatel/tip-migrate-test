@@ -375,8 +375,10 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let selectedRow;
     	    if ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord ) {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
@@ -1254,8 +1256,10 @@ class ShopFloorExecutionController extends ComponentController {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getViewTimeGridColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance( self.viewClockedTimeContainer );
             // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
@@ -1643,9 +1647,6 @@ class ShopFloorExecutionController extends ComponentController {
     getShopToolsGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getShopDataCollectionGridColumns( this.vari[0] );
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
@@ -1863,9 +1864,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
-        };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
         };
         // gridConfig['onSelectionChanged'] = (e) => {
         //     $log.info('onSelectionChanged', e);

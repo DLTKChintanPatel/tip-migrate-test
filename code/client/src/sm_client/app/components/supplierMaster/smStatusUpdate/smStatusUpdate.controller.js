@@ -114,9 +114,6 @@ class SmStatusUpdateController extends SupplierMasterController {
                 gridSelectRows(this.smSupplierStatusGridContainer, e.key, false);
             }
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }
