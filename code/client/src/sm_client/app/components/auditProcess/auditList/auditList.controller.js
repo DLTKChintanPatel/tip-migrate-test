@@ -93,15 +93,6 @@ class AuditListController extends AuditProcessController {
 
     }
 
-    getColumnIndex(columns, dataIndex) {
-        debugger;
-        for(let i = 0; i < columns.length; i++){
-            if(columns[i].index == dataIndex){
-                return i;
-            }
-        }
-    }
-
     initDragging($gridElement, self) {
         $(".dx-treeview-node-container").find('.dx-treeview-node').draggable({
             cursor: "move",
@@ -205,10 +196,12 @@ class AuditListController extends AuditProcessController {
                 e.component.state(self.domain.getAuditListState());
             }
         }*/
+        let superOnContentReady = this.gridConfig['onContentReady'];
         this.gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
+
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);
-
           //  let filter =  dataGrid.getCombinedFilter();
          //   $log.info('filter', filter);
          //   filter = ['auditStatus', '<>', 'C'];
@@ -257,22 +250,9 @@ class AuditListController extends AuditProcessController {
                             self_.firstLoad = false;
                         }
                     });
-                } 
-                var columnChooserView = e.component.getView("columnChooserView");
-                if (!columnChooserView._popupContainer) {
-                    columnChooserView._initializePopupContainer();
-                    columnChooserView.render();
-                    columnChooserView._popupContainer.on("shown", function (e) {
-                        console.info('colum chooser open event');
-                        self_.updateColumnChooserData(self_);
-                        self_.initDragging(columnChooserView._$element, self_); 
-                    });
-                }else{
-                    self_.updateColumnChooserData(self_);
-                    self_.initDragging(columnChooserView._$element, self_); 
                 }
         }   
-
+        
         this.gridConfig['onKeyDown'] = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
@@ -310,32 +290,6 @@ class AuditListController extends AuditProcessController {
 
        // var dataGrid = getGridInstance(this.gridContainer);
 
-    }
-
-    updateColumnChooserData(self) {
-        // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
-        //     extenders: {
-        //         controllers: {
-        //             columns: {
-        //                 getChooserColumns: function() {
-        //                     var result = this._columns;
-        //                     result.sort(function(column1, column2) {
-        //                         if(column1.visibleIndex < column2.visibleIndex){
-        //                             return -1;
-        //                         }else if(column1.visibleIndex > column2.visibleIndex){
-        //                             return 1;
-        //                         }else{
-        //                             return 0;
-        //                         }
-        //                     });
-        //                     return result;
-        //                 }
-        //             }
-        //         }
-        //     } 
-        //  });
-        let columnChooserView = getGridInstance(self.gridContainer).getView("columnChooserView");
-        columnChooserView._updateList(true);
     }
 
     loadAuditList(params) {
