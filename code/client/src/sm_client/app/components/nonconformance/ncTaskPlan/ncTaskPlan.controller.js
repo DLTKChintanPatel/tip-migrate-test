@@ -189,7 +189,12 @@ class NcTaskPlanController extends NonconformanceController {
                 this.selectTask = true;
             }
         };
-        gridConfig.customizeColumns = ( columns ) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             var self1 = this;
             $.each( columns, function ( index, col ) {
                 if ( self1.ncType.consolidateTaskPlan == 'T' ) {

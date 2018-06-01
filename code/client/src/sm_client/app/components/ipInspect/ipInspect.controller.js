@@ -845,8 +845,22 @@ class IpInspectController extends ComponentController {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
                 $log.info( "saveNewIpRecord: ", data );
                 if ( data.message ) {
-                    self.setLookupObj( self.lookUpCreateElementById );
-                    self.handleValidationErrors( data.message );
+                    if(data.message == "DUPLICATE_WARNING"){
+                        if(data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT"){
+                            this.ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace("%1%", this.domain.step.operationCode);
+                            angular.element("#inspectionWarning").modal("show");        
+                        }else if(data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION"){
+                            this.ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
+                            angular.element("#inspectionWarning").modal("show");
+                        }else if(data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT"){
+                            this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
+                            angular.element("#inspectionWarning").modal("show");
+                        }
+                    }else{
+                        self.setLookupObj( self.lookUpCreateElementById );
+                        self.handleValidationErrors( data.message );
+                    }
+                    
                 } else {
                     angular.element( "#ipCreateModal" ).modal( "hide" );
                     if ( data.ipRec ) {
@@ -2080,12 +2094,12 @@ class IpInspectController extends ComponentController {
 
             this.dataService.saveClockOnClockOffData( params ).then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.getIpInspectMessage = data.data.message;
                     if ( clockOn ) {
-                        angular.element( "#ncClockOnModal" ).modal( "hide" );
+                        angular.element( "#ipClockOnModal" ).modal( "hide" );
                     }
                     // else
-                    angular.element( "#warningMessNc" ).modal( "show" );
+                    angular.element( "#ipInspectWarn" ).modal( "show" );
                 } else {
                     if ( clockOn ) {
                         $log.info( "clocked on" );
@@ -2094,7 +2108,7 @@ class IpInspectController extends ComponentController {
                         $log.info( "clocked off" );
                         this.clockOnActive = false;
                     }
-                    angular.element( "#ncClockOnModal" ).modal( "hide" );
+                    angular.element( "#ipClockOnModal" ).modal( "hide" );
                     this.getClockState();
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }
@@ -2107,8 +2121,8 @@ class IpInspectController extends ComponentController {
         this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
             $log.info( 'getClockState: ', data );
             if ( data.data.message ) {
-                self.warningMessage = data.data.message;
-                angular.element( '#warningMessNc' ).modal( 'show' );
+                self.getIpInspectMessage = data.data.message;
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.domain.clockState = data.data.clock;
             }

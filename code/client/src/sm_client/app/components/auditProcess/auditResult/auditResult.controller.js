@@ -198,7 +198,12 @@ class AuditResultController extends AuditProcessController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         }
-        this.gridConfig['customizeColumns'] = (columns) => {
+        let superCustomizeColumns = this.gridConfig['customizeColumns'];
+        this.gridConfig['customizeColumns'] = (columns , refreshColumnOnly) => {
+            superCustomizeColumns(columns); 
+            if(refreshColumnOnly){
+                return;
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'amResult.pfCode') {
                     col.lookup = {

@@ -1112,19 +1112,19 @@ class DataService {
     ipDeleteTool ( params ) {
         return this.doPut( 'IPInspection/deleteTool', params, true );
     }
-    getIPInspectListForPartNumber(partNumber) {
+    getIPInspectListForPartNumber ( partNumber ) {
         const params = {
             "partNumber": partNumber
         };
-        return this.doPut('ip/getIPInspectListForPartNumber', params, true);
+        return this.doPut( 'ip/getIPInspectListForPartNumber', params, true );
     }
-    getNCListForPartNumber(partNumber) {
+    getNCListForPartNumber ( partNumber ) {
         const params = {
-            "partNum": partNumber,
-            "businessUnit": this.getUser().getUserData().businessUnit,
+            "partNum":            partNumber,
+            "businessUnit":       this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit
         };
-        return this.doPut('/getNonconformanceList', params, true);
+        return this.doPut( '/getNonconformanceList', params, true );
     }
     sfeSaveTool ( params ) {
         return this.doPut( 'sf/saveTool', params, true );

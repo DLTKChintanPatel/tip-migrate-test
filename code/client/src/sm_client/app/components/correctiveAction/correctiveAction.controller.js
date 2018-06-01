@@ -428,9 +428,11 @@ class CorrectiveActionController extends ComponentController {
         if ( selectedRows.length > 0 ) {
             let caType = selectedRows[0];
             this.domain.clear();
-            // this.domain.setCAList( {} );
             this.domain.setCaData( {} );
+            this.domain.setCaRecord( newCaRecord );
             this.domain.setSelectedListRow( null );
+            this.domain.setIsCaCreating( true );
+            this.domain.setIsCaUpdating( false );
             this.domain.setCaType( caType );
 
             this.navigateToIdentificationCreate();
@@ -448,10 +450,10 @@ class CorrectiveActionController extends ComponentController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
             var dataGrid = getGridInstance( this.caTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
