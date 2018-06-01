@@ -782,6 +782,10 @@ class DataService {
         return this.doPut( 'getNonconformanceList', request );
     }
 
+    getNonconformanceList(params) {
+        return this.doPut('getNonconformanceList', params);
+    }
+
     //Stop NonconformanceListController
 
     // Start NonconformanceTaskController
@@ -857,6 +861,21 @@ class DataService {
             "businessUnit":       userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
             "orderNum":           userData.orderNum,
+            "operation":          operationCode,
+            "stepOrder":          stepOrder,
+            "subStepOrder":       subStepOrder,
+            "serials":            userData.serials,
+            "partNum":            userData.partNum
+        };
+        return this.doPut( 'getWOStatus', request );
+    }
+
+    getSpecificWOStatus ( workOrder, operationCode, stepOrder, subStepOrder ) {
+        const userData = this.getUser().getUserData();
+        const request = {
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "orderNum":           workOrder,
             "operation":          operationCode,
             "stepOrder":          stepOrder,
             "subStepOrder":       subStepOrder,

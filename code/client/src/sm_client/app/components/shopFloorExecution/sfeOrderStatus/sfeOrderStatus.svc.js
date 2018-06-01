@@ -1,0 +1,238 @@
+'use strict';
+import $log from 'hlog';
+
+class sfeOrderStatusService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    getIPInspectRecordDetailColumns(lang){
+        let columns = [
+            {
+                alignment: 'left',
+                dataField: 'ipsn',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'left',
+                dataField: 'operation',
+                caption: lang.OPERATION
+            },
+            {
+                alignment: 'left',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'left',
+                dataField: 'subStepOrder',
+                caption: lang.SUB_STEP_ORDER
+            },
+            //{
+            //    alignment: 'left',
+            //    dataField: 'snsn',
+            //    caption: lang.SEQUENCE_NUMBER
+            //},
+            {
+                alignment: 'left',
+                dataField: 'inspStatus',
+                caption: lang.STATUS
+            },
+            {
+                alignment: 'left',
+                dataField: 'dateInsp',
+                caption: lang.DATE_STARTED
+            },
+            {
+                alignment: 'left',
+                dataField: 'startedBy',
+                caption: lang.STARTED_BY
+            },
+            {
+                alignment: 'left',
+                dataField: 'dateCompleted',
+                caption: lang.DATE_COMPLETED
+            },
+            {
+                alignment: 'left',
+                dataField: 'inspBy',
+                caption: lang.COMPLETED_BY
+            },
+            {
+                alignment: 'left',
+                dataField: 'linkedNC',
+                caption: lang.LINKED_NC
+            }
+        ];
+
+        return columns;
+    }
+
+    getTestInspectRecordDetailColumns(lang){
+        let columns = [
+            {
+                alignment: 'left',
+                dataField: 'serialNum',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'left',
+                dataField: 'operation',
+                caption: lang.OPERATION
+            },
+            {
+                alignment: 'left',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {
+                alignment: 'left',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            },
+            {
+                alignment: 'left',
+                dataField: 'snsn',
+                caption: lang.SEQUENCE_NUMBER
+            },
+            //{
+            //    alignment: 'left',
+            //    dataField: 'status',
+            //    caption: lang.STATUS
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'dateCompleted',
+            //    caption: lang.DATE_STARTED
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'startedBy',
+            //    caption: lang.AUTHOR
+            //},
+            {
+                alignment: 'left',
+                dataField: 'opdatetime',
+                caption: lang.DATE_COMPLETED
+            },
+            {
+                alignment: 'left',
+                dataField: 'operator',
+                caption: lang.COMPLETED_BY
+            }
+            //{
+            //    alignment: 'left',
+            //    dataField: 'linkedNC',
+            //    caption: lang.LINKED_NC
+            //}
+        ];
+
+        return columns;
+    }
+
+    getNonconformanceColumns(lang){
+        let columns = [
+            {
+                alignment: 'left',
+                dataField: 'sn',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'left',
+                dataField: 'operationCode',
+                caption: lang.OPERATION
+            },
+            {
+                alignment: 'left',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            //{
+            //    alignment: 'left',
+            //    dataField: 'subStepOrder',
+            //    caption: lang.SUB_STEP_ORDER
+            //},
+            {
+                alignment: 'left',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            },
+            {
+                alignment: 'left',
+                dataField: 'ncStatus',
+                caption: lang.STATUS
+            },
+            {
+                alignment: 'left',
+                dataField: 'ncDateCreat',
+                caption: lang.DATE_STARTED
+            },
+            //{
+            //    alignment: 'left',
+            //    dataField: 'startedBy',
+            //    caption: lang.AUTHOR
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'dateCompleted',
+            //    caption: lang.DATE_COMPLETED
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'inspBy',
+            //    caption: lang.COMPLETED_BY
+            //}
+        ];
+
+        return columns;
+    }
+
+    getTraceableConfigurationColumns(lang){
+        let columns = [
+            {
+                alignment: 'left',
+                dataField: 'ipsn',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'left',
+                dataField: 'completed',
+                caption: lang.COMPLETED
+            },
+            {
+                alignment: 'left',
+                dataField: 'approved',
+                caption: lang.APPROVED
+            }
+            //{
+            //    alignment: 'left',
+            //    dataField: 'dateInsp',
+            //    caption: lang.DATE_STARTED
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'startedBy',
+            //    caption: lang.OPERATION_STATE
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'dateCompleted',
+            //    caption: lang.DATE_COMPLETED
+            //},
+            //{
+            //    alignment: 'left',
+            //    dataField: 'inspBy',
+            //    caption: lang.COMPLETED_BY
+            //}
+        ];
+
+        return columns;
+    }
+    
+    static factory(dataService) {
+        return new sfeOrderStatusService(dataService);
+    }
+}
+
+sfeOrderStatusService.factory.$inject = ['dataService'];
+export default sfeOrderStatusService;
