@@ -6,6 +6,7 @@ var parentScope = {};
 var infoDrilldownData = {};
 var formCaption = '';
 var warningMessage = '';
+var lang = {};
 
 class InfoDrilldownFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -16,7 +17,6 @@ class InfoDrilldownFormController {
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.lang = this.vari[0];
         this.clearData();
     }
 
@@ -44,8 +44,8 @@ class InfoDrilldownFormController {
 
     getLangTrans(key) {
         // do not display untranslatable values, this may be a number like the row, used to simulate a blank "name"
-        if (this.lang.hasOwnProperty(key)) {
-            return this.lang[key];
+        if (lang.hasOwnProperty(key)) {
+            return lang[key];
         } else {
             return '';
         }
@@ -72,6 +72,7 @@ export function showInfoDrilldown(pageScope, caption, params){
             return result;
         } else {
             infoDrilldownData = data.data.items;
+            lang = pageScope.vari[0];
             angular.element("#infoDrilldownModal").modal("show");
 
             return result;

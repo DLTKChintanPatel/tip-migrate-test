@@ -80,6 +80,10 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
+        gridConfig.height = 250;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
         gridConfig.editing = {
             "mode": 'row'
         };
