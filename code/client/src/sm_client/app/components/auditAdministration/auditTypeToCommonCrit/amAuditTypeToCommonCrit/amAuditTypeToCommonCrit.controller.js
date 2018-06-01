@@ -141,6 +141,7 @@ class AmAuditTypeToCommonCritController extends AuditAdministrationController {
                 self.amAuditTypeToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amAuditTypeToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
                 self.saveAuditTypeToCommonCritData()
             }
         });

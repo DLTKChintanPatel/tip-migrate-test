@@ -141,6 +141,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
                 self.amCommodityToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amCommodityToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
                 self.saveCommodityToCommonCritData()
             }
         });

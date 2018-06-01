@@ -886,6 +886,7 @@ class NcTaskPlanController extends NonconformanceController {
                 self.ncTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                 self.ncTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
                 $gridElement.dxDataGrid( "instance" ).refresh();
+                $gridElement.dxDataGrid( "instance" ).repaint();
             }
         } );
     }

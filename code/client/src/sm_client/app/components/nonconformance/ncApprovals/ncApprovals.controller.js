@@ -511,6 +511,7 @@ class NcApprovalsController extends NonconformanceController {
                     self.ncApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
                     self.ncApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
                     $gridElement.dxDataGrid( "instance" ).refresh();
+                    $gridElement.dxDataGrid( "instance" ).repaint();
                     self.sortApprovals();
                 }
             }

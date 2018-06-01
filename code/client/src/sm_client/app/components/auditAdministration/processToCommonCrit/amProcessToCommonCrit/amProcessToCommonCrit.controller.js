@@ -147,6 +147,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
                 self.amCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
                 self.saveProcessToCommonCritData()
             }
         });

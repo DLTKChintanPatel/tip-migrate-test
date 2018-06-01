@@ -138,6 +138,7 @@ class AuditListController extends AuditProcessController {
                 getGridInstance(self.gridContainer).columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
 
                 getGridInstance(self.gridContainer).refresh();
+                getGridInstance(self.gridContainer).repaint();
                 columnChooserView._updateList(true);
             }
         });

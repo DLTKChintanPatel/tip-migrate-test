@@ -372,6 +372,7 @@ initDragging($gridElement, self) {
                 self.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
                 self.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
                 self.sortApprovals();
             }
         }

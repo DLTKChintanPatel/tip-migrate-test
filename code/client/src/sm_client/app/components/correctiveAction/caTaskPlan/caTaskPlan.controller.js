@@ -512,6 +512,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 self.caTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                 self.caTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
             }
         });
     }
