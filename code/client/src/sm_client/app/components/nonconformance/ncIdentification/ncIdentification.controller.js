@@ -664,12 +664,6 @@ class NcIdentificationController extends NonconformanceController {
             self.isElementValid( element );
         } );
 
-        // rjw: duplicate, validation already occurring
-        // if(this.lookUpUIElementById["ncReferenceDoc"].isVisible && this.lookUpUIElementById["ncReferenceDoc"].isRequired && !this.ncRecord.ncReferenceDoc){
-        //     this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = true;
-        // }else{
-        //     this.lookUpUIElementById["ncReferenceDoc"].drawRedBorder = false;
-        // }
         if ( !this.validData ) {
             angular.element( '#warningMessNcIdent' ).modal( 'show' );
             return false;
@@ -685,13 +679,6 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
         }
-
-        // rjw: duplicate, validation already occurring
-        // if(this.lookUpUIElementById["ncLotQty"].isRequired && !this.ncRecord.ncLotQty){
-        //     this.lookUpUIElementById["ncLotQty"].drawRedBorder = true;
-        // }else{
-        //     this.lookUpUIElementById["ncLotQty"].drawRedBorder = false;
-        // }
 
         return true;
     }
@@ -2442,7 +2429,7 @@ class NcIdentificationController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             if ( self.repaintGrid ) { // grid isn't always loading showing all data
                 self.repaintGrid = false;
                 var dataGrid = getGridInstance( self.associatedWoListGridContainer );
@@ -2900,7 +2887,7 @@ class NcIdentificationController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             this.selectReceiverRowFromList( e );
         };
         gridConfig.onSelectionChanged = ( e ) => {

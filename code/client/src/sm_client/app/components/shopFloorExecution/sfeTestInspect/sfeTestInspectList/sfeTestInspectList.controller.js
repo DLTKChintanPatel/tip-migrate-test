@@ -23,7 +23,12 @@ class SfeTestInspectListController extends SfeTestInspectController {
         this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
-        if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'S'){
+        this.domain.step = this.domain.currentOperationInfo.woOperationStepRecord;
+        if (this.domain.current.gridResults) {
+            this.domain.woInfo = this.domain.current.gridResults[this.domain.current.recordIndex];
+        }
+        this.domain.sfeOperation = this.domain.currentOperationInfo;
+        if(this.domain.step && this.domain.step.operationStatus !== 'C'){
             if(this.domain.sfePwAdmin.shopFloorInspection == 'F'){
                 this.disableCreatetest = true;
             }else{
@@ -95,12 +100,12 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
 
     getGridAndData() {
-        if(this.domain.currentOperationInfo.woOperationStepRecord){
+        if(this.domain.step){
             let parms = {
-                workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,                        
+                workOrder: this.domain.step.workOrder,
+                operationCode: this.domain.step.operationCode,
+                stepOrder: this.domain.step.stepOrder,
+                stepOrderSub: this.domain.step.stepOrderSub,                        
                 businessUnit: super.getUser().getUserData().businessUnit,
                 masterBusinessUnit: super.getUser().getUserData().masterBusinessUnit,
                 serials: null,
@@ -115,9 +120,9 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 this.selectedDescription = data.partDescription;
                 this.selectedPartOnHold = data.partIsOnHold;
                 this.userHasSkillLevel = data.userHasSkillLevel;
-                this.selectedOperationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-                this.selectedStepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
-                this.selectedStepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
+                this.selectedOperationCode = this.domain.step.operationCode;
+                this.selectedStepOrder = this.domain.step.stepOrder;
+                this.selectedStepOrderSub = this.domain.step.stepOrderSub;
                 
                 if (!this.userHasSkillLevel){
                     this.warningMessage = this.vari[0].SKILL_REQ_1 + this.selectedOperationCode + this.vari[0].SKILL_REQ_2 + this.selectedStepOrder + this.vari[0].SKILL_REQ_3 + this.selectedStepOrderSub + this.vari[0].SKILL_REQ_4;
@@ -142,11 +147,158 @@ class SfeTestInspectListController extends SfeTestInspectController {
     }
  
     navToTestInspectDetail(data, autoNavigated) {
+        if(this.domain.clockState){
+            this.checkClockOn();
+        } else {
+            this.createTestInspect();
+        }
+        
+    }
+
+    createTestInspect(){
         let parms = {};
         $log.info('navToTestInspectDetail');
         this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { data: parms });
     }
 
+    checkClockOn () {
+        this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
+        angular.element( "#tiClockMessYesNo" ).modal( "show" );
+    }
 
+    tiClockOnWarningMessYes () {
+        angular.element( "#tiClockMessYesNo" ).modal( "hide" );
+        this.performClockOn();
+    }
+
+    tiClockOnWarningMessNo () {
+        angular.element( "#tiClockMessYesNo" ).modal( "hide" );
+        this.createTestInspect();
+    }
+
+    performClockOn () {
+        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
+            let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
+            this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
+            angular.element( "#tiAlreadyClockedOnModal" ).modal( "show" );
+        } else {
+            this.openClockOnModal();
+        }
+    }
+
+    tiAlreadyClockedOnYes () {
+        angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
+        this.clockOnOrClockOff( false );
+        this.openClockOnModal();
+    }
+
+    tiAlreadyClockedOnNo () {
+        angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
+        //this.ipTypeSelectCreate();
+    }
+
+    openClockOnModal () {
+        this.laborType = "REG";
+        this.isNcNumberDisabled = true;
+        this.laborTypeDisable = false;
+        if ( this.domain.sfeOperation.operation && this.domain.sfeOperation.operation.reworkStep == "T" ) {
+            this.laborType = "REW";
+            this.laborTypeDisable = true;
+        }
+        angular.element( "#tiClockOnModal" ).modal( "show" );
+    }
+
+    tiClockOnClickCancel () {
+        this.createTestInspect();
+    }
+
+    tiClockOnClickOk () {
+        angular.element( "#tiClockOnModal" ).modal( "hide" );
+
+        let currentOp = this.domain.sfeOperation;
+        let params = {
+            "workOrder":    this.domain.woInfo.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operation":    currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
+            "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
+            "controlMfg":   currentOp.operation.opControlManufacturing
+        };
+        this.clockOnOrClockOff( true );
+        this.createTestInspect();
+    }
+
+    clockOnOrClockOff ( clockOn ) {
+        if ( this.domain.woInfo && this.domain.woInfo.workOrder && this.domain.step && this.domain.step.operationCode ) {
+            let sfeClock = {
+                "clockSn":        0,
+                "loginid":        this.userData.loginId,
+                "workOrder":      this.domain.woInfo.workOrder,
+                "operationCode":  this.domain.step.operationCode,
+                "transactType":   clockOn == true ? "I" : "O",
+                "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
+                "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "workCenter":     this.domain.step.workCenter,
+                "clockInOutTime": null,
+                "businessUnit":   this.userData.businessUnit,
+                "laborType":      this.laborType,
+                "rejectDocument": this.ncNumber,
+                "deptNum":        this.domain.step.deptCode
+            };
+            let gWorkOrderStep = {
+                "workOrder":       this.domain.woInfo.workOrder,
+                "operationStatus": this.domain.step.operationStatus,
+                "whoModifiedStep": this.userData.loginId,
+                "stepOrder":       this.domain.step.stepOrder ? this.domain.stepstepOrder : 0,
+                "stepOrderSub":    this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
+                "businessUnit":    this.userData.businessUnit,
+                "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
+                "mfgQty":          null,
+                "partNumber":      this.domain.woInfo.partNumber
+            };
+            let params = {
+                "sfeClock":       sfeClock,
+                "gWorkOrderStep": gWorkOrderStep
+            };
+
+            this.dataService.saveClockOnClockOffData( params ).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    if ( clockOn ) {
+                        angular.element( "#tiClockOnModal" ).modal( "hide" );
+                    }
+                    // else
+                    angular.element( "#warningMess" ).modal( "show" );
+                } else {
+                    if ( clockOn ) {
+                        $log.info( "clocked on" );
+                        this.clockOnActive = true;
+                    } else {
+                        $log.info( "clocked off" );
+                        this.clockOnActive = false;
+                    }
+                    angular.element( "#tiClockOnModal" ).modal( "hide" );
+                    this.getClockState();
+                    // this.scope.$broadcast('LOAD_OPERATIONS');
+                }
+            } );
+        }
+    }
+
+    getClockState () {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
+            $log.info( 'getClockState: ', data );
+            if ( data.data.message ) {
+                self.warningMessage = data.data.message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.clockState = data.data.clock;
+            }
+        } );
+    }
+
+
+    
 }
 export default SfeTestInspectListController;
