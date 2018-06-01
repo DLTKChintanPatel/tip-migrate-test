@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -74,6 +75,9 @@ public class TestInspectSaveService {
     @Autowired 
     InspectionUtilService inspectionUtilService;
     
+    @Autowired
+    CustomDataCaptureService customDataCaptureService;
+    
     public TestInspectSaveResponseDTO saveTestInspect(TestInspectSaveRequestDTO requestDTO) throws Exception{
 
         TestInspectSaveResponseDTO responseDTO = new TestInspectSaveResponseDTO();
@@ -106,7 +110,7 @@ public class TestInspectSaveService {
         
         SnProcRequestDTO snProcDTO = getSnProcRequest(requestDTO);
         setFailChainValues(requestDTO, responseDTO, snProcDTO); 
-        SnProcResponseDTO procResponse;
+        SnProcResponseDTO procResponse = null;
 
         for (TestInspectComponentsDTO component : requestDTO.getComponents()) {
             snProcDTO.setDefectCode(component.getDefectCode());
@@ -132,6 +136,18 @@ public class TestInspectSaveService {
             /** Intention is to write only one outbound record for an inspection */
             doOutbound = false; 
         }
+        
+        
+        
+        //Save Custom Elements Data(not traditional custom popup)
+        if(procResponse != null && procResponse.getSnTransSnDTOList() != null && !procResponse.getSnTransSnDTOList().isEmpty()){
+            List<SnTransSnDTO> snTransRecords = procResponse.getSnTransSnDTOList();
+            List<CustomElementDataDTO> customElementData = requestDTO.getCustomElementsData();
+            for(int i =0; i<snTransRecords.size(); i++){
+                customDataCaptureService.saveCustomElementData(customElementData, requestDTO.getLoginId(), snTransRecords.get(i).getSnTransHistSn());
+            }
+        }     
+        
         
 //        if (requestDTO.isIsPass() == true) {
 //            procResponse = snProcService.executeSnProc(snProcDTO, doOutbound);
@@ -242,7 +258,7 @@ public class TestInspectSaveService {
                 }
             }
         }
-        snProcDTO.setReinspect(requestDTO.getRetestInsp());  
+        snProcDTO.setReinspect(requestDTO.getRetestInsp());
         snProcDTO.setOpControlInspection("T");  //Test / Inspection always set this op controll inspection to T
         
         return snProcDTO;
@@ -305,9 +321,9 @@ public class TestInspectSaveService {
                 }
             }
             
-            if (!isNull(requestDTO.getOperationCustomPopupDTO())) {
+            if (!isNull(requestDTO.getOperationCustomPopupDTO()) &&(requestDTO.getOperationCustomPopupDTO().getDecimalFields().size() > 0  || requestDTO.getOperationCustomPopupDTO().getStringFields().size() > 0)) {
                 saveOperationCustomPopup(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), requestDTO.getOperationCustomPopupDTO());
-            } else if (requestDTO.getSnDefectPopupDTO() != null) {
+            } else if (requestDTO.getSnDefectPopupDTO() != null && requestDTO.getSnDefectPopupDTO().getSnsn() != 0) {
                 saveSnDefectPopup(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
             }
              

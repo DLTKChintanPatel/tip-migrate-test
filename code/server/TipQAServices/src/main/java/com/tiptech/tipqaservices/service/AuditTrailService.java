@@ -1,9 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
+// LINT_TAG 6CFE7113AE8DA8CA2AD4C724A25C4E23745D9C3991819968AD9C45A1E6458136
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -15,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
+import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
 import com.tiptech.tipqadatamodel.domain.NclineClsHist;
@@ -28,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
+import com.tiptech.tipqaservices.dto.AuditTrailMemoAttachDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailRecordDTO;
 import com.tiptech.tipqaservices.dto.AuditTrailResponseDTO;
 import java.lang.reflect.Field;
@@ -44,12 +42,29 @@ import org.springframework.stereotype.Service;
 @Service(value = "AuditTrailService")
 @Scope("singleton")
 public class AuditTrailService {
-    
+
     @Autowired
     private AuditTrailDAO auditTrailDao;
-    
-    private Map<String, Map<Class, String>> auditTralTableByModule = new HashMap<>();
-        
+
+    private Map<String, Map<Class, String>> auditTrailTableByModule = new HashMap<>();
+    private Map<String, ArrayList<AuditTrailMemoAttachDTO>> auditTrailMemoAttachByTable = new HashMap<>();
+
+    private void addMemoAttach(String tableName, String caption, String memoMtsn, String attachmentGrp) {
+        AuditTrailMemoAttachDTO am = new AuditTrailMemoAttachDTO(caption, memoMtsn, attachmentGrp);
+
+        ArrayList tempList;
+        if (auditTrailMemoAttachByTable.containsKey(tableName)) {
+            tempList = auditTrailMemoAttachByTable.get(tableName);
+            if(tempList == null)
+               tempList = new ArrayList();
+            tempList.add(am);  
+        } else {
+            tempList = new ArrayList();
+            tempList.add(am);               
+        }
+         auditTrailMemoAttachByTable.put(tableName, tempList);
+    }
+
     public AuditTrailService(){
         //Corrective action audit trail config
         Map caHistTables = new LinkedHashMap();
@@ -59,36 +74,52 @@ public class AuditTrailService {
         caHistTables.put(CaFollowupHist.class, "casn");
         caHistTables.put(CaTaskPlanHist.class, "casn");
         caHistTables.put(CalineClsHist.class, "casn");
-        auditTralTableByModule.put(EnumTypes.MODULE_NAME.CA.toString(), caHistTables);
-        
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CA.toString(), caHistTables);
+
         //Nonconformance audit trail config
         Map ncHistTables = new LinkedHashMap();
-        ncHistTables.put(NonconformHist.class, "ncsn");
+        ncHistTables.put(NonconformHist.class, "ncsn");        
+        addMemoAttach(NonconformHist.class.getSimpleName(), "APPROVAL_COMMENTS", "approvalMtsn", "attachGrpAppr");
         ncHistTables.put(NclineHist.class, "ncsn");
+        addMemoAttach(NclineHist.class.getSimpleName(), "NONCONFORMANCE_DESCRIPTION", "nclineMtsn", "attachmentGrp");
+        addMemoAttach(NclineHist.class.getSimpleName(), "INVESTIGATION", "investigationMtsn", "attachmentGrpInvestigation");
         ncHistTables.put(NclineDHist.class, "ncsn");
+        addMemoAttach(NclineDHist.class.getSimpleName(), "DISPOSITION_INSTRUCTIONS", "dispMtsn", "attachmentGrp");
+        addMemoAttach(NclineDHist.class.getSimpleName(), "INVESTIGATION", "investigationMtsn", "attachmentGrpInvestigation");
         ncHistTables.put(NclineCHist.class, "ncsn");
+        addMemoAttach(NclineCHist.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCa");
+        addMemoAttach(NclineCHist.class.getSimpleName(), "CAUSE_DESCRIPTION", "causeMtsn", "attachGrpCause");
         ncHistTables.put(NcTaskPlanHist.class, "ncsn");
+        addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "DISPOSITION_TASK_INSTRUCTIONS", "taskPlanMtsn", "attachGrpTaskPlan");
+        addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "RESULTS", "resultMtsn", "attachGrpResult");
         ncHistTables.put(NclineClsHist.class, "ncsn");
-        auditTralTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
-        
+        addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.NC.toString(), ncHistTables);
+
         //AM audit trail config
         Map amHistTables = new LinkedHashMap();
         amHistTables.put(AmRecordHist.class, "amsn");
         amHistTables.put(AmResultHist.class, "amsn");
-        auditTralTableByModule.put(EnumTypes.MODULE_NAME.AM.toString(), amHistTables);
-        
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.AM.toString(), amHistTables);
+
         //Source Inspection audit trail config
         Map siHistTables = new LinkedHashMap();
         siHistTables.put(RiRecordAudit.class, "risn");
         siHistTables.put(RiResultAudit.class, "risn");
         siHistTables.put(RiSrcResultAudit.class, "srcsn");
         siHistTables.put(RiTransactHist.class, "receiverNum");
-        auditTralTableByModule.put(EnumTypes.MODULE_NAME.RI.toString(), siHistTables);
-        
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.RI.toString(), siHistTables);
+
+        //IP Inspection audit trail config
+        Map ipHistTables = new LinkedHashMap();
+        ipHistTables.put(IpRecordAudit.class, "ipsn");
+        ipHistTables.put(IpResultAudit.class, "ipsn");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.IP.toString(), ipHistTables);
+
     }
-    
+
     public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{
-        
+
         AuditTrailResponseDTO response = new AuditTrailResponseDTO();
         List<AuditTrailRecordDTO> records = new ArrayList<>();
         /**Get all table names for given module
@@ -97,10 +128,11 @@ public class AuditTrailService {
               2) =>Fill table name
               3) =>Fill List<AuditTrailColumnDTO> columnNames
               4) =>Fill List<Object> rowData;
+              5) =>Fill List<AuditTrailMemoAttachDTO> memoAttachments
          Add List<AuditTralRecord> in 	AuditTrailResponseDTO object
         **/
-        Map<Class,String> auditTrailTables = auditTralTableByModule.get(moduleName);
-   
+        Map<Class,String> auditTrailTables = auditTrailTableByModule.get(moduleName);
+
         if(moduleSn == 0 || auditTrailTables == null || auditTrailTables.isEmpty() || StringHelper.isNullorEmpty(businessUnit)){
             response.setMessage("REQUEST_PARAMS_INVALID");
             return response;
@@ -124,15 +156,18 @@ public class AuditTrailService {
             Map<String, Object> criteria = new HashMap<>();
             if(auditTrailTables.get(classType).equals("receiverNum")){
                 //Exclusive for one case only
-                //Other way of doing the same is to do join with main table of the module 
+                //Other way of doing the same is to do join with main table of the module
                 criteria.put(auditTrailTables.get(classType), "SRC"+String.valueOf(moduleSn));
             }else{
                 //For rest cases
                 criteria.put(auditTrailTables.get(classType), moduleSn);
             }
-                        
+
             List<Object> rowData = auditTrailDao.getAuditTrail(classType, criteria, businessUnit);
             auditTrailRecord.setRowData(rowData);
+            //5
+            auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
+            
             //Do not display audit trail if no data
             if(!rowData.isEmpty()){
                 records.add(auditTrailRecord);
@@ -141,13 +176,27 @@ public class AuditTrailService {
         response.setAuditTrailRecords(records);
         return response;
     }
-       
+
     private static List<Field> getAllFields(List<Field> fields, Class<?> type) {
         fields.addAll(Arrays.asList(type.getDeclaredFields()));
- 
+
         if (type.getSuperclass() != null) {
             fields = getAllFields(fields, type.getSuperclass());
         }
         return fields;
     }
+    
+    private List<AuditTrailMemoAttachDTO> getAllMemoAttach(String tableName) {        
+        ArrayList tempList = null;
+        if (auditTrailMemoAttachByTable.containsKey(tableName)) {
+            tempList = auditTrailMemoAttachByTable.get(tableName);
+        }
+        
+        if(tempList == null) {
+            tempList = new ArrayList();
+        }
+        return tempList;        
+    }
+    
+
 }

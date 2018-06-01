@@ -242,26 +242,30 @@ public class NonconformanceTaskService {
     }
     
     private Nonconform performActionBasedOnSetup(Nonconform ncRecord, NcTypeHist ncTypeHist, String whoResp) throws Exception{
+        // rjw 5/2/18: Changes here need to be reviewed for changes also in
+        //  nonconformanceService.processNcToCLS
         Nonconform ncResponse = null;
-        if(nonconformanceService.hastaskPlan(ncRecord)){
+        if(nonconformanceService.hastaskPlan(ncRecord, ncTypeHist)){
             if(nonconformanceService.isTaskPlansCompleted(ncRecord)){
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                     ncRecord.setNcWhoResp(ncRecord.getNcInspector());
                 }
+                
                 if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T")){
-                    if( ncTypeHist.getPventClsWOpnCa().equals("T")){
-                        if(nonconformanceService.isCaClosed(ncRecord)){
+                    if (nonconformanceService.isPventClsWOpenCaOk(ncResponse, ncTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncResponse, ncTypeHist)) {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
-                            ncRecord.setNcStatus("CLS");
-                            ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                            ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
-                        }
-                    }else{  
-                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);                        
                     }
+// rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
+//  Why would we process to closed if autoprocess isn't enabled?
+//                }else{
+//                        nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
+//                        ncRecord.setNcStatus("CLS");
+//                        ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
+//                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
+//                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
@@ -272,11 +276,12 @@ public class NonconformanceTaskService {
                 ncResponse = nonconformanceService.updateNc(ncRecord, null, true);                
             }
         }
+        
         if(isNull(ncResponse)){
             return ncRecord;
         }else{
             return ncResponse;
-        }        
+        }
     }
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {

@@ -24,6 +24,10 @@ public class FindPartNumberRequestDTO {
     private String inspRequired;
     private String riPlanningRequired;
     private String itemType;
+    private String partFamily;
+    private String serialNumberUniqueness;
+    
+    public FindPartNumberRequestDTO() {}
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -127,6 +131,22 @@ public class FindPartNumberRequestDTO {
 
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
+    }
+
+    public String getPartFamily () {
+        return partFamily;
+    }
+
+    public void setPartFamily ( String partFamily ) {
+        this.partFamily = partFamily;
+    }
+
+    public String getSerialNumberUniqueness () {
+        return serialNumberUniqueness;
+    }
+
+    public void setSerialNumberUniqueness ( String serialNumberUniqueness ) {
+        this.serialNumberUniqueness = serialNumberUniqueness;
     }
 
     public boolean validate() throws Exception {

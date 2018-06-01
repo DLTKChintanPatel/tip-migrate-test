@@ -20,6 +20,17 @@ public class FindFormRouteCodeRequestDTO extends BaseRequestDTO{
     private String ncNumber;
     private String routingType;
     private String routingReleased;
+    private long routeRev;
+
+    public long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
+    }
+    
+    
 
     public String getRouteCode() {
         return routeCode;

@@ -270,7 +270,7 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(256);
         sb.append("select * ");
         sb.append("from G_ITEM_MASTER gim ");
-        sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS) ");
+        sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS ");
         sb.append("and gim.PART_NUMBER = (select PART_NUMBER  ");
         sb.append("		        from G_WORK_ORDERS  gwo");
         sb.append("		        where gwo.WORK_ORDER = :WORK_ORDER  ");
@@ -307,6 +307,71 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
 
+        List<GAltItem> gAtlItem = cr.list();
+        return gAtlItem;
+    }
+    
+    public List<GAltItem> getAltItemList(List<String> businessUnits, String partNumber, String preferredPart, String supplier, String supplierPartNumber, String supplierPartRev, String manufacturer, String mfgPartNumber, String mfgPartRev){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GAltItem.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(partNumber)){
+           if(partNumber.contains("%") || partNumber.contains("_")){
+               cr.add(Restrictions.like("partNumber", partNumber));
+           }else{
+               cr.add(Restrictions.eq("partNumber", partNumber));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(preferredPart)){
+           if(preferredPart.contains("%") || preferredPart.contains("_")){
+               cr.add(Restrictions.like("preferredPart", preferredPart));
+           }else{
+               cr.add(Restrictions.eq("preferredPart", preferredPart));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(supplier)){
+           if(supplier.contains("%") || supplier.contains("_")){
+               cr.add(Restrictions.like("supplier", supplier));
+           }else{
+               cr.add(Restrictions.eq("supplier", supplier));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(supplierPartNumber)){
+           if(supplierPartNumber.contains("%") || supplierPartNumber.contains("_")){
+               cr.add(Restrictions.like("supplierPartNumber", supplierPartNumber));
+           }else{
+               cr.add(Restrictions.eq("supplierPartNumber", supplierPartNumber));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(supplierPartRev)){
+           if(supplierPartRev.contains("%") || supplierPartRev.contains("_")){
+               cr.add(Restrictions.like("supplierPartRev", supplierPartRev));
+           }else{
+               cr.add(Restrictions.eq("supplierPartRev", supplierPartRev));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(manufacturer)){
+           if(manufacturer.contains("%") || manufacturer.contains("_")){
+               cr.add(Restrictions.like("manufacturer", manufacturer));
+           }else{
+               cr.add(Restrictions.eq("manufacturer", manufacturer));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(mfgPartNumber)){
+           if(mfgPartNumber.contains("%") || mfgPartNumber.contains("_")){
+               cr.add(Restrictions.like("mfgPartNumber", mfgPartNumber));
+           }else{
+               cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(mfgPartRev)){
+           if(mfgPartRev.contains("%") || mfgPartRev.contains("_")){
+               cr.add(Restrictions.like("mfgPartRev", mfgPartRev));
+           }else{
+               cr.add(Restrictions.eq("mfgPartRev", mfgPartRev));
+           }
+        }
         List<GAltItem> gAtlItem = cr.list();
         return gAtlItem;
     }
@@ -662,7 +727,7 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request){
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -725,7 +790,6 @@ public class ItemDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getItemType())){
             cr.add(Restrictions.eq("itemType", request.getItemType()));
         }
-        
         if(!StringHelper.isNullorEmpty(altMfgPart)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
             detachedCr.add(Restrictions.in("businessUnit", buList));
@@ -737,6 +801,12 @@ public class ItemDAO extends BaseDAO {
             }
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partNumber")));
             cr.add(Subqueries.propertyIn("partNumber", detachedCr));
+        }
+        if ( StringUtils.isNotEmpty( request.getPartFamily() ) ) {
+            cr.add( Restrictions.eq( "partFamily", request.getPartFamily()));
+        }
+        if ( StringUtils.isNotEmpty( request.getSerialNumberUniqueness() ) ) {
+            cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
 

@@ -8,8 +8,9 @@ import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
@@ -22,163 +23,134 @@ import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
-import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
-import com.tiptech.tipqadatamodel.domain.RiSrcResult;
-import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
-import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
-import org.apache.commons.beanutils.BeanUtils;
+import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Disjunction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository(value = "InspectionDAO")
+@Repository( value = "InspectionDAO" )
 @Transactional
 public class InspectionDAO extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger( InspectionDAO.class );
     
-    final static Logger logger = LogManager.getLogger(InspectionDAO.class);
-    
-    public void saveIpRecord(IpRecord ipRecord) throws Exception {
+    public void resaveIpRecord( IpRecord ipRecord ) throws Exception {
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( ipRecord );
+            IpRecordAudit ipRecordAudit = getIpRecordAudit( ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision() );
+            PropertyHelper.copyProperties( ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames( ipRecord ) );
+            session.saveOrUpdate( ipRecordAudit );
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
+
+    public void saveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdIpRecord = null;
 
-        if (ipRecord.getIpsn() == 0) {
-            zNextIdIpRecord = getNext("IP_RECORD", ipRecord.getBusinessUnit(), "IPSN");
-            ipRecord.setIpsn(zNextIdIpRecord.getNextId());
-        } 
+        if ( ipRecord.getIpsn() == 0 ) {
+            zNextIdIpRecord = getNext( "IP_RECORD", ipRecord.getBusinessUnit(), "IPSN" );
+            ipRecord.setIpsn( zNextIdIpRecord.getNextId() );
+        }
 
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(ipRecord);
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( ipRecord );
             tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
+        } catch ( Exception e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
-        IpRecordAudit ipRecordAudit = new IpRecordAudit();        
-        PropertyHelper.copyProperties(ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames(ipRecord));
-        IpRecordAudit auditCheck = getIpRecordAudit(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision());        
+        IpRecordAudit ipRecordAudit = new IpRecordAudit();
+        PropertyHelper.copyProperties( ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames( ipRecord ) );
+        IpRecordAudit auditCheck = getIpRecordAudit( ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision() );
         boolean saveAuditTrail = auditCheck == null;
-        if (!saveAuditTrail) {
-            logger.error("IP Audit Trail revision " + ipRecord.getRevision() + " for ipsn " + ipRecord.getIpsn() + " BU: " + ipRecord.getBusinessUnit() + " already exists in the database.");
+        if ( !saveAuditTrail ) {
+            logger.error( "IP Audit Trail revision " + ipRecord.getRevision() + " for ipsn " + ipRecord.getIpsn() + " BU: " + ipRecord.getBusinessUnit() + " already exists in the database." );
         } else {
             session = sessionFactory.openSession();
             try {
                 tx = session.beginTransaction();
-                tx.setTimeout(1000);
-                session.save(ipRecordAudit);
+                tx.setTimeout( 1000 );
+                session.save( ipRecordAudit );
 
                 tx.commit();
-                session.close();
-            } catch (Exception e) {
-                if (tx != null) {
+            } catch ( Exception e ) {
+                if ( tx != null ) {
                     tx.rollback();
                 }
+                logger.error( "Error saving IP Record Audit trail.", e );
+            } finally {
                 session.close();
-                logger.error("Error saving IP Record Audit trail.", e);
-            }        
-        }
-
-    }
-    
-    public void saveRiRecord(RiRecord riRecord) throws Exception {
-        Transaction tx = null;
-        ZNextId zNextIdIpRecord = null;
-
-        if (riRecord.getRisn() == 0) {
-            zNextIdIpRecord = getNext("RI_RECORD", riRecord.getBusinessUnit(), "RISN");
-            riRecord.setRisn(zNextIdIpRecord.getNextId());
-        } 
-
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(riRecord);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
             }
-            session.close();
-            throw e;
-        }
-        RiRecordAudit riRecordAudit = new RiRecordAudit();        
-        BeanUtils.copyProperties(riRecordAudit, riRecord);
-        RiRecordAudit auditCheck = getRiRecordAudit(riRecord.getBusinessUnit(), riRecord.getRisn(), riRecord.getRevision());        
-        boolean saveAuditTrail = auditCheck == null;
-        if (!saveAuditTrail) {
-            logger.error("RI Audit Trail revision " + riRecord.getRevision() + " for risn " + riRecord.getRisn() + " BU: " + riRecord.getBusinessUnit() + " already exists in the database.");
-        } else {
-            session = sessionFactory.openSession();
-            try {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-                session.save(riRecordAudit);
-
-                tx.commit();
-                session.close();
-            } catch (Exception e) {
-                if (tx != null) {
-                    tx.rollback();
-                }
-                session.close();
-                logger.error("Error saving RI Record Audit trail.", e);
-            }        
         }
 
     }
 
-    public void saveIpRecordToProc(IpRecord ipRecord, List<String> processCodeList) throws Exception {
+    public void saveIpRecordToProc ( IpRecord ipRecord, List<String> processCodeList ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {  //This list should never be so big we need to commit in batches. 
             Date currentDate = dateUtils.getCurrentDBDate();
-            for (String processCode : processCodeList) {
+            for ( String processCode : processCodeList ) {
                 tx = session.beginTransaction();
-                tx.setTimeout(1000);
+                tx.setTimeout( 1000 );
                 IpRecordToProc ipRecordToProc = new IpRecordToProc();
-                ipRecordToProc.setIpsn(ipRecord.getIpsn());
-                ipRecordToProc.setProcessCode(processCode);
-                ipRecordToProc.setBusinessUnit(ipRecord.getBusinessUnit());
-                ipRecordToProc.setWhoModified(ipRecord.getWhoModified());
-                ipRecordToProc.setDateModified(currentDate);
-                session.save(ipRecordToProc);
+                ipRecordToProc.setIpsn( ipRecord.getIpsn() );
+                ipRecordToProc.setProcessCode( processCode );
+                ipRecordToProc.setBusinessUnit( ipRecord.getBusinessUnit() );
+                ipRecordToProc.setWhoModified( ipRecord.getWhoModified() );
+                ipRecordToProc.setDateModified( currentDate );
+                session.save( ipRecordToProc );
                 tx.commit();
-                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
+//                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
                 session.clear();
             }
             session.close();
-        } catch (Exception e) {
-            if(tx != null) {
+        } catch ( Exception e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
             session.close();
@@ -186,22 +158,22 @@ public class InspectionDAO extends BaseDAO {
         }
     }
 
-    public void saveIpResult(IpResult ipResult) throws Exception {
+    public void saveIpResult ( IpResult ipResult ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            tx.setTimeout( 1000 );
 
             IpResultAudit ipResultAudit = new IpResultAudit();
-            PropertyHelper.copyProperties(ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames(ipResult)); 
-            session.saveOrUpdate(ipResult);
-            session.save(ipResultAudit);
+            PropertyHelper.copyProperties( ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames( ipResult ) );
+            session.saveOrUpdate( ipResult );
+            session.save( ipResultAudit );
             tx.commit();
             session.close();
-            
-        } catch (Exception e) {
-            if (tx != null) {
+
+        } catch ( Exception e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
             session.close();
@@ -209,129 +181,104 @@ public class InspectionDAO extends BaseDAO {
         }
     }
     
-    public void saveRiResult(RiSrcResult riResult) throws Exception {
+    public void saveIpFirstReceipt( IpFirstReceipt ipFirstReceipt ) throws Exception {
         Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            RiSrcResultAudit riResultAudit = new RiSrcResultAudit();
-            BeanUtils.copyProperties(riResultAudit, riResult);
-            session.saveOrUpdate(riResult);
-            session.save(riResultAudit);
-            tx.commit();
-            session.close();
-            
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-    }
-
-    public void deleteIpResult(IpResult ipResult, List<IpResultAudit> ipResultAudit) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if (ipResult != null) {
-                session.delete(ipResult);
-            }
-
-            if (ipResultAudit != null) {
-                ipResultAudit.forEach((ipra) -> {
-                    session.delete(ipra);
-                });
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-    }
-
-    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critSn) {
-        return getIpResult(businessUnit, ipsn, critCode, critSn, null);
-    }
-    
-    public IpResult getIpResult(String businessUnit, long ipsn, String critCode, long critSn, String critType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResult.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critType", critType));
         
+        if ( ipFirstReceipt.getIpFirstRecptId() == 0 ) {
+            ZNextId zNextIdIpRecord = getNext( "IP_FIRST_RECEIPT", ipFirstReceipt.getBusinessUnit(), "IP_FIRST_RECPT_ID" );
+            ipFirstReceipt.setIpFirstRecptId(zNextIdIpRecord.getNextId() );
+        }
+        
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+
+            IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
+            PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
+            session.saveOrUpdate( ipFirstReceipt );
+            session.save( ipFirstReceiptAudit );
+            tx.commit();
+            session.close();
+
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public void deleteIpResult ( IpResult ipResult, List<IpResultAudit> ipResultAudit ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+
+            if ( ipResult != null ) {
+                session.delete( ipResult );
+            }
+
+            if ( ipResultAudit != null ) {
+                ipResultAudit.forEach( ( ipra ) -> {
+                    session.delete( ipra );
+                } );
+            }
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public IpResult getIpResult ( String businessUnit, long ipsn, String critCode, long critSn ) {
+        return getIpResult( businessUnit, ipsn, critCode, critSn, null );
+    }
+
+    public IpResult getIpResult ( String businessUnit, long ipsn, String critCode, long critSn, String critType ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpResult.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+
         IpResult ipResult = (IpResult) cr.uniqueResult();
         return ipResult;
     }
-    
-    public RiSrcResult getRiResult(String businessUnit, long risn, String critCode, long critSn, String critType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiSrcResult.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srcsn", risn));
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critType", critType));
-        
-        RiSrcResult riResult = (RiSrcResult) cr.uniqueResult();
-        return riResult;
-    }
 
-    public List<IpResultAudit> getIpResultAudit(String businessUnit, long ipsn, String critCode, long critRev, long critSn, String critType) {
+    public List<IpResultAudit> getIpResultAudit ( String businessUnit, long ipsn, String critCode, long critRev, long critSn, String critType ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResultAudit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critType", critType));
+        Criteria cr = session.createCriteria( IpResultAudit.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critRev", critRev ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
 
         List<IpResultAudit> ipResultAuditList = cr.list();
         return ipResultAuditList;
     }
 
-    public void saveIpCriteria(IpCriteria ipCriteria) throws Exception {
+    public void saveIpCriteria ( IpCriteria ipCriteria ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(ipCriteria);
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( ipCriteria );
             tx.commit();
             session.close();
-        } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-    }
-    
-     public void saveSiCriteria(RiCriteria riCriteria) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(riCriteria);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            if(tx != null) {
+        } catch ( Exception e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
             session.close();
@@ -339,236 +286,248 @@ public class InspectionDAO extends BaseDAO {
         }
     }
 
-    public void saveIpCriteriaHist(IpCriteriaHist ipCriteriaHist) throws Exception {
+    public void saveSiCriteria ( RiCriteria riCriteria ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(ipCriteriaHist);
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( riCriteria );
             tx.commit();
             session.close();
-        } catch (IllegalArgumentException e) {
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+
+    public void saveIpCriteriaHist ( IpCriteriaHist ipCriteriaHist ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( ipCriteriaHist );
+            tx.commit();
+            session.close();
+        } catch ( IllegalArgumentException e ) {
             tx.rollback();
             session.close();
-            Exception exception = new Exception(e);
+            Exception exception = new Exception( e );
             throw exception;
         }
     }
 
-    public long saveIpNumResult(IpNumResult ipNumResult) throws Exception {
+    public long saveIpNumResult ( IpNumResult ipNumResult ) throws Exception {
         Transaction tx = null;
         ZNextId ipNumResultNext = null;
         boolean newIpNumResult = ipNumResult.getNumResultSn() == 0;
-        if (ipNumResult.getNumResultSn() == 0) {
-            ipNumResultNext = getNext("IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN");
-            ipNumResult.setNumResultSn(ipNumResultNext.getNextId());
-            logger.info("NEXT ID=" + ipNumResultNext.getNextId() + " PEICE="+ipNumResult.getPiece());
+        if ( ipNumResult.getNumResultSn() == 0 ) {
+            ipNumResultNext = getNext( "IP_NUM_RESULT", ipNumResult.getBusinessUnit(), "NUM_RESULT_SN" );
+            ipNumResult.setNumResultSn( ipNumResultNext.getNextId() );
+            logger.info( "NEXT ID=" + ipNumResultNext.getNextId() + " PEICE=" + ipNumResult.getPiece() );
         }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (newIpNumResult) {
-                session.save(ipNumResult);                
+            tx.setTimeout( 1000 );
+            if ( newIpNumResult ) {
+                session.save( ipNumResult );
             } else {
-                session.update(ipNumResult);                
+                session.update( ipNumResult );
             }
             tx.commit();
             session.close();
-        } catch (Exception iae) {
+        } catch ( Exception iae ) {
             tx.rollback();
             session.close();
-            Exception exception = new Exception(iae);
+            Exception exception = new Exception( iae );
             throw exception;
 
         }
         return ipNumResult.getNumResultSn();
     }
-    
-        public long saveRiNumResult(RiNumResult riNumResult) throws Exception {
-        Transaction tx = null;
-        ZNextId ipNumResultNext = null;
-        boolean newIpNumResult = riNumResult.getNumResultSn() == 0;
-        if (riNumResult.getNumResultSn() == 0) {
-            ipNumResultNext = getNext("RI_NUM_RESULT", riNumResult.getBusinessUnit(), "NUM_RESULT_SN");
-            riNumResult.setNumResultSn(ipNumResultNext.getNextId());
-            logger.info("NEXT ID=" + ipNumResultNext.getNextId() + " PEICE="+riNumResult.getPiece());
-        }
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (newIpNumResult) {
-                session.save(riNumResult);                
-            } else {
-                session.update(riNumResult);                
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception iae) {
-            tx.rollback();
-            session.close();
-            Exception exception = new Exception(iae);
-            throw exception;
 
-        }
-        return riNumResult.getNumResultSn();
-    }
-
-    public void deleteIpNumResult(IpNumResult ipNumResult) throws Exception {
-        if (ipNumResult != null) {
+    public void deleteIpNumResult ( IpNumResult ipNumResult ) throws Exception {
+        if ( ipNumResult != null ) {
             Transaction tx = null;
             Session session = sessionFactory.openSession();
             try {
                 tx = session.beginTransaction();
-                tx.setTimeout(1000);
-                session.delete(ipNumResult);
+                tx.setTimeout( 1000 );
+                session.delete( ipNumResult );
                 tx.commit();
                 session.close();
-            } catch (IllegalArgumentException iae) {
+            } catch ( IllegalArgumentException iae ) {
                 tx.rollback();
                 session.close();
-                Exception exception = new Exception(iae);
+                Exception exception = new Exception( iae );
                 throw exception;
             }
         }
     }
 
-    public long saveGHostTrans(GHostTrans gHostTrans) throws Exception {
+    public long saveGHostTrans ( GHostTrans gHostTrans ) throws Exception {
         Transaction tx = null;
         ZNextId gHostTransNext = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (gHostTrans.getTransId() == 0) {
-                gHostTransNext = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID");
-                gHostTrans.setTransId(gHostTransNext.getNextId());
+            tx.setTimeout( 1000 );
+            if ( gHostTrans.getTransId() == 0 ) {
+                gHostTransNext = getNext( "G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID" );
+                gHostTrans.setTransId( gHostTransNext.getNextId() );
             }
-            gHostTrans.setDateModified(dateUtils.getCurrentDBDate());
-            session.saveOrUpdate(gHostTrans);
+            gHostTrans.setDateModified( dateUtils.getCurrentDBDate() );
+            session.saveOrUpdate( gHostTrans );
             tx.commit();
-        } catch (IllegalArgumentException e) {
-            if (tx != null) {
+        } catch ( IllegalArgumentException e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
-            throw new Exception(e);
+            throw new Exception( e );
         } finally {
             session.close();
         }
         //Get gHostTransPK, from transId and businessUnit.  Used for populating child traceable records in GHostTransDisp. 
         session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTrans.class);
-        cr.add(Restrictions.eq("transId", gHostTrans.getTransId()));
-        cr.add(Restrictions.eq("businessUnit", gHostTrans.getBusinessUnit()));
-        gHostTrans = (GHostTrans) cr.uniqueResult();        
+        Criteria cr = session.createCriteria( GHostTrans.class );
+        cr.add( Restrictions.eq( "transId", gHostTrans.getTransId() ) );
+        cr.add( Restrictions.eq( "businessUnit", gHostTrans.getBusinessUnit() ) );
+        gHostTrans = (GHostTrans) cr.uniqueResult();
         return gHostTrans.getGHostTransPk();
     }
 
-    public void saveGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception {
+    public void saveGHostTransDisp ( GHostTransDisp gHostTransDisp ) throws Exception {
         Transaction tx = null;
         ZNextId gHostTransDispNext = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            if (gHostTransDisp.getTransId() == 0) {
-                gHostTransDispNext = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID");
-                gHostTransDisp.setTransId(gHostTransDispNext.getNextId());
+            tx.setTimeout( 1000 );
+            if ( gHostTransDisp.getTransId() == 0 ) {
+                gHostTransDispNext = getNext( "G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID" );
+                gHostTransDisp.setTransId( gHostTransDispNext.getNextId() );
             }
-            session.saveOrUpdate(gHostTransDisp);
+            session.saveOrUpdate( gHostTransDisp );
             tx.commit();
             session.close();
-        } catch (IllegalArgumentException e) {
+        } catch ( IllegalArgumentException e ) {
             tx.rollback();
             session.close();
-            Exception exception = new Exception(e);
+            Exception exception = new Exception( e );
             throw exception;
         }
 
     }
 
-    public GHostTrans getGHostTrans(String businessUnit, long ipsn) {
+    public GHostTrans getGHostTrans ( String businessUnit, long ipsn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTrans.class);
-        cr.add(Restrictions.eq("inspId", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Criteria cr = session.createCriteria( GHostTrans.class );
+        cr.add( Restrictions.eq( "inspId", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         GHostTrans gHostTrans = (GHostTrans) cr.uniqueResult();
         return gHostTrans;
     }
 
-    public GHostTransDisp getGHostTransDisp(String businessUnit, long transId, String serialNum) {
+    public GHostTransDisp getGHostTransDisp ( String businessUnit, long transId, String serialNum ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTransDisp.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("transId", transId));
+        Criteria cr = session.createCriteria( GHostTransDisp.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "transId", transId ) );
         //cr.add(Restrictions.eq("serialNum", serialNum));  //Not needed. 
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp;
     }
 
-    public IpRecord getIpRecord(String businessUnit, long ipsn) {
+    public IpRecord getIpRecord ( String businessUnit, long ipsn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Criteria cr = session.createCriteria( IpRecord.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
         return ipRecord;
     }
-
-    public IpRecordAudit getIpRecordAudit(String businessUnit, long ipsn, long revision) {
+    
+    public List<IpFirstReceipt> getFaiIpRecords ( String partNumber, String partRevision, String operationCode, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecordAudit.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("revision", revision));
+        Criteria cr = session.createCriteria( IpRecordAudit.class );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.in( "businessUnit", buList ) );
+        if ( StringUtils.isNotEmpty( partRevision ) ) {
+            cr.add( Restrictions.eq( "partRevision", partRevision ) );
+        }
+        if ( StringUtils.isNotEmpty( operationCode ) ) {
+            cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        }
+        List<IpFirstReceipt> list = (List<IpFirstReceipt>) cr.list();
+        return list;
+    }
+
+    public IpRecordAudit getIpRecordAudit ( String businessUnit, long ipsn, long revision ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecordAudit.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "revision", revision ) );
         IpRecordAudit ipRecordAudit = (IpRecordAudit) cr.uniqueResult();
         return ipRecordAudit;
     }
-    
-    public RiRecordAudit getRiRecordAudit(String businessUnit, long risn, long revision) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecordAudit.class);
-        cr.add(Restrictions.eq("risn", risn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("revision", revision));
-        RiRecordAudit riRecordAudit = (RiRecordAudit) cr.uniqueResult();
-        return riRecordAudit;
-    }
 
-    public List<IpResult> getIpResultList(String businessUnit, long ipsn) {
+    public List<IpResult> getIpResultList ( String businessUnit, long ipsn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResult.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Criteria cr = session.createCriteria( IpResult.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         List<IpResult> ipResultList = cr.list();
         return ipResultList;
-
+    }
+    
+    public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpResult.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        
+        Iterator it = criteria.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry pair = (Map.Entry)it.next();
+            System.out.println(pair.getKey() + " = " + pair.getValue());
+            cr.add( Restrictions.eq( (String)pair.getKey(), pair.getValue() ) );
+        }
+        
+        List<IpResult> ipResultList = cr.list();
+        if ( ipResultList == null ) {
+            ipResultList = new ArrayList<>();
+        }
+        return ipResultList;
     }
 
-    public List<GDefectCodes> getDefectCodeList(
-            List<String> businessUnits, 
-            String useProcessToDefect, 
-            String useDefectLocRel, 
-            List<String> processCodeList) {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * ");
-        sb.append(" FROM G_DEFECT_CODES  ");
-        sb.append(" WHERE BUSINESS_UNIT IN :BUSINESS_UNITS  ");
-        sb.append(" AND APPLIES_TO_IP = 'T'  ");
-        sb.append(" AND R_STATUS = 'A'  ");
+    public List<GDefectCodes> getDefectCodeList (
+            List<String> businessUnits,
+            String useProcessToDefect,
+            String useDefectLocRel,
+            List<String> processCodeList ) {
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM G_DEFECT_CODES  " );
+        sb.append( " WHERE BUSINESS_UNIT IN ( :BUSINESS_UNITS )  " );
+        sb.append( " AND APPLIES_TO_IP = 'T'  " );
+        sb.append( " AND R_STATUS = 'A'  " );
 
         //mob 10/4/2016 #33271: Fixed the processCodeList error by passing as an argument from the caller
-        if ("T".equals(useProcessToDefect)) {
-            if (processCodeList != null && !processCodeList.isEmpty()) {
-                sb.append(" AND DEFECT_CODE IN (  ");
-                sb.append("     SELECT DEFECT_CODE   ");
-                sb.append("     FROM G_PROCESS_TO_DEFECT_REL   ");
-                sb.append("     WHERE (PROCESS_CODE IN (:PROCESS_CODE_LIST)");
-                sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  ");
+        if ( "T".equals( useProcessToDefect ) ) {
+            if ( processCodeList != null && !processCodeList.isEmpty() ) {
+                sb.append( " AND DEFECT_CODE IN (  " );
+                sb.append( "     SELECT DEFECT_CODE   " );
+                sb.append( "     FROM G_PROCESS_TO_DEFECT_REL   " );
+                sb.append( "     WHERE (PROCESS_CODE IN (:PROCESS_CODE_LIST)" );
+                sb.append( "       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  " );
             }
-        } 
+        }
 //            else if ("T".equals(useDefectLocRel)) {
 //            sb.append(" AND DEFECT_CODE in ( ");
 //            sb.append("     SELECT DEFECT_CODE  ");
@@ -577,343 +536,593 @@ public class InspectionDAO extends BaseDAO {
 //            sb.append("       AND (BUSINESS_UNIT = :BUSINESS_UNIT))) ");
 //        }
 
-        sb.append(" ORDER BY DEFECT_CODE ");
+        sb.append( " ORDER BY DEFECT_CODE " );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(GDefectCodes.class);
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.addEntity( GDefectCodes.class );
+
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
         
-        query.setParameterList("BUSINESS_UNITS", businessUnits);
-        query.setParameter("BUSINESS_UNIT", businessUnits.get(0));
-        
-        if ("T".equals(useProcessToDefect)) {
-            if (processCodeList != null && !processCodeList.isEmpty()) {
-                query.setParameterList("PROCESS_CODE_LIST", processCodeList);   //mob 10/4/2016 #33271
+        if ( "T".equals( useProcessToDefect ) ) {
+            if ( processCodeList != null && !processCodeList.isEmpty() ) {
+                query.setParameterList( "PROCESS_CODE_LIST", processCodeList );   //mob 10/4/2016 #33271
+                query.setParameter( "BUSINESS_UNIT", businessUnits.get( 0 ) );
             }
         }
-        
-        List<GDefectCodes> defectCodeList = query.list();
-
-        return defectCodeList;
-    }
-    
-    public List<GDefectCodes> getSiDefectCodeList(List<String> businessUnits) {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" SELECT * ");
-        sb.append(" FROM G_DEFECT_CODES ");
-        sb.append(" WHERE BUSINESS_UNIT IN :BUSINESS_UNITS ");
-        sb.append(" AND APPLIES_TO_IP = 'T' ");
-        sb.append(" AND R_STATUS = 'A' ");
-        sb.append(" ORDER BY DEFECT_CODE ");
-
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(GDefectCodes.class);
-        query.setParameterList("BUSINESS_UNITS", businessUnits);
 
         List<GDefectCodes> defectCodeList = query.list();
 
         return defectCodeList;
     }
 
-    public List<RiRecord> getReceivingInspections(String supplier, String businessUnit, Boolean activateSupplierBySiteCode, String siteCode, RecordStatus recordStatus) {
+    public List<GDefectCodes> getSiDefectCodeList ( List<String> businessUnits ) {
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM G_DEFECT_CODES " );
+        sb.append( " WHERE BUSINESS_UNIT IN :BUSINESS_UNITS " );
+        sb.append( " AND APPLIES_TO_IP = 'T' " );
+        sb.append( " AND R_STATUS = 'A' " );
+        sb.append( " ORDER BY DEFECT_CODE " );
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.addEntity( GDefectCodes.class );
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
 
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("inspOrigin", "S"));
+        List<GDefectCodes> defectCodeList = query.list();
 
-        switch (recordStatus) {
-            case Open:
-                String inspStatuses[] = {"W", "S"};
-                cr.add(Restrictions.in("inspStatus", inspStatuses));
-                break;
-            case ClosedInLast365:
-                LocalDate date = LocalDate.now();
-                date = date.minusDays(365);
-                Date saveDate = new Date(date.toEpochDay());
-                cr.add(Restrictions.eq("inspStatus", "C"));
-                cr.add(Restrictions.ge("dateCompleted", saveDate));
-                break;
-            default:
-            // Do nothing
-                break;
-        }
-
-        if (activateSupplierBySiteCode) {
-            if (siteCode == null) {
-                Disjunction disjunction = Restrictions.disjunction();
-                disjunction.add(Restrictions.isNull("siteCode"));
-                cr.add(disjunction);
-            } else {
-                cr.add(Restrictions.eq("siteCode", siteCode));
-            }
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-        }
-
-        List riRecords = cr.list();
-        return riRecords;
+        return defectCodeList;
     }
 
-    public List getIPInspectionListingRecords(List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, String serials) {
+    public List getIPInspectionListingRecords ( List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, List<String> serials ) {
         try {
-            boolean isSeralized = !StringHelper.isNullorEmpty(serials);
-            StringBuilder sql = new StringBuilder(2048);
-            if (isSeralized) {
-                sql.append("SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN :BUSINESS_UNITS) AS PART_DESC ");
-                sql.append("FROM IP_RECORD IP, IP_TRANSACT T ");
-                sql.append("WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT AND IP.IS_SERIALIZED = 'T' ");
+            boolean isSerialized = ( serials.size() > 0 );
+            StringBuilder sql = new StringBuilder( 2048 );
+            if ( isSerialized ) {
+                sql.append( "SELECT T.SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN :BUSINESS_UNITS) AS PART_DESC " );
+                sql.append( "FROM IP_RECORD IP, IP_TRANSACT T " );
+                sql.append( "WHERE IP.IPSN = T.IPSN AND IP.BUSINESS_UNIT = T.BUSINESS_UNIT AND IP.IS_SERIALIZED = 'T' " );
             } else {
-                sql.append("SELECT '' as SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN :BUSINESS_UNITS) AS PART_DESC ");
-                sql.append("FROM IP_RECORD IP ");
-                sql.append("WHERE IP.IS_SERIALIZED = 'F' ");  
+                sql.append( "SELECT '' as SERIAL_NUM, IP.IPSN, IP.INSP_STATUS, IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, IP.DATE_INSP, IP.STARTED_BY, IP.DATE_COMPLETED, IP.INSP_BY, IP.PART_NUMBER, (SELECT G_ITEM_MASTER.PART_DESC FROM G_ITEM_MASTER WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN :BUSINESS_UNITS) AS PART_DESC " );
+                sql.append( "FROM IP_RECORD IP " );
+                sql.append( "WHERE IP.IS_SERIALIZED = 'F' " );
             }
-            sql.append("AND IP.WORK_ORDER = :OrderNum ");
-            if (operation != null) {
-                sql.append("AND IP.OPERATION_CODE = :Operation ");
+            sql.append( "AND IP.WORK_ORDER = :OrderNum " );
+            if ( operation != null ) {
+                sql.append( "AND IP.OPERATION_CODE = :Operation " );
             }
-            if (stepOrder != null) {
-                sql.append("AND IP.STEP_ORDER = :StepOrder ");
+            if ( stepOrder != null ) {
+                sql.append( "AND IP.STEP_ORDER = :StepOrder " );
             }
-            if (subStepOrder != null) {
-                sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
+            if ( subStepOrder != null ) {
+                sql.append( "AND IP.STEP_ORDER_SUB = :SubStepOrder " );
             }
-            if(ipType != null){
-                sql.append("AND IP.TYPE_CODE = :IpType ");
+            if ( ipType != null ) {
+                sql.append( "AND IP.TYPE_CODE = :IpType " );
             }
 //            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
-            if (isSeralized) {
-                sql.append("AND T.SERIAL_NUM IN (");
-                sql.append(serials);
-                sql.append(") ");
+            if ( isSerialized ) {
+                sql.append( "AND T.SERIAL_NUM IN (:Serials) " );
             }
-            sql.append("AND IP.BUSINESS_UNIT = :BUSINESS_UNIT ");  //JPC 12/15/15
-            sql.append("AND IP.R_STATUS = 'A'");  
-            sql.append("ORDER BY IP.IPSN");
+            sql.append( "AND IP.BUSINESS_UNIT = :BUSINESS_UNIT " );  //JPC 12/15/15
+            sql.append( "AND IP.R_STATUS = 'A'" );
+            sql.append( "ORDER BY IP.IPSN" );
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            SQLQuery query = session.createSQLQuery( sql.toString() );
 
-            query.setParameterList("BUSINESS_UNITS", businessUnits);
-            query.setParameter("BUSINESS_UNIT", businessUnits.get(0));
+            query.setParameterList( "BUSINESS_UNITS", businessUnits );
+            query.setParameter( "BUSINESS_UNIT", businessUnits.get( 0 ) );
 
-            query.setParameter("OrderNum", OrderNum);
-            if (operation != null) {
-                query.setParameter("Operation", operation);
+            query.setParameter( "OrderNum", OrderNum );
+            if ( operation != null ) {
+                query.setParameter( "Operation", operation );
             }
-            if (stepOrder != null) {
-                query.setParameter("StepOrder", stepOrder);
+            if ( stepOrder != null ) {
+                query.setParameter( "StepOrder", stepOrder );
             }
-            if (subStepOrder != null) {
-                query.setParameter("SubStepOrder", subStepOrder);
+            if ( subStepOrder != null ) {
+                query.setParameter( "SubStepOrder", subStepOrder );
             }
-            if (ipType != null) {
-                query.setParameter("IpType", ipType);
+            if ( ipType != null ) {
+                query.setParameter( "IpType", ipType );
+            }
+            if ( isSerialized ) {
+                query.setParameterList( "Serials", serials );
             }
             //Get the query:
             List inspectionListings = query.list();
             return inspectionListings;
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             throw e;
         }
     }
     
-    public List<Long> getIpSnList(String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class);
+    private void ipInspectSelect( StringBuilder sb ) {
+        sb.append( "SELECT IP_RECORD.DATE_INSP, \n" );
+        sb.append( "IP_RECORD.WORK_ORDER, \n" );
+        sb.append( "IP_RECORD.PART_NUMBER, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "IP_RECORD.PART_REVISION, \n" );
+        sb.append( "IP_RECORD.PART_CRITICALITY_CODE, \n" );
+        sb.append( "G_PART_CRITICALITY.PART_CRITICALITY_DESC, \n" );
+        sb.append( "IP_RECORD.OPERATION_CODE, \n" );
+        sb.append( "IP_RECORD.STEP_ORDER, \n" );
+        sb.append( "IP_RECORD.STEP_ORDER_SUB, \n" );
+        sb.append( "IP_RECORD.PROGRAM_CODE, \n" );
+        sb.append( "IP_RECORD.WORK_CENTER, \n" );
+        sb.append( "IP_RECORD.LOT_QTY, \n" );
+        sb.append( "IP_RECORD.COMM_REF_NUM, \n" );
+        sb.append( "IP_RECORD.ORDER_DATE, \n" );
+        sb.append( "IP_RECORD.DUE_DATE, \n" );
+        sb.append( "IP_RECORD.LOCATION, \n" );
+        sb.append( "IP_RECORD.PROJECT, \n" );
+        sb.append( "IP_RECORD.CONTRACT, \n" );
+        sb.append( "IP_RECORD.FACTORY_CODE, \n" );
+        sb.append( "IP_RECORD.DRAWING_REV, \n" );
+        sb.append( "IP_RECORD.IPTYPE, \n" );
+        sb.append( "IP_RECORD.PART_GROUP, \n" );
+        sb.append( "IP_RECORD.QTY_ACCEPTED, \n" );
+        sb.append( "IP_RECORD.QTY_SCRAP, \n" );
+        sb.append( "IP_RECORD.QTY_MRB, \n" );
+        sb.append( "IP_RECORD.COUNTRY, \n" );
+        sb.append( "IP_RECORD.DATE_COMPLETED, \n" );
+        sb.append( "IP_RECORD.HOST_ORDER_NUMBER, \n" );
+        sb.append( "IP_RECORD.IPSN, \n" );
+        sb.append( "IP_RECORD.INSP_STATUS  , \n" );
+        sb.append( "IP_RECORD.CURRENT_OPERATION, \n" );
+        sb.append( "IP_RECORD.CURRENT_OPER_DESC, \n" );
+        sb.append( "IP_RECORD.DRAWING_NUMBER, \n" );
+        sb.append( "IP_RECORD.SUPPLIER_PART_NUMBER, \n" );
+        sb.append( "IP_RECORD.MFG_PROCESS_REF, \n" );
+        sb.append( "IP_RECORD.MFG_PART_NUMBER, \n" );
+        sb.append( "IP_RECORD.PART_PLANNER, \n" );
+        sb.append( "IP_RECORD.IS_KEY_DATA_MODIFIED, \n" );
+        sb.append( "IP_RECORD.CHECKED_OUT, \n" );
+        sb.append( "IP_RECORD.CHECKED_OUT_BY, \n" );
+        sb.append( "IP_RECORD.COPIED_OFFLINE, \n" );
+        sb.append( "IP_RECORD.WAREHOUSE, \n" );
+        sb.append( "IP_RECORD.REINSPECT, \n" );
+        sb.append( "IP_RECORD.STARTED_BY, \n" );
+        sb.append( "IP_RECORD.INSP_BY, \n" );
+        sb.append( "IP_RECORD.FRACAS_IDENTIFIER, \n" );
+        sb.append( "IP_RECORD.PRODUCT_GROUP, \n" );
+        sb.append( "IP_RECORD.PRODUCT_SUBGROUP, \n" );
+        sb.append( "IP_RECORD.WORK_SUPERVISOR, \n" );
+        sb.append( "IP_RECORD.SALES_ORDER_NUMBER, \n" );
+        sb.append( "IP_RECORD.SALES_ORDER_LINE_NUMBER, \n" );
+        sb.append( "IP_RECORD.CUSTOMER_NUMBER, \n" );
+        sb.append( "IP_RECORD.HOST_ORGANIZATION, \n" );
+        sb.append( "IP_RECORD.TYPE_CODE, \n" );
+        sb.append( "IP_RECORD.IS_SERIALIZED, \n" );
+        sb.append( "IP_RECORD.DATE_MODIFIED, \n" );
+        sb.append( "IP_RECORD.WHO_MODIFIED, \n" );
+        sb.append( "IP_RECORD.REVISION, \n" );
+        sb.append( "IP_RECORD.IP_RECORD_PK, \n" );
+        sb.append( "IP_RECORD.TYPE_REV, \n" );
+        sb.append( "IP_RECORD.FROM_HOST, \n" );
+        sb.append( "IP_RECORD.SERIALIZED_FRM_HST, \n" );
+        sb.append( "IP_RECORD.IS_LOT_CONTROLLED, \n" );
+        sb.append( "IP_RECORD.LOT_RESULT_MTSN, \n" );
+        sb.append( "IP_RECORD.R_STATUS, \n" );
+        sb.append( "IP_RECORD.ATTACHMENT_GRP, \n" );
+        sb.append( "IP_RECORD.USED_IN_Z14_SAMP, \n" );
+        sb.append( "IP_RECORD.BUSINESS_UNIT, \n" );
+        sb.append( "IP_RECORD.USED_IN_1916_SAMP \n" );
+        return;
+    }
+    
+    private IPInspectRecord arrayToIPInspectRecord(Object item[]) {
+        IPInspectRecord newRec = new IPInspectRecord();
 
-        cr.setProjection(Projections.property("ipsn"));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("operationCode", operation));
-        cr.add(Restrictions.eq("stepOrder", stepOrder));
-        cr.add(Restrictions.eq("stepOrderSub", subStepOrder));
-        cr.add(Restrictions.ne("inspStatus", "C"));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        newRec.setDateInsp( (Date) item[0] );
+        newRec.setWorkOrder( (String) item[1] );
+        newRec.setPartNumber( (String) item[2] );
+        newRec.setPartDesc( (String) item[3] );
+        newRec.setPartRevision( (String) item[4] );
+        newRec.setPartCriticalityCode( (String) item[5] );
+        newRec.setPartCriticalityDesc( (String) item[6] );
+        newRec.setOperationCode( (String) item[7] );
+        if ( item[8] != null ) {
+            newRec.setStepOrder( ( (BigDecimal) item[8] ).longValueExact() );
+        }
+        if ( item[9] != null ) {
+            newRec.setStepOrderSub( ( (BigDecimal) item[9] ).longValueExact() );
+        }
+        newRec.setProgramCode( (String) item[10] );
+        newRec.setWorkCenter( (String) item[11] );
+        if ( item[12] != null ) {
+            newRec.setLotQty( (BigDecimal) item[12] );
+        }
+        newRec.setCommRefNum( (String) item[13] );
+        newRec.setOrderDate( (Date) item[14] );
+        newRec.setDueDate( (Date) item[15] );
+        newRec.setLocation( (String) item[16] );
+        newRec.setProject( (String) item[17] );
+        newRec.setContract( (String) item[18] );
+        newRec.setFactoryCode( (String) item[19] );
+        newRec.setDrawingRev( (String) item[20] );
+        newRec.setIptype( (String) item[21] );
+        newRec.setPartGroup( (String) item[22] );
+        if ( item[23] != null ) {
+            newRec.setQtyAccepted( (BigDecimal) item[23] );
+        }
+        if ( item[24] != null ) {
+            newRec.setQtyScrap( (BigDecimal) item[24] );
+        }
+        if ( item[25] != null ) {
+            newRec.setQtyMrb( (BigDecimal) item[25] );
+        }
+        newRec.setCountry( (String) item[26] );
+        newRec.setDateCompleted( (Date) item[27] );
+        newRec.setHostOrderNumber( (String) item[28] );
+        newRec.setIpsn( ( (BigDecimal) item[29] ).longValueExact() );
+        newRec.setInspStatus( (String) item[30] );
+        newRec.setCurrentOperation( (String) item[31] );
+        newRec.setCurrentOperDesc( (String) item[32] );
+        newRec.setDrawingNumber( (String) item[33] );
+        newRec.setSupplierPartNumber( (String) item[34] );
+        newRec.setMfgProcessRef( (String) item[35] );
+        newRec.setMfgPartNumber( (String) item[36] );
+        newRec.setPartPlanner( (String) item[37] );
+        newRec.setIsKeyDataModified( (String) item[38] );
+        newRec.setCheckedOut( (String) item[39] );
+        newRec.setCheckedOutBy( (String) item[40] );
+        newRec.setCopiedOffline( (String) item[41] );
+        newRec.setWarehouse( (String) item[42] );
+        newRec.setReinspect( (String) item[43] );
+        newRec.setStartedBy( (String) item[44] );
+        newRec.setInspBy( (String) item[45] );
+        newRec.setFracasIdentifier( (String) item[46] );
+        newRec.setProductGroup( (String) item[47] );
+        newRec.setProductSubgroup( (String) item[48] );
+        newRec.setWorkSupervisor( (String) item[49] );
+        newRec.setSalesOrderNumber( (String) item[50] );
+        newRec.setSalesOrderLineNumber( (String) item[51] );
+        newRec.setCustomerNumber( (String) item[52] );
+        newRec.setHostOrganization( (String) item[53] );
+        newRec.setTypeCode( (String) item[54] );
+        newRec.setIsSerialized( (String) item[55] );
+        newRec.setDateModified( (Date) item[56] );
+        newRec.setWhoModified( (String) item[57] );
+        if ( item[58] != null ) {
+            newRec.setRevision( ( (BigDecimal) item[58] ).longValueExact() );
+        }
+        if ( item[59] != null ) {
+            newRec.setIpRecordPk( ( (BigDecimal) item[59] ).longValueExact() );
+        }
+        if ( item[60] != null ) {
+            newRec.setTypeRev( ( (BigDecimal) item[60] ).longValueExact() );
+        }
+        newRec.setFromHost( (String) item[61] );
+        newRec.setSerializedFrmHst( (String) item[62] );
+        newRec.setIsLotControlled( (String) item[63] );
+        if ( item[64] != null ) {
+            newRec.setLotResultMtsn( ( (BigDecimal) item[64] ).longValueExact() );
+        }
+        newRec.setrStatus( (String) item[65] );
+        if ( item[66] != null ) {
+            newRec.setAttachmentGrp( ( (BigDecimal) item[66] ).longValueExact() );
+        }
+        newRec.setUsedInZ14Samp( (String) item[67] );
+        newRec.setBusinessUnit( (String) item[68] );
+        newRec.setUsedIn1916Samp( (String) item[69] );
 
-        List<Long> inspections = cr.list();  
+        return newRec;
+    }
+    
+    public IPInspectRecord getIPInspect( Long pk, List busUnits ) {
         
+        if(pk == null  || busUnits == null) {
+            throw new IllegalArgumentException("The input arguments cannot be null : PK: "+pk+",Business Units: "+busUnits);
+        }
+        StringBuilder sb = new StringBuilder( 4096 );
+        ipInspectSelect(sb);
+        sb.append( " FROM IP_RECORD \n" );
+        sb.append( " LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "bus", busUnits );
+        query.setParameter( "iprecpk", pk );
+        
+        List<Object[]> qList = query.list();
+        
+        IPInspectRecord newRec = null;
+        if(qList != null && !qList.isEmpty()) {
+            newRec = arrayToIPInspectRecord(qList.get(0));
+        }
+        return newRec;
+    }
+
+    public List<IPInspectRecord> getIPInspectList ( List<String> busUnits, String workOrder, String operation, Long stepOrder, Long stepOrderSub, String partNumber ) {
+        StringBuilder sb = new StringBuilder( 4096 );
+        List<IPInspectRecord> records = new ArrayList<>();
+
+        ipInspectSelect(sb);
+        sb.append( "FROM IP_RECORD \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
+        if ( StringUtils.isNotBlank( workOrder ) ) {
+            sb.append( "AND IP_RECORD.WORK_ORDER = :wo \n" );
+        }
+        if ( StringUtils.isNotBlank( operation ) ) {
+            sb.append( "AND IP_RECORD.OPERATION_CODE = :op \n" );
+        }
+        if ( stepOrder != null ) {
+            sb.append( "AND IP_RECORD.STEP_ORDER = :so \n" );
+        }
+        if ( stepOrderSub != null ) {
+            sb.append( "AND IP_RECORD.STEP_ORDER_SUB = :sob \n" );
+        }
+        if ( StringUtils.isNotBlank( partNumber ) ) {
+            sb.append( "AND IP_RECORD.PART_NUMBER = :pn \n");
+        }
+
+        logger.debug( "IP Inspect List Query is : " + sb.toString() );
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "bus", busUnits );
+        query.setParameter( "bu", busUnits.get( 0 ) );
+        if ( StringUtils.isNotBlank( workOrder ) ) {
+            query.setParameter( "wo", workOrder );
+        }
+        if ( StringUtils.isNotBlank( operation ) ) {
+            query.setParameter( "op", operation );
+        }
+        if ( stepOrder != null ) {
+            query.setParameter( "so", stepOrder.longValue() );
+        }
+        if ( stepOrderSub != null ) {
+            query.setParameter( "sob", stepOrderSub.longValue() );
+        }
+        if ( StringUtils.isNotBlank( partNumber ) ) {
+            query.setParameter( "pn", partNumber );
+        }
+
+        List<Object[]> qList = query.list();
+
+        for ( Object item[] : qList ) {
+            IPInspectRecord newRec = arrayToIPInspectRecord(item);
+            records.add( newRec );
+        }
+
+        return records;
+    }
+    
+    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class );
+
+        cr.setProjection( Projections.property( "ipsn" ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        
+        List<Long> inspections = cr.list();
+        if ( inspections == null ) {
+            inspections = new ArrayList<>();
+        }
         return inspections;
     }
-    
-    public List<IpResult> getIpTransactCriteria(String businessUnit, Long ipsn) {
+
+    public List<Long> getIpSnList ( String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResult.class);
+        Criteria cr = session.createCriteria( IpRecord.class );
 
-        //cr.setProjection(Projections.property("critCode"));
+        cr.setProjection( Projections.property( "ipsn" ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "operationCode", operation ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
+        cr.add( Restrictions.ne( "inspStatus", "C" ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
 
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ipsn", ipsn));
-    
-        List<IpResult> criteria = cr.list();  
-        
-        return criteria;       
+        List<Long> inspections = cr.list();
+
+        return inspections;
     }
 
-    public BigDecimal getNonConformCount(String workOrder, String businessUnit) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT count(*) ");
-        sql.append("from NONCONFORM  ");
-        sql.append("where ((WORK_ORDER = :WORK_ORDER) or exists (Select WORK_ORDER  ");
-        sql.append("						from NC_MULTIPLE_WORK_ORDERS  ");
-        sql.append("						where NCSN = NONCONFORM.NCSN  ");
-        sql.append("    					and BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT  ");
-        sql.append("						and WORK_ORDER = :WORK_ORDER))  ");
-        sql.append("						and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
-        sql.append("						and (NC_STATUS <> 'VD')  ");
-        sql.append("						and (NC_STATUS <> 'CLS') ");
+    public List<IpResult> getIpTransactCriteria ( String businessUnit, Long ipsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpResult.class );
+
+        //cr.setProjection(Projections.property("critCode"));
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+
+        List<IpResult> criteria = cr.list();
+
+        return criteria;
+    }
+    
+    public List<IpTransact> getIpTransactionData (List<String> businessUnit, List<Long> ipsn){
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpTransact.class );
+
+        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.in( "ipsn", ipsn ) );
+        
+        List<IpTransact> transact = cr.list();
+        return transact;
+    }
+
+    public BigDecimal getNonConformCount ( String workOrder, String businessUnit ) {
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "SELECT count(*) " );
+        sql.append( "from NONCONFORM  " );
+        sql.append( "where ((WORK_ORDER = :WORK_ORDER) or exists (Select WORK_ORDER  " );
+        sql.append( "						from NC_MULTIPLE_WORK_ORDERS  " );
+        sql.append( "						where NCSN = NONCONFORM.NCSN  " );
+        sql.append( "    					and BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT  " );
+        sql.append( "						and WORK_ORDER = :WORK_ORDER))  " );
+        sql.append( "						and (BUSINESS_UNIT = :BUSINESS_UNIT)  " );
+        sql.append( "						and (NC_STATUS <> 'VD')  " );
+        sql.append( "						and (NC_STATUS <> 'CLS') " );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("WORK_ORDER", workOrder);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        SQLQuery query = session.createSQLQuery( sql.toString() );
+        query.setParameter( "WORK_ORDER", workOrder );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
 //        BigDecimal count = (BigDecimal) query.uniqueResult();
-        Object result = (Number)query.uniqueResult();
-        BigDecimal count = new BigDecimal(result.toString());
+        Object result = (Number) query.uniqueResult();
+        BigDecimal count = new BigDecimal( result.toString() );
         return count;
     }
 
-    public int getOpenInspectionCount(String workOrder, String businessUnit) {
+    public int getOpenInspectionCount ( String workOrder, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class
+        Criteria cr = session.createCriteria( IpRecord.class
         );
 
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
 
-        String inspStatuses[] = {"W", "S"};
+        String inspStatuses[] = { "W", "S" };
 
-        cr.add(Restrictions.in("inspStatus", inspStatuses));
+        cr.add( Restrictions.in( "inspStatus", inspStatuses ) );
 
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
 
         int openInspectionCount = cr.list().size();
 
         return openInspectionCount;
     }
 
-    public IpRecord getOneIpRecord(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub) {
+    public IpRecord getOneIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class
+        Criteria cr = session.createCriteria( IpRecord.class
         );
 
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        cr.add(Restrictions.eq("stepOrder", stepOrder));
-        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
 
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
 
         return ipRecord;
     }
 
-    public IpSetup getIpSetup(String businessUnit) {
+    public IpSetup getIpSetup ( String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(" SELECT * ");
-        sb.append(" FROM IP_SETUP A");
-        sb.append(" WHERE A.IPSETUP_SN = ");
-        sb.append(" (SELECT MAX(B.IPSETUP_SN) ");
-        sb.append("  FROM IP_SETUP B");
-        sb.append("  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) ");
-        sb.append(" and a.business_unit = :BUSINESS_UNIT ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(IpSetup.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( " SELECT * " );
+        sb.append( " FROM IP_SETUP A" );
+        sb.append( " WHERE A.IPSETUP_SN = " );
+        sb.append( " (SELECT MAX(B.IPSETUP_SN) " );
+        sb.append( "  FROM IP_SETUP B" );
+        sb.append( "  WHERE (B.BUSINESS_UNIT =:BUSINESS_UNIT)) " );
+        sb.append( " and a.business_unit = :BUSINESS_UNIT " );
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( IpSetup.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+
         IpSetup ipSetup = (IpSetup) query.uniqueResult();
         return ipSetup;
     }
 
-    public List<GOperationStatus> getGOperationStatus(List<String> businessUnits, String allowIpUseCriteriaStatus) {
+    public List<GOperationStatus> getGOperationStatus ( List<String> businessUnits, String allowIpUseCriteriaStatus ) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GOperationStatus.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits)); 
-        cr.add(Restrictions.eq("appliesToIp", "T"));
 
-        if ("F".equals(allowIpUseCriteriaStatus)) {
-            cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
-            cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
-        }
-        cr.addOrder(Property.forName("statusCode").asc());
+        Criteria cr = session.createCriteria( GOperationStatus.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "appliesToIp", "T" ) );
 
-        List<GOperationStatus> gOperationStatusList = (List) cr.list();
-        return gOperationStatusList;
-    }
-    
-    public List<GOperationStatus> getGOperationStatusForRI(List<String> businessUnits, String allowRiUseCriteriaStatus) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GOperationStatus.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits)); 
-        cr.add(Restrictions.eq("appliesToRi", "T"));
-        
-        if ("T".equals(allowRiUseCriteriaStatus)) {
-            cr.add(Restrictions.eq("excludeCriteriaReportsRi", "F"));
-            cr.add(Restrictions.eq("suppressCriteriaMeasureRi", "F"));
+        if ( "F".equals( allowIpUseCriteriaStatus ) ) {
+            cr.add( Restrictions.eq( "excludeCriteriaReportsIp", "F" ) );
+            cr.add( Restrictions.eq( "suppressCriteriaMeasureIp", "F" ) );
         }
-        cr.addOrder(Property.forName("statusCode").asc());
+        cr.addOrder( Property.forName( "statusCode" ).asc() );
 
         List<GOperationStatus> gOperationStatusList = (List) cr.list();
         return gOperationStatusList;
     }
 
-    public IpType getIpType(String typeCode, long typeRev, String businessUnit) {
+    public List<GOperationStatus> getGOperationStatusForRI ( List<String> businessUnits, String allowRiUseCriteriaStatus ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpType.class);
-        cr.add(Restrictions.eq("typeCode", typeCode));
-        cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        Criteria cr = session.createCriteria( GOperationStatus.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "appliesToRi", "T" ) );
+
+        if ( "T".equals( allowRiUseCriteriaStatus ) ) {
+            cr.add( Restrictions.eq( "excludeCriteriaReportsRi", "F" ) );
+            cr.add( Restrictions.eq( "suppressCriteriaMeasureRi", "F" ) );
+        }
+        cr.addOrder( Property.forName( "statusCode" ).asc() );
+
+        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        return gOperationStatusList;
+    }
+
+    public IpType getIpType ( String typeCode, long typeRev, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpType.class );
+        cr.add( Restrictions.eq( "typeCode", typeCode ) );
+        cr.add( Restrictions.eq( "typeRev", typeRev ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
 
         IpType ipType = (IpType) cr.uniqueResult();
         return ipType;
     }
 
-    public IpType retrieveLatestIpTypeRevision(String typeCode, String businessUnit) throws Exception {
-        StringBuilder sql = new StringBuilder(256);
-        sql.append(" select * ");
-        sql.append(" from IP_TYPE A");
-        sql.append(" where TYPE_REV = (select max(TYPE_REV) ");
-        sql.append("                     from IP_TYPE B");
-        sql.append("                    where (B.TYPE_CODE = :TYPE_CODE) ");
-        sql.append("                      and (B.R_STATUS='A') ");
-        sql.append("                      and (B.BUSINESS_UNIT = :BUSINESS_UNIT)) ");
-        sql.append(" and a.business_unit = :BUSINESS_UNIT ");
-        sql.append(" and a.type_code = :TYPE_CODE ");
+    public IpType retrieveLatestIpTypeRevision ( String typeCode, String businessUnit ) throws Exception {
+        StringBuilder sql = new StringBuilder( 256 );
+        sql.append( " select * " );
+        sql.append( " from IP_TYPE A" );
+        sql.append( " where TYPE_REV = (select max(TYPE_REV) " );
+        sql.append( "                     from IP_TYPE B" );
+        sql.append( "                    where (B.TYPE_CODE = :TYPE_CODE) " );
+        sql.append( "                      and (B.R_STATUS='A') " );
+        sql.append( "                      and (B.BUSINESS_UNIT = :BUSINESS_UNIT)) " );
+        sql.append( " and a.business_unit = :BUSINESS_UNIT " );
+        sql.append( " and a.type_code = :TYPE_CODE " );
 
         Session session = sessionFactory.getCurrentSession();
-        
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.addEntity(IpType.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("TYPE_CODE", typeCode);
-        
+
+        SQLQuery query = session.createSQLQuery( sql.toString() );
+        query.addEntity( IpType.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "TYPE_CODE", typeCode );
+
         IpType ipType = (IpType) query.uniqueResult();
         return ipType;
     }
 
-    public List<IpCriteriaIntfc> getSpecificCriteria(
+    public List<IpCriteriaIntfc> getSpecificCriteria (
             String[] processCodes,
-            Integer lotQty, 
-            List<String> businessUnits, 
+            Integer lotQty,
+            List<String> businessUnits,
             String partNumber,
-            String operation, 
-            String customerNumber, 
+            String operation,
+            String customerNumber,
             Long stepOrder,
-            Long subStepOrder, 
-            String partRevision, 
+            Long subStepOrder,
+            String partRevision,
             String hostOrganization,
-            String loginId, 
+            String loginId,
             String reqCritApproval,
             String dfltKeyValue,
-            String inspectionType) throws Exception {
-        
+            String inspectionType ) throws Exception {
+
         List<IpCriteriaIntfc> specificCriteriaDTOList = new ArrayList();
         String tableName = new String();
-        if ("T".equals(reqCritApproval)) {
+        if ( "T".equals( reqCritApproval ) ) {
             tableName = " IP_CRITERIA_HIST ";
         } else {
             tableName = " IP_CRITERIA ";
@@ -921,171 +1130,171 @@ public class InspectionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        StringBuilder sql = new StringBuilder(1000);
-        sql.append(" select * from ");
-        sql.append(tableName);
+        StringBuilder sql = new StringBuilder( 1000 );
+        sql.append( " select * from " );
+        sql.append( tableName );
         sql.append(
                 buildQueryCriteriaForSpecificCriteria(
-                        processCodes, 
-                        reqCritApproval, 
+                        processCodes,
+                        reqCritApproval,
                         stepOrder,
                         subStepOrder,
-                        inspectionType));
+                        inspectionType ) );
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        SQLQuery query = session.createSQLQuery( sql.toString() );
 
-        if ("T".equals(reqCritApproval)) {
-            query.addEntity(IpCriteriaHist.class);
+        if ( "T".equals( reqCritApproval ) ) {
+            query.addEntity( IpCriteriaHist.class );
         } else {
-            query.addEntity(IpCriteria.class);
+            query.addEntity( IpCriteria.class );
         }
 
-        query = bindParametersForSpecificCriteria(query, processCodes, businessUnits, partNumber,
+        query = bindParametersForSpecificCriteria( query, processCodes, businessUnits, partNumber,
                 operation, customerNumber, stepOrder,
                 subStepOrder, partRevision, hostOrganization,
-                dfltKeyValue);
-        
-        logger.debug("Specific Criteria Query is : "+ query.getQueryString());
-        
+                dfltKeyValue );
+
+        logger.debug( "Specific Criteria Query is : " + query.getQueryString() );
+
         specificCriteriaDTOList = query.list();
         return specificCriteriaDTOList;
     }
 
-    private String buildQueryCriteriaForSpecificCriteria(String[] processCodes, String reqCritApproval, Long stepOrder,
-            Long stepOrderSub, String inspectionType) {
+    private String buildQueryCriteriaForSpecificCriteria ( String[] processCodes, String reqCritApproval, Long stepOrder,
+            Long stepOrderSub, String inspectionType ) {
 
-        StringBuilder sb = new StringBuilder(1024);
+        StringBuilder sb = new StringBuilder( 1024 );
 
-        sb.append(" where ((PART_NUMBER = :PART_NUMBER) or (PART_NUMBER = :SUB)) ");
+        sb.append( " where ((PART_NUMBER = :PART_NUMBER) or (PART_NUMBER = :SUB)) " );
 
-        sb.append(" and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  ");
-        if (processCodes == null || processCodes.length == 0) {
-            sb.append(" and (PROCESS_CODE = :SUB) ");
+        sb.append( " and ((OPERATION_CODE = :OPERATION_CODE) or (OPERATION_CODE = :SUB))  " );
+        if ( processCodes == null || processCodes.length == 0 ) {
+            sb.append( " and (PROCESS_CODE = :SUB) " );
         } else {
-                sb.append(" and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB)) ");
+            sb.append( " and ((PROCESS_CODE in (:PROCESS_CODE)) or (PROCESS_CODE = :SUB)) " );
         }
-        sb.append(" and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  ");
-        
-        if (stepOrder == null) {
-            sb.append(" and (STEP_ORDER IS NULL) ");
-        } else {
-            sb.append(" and ((STEP_ORDER IS NULL) or (STEP_ORDER = :STEP_ORDER)) ");
-        }
-        if (stepOrderSub == null) {
-            sb.append(" and (STEP_ORDER_SUB IS NULL) ");
-        } else {
-            sb.append(" and ((STEP_ORDER_SUB IS NULL) or (STEP_ORDER_SUB = :STEP_ORDER_SUB)) ");
-        }
-        sb.append(" and ((PART_REVISION = '') or (PART_REVISION IS NULL) or (PART_REVISION = :PART_REVISION))  ");
-        sb.append(" and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) ");
+        sb.append( " and ((CUSTOMER_NUMBER = :CUSTOMER_NUMBER) or (CUSTOMER_NUMBER =:SUB))  " );
 
-        if ("T".equals(reqCritApproval)) {
-            sb.append(" AND CRIT_REV = ");
-            sb.append("     (SELECT MAX(CRIT_REV) ");
-            sb.append("        FROM IP_CRITERIA_HIST B ");
-            sb.append("        WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
-            sb.append("          AND B.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ");
-            sb.append("          AND B.CRIT_STATUS = 'A') ");
-            sb.append(" AND EXISTS ");
-            sb.append("    (SELECT CRIT_SN ");
-            sb.append("       FROM IP_CRITERIA C ");
-            sb.append("      WHERE C.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN ");
-            sb.append("        AND C.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ) ");
+        if ( stepOrder == null ) {
+            sb.append( " and (STEP_ORDER IS NULL) " );
+        } else {
+            sb.append( " and ((STEP_ORDER IS NULL) or (STEP_ORDER = :STEP_ORDER)) " );
+        }
+        if ( stepOrderSub == null ) {
+            sb.append( " and (STEP_ORDER_SUB IS NULL) " );
+        } else {
+            sb.append( " and ((STEP_ORDER_SUB IS NULL) or (STEP_ORDER_SUB = :STEP_ORDER_SUB)) " );
+        }
+        sb.append( " and ((PART_REVISION = '') or (PART_REVISION IS NULL) or (PART_REVISION = :PART_REVISION))  " );
+        sb.append( " and ((HOST_ORGANIZATION = '') or (HOST_ORGANIZATION IS NULL) or (HOST_ORGANIZATION = :HOST_ORGANIZATION)) " );
+
+        if ( "T".equals( reqCritApproval ) ) {
+            sb.append( " AND CRIT_REV = " );
+            sb.append( "     (SELECT MAX(CRIT_REV) " );
+            sb.append( "        FROM IP_CRITERIA_HIST B " );
+            sb.append( "        WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN " );
+            sb.append( "          AND B.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT " );
+            sb.append( "          AND B.CRIT_STATUS = 'A') " );
+            sb.append( " AND EXISTS " );
+            sb.append( "    (SELECT CRIT_SN " );
+            sb.append( "       FROM IP_CRITERIA C " );
+            sb.append( "      WHERE C.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN " );
+            sb.append( "        AND C.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ) " );
         }
 
-        sb.append(" AND BUSINESS_UNIT in :BUSINESS_UNITS ");
-        switch (inspectionType) {  //JPC 6/16/16  ID#32853
-            case "L": 
-                sb.append(" AND LOT_BY_LOT = 'T' ");
+        sb.append( " AND BUSINESS_UNIT in :BUSINESS_UNITS " );
+        switch ( inspectionType ) {  //JPC 6/16/16  ID#32853
+            case "L":
+                sb.append( " AND LOT_BY_LOT = 'T' " );
                 break;
-            case "E": 
-                sb.append(" AND ENGINEERING = 'T' ");
+            case "E":
+                sb.append( " AND ENGINEERING = 'T' " );
                 break;
-            case "R": 
-                sb.append(" AND REWORK = 'T' ");
+            case "R":
+                sb.append( " AND REWORK = 'T' " );
                 break;
-            default: 
-                sb.append(" AND LOT_BY_LOT = 'T' ");
-                logger.error("InspectionType is not L, E, or R in get Specific Criteria.");
+            default:
+                sb.append( " AND LOT_BY_LOT = 'T' " );
+                logger.error( "InspectionType is not L, E, or R in get Specific Criteria." );
                 break;
         }
-        
-        sb.append(" order by DISPLAY_ORDER ");
+
+        sb.append( " order by DISPLAY_ORDER " );
 
         return sb.toString();
     }
 
-    private SQLQuery bindParametersForSpecificCriteria(
-            SQLQuery query, 
+    private SQLQuery bindParametersForSpecificCriteria (
+            SQLQuery query,
             String[] processCodes,
-            List<String> businessUnits, 
-            String partNumber, 
-            String operation, 
+            List<String> businessUnits,
+            String partNumber,
+            String operation,
             String customerNumber,
-            Long stepOrder, 
-            Long stepOrderSub, 
-            String partRevision, 
+            Long stepOrder,
+            Long stepOrderSub,
+            String partRevision,
             String hostOrganization,
-            String dfltKeyValue) {
+            String dfltKeyValue ) {
 
-        query.setParameter("PART_NUMBER", partNumber);
-        query.setParameter("SUB", dfltKeyValue);
-        query.setParameter("OPERATION_CODE", operation);
-        
-        if (processCodes != null && processCodes.length > 0) {
-            query.setParameterList("PROCESS_CODE", processCodes);
+        query.setParameter( "PART_NUMBER", partNumber );
+        query.setParameter( "SUB", dfltKeyValue );
+        query.setParameter( "OPERATION_CODE", operation );
+
+        if ( processCodes != null && processCodes.length > 0 ) {
+            query.setParameterList( "PROCESS_CODE", processCodes );
         }
-        query.setParameter("CUSTOMER_NUMBER", customerNumber);
-        if (stepOrder != null) {
-            query.setParameter("STEP_ORDER", stepOrder);
+        query.setParameter( "CUSTOMER_NUMBER", customerNumber );
+        if ( stepOrder != null ) {
+            query.setParameter( "STEP_ORDER", stepOrder );
         }
-        if (stepOrderSub != null) {
-            query.setParameter("STEP_ORDER_SUB", stepOrderSub);
+        if ( stepOrderSub != null ) {
+            query.setParameter( "STEP_ORDER_SUB", stepOrderSub );
         }
-        query.setParameter("PART_REVISION", partRevision);
-        query.setParameter("HOST_ORGANIZATION", hostOrganization);
-        query.setParameterList("BUSINESS_UNITS", businessUnits);
+        query.setParameter( "PART_REVISION", partRevision );
+        query.setParameter( "HOST_ORGANIZATION", hostOrganization );
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
 
         return query;
     }
 
-    public List<IpCommCritIntfc> getCommonCriteria(
-            String[] processCodes, 
-            List<String> businessUnits, 
-            String operation, 
-            String reqCritApproval, 
+    public List<IpCommCritIntfc> getCommonCriteria (
+            String[] processCodes,
+            List<String> businessUnits,
+            String operation,
+            String reqCritApproval,
             String criteriaType,
-            String commRefNum, 
+            String commRefNum,
             String partGroup,
-            String inspectionType) {
+            String inspectionType ) {
 
         return getCommonCriteria(
-                processCodes, 
-                businessUnits, 
-                operation, 
-                reqCritApproval, 
+                processCodes,
+                businessUnits,
+                operation,
+                reqCritApproval,
                 criteriaType,
-                commRefNum, 
-                partGroup, 
-                false, 
-                inspectionType);
+                commRefNum,
+                partGroup,
+                false,
+                inspectionType );
 
     }
 
-    public List<IpCommCritIntfc> getCommonCriteria(
-            String[] processCodes, 
-            List<String> businessUnits, 
-            String operation, 
-            String reqCritApproval, 
+    public List<IpCommCritIntfc> getCommonCriteria (
+            String[] processCodes,
+            List<String> businessUnits,
+            String operation,
+            String reqCritApproval,
             String criteriaType,
-            String commRefNum, 
-            String partGroup, 
+            String commRefNum,
+            String partGroup,
             boolean processUsesOperationCode,
-            String inspectionType) {
+            String inspectionType ) {
 
         List<IpCommCritIntfc> commonCriteriaList = new ArrayList();
         String tableName = new String();
-        if ("T".equals(reqCritApproval)) {
+        if ( "T".equals( reqCritApproval ) ) {
             tableName = " IP_COMM_CRIT_HIST ";
         } else {
             tableName = " IP_COMM_CRIT ";
@@ -1093,358 +1302,449 @@ public class InspectionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         String sql = buildQueryCriteriaForCommonCriteria(
-                tableName, 
-                criteriaType, 
-                processUsesOperationCode, 
-                reqCritApproval, 
-                inspectionType);
-        
-        SQLQuery query = session.createSQLQuery(sql);
+                tableName,
+                criteriaType,
+                processUsesOperationCode,
+                reqCritApproval,
+                inspectionType );
 
-        if ("T".equals(reqCritApproval)) {
-            query.addEntity(IpCommCritHist.class);
+        SQLQuery query = session.createSQLQuery( sql );
+
+        if ( "T".equals( reqCritApproval ) ) {
+            query.addEntity( IpCommCritHist.class );
         } else {
-            query.addEntity(IpCommCrit.class);
+            query.addEntity( IpCommCrit.class );
         }
 
         query = bindParametersForCommonCriteria(
-                query, 
-                processCodes, 
+                query,
+                processCodes,
                 businessUnits,
-                operation,  
-                criteriaType, 
-                commRefNum, 
-                partGroup, 
-                processUsesOperationCode);
+                operation,
+                criteriaType,
+                commRefNum,
+                partGroup,
+                processUsesOperationCode );
 
         commonCriteriaList = query.list();
         return commonCriteriaList;
     }
 
-    private String buildQueryCriteriaForCommonCriteria(
-            String tableName, 
-            String criteriaType, 
-            boolean processUsesOperationCode, 
+    private String buildQueryCriteriaForCommonCriteria (
+            String tableName,
+            String criteriaType,
+            boolean processUsesOperationCode,
             String reqCritApproval,
-            String inspectionType) {
-        
-        StringBuilder sb = new StringBuilder(1024);
+            String inspectionType ) {
 
-        sb.append(" SELECT * FROM ");
-        sb.append(tableName + " c ");
-        switch (criteriaType) {
+        StringBuilder sb = new StringBuilder( 1024 );
+
+        sb.append( " SELECT * FROM " );
+        sb.append( tableName + " c " );
+        switch ( criteriaType ) {
             case "C":
-                sb.append(" , ip_comm_to_crit x ");
+                sb.append( " , ip_comm_to_crit x " );
                 break;
             case "P":
-                sb.append(" , ip_pgrp_to_crit x ");
+                sb.append( " , ip_pgrp_to_crit x " );
                 break;
             case "R":
-                sb.append(" , ip_process_to_crit x ");
+                sb.append( " , ip_process_to_crit x " );
                 break;
             case "O":
-                sb.append(" , ip_operation_to_crit x  ");
-                break;
-            default :
-                break;
-        }
-
-        sb.append(" WHERE (c.crit_code = x.crit_code) ");
-
-        switch (criteriaType) {
-            case "C":
-                sb.append(" AND (x.comm_ref_num = :COMM_REF_NUM)  ");
-                if (processUsesOperationCode) {
-                    sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
-                } else {
-                    sb.append(" AND ((x.operation_code IS NULL) or (x.operation_code = '')) ");
-
-                }
-                break;
-            case "P":
-                sb.append(" AND (x.part_group = :PART_GROUP)  ");
-                if (processUsesOperationCode) {
-                    sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
-                } else {
-                    sb.append(" AND (x.operation_code IS NULL or x.operation_code = '' ) ");
-                }
-                break;
-            case "R":
-                sb.append(" AND (x.process_code in (:PROCESS_CODE)) ");
-                break;
-            case "O":
-                sb.append(" AND (x.operation_code = :OPERATION_CODE) ");
+                sb.append( " , ip_operation_to_crit x  " );
                 break;
             default:
                 break;
         }
-        sb.append(" AND x.BUSINESS_UNIT in :BUSINESS_UNITS ");
-        sb.append(" AND c.BUSINESS_UNIT in :BUSINESS_UNITS ");
 
-        if("T".equals(reqCritApproval)){
-            sb.append("  AND CRIT_REV = (SELECT MAX(CRIT_REV) ");
-            sb.append("                    FROM IP_COMM_CRIT_HIST B  ");
-            sb.append("                   WHERE B.CRIT_CODE = C.CRIT_CODE  ");
-            sb.append("                     AND B.BUSINESS_UNIT = C.BUSINESS_UNIT  ");
-            sb.append("                     AND CRIT_STATUS = 'A')  ");
-            sb.append("                     AND EXISTS (SELECT CRIT_CODE FROM IP_COMM_CRIT E  ");
-            sb.append("                                  WHERE E.CRIT_CODE = c.CRIT_CODE  ");
-            sb.append("                                    AND E.BUSINESS_UNIT = c.BUSINESS_UNIT )   ");
+        sb.append( " WHERE (c.crit_code = x.crit_code) " );
+
+        switch ( criteriaType ) {
+            case "C":
+                sb.append( " AND (x.comm_ref_num = :COMM_REF_NUM)  " );
+                if ( processUsesOperationCode ) {
+                    sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
+                } else {
+                    sb.append( " AND ((x.operation_code IS NULL) or (x.operation_code = '')) " );
+
+                }
+                break;
+            case "P":
+                sb.append( " AND (x.part_group = :PART_GROUP)  " );
+                if ( processUsesOperationCode ) {
+                    sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
+                } else {
+                    sb.append( " AND (x.operation_code IS NULL or x.operation_code = '' ) " );
+                }
+                break;
+            case "R":
+                sb.append( " AND (x.process_code in (:PROCESS_CODE)) " );
+                break;
+            case "O":
+                sb.append( " AND (x.operation_code = :OPERATION_CODE) " );
+                break;
+            default:
+                break;
+        }
+        sb.append( " AND x.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        sb.append( " AND c.BUSINESS_UNIT in :BUSINESS_UNITS " );
+
+        if ( "T".equals( reqCritApproval ) ) {
+            sb.append( "  AND CRIT_REV = (SELECT MAX(CRIT_REV) " );
+            sb.append( "                    FROM IP_COMM_CRIT_HIST B  " );
+            sb.append( "                   WHERE B.CRIT_CODE = C.CRIT_CODE  " );
+            sb.append( "                     AND B.BUSINESS_UNIT = C.BUSINESS_UNIT  " );
+            sb.append( "                     AND CRIT_STATUS = 'A')  " );
+            sb.append( "                     AND EXISTS (SELECT CRIT_CODE FROM IP_COMM_CRIT E  " );
+            sb.append( "                                  WHERE E.CRIT_CODE = c.CRIT_CODE  " );
+            sb.append( "                                    AND E.BUSINESS_UNIT = c.BUSINESS_UNIT )   " );
         }
 
-        switch (inspectionType) {  //JPC 6/16/16  ID#32853
-            case "L": 
-                sb.append(" AND c.LOT_BY_LOT = 'T' ");
+        switch ( inspectionType ) {  //JPC 6/16/16  ID#32853
+            case "L":
+                sb.append( " AND c.LOT_BY_LOT = 'T' " );
                 break;
-            case "E": 
-                sb.append(" AND c.ENGINEERING = 'T' ");
+            case "E":
+                sb.append( " AND c.ENGINEERING = 'T' " );
                 break;
-            case "R": 
-                sb.append(" AND c.REWORK = 'T' ");
+            case "R":
+                sb.append( " AND c.REWORK = 'T' " );
                 break;
-            default: 
-                sb.append(" AND c.LOT_BY_LOT = 'T' ");
-                logger.error("InspectionType is not L, E, or R in get Common Criteria.");
+            default:
+                sb.append( " AND c.LOT_BY_LOT = 'T' " );
+                logger.error( "InspectionType is not L, E, or R in get Common Criteria." );
                 break;
         }
 
         return sb.toString();
     }
 
-    private SQLQuery bindParametersForCommonCriteria(
-            SQLQuery query, 
-            String[] processCodes, 
+    private SQLQuery bindParametersForCommonCriteria (
+            SQLQuery query,
+            String[] processCodes,
             List<String> businessUnits,
-            String operation,  
-            String criteriaType, 
-            String commRefNum, 
-            String partGroup, 
-            boolean processUsesOperationCode) {
+            String operation,
+            String criteriaType,
+            String commRefNum,
+            String partGroup,
+            boolean processUsesOperationCode ) {
 
-        switch (criteriaType) {
+        switch ( criteriaType ) {
             case "C":
-                query.setParameter("COMM_REF_NUM", commRefNum);
-                if (processUsesOperationCode) {
-                    query.setParameter("OPERATION_CODE", operation);
+                query.setParameter( "COMM_REF_NUM", commRefNum );
+                if ( processUsesOperationCode ) {
+                    query.setParameter( "OPERATION_CODE", operation );
                 }
                 break;
             case "P":
-                query.setParameter("PART_GROUP", partGroup);
-                if (processUsesOperationCode) {
-                    query.setParameter("OPERATION_CODE", operation);
+                query.setParameter( "PART_GROUP", partGroup );
+                if ( processUsesOperationCode ) {
+                    query.setParameter( "OPERATION_CODE", operation );
                 }
                 break;
             case "R":
-                if (processCodes != null) {
-                    if (processCodes.length > 0){                
-                        query.setParameter("PROCESS_CODE", processCodes);                        
+                if ( processCodes != null ) {
+                    if ( processCodes.length > 0 ) {
+                        query.setParameter( "PROCESS_CODE", processCodes );
                     } else {
-                        query.setParameter("PROCESS_CODE", "");                                                
-                    }                                            
+                        query.setParameter( "PROCESS_CODE", "" );
+                    }
                 } else {
-                    query.setParameter("PROCESS_CODE", "");                                                                    
+                    query.setParameter( "PROCESS_CODE", "" );
                 }
                 break;
             case "O":
-                query.setParameter("OPERATION_CODE", operation);
+                query.setParameter( "OPERATION_CODE", operation );
                 break;
             default:
                 break;
         }
-        query.setParameter("BUSINESS_UNITS", businessUnits);
+        query.setParameter( "BUSINESS_UNITS", businessUnits );
 
         return query;
     }
 
-    public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit, String inspectionType) {
+    public List<IpCriteriaIntfc> getDefaultCriteria ( String businessUnit, String inspectionType ) {
         List<IpCriteriaIntfc> criteriaList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpCriteria.class);
-        
-        cr.add(Restrictions.eq("critCode", "DFLT"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
-        switch (inspectionType) {  //JPC 6/16/16  ID#32853
-            case "L": 
-                cr.add(Restrictions.eq("lotByLot", "T"));
+        Criteria cr = session.createCriteria( IpCriteria.class );
+
+        cr.add( Restrictions.eq( "critCode", "DFLT" ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+
+        switch ( inspectionType ) {  //JPC 6/16/16  ID#32853
+            case "L":
+                cr.add( Restrictions.eq( "lotByLot", "T" ) );
                 break;
-            case "E": 
-                cr.add(Restrictions.eq("engineering", "T"));
+            case "E":
+                cr.add( Restrictions.eq( "engineering", "T" ) );
                 break;
-            case "R": 
-                cr.add(Restrictions.eq("rework", "T"));
+            case "R":
+                cr.add( Restrictions.eq( "rework", "T" ) );
                 break;
-            default: 
-                cr.add(Restrictions.eq("lotByLot", "T"));
-                logger.error("InspectionType is not L, E, or R in get Default Criteria.");
+            default:
+                cr.add( Restrictions.eq( "lotByLot", "T" ) );
+                logger.error( "InspectionType is not L, E, or R in get Default Criteria." );
                 break;
-        }        
-        
+        }
+
         criteriaList = cr.list();
         return criteriaList;
     }
 
-    public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit) {
-        return getCriteria(critCode, critRev, businessUnit, false);
+    public IpCommCritIntfc getCriteria ( String critCode, Long critRev, String businessUnit ) {
+        return getCriteria( critCode, critRev, businessUnit, false );
     }
-    
-    public IpCommCritIntfc getCriteria(String critCode, Long critRev, String businessUnit, boolean useHistory) {
+
+    public IpCommCritIntfc getCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = null;
 
-        if (useHistory) {
-            cr = session.createCriteria(IpCommCritHist.class);
+        if ( useHistory ) {
+            cr = session.createCriteria( IpCommCritHist.class );
         } else {
-            cr = session.createCriteria(IpCommCrit.class);
+            cr = session.createCriteria( IpCommCrit.class );
         }
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critRev", critRev ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         IpCommCritIntfc ipCommCrit = null;
-        if (useHistory) {
-            ipCommCrit = (IpCommCritHist) cr.uniqueResult();            
+        if ( useHistory ) {
+            ipCommCrit = (IpCommCritHist) cr.uniqueResult();
         } else {
-            ipCommCrit = (IpCommCrit) cr.uniqueResult();            
+            ipCommCrit = (IpCommCrit) cr.uniqueResult();
         }
         return ipCommCrit;
     }
-    
-    public RiCommCritIntfc getSiCommCriteria(String critCode, Long critRev, String businessUnit) {
-        return getSiCommCriteria(critCode, critRev, businessUnit, false);
+
+    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit ) {
+        return getSiCommCriteria( critCode, critRev, businessUnit, false );
     }
-    
-    public RiCommCritIntfc getSiCommCriteria(String critCode, Long critRev, String businessUnit, boolean useHistory) {
+
+    public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = null;
 
-        if (useHistory) {
-            cr = session.createCriteria(RiCommCritHist.class);
+        if ( useHistory ) {
+            cr = session.createCriteria( RiCommCritHist.class );
         } else {
-            cr = session.createCriteria(RiCommCrit.class);
+            cr = session.createCriteria( RiCommCrit.class );
         }
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critRev", critRev ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         RiCommCritIntfc riCommCrit = null;
-        if (useHistory) {
-            riCommCrit = (RiCommCritIntfc) (RiCommCritHist) cr.uniqueResult();            
+        if ( useHistory ) {
+            riCommCrit = (RiCommCritIntfc) (RiCommCritHist) cr.uniqueResult();
         } else {
-            riCommCrit = (RiCommCrit) cr.uniqueResult();            
+            riCommCrit = (RiCommCrit) cr.uniqueResult();
         }
         return riCommCrit;
     }
 
-    public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit) {
-        return getCriteria(critSn, critRev, businessUnit, false);
+    public IpCriteriaIntfc getCriteria ( long critSn, Long critRev, String businessUnit ) {
+        return getCriteria( critSn, critRev, businessUnit, false );
     }
 
-    public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit, boolean useHistory) {
+    public IpCriteriaIntfc getCriteria ( long critSn, Long critRev, String businessUnit, boolean useHistory ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = null;
 
-        if (useHistory) {
-            cr = session.createCriteria(IpCriteriaHist.class);
+        if ( useHistory ) {
+            cr = session.createCriteria( IpCriteriaHist.class );
         } else {
-            cr = session.createCriteria(IpCriteria.class);
+            cr = session.createCriteria( IpCriteria.class );
         }
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critRev", critRev ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         IpCriteriaIntfc ipCriteria = null;
-        if (useHistory) {
+        if ( useHistory ) {
             ipCriteria = (IpCriteriaHist) cr.uniqueResult();
         } else {
             ipCriteria = (IpCriteria) cr.uniqueResult();
         }
         return ipCriteria;
     }
-    
-    public RiCriteria getSiCriteria(long critSn, Long critRev, String businessUnit) {
+
+    public RiCriteria getSiCriteria ( long critSn, Long critRev, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = null;
 
-        cr = session.createCriteria(RiCriteria.class);
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr = session.createCriteria( RiCriteria.class );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critRev", critRev ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         RiCriteria riCriteria = null;
-        
+
         riCriteria = (RiCriteria) cr.uniqueResult();
-        
+
         return riCriteria;
     }
 
-    public List<IpNumResult> getIpNumResultByIPSN(long ipsn, String businessUnit) {
+    public List<IpNumResult> getIpNumResultByIPSN ( long ipsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpNumResult.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        return cr.list();
-    }
-    
-    public List<RiNumResult> getRiNumResultByRISN(long risn, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiNumResult.class);
-        cr.add(Restrictions.eq("risn", risn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        Criteria cr = session.createCriteria( IpNumResult.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
         return cr.list();
     }
 
-    public List<IpNumResult> getIpNumResultByCrit(long ipsn, String businessUnit, String critCode, long critSn, String critType) {
+    public List<RiNumResult> getRiNumResultByRISN ( long risn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpNumResult.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critType", critType));
+        Criteria cr = session.createCriteria( RiNumResult.class );
+        cr.add( Restrictions.eq( "risn", risn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
         return cr.list();
     }
-    
-    public List<RiNumResult> getRiNumResultByCrit(long risn, String businessUnit, String critCode, long critSn, String critType) {
+
+    public List<IpNumResult> getIpNumResultByCrit ( long ipsn, String businessUnit, String critCode, long critSn, String critType ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiNumResult.class);
-        cr.add(Restrictions.eq("risn", risn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("critCode", critCode));
-        cr.add(Restrictions.eq("critSn", critSn));
-        cr.add(Restrictions.eq("critType", critType));
+        Criteria cr = session.createCriteria( IpNumResult.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
         return cr.list();
     }
-    
-    public IpNumResult getIpNumResult(long numResultSn, String businessUnit) {
+
+    public List<RiNumResult> getRiNumResultByCrit ( long risn, String businessUnit, String critCode, long critSn, String critType ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpNumResult.class);
-        cr.add(Restrictions.eq("numResultSn", numResultSn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        Criteria cr = session.createCriteria( RiNumResult.class );
+        cr.add( Restrictions.eq( "risn", risn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+        return cr.list();
+    }
+
+    public IpNumResult getIpNumResult ( long numResultSn, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpNumResult.class );
+        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
         IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
         return ipNumResult;
     }
-    
-    public RiNumResult getRiNumResult(long numResultSn, String businessUnit) {
+
+    public RiNumResult getRiNumResult ( long numResultSn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiNumResult.class);
-        cr.add(Restrictions.eq("numResultSn", numResultSn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        Criteria cr = session.createCriteria( RiNumResult.class );
+        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
         RiNumResult riNumResult = (RiNumResult) cr.uniqueResult();
         return riNumResult;
     }
-    
-    public List<IpTransact> getIpTransactsByMRP(long ipsn, String businessUnit, String mrpStatus) {
+
+    public List<IpTransact> getIpTransactsByMRP ( long ipsn, String businessUnit, String mrpStatus ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if (!StringHelper.isNullorEmpty(mrpStatus)) {
-            cr.add(Restrictions.eq("mrpStatus", mrpStatus));            
+        Criteria cr = session.createCriteria( IpTransact.class );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        if ( !StringHelper.isNullorEmpty( mrpStatus ) ) {
+            cr.add( Restrictions.eq( "mrpStatus", mrpStatus ) );
         }
         List<IpTransact> ipTransacts = cr.list();
-        return ipTransacts;        
+        return ipTransacts;
     }
+
+    public List<IpType> getIpTypes ( String busUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpType.class );
+        cr.add( Restrictions.eq( "businessUnit", busUnit ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.addOrder( Order.asc("typeOrder") );
+        List<IpType> ipTypes = cr.list();
+        if ( ipTypes == null ) {
+            ipTypes = new ArrayList<>();
+        }
+        return ipTypes;
+    }
+
+    public List<IpFirstReceipt> getIpFaiDetailList ( List<String> businessUnits, Long ipsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "ipsn", ipsn ) );
+        List<IpFirstReceipt> response = cr.list();
+        return response;
+    }
+    
+    public boolean isIPHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("serialNum", serialNumber));
+        cr.add(Restrictions.eq("mrpStatus", "D"));
+        if("P".equals(snUniqueOrSnPn)){
+          cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
+        return (ipTransactList.size() > 0);  
+    }
+    
+    public boolean isIPHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("serialNum", serialNumber));
+        cr.add(Restrictions.eq("mrpStatus", "S"));
+        if("P".equals(snUniqueOrSnPn)){
+          cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
+        return (ipTransactList.size() > 0);  
+    }
+    
+    public IpTransact getLastIpTransact(List<String> buList, List<String> partList, String serialNum) {
+        StringBuilder sb = new StringBuilder(256);
+        
+        sb.append("SELECT * \n");
+        sb.append("FROM IP_TRANSACT \n");
+        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
+        sb.append("AND PART_NUMBER IN ( :partList ) \n");
+        sb.append("AND SERIAL_NUM = :serialNum \n");
+        sb.append("AND R_STATUS = 'A' \n");
+        sb.append("ORDER BY DATE_TRANSACT DESC \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity(IpTransact.class);
+
+        query.setParameterList( "buList", buList );
+        query.setParameterList( "partList", partList );
+        query.setParameter( "serialNum", serialNum );
+        
+        List<IpTransact> qlist = query.list();
+        IpTransact response = null;
+        if ( qlist != null && qlist.size() > 0 ) {
+            // most recent record
+            response = qlist.get( 0 );
+        } 
+        return response;
+    }
+    
+    public List<IpRecord> getIpResultPerPartNum (List<String> businessUnit, String partNumber ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpRecord.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "partNumber", partNumber ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+
+         List<IpRecord> ipRecord = cr.list();
+        return ipRecord;
+    }
+    
 }

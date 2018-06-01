@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -93,14 +94,35 @@ public class NcTypeDAO extends BaseDAO {
         return (List<NcType>) cr.list();
     }
     
-    public List<NcType> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList) throws Exception {
+    public List<NcType> getNcTypesToCreate(List<String> ncTypesToCreate, List<String> businessUnitList, String modLinkFrom, String typeSrClass) throws Exception {
         List<NcType> NcTypesForNc = null;
         try {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(NcType.class);
             cr.add(Restrictions.in("typeCode", ncTypesToCreate));
             cr.add(Restrictions.in("businessUnit", businessUnitList));
-            cr.add(Restrictions.eq("appliesToPs", "T"));
+            switch (modLinkFrom) {
+                case "NC": 
+                    cr.add(Restrictions.eq("appliesToNc", "T"));
+                    break;
+                case "RI": 
+                    cr.add(Restrictions.eq("appliesToRi", "T"));
+                    break;
+                case "IP": 
+                    cr.add(Restrictions.eq("appliesToIp", "T"));
+                    break;
+                case "PS": 
+                    cr.add(Restrictions.eq("appliesToPs", "T"));                
+                    break;
+                case "SN": 
+                    cr.add(Restrictions.eq("appliesToSn", "T"));
+                    break;
+            }
+            
+            if (!StringHelper.isNullorEmpty(typeSrClass)) {
+                cr.add(Restrictions.eq("typeSrClass", typeSrClass));
+            }
+
             cr.addOrder(Order.asc("typeOrder"));
             cr.addOrder(Order.asc("typeCode"));
             NcTypesForNc = cr.list();

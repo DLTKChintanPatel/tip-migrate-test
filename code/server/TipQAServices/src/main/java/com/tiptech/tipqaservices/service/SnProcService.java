@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
+import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
@@ -55,13 +57,7 @@ public class SnProcService {
     
     @Autowired
     private OperationDAO operationDAO;
-    
-    @Autowired
-    private ValidationService validationService;
-    
-    @Autowired
-    private UserService userService;
-    
+
     @Autowired
     DateUtils dateUtils;
     
@@ -92,6 +88,12 @@ public class SnProcService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private TestInspectListDAO testInspectListDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
     final static Logger logger = LogManager.getLogger(SnProcService.class);
     private SnSetup snSetup;
     private boolean inspectionOperation;    
@@ -111,6 +113,7 @@ public class SnProcService {
 //        }
                 
         try {
+            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(aRequest.getWorkOrder(), aRequest.getOperationCode(),  Long.toString(aRequest.getStepOrder()), Long.toString(aRequest.getStepOrderSub()), aRequest.getBusinessUnit(), userInfo.getMasterBusinessUnit(), aRequest.getSerialnum());
             //Create G_HOST_TRANS record for this test/inspection.
             long currHostTransPk = insertOutBoundSnHeader(aRequest,isInsertOutbound);  
             
@@ -124,6 +127,16 @@ public class SnProcService {
             }
             for(String serialnum : aRequest.getSerialnum()){
                 try {
+                    if(testInspectList.size() > 0 && !serialnum.equals("")){
+                        for(TestInspectDTO obj: testInspectList){
+                            if(obj.getSerialnum().equals(serialnum)){
+                               aRequest.setReinspect(true);
+                            }else{
+                               aRequest.setReinspect(false);
+                            }
+                        }
+                         
+                    }
                     snTransSnDTO = processSerialNumber(aRequest, serialnum);
                     Long ones = (long)1;
                     snTransSnDTO.setRevision(ones);
@@ -151,7 +164,7 @@ public class SnProcService {
                         responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
                     }
                 }
-                if(isInsertOutbound && !"".equals(serialnum)){
+                if(isInsertOutbound && !"".equals(serialnum) && currHostTransPk != 0){
                     insertOutBoundSnDisp(aRequest, serialnum, currentSnsn, currHostTransPk);
                 }
             }
@@ -519,13 +532,11 @@ public class SnProcService {
         if (result.isEmpty() && "T".equals(snSetup.getSnGtrThanWoQty())) {
             Boolean isPhantomPart = itemDAO.isPhantomPart(aRequest.getPartNumber(), aRequest.getBusinessUnit());
         
-            if (isPhantomPart) {
-                if (snProcDAO.assignQtyExceedOrderQty(aRequest, snSetup.getDfltUnAsgnOpcde())) {
-                    result = "Warning: You cannot assign more Serial Numbers than the Work Order has Ordered. " +
-                            " Serial Number: " + serialNum + 
-                            ", Part Number: " + aRequest.getPartNumber() +
-                            ", Work Order: " + aRequest.getWorkOrder();
-                }
+            if (isPhantomPart && snProcDAO.assignQtyExceedOrderQty(aRequest, snSetup.getDfltUnAsgnOpcde())) {
+                result = "Warning: You cannot assign more Serial Numbers than the Work Order has Ordered. " +
+                        " Serial Number: " + serialNum + 
+                        ", Part Number: " + aRequest.getPartNumber() +
+                        ", Work Order: " + aRequest.getWorkOrder();                
             }
         }
         
@@ -562,6 +573,7 @@ public class SnProcService {
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
             snTransHist.setOperation(aRequest.getOperationCode());
             snTransHist.setOpcodeRevision(aRequest.getOpCodeRevision());
+            snTransHist.setDateCodeQuantity(aRequest.getDateCodeQuantity());
             snTransHist.setDefectnum(aRequest.getDefectCode());
             snTransHist.setDefectQty(aRequest.getDefectQty());
             snTransHist.setRetestInsp(aRequest.getReinspect() != null && aRequest.getReinspect() ? "T" : "F");
@@ -654,10 +666,10 @@ public class SnProcService {
                 else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() == null || snTransHist.getDefectnum().equals("0"))){
                     //When passing re inspection which is previously passed, don't do anything
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ZERO);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("T") && (snTransHist.getDefectnum() != null && !snTransHist.getDefectnum().equals("0"))){
                     //When passing re inspection which is previously failed, increment accepted qty by 1
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
-                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null || !snTransHist.getDefectnum().equals("0"))){
+                }else if(snTransHist.getRetestInsp().equalsIgnoreCase("F") && (snTransHist.getDefectnum() != null && !snTransHist.getDefectnum().equals("0"))){
                             
                     quantityToUpdate = quantityToUpdate.add(BigDecimal.ONE);
                 }
@@ -840,6 +852,11 @@ public class SnProcService {
             }         
         }
         return quantityToUpdate;
+    }
+    
+    public boolean getIsReinspect(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit) throws Exception {
+        SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(workOrder, operation, stepOrder, stepOrderSub, serialNum, businessUnit);
+        return (snTransHist != null);
     }
     
     public long getNextFailureSn(String businessUnit){

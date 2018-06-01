@@ -1,0 +1,168 @@
+// LINT_TAG D66B8BA88A4CC36BA256C97AE6785A1AF71682587811A7A7B54C0D26A232EA1C
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
+import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ *
+ * @author Paul
+ */
+public class IPInspectionResponseDTO extends BaseDTO {
+
+    private IPInspectRecord ipRec;
+    private List<IpTransact> serialList;
+    private List<String> processCodeList;
+    private List<InspectionCriteriaDTO> specificCriteriaDTOList;
+    private List<GOperationStatus> gOperationStatusList;
+    private IpType ipTypeObj;
+    private IpPwadmin ipPwadmin;
+    private List defectCodeList;
+    private List<IpToolUsageDTO> ipToolUsageData;
+    private IpSetup ipSetup;
+    private List<GSkillsToEmp> gSkillsToEmpList;
+    private List<String> userAcceptedWarnings;
+    private ipDuplicateDTO duplicateWarning;
+
+    // used if we shouldn't repeat faiComplete items
+    private Long faiIpsn;
+
+    public IPInspectionResponseDTO () {
+        gOperationStatusList = new ArrayList<>();
+        serialList = new ArrayList<>();
+        processCodeList = new ArrayList<>();
+        specificCriteriaDTOList = new ArrayList<>();
+        userAcceptedWarnings = new ArrayList<>();
+    }
+
+    public IPInspectRecord getIpRec () {
+        return ipRec;
+    }
+
+    public void setIpRec ( IPInspectRecord ipRec ) {
+        this.ipRec = ipRec;
+    }
+
+    public List<IpTransact> getSerialList () {
+        return serialList;
+    }
+
+    public void setSerialList ( List<IpTransact> serialList ) {
+        this.serialList = serialList;
+    }
+
+    public List<String> getProcessCodeList () {
+        return processCodeList;
+    }
+
+    public void setProcessCodeList ( List<String> processCodeList ) {
+        this.processCodeList = processCodeList;
+    }
+
+    public List<InspectionCriteriaDTO> getSpecificCriteriaDTOList () {
+        return specificCriteriaDTOList;
+    }
+
+    public void setSpecificCriteriaDTOList ( List<InspectionCriteriaDTO> specificCriteriaDTOList ) {
+        this.specificCriteriaDTOList = specificCriteriaDTOList;
+    }
+
+    public List<GOperationStatus> getgOperationStatusList () {
+        return gOperationStatusList;
+    }
+
+    public void setgOperationStatusList ( List<GOperationStatus> gOperationStatusList ) {
+        this.gOperationStatusList = gOperationStatusList;
+    }
+
+    public IpType getIpTypeObj () {
+        return ipTypeObj;
+    }
+
+    public void setIpTypeObj ( IpType ipTypeObj ) {
+        this.ipTypeObj = ipTypeObj;
+    }
+
+    public IpPwadmin getIpPwadmin () {
+        return ipPwadmin;
+    }
+
+    public void setIpPwadmin ( IpPwadmin ipPwadmin ) {
+        this.ipPwadmin = ipPwadmin;
+    }
+
+    public List getDefectCodeList () {
+        return defectCodeList;
+    }
+
+    public void setDefectCodeList ( List defectCodeList ) {
+        this.defectCodeList = defectCodeList;
+    }
+
+    public List<IpToolUsageDTO> getIpToolUsageData () {
+        return ipToolUsageData;
+    }
+
+    public void setIpToolUsageData ( List<IpToolUsageDTO> ipToolUsageData ) {
+        this.ipToolUsageData = ipToolUsageData;
+    }
+
+    public IpSetup getIpSetup () {
+        return ipSetup;
+    }
+
+    public void setIpSetup ( IpSetup ipSetup ) {
+        this.ipSetup = ipSetup;
+    }
+
+    public List<GSkillsToEmp> getgSkillsToEmpList () {
+        return gSkillsToEmpList;
+    }
+
+    public void setgSkillsToEmpList ( List<GSkillsToEmp> gSkillsToEmpList ) {
+        this.gSkillsToEmpList = gSkillsToEmpList;
+    }
+
+    public List<String> getUserAcceptedWarnings () {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings ( List<String> userAcceptedWarnings ) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+    public Long getFaiIpsn () {
+        return faiIpsn;
+    }
+
+    public void setFaiIpsn ( Long faiIpsn ) {
+        this.faiIpsn = faiIpsn;
+    }
+
+    public ipDuplicateDTO getDuplicateWarning() {
+        return duplicateWarning;
+    }
+
+    public void setDuplicateWarning(ipDuplicateDTO duplicateWarning) {
+        this.duplicateWarning = duplicateWarning;
+    }
+    
+    
+
+}

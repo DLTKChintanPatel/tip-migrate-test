@@ -5,13 +5,18 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,13 +40,29 @@ public class ProgramDAO extends BaseDAO {
         return (GProgramCode) cr.uniqueResult();
     }
     
-    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnit, FindFormProgramListRequestDTO req){
+    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnits, FindFormProgramListRequestDTO req){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GProgramCode.class);
         
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));;
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        if ("T".equals(req.getUseContractToProgram())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GContractProgramRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+            detachedCr.add(Restrictions.eq("contract", req.getContract()));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
+            cr.add(Subqueries.propertyIn("programCode", detachedCr));            
+        }
+
+        if ("T".equals(req.getUseProjectToProgram())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GProjectProgramRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+            detachedCr.add(Restrictions.eq("project", req.getProject()));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("programCode")));
+            cr.add(Subqueries.propertyIn("programCode", detachedCr));            
+        }
         
         if(!StringHelper.isNullorEmpty(req.getProgramCode())){
             if(req.getProgramCode().contains("_") || req.getProgramCode().contains("%")){

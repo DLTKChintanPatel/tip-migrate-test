@@ -10,6 +10,9 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -216,5 +219,85 @@ public class DefectCodesDAO {
         }
 
         return response;
+    }
+    
+    public List<GDefectCodes> getDefectCodesList(DefectCodeFindFormRequestDTO request, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!StringHelper.isNullorEmpty(request.getDefectCode())){
+            if(request.getDefectCode().contains("%") || request.getDefectCode().contains("_")){
+                cr.add(Restrictions.like("defectCode", request.getDefectCode()));
+            }else{
+                cr.add(Restrictions.eq("defectCode", request.getDefectCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getDefLongDesc())){
+            if(request.getDefLongDesc().contains("%") || request.getDefLongDesc().contains("_")){
+                cr.add(Restrictions.like("defLongDesc", request.getDefLongDesc()));
+            }else{
+                cr.add(Restrictions.eq("defLongDesc", request.getDefLongDesc()));
+            }
+        }
+        
+        if(!isNullorEmpty(request.getExcludeFromDpm())){
+            cr.add(Restrictions.eq("excludeFromDpm", request.getExcludeFromDpm()));
+        }
+        
+        if(!isNullorEmpty(request.getForceFailChain())){
+            cr.add(Restrictions.eq("forceFailChain", request.getForceFailChain()));
+        }
+        
+        if(!isNullorEmpty(request.getForceNcCreation())){
+            cr.add(Restrictions.eq("forceNcCreation", request.getForceNcCreation()));
+        }
+        
+        if(!isNullorEmpty(request.getUseForExcessiveDelidding())){
+            cr.add(Restrictions.eq("useForExcessiveDelidding", request.getUseForExcessiveDelidding()));
+        }
+        
+        if(!isNullorEmpty(request.getUseForEscessiveRework())){
+            cr.add(Restrictions.eq("useForEscessiveRework", request.getUseForEscessiveRework()));
+        }
+        
+        if(!isNullorEmpty(request.getForceCompDetails())){
+            cr.add(Restrictions.eq("forceCompDetails", request.getForceCompDetails()));
+        }
+        
+        if(!isNullorEmpty(request.getComponentDefect())){
+            cr.add(Restrictions.eq("componentDefect", request.getComponentDefect()));
+        }
+        
+        if(!isNullorEmpty(request.getAssembly())){
+            cr.add(Restrictions.eq("assembly", request.getAssembly()));
+        }
+        
+        if(!isNullorEmpty(request.getOperErrorDefect())){
+            cr.add(Restrictions.eq("operErrorDefect", request.getOperErrorDefect()));
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToCh())){
+            cr.add(Restrictions.eq("appliesToCh", request.getAppliesToCh()));
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToFracas())){
+            cr.add(Restrictions.eq("appliesToFracas", request.getAppliesToFracas()));
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToSn())){
+            cr.add(Restrictions.eq("appliesToSn", request.getAppliesToSn()));
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToSpr())){
+            cr.add(Restrictions.eq("appliesToSpr", request.getAppliesToSpr()));
+        }
+        
+        if(!isNullorEmpty(request.getAppliesToNc())){
+            cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
+        }
+        cr.add(Restrictions.eq("RStatus", "A")); 
+        
+        List<GDefectCodes> result = cr.list();
+        return result;
     }
 }

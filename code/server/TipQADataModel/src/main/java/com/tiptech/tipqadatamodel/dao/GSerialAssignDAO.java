@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
@@ -72,7 +73,7 @@ public class GSerialAssignDAO {
                     "       G_SERIAL_ASSIGN.ASSET_ID,\n" +
                     "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" +
                     "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" +
-                    "       (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
+                    "       (SELECT CASE COUNT (*) WHEN 0 THEN 'F' ELSE 'T' END\n" +
                     "          FROM SN_UPPER_LEVEL\n" +
                     "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
                     "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
@@ -240,4 +241,15 @@ public class GSerialAssignDAO {
         return records;
     }
     
+    public List<SnTransHist> getMultSnOperationTransHist(List<String> serialNums, String workOrder, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.in("serialnum", serialNums));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<SnTransHist> transHistory = cr.list();
+        
+        return transHistory;        
+    }
 }

@@ -105,5 +105,8 @@ public interface CommCritIntfc {
     
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired);
     
+    public String getClassification();
+    
+    public void setClassification(String classification);
     
 }

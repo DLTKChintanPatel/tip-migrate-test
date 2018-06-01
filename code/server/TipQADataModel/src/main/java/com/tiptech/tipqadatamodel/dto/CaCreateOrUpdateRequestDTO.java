@@ -23,6 +23,7 @@ public class CaCreateOrUpdateRequestDTO {
     private boolean isCaCreating;
     private boolean isCaUpdating;
     private boolean isCaDeleting;
+    private boolean userAcceptedAllWarnings;
 
     private long typeRev;
     private String modLinkFrom;
@@ -178,6 +179,14 @@ public class CaCreateOrUpdateRequestDTO {
 
     public void setIsCaDeleting(boolean isCaDeleting) {
         this.isCaDeleting = isCaDeleting;
+    }
+
+    public boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
 
     public String getLoginId() {

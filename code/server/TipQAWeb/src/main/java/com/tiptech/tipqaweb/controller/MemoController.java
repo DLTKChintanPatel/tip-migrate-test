@@ -68,6 +68,21 @@ public class MemoController {
         }
         return resp;
     }
+    
+    @RequestMapping(value = "/getMemoHist", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getMemoHist(@RequestBody MemoRequestDTO req) {
+        MemoResponseDTO resp = null;
+        try {
+            if (req != null && req.validate()) {
+                resp = memoService.getMemoHist(req, req.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            resp = new MemoResponseDTO();
+            resp.setMessage(e.getMessage());
+        }
+        return resp;
+    }
 
     @RequestMapping(value = "/getMemoHistText", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request) {

@@ -1,3 +1,4 @@
+// LINT_TAG DA0612146C70663ECA4C7285AFC7D3CAA5F0D1E7045703B10AA04196C625DB80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +8,13 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -99,8 +101,15 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
         sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
-        sb.append( "G_WORK_ORDERS.R_STATUS \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n" );	
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
+        
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
         for ( String join : qOptions.getJoins() ) {
@@ -207,7 +216,11 @@ public class ShopFloorDAO extends BaseDAO {
                 dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[44] ).longValue() );
             }
             dto.setRStatus( (String) item[45] );
-            
+            dto.setTraceBySerialNumber( (String) item[46] );
+            if ( item[47] != null ) {
+                dto.setWoSerialCount( ( (Number) item[47] ).longValue() );
+            }
+
             response.add( dto );
         }
         return response;
@@ -262,7 +275,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
-        sb.append( "G_WORK_ORDERS.R_STATUS \n" );
+        sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
+        sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
+        sb.append( " FROM G_SERIAL_ASSIGN \n" );
+        sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
+        sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
+        sb.append( ") WO_SERIAL_COUNT \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
@@ -381,8 +399,11 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[41] != null ) {
                 dto.setRouteRev(( (BigDecimal) item[41] ).longValue() );
             }
-
-            dto.setRStatus((String) item[42] );            
+            dto.setRStatus((String) item[42] );  
+            if ( item[43] != null ) {
+                dto.setWoSerialCount( ( (Number) item[43] ).longValue() );
+            }
+            
             response.add( dto );
         }
 
@@ -585,64 +606,6 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFEOperationDTO> findOperationList ( List<String> buList, List<String> criteria ) {
-        List<SFEOperationDTO> response = new ArrayList<>();
-
-        StringBuilder sb = new StringBuilder( 4092 );
-
-        sb.append( "SELECT G_OPERATION.OPERATION_CODE, \n" );
-        sb.append( "G_OPERATION.OPERATION_DESC, \n" );
-        sb.append( "G_OPERATION.LAUNCH_EXTERNAL_TYPE, \n" );
-        sb.append( "G_OPERATION.REWORK_STEP, \n" );
-        sb.append( "G_OPERATION.OP_CONTROL_INSPECTION, \n" );
-        sb.append( "G_OPERATION.OP_CONTROL_MANUFACTURING, \n" );
-        sb.append( "G_OPERATION.OP_CONTROL_OSP, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_IP, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_ROUTING, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_SPC, \n" );
-        sb.append( "G_OPERATION.APPLIES_TO_NC, \n" );
-        sb.append( "G_OPERATION.USE_AS_DEVHIST_REC \n" );
-        sb.append( "FROM G_OPERATION \n" );
-        sb.append( "WHERE G_OPERATION.R_STATUS = 'A' \n" );
-        sb.append( "AND G_OPERATION.BUSINESS_UNIT IN (:bulist) \n" );
-        for ( String line : criteria ) {
-            sb.append( "AND " );
-            sb.append( line );
-            sb.append( " \n" );
-        }
-        sb.append( "ORDER BY G_OPERATION.OPERATION_ORDER, G_OPERATION.OPERATION_CODE \n" );
-
-        logger.debug( sb.toString() );
-
-        Session session = sessionFactory.getCurrentSession();
-
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-
-        query.setParameterList( "bulist", buList );
-
-        List<Object[]> qlist = query.list();
-
-        for ( Object item[] : qlist ) {
-            SFEOperationDTO dto = new SFEOperationDTO();
-            dto.setOperationCode( (String) item[0] );
-            dto.setOperationDesc( (String) item[1] );
-            dto.setLaunchExternalType( (String) item[2] );
-            dto.setReworkStep( (String) item[3] );
-            dto.setOpControlInspection( (String) item[4] );
-            dto.setOpControlManufacturing( (String) item[5] );
-            dto.setOpControlOsp( (String) item[6] );
-            dto.setAppliesToIp( (String) item[7] );
-            dto.setAppliesToRouting( (String) item[8] );
-            dto.setAppliesToSpc( (String) item[9] );
-            dto.setAppliesToNc( (String) item[10] );
-            dto.setUseAsDevhistRec( (String) item[11] );
-
-            response.add( dto );
-        }
-
-        return response;
-    }
-
     public GWorkOrderOperationSteps getOperationSteps ( long mtsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
@@ -679,5 +642,192 @@ public class ShopFloorDAO extends BaseDAO {
         return shopToolList;
     }
     
+    public List<SnTransactionsDTO> getTransactionsHistory(List<String> businessUnitList,String businessUnit, String partNumber, long stepOrder, long subStepOrder, String workOrder){
+        List<SnTransactionsDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder( 4092 );
+        sql.append( "   SELECT SN_TRANS_HIST.*,\n" +
+                    "         G_WORK_ORDERS.PROJECT,\n" +
+                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
+                    "         G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,\n" +
+                    "         G_WORK_ORDERS.PLANNER,\n" +
+                    "         G_WORK_ORDERS.JOBDATE,\n" +
+                    "         G_WORK_ORDERS.SCH_COMPLETE_DATE,\n" +
+                    "         G_WORK_ORDERS.WORK_ORDER_STATUS,\n" +
+                    "         (SELECT ITEM_TYPE\n" +
+                    "            FROM G_ITEM_MASTER\n" +
+                    "           WHERE     SN_TRANS_HIST.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
+                    "                 AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS ITEM_TYPE,\n" +
+                    "         (SELECT NCNUMBER\n" +
+                    "            FROM NONCONFORM\n" +
+                    "           WHERE     SN_TRANS_HIST.NCSN = NONCONFORM.NCSN\n" +
+                    "                 AND (NONCONFORM.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS GEN_NCNUMBER,\n" +
+                    "         (SELECT PRIORITY\n" +
+                    "            FROM SFE_PRIORITY\n" +
+                    "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
+                    "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
+                    "             AS PRIORITY\n" +
+                    "    FROM SN_TRANS_HIST SN_TRANS_HIST\n" +
+                    "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n" +
+                    "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n" +
+                    "                AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n" +
+                    "   WHERE     1 = 1\n" +
+                    "         AND (SN_TRANS_HIST.PART_NUMBER = :partNumber)\n" +
+                    "         AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder)\n" +
+                    "         AND (SN_TRANS_HIST.STEP_ORDER_SUB = :subStepOrder)\n" +
+                    "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n" +
+                    "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n" +
+                    "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n" +
+                    "ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
+                    "         SN_TRANS_HIST.PART_NUMBER,\n" +
+                    "         SN_TRANS_HIST.OPDATETIME \n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameterList( "businessUnitList",  businessUnitList);
+        query.setParameter( "partNumber",  partNumber);
+        query.setParameter( "stepOrder",  stepOrder);
+        query.setParameter( "subStepOrder",  subStepOrder);
+        query.setParameter( "workOrder",  workOrder);
+        query.setParameter( "businessUnit",  businessUnit);
+        List<Object[]> qlist = query.list();
+        for ( Object item[] : qlist ) {
+            SnTransactionsDTO temp = new SnTransactionsDTO();
+            
+            temp.setSerialnum((String) item[0]);
+            temp.setPartNumber((String) item[1]);
+            temp.setOperation((String) item[2]);
+            temp.setOpdatetime((Date) item[3]);
+            temp.setOperator((String) item[4]);
+            temp.setDefectnum((String) item[5]);
+            temp.setComponent((String) item[6]);
+            temp.setDesignate((String) item[7]);
+            temp.setCompvend((String) item[8]);
+            temp.setTransHistMtsn(( (Number) item[9] ).longValue() );
+            temp.setOperresp((String) item[10]);
+            temp.setQueTimeHrs(( (Number) item[11] ).longValue() );
+            temp.setRetestInsp((String) item[12]);
+            temp.setDefectQty(( (Number) item[13] ).longValue() );
+            temp.setNcsn(( (Number) item[14] ).longValue() );
+            temp.setSnsn(( (Number) item[15] ).longValue() );
+            temp.setFailureSn(( (Number) item[16] ).longValue() );
+            temp.setFailureGrouping(( (Number) item[17] ).longValue() );
+            temp.setFailureParent(( (Number) item[18] ).longValue() );
+            temp.setEssSetNumber(( (Number) item[19] ).longValue() );
+            temp.setEssSetPosition(( (Number) item[20] ).longValue() );
+            if ( item[21] != null ) {
+            temp.setEssOccuranceNum(( (Number) item[21] ).longValue() );
+            }
+            if ( item[22] != null ) {
+                temp.setEssSessionSn(( (Number) item[22] ).longValue() );
+            }            
+            temp.setEssTestdate((Date) item[23]);
+            temp.setDpmCounted((String) item[24]);
+            temp.setAttachmentGrp(( (Number) item[25] ).longValue() );
+            temp.setDefectPopupSn(( (Number) item[26] ).longValue() );
+            temp.setBusinessUnit((String) item[27]);
+            temp.setPartRev((String) item[28]);
+            temp.setRStatus((String) item[29]);
+            temp.setWorkOrder((String) item[30]);
+            temp.setPrevWorkOrder((String) item[31]);
+            temp.setNcnumber((String) item[32]);
+            temp.setNcLetter((String) item[33]);
+            temp.setLineQty(( (Number) item[34] ).longValue() );
+            temp.setWorkCenter((String) item[35]);
+            temp.setDateCode((String) item[36]);
+            temp.setAccepted((String) item[37]);
+            temp.setDateCodeQuantity(( (Number) item[38] ).longValue() );
+            temp.setLotCode((String) item[39]);
+            temp.setRevision(( (Number) item[40] ).longValue() );
+            temp.setWhoModified((String) item[41]);
+            temp.setDateModified((Date) item[42]);
+            temp.setIsTextRevised((String) item[43]);
+            temp.setIsAttachmentRevised((String)item[44]);
+            temp.setSnPopupType((String) item[45]);
+            temp.setCustomPopRevision(( (Number) item[46] ).longValue() );
+            temp.setStoredUid((String) item[47]);
+            temp.setRawUid((String) item[48]);
+            temp.setConcatenatedUid((String) item[49]);
+            temp.setStepOrder(( (Number) item[50] ).longValue() );
+            temp.setHeatCode((String) item[51]);
+            temp.setSiteCode((String) item[52]);
+            temp.setFromHost((String) item[53]);
+            temp.setHostMrpType((String) item[54]);
+            temp.setHostOrganization((String) item[55]);
+            temp.setHostLastImportDate((Date) item[56]);
+            temp.setTraceCode((String) item[57]);
+            temp.setNextOperationStepOrder(( (Number) item[58] ).longValue() );
+            temp.setLocateCode((String) item[59]);
+            temp.setFactoryCode((String) item[60]);
+            temp.setNextOperation((String) item[61]);
+            temp.setInspectPartRevision((String) item[62]);
+            temp.setStepOrderSub(( (Number) item[63] ).longValue() );
+            temp.setNextOperationStepOrderSub(( (Number) item[64] ).longValue() );
+            temp.setReworkStep((String) item[65]);
+            temp.setUidConfirmed((String) item[66]);
+            temp.setDateUidConfirmed((Date) item[67]);
+            temp.setWhoUidConfirmed((String) item[68]);
+            temp.setOpControlInspection((String) item[69]);
+            temp.setOpControlManufacturing((String) item[70]);
+            temp.setOpControlOsp((String) item[71]);
+            temp.setSnTransHistPk(( (Number) item[72] ).longValue() );
+            temp.setOpcodeRevision(( (Number) item[73] ).longValue() );
+            temp.setOverrideBy((String) item[74]);
+            if ( item[75] != null ) {
+                temp.setOverrideMtsn(( (Number) item[75] ).longValue() );
+            }
+            if ( item[76] != null ) {
+                temp.setOverrideAttachmentGrp(( (Number) item[76] ).longValue() );
+            }
+            temp.setProject((String) item[77]);
+            temp.setTemplateRouteCodeUsed((String) item[78]);
+            if ( item[79] != null ) {
+                temp.setTemplateRouteRevUsed(( (Number) item[79] ).longValue() );
+            }
+            temp.setPlanner((String) item[80]);
+            temp.setJobDate((Date) item[81]);
+            temp.setSchCompleteDate((Date) item[82]);
+            temp.setWorkOrderStatus((String) item[83]);
+            temp.setItemType((String) item[84]);
+            temp.setGenNcNumber((String) item[85]);
+            temp.setPriority((String) item[86]);
 
+            response.add(temp);
+        }
+
+        
+        return response;
+    }
+    
+    public List<String> checkOpenNcPerSerialList(List<String> businessUnitList, List<String> serialNumbers, String workOrder){
+        StringBuilder sql = new StringBuilder( 4092 );
+         sql.append( "SELECT DISTINCT NC_SERIAL_MASTER.SN \n"
+                + "FROM NONCONFORM , NC_SERIAL_MASTER \n"
+                + "WHERE NONCONFORM.WORK_ORDER = :workOrder \n"
+                + "AND NONCONFORM.NCSN = NC_SERIAL_MASTER.NCSN \n"
+                + "AND NONCONFORM.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT \n"
+                + "AND (NONCONFORM.NC_STATUS <> 'VD') \n"
+                + "AND (NONCONFORM.NC_STATUS <> 'CLS') \n"
+                + "AND (NONCONFORM.BUSINESS_UNIT IN (:businessUnitList)) \n"
+                + "AND NC_SERIAL_MASTER.SN IN (:serialNumbers) \n" );
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameterList( "businessUnitList",  businessUnitList);
+        query.setParameterList( "serialNumbers",  serialNumbers);
+        query.setParameter( "workOrder",  workOrder);
+        List<String> qlist = query.list();
+        return qlist;
+    }
+    
+    public List<SnTransCurr> checkSnNextStep(List<String> businessUnitList, List<String> serialNumbers, String workOrder){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransCurr.class );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.in( "serialnum", serialNumbers ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
+        List<SnTransCurr> snList = cr.list();
+        return snList;        
+    }
+ 
 }

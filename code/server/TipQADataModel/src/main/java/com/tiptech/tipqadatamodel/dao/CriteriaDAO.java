@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
+import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -761,5 +763,34 @@ public class CriteriaDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+    
+    public List<IpCommCrit> getIpCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc, String classification){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!StringHelper.isNullorEmpty(critCode)){
+           if(critCode.contains("%") || critCode.contains("_")){
+               cr.add(Restrictions.like("critCode", critCode));
+           }else{
+               cr.add(Restrictions.eq("critCode", critCode));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(critDesc)){
+           if(critDesc.contains("%") || critDesc.contains("_")){
+               cr.add(Restrictions.like("critDesc", critDesc));
+           }else{
+               cr.add(Restrictions.eq("critDesc", critDesc));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(classification)){
+           if(classification.contains("%") || classification.contains("_")){
+               cr.add(Restrictions.like("classification", classification));
+           }else{
+               cr.add(Restrictions.eq("classification", classification));
+           }
+        }
+        List<IpCommCrit> response = cr.list();
+        return response;
     }
 }

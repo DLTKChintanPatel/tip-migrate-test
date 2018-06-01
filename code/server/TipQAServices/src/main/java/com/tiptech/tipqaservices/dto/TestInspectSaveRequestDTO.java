@@ -24,6 +24,7 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
     private Long failureParent;
     private String snPopupType;
     private Long customPopupRevision;
+    private List<CustomElementDataDTO> customElementsData;
 
     public String getLoginId() {
         return loginId;
@@ -159,6 +160,14 @@ public class TestInspectSaveRequestDTO extends TestInspectValidationRequestDTO {
 
     public void setItemMasterPartRev(String itemMasterPartRev) {
         this.itemMasterPartRev = itemMasterPartRev;
+    }
+
+    public List<CustomElementDataDTO> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<CustomElementDataDTO> customElementsData) {
+        this.customElementsData = customElementsData;
     }
 
     public boolean validate() throws Exception {

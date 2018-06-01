@@ -182,151 +182,151 @@ public class LicenseService {
     }    
     
     private Boolean checkModuleLicense(String moduleId, TipQALicenseInfo licenseInfo){
-        Boolean isAccessAllowed = true;
+        Boolean isAccessAllowed = false;
         switch(moduleId){
                 case "AC" :
-                    if(!licenseInfo.hasACLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasACLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "AM" :
-                    if(!licenseInfo.hasAMLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasAMLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "CA" :
-                    if(!licenseInfo.hasCALicense()){
-                        isAccessAllowed = false;                      
+                    if(licenseInfo.hasCALicense()){
+                        isAccessAllowed = true;                      
                     }
                     break;
                 case "CH" :
-                    if(!licenseInfo.hasCHLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasCHLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "DM" :
-                    if(!licenseInfo.hasDMLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasDMLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "GT" :
-                    if(!licenseInfo.hasGTLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasGTLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IP" :
-                    if(!licenseInfo.hasIPLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIPLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "MES" :
-                    if(!licenseInfo.hasMESLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasMESLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "NC" :
-                    if(!licenseInfo.hasNCLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasNCLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "PS" :
-                    if(!licenseInfo.hasPSLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasPSLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "RI" :
-                    if(!licenseInfo.hasRILicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasRILicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SFE" :
-                    if(!licenseInfo.hasSFELicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSFELicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SN" :
-                    if(!licenseInfo.hasSNLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSNLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SPC" :
-                    if(!licenseInfo.hasSPCLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSPCLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SPR" :
-                    if(!licenseInfo.hasSPRLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSPRLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SR" :
-                    if(!licenseInfo.hasSRLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSRLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "TI" :
-                    if(!licenseInfo.hasTILicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasTILicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "TM" :
-                    if(!licenseInfo.hasTMLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasTMLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IDeltek" :
-                    if(!licenseInfo.hasIDeltekLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIDeltekLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IGeneric" :
-                    if(!licenseInfo.hasIGenericLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIGenericLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IInfor" :
-                    if(!licenseInfo.hasIInforLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIInforLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IManu" :
-                    if(!licenseInfo.hasIManuLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIManuLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IMSDAX" :
-                    if(!licenseInfo.hasIMSDAXLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIMSDAXLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "IOracle" :
-                    if(!licenseInfo.hasIOracleLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasIOracleLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "ISAP" :
-                    if(!licenseInfo.hasISAPLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasISAPLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SFS" :
-                    if(!licenseInfo.hasSfsLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSfsLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SFSSeats" :
-                    if(!licenseInfo.hasSFSSeatsLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSFSSeatsLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SQM" :
-                    if(!licenseInfo.hasSqmLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSqmLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 case "SQMSeats" :
-                    if(!licenseInfo.hasSQMSeatsLicense()){
-                        isAccessAllowed = false;
+                    if(licenseInfo.hasSQMSeatsLicense()){
+                        isAccessAllowed = true;
                     }
                     break;
                 default :

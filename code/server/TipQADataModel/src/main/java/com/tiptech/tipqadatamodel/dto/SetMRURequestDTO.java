@@ -2,16 +2,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 public class SetMRURequestDTO {
     
-    private String loginId;
     private String lData;
-
-    public String getLoginId() {
-        return loginId;
-    }
-
-    public void setLoginId(String loginId) {
-        this.loginId = loginId;
-    }
 
     public String getlData() {
         return lData;
@@ -26,8 +17,6 @@ public class SetMRURequestDTO {
         StringBuilder strBu = new StringBuilder(100)
                 .append("Class : ")
                 .append(getClass().getCanonicalName())
-                .append("/n loginId : ")
-                .append(this.loginId)
                 .append("/n lData : ")
                 .append(this.lData);
                 
@@ -36,8 +25,8 @@ public class SetMRURequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getLoginId() == null) {
-            String message = " request expects a value for the following : \nReceived the values :\nLogin ID : " + getLoginId();
+        if (this.getlData() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\n lData : " + getlData();
             throw new IllegalArgumentException(message);
         } 
         result = true;

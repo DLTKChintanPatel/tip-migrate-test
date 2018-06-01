@@ -18,6 +18,7 @@ public class NcBaseDTO {
     private String ncType;
     public String message;
     public EnumTypes.MESSAGE_TYPE messageType;
+    private String modLinkFrom;
 
     public String getLoginId() {
         return loginId;
@@ -66,6 +67,14 @@ public class NcBaseDTO {
     public void setNcType(String ncType) {
         this.ncType = ncType;
     }
+
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -73,6 +82,7 @@ public class NcBaseDTO {
             String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }
+       
         result = true;
 
         return result;

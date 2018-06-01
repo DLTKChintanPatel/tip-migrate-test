@@ -144,5 +144,9 @@ public interface CriteriaIntfc {
     public Long getMinimumNumberToolsRequired();
     
     public void setMinimumNumberToolsRequired(Long minimumNumberToolsRequired);
+    
+    public String getClassification();
+    
+    public void setClassification(String classification);
 
 }

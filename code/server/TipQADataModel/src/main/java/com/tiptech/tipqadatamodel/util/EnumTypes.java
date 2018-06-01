@@ -4,7 +4,8 @@ public final class EnumTypes {
     
     public static enum MESSAGE_TYPE {
         INFO,
-        ERROR
+        ERROR,
+        WARNING
     };
     
     public static enum AM_TRANSACTION_TYPE {
@@ -46,7 +47,7 @@ public final class EnumTypes {
     };
 
     public enum MODULE_NAME {
-        AM, CA, NC, RI, SI, CH, DM, SPR, TM
+        AM, CA, NC, RI, SI, CH, DM, SPR, TM, IP, SR, SFE
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
@@ -181,4 +182,35 @@ public final class EnumTypes {
         }
     }
 
+    public static enum INFO_DRILLDOWN_TYPE {
+        ASSIGNTO(0),
+        ITEMMASTER(1),
+        BUYER(2),
+        PLANNER(3);
+        
+        private final int value;
+        private INFO_DRILLDOWN_TYPE(int value) {
+            this.value = value;
+        }
+
+        public int getValue() {
+            return value;
+        }        
+    };
+
+    public static enum APPROVAL_GROUP_LOGIN_REL {
+        AM ("AM"),
+        CA ("CA"),
+        CH ("CH"),
+        NC ("NC");
+        
+        private final String value;
+        private APPROVAL_GROUP_LOGIN_REL(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };    
 }

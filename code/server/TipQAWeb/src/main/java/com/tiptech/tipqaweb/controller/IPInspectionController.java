@@ -2,18 +2,30 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInstructionsListResponseDTO;
+import com.tiptech.tipqaservices.dto.IPWorkOrderSerialListRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
+import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
 import org.apache.logging.log4j.Logger;
@@ -27,6 +39,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -35,23 +48,60 @@ import javax.servlet.http.HttpServletRequest;
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
 
-    @Autowired
-    private ServletContext context;
-
     final static Logger logger = LogManager.getLogger(IPInspectionController.class);
 
     @Autowired
-    InspectionService inspectionService;
+    private InspectionService inspectionService;
+
+    @Autowired
+    private IpToolUsageService ipToolUsageService;
 
     @Autowired
     private RecordLockingService recordLockingService;
 
     @Autowired
-    private UserService userService;
+    private ServletContext context;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     @Autowired
-    private IpToolUsageService ipToolUsageService;
+    private UserService userService;
 
+    @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
+        IPInspectionResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIPInspectDetail(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/findFaiRecord", method = RequestMethod.PUT)
+    public IpFaiDetaillistResponseDTO findFaiIpRecord(@RequestBody IPFaiRecordRequestDTO req) {
+        IpFaiDetaillistResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.findFaiIpRecord(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IpFaiDetaillistResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
         InspectionResponseDTO inspectionResponseDTO = null;
@@ -75,6 +125,26 @@ public class IPInspectionController {
              */
         }
         return inspectionResponseDTO;
+    }
+    
+    @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
+    public SerialListResponseDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
+        SerialListResponseDTO response = null;
+        
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getWorkOrderSerialList(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error(th.getMessage(), th);
+            response = new SerialListResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } 
+        
+        return response;
+        
     }
 
     @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
@@ -124,6 +194,40 @@ public class IPInspectionController {
         }
         return req;
     }
+    
+    @RequestMapping(value = "ip/create", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO createIpRecord(@RequestBody IPInspectionResponseDTO req) {
+        IPInspectionResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = inspectionService.createIpRecord(req);
+            }
+        } catch (Throwable th) {
+            response = new IPInspectionResponseDTO();
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            th.printStackTrace();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/update", method = RequestMethod.PUT)
+    public IPInspectionResponseDTO updateIpRecord(@RequestBody IPInspectionResponseDTO req) {
+        IPInspectionResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = inspectionService.updateIpRecord(req);
+            }
+        } catch (Throwable th) {
+            response = new IPInspectionResponseDTO();
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            th.printStackTrace();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
@@ -171,8 +275,42 @@ public class IPInspectionController {
         }
         return req;
     }
+    
+    @RequestMapping(value = "ip/unlockLogout", method = RequestMethod.PUT)
+    public @ResponseBody
+    RecordLockingResponseDTO unlockLogout(@RequestBody SaveInspectionRowRequestDTO aRequest, HttpServletRequest request) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(userInfo.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }     
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                //logger.debug("Lock has been removed succesfully on closing the Browser.");
+                //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception th) {
+            logger.error(th.getMessage(), th);
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
-    @RequestMapping(value = "/Inspection/Unlock", method = RequestMethod.PUT)
+    @RequestMapping(value = "Inspection/Unlock", method = RequestMethod.PUT)
     public @ResponseBody
     RecordLockingResponseDTO unlockInspection(@RequestBody SaveInspectionRowRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
@@ -180,7 +318,7 @@ public class IPInspectionController {
             if (aRequest != null && aRequest.validate()) {
                 //logger.debug("Lock has been removed succesfully on closing the Browser.");
                 //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
-                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
             }
         } catch (Exception th) {
             logger.error(th.getMessage(), th);
@@ -239,4 +377,67 @@ public class IPInspectionController {
         }
         return resp;
     }
+    
+    @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    IpPwAdminResponseDTO getPwAdmin() {
+        IpPwAdminResponseDTO response = null;
+        try {
+            response = inspectionService.getPwAdmin();
+        } catch (Exception e) {
+            response = new IpPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+        
+    @RequestMapping(value = "/IPInspection/getIpFaiDetailList", method = RequestMethod.PUT)
+    public IpFaiDetaillistResponseDTO getIpFaiDetailList(@RequestBody IpFaiDetaillistRequestDTO req) {
+        IpFaiDetaillistResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIpFaiDetailList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpFaiDetaillistResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/IPInspection/getIpNcHistory", method = RequestMethod.PUT)
+    public IpNcHistoryResponseDTO getIpNcHistory(@RequestBody IpNcHistoryRequestDTO req) {
+        IpNcHistoryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIpNcHistory(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpNcHistoryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ip/getAutoFillingInspectionProcessCodes", method = RequestMethod.PUT)
+    public GetProcessCodesResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody AutoFillInspectionProcessCodeRequestDTO request){
+        GetProcessCodesResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getAutoFillingInspectionProcessCodes(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GetProcessCodesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }

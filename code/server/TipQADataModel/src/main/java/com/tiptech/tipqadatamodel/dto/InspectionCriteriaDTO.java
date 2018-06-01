@@ -72,6 +72,47 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String toolNumbersRequired;
     private Long minimumNumberToolsRequired;
     private Long minimumDecimalPrecision;
+    private String faiComplete;
+    private String defectLocation;
+    private String classification;
+    private byte[] attachment;
+    private String firstarticle;
+
+    public byte[] getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(byte[] attachment) {
+        this.attachment = attachment;
+    }
+
+    public String getClassification() {
+        return classification;
+    }
+
+    public void setClassification(String classification) {
+        this.classification = classification;
+    }
+
+
+    public String getDefectLocation() {
+        return defectLocation;
+    }
+
+    public void setDefectLocation(String defectLocation) {
+        this.defectLocation = defectLocation;
+    }
+    
+
+    public String getFaiComplete() {
+        return faiComplete;
+    }
+
+    public void setFaiComplete(String faiComplete) {
+        this.faiComplete = faiComplete;
+    }
+    
+    
 
     public Long getCritSN() {
         return critSN == null ? 0 : critSN;
@@ -518,6 +559,14 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+
+    public String getFirstarticle () {
+        return firstarticle;
+    }
+
+    public void setFirstarticle ( String firstarticle ) {
+        this.firstarticle = firstarticle;
     }
     
     @Override

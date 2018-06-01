@@ -27,7 +27,8 @@ public class NonconformanceListDAO extends BaseDAO {
     public List<NonconformanceListDTO> getNonconformanceList(String atRework, List<String> businessUnits, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception {
         List<NonconformanceListDTO> response = new ArrayList();
 
-        if (businessUnits != null && orderNum != null) {
+//        if (businessUnits != null && orderNum != null) {
+        if (businessUnits != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT ");
@@ -36,7 +37,7 @@ public class NonconformanceListDAO extends BaseDAO {
             } else {
                 sql.append("'' as SN, ");
             }
-            sql.append("N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
+            sql.append("    N.NC_SUPPLIER, N.NC_PO, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN :businessUnits) AS PART_DESC, \n");
@@ -49,7 +50,9 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT \n");
                 sql.append("WHERE N.NC_SERIALS = 'F' \n");
             }
-            sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            if(orderNum != null && !orderNum.equals("")) {
+                sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            }
             sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
             if ("N".equalsIgnoreCase(atRework)) {
                 sql.append("AND ((NC_STATUS = 'NEW' AND OPERATION_CODE = :operation AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :subStepOrder) ");
@@ -85,7 +88,7 @@ public class NonconformanceListDAO extends BaseDAO {
             } else {
                 sql.append("'' as SN, ");
             }
-            sql.append("N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
+            sql.append("    N.NC_SUPPLIER, N.NC_PO, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN :businessUnits) AS PART_DESC, \n");
@@ -98,7 +101,9 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("FROM NONCONFORM N, NC_TYPE_HIST NT \n");
                 sql.append("WHERE N.NC_SERIALS = 'F' \n");
             }
-            sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            if(orderNum != null && !orderNum.equals("")) {
+                sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            }
             sql.append("AND N.NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE_HIST WHERE ACTIVATE_DISPOSITION_MANAGER = 'T' AND TYPE_REV = N.NC_TYPE_REV AND BUSINESS_UNIT IN :businessUnits) \n");
             sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
             if (partNum != null) {
@@ -119,7 +124,9 @@ public class NonconformanceListDAO extends BaseDAO {
             query.setParameterList("businessUnits", businessUnits);
             query.setParameter("businessUnit", businessUnits.get(0));
 
-            query.setParameter("orderNum", orderNum);
+            if(orderNum != null && !orderNum.equals("")) {
+                query.setParameter("orderNum", orderNum);
+            }
             if ("N".equalsIgnoreCase(atRework)) {
                 query.setParameter("operation", operation);
                 query.setParameter("stepOrder", stepOrder);
@@ -157,7 +164,7 @@ public class NonconformanceListDAO extends BaseDAO {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT ");
-            sql.append(" S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
+            sql.append(" S.SN, N.NC_SUPPLIER, N.NC_PO, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
             sql.append("    (SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
@@ -171,11 +178,19 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("AND T.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
             sql.append("AND T.TYPE_REV = N.NC_TYPE_REV \n");
             sql.append("AND N.NC_TYPE = T.TYPE_CODE \n");
-            sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN ( \n");
-            sql.append("    SELECT NCSN \n");
-            sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
-            sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
-            sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            if(orderNum != null && !orderNum.equals("")) {
+                sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN ( \n");
+                sql.append("    SELECT NCSN \n");
+                sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
+                sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
+                sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            } else {
+                sql.append("AND (N.NCSN IN ( \n");
+                sql.append("    SELECT NCSN \n");
+                sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
+                sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
+                sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit)) \n");
+            }
             sql.append("AND S.SN = :serialNumber \n");
             sql.append("AND N.NC_SERIALS = 'T' \n");
             sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD') \n");
@@ -187,7 +202,9 @@ public class NonconformanceListDAO extends BaseDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             //Add parameters in:
             query.setParameter("businessUnit", businessUnit);
-            query.setParameter("orderNum", orderNum);
+            if(orderNum != null && !orderNum.equals("")) {
+                query.setParameter("orderNum", orderNum);
+            }
             query.setParameter("serialNumber", serialNumber);
             query.setParameter("masterBusinessUnit", masterBusinessUnit);
                         
@@ -246,8 +263,15 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("  G_VENDOR.V_NAME, \n");
             sql.append("  G_CUSTOMER.CUSTOMER_NAME, \n");
             sql.append("  G_ITEM_MASTER.PART_DESC, \n" );
-            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
-             
+            sql.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+            sql.append("  NONCONFORM.CHECKED_IN_BY, NONCONFORM.DATE_CHECKED_IN, \n");
+            sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
+            sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
+            sql.append("  NONCONFORM.CHECKED_STATUS, \n");
+            sql.append("(select PHYSICAL_ACCOUNTABILITY from NC_TYPE_HIST nt \n");
+            sql.append(" where nt.type_code = nonconform.nc_type \n");
+            sql.append(" and nt.type_rev = nonconform.nc_type_rev \n");
+            sql.append(" and nt.business_unit = nonconform.business_unit) as PHYSICAL_ACCOUNTABILITY \n");            
             sql.append("FROM NONCONFORM \n");
             for (String join : qOptions.getJoins()) {
                 sql.append(join);
@@ -348,6 +372,15 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setCustomerName((String) item[47]);
                 ncRecord.setPartDescription((String) item[48]);
                 ncRecord.setPartOnHold((String) item[49]);
+                ncRecord.setCheckedInBy((String) item[50]);
+                ncRecord.setDateCheckedIn((Date) item[51]);
+                ncRecord.setCheckedOutBy((String) item[52]);
+                ncRecord.setDateCheckedOut((Date) item[53]);
+                ncRecord.setReleasedBy((String) item[54]);
+                ncRecord.setDateReleased((Date) item[55]);
+                ncRecord.setCheckedStatus((String) item[56]);
+                String physAcct = ((String) item[57]);
+                ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
                 response.add(ncRecord);
             }
         }

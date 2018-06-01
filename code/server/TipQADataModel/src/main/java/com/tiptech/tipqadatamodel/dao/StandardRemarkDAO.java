@@ -1,11 +1,15 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.dto.StandardRemarkDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +39,7 @@ public class StandardRemarkDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameterList("businessUnit", businessUnits);
+        query.setParameterList("businessUnits", businessUnits);
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<StandardRemarkDTO> response = new ArrayList();
@@ -43,6 +47,23 @@ public class StandardRemarkDAO extends BaseDAO{
         for (Object[] queryResponse : queryResponseList) {
             response.add(new StandardRemarkDTO(queryResponse));
         }
+        return response;
+    }
+    
+    public List<GStandardText> getStandardText(List<String> businessUnits, String shortDesc, String moduleType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GStandardText.class );
+        if(!StringHelper.isNullorEmpty(shortDesc)){
+           if(shortDesc.contains("%") || shortDesc.contains("_")){
+               cr.add(Restrictions.like("shortDesc", shortDesc));
+           }else{
+               cr.add(Restrictions.eq("shortDesc", shortDesc));
+           }
+        }
+        cr.add( Restrictions.eq( moduleType, "T" ) );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        List<GStandardText> response = cr.list();
         return response;
     }
 }

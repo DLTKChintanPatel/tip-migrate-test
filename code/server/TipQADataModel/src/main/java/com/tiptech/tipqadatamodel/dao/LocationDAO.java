@@ -6,13 +6,17 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -85,6 +89,14 @@ public class LocationDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GLocationCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if ("T".equals(req.getUseContractToLocation())) {
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(GContractLocationRel.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
+            detachedCr.add(Restrictions.eq("contract", req.getContract()));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("locateCode")));
+            cr.add(Subqueries.propertyIn("locateCode", detachedCr));            
+        }
         
         if(!StringHelper.isNullorEmpty(req.getModuleType())){
             cr.add(Restrictions.eq(StringHelper.formatAppliesTo(req.getModuleType()), "T"));

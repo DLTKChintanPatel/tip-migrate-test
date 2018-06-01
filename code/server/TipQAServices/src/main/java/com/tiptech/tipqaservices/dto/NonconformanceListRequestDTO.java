@@ -107,8 +107,8 @@ public class NonconformanceListRequestDTO extends BaseDTO {
              * They are mandatory for NC request. 
              * Login ID has already been validated.
              */
-            if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
-                    || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
+            if ((getBusinessUnit() == null) // || (orderNum == null) 
+                    //|| (operation == null) || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
                     ) {
                 String msg = "NC List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() + "\nWO Number : " + orderNum + "\nOperation : " + operation + "\nStep Order : " + stepOrder + "\nSub-step order : " + subStepOrder;
                         //.append("\nSerials : " + ((serials != null) ? Arrays.toString(serials) : "null"))

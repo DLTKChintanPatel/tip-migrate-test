@@ -21,14 +21,19 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
     private boolean isNcCreating;
     private boolean isNcUpdating;
     private boolean isNcDeleting;
+    private boolean isPaCommentsUpdating;
     private boolean isSerialized;
     private boolean isLotControlled;
     private boolean createFromSi;
+    private boolean createFromSFE;
     private Nonconform nonconformance;
+    private boolean userAcceptedAllWarnings;
     private List<Ncline> ncLineList;
     private List<TraceableElementDTO> serialMaster;
     private List<NcCreateRequestDTO> serialCreate;
     private List<DefectDTO> defects;
+    private String paDateCheckedStatus;
+    private String paComments;
 
     public boolean isIsNcCreating() {
         return isNcCreating;
@@ -52,6 +57,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
 
     public void setIsNcDeleting(boolean isNcDeleting) {
         this.isNcDeleting = isNcDeleting;
+    }
+
+    public boolean isIsPaCommentsUpdating() {
+        return isPaCommentsUpdating;
+    }
+
+    public void setIsPaCommentsUpdating(boolean isPaCommentsUpdating) {
+        this.isPaCommentsUpdating = isPaCommentsUpdating;
     }
 
     public boolean isIsSerialized() {
@@ -78,6 +91,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         this.createFromSi = createFromSi;
     }
 
+    public boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+    
     public Nonconform getNonconformance() {
         return nonconformance;
     }
@@ -118,6 +139,30 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
         this.defects = defects;
     }
 
+    public String getPaComments() {
+        return paComments;
+    }
+
+    public void setPaComments(String paComments) {
+        this.paComments = paComments;
+    }
+
+    public String getPaDateCheckedStatus() {
+        return paDateCheckedStatus;
+    }
+
+    public void setPaDateCheckedStatus(String paDateCheckedStatus) {
+        this.paDateCheckedStatus = paDateCheckedStatus;
+    }
+
+    public boolean isCreateFromSFE() {
+        return createFromSFE;
+    }
+
+    public void setCreateFromSFE(boolean createFromSFE) {
+        this.createFromSFE = createFromSFE;
+    }
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

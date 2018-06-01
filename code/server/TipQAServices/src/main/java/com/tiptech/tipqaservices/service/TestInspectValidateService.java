@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectValidationDAO;
+import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -16,13 +17,17 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationDTO;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -74,9 +79,15 @@ public class TestInspectValidateService {
 
     @Autowired
     ValidationService validationService;
+    
+    @Autowired
+    TestInspectService testInspectService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private WOStatusDAO woStatusDAO;
 
     public TestInspectValidationResponseDTO validateTestInspect(TestInspectValidationRequestDTO requestDTO) throws SQLException {
         if (isNull(requestDTO) || isNull(requestDTO.getToolNums())) {
@@ -145,11 +156,28 @@ public class TestInspectValidateService {
 
         // Now for each requestDTO.serialNum we need to see if it's scrapped
         if (isSuccessful && (requestDTO.getSelectedSerials() != null && !requestDTO.getSelectedSerials().isEmpty())) {
-            for (String aSerialNum : requestDTO.getSelectedSerials()) {
-                Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
-                if (isScrap) {
+            if(!isNull(requestDTO.getFromIframe()) && !requestDTO.getFromIframe()){
+                SerialReworkScrapRequestDTO serialScrapDestroyedRequestDTO = new SerialReworkScrapRequestDTO();
+                serialScrapDestroyedRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
+                serialScrapDestroyedRequestDTO.setOperation(requestDTO.getOperationCode());
+                serialScrapDestroyedRequestDTO.setPartNumber(requestDTO.getPartNumber());
+                serialScrapDestroyedRequestDTO.setSerialNums(requestDTO.getSelectedSerials());
+                serialScrapDestroyedRequestDTO.setStepOrder(requestDTO.getStepOrder());
+                serialScrapDestroyedRequestDTO.setStepOrderSub(requestDTO.getStepOrderSub());
+                SerialReworkScrapResponseDTO serialScrapDestroyedResponseDTO = testInspectService.getSerialDestroyedOrScrap(serialScrapDestroyedRequestDTO);
+                if(!isNull(serialScrapDestroyedResponseDTO.getSerialNumberList()) && !serialScrapDestroyedResponseDTO.getSerialNumberList().isEmpty()){
                     isSuccessful = false;
-                    message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.\n");
+                    response.setFailedSerialNumList(serialScrapDestroyedResponseDTO.getSerialNumberList());
+                    message.append("SERIAL_NUM_CANNOT_BE_TRANSACTED");
+                }
+            }
+            else{
+                for (String aSerialNum : requestDTO.getSelectedSerials()) {
+                    Boolean isScrap = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), aSerialNum, snSetup.getSnUniqueOrSnPn());
+                    if (isScrap) {
+                        isSuccessful = false;
+                        message.append("Cannot perform a Test / Inspection for this Serial Number / Part Number combination ( ").append(requestDTO.getPartNumber()).append(" / ").append(aSerialNum).append(" ) as it has been scrapped.\n");
+                    }
                 }
             }
         }
@@ -157,7 +185,7 @@ public class TestInspectValidateService {
         List<DefectCodeDTO> defectCodeList = getDefectCodeList(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents());
         if (isSuccessful) {
             if ("F".equals(snSetup.getDisableCompDetails())) {
-                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass());
+                TestInspectValidationDTO validateDTO = validComponentDetails(snSetup, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getComponents(), defectCodeList, !requestDTO.isIsPass(), requestDTO.getSkipPartValidation(), requestDTO.getSkipSupplierValidation());
                 if (!validateDTO.getIsSuccessful()) {
                     message.append(validateDTO.getMessage());
                     isSuccessful = false;
@@ -171,8 +199,10 @@ public class TestInspectValidateService {
                 message.append("Warning. The Test / Inspection does not have the minimum number of tools recorded as required by the Operation Code (").append(gOperation.getMinToolsRequired()).append(" tools are required). \n");
                 if ("P".equals(snSetup.getToolNumbersEntered())) {
                     isSuccessful = false;
+                    response.setToolsValidationFail(true);
                 } else {
                     response.setAskToContinue(true);
+                    response.setToolsValidationFail(true);
                 }
             }
         }
@@ -181,6 +211,28 @@ public class TestInspectValidateService {
             if ("T".equals(snSetup.getShowInspectionPartRev()) && isNullorEmpty(requestDTO.getInspectionPartRev())) {
                 isSuccessful = false;
                 message.append("Please enter a valid Inspection Part Revision before continuing. \n");
+            }
+        }
+        
+        if(isSuccessful){
+            GItemMaster itemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            //check it's a Non serialized and the param is on
+            if("F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())){
+                GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
+                WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), businessUnits, record.getRouteRev());
+                int prevInspQty = 0;
+                for (WorkOrderOperationsResponseDTO workOrderOperation : operationList.getWorkOrderOperationsList()) {
+                    if(!requestDTO.getOperationCode().equals(workOrderOperation.getOperationCode())){
+                        prevInspQty = prevInspQty + workOrderOperation.getQtyAccepted().intValueExact();
+                    }else{
+                        break;
+                    }
+                }
+                if(prevInspQty != 0 && requestDTO.getInspectionQty().intValueExact() > prevInspQty){
+                    isSuccessful = false;
+                    message.append(" One or more prior operation steps (Data) have not been completed for this Non-Serialized Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete.\n");
+                }            
             }
         }
 
@@ -497,7 +549,7 @@ public class TestInspectValidateService {
         return result;
     }
 
-    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList, boolean isFailure) {
+    public TestInspectValidationDTO validComponentDetails(SnSetup snSetup, String businessUnit, String masterBusinessUnit, List<TestInspectComponentsDTO> components, List<DefectCodeDTO> defectCodeList, boolean isFailure , boolean isSkipPartNumber, boolean isSkipSupplier) {
         if (isNull(components)) {
             throw new IllegalArgumentException(DebugUtility.objToString(components, List.class));
         }
@@ -530,37 +582,38 @@ public class TestInspectValidateService {
                             + "Component Part Number and a Component Reference Designator.");
                     return responseDTO;
                 }
-
+                
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
-                ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
+                    if (!isSkipPartNumber && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
+
                 //if (!"".equals(component.getSupplier())) {
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
-                resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                    if (!isSkipSupplier && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
                 //}
                 if (!resultPair.isSuccessful) {
                     return responseDTO;
                 }
             } else {
                 ValidationType validation = ValidationType.fromString(snSetup.getComponentValidate());
-                ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    ResultAndMessage resultPair = validationService.validatePart(component.getPartNumber(), businessUnit, validation);
+                    if (!isSkipPartNumber && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
                 validation = ValidationType.fromString(snSetup.getSupplierValidate());
-                resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
-                if (!resultPair.isSuccessful) {
-                    responseDTO.setMessage(resultPair.message);
-                    responseDTO.setIsSuccessful(false);
-                }
+                    resultPair = validationService.validateSupplier(component.getSupplier(), businessUnit, validation);
+                    if (!isSkipSupplier && !resultPair.isSuccessful) {
+                        responseDTO.setMessage(resultPair.message);
+                        responseDTO.setIsSuccessful(false);
+                    }
                 if (!resultPair.isSuccessful) {
                     return responseDTO;
                 }

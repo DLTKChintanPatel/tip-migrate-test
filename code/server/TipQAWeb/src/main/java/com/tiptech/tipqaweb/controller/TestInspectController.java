@@ -1,5 +1,7 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -60,12 +62,12 @@ public class TestInspectController {
         return response;
     }
 
-    @RequestMapping(value = "/testInspect/serialReworkScrap", method = RequestMethod.PUT)
-    public SerialReworkScrapResponseDTO getSerialReworkOrScrap(@RequestBody SerialReworkScrapRequestDTO request) {
+    @RequestMapping(value = "/testInspect/serialDestroyedScrap", method = RequestMethod.PUT)
+    public SerialReworkScrapResponseDTO getSerialDestroyedOrScrap(@RequestBody SerialReworkScrapRequestDTO request) {
         SerialReworkScrapResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = testInspectService.getSerialReworkOrScrap(request);
+                response = testInspectService.getSerialDestroyedOrScrap(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -185,6 +187,23 @@ public class TestInspectController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    @RequestMapping(value = "testInspect/getOpenNcSnList", method = RequestMethod.PUT)
+    public OpenNcSnListResponseDTO getOpenNcSnList(@RequestBody OpenNcSnListRequestDTO request){
+        OpenNcSnListResponseDTO response = null;
+        try {
+            if(request != null) {
+                response = testInspectService.getOpenNcSerialNumbers(request);
+            }
+        }
+        catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OpenNcSnListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 }

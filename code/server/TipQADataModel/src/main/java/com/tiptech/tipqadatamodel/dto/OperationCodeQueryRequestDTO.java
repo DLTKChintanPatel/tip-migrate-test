@@ -1,0 +1,194 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class OperationCodeQueryRequestDTO {
+    private String operationCode;
+    private String operationDesc;
+    private String rStatus;
+    private long defectPopupSn;
+    private String appliesToIp;
+    private String appliesToRouting;
+    private String appliesToNc;
+    private String appliesToSpc;
+    private String businessUnit;
+    private String useAsDevhistRec;
+    private String routeCode;
+    private String launchExternalType;
+    private String opControlFromHost;
+    private String opControlInspection;
+    private String opControlManufacturing;
+    private String opControlOsp;
+    private String reworkStep;
+    private String useForFaiProcessing;
+    private String useFactoryToOperation;
+    private String factory;
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public long getDefectPopupSn() {
+        return defectPopupSn;
+    }
+
+    public void setDefectPopupSn(long defectPopupSn) {
+        this.defectPopupSn = defectPopupSn;
+    }
+
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    }
+
+    public String getAppliesToRouting() {
+        return appliesToRouting;
+    }
+
+    public void setAppliesToRouting(String appliesToRouting) {
+        this.appliesToRouting = appliesToRouting;
+    }
+
+    public String getAppliesToNc() {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc(String appliesToNc) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getAppliesToSpc() {
+        return appliesToSpc;
+    }
+
+    public void setAppliesToSpc(String appliesToSpc) {
+        this.appliesToSpc = appliesToSpc;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getUseAsDevhistRec() {
+        return useAsDevhistRec;
+    }
+
+    public void setUseAsDevhistRec(String useAsDevhistRec) {
+        this.useAsDevhistRec = useAsDevhistRec;
+    }
+
+    public String getRouteCode() {
+        return routeCode;
+    }
+
+    public void setRouteCode(String routeCode) {
+        this.routeCode = routeCode;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
+    }
+
+    public String getOpControlFromHost() {
+        return opControlFromHost;
+    }
+
+    public void setOpControlFromHost(String opControlFromHost) {
+        this.opControlFromHost = opControlFromHost;
+    }
+
+    public String getOpControlInspection() {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getOpControlManufacturing() {
+        return opControlManufacturing;
+    }
+
+    public void setOpControlManufacturing(String opControlManufacturing) {
+        this.opControlManufacturing = opControlManufacturing;
+    }
+
+    public String getOpControlOsp() {
+        return opControlOsp;
+    }
+
+    public void setOpControlOsp(String opControlOsp) {
+        this.opControlOsp = opControlOsp;
+    }
+
+    public String getReworkStep() {
+        return reworkStep;
+    }
+
+    public void setReworkStep(String reworkStep) {
+        this.reworkStep = reworkStep;
+    }
+
+    public String getUseForFaiProcessing() {
+        return useForFaiProcessing;
+    }
+
+    public void setUseForFaiProcessing(String useForFaiProcessing) {
+        this.useForFaiProcessing = useForFaiProcessing;
+    }
+    
+    public String getUseFactoryToOperation() {
+        return useFactoryToOperation;
+    }
+
+    public void setUseFactoryToOperation(String useFactoryToOperation) {
+        this.useFactoryToOperation = useFactoryToOperation;
+    }
+
+    public String getFactory() {
+        return factory;
+    }
+
+    public void setFactory(String factory) {
+        this.factory = factory;
+    }        
+    
+}
