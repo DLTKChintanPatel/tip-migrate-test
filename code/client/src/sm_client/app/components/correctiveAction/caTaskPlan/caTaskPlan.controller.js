@@ -124,7 +124,12 @@ class CaTaskPlanController extends CorrectiveActionController {
         gridConfig.paging = {
             "pageSize": 8
         };
-        gridConfig.customizeColumns = ( columns ) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+        superCustomizeColumns( columns );
+        if(refreshColumnOnly){
+            return;
+        }
         $.each(columns, function(index, col) {
                 if ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) {
                     if (col.dataField === 'caLetter') {

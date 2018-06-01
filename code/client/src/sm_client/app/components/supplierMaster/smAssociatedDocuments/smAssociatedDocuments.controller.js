@@ -150,8 +150,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.showDocument(dmDocumentDownloadRequestDTO);
 
         }
-        gridConfig['customizeColumns'] = (columns) => {
-        }
                 
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
