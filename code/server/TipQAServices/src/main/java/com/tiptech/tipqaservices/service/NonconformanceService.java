@@ -1257,13 +1257,11 @@ public class NonconformanceService {
     }
 
     private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
-        boolean fail = !resultPair.isSuccessful;
-        fail = fail && (validation != ValidationType.Lookup);
-        fail = fail && (validation == ValidationType.Lookup && !userAcceptedWarnings);
-        fail = (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings));
-        fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
-
-        // return (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+//        boolean fail = !resultPair.isSuccessful;
+//        fail = fail && (validation != ValidationType.Lookup);
+//        fail = fail && (validation == ValidationType.Lookup && !userAcceptedWarnings);
+//        fail = (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings));
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
         return fail;
     }
 
