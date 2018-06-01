@@ -330,11 +330,21 @@
                             <span class="title">{{vm.vari[0].VIEW_MONTHLY_RESULTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
-                        <a ui-sref="app.shopfloorexecution.sfelist">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                        <a ui-sref="app.shopfloorexecution.sfelist" class="nav-link nav-toggle">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].SHOP_FLOOR }}</span>
+                            <span ng-if="vm.userData.menuAccessMap.SFEfrmGSerialAssignments822" class="arrow "></span>
                         </a>
+                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGSerialAssignments822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                            <li class="nav-item" >
+                                <a ui-sref="app.shopfloorexecution.sfeserialassign">
+                                        <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].SERIALNUM_ASSIGNMENT}}</span>
+                                </a>
+                            </li>
+                        </ul>
+
                     </li>
                 </ul>
                 <!-- END SIDEBAR MENU -->

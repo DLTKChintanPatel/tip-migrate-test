@@ -1,183 +1,181 @@
 'use strict';
-import $log from 'hlog';
-
 class caTaskPlanService {
-    constructor(dataService) {
+    constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    caTaskPlanGridData(request) {
-        return this.dataService.getCaTaskPlans(request).then(result => result.data);
+    caTaskPlanGridData ( request ) {
+        return this.dataService.getCaTaskPlans( request ).then( result => result.data );
     }
 
-    getMemoText(request) {
-        return this.dataService.getMemo(request).then(result => result.data);
+    getMemoText ( request ) {
+        return this.dataService.getMemo( request ).then( result => result.data );
     }
 
-    saveTaskPlans(request, hideLoadPanel) {
-        return this.dataService.saveTaskPlans(request, hideLoadPanel).then(result => result.data);
+    saveTaskPlans ( request, hideLoadPanel ) {
+        return this.dataService.saveTaskPlans( request, hideLoadPanel ).then( result => result.data );
     }
 
-    getTaskPlanTemplate(request) {
-        return this.dataService.getCaTaskPlanTemplate(request).then(result => result.data);
+    getTaskPlanTemplate ( request ) {
+        return this.dataService.getCaTaskPlanTemplate( request ).then( result => result.data );
     }
 
-    validateAssignToData(request){
-        return this.dataService.validateAssignToData(request).then(result => result.data);
+    validateAssignToData ( request ) {
+        return this.dataService.validateAssignToData( request ).then( result => result.data );
     }
 
-    getTaskPlanGridColumns(lang, self){
-         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'correctCode',
-                caption: lang.CATEGORY_CODE,
-                allowEditing: false,
-                cssClass: 'readonly'
-            }, 
+    getTaskPlanGridColumns ( lang, self ) {
+        let columns = [
             {
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption: lang.CATEGORY_CODE_DESC,
-                allowEditing: false,
-                cssClass: 'readonly'
-            }, 
+                "alignment":    'center',
+                "dataField":    'correctCode',
+                "caption":      lang.CATEGORY_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
             {
-                alignment: 'center',
-                dataField: 'caLetter',
-                caption: lang.CA_LETTER,
-                cssClass: (self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA')? '':'readonly',
-                allowEditing: (self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA')? true:false
-            }, 
+                "alignment":    'center',
+                "dataField":    'correctLongDesc',
+                "caption":      lang.CATEGORY_CODE_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
             {
-                alignment: 'center',
-                dataField: 'taskSequence',
-                caption: lang.TASK_SEQUENCE,
-                allowEditing: self.caPwadmin.allowTaskPlanSequence === 'T'? true:false,
-                sortOrder: 'asc'
-            }, 
+                "alignment":    'center',
+                "dataField":    'caLetter',
+                "caption":      lang.CA_LETTER,
+                "cssClass":     ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) ? '' : 'readonly',
+                "allowEditing": ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) ? true : false
+            },
             {
-                alignment: 'center',
-                dataField: 'correctOrPrevent',
-                caption: lang.CORRECT_OR_PREVENT
+                "alignment":    'center',
+                "dataField":    'taskSequence',
+                "caption":      lang.TASK_SEQUENCE,
+                "allowEditing": self.caPwadmin.allowTaskPlanSequence === 'T' ? true : false,
+                "sortOrder":    'asc'
             },
-            {            
-                alignment: 'center',
-                dataField: 'assignTo',
-                caption: lang.ASSIGNED_TO
+            {
+                "alignment": 'center',
+                "dataField": 'correctOrPrevent',
+                "caption":   lang.CORRECT_OR_PREVENT
             },
-            {            
-                alignment: 'center',
-                dataField: 'daysRequired',
-                caption: lang.DAYS_REQUIRED,
-                cssClass: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? '' : 'readonly',
-                allowEditing: self.caDomainData.caTypes.calcWflDueWithDefFlwDays === 'F'? true:false
+            {
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateActionDue',
-                caption: lang.DATE_ACTION_DUE,
-                dataType: "date"
+            {
+                "alignment":    'center',
+                "dataField":    'daysRequired',
+                "caption":      lang.DAYS_REQUIRED,
+                "cssClass":     self.caData.caTypes.calcWflDueWithDefFlwDays === 'F' ? '' : 'readonly',
+                "allowEditing": self.caData.caTypes.calcWflDueWithDefFlwDays === 'F' ? true : false
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateExtended',
-                caption: lang.DATE_EXTENDED,
-                dataType: "date"
+            {
+                "alignment": 'center',
+                "dataField": 'dateActionDue',
+                "caption":   lang.DATE_ACTION_DUE,
+                "dataType":  "date"
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateVerified',
-                allowEditing: false,
-                caption: lang.DATE_COMPLETED
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang.DATE_EXTENDED,
+                "dataType":  "date"
             },
-            {            
-                alignment: 'center',
-                dataField: 'verifiedBy',
-                allowEditing: false,
-                caption: lang.COMPLETED_BY
+            {
+                "alignment":    'center',
+                "dataField":    'dateVerified',
+                "allowEditing": false,
+                "caption":      lang.DATE_COMPLETED
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'verifiedBy',
+                "allowEditing": false,
+                "caption":      lang.COMPLETED_BY
             }
         ];
         return columns;
     }
-    
-    getCaCodesGridColumns(lang){
+
+    getCaCodesGridColumns ( lang ) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'correctCode',
-                caption: lang.CORRECTIVE_ACTION_CODE
-            }, 
             {
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption: lang.CORRECTIVE_ACTION_CODE_DESC
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                caption: lang.APPLIES_TO_FRACAS
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption":   lang.CORRECTIVE_ACTION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            } 
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption":   lang.CORRECTIVE_ACTION_CODE_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToFracas',
+                "caption":   lang.APPLIES_TO_FRACAS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }
 
-    getTaskPlanGridTemplateUpperColumns(lang){
+    getTaskPlanGridTemplateUpperColumns ( lang ) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'taskPlanTemplateUpper.templateName',
-                caption: lang.TASK_PLAN_TEMPLATE_NAME
-            }, 
             {
-                alignment: 'center',
-                dataField: 'taskPlanTemplateUpper.templateDesc',
-                caption: lang.TASK_PLAN_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'taskPlanTemplateUpper.templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'taskPlanTemplateUpper.businessUnit',
-                caption: lang.BUSINESS_UNIT
-            } 
+                "alignment": 'center',
+                "dataField": 'taskPlanTemplateUpper.templateDesc',
+                "caption":   lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanTemplateUpper.businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }
 
-    getTaskPlanGridTemplateLowerColumns(lang){
+    getTaskPlanGridTemplateLowerColumns ( lang ) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'correctCode',
-                caption: lang.CORRECTIVE_ACTION_CODE
-            }, 
             {
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption":   lang.CORRECTIVE_ACTION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'taskSequence',
-                caption: lang.TASK_SEQUENCE
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption":   lang.CORRECTIVE_ACTION_CODE_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            } 
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption":   lang.TASK_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }
 
-    static factory(dataService) {
-        return new caTaskPlanService(dataService);
+    static factory ( dataService ) {
+        return new caTaskPlanService( dataService );
     }
 }
 
-caTaskPlanService.factory.$inject = ['dataService'];
+caTaskPlanService.factory.$inject = [ 'dataService' ];
 export default caTaskPlanService;

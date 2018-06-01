@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CADiscrepancyParentId" class="white-bk">
          <div class="row">
-            <div class="col-sm-7">
+            <div class="col-sm-4">
                 <button class="btn btn-default" ng-click="vm.clickFirst()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
@@ -14,15 +14,22 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isCaViewOnly" ng-click="vm.clickAdd()">
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly" ng-click="vm.clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.isCaViewOnly" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly">
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
+            </div>
+            <div class="col-sm-8">
+                <div class="pull-right">
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
+                    </div>
+                </div>
             </div>
         </div>
         <tipadminuidrawer ng-show="vm.isFromCaUIConfig" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
@@ -33,45 +40,26 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsResponseActionView" ng-model="vm.responseActionView" ng-if="vm.caIdentificationData.caTypes.emergencyResponse == 'T'" >
-             <b><span ng-if="vm.caIdentificationData.caTypes.typeStyle === 'T'">D0 </span>{{vm.vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsResponseActionView" ng-model="vm.responseActionView" ng-if="vm.caData.caTypes.emergencyResponse == 'T'" >
+             <b><span ng-if="vm.caData.caTypes.typeStyle === 'T'">D0 </span>{{vm.vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.responseActionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContainmentActionView" ng-model="vm.containmentActionView" ng-if="vm.caIdentificationData.caTypes.containment == 'T'">
-            <b><span ng-if="vm.caIdentificationData.caTypes.typeStyle === 'T'">D3 </span>{{vm.vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsContainmentActionView" ng-model="vm.containmentActionView" ng-if="vm.caData.caTypes.containment == 'T'">
+            <b><span ng-if="vm.caData.caTypes.typeStyle === 'T'">D3 </span>{{vm.vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.containmentActionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView" ng-if="vm.caIdentificationData.caTypes.useRiskAssessment == 'T'">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView" ng-if="vm.caData.caTypes.useRiskAssessment == 'T'">
             <b>{{vm.vari[0].RISK_ASSESSMENT}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.riskAssessmentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
-        </div>
-        <div class="fixed-footer-button" ng-show="!vm.isCaViewOnly">
-            <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-if="!vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
-            </div> -->
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isCaViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-show="vm.caPwadmin.alwReassign" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-if="vm.caPwadmin.allowProcNew == 'T' && !vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
-            </div>
-        </div>
-        <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig && vm.caPwadmin.alwReassign">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
-            </div>
         </div>
         <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
             <div class="div-display-inline">
