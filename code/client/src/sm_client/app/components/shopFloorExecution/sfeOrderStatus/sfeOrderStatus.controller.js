@@ -67,6 +67,9 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
             entry.linkedNC = entry.ncNumber != null && entry.ncNumber != "";    
         }
         this.testInspectRecordDetailGridData = data.ti;
+        for(let entry of this.testInspectRecordDetailGridData) {
+            entry.linkedNC = entry.defectnum != null && entry.defectnum != "";
+        }
         this.nonconformanceGridData = data.nc;
         this.traceableConfigurationGridData = data.tc;
         for(let entry of this.traceableConfigurationGridData) {

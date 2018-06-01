@@ -10,12 +10,12 @@ class sfeOrderStatusService {
         let columns = [
             {
                 alignment: 'left',
-                dataField: 'ipsn',
+                dataField: 'serialNum',
                 caption: lang.SERIAL_NUMBER
             },
             {
                 alignment: 'left',
-                dataField: 'operation',
+                dataField: 'operationCode',
                 caption: lang.OPERATION
             },
             {
@@ -28,11 +28,11 @@ class sfeOrderStatusService {
                 dataField: 'subStepOrder',
                 caption: lang.SUB_STEP_ORDER
             },
-            //{
-            //    alignment: 'left',
-            //    dataField: 'snsn',
-            //    caption: lang.SEQUENCE_NUMBER
-            //},
+            {
+                alignment: 'left',
+                dataField: 'ipsn',
+                caption: lang.SEQUENCE_NUMBER
+            },
             {
                 alignment: 'left',
                 dataField: 'inspStatus',
@@ -119,12 +119,12 @@ class sfeOrderStatusService {
                 alignment: 'left',
                 dataField: 'operator',
                 caption: lang.COMPLETED_BY
+            },
+            {
+                alignment: 'left',
+                dataField: 'linkedNC',
+                caption: lang.LINKED_NC
             }
-            //{
-            //    alignment: 'left',
-            //    dataField: 'linkedNC',
-            //    caption: lang.LINKED_NC
-            //}
         ];
 
         return columns;
