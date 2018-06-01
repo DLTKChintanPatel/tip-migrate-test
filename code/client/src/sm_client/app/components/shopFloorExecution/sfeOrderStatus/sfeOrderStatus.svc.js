@@ -59,7 +59,7 @@ class sfeOrderStatusService {
                 caption: lang.COMPLETED_BY
             },
             {
-                alignment: 'left',
+                alignment: 'center',
                 dataField: 'linkedNC',
                 caption: lang.LINKED_NC
             }
@@ -72,7 +72,7 @@ class sfeOrderStatusService {
         let columns = [
             {
                 alignment: 'left',
-                dataField: 'serialNum',
+                dataField: 'serialnum',
                 caption: lang.SERIAL_NUMBER
             },
             {
@@ -121,7 +121,7 @@ class sfeOrderStatusService {
                 caption: lang.COMPLETED_BY
             },
             {
-                alignment: 'left',
+                alignment: 'center',
                 dataField: 'linkedNC',
                 caption: lang.LINKED_NC
             }
