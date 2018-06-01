@@ -2231,3 +2231,6 @@ ASSIGN_SERIALNUM = Assigned Serial Number
 PREV_WO = Previous Work Order
 REASSIGNED_CNT = Reassigned Count
 SERIALNUM_ASSIGNMENT = Serial Number Assignment
+IP_DUPLICATE_NON_REINSPECT = A duplicate inspection exists for the matching (%1%) combination and the current inspection is not marked as a Re-Inspection. Please review and select the Re-Inspection flag if a new Inspection is required
+SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION = One or more selected Traceable Elements have existing inspections and a single inspection cannot have both original and re-inspections in the same inspection. Please review the following list. (%1%)
+NO_REMAINING_QTY_TO_INSPECT = There is no remaining quantity that have not already been used in an Inspection for this (%1%)combination and the current inspection is not marked as a Re-Inspection. Please review and select the Re-Inspection flag if a new Inspection is required
