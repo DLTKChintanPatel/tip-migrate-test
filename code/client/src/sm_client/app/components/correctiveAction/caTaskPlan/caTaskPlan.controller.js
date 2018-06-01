@@ -149,8 +149,8 @@ class CaTaskPlanController extends CorrectiveActionController {
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = ( e ) => {
-            $log.info('onContentReady');
-            superOnContentReady(e); 
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
             var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){

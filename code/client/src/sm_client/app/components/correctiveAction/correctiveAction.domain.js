@@ -78,11 +78,11 @@ class CorrectiveActionDomain {
 
     // accessors to CaType object
     setCaType ( caType ) {
-        this.caData.caType = caType;
+        this.caData.caTypes = caType;
     }
 
     getCaType () {
-        return this.caData.caType;
+        return this.caData.caTypes;
     }
 
     setIsCaCreating ( value ) {
