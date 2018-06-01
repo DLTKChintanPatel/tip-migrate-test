@@ -75,7 +75,9 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
             'editing.allowUpdating': 'vm.gridcanupdate',  
             'editing.allowAdding': false, 
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);  
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
@@ -139,6 +141,7 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
                 self.amCommodityToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
                 self.amCommodityToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
                 self.saveCommodityToCommonCritData()
             }
         });
@@ -195,7 +198,9 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);  
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.commonCritListGridContainer);
             let keys = dataGrid.getSelectedRowKeys();

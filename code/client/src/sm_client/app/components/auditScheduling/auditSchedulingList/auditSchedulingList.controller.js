@@ -43,8 +43,10 @@ class AuditSchedulingListController extends AuditSchedulingController {
             this.navigateBasedOnStatus(e.data, this.fromState);
         }
 
-        this.gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = this.gridConfig['onContentReady'];
+        this.gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.gridContainer);
 
             var lastSelectedRow = this.domain.getSelectedListRow();
@@ -83,8 +85,10 @@ class AuditSchedulingListController extends AuditSchedulingController {
         gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.amTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

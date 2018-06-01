@@ -161,8 +161,10 @@ class IpInspectInspectController extends IpInspectController {
                 }
             }
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             this.gridInstance = getGridInstance( this.ipInspectInspectionGridContainer );
             var keys = this.gridInstance.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -515,9 +517,6 @@ class IpInspectInspectController extends IpInspectController {
             "pageSize": 5
         };
         gridConfig.height = 200;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
@@ -854,6 +853,7 @@ class IpInspectInspectController extends IpInspectController {
             "mode": 'virtual'
         };
         gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             this.gridInstance = getGridInstance( this.ipToolUsageGridContainer );

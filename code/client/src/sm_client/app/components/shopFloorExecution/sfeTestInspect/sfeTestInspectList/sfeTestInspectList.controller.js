@@ -89,10 +89,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
         }
         gridConfig['paging'] = {
             pageSize: 10
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }        
+        }       
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);     
         }

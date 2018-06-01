@@ -84,8 +84,10 @@ class SfeTransactionsController extends ShopFloorExecutionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance( this.transGridContainer );
 
             e.component.selectRowsByIndexes( 0 );

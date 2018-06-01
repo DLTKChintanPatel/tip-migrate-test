@@ -42,8 +42,10 @@ class LetterListController extends SupplierCommAdminController{
         gridConfig['columns'] = this.letterListService.getLetterListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.gridContainer);
             if(this.letterSetupListData){
                 if(this.letterSetupListData.length > 0){

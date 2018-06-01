@@ -46,8 +46,10 @@ class AmProcessCodeListController extends AuditAdministrationController {
                 e.component.state(this.auditadministrationdomain.processGridState);
             }
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady', e);
+            superOnContentReady(e); 
             let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource().sort();

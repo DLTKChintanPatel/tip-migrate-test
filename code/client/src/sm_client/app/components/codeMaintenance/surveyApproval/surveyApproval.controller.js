@@ -44,9 +44,6 @@ class SurveyApprovalController extends CodeMaintenanceController {
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-        }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
         }

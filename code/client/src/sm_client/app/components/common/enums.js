@@ -78,7 +78,15 @@ class Enums {
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
+        
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist";
+
+        this.SFE_SNASSIGN_GENERIC_NAME = "sfeserialassignlist";
+        this.SFE_SNASSIGN_GRID_CONTAINER = "sfeserialassigngrid";
+        this.SFE_SNONLY_GENERIC_NAME = "sfeserialonlylist";
+        this.SFE_SNONLY_GRID_CONTAINER = "sfeserialonlygrid";
+        this.SFE_SNREASSIGN_GENERIC_NAME = "sfeserialreassignlist";
+        this.SER_SNREASSIGN_GRID_CONTAINER = "sfeserialreassigngrid";
 
         // MRU
         this.MRUWORKORDER = "workorder";

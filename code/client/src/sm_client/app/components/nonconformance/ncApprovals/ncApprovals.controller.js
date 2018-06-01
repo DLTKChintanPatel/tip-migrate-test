@@ -186,8 +186,10 @@ class NcApprovalsController extends NonconformanceController {
             $log.info( 'onRowClick', e );
             this.selectedRowData = e.data;
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance( this.ncApprovalsGridContainer );
             if ( dataGrid ) {
                 var keys = dataGrid.getSelectedRowKeys();
@@ -509,6 +511,7 @@ class NcApprovalsController extends NonconformanceController {
                     self.ncApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
                     self.ncApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
                     $gridElement.dxDataGrid( "instance" ).refresh();
+                    $gridElement.dxDataGrid( "instance" ).repaint();
                     self.sortApprovals();
                 }
             }
