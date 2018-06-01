@@ -2218,3 +2218,6 @@ DATE_SUBMITTED_TO_CUSTOMER = Date Submitted to Customer
 WORK_ORDER_COST = Work Order Cost
 INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME = The Inspection cannot be completed at this time due to the following issues (%1%)
 INSPECTION_OPEN_QTY_GREATER_THEN_ZERO = Open Inspection quantity is greater then 0
+IP_DUPLICATE_NON_REINSPECT = A duplicate inspection exists for the matching (%1%) combination and the current inspection is not marked as a Re-Inspection. Please review and select the Re-Inspection flag if a new Inspection is required
+SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION = One or more selected Traceable Elements have existing inspections and a single inspection cannot have both original and re-inspections in the same inspection. Please review the following list. (%1%)
+NO_REMAINING_QTY_TO_INSPECT = There is no remaining quantity that have not already been used in an Inspection for this (%1%)combination and the current inspection is not marked as a Re-Inspection. Please review and select the Re-Inspection flag if a new Inspection is required
