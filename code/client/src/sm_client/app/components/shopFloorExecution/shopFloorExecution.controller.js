@@ -19,7 +19,11 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "someDate:", someDate.toJSON() );
         let nextDate = new Date( someDate.toJSON() );
         $log.info( "nextDate:", nextDate );
-
+        if(this.domain.sfeClockState){
+            if(this.domain.sfeClockState.transactType == "O"){
+                this.clockOnActive = false;
+            }
+        }
         this.serialNumbers = null;
 
         // this.$stateParams = $stateParams;
