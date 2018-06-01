@@ -2,14 +2,14 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll} from '../../grid/grid.controller';
+import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor(caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout , $filter) {
         super('caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.fromState = $stateParams.fromState;
-        this.state = $state
+        this.state = $state;
         this.caTaskPlanService = caTaskPlanService;
         this.caTaskPlanGridContainer = 'caTaskPlanGridContainer';
         this.caCodesGridContainer = 'caCodesGridContainer';
@@ -21,7 +21,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
-        $scope.$on('tip:logout', (event) => {
+        $scope.$on( 'tip:logout', () => {
             $log.info("caTaskPlan tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
@@ -43,7 +43,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             "dataSource": this,
             "bindValue": "taskPlanText",
             "ngChangeEvent": "updateTaskPlanText"
-        }
+        };
 
         this.followElement = {
             "id": "taFollow",
@@ -51,20 +51,20 @@ class CaTaskPlanController extends CorrectiveActionController {
             "dataSource": this,
             "bindValue": "followupText",
             "ngChangeEvent": "updateFollowupText"
+        };
         }
-    }
     
     activate() {
         super.activate();
-        this.caDomainData = this.domain.getDomainData();
+        this.caData = this.domain.getCaData();
         this.caPwadmin = this.domain.getCaPwadmin();
-        this.caRecord = this.caDomainData.caResults;
+        this.caRecord = this.caData.caResults;
         this.letterList = [];
-        if(this.caDomainData.caTypes.consolidateTaskPlan === 'T' && this.caRecord.caStatus === 'WCA'){
-            for(var i = 0; i<this.caDomainData.calineD.length; i++){
+        if ( this.caData.caTypes.consolidateTaskPlan === 'T' && this.caRecord.caStatus === 'WCA' ) {
+            for ( var i = 0; i < this.caData.calineD.length; i++ ) {
                 this.letterList.push({
-                    letter: this.caDomainData.calineD[i].caLetter
-                })
+                    "letter": this.caData.calineD[i].caLetter
+                } );
             }
         }
         this.caTaskPlanGridConfig = this.getTaskPlanGridConfig(this);
@@ -75,26 +75,26 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     initAttachmentBars() {
         this.capaAttachSettings = {
-            isViewOnly: this.caRecord.caStatus !== 'WCA'? true : false,
-            moduleType: "CA",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          this.caRecord.caStatus !== 'WCA' ? true : false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.followUpAttachSettings = {
-            isViewOnly: this.caRecord.caStatus !== 'WFL'? true : false,
-            moduleType: "CA",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          this.caRecord.caStatus !== 'WFL' ? true : false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.capaAttachSettings);
         this.setupAttachBars(this.followUpAttachSettings);
@@ -102,53 +102,55 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getTaskPlanGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], self);
-        gridConfig['editing'] =  {
-            mode: 'cell'
-        }
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridColumns( this.vari[0], self );
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowAdding': false, 
-        }
+        };
         // if(this.caPwadmin.allowTaskPlanSequence === "T"){
         //     gridConfig.bindingOptions['editing.allowDeleting'] = 'vm.gridcanedit';
         // }
-        gridConfig['selection'] = {
-            mode: "multiple"
-        }
-        gridConfig['scrolling'] = {
-            mode: 'infinite'
-        }
-        gridConfig['height'] = 400;
-        gridConfig['paging'] = {
-            pageSize: 8
-        }
-        gridConfig['customizeColumns'] = (columns) => {
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 400;
+        gridConfig.paging = {
+            "pageSize": 8
+        };
+        gridConfig.customizeColumns = ( columns ) => {
         $.each(columns, function(index, col) {
-                if(self.caDomainData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA'){
+                if ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) {
                     if (col.dataField === 'caLetter') {
                         col.lookup = {
-                            dataSource: self.letterList,
-                            valueExpr: 'letter',
-                            displayExpr: 'letter'
+                            "dataSource":  self.letterList,
+                            "valueExpr":   'letter',
+                            "displayExpr": 'letter'
+                        };
                         }
                     }
-                }
                 if (col.dataField === 'correctOrPrevent') {
                     col.lookup = {
-                        dataSource: [
-                        {key: 'C', value: 'C'},  
-                        {key: 'P', value: 'P'},
-                        {key: '', value: ''}],
-                        valueExpr: 'key',
-                        displayExpr: 'value'
+                        "dataSource": [
+                            { "key": 'C', "value": 'C' },
+                            { "key": 'P', "value": 'P' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
                     }
-                }	  
             }); 
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        };
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig.onContentReady = ( e ) => {
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.caTaskPlanGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
@@ -158,21 +160,20 @@ class CaTaskPlanController extends CorrectiveActionController {
             if(this.caPwadmin.allowTaskPlanSequence === "T"){
                 this.initDragging(e.element, this); 
             }        
-        }
-        gridConfig['onEditorPreparing'] = (e) => {
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
             $log.info('onEditorPreparing',e);
             if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
                 e.editorOptions.maxLength = 8;
             }
-            
-        }
-        gridConfig['onCellClick'] = (e) =>{
+        };
+        gridConfig.onCellClick = ( e ) =>{
             $log.info('onCellClick ', e);
             if(e.columnIndex != 0){ //Exclude multi select checkbox
                 e.component.selectRows(e.key, false);
             }
-        }
-        gridConfig['onEditingStart'] = (e) => {
+        };
+        gridConfig.onEditingStart = ( e ) => {
             $log.info('onEditingStart', e);  
             let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.key);
             if(this.selectedRowIndex !== currentRow){
@@ -187,14 +188,14 @@ class CaTaskPlanController extends CorrectiveActionController {
             // if(this.caPwadmin.allowTaskPlanSequence === "F"){
             //     e.component.columnOption("taskSequence", "allowEditing", false);
             // }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
             $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data 
             if(e.selectedRowsData.length > 0){
                 let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.selectedRowsData[0]);
                 if((this.selectedRowIndex !== currentRow) && (currentRow != -1)){
-                    gridSaveEditData(this.caTaskPlanGridContainer).then(data => {
+                    gridSaveEditData( this.caTaskPlanGridContainer ).then( () => {
                         this.saveTaskPlans(true);
                     });
                 }
@@ -207,28 +208,29 @@ class CaTaskPlanController extends CorrectiveActionController {
             //     this.saveTaskPlans(true);
             // }
             // this.updateViews();
-        }
-        gridConfig['onRowRemoved'] = (e) => {
+        };
+        gridConfig.onRowRemoved = ( e ) => {
             $log.info('onRowRemoved', e);    
             gridSaveEditData(this.caTaskPlanGridContainer);
             this.saveTaskPlans(true);        
-        }
-        gridConfig['forceIsoDateParsing'] = false;
-        gridConfig['onRowPrepared'] = (e) => {
+        };
+        gridConfig.forceIsoDateParsing = false;
+        gridConfig.onRowPrepared = ( e ) => {
             $log.info('rowPrepared', e);
-            if (e.rowType != 'data')
+            if ( e.rowType != 'data' ) {
                 return;
+            }
             e.rowElement.addClass('myRow').data('keyValue', e.key);
-        }
-        gridConfig['onRowUpdating'] = (e) =>{
+        };
+        gridConfig.onRowUpdating = ( e ) =>{
             $log.info('onRowUpdating', e);
             let d = $.Deferred();
             e.cancel = d.promise();
             if((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo){
                 let params = {
-                    loginId: e.newData.assignTo,
-                    businessUnit: this.userData.businessUnit
-                }
+                    "loginId":      e.newData.assignTo,
+                    "businessUnit": this.userData.businessUnit
+                };
                 this.caTaskPlanService.validateAssignToData(params).then(data =>{
                     if(data.message){
                         if(data.message.includes("INVALID")){
@@ -241,23 +243,21 @@ class CaTaskPlanController extends CorrectiveActionController {
                         e.key.assignTo = e.newData.assignTo;                            
                         d.resolve();
                     }
-                    
-                })
-            }
-            else{
+                } );
+            } else {
                 d.resolve();
             }
-        }
-        gridConfig['hoverStateEnabled'] = true;
+        };
+        gridConfig.hoverStateEnabled = true;
         return gridConfig;   
     }
 
     loadTaskPlanGrid() {
         let params = {
-            businessUnit : this.userData.businessUnit,
-            casn: this.caRecord.casn,
-            letter: this.caDomainData.caTypes.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)  //Don't send anything if tasks are consolidated into one letter
-        }
+            "businessUnit": this.userData.businessUnit,
+            "casn":         this.caRecord.casn,
+            "letter":       this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.currentLetter ? [ this.currentLetter ] : null ) //Don't send anything if tasks are consolidated into one letter
+        };
         this.caTaskPlanGridData = this.caTaskPlanService.caTaskPlanGridData(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -272,8 +272,8 @@ class CaTaskPlanController extends CorrectiveActionController {
                 } else {
                     this.caTaskPlanGridData = data.caTaskPlans;
                     this.store = new DevExpress.data.ArrayStore({
-                        key: 'taskSequence',
-                        data: this.caTaskPlanGridData
+                        "key":  'taskSequence',
+                        "data": this.caTaskPlanGridData
                     });
                     this.resetRevisionFlag();
                     if(message && messageType === 'INFO'){
@@ -296,11 +296,11 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     saveAndNavBack() {
         let dataGrid = getGridInstance(this.caTaskPlanGridContainer); 
-        dataGrid.saveEditData().then(data=> {
-            this.saveTaskPlans().then(data => {
+        dataGrid.saveEditData().then( () => {
+            this.saveTaskPlans().then( () => {
                 this.changeStateOnSaveOrCancel();
-            })
-        })
+            } );
+        } );
     }
     
     cancelAndNavBack() {
@@ -310,8 +310,7 @@ class CaTaskPlanController extends CorrectiveActionController {
     changeStateOnSaveOrCancel(){
         if(this.state.previousState.name == "app.correctiveaction.cacausecorrectiveaction"){
             this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
-        }
-        else if(this.state.previousState.name == "app.correctiveaction.cafollowup"){
+        } else if ( this.state.previousState.name == "app.correctiveaction.cafollowup" ) {
             this.$state.go('app.correctiveaction.cafollowup', {});
         }
     }
@@ -319,10 +318,10 @@ class CaTaskPlanController extends CorrectiveActionController {
     updateMemoText(rowData) {
         if(rowData){
             let taskPlanTextReqDto = {
-                moduleType: "CA",
-                rStatus: "A",
-                mtsn: rowData.taskPlanMtsn,
-                businessUnit: this.userData.businessUnit
+                "moduleType":   "CA",
+                "rStatus":      "A",
+                "mtsn":         rowData.taskPlanMtsn,
+                "businessUnit": this.userData.businessUnit
             };
             if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
                 this.caTaskPlanService.getMemoText(taskPlanTextReqDto)
@@ -334,10 +333,10 @@ class CaTaskPlanController extends CorrectiveActionController {
             }
 
             let followupTextReqDto = {
-                moduleType: "CA",
-                rStatus: "A",
-                mtsn: rowData.followupMtsn,
-                businessUnit: this.userData.businessUnit
+                "moduleType":   "CA",
+                "rStatus":      "A",
+                "mtsn":         rowData.followupMtsn,
+                "businessUnit": this.userData.businessUnit
             };
             if (followupTextReqDto.mtsn != null && followupTextReqDto.mtsn != 0) {
                 this.caTaskPlanService.getMemoText(followupTextReqDto)
@@ -363,13 +362,13 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.dateToString();
         this.fillMemoText();
         let request = {
-            businessUnit: this.userData.businessUnit,
-            casn: this.caRecord.casn,
-            loginId: this.userData.loginId,
-            escNotifyWfl: this.caDomainData.caTypes.escNotifyWfl,
-            caTaskPlans: this.caTaskPlanGridData,
-            letters: this.caDomainData.caTypes.consolidateTaskPlan === 'T'? null : (this.currentLetter?[this.currentLetter]:null)
-        }
+            "businessUnit": this.userData.businessUnit,
+            "casn":         this.caRecord.casn,
+            "loginId":      this.userData.loginId,
+            "escNotifyWfl": this.caData.caTypes.escNotifyWfl,
+            "caTaskPlans":  this.caTaskPlanGridData,
+            "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.currentLetter ? [ this.currentLetter ] : null )
+        };
         if(cleanup){
             super.saveAndCleanup(request, cleanup);
         }else{
@@ -387,9 +386,8 @@ class CaTaskPlanController extends CorrectiveActionController {
                     }else{
                         if(data.caTaskPlans){
                             this.caTaskPlanGridData = data.caTaskPlans;
-                        }
-                        else{
-                            this.caTaskPlanGridData =[]
+                        } else {
+                            this.caTaskPlanGridData = [];
                         }
 
                         this.resetRevisionFlag();
@@ -474,22 +472,23 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     initDragging($gridElement, self) {
         $gridElement.find('.myRow').draggable({
-            cursor: "move",
-            helper: 'clone',
-            start: function(event, ui) {
+            "cursor": "move",
+            "helper": 'clone',
+            "start":  function ( event, ui ) {
             var $originalRow = $(this),
                 $clonedRow = ui.helper;
             var $originalRowCells = $originalRow.children(),
                 $clonedRowCells = $clonedRow.children();
-            for (var i = 0; i < $originalRowCells.length; i++)
+                for ( var i = 0; i < $originalRowCells.length; i++ ) {
                 $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+                }
             $clonedRow
             .width($originalRow.width())
             .addClass('drag-helper');
             }
         });
         $gridElement.find('.myRow').droppable({
-            drop: function(event, ui) {
+            "drop": function ( event, ui ) {
                 let draggingRowKey = ui.draggable.data("keyValue");
                 let targetRowKey = $(event.target).data("keyValue");
                 let draggingIndex = null;
@@ -510,6 +509,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 self.caTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                 self.caTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
                 $gridElement.dxDataGrid("instance").refresh();
+                $gridElement.dxDataGrid("instance").repaint();
             }
         });
     }
@@ -602,7 +602,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 "taskSequence": ++lastSequence,
                 "followupText": null,
                 "taskPlanText": null
-            }
+            };
             this.caTaskPlanGridData.push(taskObject);
         }     
         this.saveTaskPlans(true);
@@ -610,19 +610,16 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     openCorrectiveActionCodeGrid() {
         this.caCodesGridConfig = this.getCaCodesGridConfig();
-        this.caCodesGridData = this.caDomainData.caCode;
+        this.caCodesGridData = this.caData.caCode;
         angular.element('#CategoryCodeSelect').modal('show');
     }
 
     getCaCodesGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caTaskPlanService.getCaCodesGridColumns(this.vari[0]);
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);    
-        }
-        gridConfig['selection'] = {
-            mode: "multiple"
-        }
+        gridConfig.columns = this.caTaskPlanService.getCaCodesGridColumns( this.vari[0] );
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
         return gridConfig;
     }
 
@@ -642,14 +639,14 @@ class CaTaskPlanController extends CorrectiveActionController {
             this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
             this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
             let request = {
-                caType: this.caRecord.caType,
-                businessUnit: this.userData.businessUnit
-            }
+            "caType":       this.caRecord.caType,
+            "businessUnit": this.userData.businessUnit
+        };
             this.taskPlanTemplates = this.caTaskPlanService.getTaskPlanTemplate(request)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    this.$state.go( 'error', { "data": data.message } );
                 }else{
                     this.taskPlanTemplates = data.taskPlanTemplates;
                 }
@@ -659,24 +656,24 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getTaskPlanTemplateUpperGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
+        gridConfig.onRowClick = ( e ) => {
             $log.info('onRowClick', e);
             let rows = gridGetSelectedRowsDataAll(this.taskPlanTemplateUpperGridContainer);
             this.taskPlanTemplateLower = rows[0].taskPlanTemplateLower;
-        }
-        gridConfig['paging'] = {
-            pageSize: 5
-        }
+        };
+        gridConfig.paging = {
+            "pageSize": 5
+        };
         return gridConfig;
     }
 
     getTaskPlanTemplateLowerGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
-        gridConfig['paging'] = {
-            pageSize: 5
-        }
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
+        gridConfig.paging = {
+            "pageSize": 5
+        };
         return gridConfig;
     }
 
@@ -725,7 +722,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
+        angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm(this);
     }
 }

@@ -60,8 +60,10 @@ class SmListController extends SupplierMasterController {
             'editing.allowDeleting': false,
             'editing.allowAdding': false,
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smSupplierRecoveryGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -113,8 +115,10 @@ class SmListController extends SupplierMasterController {
         gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

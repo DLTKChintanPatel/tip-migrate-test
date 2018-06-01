@@ -52,7 +52,10 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         gridConfig['columns'] = this.supplierGridViewService.getSupplierGridViewColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {  
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let self1 = this;  
             $log.info('onContentReady', e); 
             let dataGrid = getGridInstance(this.gridContainer);

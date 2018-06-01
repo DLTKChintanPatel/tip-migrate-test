@@ -98,8 +98,10 @@ class SmRatingHistoryController extends SupplierMasterController {
             }
             this.$state.go('app.processmonthlyresults.receivingdelivery', params);
         }       
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smRatingHistoryGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

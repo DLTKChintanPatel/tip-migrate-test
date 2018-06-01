@@ -98,9 +98,6 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-        }
 
         gridConfig['onInitialized'] = (e) => {
             $log.info('onInitialized', e);
@@ -151,8 +148,10 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.ncTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

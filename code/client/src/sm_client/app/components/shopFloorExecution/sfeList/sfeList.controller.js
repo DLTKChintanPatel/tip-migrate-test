@@ -182,8 +182,10 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let gridContainer = ( queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController );
             $log.info( "gridContainer: " + gridContainer );
             var dataGrid = getGridInstance( gridContainer );

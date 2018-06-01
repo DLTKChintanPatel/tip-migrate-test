@@ -22,6 +22,7 @@ import sfeTransactions from './sfeTransactions/sfeTransactions';
 import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
+import sfeSerialAssign from './sfeSerialAssign/sfeSerialAssign';
 
 import 'angular-ui-sortable';
 
@@ -39,6 +40,7 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     itemMasterControlForm.name,
     sfeNonconformance.name,
     sfeTransactions.name,
+    sfeSerialAssign.name,
     sfeIpInspect.name,
     'infodrilldownform'
 ])

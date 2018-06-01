@@ -74,8 +74,10 @@ class PartNumberFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e); 
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             if(singleSelect){
                 getGridInstance(this.partNumberListGridContainer).option('selection.mode', 'single');
             }else{

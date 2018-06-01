@@ -370,10 +370,6 @@ class OperationCodeDetailsController extends OperationCodeController {
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            // let dataGrid = getGridInstance(self.operationCodeListGridContainer);
-        };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             e.cancel = true;
@@ -412,10 +408,6 @@ class OperationCodeDetailsController extends OperationCodeController {
             "allowUpdating": this.routeCodeTemplateListGridCanEdit
         };
         gridConfig.height = 300;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            // let dataGrid = getGridInstance(self.operationCodeListGridContainer);
-        };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             e.cancel = true;

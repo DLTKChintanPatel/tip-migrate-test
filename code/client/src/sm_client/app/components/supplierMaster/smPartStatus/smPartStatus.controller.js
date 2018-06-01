@@ -112,8 +112,10 @@ class SmPartStatusController extends SupplierMasterController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smPartStatusGridContainer);
             this.gridInstance = e.component;
             var keys = dataGrid.getSelectedRowKeys();

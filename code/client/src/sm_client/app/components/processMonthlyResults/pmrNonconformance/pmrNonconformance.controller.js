@@ -60,9 +60,6 @@ class PmrNonconformanceController extends ProcessMonthlyResultsController {
         gridConfig['columns'] = this.pmrNonconformanceService.getPmrNonconformanceGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.pmrNonconformanceGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.pmrNonconformanceGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
@@ -72,9 +69,6 @@ class PmrNonconformanceController extends ProcessMonthlyResultsController {
         gridConfig['columns'] = this.pmrNonconformanceService.getEarlyLateGridColumns(this.vari[0]);
         //gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         delete gridConfig['export']; 
         delete gridConfig['columnChooser']; 
         return gridConfig;   

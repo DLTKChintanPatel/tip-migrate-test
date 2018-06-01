@@ -76,8 +76,10 @@ class NonconformanceFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.nonconformanceListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
