@@ -438,12 +438,6 @@ public class CorrectiveActionService {
         List<GCauseCodes> caCauseCodes = gCauseCodesDAO.getCaCauseCodesForCa(businessUnitList, caTypes.getType(), caTypes.getUseCaToCc());
         List<GRiskAssessmentLevel> riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(businessUnitList);
         List<String> subtierSuppliers = new ArrayList<>();
-        if(request.getSupplierNumber() != null && request.getSiteCode() != null){
-            subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
-        }
-        else{
-            subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
-        }
         List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
@@ -451,19 +445,28 @@ public class CorrectiveActionService {
          //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
-        if(!isNull(caRecords.getCaPn())){
-            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
-            if(gItem != null){
-                caRecords.setPartDescription(gItem.getPartDesc());
-                caRecords.setMslLevel(gItem.getMslLevel());
-                caRecords.setPartStdCost(gItem.getPartStdCost());
+        if (!isNull(caRecords)) {
+            if(request.getSupplierNumber() != null && request.getSiteCode() != null){
+                subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
             }
-        }
-        
-        if (!isNull(caRecords.getWorkOrder())) {
-            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
-            if (!isNull(gWorkOrder)) {
-                caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
+            else{
+                subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
+            }
+
+            if(!isNull(caRecords.getCaPn())){
+                GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
+                if(gItem != null){
+                    caRecords.setPartDescription(gItem.getPartDesc());
+                    caRecords.setMslLevel(gItem.getMslLevel());
+                    caRecords.setPartStdCost(gItem.getPartStdCost());
+                }
+            }
+
+            if (!isNull(caRecords.getWorkOrder())) {
+                GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
+                if (!isNull(gWorkOrder)) {
+                    caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
+                }
             }
         }
         List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnitList, "A");
@@ -1925,7 +1928,7 @@ public class CorrectiveActionService {
         //  in NC Type.
         if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
             resultPair = validationService.validateSupplierSite(aCorrect.getSiteCode(), aCorrect.getBusinessUnit(), validation, aCorrect.getCaSupplier());
-            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {                
                 fails.put("siteCode", validation.getText());
             }
         }        
@@ -1936,6 +1939,13 @@ public class CorrectiveActionService {
             fails.put("caPo", validation.getText());
         }
 
+        if ("M".equals(aType.getRequireCanumber()) && "O".equals(aType.getCustCaNumberValidate()) && !userAcceptedWarnings ) {
+            if (StringHelper.isNullorEmpty(aCorrect.getCustomerCanumber())) {
+                validation = ValidationType.Lookup;
+                fails.put("customerCanumber", validation.getText());
+            }
+        }
+                
 //        validation = ValidationType.fromString(aType.getWoValidate());
 //        resultPair = validationService.validateWorkOrder(aNonconformance.getWorkOrder(), businessUnit, validation);
 //        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
