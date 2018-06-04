@@ -47,9 +47,9 @@ class GridController{
             selection: { 
                 mode: 'single' 
             },
-            // paging: {
-            //     pageSize: 10
-            // },
+            paging: {
+                enabled: false
+            },
             scrolling : {
                 "mode": "virtual"
             },
