@@ -810,6 +810,7 @@ class SFEQueryPopupController extends ComponentController {
                 "conditions": crit
             }
             //Add other modules with Active status here &&
+            params.rStatus = this.isStatusActive;
             params.conditions = JSON.stringify(q);
             this.loadData(params);
             angular.element("#queryPopupModal").modal("hide");
