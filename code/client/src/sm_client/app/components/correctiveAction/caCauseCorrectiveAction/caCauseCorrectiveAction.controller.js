@@ -26,6 +26,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.setIsStatusViewOnly( false );
+        this.canEditThisStatus = false;
         this.isFromCaUIConfig = false;
         this.standardTextGridContainer = "standardTextGridContainer";
         this.standardTextGridData = [];
@@ -540,22 +541,38 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.loadUILayout();
     }
 
-    /**This function will update the properties in UI layout based on setup*/
-    showHideFieldsBasedOnCaType () {
-        if ( this.caType ) {
-            if ( this.caType.disableTaskPlan === 'T' ) {
-                this.lookUpUIElementById.detailTaskPlanReq.isVisible = false;
-            } else {
-                this.lookUpUIElementById.detailTaskPlanReq.isVisible = true;
-            }
-            this.lookUpUIElementById.detailTaskPlanReq.isReadOnly = false;
-            if ( this.caType.allowTypeEditTaskPlanReq == "F" || this.isStatusViewOnly == true ) {
-                this.lookUpUIElementById.detailTaskPlanReq.isReadOnly = true;
-            }
-            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
-            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
-            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
+    /** Disable and enable field based on CA type */
+    setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+            this.lookUpUIElementById[element].isReadOnly = true;
+        } else {
+            this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
+    }
+
+    enableDisableFields () {
+        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
+        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
+        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
+
+        this.setElementState( "detailTaskPlanReq", this.caType.allowTypeEditTaskPlanReq, this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
+        this.setElementState( "causeCode", "F", "O", "T" );
+        this.setElementState( "correctCode", "F", "O", this.caLineItem.detailTaskPlanReq );
+        this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
+        this.setElementState( "costOfQuality", "F", "O", this.caLineItem.forceCostOfQuality );
+
+        // this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
+        // this.setElementState( "caCategory", "F", caType.categoryValidate, caType.fillCatNew );
+        // this.setElementState( "processCode", "F", caType.processValidate, caType.fillPcNew );
+        // this.setElementState( "defectLocation", "F", caType.defLocValidate, "F" );
+        // if ( caType.containment === 'T' ) {
+        //     this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
+        // }
+        // if ( caType.useRiskAssessment === 'T' ) {
+        //     this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+        // }
     }
 
     populateCodes () {
@@ -611,6 +628,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         }
                         angular.element( '#warningMess' ).modal( 'show' );
                     } else {
+                        this.domain.setIsCaCreating( false );
+                        this.domain.setIsCaUpdating( false );
                         this.caData.calineCaCo = data.calineCaCoList;
                         this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
                         this.updateViews();
@@ -689,11 +708,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView );
-    }
-
-    drawAsterisks () {
-        this.lookUpUIElementById.causeCode.isRequired = true;
-        this.lookUpUIElementById.correctCode.isRequired = this.caLineItem.detailTaskPlanReq === 'T' ? false : true;
     }
 
     updateMemosTextForLetter () {
@@ -838,7 +852,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         } else {
             this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
         }
-        this.drawAsterisks();
+        this.enableDisableFields();
     }
 
     updateCauseCodeDescription () {
@@ -889,6 +903,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     setIsStatusViewOnly ( disabled ) {
         this.isStatusViewOnly = disabled;
         this.domain.setProcessEnabled( !disabled );
+    }
+
+    getIsStatusViewOnly () {
+        return this.isStatusViewOnly || super.objectIsEmpty( this.caRecord );
     }
 
     applyMenuItemAccess () {
@@ -1073,12 +1091,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.setIsStatusViewOnly( true );
                 this.isFromCaUIConfig = true;
             } else if ( this.caRecord ) {
-                if ( ( ( this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA' ) || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA ) ) || this.caData.recordAlreadyLocked ) {
+                // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
+                let userCanEdit = ( this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked );
+                this.canEditThisStatus = ( userCanEdit && this.caRecord.caStatus == "WCA" );
+                if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA ) ) ) {
                     this.setScreenViewOnly();
                 }
             }
-            this.showHideFieldsBasedOnCaType();
-            this.drawAsterisks();
+            this.enableDisableFields();
             this.updateViews();
         } );
     }
