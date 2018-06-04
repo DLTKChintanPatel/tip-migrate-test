@@ -371,7 +371,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
             "mode": 'standard'
         };

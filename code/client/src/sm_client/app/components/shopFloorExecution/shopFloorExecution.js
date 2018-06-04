@@ -21,6 +21,7 @@ import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterCon
 import sfeTransactions from './sfeTransactions/sfeTransactions';
 import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
+import sfeOrderStatus from './sfeOrderStatus/sfeOrderStatus';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import sfeSerialAssign from './sfeSerialAssign/sfeSerialAssign';
 
@@ -42,6 +43,7 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     sfeTransactions.name,
     sfeSerialAssign.name,
     sfeIpInspect.name,
+    sfeOrderStatus.name,
     'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

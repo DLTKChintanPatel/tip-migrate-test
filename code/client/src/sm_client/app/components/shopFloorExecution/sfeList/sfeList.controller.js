@@ -174,7 +174,6 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
