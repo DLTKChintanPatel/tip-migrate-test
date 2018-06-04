@@ -29,11 +29,17 @@
                                     <input type="radio" ng-model="vm.queryType" value="SFE_TI" ng-change="vm.changeQueryType()"> {{ vm.lang.QUERY_BY_TI }}
                                 </label>
                             </div>
-                            <div class="col-sm-5">
+                            <div class="col-sm-4">
                                 <button class="btn btn-primary btn-md" type="button" ng-click="vm.addCondition()" ng-attr-title="{{vm.lang.ADD_ELEMENT}}">{{vm.lang.ADD_ELEMENT }}</button>
                                 <button type="button" class="btn btn-primary btn-md" ng-click="vm.cancelQuery()" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
                                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR_FILTERS}}</button>
                                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.APPLY}}</button>
+                            </div>
+                            <div class="col-sm-1">
+                                <div class="pull-right" >
+                                    Active
+                                    <input type="checkbox" class="form-check-input" ng-model="vm.isStatusActive" ng-init="vm.isStatusActive='A'" ng-true-value="'A'" ng-false-value="'I'">
+                                </div>
                             </div>
                         </div>
                     </div>
