@@ -47,9 +47,9 @@ class GridController{
             selection: { 
                 mode: 'single' 
             },
-            // paging: {
-            //     pageSize: 10
-            // },
+            paging: {
+                enabled: false
+            },
             scrolling : {
                 "mode": "virtual"
             },
@@ -178,9 +178,9 @@ function initDragging(gridInstance) {
             // gridInstance.columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
             let allOptions = gridInstance.option();
             allOptions.customizeColumns(visibleColumns, true);
+            columnChooserView._updateList(true);
             gridInstance.refresh();
             gridInstance.repaint();
-            columnChooserView._updateList(true);
         }
     });
 }

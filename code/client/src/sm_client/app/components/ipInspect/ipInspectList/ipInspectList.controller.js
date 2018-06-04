@@ -109,7 +109,7 @@ class IpInspectListController extends IpInspectController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        gridConfig.paging.enabled = false;
+        gridConfig.paginate = false;
         gridConfig.scrolling = {
             "mode": 'virtual'
         };

@@ -1,163 +1,159 @@
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 
 //Possible Module Types [AM,CA,DM,IP,NC,RI]
 
-class FactoryFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class FactoryFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
         this.name = 'factoryFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.factoryListGridContainer = 'factoryListGridContainer'
+        this.factoryListGridContainer = 'factoryListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize () {
         this.factoryListGridConfig = this.getFactoryListGridConfig();
         this.factoryListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findFactoryCodes(){
-        angular.element('#findfacResult').trigger('click');
+    findFactoryCodes () {
+        angular.element( '#findfacResult' ).trigger( 'click' );
         this.factoryListGridData = [];
-        let params ={
-            factoryCode: this.findForm.factoryCode,
-            description: this.findForm.description,
-            module: moduleType,
-            businessUnit: this.userData.businessUnit,
-        }
-        this.dataService.getFactoryList(params).then(data =>{
-            if(data.data.message){
+        let params = {
+            "factoryCode":  this.findForm.factoryCode,
+            "description":  this.findForm.description,
+            "module":       moduleType,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getFactoryList( params ).then( data =>{
+            if ( data.data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element('#factoryQuery').modal('hide');
-                angular.element('#warningMess').modal('show');
-            }
-            else{
+                angular.element( '#factoryQuery' ).modal( 'hide' );
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
                 this.factoryListGridData = data.data.gFactoryCodesList;
-                if(!this.factoryListGridData || !(this.factoryListGridData.length > 0) ){
-                    this.isOKDisabled = true
+                if ( !this.factoryListGridData || !( this.factoryListGridData.length > 0 ) ) {
+                    this.isOKDisabled = true;
                 }
             }
-        });
+        } );
     }
 
-    getFactoryListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getFactoryListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.factoryListGridContainer);
+    getFactoryListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getFactoryListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.factoryListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.factoryRowData = e.component.getSelectedRowsData(0)[0];
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.factoryRowData = e.component.getSelectedRowsData( 0 )[0];
             }
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             this.factoryRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
-    getFactoryListGridColumns(lang){
+    getFactoryListGridColumns () {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: 'Factory Code'
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   'Factory Code'
             },
             {
-                alignment: 'center',
-                dataField: 'factoryDesc',
-                caption: 'Description'
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption":   'Description'
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: 'Business Unit'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   'Business Unit'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: 'Applies to AM'
+                "alignment": 'center',
+                "dataField": 'appliesToAm',
+                "caption":   'Applies to AM'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: 'Applies to IP'
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption":   'Applies to IP'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: 'Applies to RI'
+                "alignment": 'center',
+                "dataField": 'appliesToRi',
+                "caption":   'Applies to RI'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: 'Applies to NC'
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption":   'Applies to NC'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: 'Applies to CA'
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption":   'Applies to CA'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToDm',
-                caption: 'Applies to DM'
+                "alignment": 'center',
+                "dataField": 'appliesToDm',
+                "caption":   'Applies to DM'
             },
 
         ];
         return columns;
     }
 
-    clickFactoryOkFunction(){
-        let dataGrid = getGridInstance(this.factoryListGridContainer);
+    clickFactoryOkFunction () {
+        let dataGrid = getGridInstance( this.factoryListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.factoryFindFormGridClickOK(selectedRows)
-
+        parentScope.factoryFindFormGridClickOK( selectedRows );
     }
 
-    factoryGridClickCancel(){
+    factoryGridClickCancel () {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.factoryRowData = {}
+    clearFields () {
+        this.findForm = {};
+        this.factoryRowData = {};
     }
-
 }
 
-export function openFactoryFindForm(pageScope, type){
-    angular.element('#findfacQuery').trigger('click');
+export function openFactoryFindForm ( pageScope, type ) {
+    angular.element( '#findfacQuery' ).trigger( 'click' );
     parentScope = pageScope;
     moduleType = type;
-
 }
 
 export default FactoryFindFormController;

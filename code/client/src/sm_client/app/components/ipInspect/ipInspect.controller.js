@@ -2094,12 +2094,12 @@ class IpInspectController extends ComponentController {
 
             this.dataService.saveClockOnClockOffData( params ).then( data => {
                 if ( data.data.message ) {
-                    this.getIpInspectMessage = data.data.message;
+                    this.ipInspectMessage = data.data.message;
                     if ( clockOn ) {
                         angular.element( "#ipClockOnModal" ).modal( "hide" );
                     }
                     // else
-                    angular.element( "#ipInspectWarn" ).modal( "show" );
+                    angular.element( "#inspectionWarning" ).modal( "show" );
                 } else {
                     if ( clockOn ) {
                         $log.info( "clocked on" );
@@ -2121,8 +2121,8 @@ class IpInspectController extends ComponentController {
         this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
             $log.info( 'getClockState: ', data );
             if ( data.data.message ) {
-                self.getIpInspectMessage = data.data.message;
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                self.ipInspectMessage = data.data.message;
+                angular.element( '#inspectionWarning' ).modal( 'show' );
             } else {
                 self.domain.clockState = data.data.clock;
             }
