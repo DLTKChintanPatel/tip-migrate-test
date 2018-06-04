@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -49,7 +50,7 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private ProjectAccess projectAccess;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         String busUnit = businessUnitList.get( 0 );
@@ -117,8 +118,10 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( "\n" );
         }
         // WR-I-35480-0034.11 - Need both A & I records 
-        sb.append( "WHERE G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );        
-//        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
+        sb.append( "WHERE G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
+        if ( !StringHelper.isNullorEmpty( rStatus ) ) {
+            sb.append( "AND G_WORK_ORDERS.R_STATUS = :rStatus \n" );
+        }
 //        sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
@@ -142,6 +145,9 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if (!StringHelper.isNullorEmpty( rStatus ) ) {
+            query.setParameter("rStatus", rStatus);
         }
         if ( StringUtils.isNotEmpty( projectsql ) ) {
             query.setParameter( "loginId", loginId );
