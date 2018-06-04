@@ -2755,7 +2755,7 @@ class NcIdentificationController extends NonconformanceController {
         openAlternatePartFindForm( this, this.ncRecord.ncPn );
     }
 
-    alternatePartFindFormGridClickOK ( selectedRow ) {
+    alternatePartGridClickOK ( selectedRow ) {
         angular.element( '#alternatePartQuery' ).modal( 'hide' );
         if ( this.focusId == 'ncSupPn' ) {
             this.ncRecord.ncSupPn = selectedRow.supplierPartNumber;
@@ -2829,7 +2829,7 @@ class NcIdentificationController extends NonconformanceController {
         openContractFindForm( this );
     }
 
-    contractFindFormGridClickOK ( selectedRow ) {
+    clickContractOkFunction ( selectedRow ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
         this.ncRecord.ncContract = selectedRow[0].contract;
     }

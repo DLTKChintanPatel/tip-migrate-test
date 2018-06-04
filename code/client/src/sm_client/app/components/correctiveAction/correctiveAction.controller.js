@@ -413,7 +413,6 @@ class CorrectiveActionController extends ComponentController {
             "revision":     1,
             "caStatus":     'NA',
             "whoModified":  'NA',
-            "dateModified": 'NA',
             "caWhoResp":    this.userData.loginId,
             "caSupplier":   this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
