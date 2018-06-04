@@ -8,10 +8,16 @@
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayIPInspectRecordDetailList">
+        <div ng-if="vm.displayIPInspectRecordDetailList && (vm.noListExpanded || vm.ipInspectRecordDetailListExpanded)">
             <div class="row">
                 <div class="col-md-10">
                     {{vm.vari[0].IP_INSPECTION_RECORD_DETAIL}}
+                </div>
+                <div class="pull-right">
+                    <div class="col-md-10">
+                        <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandIPInspectRecordDetailList()" ng-if="vm.noListExpanded"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                        <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()" ng-if="vm.ipInspectRecordDetailListExpanded"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    </div>
                 </div>
             </div>
             <div class="row">
@@ -20,10 +26,16 @@
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayTestInspectRecordDetailList">
+        <div ng-if="vm.displayTestInspectRecordDetailList && (vm.noListExpanded || vm.testInspectRecordDetailListExpanded)">
             <div class="row">
                 <div class="col-md-10">
                     {{vm.vari[0].TEST_INSPECTION_RECORD_DETAIL}}
+                </div>
+                <div class="pull-right">
+                    <div class="col-md-10">
+                        <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandTestInspectRecordDetailList()" ng-if="vm.noListExpanded"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                        <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()" ng-if="vm.testInspectRecordDetailListExpanded"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    </div>
                 </div>
             </div>
             <div class="row">
@@ -32,10 +44,16 @@
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayNonconformanceList">
+        <div ng-if="vm.displayNonconformanceList && (vm.noListExpanded || vm.nonconformanceListExpanded)">
             <div class="row">
                 <div class="col-md-10">
                     {{vm.vari[0].NONCONFORMANCE}}
+                </div>
+                <div class="pull-right">
+                    <div class="col-md-10">
+                        <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandNonconformanceList()" ng-if="vm.noListExpanded"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                        <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()" ng-if="vm.nonconformanceListExpanded"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    </div>
                 </div>
             </div>
             <div class="row">
@@ -44,10 +62,16 @@
                 </div>
             </div>
         </div>
-        <div ng-if="vm.displayTraceableConfiguration">
+        <div ng-if="vm.displayTraceableConfigurationList && (vm.noListExpanded || vm.traceableConfigurationListExpanded)">
             <div class="row">
                 <div class="col-md-10">
                     {{vm.vari[0].TRACEABLE_CONFIGURATION}}
+                </div>
+                <div class="pull-right">
+                    <div class="col-md-10">
+                        <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandTraceableConfigurationList()" ng-if="vm.noListExpanded"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                        <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()" ng-if="vm.traceableConfigurationListExpanded"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    </div>
                 </div>
             </div>
             <div class="row">

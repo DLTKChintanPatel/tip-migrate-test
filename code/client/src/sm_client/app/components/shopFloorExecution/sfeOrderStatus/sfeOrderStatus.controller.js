@@ -8,6 +8,9 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'sfeOrderStatus', dataService, shopfloorexecutiondomain, sfeOrderStatusService, $state, $stateParams, $q, $scope, $timeout, $location );
 
+        this.dataService = dataService;
+        this.domain = shopfloorexecutiondomain;
+        this.userData = this.dataService.getUser().getUserData();
         this.sfeOrderStatusService = sfeOrderStatusService;
         this.ipInspectRecordDetailGridContainer = "ipInspectRecordDetailGridContainer";
         this.testInspectRecordDetailGridContainer = "testInspectRecordDetailGridContainer";
@@ -21,7 +24,12 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.displayIPInspectRecordDetailList = true;
         this.displayTestInspectRecordDetailList = true;
         this.displayNonconformanceList = true;
-        this.displayTraceableConfiguration = true;
+        this.displayTraceableConfigurationList = true;
+        this.noListExpanded = true;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
 
         this.domain.tab = 'OS';
 
@@ -33,16 +41,86 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     }
 
     activate () {
-        this.ipInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.vari[0]));
-        this.testInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.vari[0]));
-        this.nonconformanceGridConfig = this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.vari[0]));
-        this.traceableConfigurationGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.vari[0]));
+        this.formatGrids();
         this.updateData();
+    }
+
+    formatGrids() {
+        let allowViewNonconformTab = this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
+        this.displayIPInspectRecordDetailList = this.userData.menuAccessMap.IPfrmIpInspect4 && this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'N';
+        this.displayTestInspectRecordDetailList = this.userData.menuAccessMap.SNfrmSnTestInsp5 && this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType !== 'N';
+        this.displayNonconformanceList = allowViewNonconformTab && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType !== 'N';
+        this.displayTraceableConfigurationList = this.userData.menuAccessMap.SNfrmSnConfiguration20 && this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType !== 'N';
+        if(this.noListExpanded) {
+            this.ipInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.vari[0]));
+        } else if(this.ipInspectRecordDetailListExpanded) {
+            this.ipInspectRecordDetailGridConfig = this.getExpandedGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.vari[0]));
+        }
+        if(this.noListExpanded) {
+            this.testInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.vari[0]));
+        } else if(this.testInspectRecordDetailListExpanded) {
+            this.testInspectRecordDetailGridConfig = this.getExpandedGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.vari[0]));
+        }
+        if(this.noListExpanded) {
+            this.nonconformanceGridConfig = this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.vari[0]));
+        } else if(this.nonconformanceListExpanded) {
+            this.nonconformanceGridConfig = this.getExpandedGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.vari[0]));
+        }
+        if(this.noListExpanded) {
+            this.traceableConfigurationGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.vari[0]));
+        } else if(this.traceableConfigurationListExpanded) {
+            this.traceableConfigurationGridConfig = this.getExpandedGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.vari[0]));
+        }
     }
 
     toggleShowCurrentOperation() {
         this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
         this.updateData();
+    }
+
+    expandIPInspectRecordDetailList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = true;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
+        this.formatGrids();
+    }
+
+    expandTestInspectRecordDetailList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = true;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
+        this.formatGrids();
+    }
+
+    expandNonconformanceList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = true;
+        this.traceableConfigurationListExpanded = false;
+        this.formatGrids();
+    }
+
+    expandTraceableConfigurationList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = true;
+        this.formatGrids();
+    }
+
+    showAllLists() {
+        this.noListExpanded = true;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
+        this.formatGrids();
     }
 
     updateData () {
@@ -79,7 +157,6 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     }
 
     getGridConfig(columns) {
-        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
@@ -93,6 +170,21 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
 
         return gridConfig;
     }
+
+    getExpandedGridConfig(columns) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = columns;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.height = 1000;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+
+        return gridConfig;
+    }a
 }
 
 export default SfeOrderStatusController;
