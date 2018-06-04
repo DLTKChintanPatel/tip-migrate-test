@@ -1907,6 +1907,34 @@ public class CorrectiveActionService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caLocation", validation.getText());
         }
+        
+        // rjw 4/26/2018: WR-II-35481-0122.04
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  don't validate because siteCodevalidate can only be O or D
+        validation = ValidationType.fromString(aType.getSnValidate());
+        resultPair = validationService.validateSupplier(aCorrect.getCaSupplier(), aCorrect.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caSupplier", validation.getText());
+        }
+        // If previous check for Supplier is valid, check siteCode using Supplier validation
+        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
+        //  we want validation to fail if it's not valid. This is a case of bad setup
+        //  in NC Type.
+        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+            resultPair = validationService.validateSupplierSite(aCorrect.getSiteCode(), aCorrect.getBusinessUnit(), validation, aCorrect.getCaSupplier());
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }        
+
+        validation = ValidationType.fromString(aType.getPoNumberValidate());
+        resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caPo", validation.getText());
+        }
 
 //        validation = ValidationType.fromString(aType.getWoValidate());
 //        resultPair = validationService.validateWorkOrder(aNonconformance.getWorkOrder(), businessUnit, validation);
@@ -1971,35 +1999,11 @@ public class CorrectiveActionService {
 //            fails.put("binLocationCode", validation.getText());
 //        }
 //
-//        validation = ValidationType.fromString(aType.getPoNumberValidate());
-//        resultPair = validationService.validatePO(aNonconformance.getNcPo(), aNonconformance.getNcLn(), aNonconformance.getReleaseNum(), businessUnit, validation);
-//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-//            fails.put("ncPo", validation.getText());
-//        }
+
 //
 
 //
-//        // rjw 4/26/2018: WR-II-35481-0122.04
-//        //  Per discussion w/Jim on clarifying the requirements for Site Code:
-//        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
-//        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
-//        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
-//        //  don't validate because siteCodevalidate can only be O or D
-//        validation = ValidationType.fromString(aType.getSnValidate());
-//        resultPair = validationService.validateSupplier(aNonconformance.getNcSupplier(), aNonconformance.getBusinessUnit(), validation);
-//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-//            fails.put("ncSupplier", validation.getText());
-//        }
-//        // If previous check for Supplier is valid, check siteCode using Supplier validation
-//        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
-//        //  we want validation to fail if it's not valid. This is a case of bad setup
-//        //  in NC Type.
-//        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
-//            resultPair = validationService.validateSupplierSite(aNonconformance.getSiteCode(), aNonconformance.getBusinessUnit(), validation, aNonconformance.getNcSupplier());
-//            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-//                fails.put("siteCode", validation.getText());
-//            }
-//        }
+
 //
 //        // This shouldn't occur here, it should have been caught from client
 //        //  call to validateNcRcvrWoPn. But this acts as a last sanity check
