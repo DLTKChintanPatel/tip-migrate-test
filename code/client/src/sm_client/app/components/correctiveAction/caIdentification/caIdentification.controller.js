@@ -939,6 +939,8 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
             }
+
+            let self = this;
             this.caRecord.fracasIdentifierList = [ "" ];
             this.caRecord.partCriticalityList = [ "" ];
 
