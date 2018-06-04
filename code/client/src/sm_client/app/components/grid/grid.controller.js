@@ -47,13 +47,16 @@ class GridController{
             selection: { 
                 mode: 'single' 
             },
-            paging: {
-                pageSize: 10
+            // paging: {
+            //     pageSize: 10
+            // },
+            scrolling : {
+                "mode": "virtual"
             },
+            height : 500,
             wordWrapEnabled: true,
             onContentReady: (e) => {
                 console.info('onContentReady super');
-                // initDragging(e.component); 
                 let gridInstance = e.component;
                 let columnChooserView = e.component.getView("columnChooserView");
                 if (!columnChooserView._popupContainer) {
@@ -69,6 +72,14 @@ class GridController{
                     // updateColumnChooserData(gridInstance);
                     initDragging(gridInstance); 
                 }
+            },
+            customizeColumns : (columns) => {
+                columns.sort(function(column1, column2) {
+                    return column1.visibleIndex - column2.visibleIndex;
+                });
+                for (let i = 0; i < columns.length; i++) { 
+                    columns[i].index = columns[i].visibleIndex;
+                }
             }
         };
         DevExpress.ui.dxTreeView.defaultOptions({
@@ -83,27 +94,21 @@ class GridController{
               }
             }
           });
-        DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
-            extenders: {
-                controllers: {
-                    columns: {
-                        getChooserColumns: function() {
-                            var result = this._columns;
-                            result.sort(function(column1, column2) {
-                                if(column1.visibleIndex < column2.visibleIndex){
-                                    return -1;
-                                }else if(column1.visibleIndex > column2.visibleIndex){
-                                    return 1;
-                                }else{
-                                    return 0;
-                                }
-                            });
-                            return result;
-                        }
-                    }
-                }
-            } 
-         });
+        // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
+        //     extenders: {
+        //         controllers: {
+        //             columns: {
+        //                 getChooserColumns: function() {
+        //                     var result = this._columns;
+        //                     result.sort(function(column1, column2) {
+        //                         return column1.visibleIndex - column2.visibleIndex;
+        //                     });
+        //                     return result;
+        //                 }
+        //             }
+        //         }
+        //     } 
+        //  });
         return this.gridDefaultConfig;
     }
 
@@ -147,7 +152,7 @@ function initDragging(gridInstance) {
         hoverClass: 'column-chooser-drop-hover',
         drop: function(event, ui) {
             let columnChooserView = gridInstance.getView("columnChooserView");
-            let visibleColumns = columnChooserView.getColumns();
+            let visibleColumns = columnChooserView._columnsController._columns;
             let draggingRowKey = getColumnIndex(visibleColumns, ui.draggable.data("itemId"));
             let targetRowKey = getColumnIndex(visibleColumns, $(event.target).data("itemId"));
 
@@ -171,6 +176,8 @@ function initDragging(gridInstance) {
             visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
             // gridInstance.columnOption(visibleColumns[targetIndex].dataField, "visibleIndex",  visibleColumns[targetIndex].visibleIndex + draggingDirection);
             // gridInstance.columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
+            let allOptions = gridInstance.option();
+            allOptions.customizeColumns(visibleColumns, true);
             gridInstance.refresh();
             gridInstance.repaint();
             columnChooserView._updateList(true);

@@ -1207,18 +1207,14 @@ class IpInspectController extends ComponentController {
 
         this.dataService.getIPInspectListForPartNumber(this.domain.woInfo.partNumber).then(data => {
             this.ipInspectGridData = data.data.records;
-            $log.info("GOT IP INSPECT LIST", this.ipInspectGridData);
         }, data => {
             this.ipInspectGridData = [];
-            $log.info("DID NOT GET IP INSPECT LIST");
         });
 
         this.dataService.getNCListForPartNumber(this.domain.woInfo.partNumber).then(data => {
             this.ncGridData = data.data.nonconformanceList;
-            $log.info("GOT NC LIST", this.ncGridData);
         }, data => {
             this.ncGridData = [];
-            $log.info("DID NOT GET NC LIST")
         });
 
         this.banner = "";

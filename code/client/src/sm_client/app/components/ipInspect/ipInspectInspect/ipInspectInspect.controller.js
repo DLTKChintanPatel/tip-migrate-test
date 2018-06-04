@@ -124,7 +124,12 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.paging = {
             "pageSize": 10
         };
-        gridConfig.customizeColumns = ( columns ) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'defectCode' ) {
                     col.lookup = {
