@@ -184,7 +184,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         };
 
         return gridConfig;
-    }a
+    }
 }
 
 export default SfeOrderStatusController;
