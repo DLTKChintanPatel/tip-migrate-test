@@ -1193,5 +1193,8 @@
     <property name="calcWflDueWithDefFlwDays" type="string">
       <column length="1" name="CALC_WFL_DUE_WITH_DEF_FLW_DAYS" not-null="true"/>
     </property>
+    <property name="subtierSupplierValidate" type="string">
+      <column length="1" name="SUBTIER_SUPPLIER_VALIDATE" not-null="true"/>
+    </property>   
   </class>
 </hibernate-mapping>

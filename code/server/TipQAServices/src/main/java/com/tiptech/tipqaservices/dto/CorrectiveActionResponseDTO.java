@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
@@ -48,7 +49,8 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<String> factoryCodes;
     private CaPwadmin caPwadmin;
     private List<GFracasIdentifier> gFracasIdentifierList;
-    private List<GPartCriticality> gPartCriticalityList;        
+    private List<GPartCriticality> gPartCriticalityList;
+    private List<CaHumanFactorCategory> caHumanFactorCategoryList;
 
     public List<String> getFactoryCodes() {
         return factoryCodes;
@@ -57,7 +59,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setFactoryCodes(List<String> factoryCodes) {
         this.factoryCodes = factoryCodes;
     }
-    
+
     public List<String> getSubtierSuppliers() {
         return subtierSuppliers;
     }
@@ -160,7 +162,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
 
     public void setCaDocuments(List<CaLinkedDocuments> caDocuments) {
         this.caDocuments = caDocuments;
-    } 
+    }
 
     public List<GRiskAssessmentLevel> getRiskAssessmentLevels() {
         return riskAssessmentLevels;
@@ -168,7 +170,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
 
     public void setRiskAssessmentLevels(List<GRiskAssessmentLevel> riskAssessmentLevels) {
         this.riskAssessmentLevels = riskAssessmentLevels;
-    }  
+    }
 
     public boolean isRecordAlreadyLocked() {
         return recordAlreadyLocked;
@@ -202,4 +204,11 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
         this.gPartCriticalityList = gPartCriticalityList;
     }
 
+    public List<CaHumanFactorCategory> getCaHumanFactorCategoryList() {
+        return caHumanFactorCategoryList;
+    }
+
+    public void setCaHumanFactorCategoryList(List <CaHumanFactorCategory> caHumanFactorCategoryList) {
+        this.caHumanFactorCategoryList = caHumanFactorCategoryList;
+    }
 }

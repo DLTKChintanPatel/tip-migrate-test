@@ -261,11 +261,13 @@
       </column>
     </property>
     <property name="factoryCode" type="string">
-      <column length="10" name="FACTORY_CODE"/>
+      <column length="10" name="FACTORY_CODE">
+          <comment>Factory Code: This field believed to be unused in Legacy or Web</comment>
+      </column>
     </property>
     <property name="caFactoryCode" type="string">
       <column length="10" name="CA_FACTORY_CODE">
-        <comment>Factory Code: Alpha numeric user-defined field for separating areas into groups for reporting and filtering of certain code lists.</comment>
+        <comment>CA Factory Code: Alpha numeric user-defined field for separating areas into groups for reporting and filtering of certain code lists.</comment>
       </column>
     </property>
     <property name="caLocation" type="string">

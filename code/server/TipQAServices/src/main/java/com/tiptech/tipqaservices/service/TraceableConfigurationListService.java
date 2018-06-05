@@ -14,10 +14,14 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
@@ -626,4 +630,31 @@ public class TraceableConfigurationListService {
             this.noOfDuplicateULLLRecordsAllowedForSerialPartCombination = noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
         }
     }
+    
+    public TcConfigListResponseDTO getTcList(TcListRequestDTO request) throws Exception {
+        if (isNull(request)) {
+            throw new IllegalArgumentException(objToString(request, TraceableConfigurationListRequestDTO.class));
+        }
+        String businessUnit = request.getBusinessUnit();
+        List<String> businessUnits = null;
+        String workOrder = request.getWorkOrder();
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
+        TcConfigListResponseDTO response = new TcConfigListResponseDTO();
+
+        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, businessUnits, request.getWorkOrder());
+        if (tcTempList != null) {
+            List<SnUpperLevelDTO> tcList = new ArrayList();
+            for (SnUpperLevelDTO traceableConfigurationItem : tcTempList) {
+                if (!exportLicenseSvc.exportRestricted(traceableConfigurationItem.getUlPartNumber(), "", true)) {
+                    tcList.add(traceableConfigurationItem);
+                }
+            }
+            response.setTcList(tcList);
+        }
+        return response;
+    }
+
 }

@@ -2245,3 +2245,7 @@ TEST_INSPECTION_RECORD_DETAIL = Test/Inspection Record Detail
 EXPAND = Expand
 SHOW_ALL = Show All
 TRACEABLE_CONFIGURATION_DISPLAY_IS_NOT_IMPLEMENTED=Traceable Configuration display is not implemented.
+HUMAN_FACTOR = Human Factor
+HUMAN_FACTOR_CONTRIBUTION = Human Factor Contribution
+HUMAN_FACTOR_CATEGORY = Human Factor Category
+SUBTIER_SUPPLIER_REQUIRED = SubTier Supplier is required and found empty for letter
