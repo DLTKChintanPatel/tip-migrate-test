@@ -786,9 +786,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isVisible":         true,
                 "drawRedBorder":     false,
                 "isReadOnly":        true,
-                "dataSourceName":    "ncRecord",
+                "dataSourceName":    "caRecord",
                 "bindValue":         "customerNumber",
-                "ngClickEventName":  "openNcCustomerFindForm",
+                "ngClickEventName":  "openCustomerFindForm",
                 "ngChangeEventName": "dataModified"
             },
             {
@@ -1291,11 +1291,19 @@ class CaIdentificationController extends CorrectiveActionController {
 
     isElementValid ( element ) {
         $log.info( "isElementValid" );
-        if ( element.isRequired && ( this.isNullOrEmpty( this.caRecord[element.id] ) || ( element.elementType == 'number' && this.caRecord[element.bindValue] <= 0 ) ) ) {
+        // ReleaseNum == 0 is valid, need to handle that condition. Required qtys cannot be 0
+        let invalidValue = ( this.caRecord[element.id] == null || ( element.elementType != 'number' && this.caRecord[element.id] == '' ) );
+        if ( !invalidValue && element.id == 'releaseNum' ) {
+            invalidValue = ( this.caRecord[element.bindValue] < 0 );
+        } else if ( !invalidValue && element.elementType == 'number' ) {
+            invalidValue = ( this.caRecord[element.bindValue] <= 0 );
+        }
+
+        if ( element.isRequired && invalidValue ) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if ( this.focusId == "" ) {
-                if ( element.elementType == 'number' ) {
+                if ( element.elementType == 'number' && element.id != 'releaseNum' ) {
                     this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
@@ -1335,35 +1343,6 @@ class CaIdentificationController extends CorrectiveActionController {
         }
 
         return true;
-
-        // let isValid = true;
-        // if ( this.lookUpUIElementById.caSummary.isRequired && !this.caRecord.caSummary ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( this.lookUpUIElementById.siteCode.isRequired && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.caRecord.siteCode ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( this.lookUpUIElementById.caPo.isRequired && !this.caRecord.caPo ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( this.lookUpUIElementById.caLn.isRequired && this.isNullOrEmpty( this.caRecord.caLn ) ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( this.lookUpUIElementById.releaseNum.isRequired && this.isNullOrEmpty( this.caRecord.releaseNum ) ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( this.lookUpUIElementById.caSupplier.isRequired && this.isNullOrEmpty( this.caRecord.caSupplier ) ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( this.lookUpUIElementById.caLocation.isRequired && this.isNullOrEmpty( this.caRecord.caLocation ) ) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if ( !isValid ) {
-        //     this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
-        //     angular.element( '#warningMess' ).modal( 'show' );
-        // }
-
-        // return isValid;
     }
 
     clickWarningYes () {
@@ -1537,22 +1516,6 @@ class CaIdentificationController extends CorrectiveActionController {
         } );
     }
 
-    // /**Draw red borders around required fields. */
-    // drawRedBorders () {
-    //     this.lookUpUIElementById.caSummary.drawRedBorder = this.lookUpUIElementById.caSummary.isRequired && !this.caRecord.caSummary ? true : false;
-    //     this.lookUpUIElementById.caLocation.drawRedBorder = this.lookUpUIElementById.caLocation.isRequired && !this.caRecord.caLocation ? true : false;
-    //     this.lookUpUIElementById.caPo.drawRedBorder = this.lookUpUIElementById.caPo.isRequired && !this.caRecord.caPo ? true : false;
-    //     this.lookUpUIElementById.caLn.drawRedBorder = this.lookUpUIElementById.caLn.isRequired && this.isNullOrEmpty( this.caRecord.caLn ) ? true : false;
-    //     this.lookUpUIElementById.releaseNum.drawRedBorder = ( this.lookUpUIElementById.releaseNum.isRequired && this.isNullOrEmpty( this.caRecord.releaseNum ) ) ? true : false;
-    //     this.lookUpUIElementById.caSupplier.drawRedBorder = this.lookUpUIElementById.caSupplier.isRequired && !this.caRecord.caSupplier ? true : false;
-    //     this.lookUpUIElementById.siteCode.drawRedBorder = this.lookUpUIElementById.siteCode.isRequired && !this.caRecord.siteCode ? true : false;
-    // }
-
-    // /**Draw red borders around required fields. */
-    // eraseRedBorders () {
-    //     this.lookUpUIElementById.caSummary.drawRedBorder = false;
-    // }
-
     /** Disable and enable field based on CA type */
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
@@ -1600,13 +1563,6 @@ class CaIdentificationController extends CorrectiveActionController {
         let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? caType.costValidate : "D";
         this.setElementState( "partStdCost", "T", canViewCost, "F" );
         this.setElementState( "workOrderCost", "T", canViewCost, "F" );
-
-        // ToDo cleanups
-        // these belong on other tabs
-        // this.setElementState( "defectLocation", this.caType.lockDefLocFld, this.caType.defLocValidate, "F" ); // ToDo: This is on discrepancy tab
-        // this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" ); // ToDo: On Cause/CA Tab
-        // this.setElementState( "humanFactorCategory", this.caType.lockHumanFactorCategory, this.caType.validateHumanFactorCategory, "F" ); // ToDo: On Cause/CA Tab
-        // ToDo: Where is processValidate & lockProcessFld used?  discrepancy tab
 
         // Quantity related fields use the same Validate rule
         this.setElementState( "caLotQty", this.caType.lockCaLotQty, this.caType.quantityValidate, this.caType.forceLotQty );
@@ -1799,7 +1755,7 @@ class CaIdentificationController extends CorrectiveActionController {
         findFormParams.useContractToProgram = "F";
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
-        findFormParams.project = this.correct.caProject;
+        findFormParams.project = this.caRecord.caProject ? this.caRecord.caProject : '';
 
         angular.element( '#programQuery' ).modal( 'show' );
         openProgramFindForm( this, findFormParams );
@@ -1870,9 +1826,10 @@ class CaIdentificationController extends CorrectiveActionController {
         openContractFindForm( this );
     }
 
-    clickContractOkFunction ( selectedRow ) {
+    contractFindFormGridClickOK ( selectedRow ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
         this.caRecord.caContract = selectedRow[0].contract;
+        this.dataModified();
     }
 
     openCustomerFindForm () {
