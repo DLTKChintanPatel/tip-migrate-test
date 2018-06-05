@@ -946,6 +946,18 @@ public class InspectionDAO extends BaseDAO {
 
         return criteria;
     }
+    
+    public List<IpTransact> getIpTransactionData (List<String> businessUnit, List<Long> ipsn){
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpTransact.class );
+
+        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.in( "ipsn", ipsn ) );
+        
+        List<IpTransact> transact = cr.list();
+        return transact;
+    }
 
     public BigDecimal getNonConformCount ( String workOrder, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );

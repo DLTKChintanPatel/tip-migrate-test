@@ -39,12 +39,15 @@ public class CaTypeDAO {
         return caTypes;
     }
     
-    public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList){
+    public List<CaType> getCaTypesToCreate(List<String> caTypesToCreate, List<String> businessUnitList, String module){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("type", caTypesToCreate));
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("appliesToPs", "T"));
+        if ("PS".equals(module)) {
+            ca.add(Restrictions.eq("appliesToPs", "T"));
+        }
+        
         ca.addOrder(Order.asc("typeOrder"));
         List<CaType> CaTypesForCa = ca.list();   
         return CaTypesForCa;
