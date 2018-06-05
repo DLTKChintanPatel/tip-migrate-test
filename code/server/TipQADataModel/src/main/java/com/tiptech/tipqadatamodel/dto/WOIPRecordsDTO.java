@@ -27,6 +27,7 @@ public class WOIPRecordsDTO {
     private Date dateCompleted;
     private String inspBy;
     private String partNumber;
+    private BigDecimal ipRecordPk;
     private String partDesc;
     private String ncNumber;
     private String ncStatus;
@@ -68,12 +69,13 @@ public class WOIPRecordsDTO {
         this.dateCompleted = (Timestamp)queryResponse[8];
         this.inspBy = (String)queryResponse[9];
         this.partNumber = (String)queryResponse[10];
-        this.partDesc = (String)queryResponse[11];
-        this.ncNumber = (String)queryResponse[12];
-        this.ncStatus = (String)queryResponse[13];
-        this.ipType = (String)queryResponse[14];
-        this.operationMethod = (String)queryResponse[15];
-        this.workOrder = (String)queryResponse[16];
+        this.ipRecordPk = (BigDecimal)queryResponse[11];
+        this.partDesc = (String)queryResponse[12];
+        this.ncNumber = (String)queryResponse[13];
+        this.ncStatus = (String)queryResponse[14];
+        this.ipType = (String)queryResponse[15];
+        this.operationMethod = (String)queryResponse[16];
+        this.workOrder = (String)queryResponse[17];
     }
 
     public String getSerialNum() {
@@ -162,6 +164,14 @@ public class WOIPRecordsDTO {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+    
+    public BigDecimal getIpRecordPk() {
+        return ipRecordPk;
+    }
+    
+    public void setIpRecordPk(BigDecimal ipRecordPk) {
+        this.ipRecordPk = ipRecordPk;
     }
 
     public String getPartDesc() {
