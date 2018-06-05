@@ -440,13 +440,13 @@ public class UserService {
         while(menuAccessEntrySetIter.hasNext()) {
             Map.Entry<String, MenuItemDTO> menuAccessEntry =  (Map.Entry<String, MenuItemDTO>) menuAccessEntrySetIter.next();
             MenuItemDTO menuItem = menuAccessEntry.getValue();
-            if(menuItem.getAccessType().equals("N")) {
-                System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            if(menuItem.getAccessType().equals("N") || menuItem.getAccessType().equals("V")) {
+                System.out.println("GOT ACCESS TYPE - " + menuAccessEntry.getKey() + " : " + menuItem.getAccessType());
             }
-            if(menuAccessEntry.getKey().startsWith("IP")) {
-               System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
-            }
-            System.out.println("MENU ACCESS KEY: " + menuAccessEntry.getKey() + "\n\t");
+            //if(menuAccessEntry.getKey().startsWith("IP")) {
+            //   System.out.println(menuAccessEntry.getKey() + "\n\t" +menuAccessEntry.getValue());
+            //}
+            //System.out.println("MENU ACCESS KEY: " + menuAccessEntry.getKey() + "\n\t");
         }
         // ---------------------------------------
         // Adding Available Document Type Map
