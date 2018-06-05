@@ -31,7 +31,10 @@ let ipInspectInspect = angular.module('sfeipinspectinspect', [
         $stateProvider
             .state('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', {
                 url: '/sfeipinspectinspect',
-                template: '<sfeipinspectinspect></sfeipinspectinspect>'
+                template: '<sfeipinspectinspect></sfeipinspectinspect>',
+				params: {
+                    ipSelectRow: null
+                }
             });
     })
 .directive('sfeipinspectinspect', ipInspectInspectComponent)
