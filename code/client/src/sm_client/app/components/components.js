@@ -19,6 +19,7 @@ import './supplierManagement/supplierManagement'
 import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
 import './ipInspect/ipInspect'
+import './documentViewer/documentViewer'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -45,6 +46,7 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.ipinspect',
+    'app.documentviewer',
      error.name,
      'angularjs-dropdown-multiselect'
     ])

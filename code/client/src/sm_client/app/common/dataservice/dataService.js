@@ -2783,6 +2783,9 @@ class DataService {
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
     }
+    retriveDMDocuments ( params ) {
+        return this.doPut( 'DMViewer/retriveDMDocuments', params);
+    }
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
