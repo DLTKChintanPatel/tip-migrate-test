@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -65,8 +67,9 @@ import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
@@ -82,10 +85,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
@@ -97,7 +98,6 @@ import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
-import com.tiptech.tipqadatamodel.dto.OperationDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -135,11 +135,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  *
@@ -170,6 +168,9 @@ public class LookupService {
     @Autowired
     private CustomerDAO customerDAO;
 
+    @Autowired
+    private DepartmentDAO departmentDAO;
+    
     @Autowired
     private ProgramDAO programDAO;
 
@@ -740,6 +741,13 @@ public class LookupService {
         }
         return serialNumbers;
     }
+    
+    public FindFormDepartmentListResponseDTO getDepartmentNumber(FindFormDepartmentListRequestDTO req){
+        FindFormDepartmentListResponseDTO response = new FindFormDepartmentListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GDepartments> departmentList = departmentDAO.getDepartmentNumber(businessUnits, req);
+        response.setDepartmentList(departmentList);
+        return response;
+    }
+    
 }
-
-
