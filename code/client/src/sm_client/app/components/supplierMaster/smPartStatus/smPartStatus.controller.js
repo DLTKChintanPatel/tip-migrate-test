@@ -142,7 +142,12 @@ class SmPartStatusController extends SupplierMasterController {
             }
             // this.domain.setDomainData(e.data);
         }
-        gridConfig['customizeColumns'] = (columns) => {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             let self1 = this;
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {

@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
-    constructor(caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.stateParams = $stateParams;
         this.location = $location;
@@ -20,49 +20,49 @@ class CaFollowUpController extends CorrectiveActionController {
         this.parentScope = $scope.$parent.$parent.vm;
 
         $scope.$on( 'tip:logout', () => {
-            $log.info("caFollowUp tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
+            $log.info( "caFollowUp tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if (doLogout) {
-                this.logout(true);
+            if ( doLogout ) {
+                this.logout( true );
             } else {
                 this.springlogout();
             }
-        });
+        } );
 
         this.defaultContacts = [];
 
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();
-        if (this.caRecord && this.caRecord.casn > 0) {
-            super.lockCa(this.caRecord.casn);
+        if ( this.caRecord && this.caRecord.casn > 0 ) {
+            super.lockCa( this.caRecord.casn );
         }
 
         this.folStdTextElement = {
-            "id": "tafolstdtext",
+            "id":         "tafolstdtext",
             "isReadOnly": true,
             "dataSource": this,
-            "bindValue": "standardTextModalValue"
+            "bindValue":  "standardTextModalValue"
         };
 
         let self = this;
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
             self.activate();
-        });
+        } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData();
-        });
+        } );
         $scope.$on( 'CA_RECORD_PROCESS', function () {
             self.process();
         } );
     }
 
-    activate() {
+    activate () {
         super.activate();
         this.initAttachmentBars();
         this.lookUp = {};
@@ -73,14 +73,14 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions () {
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#CAFollowUpParentId .tipitem',
             'ui-floating': true,
             "stop":        () => {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
         this.sortableOptionsFollowUpView = {
@@ -89,7 +89,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "stop":        () => {
                 this.followUpView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
         this.sortableOptionsReinspectionResultView = {
@@ -98,7 +98,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "stop":        () => {
                 this.reinspectionResultView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
         this.sortableOptionsEffectivityView = {
@@ -107,7 +107,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "stop":        () => {
                 this.effectivityView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
         this.sortableOptionsD6PermanentCorrectiveView = {
@@ -116,7 +116,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "stop":        () => {
                 this.d6PermanentCorrectiveView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
         this.sortableOptionsD7EffectivenessView = {
@@ -125,7 +125,7 @@ class CaFollowUpController extends CorrectiveActionController {
             "stop":        () => {
                 this.d7EffectivenessView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
 
@@ -137,7 +137,7 @@ class CaFollowUpController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if (this.userData.isWebAdmin == false) {
+        if ( this.userData.isWebAdmin == false ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -150,10 +150,10 @@ class CaFollowUpController extends CorrectiveActionController {
             this.sortableOptionsEffectivityView = {
                 "disabled": true
             };
-            }
         }
+    }
 
-    initAttachmentBars() {
+    initAttachmentBars () {
         this.followupAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "CA",
@@ -189,21 +189,21 @@ class CaFollowUpController extends CorrectiveActionController {
             "viewingDoc":          false
         };
 
-        this.setupAttachBars(this.followupAttachSettings);
-        this.setupAttachBars(this.effectivenessAttachSettings);
-        this.setupAttachBars(this.standardTextAttachSettings);
+        this.setupAttachBars( this.followupAttachSettings );
+        this.setupAttachBars( this.effectivenessAttachSettings );
+        this.setupAttachBars( this.standardTextAttachSettings );
     }
 
-    assingViewDataSources(followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, d7EffectivenessView, adminDrawerView) {
-        this.assignUILayoutDataSources(followUpView);
+    assingViewDataSources ( followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, d7EffectivenessView, adminDrawerView ) {
+        this.assignUILayoutDataSources( followUpView );
         this.assignUILayoutDataSources( reinspectionResultView );
-        this.assignUILayoutDataSources(effectivityView);
-        this.assignUILayoutDataSources(d6PermanentCorrectiveView);
-        this.assignUILayoutDataSources(d7EffectivenessView);
-        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources( effectivityView );
+        this.assignUILayoutDataSources( d6PermanentCorrectiveView );
+        this.assignUILayoutDataSources( d7EffectivenessView );
+        this.assignUILayoutDataSources( adminDrawerView );
     }
 
-    defaultUiFields() {
+    defaultUiFields () {
         this.adminDrawerView = [
 
         ];
@@ -426,40 +426,40 @@ class CaFollowUpController extends CorrectiveActionController {
         ];
     }
 
-    drilldownCaFlwWho() {
-        this.viewInfoDrilldown(this.caRecord.caFlwWho, this.vari[0].VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-    
-    drilldownWhoModified() {
-        this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownCaFlwWho () {
+        this.viewInfoDrilldown( this.caRecord.caFlwWho, this.vari[0].VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-    drilldownPCAVerifiedBy() {
-        this.viewInfoDrilldown(this.caRecord.pcaVerifiedBy, this.vari[0].PCA_REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownWhoModified () {
+        this.viewInfoDrilldown( this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-    drilldownEffectVerifiedBy() {
-        this.viewInfoDrilldown(this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownPCAVerifiedBy () {
+        this.viewInfoDrilldown( this.caRecord.pcaVerifiedBy, this.vari[0].PCA_REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+    }
+
+    drilldownEffectVerifiedBy () {
+        this.viewInfoDrilldown( this.caRecord.effectVerifiedBy, this.vari[0].EFFECTIVENESS_VERIFIED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     /** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
-    bindDataToScreen() {
+    bindDataToScreen () {
         this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
         this.loadUILayout();
-        if (this.userData.restrictSupplier) {
+        if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
     }
 
     /**This function will update the properties in UI layout based on setup*/
-    showHideFieldsBasedOnCaType() {
-        if (this.caType) {
+    showHideFieldsBasedOnCaType () {
+        if ( this.caType ) {
             this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
         }
     }
 
     /**Show task plan button if one or more ca line item has task planning enabled*/
-    showHideTaskPlanningButton() {
+    showHideTaskPlanningButton () {
         this.hasTaskPlans = false;
         if ( this.isFromCaUIConfig == false && this.caData.calineCaCo ) {
             for ( var i = 0; i < this.caData.calineCaCo.length && !this.hasTaskPlans; i++ ) {
@@ -468,21 +468,21 @@ class CaFollowUpController extends CorrectiveActionController {
         }
     }
 
-    updateViews() {
-        $log.info('updateViews');
-        this.caRecordOrig = jQuery.extend(true, {}, this.caRecord);
+    updateViews () {
+        $log.info( 'updateViews' );
+        this.caRecordOrig = jQuery.extend( true, {}, this.caRecord );
         this.followupAttachSettings.attachmentGrp = this.caRecord.attachGrpFlw;
         this.effectivenessAttachSettings.attachmentGrp = this.caRecord.effectAttachmentGrp;
         this.formatDate();
         this.loadMemoText();
         this.resetMemoTextFlags();
-        this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);
+        this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView );
     }
 
-    saveData(cleanup) {
+    saveData ( cleanup ) {
         // if(this.validateRequiredField()){
 
-        let coRecordParams = angular.copy(this.caRecord);
+        let coRecordParams = angular.copy( this.caRecord );
         super.formatDatesDB ( coRecordParams );
         // coRecordParams.dateIdentified = coRecordParams.dateIdentified ? this.dateToFrmtDate( coRecordParams.dateIdentified ) : null;
         // coRecordParams.caFlwActionDue = coRecordParams.caFlwActionDue ? this.dateToFrmtDate( coRecordParams.caFlwActionDue ) : $( '#caFlwActionDue' ).val() ? $( '#caFlwActionDue' ).val() : null;
@@ -496,47 +496,47 @@ class CaFollowUpController extends CorrectiveActionController {
 
         this.domain.clearMemoText();
 
-        if (cleanup) {
-            super.saveAndCleanup(coRecordParams, cleanup);
+        if ( cleanup ) {
+            super.saveAndCleanup( coRecordParams, cleanup );
         } else {
-            return this.caFollowUpService.saveCaRecord(coRecordParams)
-                .then(data => {
+            return this.caFollowUpService.saveCaRecord( coRecordParams )
+                .then( data => {
                     let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
+                    if ( message ) {
+                        if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
-                        angular.element('#warningMess').modal('show');
+                        angular.element( '#warningMess' ).modal( 'show' );
                     } else {
                         this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
-                        super.setHeaderInfo(this.caRecord, this.parentScope);
+                        super.setHeaderInfo( this.caRecord, this.parentScope );
                         this.updateViews();
                         // this.eraseRedBorders();
                         // this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);
                         // this.domain.setCAList(this.caListGridData);
                     }
-                });
+                } );
         }
         // }else{
         //     this.drawRedBorders();
         // }
     }
 
-    clickCancel() {
+    clickCancel () {
         this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
         this.updateViews();
     }
 
     /**Set scrren in view only mode */
-    setScreenViewOnly() {
+    setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.followupAttachSettings.isViewOnly = true;
         this.effectivenessAttachSettings.isViewOnly = true;
         this.standardTextAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
+        super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     setIsStatusViewOnly ( disabled ) {
@@ -547,9 +547,9 @@ class CaFollowUpController extends CorrectiveActionController {
         return this.isStatusViewOnly || super.objectIsEmpty( this.caRecord );
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
-        if (this.isFromCaUIConfig == false) {
+        if ( this.isFromCaUIConfig == false ) {
             if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
                 if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.PStsFollowup336, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
                     this.setIsStatusViewOnly( false );
@@ -566,47 +566,47 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     /**Validate required fields */
-    validateRequiredField() {
+    validateRequiredField () {
         let isValid = true;
         if ( this.lookUpUIElementById.caSummary.isRequired && !this.caRecord.caSummary ) {
             isValid = isValid ? false : isValid;
         }
-        if (!isValid) {
+        if ( !isValid ) {
             this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
-            angular.element('#warningMess').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
         }
 
         return isValid;
     }
 
     /**Draw red borders around required fields. */
-    drawRedBorders() {
+    drawRedBorders () {
     }
 
     /**Draw red borders around required fields. */
-    eraseRedBorders() {
+    eraseRedBorders () {
 
     }
 
     /**Draw red asterisk after field label */
-    drawAsterisks() {
+    drawAsterisks () {
         let caType = this.domain.getCaType();
-        if (caType) {
+        if ( caType ) {
             this.lookUpUIElementById.effectivenessText.isRequired = false;
-            if (caType.mustEnterEffectivenessText === 'T' && caType.effectiveness === 'T') {
+            if ( caType.mustEnterEffectivenessText === 'T' && caType.effectiveness === 'T' ) {
                 this.lookUpUIElementById.effectivenessText.isRequired = true;
             }
         }
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDate() {
-        this.caRecord.caDateEff = this.caRecord.caDateEff ? this.frmtDateToDate(this.caRecord.caDateEff) : null;
-        this.caRecord.caFlwActionDue = this.caRecord.caFlwActionDue ? this.frmtDateToDate(this.caRecord.caFlwActionDue) : null;
+    formatDate () {
+        this.caRecord.caDateEff = this.caRecord.caDateEff ? this.frmtDateToDate( this.caRecord.caDateEff ) : null;
+        this.caRecord.caFlwActionDue = this.caRecord.caFlwActionDue ? this.frmtDateToDate( this.caRecord.caFlwActionDue ) : null;
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout() {
+    loadUILayout () {
         let caType = this.caType ? this.caType.type : null;
         let caTypeRev = this.caType ? this.caType.typeRev : null;
         let params = {
@@ -616,46 +616,46 @@ class CaFollowUpController extends CorrectiveActionController {
             "typeRev":      caTypeRev,
             "businessUnit": this.userData.businessUnit
         };
-        super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
+        super.loadUILayout( params ).then( result => {
+            if ( result && angular.isString( result.layoutObject ) ) {
                 this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.d7EffectivenessView, uiLayoutObj.adminDrawerView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView]);
-                    if (uiLayoutObj.followUpView) {
-                        this.followUpView = this.mergeUiLayout(uiLayoutObj.followUpView, this.followUpView, allSavedElements, allDefaultElements);
+                let uiLayoutObj = angular.fromJson( result.layoutObject );
+                if ( uiLayoutObj ) {
+                    $log.info( "Loading custom layout from server" );
+                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.followUpView, uiLayoutObj.reinspectionResultView, uiLayoutObj.effectivityView, uiLayoutObj.d6PermanentCorrectiveView, uiLayoutObj.d7EffectivenessView, uiLayoutObj.adminDrawerView ] );
+                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ] );
+                    if ( uiLayoutObj.followUpView ) {
+                        this.followUpView = this.mergeUiLayout( uiLayoutObj.followUpView, this.followUpView, allSavedElements, allDefaultElements );
                     }
-                    if (uiLayoutObj.reinspectionResultView) {
-                        this.reinspectionResultView = this.mergeUiLayout(uiLayoutObj.reinspectionResultView, this.reinspectionResultView, allSavedElements, allDefaultElements);
+                    if ( uiLayoutObj.reinspectionResultView ) {
+                        this.reinspectionResultView = this.mergeUiLayout( uiLayoutObj.reinspectionResultView, this.reinspectionResultView, allSavedElements, allDefaultElements );
                     }
-                    if (uiLayoutObj.effectivityView) {
-                        this.effectivityView = this.mergeUiLayout(uiLayoutObj.effectivityView, this.effectivityView, allSavedElements, allDefaultElements);
+                    if ( uiLayoutObj.effectivityView ) {
+                        this.effectivityView = this.mergeUiLayout( uiLayoutObj.effectivityView, this.effectivityView, allSavedElements, allDefaultElements );
                     }
-                    if (uiLayoutObj.d6PermanentCorrectiveView) {
-                        this.d6PermanentCorrectiveView = this.mergeUiLayout(uiLayoutObj.d6PermanentCorrectiveView, this.d6PermanentCorrectiveView, allSavedElements, allDefaultElements);
+                    if ( uiLayoutObj.d6PermanentCorrectiveView ) {
+                        this.d6PermanentCorrectiveView = this.mergeUiLayout( uiLayoutObj.d6PermanentCorrectiveView, this.d6PermanentCorrectiveView, allSavedElements, allDefaultElements );
                     }
-                    if (uiLayoutObj.d7EffectivenessView) {
-                        this.d7EffectivenessView = this.mergeUiLayout(uiLayoutObj.d7EffectivenessView, this.d7EffectivenessView, allSavedElements, allDefaultElements);
+                    if ( uiLayoutObj.d7EffectivenessView ) {
+                        this.d7EffectivenessView = this.mergeUiLayout( uiLayoutObj.d7EffectivenessView, this.d7EffectivenessView, allSavedElements, allDefaultElements );
                     }
-                    if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                    if ( uiLayoutObj.adminDrawerView ) {
+                        this.adminDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements );
                     }
                 }
             } else {
                 this.defaultUiFields();
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + caType );
+                if ( result && result.message ) {
+                    $log.warn( "Error from server on uiLoad: ", result.message );
                 }
             }
 
             this.applyMenuItemAccess();
-            this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView);
-            let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if (this.domain.getIsStateFromCaUIConfig() == true) {
+            this.assingViewDataSources( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView );
+            let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView ];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            if ( this.domain.getIsStateFromCaUIConfig() == true ) {
                 this.setIsStatusViewOnly( true );
                 this.isFromCaUIConfig = true;
             } else if ( this.caRecord ) {
@@ -667,22 +667,22 @@ class CaFollowUpController extends CorrectiveActionController {
             this.drawAsterisks();
             this.showHideTaskPlanningButton();
             this.updateViews();
-        });
+        } );
     }
 
     /** Save UI layout configuration into the database */
-    saveConfiguration() {
+    saveConfiguration () {
         let caType = this.caType.type;
         let typeRev = this.caType.typeRev;
-        let followUpView = this.getViewWithoutDataSources(this.followUpView);
-        let reinspectionResultView = this.getViewWithoutDataSources(this.reinspectionResultView);
-        let effectivityView = this.getViewWithoutDataSources(this.effectivityView);
-        let d6PermanentCorrectiveView = this.getViewWithoutDataSources(this.d6PermanentCorrectiveView);
-        let d7EffectivenessView = this.getViewWithoutDataSources(this.d7EffectivenessView);
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let followUpView = this.getViewWithoutDataSources( this.followUpView );
+        let reinspectionResultView = this.getViewWithoutDataSources( this.reinspectionResultView );
+        let effectivityView = this.getViewWithoutDataSources( this.effectivityView );
+        let d6PermanentCorrectiveView = this.getViewWithoutDataSources( this.d6PermanentCorrectiveView );
+        let d7EffectivenessView = this.getViewWithoutDataSources( this.d7EffectivenessView );
+        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
 
         let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "d7EffectivenessView": d7EffectivenessView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {
             "loginId":      this.userData.loginId,
@@ -692,16 +692,16 @@ class CaFollowUpController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result => {
-            if (result.message) {
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result => {
+            if ( result.message ) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             }
-        });
+        } );
     }
 
-    processToWCL() {
+    processToWCL () {
         let params = {
             "nextState":    'WCL',
             "currentState": this.caRecord.caStatus,
@@ -709,33 +709,33 @@ class CaFollowUpController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        this.processCa(params).then(data => {
+        this.processCa( params ).then( data => {
             let message = data.message;
-            if (message && data.messageType === 'ERROR') {
-                this.warningMessage = this.getMessageOrException(message);
-                angular.element('#warningMess').modal('show');
+            if ( message && data.messageType === 'ERROR' ) {
+                this.warningMessage = this.getMessageOrException( message );
+                angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.caClosure = data.calineCls;
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                this.$state.go('app.correctiveaction.caclosure', {});
+                this.$state.go( 'app.correctiveaction.caclosure', {} );
             }
-        });
+        } );
     }
 
-    updateMemosTextForLetter() {
-        if (this.caLineItem) {
-            if (this.caLineItem.isCauseTextRevised == 'T') {
-                this.domain.setMemoText(this.caRecord.followupMtsn, this.caRecord.followupText);
+    updateMemosTextForLetter () {
+        if ( this.caLineItem ) {
+            if ( this.caLineItem.isCauseTextRevised == 'T' ) {
+                this.domain.setMemoText( this.caRecord.followupMtsn, this.caRecord.followupText );
             }
 
-            if (this.caLineItem.isCaTextRevised == 'T') {
-                this.domain.setMemoText(this.caRecord.effectMtsn, this.caRecord.effectivenessText);
+            if ( this.caLineItem.isCaTextRevised == 'T' ) {
+                this.domain.setMemoText( this.caRecord.effectMtsn, this.caRecord.effectivenessText );
             }
         }
     }
 
-    loadMemoText() {
+    loadMemoText () {
         let followupMemoReqDto = {
             "moduleType":   "CA",
             "rStatus":      "A",
@@ -743,17 +743,17 @@ class CaFollowUpController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit
         };
 
-        if (followupMemoReqDto.mtsn != null && followupMemoReqDto.mtsn != 0) {
-            let followMemoText = this.domain.getMemoText(followupMemoReqDto.followupMtsn);
+        if ( followupMemoReqDto.mtsn != null && followupMemoReqDto.mtsn != 0 ) {
+            let followMemoText = this.domain.getMemoText( followupMemoReqDto.followupMtsn );
 
-            if (followMemoText != null) {
+            if ( followMemoText != null ) {
                 this.caRecord.followupText = followMemoText;
             } else {
-                this.caFollowUpService.getMemoText(followupMemoReqDto)
-                    .then(data => {
+                this.caFollowUpService.getMemoText( followupMemoReqDto )
+                    .then( data => {
                         this.caRecord.followupText = data.text;
-                        this.domain.setMemoText(followupMemoReqDto.mtsn, data.text);
-                    });
+                        this.domain.setMemoText( followupMemoReqDto.mtsn, data.text );
+                    } );
             }
         } else {
             this.caRecord.followupText = '';
@@ -766,77 +766,77 @@ class CaFollowUpController extends CorrectiveActionController {
             "businessUnit": this.userData.businessUnit
         };
 
-        if (effectivenessMemoReqDto.mtsn != null && effectivenessMemoReqDto.mtsn != 0) {
-            let effectMemoText = this.domain.getMemoText(effectivenessMemoReqDto.followupMtsn);
+        if ( effectivenessMemoReqDto.mtsn != null && effectivenessMemoReqDto.mtsn != 0 ) {
+            let effectMemoText = this.domain.getMemoText( effectivenessMemoReqDto.followupMtsn );
 
-            if (effectMemoText != null) {
+            if ( effectMemoText != null ) {
                 this.caRecord.followupText = effectMemoText;
             } else {
-                this.caFollowUpService.getMemoText(effectivenessMemoReqDto)
-                    .then(data => {
+                this.caFollowUpService.getMemoText( effectivenessMemoReqDto )
+                    .then( data => {
                         this.caRecord.effectivenessText = data.text;
-                        this.domain.setMemoText(effectivenessMemoReqDto.mtsn, data.text);
-                    });
+                        this.domain.setMemoText( effectivenessMemoReqDto.mtsn, data.text );
+                    } );
             }
         } else {
             this.caRecord.effectivenessText = '';
         }
     }
 
-    saveFollowupAttachments(attachmentGrp) {
+    saveFollowupAttachments ( attachmentGrp ) {
         this.caRecord.attachGrpFlw = attachmentGrp;
         this.caRecord.isFollowupAttachmentRevised = 'T';
     }
 
-    saveEffectivenessAttachments(attachmentGrp) {
+    saveEffectivenessAttachments ( attachmentGrp ) {
         this.caRecord.effectAttachmentGrp = attachmentGrp;
         this.caRecord.isEffectAttachmentRevised = 'T';
     }
 
-    setResetVerified() {
+    setResetVerified () {
         let today = new Date();
-        this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = this.dateToFrmtDate(today) : this.caRecord.caFlwDate = null;
+        this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwDate = this.dateToFrmtDate( today ) : this.caRecord.caFlwDate = null;
         this.caRecord.caFlwOk === 'T' ? this.caRecord.caFlwWho = this.userData.loginId : this.caRecord.caFlwWho = null;
     }
 
-    setResetPca() {
+    setResetPca () {
         let today = new Date();
-        this.caRecord.pcaEffectivityVerified === 'T' ? this.caRecord.datePcaVerified = this.dateToFrmtDate(today) : this.caRecord.datePcaVerified = null;
+        this.caRecord.pcaEffectivityVerified === 'T' ? this.caRecord.datePcaVerified = this.dateToFrmtDate( today ) : this.caRecord.datePcaVerified = null;
         this.caRecord.pcaEffectivityVerified === 'T' ? this.caRecord.pcaVerifiedBy = this.userData.loginId : this.caRecord.pcaVerifiedBy = null;
     }
 
-    setResetEffectiveness() {
+    setResetEffectiveness () {
         let today = new Date();
-        this.caRecord.effectVerified === 'T' ? this.caRecord.dateEffectVerified = this.dateToFrmtDate(today) : this.caRecord.dateEffectVerified = null;
+        this.caRecord.effectVerified === 'T' ? this.caRecord.dateEffectVerified = this.dateToFrmtDate( today ) : this.caRecord.dateEffectVerified = null;
         this.caRecord.effectVerified === 'T' ? this.caRecord.effectVerifiedBy = this.userData.loginId : this.caRecord.effectVerifiedBy = null;
     }
 
-    updateFollowupText() {
+    updateFollowupText () {
         this.caRecord.isFollowupTextRevised = 'T';
     }
 
-    updateEffectivenessText() {
+    updateEffectivenessText () {
         this.caRecord.isEffectTextRevised = 'T';
     }
 
-    resetMemoTextFlags() {
+    resetMemoTextFlags () {
         this.caRecord.isFollowupTextRevised = 'F';
         this.caRecord.isEffectTextRevised = 'F';
         this.caRecord.isFollowupAttachmentRevised = 'F';
         this.caRecord.isEffectAttachmentRevised = 'F';
     }
 
-    process() {
-        if (this.validateCaFlw()) {
+    process () {
+        if ( this.validateCaFlw() ) {
             this.saveData().then( () => {
                 this.processToWCL();
-            });
+            } );
         }
     }
 
-    validateCaFlw() {
+    validateCaFlw () {
         this.warningMessage = '';
-        if (this.caRecord.caFlwOk === 'F') {
+        if ( this.caRecord.caFlwOk === 'F' ) {
             this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
         } else if ( this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].CHECK_EFFECTIVNESS_VERIFIED_WARN;
@@ -845,80 +845,80 @@ class CaFollowUpController extends CorrectiveActionController {
         } else if ( !this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
-        if (this.warningMessage) {
-            angular.element('#warningMess').modal('show');
+        if ( this.warningMessage ) {
+            angular.element( '#warningMess' ).modal( 'show' );
             return false;
         }
         return true;
     }
 
-    openTaskPlanning() {
+    openTaskPlanning () {
         let params = {
             "fromState": this.$state.current.name
         };
-        this.$state.go('app.correctiveaction.cataskplan', params);
+        this.$state.go( 'app.correctiveaction.cataskplan', params );
     }
 
-    getDefaultContacts() {
+    getDefaultContacts () {
         let params = {
-            "supplier": this.caRecord.caSupplier,
-            "siteCode": this.caRecord.siteCode,
+            "supplier":     this.caRecord.caSupplier,
+            "siteCode":     this.caRecord.siteCode,
             "businessUnit": this.caRecord.businessUnit
         };
-        this.dataService.getSupplierDefaultContacts(params).then(data => {
-            if (data.data.message) {
+        this.dataService.getSupplierDefaultContacts( params ).then( data => {
+            if ( data.data.message ) {
                 this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             } else {
-                if (data.data.contactList.length > 0) {
+                if ( data.data.contactList.length > 0 ) {
                     this.defaultContacts[0] = data.data.contactList[0];
-                    if (data.data.contactList[1]) {
+                    if ( data.data.contactList[1] ) {
                         this.defaultContacts[1] = data.data.contactList[1];
                     }
                 }
             }
-        });
+        } );
     }
 
-    showStandardText() {
+    showStandardText () {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
         let params = {
             "businessUnit":   this.userData.businessUnit,
             "caType":         this.caType.type,
             "useCaToStdText": this.caType.useCaToStdText
         };
-        this.caFollowUpService.getStandardText(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
+        this.caFollowUpService.getStandardText( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if (data.standardTexts) {
+                    if ( data.standardTexts ) {
                         this.standardTextGridData = data.standardTexts;
                     } else {
                         this.standardTextGridData = [];
                     }
-                    }
-            });
-        angular.element('#standardTextSelect').modal('show');
+                }
+            } );
+        angular.element( '#standardTextSelect' ).modal( 'show' );
     }
 
-    geStandardTextGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    geStandardTextGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.caFollowUpService.getStandardTextGridColumns( this.vari[0] );
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            e.component.selectRowsByIndexes(0);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info('onSelectionChanged', e);
-            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-                this.getStandardTextMemo(e.selectedRowsData[0]);
+            $log.info( 'onSelectionChanged', e );
+            if ( angular.isObject( e ) && angular.isObject( e.selectedRowsData[0] ) ) {
+                this.getStandardTextMemo( e.selectedRowsData[0] );
             }
         };
         gridConfig.export = {
@@ -927,19 +927,19 @@ class CaFollowUpController extends CorrectiveActionController {
         return gridConfig;
     }
 
-    getStandardTextMemo(selectedRowData) {
-        $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
+    getStandardTextMemo ( selectedRowData ) {
+        $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
             "moduleType":   "CA",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
-        if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
-            this.caFollowUpService.getMemoText(standardTextMemoReqDto)
-                .then(data => {
+        if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
+            this.caFollowUpService.getMemoText( standardTextMemoReqDto )
+                .then( data => {
                     this.standardTextModalValue = data.text;
-                });
+                } );
         } else {
             this.standardTextModalValue = '';
         }
@@ -947,11 +947,11 @@ class CaFollowUpController extends CorrectiveActionController {
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardText() {
-        this.caRecord.followupText = (this.caRecord.followupText || '') + '\n' + (this.standardTextModalValue || '');
+    appendStandardText () {
+        this.caRecord.followupText = ( this.caRecord.followupText || '' ) + '\n' + ( this.standardTextModalValue || '' );
         this.updateFollowupText();
 
-        if (this.standardTextAttachSettings.attachmentGrp != 0) {
+        if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
                 "copyToAttachmentDTO":   {}
@@ -967,31 +967,31 @@ class CaFollowUpController extends CorrectiveActionController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.followupAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments(copyAttachmentsDTO)
-                .then(result => {
+            this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
                     this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result.data;
                     this.caRecord.isFollowupAttachmentRevised = 'T';
-                });
+                } );
         }
     }
 
-    cleanup(eventType) {
-        $log.info("cleanup eventType =" + eventType);
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
-        switch (eventType) {
+        switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", super.getGoingToState());
+                $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
-                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
-                    super.unlockCa(this.caRecord.casn);
+                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                    super.unlockCa( this.caRecord.casn );
                 } else {
                     this.updateMemosTextForLetter();
                 }
                 doLogout = false;
                 break;
             case "tip:download":
-                if (this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc) {
+                if ( this.followupAttachSettings.viewingDoc || this.effectivenessAttachSettings.viewingDoc ) {
                     this.followupAttachSettings.viewingDoc = false;
                     this.effectivenessAttachSettings.viewingDoc = false;
                     doLogout = false;
@@ -1000,9 +1000,9 @@ class CaFollowUpController extends CorrectiveActionController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                if (this.caRecord && this.caRecord.casn > 0) {
-                    this.saveData(true);
-                    super.unlockCa(this.caRecord.casn);
+                if ( this.caRecord && this.caRecord.casn > 0 ) {
+                    this.saveData( true );
+                    super.unlockCa( this.caRecord.casn );
                 }
                 doLogout = false;
                 break;
@@ -1010,14 +1010,14 @@ class CaFollowUpController extends CorrectiveActionController {
         return doLogout;
     }
 
-    reassignInfoOkClick() {
+    reassignInfoOkClick () {
         this.$state.go( 'app.correctiveaction.cafollowup', {}, { "reload": 'app.correctiveaction.cafollowup' } );
     }
 
-    openZoomMemoForm(element) {
+    openZoomMemoForm ( element ) {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
-        openZoomMemoForm(this);
+        openZoomMemoForm( this );
     }
 }
 

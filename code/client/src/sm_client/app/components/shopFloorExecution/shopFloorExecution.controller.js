@@ -371,7 +371,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
             "mode": 'standard'
         };
@@ -876,7 +875,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.userHasSkill = true;
 
                     if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
-                        if ( selectedRow.operationStatus != "C" ) {
+                        if ( selectedRow.operationStatus != "C"  && self.domain.selectedWorkOrderData.rstatus != "I") {
                             //process
                             self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                             self.domain.currentOperationInfo.isOperationEditable = true;

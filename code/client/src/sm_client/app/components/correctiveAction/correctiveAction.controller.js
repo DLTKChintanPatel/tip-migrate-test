@@ -363,11 +363,16 @@ class CorrectiveActionController extends ComponentController {
     cancelChanges () {
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
             this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
             //this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
             // this.domain.setCAList( {} );
             this.domain.setCaData( {} );
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+
             this.$state.go( 'app.correctiveaction.calist' );
         }
     }
@@ -413,7 +418,6 @@ class CorrectiveActionController extends ComponentController {
             "revision":     1,
             "caStatus":     'NA',
             "whoModified":  'NA',
-            "dateModified": 'NA',
             "caWhoResp":    this.userData.loginId,
             "caSupplier":   this.userData.restrictSupplier,
             "siteCode":     this.userData.restrictSupplierSite,
@@ -424,16 +428,34 @@ class CorrectiveActionController extends ComponentController {
         this.setHeaderInfo( newCaRecord, this.Scope );
         let dataGrid = getGridInstance( this.caTypeListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
+        let self = this;
         angular.element( '#CaTypeSelect' ).modal( 'hide' );
+
         if ( selectedRows.length > 0 ) {
             let caType = selectedRows[0];
             this.domain.clear();
-            // this.domain.setCAList( {} );
             this.domain.setCaData( {} );
-            this.domain.setSelectedListRow( null );
-            this.domain.setCaType( caType );
 
-            this.navigateToIdentificationCreate();
+            let params = {
+                "casn":         0,
+                "caType":       caType.type,
+                "typeRev":      caType.typeRev,
+                "isCaViewOnly": true,
+                "siteCode":     ""
+            };
+
+            this.correctiveactionservice.getCaData( params )
+                .then( data => {
+                    if ( !data.message || data.messageType === 'INFO' ) {
+                        self.domain.setCaData( data );
+                        self.domain.setCaRecord( newCaRecord );
+                        self.domain.setSelectedListRow( null );
+                        self.domain.setIsCaCreating( true );
+                        self.domain.setIsCaUpdating( false );
+                        self.domain.setCaType( caType );
+                        self.navigateToIdentificationCreate();
+                    }
+                } );
         }
     }
 
@@ -448,10 +470,10 @@ class CorrectiveActionController extends ComponentController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
             var dataGrid = getGridInstance( this.caTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

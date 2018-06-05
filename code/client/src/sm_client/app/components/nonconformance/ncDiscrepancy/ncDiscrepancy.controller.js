@@ -1719,7 +1719,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
         };
         // gridConfig['paging'] = {
@@ -1983,7 +1983,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -2057,7 +2057,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
