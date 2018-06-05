@@ -2443,6 +2443,10 @@ class DataService {
         return this.doPut( 'find/getProjectCodesPerModule', params );
     }
 
+    getDepartmentList ( params ) {
+        return this.doPut( 'find/getDepartmentNumber', params );
+    }
+
     getPoNumberList ( params ) {
         return this.doPut( 'find/getPoNumberPerModule', params );
     }

@@ -11,6 +11,7 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 
 class DocumentViewerQueryController extends DocumentViewerController {
     constructor(documentViewerQueryService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -151,6 +152,17 @@ class DocumentViewerQueryController extends DocumentViewerController {
         angular.element( '#factoryQuery' ).modal( 'hide' );
         this.dataObject.factoryCode = selectedRow[0].factoryCode;
     }
+
+    openDepartmentFindForm () {
+        angular.element( '#departmentQuery' ).modal( 'show' );
+        openDepartmentFindForm( this );
+    }
+
+    departmentFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#departmentQuery' ).modal( 'hide' );
+        this.dataObject.departmentNumber = selectedRow[0].contract;
+    }
+
 
   
 }
