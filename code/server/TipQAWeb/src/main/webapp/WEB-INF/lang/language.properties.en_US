@@ -2244,3 +2244,7 @@ IP_INSPECTION_RECORD_DETAIL = IP Inspection Record Detail
 TEST_INSPECTION_RECORD_DETAIL = Test/Inspection Record Detail
 EXPAND = Expand
 SHOW_ALL = Show All
+HUMAN_FACTOR = Human Factor
+HUMAN_FACTOR_CONTRIBUTION = Human Factor Contribution
+HUMAN_FACTOR_CATEGORY = Human Factor Category
+SUBTIER_SUPPLIER_REQUIRED = SubTier Supplier is required and found empty for letter
