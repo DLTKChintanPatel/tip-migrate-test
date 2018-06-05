@@ -328,7 +328,11 @@ class LocationFindFormController{
 export function openLocationFindForm(pageScope, params){
     angular.element('#findlocQuery').trigger('click');
     parentScope = pageScope;
-    lookupParams = params;
+    if (params) {
+        lookupParams = params;
+    } else {
+        lookupParams ={};
+    }
 }
 
 export default LocationFindFormController;
