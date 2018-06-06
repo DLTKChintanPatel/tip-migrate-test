@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
@@ -426,7 +427,7 @@ public class CorrectiveActionService {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaTypeHist caTypes = new CaTypeHist();
+        CaTypeHist caTypes;
         if(request.getCaType() != null){
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         }
@@ -726,6 +727,7 @@ public class CorrectiveActionService {
         //CaCreateOrUpdateRequestDTO req = new CaCreateOrUpdateRequestDTO();
         boolean isSuccess = false;
         boolean canSave = false;
+        boolean updateAging = false;
 
         boolean validSupplier = (StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) || (!StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) && !StringHelper.isNullorEmpty(request.getCorrect().getCaSupplier())));
         if(!StringHelper.isNullorEmpty(request.getCorrect().getCaType()) && request.getCorrect().getTypeRev() != 0 && validSupplier ){
@@ -735,6 +737,8 @@ public class CorrectiveActionService {
                 caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCorrect().getCasn());
                 BeanUtils.copyProperties(caRecord, originalCaRecord);
                 this.updateCaMemoText(request);
+                updateAging = (!caRecord.getCaExtension().equals(request.getCorrect().getCaExtension()) && !StringHelper.isNullorEmpty(request.getDateExtendedComments()));
+
                 if(caRecord == null){
                     response.setMessage("CORRECTIVE_ACTION_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -763,17 +767,19 @@ public class CorrectiveActionService {
                     return response;
                 }
 
-
                 // Insert/update record into CORRECT/history table.
                 if(canSave){
                     isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
                     if(isSuccess){
                         response.setCaRecord(caRecord);
+                        if (request.isIsCaUpdating() && updateAging) {
+                            this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), originalCaRecord.getCaStatus(), request.getDateExtendedComments());
+                        }
                     }
                 }else{
                     response.setCaRecord(originalCaRecord);
                 }
-                if(isSuccess && (request.isIsCaCreating())){
+                if (isSuccess){
                     this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
                     CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
@@ -2052,4 +2058,5 @@ public class CorrectiveActionService {
 
         return tempMessage.trim();
     }
+    
 }

@@ -2269,4 +2269,5 @@ FIND_DEPARTMENT  = Find Department
 DEPARTMENT_NAME = Department  Name
 =======
 FOLLOW_UP_COMMENTS_REQUIRED = Follow Up Comments are required
-DATE_EXTENDED_COMMENTS_REQUIRED = Date Extended Comments Required
+DATE_EXTENDED_COMMENTS = Date Extended Comments
+DATE_EXTENDED_CHANGED = Date Extended changed to
