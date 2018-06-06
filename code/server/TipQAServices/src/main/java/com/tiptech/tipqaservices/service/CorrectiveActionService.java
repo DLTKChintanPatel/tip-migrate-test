@@ -729,15 +729,17 @@ public class CorrectiveActionService {
         boolean canSave = false;
         boolean updateAging = false;
 
-        boolean validSupplier = (StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) || (!StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) && !StringHelper.isNullorEmpty(request.getCorrect().getCaSupplier())));
-        if(!StringHelper.isNullorEmpty(request.getCorrect().getCaType()) && request.getCorrect().getTypeRev() != 0 && validSupplier ){
+        Correct requestCaRecord = !isNull(request.getCorrect()) ? request.getCorrect() : null;
+
+        boolean validSupplier = (StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) || (!StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) && !StringHelper.isNullorEmpty(requestCaRecord.getCaSupplier())));
+        if(!StringHelper.isNullorEmpty(requestCaRecord.getCaType()) && requestCaRecord.getTypeRev() != 0 && validSupplier ){
             Correct caRecord = null;
             Correct originalCaRecord = new Correct();
             if(request.isIsCaUpdating()){
-                caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCorrect().getCasn());
+                caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), requestCaRecord.getCasn());
                 BeanUtils.copyProperties(caRecord, originalCaRecord);
                 this.updateCaMemoText(request);
-                updateAging = (!caRecord.getCaExtension().equals(request.getCorrect().getCaExtension()) && !StringHelper.isNullorEmpty(request.getDateExtendedComments()));
+                updateAging = (!isNull(caRecord.getCaExtension()) && !isNull(requestCaRecord.getCaExtension()) && !caRecord.getCaExtension().equals(requestCaRecord.getCaExtension()) && !StringHelper.isNullorEmpty(request.getDateExtendedComments()));
 
                 if(caRecord == null){
                     response.setMessage("CORRECTIVE_ACTION_NOT_FOUND");
@@ -748,7 +750,7 @@ public class CorrectiveActionService {
                 canSave = true;
             }
             if((request.isIsCaUpdating() || request.isIsCaCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
-                BeanUtils.copyProperties(request.getCorrect(), caRecord);
+                BeanUtils.copyProperties(requestCaRecord, caRecord);
                 this.initializeOrUpdateCA(request, caRecord);
                 if(request.isIsCaUpdating()){
                     String[] excludedProperties = {"correctPk", "whoModified", "revision", "dateModified", "isFollowupTextRevised", "isApprovalTextRevised", "isEffectTextRevised"};
@@ -759,7 +761,7 @@ public class CorrectiveActionService {
                 }
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-                CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, request.getCorrect().getTypeRev(), request.getCorrect().getCaType());
+                CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, requestCaRecord.getTypeRev(), requestCaRecord.getCaType());
                 String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
                 if (!resp.equals("")) {
                     response.setMessage(resp);
@@ -2058,5 +2060,5 @@ public class CorrectiveActionService {
 
         return tempMessage.trim();
     }
-    
+
 }
