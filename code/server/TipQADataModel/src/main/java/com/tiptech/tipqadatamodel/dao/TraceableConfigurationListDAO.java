@@ -134,7 +134,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         
     }
     
-    public List<SnUpperLevelDTO> getTraceableConfigurationList(String businessUnit, List<String> businessUnitList, String workOrder) throws Exception{
+    private StringBuilder getSnUpperLevelQuery() {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SN_UPPER_LEVEL.ULSN, ");
         sql.append("    SN_UPPER_LEVEL.UL_SERIAL_NUMBER, ");
@@ -187,6 +187,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append("         AND (SN_UPPER_LEVEL.BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT) ");
         sql.append(" WHERE ");
         sql.append(" SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+        return sql;
+    }
+    
+    public List<SnUpperLevelDTO> getTraceableConfigurationList(String businessUnit, List<String> businessUnitList, String workOrder) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
         if(!StringHelper.isNullorEmpty(workOrder)){
             sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
         }
@@ -207,5 +213,22 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
-  
+    public SnUpperLevelDTO getTraceableConfigurationByUlsn(long ulsn, String businessUnit, List<String> businessUnitList) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.ULSN = :ulsn ");
+        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ulsn", ulsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        SnUpperLevelDTO response = new SnUpperLevelDTO();
+        if(queryResponse != null){
+            response = new SnUpperLevelDTO(queryResponse);
+        }
+        return response;
+    }
+    
 }

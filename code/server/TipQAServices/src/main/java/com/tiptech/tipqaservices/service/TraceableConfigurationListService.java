@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
+import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -655,6 +657,26 @@ public class TraceableConfigurationListService {
             response.setTcList(tcList);
         }
         return response;
+    }
+    
+    public TcGetResponseDTO getTraceableConfiguration(TcGetRequestDTO requestDTO) throws Exception {
+
+        TcGetResponseDTO traceableConfigurationGetResponseDTO = new TcGetResponseDTO();
+        
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(requestDTO.getBusinessUnit())) {
+            businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        }
+        
+        SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+        
+        if (snUpperLevelDto.getUlConfigMtsn() == null) {
+            snUpperLevelDto.setUlConfigMtsn(0L);
+        }
+//        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, snUpperLevel);
+//        traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
+
+        return traceableConfigurationGetResponseDTO;
     }
 
 }
