@@ -320,7 +320,7 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType) {
+    public ResultAndMessage validateFactory(String aFactory, String aBusinessUnit, ValidationType aValidationType, EnumTypes.MODULE_NAME moduleName) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if (commonValidate(aFactory, aValidationType)) {
@@ -329,6 +329,20 @@ public class ValidationService {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
             GFactoryCode aRecord = factoryDAO.getFactory(aFactory, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && aFactory.equals(aRecord.getFactoryCode()) && "A".equals(aRecord.getRStatus()));
+
+            if (resultPair.isSuccessful) {
+                switch (moduleName) {
+                    case CA:
+                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToCa());
+                        break;                    
+                    case IP:
+                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToIp());
+                        break;
+                    case NC:
+                        resultPair.isSuccessful = "T".equals(aRecord.getAppliesToNc());
+                        break;
+                }                            
+            }
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "factory code", aFactory);
             }
