@@ -660,23 +660,29 @@ public class TraceableConfigurationListService {
     }
     
     public TcGetResponseDTO getTraceableConfiguration(TcGetRequestDTO requestDTO) throws Exception {
-
-        TcGetResponseDTO traceableConfigurationGetResponseDTO = new TcGetResponseDTO();
         
+        TcGetResponseDTO response = new TcGetResponseDTO();
         List<String> businessUnits = null;
         if (!StringHelper.isNullorEmpty(requestDTO.getBusinessUnit())) {
             businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         }
         
-        SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+        SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits); 
         
-        if (snUpperLevelDto.getUlConfigMtsn() == null) {
-            snUpperLevelDto.setUlConfigMtsn(0L);
+        if(snUpperLevelDto == null){
+            response.setMessage("INVALID_UPPER_LEVER_CONFIG");
+        }else{
+            if (snUpperLevelDto.getUlConfigMtsn() == null) {
+               snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            TraceableConfigurationGetResponseDTO request = new TraceableConfigurationGetResponseDTO();
+            org.springframework.beans.BeanUtils.copyProperties(snUpperLevelDto, request);
+            List<LowerConfigurationDTO> lowerLevelConfiguration = loadLowerLevel(request);
+            response.setSnUpperLevel(snUpperLevelDto);
+            response.setLowerConfigurationList(lowerLevelConfiguration);
         }
-//        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, snUpperLevel);
-//        traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
-
-        return traceableConfigurationGetResponseDTO;
+       
+        return response;
     }
 
 }
