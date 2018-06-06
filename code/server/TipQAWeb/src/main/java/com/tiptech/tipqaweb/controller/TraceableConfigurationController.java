@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
@@ -372,13 +374,32 @@ public class TraceableConfigurationController {
         return response;
     }
     
-    @RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
+    @RequestMapping(value = "/tc/list", method = RequestMethod.PUT)
+    public TcConfigListResponseDTO traceableConfigurationList(@RequestBody TcListRequestDTO request) throws Exception {
+        TcConfigListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTcList(request);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcConfigListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+ 	@RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
         TraceableIndenturedViewResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = traceableConfigurationListService.getTraceableIndenturedView(req);
             }
+
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TraceableIndenturedViewResponseDTO();

@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
@@ -697,6 +699,22 @@ public class LookupController {
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
 
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getDepartmentNumber", method = RequestMethod.PUT)
+    public FindFormDepartmentListResponseDTO getProjectCodesPerModule(@RequestBody FindFormDepartmentListRequestDTO req) {
+        FindFormDepartmentListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getDepartmentNumber(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormDepartmentListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
     

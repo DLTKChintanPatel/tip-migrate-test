@@ -1,0 +1,63 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Anand
+ */
+
+@Repository(value = "DepartmentDAO")
+@Transactional
+public class DepartmentDAO extends BaseDAO {
+
+    public List<GDepartments> getDepartmentNumber(List<String> businessUnitList, FindFormDepartmentListRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GDepartments.class);
+        
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(req.getDeptCode())){
+            if(req.getDeptCode().contains("%") || req.getDeptCode().contains("_")){
+                cr.add(Restrictions.like("deptCode", req.getDeptCode()));
+            }else{
+                cr.add(Restrictions.eq("deptCode", req.getDeptCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getDeptName())){
+            if(req.getDeptName().contains("%") || req.getDeptName().contains("_")){
+                cr.add(Restrictions.like("deptName", req.getDeptName()));
+            }else{
+                cr.add(Restrictions.eq("deptName", req.getDeptName()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDeptNumber())){
+            if(req.getDeptNumber().contains("%") || req.getDeptNumber().contains("_")){
+                cr.add(Restrictions.like("deptNumber", req.getDeptNumber()));
+            }else{
+                cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
+            } 
+        }
+        
+        List<GDepartments> departmentCodes = cr.list();
+        
+        return departmentCodes;
+    }
+    
+}
