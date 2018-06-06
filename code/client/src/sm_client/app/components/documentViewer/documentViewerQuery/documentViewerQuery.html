@@ -33,10 +33,14 @@
                 </div>
                 <label for="customer">{{vm.vari[0].CUSTOMER}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.customer">
-                <label for="author">{{vm.vari[0].AUTHOR}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.author">
-                <label for="owner">{{vm.vari[0].OWNER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.owner">
+                <div class="has-feedback">
+                    <label for="author">{{vm.vari[0].AUTHOR}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.author"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>    
+                <div class="has-feedback">
+                    <label for="owner">{{vm.vari[0].OWNER}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.owner"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>    
                 <label for="dateCreated">{{vm.vari[0].DATE_CREATED}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.dateCreated">
                 <label for="dateReleased">{{vm.vari[0].DATE_RELEASED}}</label>

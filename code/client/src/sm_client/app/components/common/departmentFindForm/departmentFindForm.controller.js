@@ -4,7 +4,6 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class DepartmentFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -32,7 +31,7 @@ class DepartmentFindFormController{
     }
 
     findDepartmentCodes(){
-        angular.element('#fndContResult').trigger('click');
+        angular.element('#fndContListTab').trigger('click');
         this.departmentListGridData = [];
         let params ={
             deptNumber: this.findForm.departmentNumber ? this.findForm.departmentNumber : null,

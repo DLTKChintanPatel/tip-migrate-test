@@ -17,10 +17,11 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import DepartmentFindForm from '../../common/departmentFindForm/departmentFindForm';
+import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
 let documentViewerQuery = angular.module('documentViewerQuery', [
     'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     'locationfindform','factoryfindform', 'departmentfindform'
+     'locationfindform','factoryfindform', 'departmentfindform', 'loginidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
