@@ -608,7 +608,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         this.setElementState( "detailTaskPlanReq", this.caType.allowTypeEditTaskPlanReq, this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
         this.setElementState( "causeCode", "F", "O", "T" );
-        this.setElementState( "correctCode", "F", "O", this.caLineItem.detailTaskPlanReq );
+        this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
         this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
         this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
         let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
@@ -651,7 +651,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     saveData ( cleanup ) {
-        if ( this.validateCaLines() ) {
+        if ( this.validateRequiredFields() ) {
             let caLineList = angular.copy( this.caData.calineCaCo );
             for ( var i = 0; i < caLineList.length; i++ ) {
                 caLineList[i].actionDueDate = this.dateToFrmtDate( caLineList[i].actionDueDate );
@@ -901,9 +901,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            this.lookUpUIElementById.correctCode.isReadOnly = true;
-        } else {
-            this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
+        //     this.lookUpUIElementById.correctCode.isReadOnly = true;
+        // } else {
+        //     this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
         }
         this.enableDisableFields();
     }
@@ -987,15 +987,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     process () {
         this.saveData().then( () => {
             this.processToWA();
-            // if ( this.validateCaLines() ) {
-            //     this.processToWA();
-            // } else if ( this.savedDataWarningMsgs.length > 0 ) {
-            //     this.showNextWarningMessage();
-            // }
         } );
     }
 
-    validateCaLines () {
+    validateRequiredFields () {
         this.warningMessage = '';
         this.savedDataWarningMsgs = [];
 
@@ -1015,7 +1010,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             if ( this.caType.fillCcWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].causeCode ) ) {
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
             }
-            if ( this.caType.fillCaWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctCode ) ) {
+            if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && this.caType.fillCaWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctCode ) ) {
                 this.warningMessage = this.vari[0].CORRECTIVE_ACTION_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
             }
             if ( this.lookUpUIElementById.costOfQuality.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].costOfQuality ) ) {
@@ -1025,15 +1020,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.warningMessage = this.vari[0].SUBTIER_SUPPLIER_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
             }
 
-            if ( this.lookUpUIElementById.causeDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].causeMtsn ) ) {
+            if ( this.lookUpUIElementById.causeDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].causeDescription ) ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.causeDescription.displayLabelID] );
             }
-            if ( this.lookUpUIElementById.correctiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].correctMtsn ) ) {
+            if ( this.lookUpUIElementById.correctiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].correctiveActionDescription ) ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.correctiveActionDescription.displayLabelID] );
             }
-            if ( this.lookUpUIElementById.preventiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].preventMtsn ) ) {
+            if ( this.lookUpUIElementById.preventiveActionDescription.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].preventiveActionDescription ) ) {
                 this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById.preventiveActionDescription.displayLabelID] );
             }
@@ -1047,13 +1042,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         // now create warning message list for "M" (warning message) types that can be skipped by user
         if ( !this.userAcceptedAllWarnings ) {
             for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
-                if ( this.caType.mustEnterCauseDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].causeMtsn ) ) {
+                if ( this.caType.mustEnterCauseDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].causeDescription ) ) {
                     this.savedDataWarningMsgs.push( "causeDescription" );
                 }
-                if ( this.caType.mustEnterCaDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctMtsn ) ) {
+                if ( this.caType.mustEnterCaDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctiveActionDescription ) ) {
                     this.savedDataWarningMsgs.push( "correctiveActionDescription" );
                 }
-                if ( this.caType.mustEnterCaDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].preventMtsn ) ) {
+                if ( this.caType.mustEnterCaDesc == "M" && this.isNullOrEmpty( this.caData.calineCaCo[i].preventiveActionDescription ) ) {
                     this.savedDataWarningMsgs.push( "preventiveActionDescription" );
                 }
             }

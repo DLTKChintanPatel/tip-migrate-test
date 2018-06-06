@@ -36,6 +36,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.canEditThisStatus = false;
         this.savedDataWarningMsgs = [];
         this.userAcceptedAllWarnings = false;
+        this.userAcceptedClientWarnings = false;
         this.domain.setProcessEnabled( false ); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
 
         $scope.$on( 'tip:logout', () => {
@@ -210,6 +211,8 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     dataModified () {
+        this.userAcceptedAllWarnings = false;
+        this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
     }
 
@@ -665,12 +668,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 "elementType":       "date",
                 "displayLabelID":    "DATE_EXTENDED",
                 "isVisible":         true,
-                "isReadOnly":        true,
+                "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "caRecord",
                 "bindValue":         "caExtension",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "extensionDateModified",
             },
             {
                 "id":                "dateIdentified",
@@ -741,7 +744,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName":    "caRecord",
                 "bindValue":         "caFactoryCode",
                 "dropdownselection": "factoryList",
-                "ngClickEventName":  "openFactoryFindForm",
+                "ngClickEventName":  this.caData.caTypes.useCaTypeToFactory == "T" ? null : "openFactoryFindForm",
             },
             {
                 "id":               "caProgramcode",
@@ -1148,33 +1151,22 @@ class CaIdentificationController extends CorrectiveActionController {
     saveData ( cleanup ) {
         if ( this.validateRequiredFields() ) {
             if ( this.isPoValid ) {
-                // ?? this.caRecord.caSupplier = this.caRecord.caSupplier;
                 this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
                 this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
                 this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
-                // let coRecordParams = angular.copy( this.caRecord );
                 let coRecordParams = {};
                 coRecordParams.correct = angular.copy( this.caRecord );
 
                 var siteCodeList = this.caRecord.siteCodeList;
                 var locationCodeList = this.caRecord.locationCodeList;
                 super.formatDatesDB( coRecordParams.correct );
-                // if ( coRecordParams.dateIdentified ) {
-                //     coRecordParams.dateIdentified = this.dateToFrmtDate( coRecordParams.dateIdentified );
-                // } else {
-                //     coRecordParams.dateIdentified = $( '#dateIdentified' ).val() ? $( '#dateIdentified' ).val() : null;
-                // }
-                // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
-                // coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate( coRecordParams.dateResponseReceived ) : null;
-                // coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate( coRecordParams.caExtension ) : null;
-                // coRecordParams.customerDueDate = coRecordParams.customerDueDate ? this.dateToFrmtDate( coRecordParams.customerDueDate ) : null;
-                // coRecordParams.dateSubmitToCust = coRecordParams.dateSubmitToCust ? this.dateToFrmtDate( coRecordParams.dateSubmitToCust ) : null;
 
                 coRecordParams.loginId = this.userData.loginId;
-                coRecordParams.isCaCreating = coRecordParams.casn ? false : true;
+                coRecordParams.isCaCreating = coRecordParams.correct.casn ? false : true;
                 coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
                 coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                 coRecordParams.businessUnit = this.userData.businessUnit;
+                coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
 
                 if ( cleanup ) {
                     if ( !coRecordParams.isCaCreating ) {
@@ -1320,6 +1312,8 @@ class CaIdentificationController extends CorrectiveActionController {
         this.validData = true;
         this.focusId = "";
         let self = this;
+        this.warningMessage = '';
+        this.savedDataWarningMsgs = [];
 
         self.criticalView.forEach( function ( element ) {
             self.isElementValid( element );
@@ -1342,6 +1336,19 @@ class CaIdentificationController extends CorrectiveActionController {
             return false;
         }
 
+        // now create warning message list for "M" (warning message) types that can be skipped by user
+        if ( !this.userAcceptedClientWarnings ) {
+            if ( this.caType.priorityValidate == "O" && this.caType.priorityRatingValidate == "M" && this.isNullOrEmpty( this.caRecord.caPriority ) ) {
+                this.savedDataWarningMsgs.push( "caPriority" );
+            }
+        }
+
+        if ( this.savedDataWarningMsgs.length > 0 ) {
+            this.showNextWarningMessage();
+            return false;
+        } else {
+            this.userAcceptedClientWarnings = true;
+        }
         return true;
     }
 
@@ -1373,7 +1380,11 @@ class CaIdentificationController extends CorrectiveActionController {
             angular.element( '#warningMessYesNoCaIdent' ).modal( 'show' );
             return false;
         } else {
-            this.userAcceptedAllWarnings = true;
+            if ( !this.userAcceptedClientWarnings ) {
+                this.userAcceptedClientWarnings = true;
+            } else {
+                this.userAcceptedAllWarnings = true;
+            }
             this.saveData();
             return true;
         }
@@ -1538,7 +1549,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.setElementState( "caLocation", this.caType.lockLocationFld, this.caType.locationValidate, "F" );
         this.setElementState( "caPartCriticality", "F", this.caType.partCriticalityValidate, "F" );
         this.setElementState( "caPn", this.caType.lockPnFld, this.caType.pnValidate, "F" );
-        this.setElementState( "caPriority", "F", this.caType.priorityValidate, ( this.caType.requirePriorityRating == "P" ) ? "T" : "F" );
+        this.setElementState( "caPriority", "F", this.caType.priorityValidate, ( this.caType.priorityRatingValidate == "P" ) ? "T" : "F" );
         this.setElementState( "caSummary", "F", "O", this.caType.forceCaSummary );
         this.setElementState( "caSupPn", "F", this.caType.supplierPartValidate, "F" );
         this.setElementState( "customerCanumber", "F", this.caType.custCaNumberValidate, ( this.caType.requireCanumber == "P" ) ? "T" : "F" );
@@ -1685,7 +1696,7 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if ( event ) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if ( !this.isFromCaUIConfig && !this.caRecord.casn && !this.continueWithoutSaving ) {
+                    if ( !this.isFromCaUIConfig && this.caRecord && !this.caRecord.casn && !this.continueWithoutSaving ) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -1737,6 +1748,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caCommodity = selectedRow[0].commRefNum;
         this.caRecord.caModelNumber = selectedRow[0].modelNumber;
         this.caRecord.mslLevel = selectedRow[0].mslLevel;
+        this.dataModified();
     }
 
     insertPoNumber () {
@@ -1747,6 +1759,7 @@ class CaIdentificationController extends CorrectiveActionController {
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
         this.caRecord.caPo = selectedRow[0].poNumber;
+        this.dataModified();
     }
 
     openProgramFindForm () {
@@ -1764,6 +1777,7 @@ class CaIdentificationController extends CorrectiveActionController {
     programFindFormGridClickOK ( programRowData ) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.caRecord.caProgramcode = programRowData[0].programCode;
+        this.dataModified();
     }
 
     projectFindForm () {
@@ -1774,6 +1788,7 @@ class CaIdentificationController extends CorrectiveActionController {
     projectFindFormGridClickOK ( projectRowData ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.caRecord.caProject = projectRowData[0].project;
+        this.dataModified();
     }
 
     openFactoryFindForm () {
@@ -1784,6 +1799,7 @@ class CaIdentificationController extends CorrectiveActionController {
     factoryFindFormGridClickOK ( factoryRowData ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
         this.caRecord.caFactoryCode = factoryRowData[0].factoryCode;
+        this.dataModified();
     }
 
     openProductGroupFindForm () {
@@ -1819,6 +1835,7 @@ class CaIdentificationController extends CorrectiveActionController {
     locationFindFormGridClickOK ( RowData ) {
         angular.element( '#locationQuery' ).modal( 'hide' );
         this.caRecord.caLocation = RowData[0].locateCode;
+        this.dataModified();
     }
 
     openContractFindForm () {
@@ -1886,6 +1903,23 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.mfgPartNumber = selectedRow.mfgPartNumber;
             this.dataModified();
         }
+    }
+
+    extensionDateModified () {
+        this.dataModified();
+        this.dateExtendedComments = "";
+        if ( this.caType.promptDateExtendedComment == "T" ) {
+            angular.element( '#addCommentsCaIdent' ).modal( 'show' );
+        }
+    }
+
+    extendedCommentsOk () {
+        return ( this.caType.requireDateExtendedComment == "F" || this.dateExtendedComments != "" );
+    }
+
+    extendedCommentsOkClick () {
+        angular.element( '#addCommentsCaIdent' ).modal( 'hide' );
+        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + this.caRecord.caExtension.toString() + '\r\n' + this.dateExtendedComments;
     }
 
     drilldownSupervisor () {
