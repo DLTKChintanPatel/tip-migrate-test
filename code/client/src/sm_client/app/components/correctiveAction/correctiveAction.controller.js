@@ -297,27 +297,46 @@ class CorrectiveActionController extends ComponentController {
 
     formatDatesUX ( caRecord ) {
         if ( caRecord ) {
-            caRecord.dateIdentified = caRecord.dateIdentified ? this.frmtDateToDate( caRecord.dateIdentified ) : null;
-            caRecord.caDateReq = caRecord.caDateReq ? this.frmtDateToDate( caRecord.caDateReq ) : null;
-            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.frmtDateToDate( caRecord.dateResponseReceived ) : null;
-            caRecord.caExtension = caRecord.caExtension ? this.frmtDateToDate( caRecord.caExtension ) : null;
-            caRecord.customerDueDate = caRecord.customerDueDate ? this.frmtDateToDate( caRecord.customerDueDate ) : null;
-            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.frmtDateToDate( caRecord.dateSubmitToCust ) : null;
-            caRecord.dateModified = caRecord.dateModified ? this.frmtDateToDate( caRecord.dateModified ) : null;
+            caRecord.caActionBy = caRecord.caActionBy ? this.frmtDateToDate( caRecord.caActionBy ) : null;
             caRecord.caDateCreat = caRecord.caDateCreat ? this.frmtDateToDate( caRecord.caDateCreat ) : null;
+            caRecord.caDateEff = caRecord.caDateEff ? this.frmtDateToDate( caRecord.caDateEff ) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? this.frmtDateToDate( caRecord.caDateReq ) : null;
+            caRecord.caDAnswer = caRecord.caDAnswer ? this.frmtDateToDate( caRecord.caDAnswer ) : null;
+            caRecord.caEffectivity = caRecord.caEffectivity ? this.frmtDateToDate( caRecord.caEffectivity ) : null;
+            caRecord.caExtension = caRecord.caExtension ? this.frmtDateToDate( caRecord.caExtension ) : null;
+            caRecord.caFlwActionDue = caRecord.caFlwActionDue ? this.frmtDateToDate( caRecord.caFlwActionDue ) : null;
+            caRecord.caFlwDate = caRecord.caFlwDate ? this.frmtDateToDate ( caRecord.caFlwDate ) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? this.frmtDateToDate( caRecord.customerDueDate ) : null;
+            caRecord.dateEffectVerified = caRecord.dateEffectVerified ? this.frmtDateToDate( caRecord.dateEffectVerified ) : null;
+            caRecord.dateIdentified = caRecord.dateIdentified ? this.frmtDateToDate( caRecord.dateIdentified ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.frmtDateToDate( caRecord.dateModified ) : null;
+            caRecord.datePcaVerified = caRecord.datePcaVerified ? this.frmtDateToDate( caRecord.datePcaVerified ) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.frmtDateToDate( caRecord.dateResponseReceived ) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.frmtDateToDate( caRecord.dateSubmitToCust ) : null;
+            caRecord.flwDateModified = caRecord.flwDateModified ? this.frmtDateToDate( caRecord.flwDateModified ) : null;
         }
     }
 
     formatDatesDB ( caRecord ) {
         if ( caRecord ) {
-            caRecord.dateIdentified = caRecord.dateIdentified ? this.dateToFrmtDate( caRecord.dateIdentified ) : null;
-            caRecord.caDateReq = caRecord.caDateReq ? this.dateToFrmtDate( caRecord.caDateReq ) : null;
-            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.dateToFrmtDate( caRecord.dateResponseReceived ) : null;
-            caRecord.caExtension = caRecord.caExtension ? this.dateToFrmtDate( caRecord.caExtension ) : null;
-            caRecord.customerDueDate = caRecord.customerDueDate ? this.dateToFrmtDate( caRecord.customerDueDate ) : null;
-            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
-            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.caActionBy = caRecord.caActionBy ? this.dateToFrmtDate( caRecord.caActionBy ) : null;
             caRecord.caDateCreat = caRecord.caDateCreat ? this.dateToFrmtDate( caRecord.caDateCreat ) : null;
+            caRecord.caDateEff = caRecord.caDateEff ? this.dateToFrmtDate( caRecord.caDateEff ) : null;
+            caRecord.caDateReq = caRecord.caDateReq ? this.dateToFrmtDate( caRecord.caDateReq ) : null;
+            caRecord.caDAnswer = caRecord.caDAnswer ? this.dateToFrmtDate( caRecord.caDAnswer ) : null;
+            caRecord.caEffectivity = caRecord.caEffectivity ? this.dateToFrmtDate( caRecord.caEffectivity ) : null;
+            caRecord.caExtension = caRecord.caExtension ? this.dateToFrmtDate( caRecord.caExtension ) : null;
+            caRecord.caFlwActionDue = caRecord.caFlwActionDue ? this.dateToFrmtDate( caRecord.caFlwActionDue ) : null;
+            caRecord.caFlwDate = caRecord.caFlwDate ? this.dateToFrmtDate ( caRecord.caFlwDate ) : null;
+            caRecord.customerDueDate = caRecord.customerDueDate ? this.dateToFrmtDate( caRecord.customerDueDate ) : null;
+            caRecord.dateEffectVerified = caRecord.dateEffectVerified ? this.dateToFrmtDate( caRecord.dateEffectVerified ) : null;
+            caRecord.dateIdentified = caRecord.dateIdentified ? this.dateToFrmtDate( caRecord.dateIdentified ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.dateModified = caRecord.dateModified ? this.dateToFrmtDate( caRecord.dateModified ) : null;
+            caRecord.datePcaVerified = caRecord.datePcaVerified ? this.dateToFrmtDate( caRecord.datePcaVerified ) : null;
+            caRecord.dateResponseReceived = caRecord.dateResponseReceived ? this.dateToFrmtDate( caRecord.dateResponseReceived ) : null;
+            caRecord.dateSubmitToCust = caRecord.dateSubmitToCust ? this.dateToFrmtDate( caRecord.dateSubmitToCust ) : null;
+            caRecord.flwDateModified = caRecord.flwDateModified ? this.dateToFrmtDate( caRecord.flwDateModified ) : null;
         }
     }
 
