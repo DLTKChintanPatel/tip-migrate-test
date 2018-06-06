@@ -744,7 +744,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "dataSourceName":    "caRecord",
                 "bindValue":         "caFactoryCode",
                 "dropdownselection": "factoryList",
-                "ngClickEventName":  "openFactoryFindForm",
+                "ngClickEventName":  this.caData.caTypes.useCaTypeToFactory == "T" ? null : "openFactoryFindForm",
             },
             {
                 "id":               "caProgramcode",
@@ -1748,6 +1748,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caCommodity = selectedRow[0].commRefNum;
         this.caRecord.caModelNumber = selectedRow[0].modelNumber;
         this.caRecord.mslLevel = selectedRow[0].mslLevel;
+        this.dataModified();
     }
 
     insertPoNumber () {
@@ -1758,6 +1759,7 @@ class CaIdentificationController extends CorrectiveActionController {
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
         this.caRecord.caPo = selectedRow[0].poNumber;
+        this.dataModified();
     }
 
     openProgramFindForm () {
@@ -1775,6 +1777,7 @@ class CaIdentificationController extends CorrectiveActionController {
     programFindFormGridClickOK ( programRowData ) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.caRecord.caProgramcode = programRowData[0].programCode;
+        this.dataModified();
     }
 
     projectFindForm () {
@@ -1785,6 +1788,7 @@ class CaIdentificationController extends CorrectiveActionController {
     projectFindFormGridClickOK ( projectRowData ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.caRecord.caProject = projectRowData[0].project;
+        this.dataModified();
     }
 
     openFactoryFindForm () {
@@ -1795,6 +1799,7 @@ class CaIdentificationController extends CorrectiveActionController {
     factoryFindFormGridClickOK ( factoryRowData ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
         this.caRecord.caFactoryCode = factoryRowData[0].factoryCode;
+        this.dataModified();
     }
 
     openProductGroupFindForm () {
@@ -1830,6 +1835,7 @@ class CaIdentificationController extends CorrectiveActionController {
     locationFindFormGridClickOK ( RowData ) {
         angular.element( '#locationQuery' ).modal( 'hide' );
         this.caRecord.caLocation = RowData[0].locateCode;
+        this.dataModified();
     }
 
     openContractFindForm () {
