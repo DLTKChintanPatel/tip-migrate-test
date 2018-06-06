@@ -21,6 +21,9 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
+        this.isDataValid = false;
+        this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "caTaskPlan tip:logout" );
             this.removeOrAddListeners( false );
@@ -125,11 +128,11 @@ class CaTaskPlanController extends CorrectiveActionController {
             "pageSize": 8
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
-        superCustomizeColumns( columns );
-        if(refreshColumnOnly){
-            return;
-        }
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
+            if ( refreshColumnOnly ) {
+                return;
+            }
             $.each( columns, function ( index, col ) {
                 if ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) {
                     if ( col.dataField === 'caLetter' ) {
@@ -241,7 +244,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
                             this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                            angular.element( '#warningMess' ).modal( 'show' );
+                            angular.element( '#warningMessCaTask' ).modal( 'show' );
                         }
                         d.reject();
                     } else {
@@ -273,7 +276,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                     } else {
                         this.warningMessage = this.vari[0][message];
                     }
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element( '#warningMessCaTask' ).modal( 'show' );
                 } else {
                     this.caTaskPlanGridData = data.caTaskPlans;
                     this.store = new DevExpress.data.ArrayStore( {
@@ -283,13 +286,14 @@ class CaTaskPlanController extends CorrectiveActionController {
                     this.resetRevisionFlag();
                     if ( message && messageType === 'INFO' ) {
                         this.warningMessage = this.vari[0][message];
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaTask' ).modal( 'show' );
                     }
                 }
             } );
     }
 
     updateViews () {
+        $log.info( "updateViews" );
         let row = this.getSelectedRow();
         if ( row ) {
             this.updateMemoText( row );
@@ -299,13 +303,45 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
     }
 
+    validateRequiredFields () {
+        $log.info( "validateRequiredFields" );
+        if ( !this.isDataValid ) {
+            if ( !this.followElement.isReadOnly && this.caRecord.caStatus === 'WFL' && this.isNullOrEmpty( this.followupText ) && this.caData.caTypes.reqFollowupCommentTask != 'N' ) {
+                if ( this.caData.caTypes.reqFollowupCommentTask === 'M' ) {
+                    this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+                    this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
+                    angular.element( '#warningMessYesNoCaTask' ).modal( 'show' );
+                }
+                if ( this.caData.caTypes.reqFollowupCommentTask === 'P' ) {
+                    this.warningMessage = this.vari[0].FOLLOW_UP_COMMENTS_REQUIRED;
+                    angular.element( '#warningMessCaTask' ).modal( 'show' );
+                }
+            } else {
+                this.isDataValid = true;
+            }
+        }
+
+        return ( this.isDataValid );
+    }
+
+    clickWarningYes () {
+        this.isDataValid = true;
+        angular.element( '#warningMessYesNoCaTask' ).modal( 'hide' );
+    }
+
+    clickWarningNo () {
+        angular.element( '#warningMessYesNoCaTask' ).modal( 'hide' );
+    }
+
     saveAndNavBack () {
-        let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
-        dataGrid.saveEditData().then( () => {
-            this.saveTaskPlans().then( () => {
-                this.changeStateOnSaveOrCancel();
+        if ( this.validateRequiredFields () ) {
+            let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
+            dataGrid.saveEditData().then( () => {
+                this.saveTaskPlans().then( () => {
+                    this.changeStateOnSaveOrCancel();
+                } );
             } );
-        } );
+        }
     }
 
     cancelAndNavBack () {
@@ -321,6 +357,7 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateMemoText ( rowData ) {
+        $log.info( "updateMemoText" );
         if ( rowData ) {
             let taskPlanTextReqDto = {
                 "moduleType":   "CA",
@@ -387,7 +424,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                         } else {
                             this.warningMessage = this.vari[0][message];
                         }
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element( '#warningMessCaTask' ).modal( 'show' );
                     } else {
                         if ( data.caTaskPlans ) {
                             this.caTaskPlanGridData = data.caTaskPlans;

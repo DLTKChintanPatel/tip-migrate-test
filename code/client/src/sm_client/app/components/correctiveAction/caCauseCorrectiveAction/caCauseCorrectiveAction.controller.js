@@ -608,7 +608,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
         this.setElementState( "detailTaskPlanReq", this.caType.allowTypeEditTaskPlanReq, this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
         this.setElementState( "causeCode", "F", "O", "T" );
-        this.setElementState( "correctCode", "F", "O", this.caLineItem.detailTaskPlanReq );
+        this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
         this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
         this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
         let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
@@ -901,9 +901,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
-            this.lookUpUIElementById.correctCode.isReadOnly = true;
-        } else {
-            this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
+        //     this.lookUpUIElementById.correctCode.isReadOnly = true;
+        // } else {
+        //     this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
         }
         this.enableDisableFields();
     }
@@ -1010,7 +1010,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             if ( this.caType.fillCcWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].causeCode ) ) {
                 this.warningMessage = this.vari[0].CAUSE_CODE_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
             }
-            if ( this.caType.fillCaWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctCode ) ) {
+            if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && this.caType.fillCaWca == "T" && this.isNullOrEmpty( this.caData.calineCaCo[i].correctCode ) ) {
                 this.warningMessage = this.vari[0].CORRECTIVE_ACTION_REQUIRED + ' ' + this.caData.calineCaCo[i].caLetter;
             }
             if ( this.lookUpUIElementById.costOfQuality.isRequired && this.isNullOrEmpty( this.caData.calineCaCo[i].costOfQuality ) ) {
