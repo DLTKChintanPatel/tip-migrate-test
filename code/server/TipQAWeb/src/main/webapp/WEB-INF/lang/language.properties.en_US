@@ -2260,7 +2260,7 @@ SHOW_OBSOLETE_DOC = Show Obsolete Documents
 SHOW_DOC_USED_AS_TEMPLATES = Show Documents to be used as Templates
 SHOW_PARENTS = Show Parents
 FIND_DEPARTMENT  = Find Department
-DEPARTMENT_NAME = Department  Name<<<<<<< .mine
+DEPARTMENT_NAME = Department  Name
 SHOW_SUPERSEDED_DOC = Show Superseded Documents
 SHOW_OBSOLETE_DOC = Show Obsolete Documents
 SHOW_DOC_USED_AS_TEMPLATES = Show Documents to be used as Templates
@@ -2268,10 +2268,5 @@ SHOW_PARENTS = Show Parents
 FIND_DEPARTMENT  = Find Department
 DEPARTMENT_NAME = Department  Name
 =======
-
-
-
-
-
-
->>>>>>> .theirs
+FOLLOW_UP_COMMENTS_REQUIRED = Follow Up Comments are required
+DATE_EXTENDED_COMMENTS_REQUIRED = Date Extended Comments Required
