@@ -20,7 +20,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.canEditThisStatus = false;
         this.savedDataWarningMsgs = [];
-        this.userAcceptedAllWarnings = false;
+        this.userAcceptedClientWarnings = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "caFollowUp tip:logout" );
@@ -462,7 +462,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     dataModified () {
-        this.userAcceptedAllWarnings = false;
+        this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
     }
 
@@ -521,7 +521,7 @@ class CaFollowUpController extends CorrectiveActionController {
         }
 
         // now create warning message list for "M" (warning message) types that can be skipped by user
-        if ( !this.userAcceptedAllWarnings ) {
+        if ( !this.userAcceptedClientWarnings ) {
             if ( this.caType.reqFollowupComment == "M" && this.isNullOrEmpty( this.caRecord.followupText ) ) {
                 this.savedDataWarningMsgs.push( "followupText" );
             }
@@ -566,7 +566,7 @@ class CaFollowUpController extends CorrectiveActionController {
             angular.element( '#warningMessYesNoCaFlw' ).modal( 'show' );
             return false;
         } else {
-            this.userAcceptedAllWarnings = true;
+            this.userAcceptedClientWarnings = true;
             this.saveData();
             return true;
         }
@@ -580,7 +580,7 @@ class CaFollowUpController extends CorrectiveActionController {
             coRecordParams.loginId = this.userData.loginId;
             coRecordParams.isCaCreating = false;
             coRecordParams.isCaUpdating = true;
-            coRecordParams.userAcceptedAllWarnings = true; // don't want to validate Identification values again
+            coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
             coRecordParams.businessUnit = this.userData.businessUnit;
             coRecordParams.followupText = this.caRecord.followupText;
             coRecordParams.effectivenessText = this.caRecord.effectivenessText;
