@@ -1878,7 +1878,7 @@ public class CorrectiveActionService {
         ValidationType validation;
 
         validation = ValidationType.fromString(aType.getFactryCdValidate());
-        resultPair = validationService.validateFactory(aCorrect.getCaFactoryCode(), businessUnit, validation);
+        resultPair = validationService.validateFactory(aCorrect.getCaFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.CA);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caFactoryCode", validation.getText());
         }

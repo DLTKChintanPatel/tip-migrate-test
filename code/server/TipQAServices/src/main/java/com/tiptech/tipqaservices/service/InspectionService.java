@@ -2752,7 +2752,7 @@ public class InspectionService {
         addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
         
         validationType = ValidationType.fromString(ipType.getFactoryValidate());
-        resultPair = validationService.validateFactory(rec.getFactoryCode(), businessUnit, validationType);
+        resultPair = validationService.validateFactory(rec.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP);
         addThisFailure( fails, resultPair, validationType, "factoryCode", warningsAccepted );
         
         validationType = ValidationType.fromString(ipType.getLocationValidate());
