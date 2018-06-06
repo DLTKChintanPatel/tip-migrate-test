@@ -665,12 +665,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 "elementType":       "date",
                 "displayLabelID":    "DATE_EXTENDED",
                 "isVisible":         true,
-                "isReadOnly":        true,
+                "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "caRecord",
                 "bindValue":         "caExtension",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "extensionDateModified",
             },
             {
                 "id":                "dateIdentified",
@@ -1171,10 +1171,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 // coRecordParams.dateSubmitToCust = coRecordParams.dateSubmitToCust ? this.dateToFrmtDate( coRecordParams.dateSubmitToCust ) : null;
 
                 coRecordParams.loginId = this.userData.loginId;
-                coRecordParams.isCaCreating = coRecordParams.casn ? false : true;
+                coRecordParams.isCaCreating = coRecordParams.correct.casn ? false : true;
                 coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
                 coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
                 coRecordParams.businessUnit = this.userData.businessUnit;
+                coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
 
                 if ( cleanup ) {
                     if ( !coRecordParams.isCaCreating ) {
@@ -1886,6 +1887,23 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.mfgPartNumber = selectedRow.mfgPartNumber;
             this.dataModified();
         }
+    }
+
+    extensionDateModified () {
+        this.dataModified();
+        this.dateExtendedComments = "";
+        if ( this.caType.promptDateExtendedComment == "T" ) {
+            angular.element( '#addCommentsCaIdent' ).modal( 'show' );
+        }
+    }
+
+    extendedCommentsOk () {
+        return ( this.caType.requireDateExtendedComment == "F" || this.dateExtendedComments != "" );
+    }
+
+    extendedCommentsOkClick () {
+        angular.element( '#addCommentsCaIdent' ).modal( 'hide' );
+        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + this.caRecord.caExtension.toString() + '\r\n' + this.dateExtendedComments;
     }
 
     drilldownSupervisor () {
