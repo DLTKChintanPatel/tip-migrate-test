@@ -852,8 +852,13 @@ public class CorrectiveActionService {
             caRecord.setFirstPassYield("U");
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
         }
-            caRecord.setWhoModified(req.getLoginId());
-            caRecord.setDateModified(dateUtils.getCurrentDBDate());
+            if ("WFL".equals(caRecord.getCaStatus())) {
+                caRecord.setFlwWhoModified(req.getLoginId());
+                caRecord.setFlwDateModified(dateUtils.getCurrentDBDate());
+            } else {
+                caRecord.setWhoModified(req.getLoginId());
+                caRecord.setDateModified(dateUtils.getCurrentDBDate());
+            }
             caRecord.setRevision(caRecord.getRevision() + 1);
     }
 
