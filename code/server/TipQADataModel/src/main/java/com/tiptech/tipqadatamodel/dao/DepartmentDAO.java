@@ -9,8 +9,6 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -27,8 +25,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "DepartmentDAO")
 @Transactional
 public class DepartmentDAO extends BaseDAO {
-    
-    final static Logger logger = LogManager.getLogger(RiTransactDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
