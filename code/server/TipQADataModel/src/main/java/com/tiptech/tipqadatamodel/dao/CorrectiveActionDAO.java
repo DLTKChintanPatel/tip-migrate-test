@@ -203,7 +203,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.CA_FLW_OK, \n");
             sql.append("CORRECT.CA_FLW_DATE, \n");
             sql.append("CORRECT.CA_EXTENSION, \n");
-            sql.append("CORRECT.FACTORY_CODE, \n");
+            sql.append("CORRECT.CA_FACTORY_CODE, \n");
             sql.append("CORRECT.CA_LOCATION, \n");
             sql.append("CORRECT.CA_PN_REV, \n");
             sql.append("CORRECT.CA_PROGRAMCODE, \n");
@@ -311,7 +311,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setCaFlwOk((String) item[39]);
                 ca.setCaFlwDate((Date) item[40]);
                 ca.setCaExtension((Date) item[41]);
-                ca.setFactoryCode((String) item[42]);
+                ca.setCaFactoryCode((String) item[42]);
                 ca.setCaLocation((String) item[43]);
                 ca.setCaPnRev((String) item[44]);
                 ca.setCaProgramcode((String) item[45]);

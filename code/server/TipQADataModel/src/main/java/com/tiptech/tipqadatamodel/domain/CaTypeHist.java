@@ -9,7 +9,6 @@ import java.util.Date;
  */
 public class CaTypeHist  implements java.io.Serializable {
 
-
      private long caTypeHistPk;
      private String type;
      private long typeRev;
@@ -231,6 +230,7 @@ public class CaTypeHist  implements java.io.Serializable {
      private String editTaskPlanDateComplete;
      private String limitReassignToAuthor;
      private String calcWflDueWithDefFlwDays;
+     private String subtierSupplierValidate;
 
     public CaTypeHist() {
     }
@@ -2193,9 +2193,11 @@ public class CaTypeHist  implements java.io.Serializable {
         this.calcWflDueWithDefFlwDays = calcWflDueWithDefFlwDays;
     }
 
+    public String getSubtierSupplierValidate() {
+        return subtierSupplierValidate;
+    }
 
-
-
+    public void setSubtierSupplierValidate(String subtierSupplierValidate) {
+        this.subtierSupplierValidate = subtierSupplierValidate;
+    }
 }
-
-
