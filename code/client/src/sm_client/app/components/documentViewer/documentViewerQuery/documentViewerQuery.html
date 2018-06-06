@@ -92,8 +92,10 @@
                     <label for="customer">{{vm.vari[0].CUSTOMER}}</label>
                     <input class="form-control  text-uppercase input-sm" id="customer" ng-model="vm.dataObject.customer"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                 </div>
-                <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.supplier">
+                <div class="has-feedback">
+                    <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.supplier"><span ng-click="vm.openCaSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
                 <label for="siteCode">{{vm.vari[0].SITE_CODE}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.siteCode">
                 <div style="margin: 0.8em 0em 0.5em 0em">

@@ -31,7 +31,7 @@ class DepartmentFindFormController{
     }
 
     findDepartmentCodes(){
-        angular.element('#fndContListTab').trigger('click');
+        angular.element('#fndDeptListTab').trigger('click');
         this.departmentListGridData = [];
         let params ={
             deptNumber: this.findForm.departmentNumber ? this.findForm.departmentNumber : null,
@@ -125,7 +125,7 @@ class DepartmentFindFormController{
 }
 
 export function openDepartmentFindForm(pageScope, type){
-    angular.element('#fndContQuery').trigger('click');
+    angular.element('#fndDeptQuery').trigger('click');
     parentScope = pageScope;
     openTab(event, 'findDepartmentQuery');
 }
