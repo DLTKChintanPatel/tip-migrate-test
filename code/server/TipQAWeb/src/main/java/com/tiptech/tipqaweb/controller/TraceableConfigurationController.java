@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDT
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
@@ -379,9 +381,28 @@ public class TraceableConfigurationController {
             if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getTcList(request);
             }
+
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+ 	@RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
+    public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
+        TraceableIndenturedViewResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = traceableConfigurationListService.getTraceableIndenturedView(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TraceableIndenturedViewResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

@@ -16,11 +16,15 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
+import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -32,6 +36,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 
@@ -584,6 +589,42 @@ public class TraceableConfigurationListService {
         return snUpperLevel;
     }
     
+    public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(TraceableIndenturedViewRequestDTO req) throws IllegalAccessException, InvocationTargetException{
+        TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
+        List<TraceableIndenturedTreeView> responseList = new ArrayList<>();
+        
+        //get initail upperLevel record
+        SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
+        
+        responseList = traceableConfigurationTree(upperLevel, null);
+        
+        response.setTraceableIndenturedTreeView(responseList);
+        return response;
+    }
+    
+    public List<TraceableIndenturedTreeView> traceableConfigurationTree(SnUpperLevel req, List<TraceableIndenturedTreeView> reqList) throws IllegalAccessException, InvocationTargetException{
+        List<TraceableIndenturedTreeView> response = new ArrayList<>();
+        if(reqList != null){
+            response = reqList;
+        }
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev());
+        for(LowerLevelResponseDTO lowerList1: lowerList){
+            TraceableIndenturedTreeView treeView = new TraceableIndenturedTreeView();
+            
+            boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            if(upperLevel != null){
+                BeanUtils.copyProperties(treeView, upperLevel);
+                treeView.setKeyId(upperLevel.getUlsn());
+                response = traceableConfigurationTree(upperLevel, response);
+            }
+            
+            BeanUtils.copyProperties(treeView, lowerList1);
+            treeView.setParentId(req.getUlsn());
+            response.add(treeView);
+        }
+        return response;
+    }
         
     private class TCLowerLevelRecordsDuplicateCheckModel {
         private String llPartNumber;
@@ -655,6 +696,26 @@ public class TraceableConfigurationListService {
             response.setTcList(tcList);
         }
         return response;
+    }
+    
+    public TcGetResponseDTO getTraceableConfiguration(TcGetRequestDTO requestDTO) throws Exception {
+
+        TcGetResponseDTO traceableConfigurationGetResponseDTO = new TcGetResponseDTO();
+        
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(requestDTO.getBusinessUnit())) {
+            businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        }
+        
+        SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits);
+        
+        if (snUpperLevelDto.getUlConfigMtsn() == null) {
+            snUpperLevelDto.setUlConfigMtsn(0L);
+        }
+//        BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, snUpperLevel);
+//        traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
+
+        return traceableConfigurationGetResponseDTO;
     }
 
 }

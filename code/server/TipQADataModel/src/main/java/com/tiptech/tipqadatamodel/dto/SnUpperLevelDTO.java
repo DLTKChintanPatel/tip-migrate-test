@@ -93,6 +93,10 @@ public class SnUpperLevelDTO {
         customerSerialNumber = (String) record[40];
     }
 
+    public SnUpperLevelDTO() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
     public long getSnUpperLevelPk() {
         return snUpperLevelPk;
     }
