@@ -2,11 +2,7 @@
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
-<<<<<<< HEAD
-import { gridOption } from './components/grid/grid.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
-=======
->>>>>>> 7f468a10bce533de75473d72511887ae2b5f8aaa
 import lodash from 'lodash';
 
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
@@ -903,8 +899,7 @@ class AppController extends ComponentController {
             }
         } );
     }
-
-<<<<<<< HEAD
+    
     openOperationFind () {
         let findFormParams = {};
         findFormParams.appliesTo = ['APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC'];;
@@ -915,11 +910,11 @@ class AppController extends ComponentController {
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
         this.defaultOperationCode = rowData.operationCode;
-=======
+    }
+
     userCanViewPage ( menuItem ) {
         // $log.info( "userCanViewPage: ", menuItem );
         return ( !this.objectIsEmpty( this.userData.menuAccessMap[menuItem] ) && this.userData.menuAccessMap[menuItem].menuItem != 'N' );
->>>>>>> 7f468a10bce533de75473d72511887ae2b5f8aaa
     }
 }
 
