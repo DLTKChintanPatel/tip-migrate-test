@@ -2777,7 +2777,7 @@ class DataService {
     }
 
     getCustomDataCaptureActivationStatus ( params ) {
-        return this.doPut( 'dataCapture/activation', params );
+        return this.doPut( 'dataCapture/activationStatus', params );
     }
 
     updateCustomDataCaptureActivationStatus ( params ) {

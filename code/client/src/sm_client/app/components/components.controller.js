@@ -420,7 +420,9 @@ class ComponentController {
         let viewWithoutDataSources = [];
         if (view && angular.isArray(view)) {
             for (let i = 0; i < view.length; i++) {  //must maintain order
-                viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
+                if(view[i]){
+                    viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
+                }
             };
         }
         return viewWithoutDataSources
