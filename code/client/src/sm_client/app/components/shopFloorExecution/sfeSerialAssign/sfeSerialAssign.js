@@ -9,9 +9,15 @@ import Grid from '../../grid/grid';
 import sfeSerialAssignComponent from './sfeSerialAssign.component';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import sfeSerialAssignService from './sfeSerialAssign.svc';
+import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
+import OperationFindForm from '../../common/operationFindForm/operationFindForm';
+
 
 let sfeSerialAssign = angular.module( 'sfeSerialAssign', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform',
+    'workorderfindform', 'customerfindform', 'operationfindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

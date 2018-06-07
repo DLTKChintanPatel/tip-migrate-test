@@ -26,6 +26,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.isFromCaUIConfig = false;
         this.setIsStatusViewOnly( false );
+        this.canEditThisStatus = false;
         this.defaultContacts = [];
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
@@ -534,47 +535,33 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    /**This function will update the properties in UI layout based on setup*/
-    showHideFieldsBasedOnCaType () {
-        let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-        if ( caType ) {
-            if ( caType.typeStyle === 'T' ) {
-                this.lookUpUIElementById.d2ProblemDefined.isVisible = true;
-            } else {
-                this.lookUpUIElementById.d2ProblemDefined.isVisible = false;
-            }
-            this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
-            caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
+    /** Disable and enable field based on CA type */
+    setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+            this.lookUpUIElementById[element].isReadOnly = true;
+        } else {
+            this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
     }
 
-    drawAsktrisk () {
+    enableDisableFields () {
         let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-        if ( caType ) {
-            this.lookUpUIElementById.caCategory.isRequired = false;
-            if ( caType.categoryValidate === 'V' || caType.fillCatNew == "T" ) {
-                this.lookUpUIElementById.caCategory.isRequired = true;
-            }
 
-            this.lookUpUIElementById.processCode.isRequired = false;
-            if ( caType.processValidate === 'V' || caType.fillPcNew == "T" ) {
-                this.lookUpUIElementById.processCode.isRequired = true;
-            }
+        caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
 
-            this.lookUpUIElementById.defectLocation.isRequired = false;
-            if ( caType.defLocValidate === 'V' ) {
-                this.lookUpUIElementById.defectLocation.isRequired = true;
-            }
-
-            this.lookUpUIElementById.containmentText.isRequired = false;
-            if ( caType.mustEnterContainmentText === 'T' && caType.containment === 'T' ) {
-                this.lookUpUIElementById.containmentText.isRequired = true;
-            }
-
-            this.lookUpUIElementById.riskAssessmentLevel.isRequired = false;
-            if ( caType.useRiskAssessment == 'T' ) {
-                this.lookUpUIElementById.riskAssessmentLevel.isRequired = true;
-            }
+        this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
+        this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
+        this.setElementState( "dateContainmentDue", "T", "O", "F" );
+        this.setElementState( "caCategory", "F", caType.categoryValidate, caType.fillCatNew );
+        this.setElementState( "processCode", "F", caType.processValidate, caType.fillPcNew );
+        this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
+        if ( caType.containment === 'T' ) {
+            this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
+        }
+        if ( caType.useRiskAssessment === 'T' ) {
+            this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
         }
     }
 
@@ -854,6 +841,8 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     updateViewsSave () {
         $log.info( 'updateViews' );
+        this.domain.setIsCaCreating( false );
+        this.domain.setIsCaUpdating( false );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
         this.forcedProcessCode();
         this.formatDate();
@@ -1098,6 +1087,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.domain.setProcessEnabled( !disabled );
     }
 
+    getIsStatusViewOnly () {
+        return this.isStatusViewOnly || super.objectIsEmpty( this.caRecord );
+    }
+
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
@@ -1240,12 +1233,14 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.setIsStatusViewOnly( true );
                 this.isFromCaUIConfig = true;
             } else if ( this.caRecord ) {
-                if ( ( ( this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW' ) || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA ) ) || this.caData.recordAlreadyLocked ) {
+                // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
+                let userCanEdit = ( this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && ( this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked ) );
+                this.canEditThisStatus = ( userCanEdit && ( this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" ) );
+                if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA ) ) ) {
                     this.setScreenViewOnly();
                 }
             }
-            this.showHideFieldsBasedOnCaType();
-            this.drawAsktrisk();
+            this.enableDisableFields();
             this.updateViews();
         } );
     }

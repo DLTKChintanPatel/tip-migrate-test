@@ -101,6 +101,27 @@
     </div>
 </div>
 
+<!-- Date Extended Comments model -->
+<div class="modal2" id="addCommentsCaIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DATE_EXTENDED_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row" id="commentSection">
+                    <div class="col-sm-12 ">
+                        <textarea id="commentsTextArea" ng-model="vm.dateExtendedComments" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="!vm.extendedCommentsOk()" ng-click="vm.extendedCommentsOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

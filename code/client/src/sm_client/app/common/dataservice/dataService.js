@@ -2443,6 +2443,10 @@ class DataService {
         return this.doPut( 'find/getProjectCodesPerModule', params );
     }
 
+    getDepartmentList ( params ) {
+        return this.doPut( 'find/getDepartmentNumber', params );
+    }
+
     getPoNumberList ( params ) {
         return this.doPut( 'find/getPoNumberPerModule', params );
     }
@@ -2782,6 +2786,9 @@ class DataService {
 
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
+    }
+    retriveDMDocuments ( params ) {
+        return this.doPut( 'DMViewer/retriveDMDocuments', params);
     }
 
     static factory ( $q, $http, restService ) {

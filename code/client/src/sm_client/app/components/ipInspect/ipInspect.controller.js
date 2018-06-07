@@ -33,6 +33,10 @@ class IpInspectController extends ComponentController {
 
         this.$stateParams = $stateParams;
         $log.info( "IPInspect Constructor for[", name, "]" );
+        if(this.$stateParams.ipSelectRow) {
+            this.domain.ipSelectRow = this.$stateParams.ipSelectRow;
+            this.domain.inspectDetails = null;
+        }
         this.enums = new Enums();
         this.newRec = {};
         this.banner = "";
@@ -74,8 +78,8 @@ class IpInspectController extends ComponentController {
 
         this.ipInspectGridData = [];
         this.ncGridData = [];
-        this.ipInspectGridConfig = this.getGridConfig(this.getIPInspectGridColumns(this.vari[0]));
-        this.ncGridConfig = this.getGridConfig(this.getNCGridColumns(this.vari[0]));
+        this.ipInspectGridConfig = this.getMyGridConfig(this.getIPInspectGridColumns(this.vari[0]));
+        this.ncGridConfig = this.getMyGridConfig(this.getNCGridColumns(this.vari[0]));
     }
 
     getIPInspectGridColumns(lang){
@@ -180,7 +184,7 @@ class IpInspectController extends ComponentController {
         return columns;
     }
     
-    getGridConfig(columns){
+    getMyGridConfig(columns){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = columns;
         gridConfig['columnAutoWidth'] = true;

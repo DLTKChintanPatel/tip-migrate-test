@@ -8,6 +8,9 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'sfeOrderStatus', dataService, shopfloorexecutiondomain, sfeOrderStatusService, $state, $stateParams, $q, $scope, $timeout, $location );
 
+        this.dataService = dataService;
+        this.domain = shopfloorexecutiondomain;
+        this.userData = this.dataService.getUser().getUserData();
         this.sfeOrderStatusService = sfeOrderStatusService;
         this.ipInspectRecordDetailGridContainer = "ipInspectRecordDetailGridContainer";
         this.testInspectRecordDetailGridContainer = "testInspectRecordDetailGridContainer";
@@ -21,7 +24,13 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.displayIPInspectRecordDetailList = true;
         this.displayTestInspectRecordDetailList = true;
         this.displayNonconformanceList = true;
-        this.displayTraceableConfiguration = true;
+        this.displayTraceableConfigurationList = true;
+        this.noListExpanded = true;
+        this.initializeGrids = true;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
 
         this.domain.tab = 'OS';
 
@@ -33,16 +42,81 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     }
 
     activate () {
-        this.ipInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.vari[0]));
-        this.testInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.vari[0]));
-        this.nonconformanceGridConfig = this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.vari[0]));
-        this.traceableConfigurationGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.vari[0]));
+        let allowViewNonconformTab = this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
+        this.displayIPInspectRecordDetailList = this.userData.menuAccessMap.IPfrmIpInspect4 && this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'N';
+        this.displayTestInspectRecordDetailList = this.userData.menuAccessMap.SNfrmSnTestInsp5 && this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType !== 'N';
+        this.displayNonconformanceList = allowViewNonconformTab && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType !== 'N';
+        this.displayTraceableConfigurationList = this.userData.menuAccessMap.SNfrmSnConfiguration20 && this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType !== 'N';
+        this.ipInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.vari[0]), row => this.clickIPInspectRecordDetail(row));
+        this.testInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.vari[0]), row => this.clickTestInspectRecordDetail(row));
+        this.nonconformanceGridConfig = this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.vari[0]), row => this.clickNonconformance(row));
+        this.traceableConfigurationGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.vari[0]), row => this.clickTraceableConfiguration(row));
         this.updateData();
     }
 
     toggleShowCurrentOperation() {
         this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
         this.updateData();
+    }
+
+    expandIPInspectRecordDetailList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = true;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
+        getGridInstance(this.ipInspectRecordDetailGridContainer).option('height', 750);
+    }
+
+    expandTestInspectRecordDetailList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = true;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
+        getGridInstance(this.testInspectRecordDetailGridContainer).option('height', 750);
+    }
+
+    expandNonconformanceList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = true;
+        this.traceableConfigurationListExpanded = false;
+        getGridInstance(this.nonconformanceGridContainer).option('height', 750);
+    }
+
+    expandTraceableConfigurationList() {
+        this.noListExpanded = false;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = true;
+        getGridInstance(this.traceableConfigurationGridContainer).option('height', 750);
+    }
+
+    showAllLists() {
+        this.noListExpanded = true;
+        let ipInspectRecordDetailListWasExpanded = this.ipInspectRecordDetailListExpanded;
+        let testInspectRecordDetailListWasExpanded = this.testInspectRecordDetailListExpanded;
+        let nonconformanceListWasExpanded = this.nonconformanceListExpanded;
+        let traceableConfigurationListWasExpanded = this.traceableConfigurationListExpanded;
+        this.ipInspectRecordDetailListExpanded = false;
+        this.testInspectRecordDetailListExpanded = false;
+        this.nonconformanceListExpanded = false;
+        this.traceableConfigurationListExpanded = false;
+        if(ipInspectRecordDetailListWasExpanded) {
+            getGridInstance(this.ipInspectRecordDetailGridContainer).option('height', 250);
+        }
+        if(testInspectRecordDetailListWasExpanded) {
+            getGridInstance(this.testInspectRecordDetailGridContainer).option('height', 250);
+        }
+        if(nonconformanceListWasExpanded) {
+            getGridInstance(this.nonconformanceGridContainer).option('height', 250);
+        }
+        if(traceableConfigurationListWasExpanded) {
+            getGridInstance(this.traceableConfigurationGridContainer).option('height', 250);
+        }
     }
 
     updateData () {
@@ -78,8 +152,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         }
     }
 
-    getGridConfig(columns) {
-        var self = this;
+    getGridConfig(columns, clickHandler) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
@@ -90,8 +163,34 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.onRowClick = (e) => clickHandler(e.data);
 
         return gridConfig;
+    }
+
+    clickIPInspectRecordDetail(row) {
+        this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', { ipSelectRow: { ipRecordPk: row.ipRecordPk } }); 
+    }
+
+    clickTestInspectRecordDetail(row) {
+        this.warningMessage = "Test/Inspection display is not implemented.";
+        angular.element("#warningMess").modal("show");
+    }
+
+    clickNonconformance(row) {
+        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { ncsn: row.ncsn });
+    }
+
+    clickTraceableConfiguration(row) {
+        this.warningMessage = "Traceable Configuration display is not implemented.";
+        angular.element("#warningMess").modal("show");
+//        let params = {
+//            ulSerialNumber: row.ulSerialNumber,
+//            ulPartNumber: row.ulPartNumber
+//        }
+//        params = this.setQueryParms(params);
+//        $log.info('navigateToTCDetail', params);        
+//        this.$state.go('app.traceableconfiguration.tcdetail', { data: params });
     }
 }
 
