@@ -54,6 +54,36 @@ public class UserSettingsService {
         return response;
     }
     
+    public UserSettingsResponseDTO getSNSessionVariables(UserSettingsRequestDTO request) throws Exception{
+        final String settingType = "4";
+        final String genericName = "FRMSNSESSIONVARS";
+        final String specificName = "SESSION_VARS";
+        final String module = "SN";
+        
+        String loginId = request.getLoginId();
+        UserSettingsResponseDTO response = new UserSettingsResponseDTO();
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(loginId, settingType, genericName, specificName, module);
+        if(gUserSettings != null){
+            Clob lData = gUserSettings.getLData();
+            String s = lData.getSubString(1, (int) lData.length());
+            response.setLData(s);
+        }
+        return response;
+    }
+
+    public boolean setSNSessionVariables(UserSettingsRequestDTO req) {
+        final String settingType = "4";
+        final String genericName = "FRMSNSESSIONVARS";
+        final String specificName = "SESSION_VARS";
+        final String module = "SN";
+        String lData = req.getlData();
+        String loginId = req.getLoginId();
+        boolean response;
+        response = gUserSettingDAO.updateGUserSettings(loginId, settingType, genericName, specificName, lData, module);
+            
+        return response;
+    }
+    
     public UserSettingsResponseDTO getMRUItems(UserSettingsRequestDTO request) throws Exception {
         final String settingType = "4";
         final String genericName = "GLOBAL_SETTING";
@@ -85,7 +115,7 @@ public class UserSettingsService {
             
         return response;
     }
-
+    
     public UserSettingsResponseDTO getSfeSessionVars(UserSettingsRequestDTO request) throws Exception{
         final String settingType = "4";
         final String genericName = "SFESESSIONVARS";
