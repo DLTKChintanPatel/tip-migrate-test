@@ -125,9 +125,9 @@ class IpInspectInspectController extends IpInspectController {
             "pageSize": 10
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
             superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+            if ( refreshColumnOnly ) {
                 return;
             }
             $.each( columns, function ( index, col ) {
@@ -169,7 +169,7 @@ class IpInspectInspectController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             this.gridInstance = getGridInstance( this.ipInspectInspectionGridContainer );
             var keys = this.gridInstance.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -858,7 +858,7 @@ class IpInspectInspectController extends IpInspectController {
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        let superOnContentReady = gridConfig.onContentReady;
+        // let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             this.gridInstance = getGridInstance( this.ipToolUsageGridContainer );

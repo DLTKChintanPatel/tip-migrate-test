@@ -70,10 +70,10 @@
                             <select id="elementChooser" ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.elementTypes track by option.id"></select>
                         </div>
                         <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_LABEL}}">{{vm.vari[0].FIELD_LABEL}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_LABEL}}">{{vm.vari[0].FIELD_LABEL}}</label><span class="required">*</span>
                             <input type="text" class="form-control" ng-model="vm.label">    
                         </div>
-                        <div class="col-md-6 col-sm-6">
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
                             <input type="text" class="form-control" ng-model="vm.numMinValue">    
                         </div>
@@ -82,31 +82,31 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
                             <input type="text" class="form-control" ng-model="vm.groupName">    
                         </div> -->
-                        <div class="col-md-6 col-sm-6">
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
                             <input type="text" class="form-control" ng-model="vm.numMaxValue">    
                         </div>
-                        <div class="col-md-6 col-sm-6">
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'input'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
                             <input type="number" class="form-control" ng-model="vm.maxlength">    
                         </div>
-                        <div class="col-md-6 col-sm-6">
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
                             <input type="text" class="form-control" ng-model="vm.defaultSelectedOption">    
                         </div>
-                        <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
                             <input type="text" class="form-control" ng-model="vm.radioGroupOptions">    
                         </div>
-                        <div class="col-md-6 col-sm-6">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'dropdown'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
                             <input type="text" class="form-control" ng-model="vm.dropDownOptions">    
                         </div>
                         <div class="row col-md-6 col-sm-6">
                             <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
                                 <input type="checkbox" ng-model="vm.isRequired"  ng-attr-title="{{vm.vari[0].REQUIRED}}"/> <label>{{vm.vari[0].REQUIRED}}</label>
                             </div>
-                            <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
+                            <div class="col-md-6 col-sm-6" style="padding-top: 20px;" ng-show="vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number'">
                                 <input type="checkbox" ng-model="vm.mruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
                             </div>
                         </div>
@@ -116,20 +116,20 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" ><div class="fixed-length" style="width: 40px;">{{vm.vari[0].CLEAR}}</div></button>
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vm.vari[0].CLEAR}}</div></button>
                         <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL}}</div></button>
-                        <button type="button" class="btn btn-primary" ng-click="vm.addCustomElement()"  style="margin-right: 15px;" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.addCustomElement()" ng-disabled="!vm.label || (vm.selectedElementType.id == 'radiogroup' && !vm.radioGroupOptions ) ||  (vm.selectedElementType.id == 'dropdown' && !vm.dropDownOptions)" style="margin-right: 15px;" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<div class="fixed-footer-button">
+<!-- <div class="fixed-footer-button">
     <div class="div-display-inline">
         <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
     </div>
-</div>
+</div> -->
     
 <!-- Warning Modal -->
 <div class="modal" id="operationCustomDataCaptureWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

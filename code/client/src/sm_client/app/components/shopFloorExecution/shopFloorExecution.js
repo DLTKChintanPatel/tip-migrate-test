@@ -24,10 +24,10 @@ import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
 import sfeOrderStatus from './sfeOrderStatus/sfeOrderStatus';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import sfeSerialAssign from './sfeSerialAssign/sfeSerialAssign';
-
+import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableConfiguration';
 import 'angular-ui-sortable';
 
-let shopFloorExecution = angular.module('app.shopfloorexecution', [
+let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'ui.router',
     'ui.bootstrap',
     sfeList.name,
@@ -44,19 +44,20 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     sfeSerialAssign.name,
     sfeIpInspect.name,
     sfeOrderStatus.name,
+    sfeTraceableConfiguration.name,
     'infodrilldownform'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.shopfloorexecution', {
+            .state( 'app.shopfloorexecution', {
                 // abstract: true,
-                url: '/shopfloorexecution',
-                template: '<shopfloorexecution></shopfloorexecution>'
-            });
-    })
-.directive('shopfloorexecution', shopFloorExecutionComponent)
-.factory('shopfloorexecutiondomain', shopFloorExecutionDomain.factory)
-.factory('shopfloorexecutionservice', shopFloorExecutionService.factory);
+                "url":      '/shopfloorexecution',
+                "template": '<shopfloorexecution></shopfloorexecution>'
+            } );
+    } )
+    .directive( 'shopfloorexecution', shopFloorExecutionComponent )
+    .factory( 'shopfloorexecutiondomain', shopFloorExecutionDomain.factory )
+    .factory( 'shopfloorexecutionservice', shopFloorExecutionService.factory );
 export default shopFloorExecution;

@@ -32,6 +32,9 @@ class ProcessCodeFindFormController{
         if(parentScope.name =="auditIdentification"){
             screen = "AM"
         }
+        else if(parentScope.name == "ipInspect"){
+            screen = "IP"
+        }
         this.processCodeListGridData = [];
         let params ={
             processCode:this.findForm.processCode? this.findForm.processCode.toUpperCase():"",

@@ -8,6 +8,18 @@ class sfeSerialAssignService {
     }
 
     //
+    getCustomerData ( params ) {
+        return this.dataService.getCustomerData( params ).then ( data => data.data );
+    }
+
+    getWorkOrderData ( params ) {
+        return this.dataService.getWorkOrder( params ).then ( data => data.data );
+    }
+
+    getPartData ( params ) {
+        return this.dataService.getItemMaster( params ).then ( data => data.data );
+    }
+
     getReassignListColumns ( lang ) {
         return [
             {
@@ -42,12 +54,12 @@ class sfeSerialAssignService {
         return [
             {
                 "alignment": "center",
-                "dataField": 'confCreated',
+                "dataField": 'configCreated',
                 "caption":   lang.CONFIGURATION_CREATED
             },
             {
                 "alignment": "center",
-                "dataField": 'serialnum',
+                "dataField": 'serialNum',
                 "caption":   lang.ASSIGN_SERIALNUM
             },
             {
@@ -65,8 +77,8 @@ class sfeSerialAssignService {
                 "dataField":          'labelPrinted',
                 "caption":            lang.LABEL_PRINTED,
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.labelPrinted == 'T' || data.labelPrinted == true ) ? true : false;
+                "calculateCellValue": function () {
+                    let cellvalue = ( assignGridData.labelPrinted == 'T' || assignGridData.labelPrinted == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {

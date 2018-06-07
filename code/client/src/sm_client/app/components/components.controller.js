@@ -420,7 +420,9 @@ class ComponentController {
         let viewWithoutDataSources = [];
         if (view && angular.isArray(view)) {
             for (let i = 0; i < view.length; i++) {  //must maintain order
-                viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
+                if(view[i]){
+                    viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
+                }
             };
         }
         return viewWithoutDataSources
@@ -850,9 +852,12 @@ class ComponentController {
         }
     }
 
-
     isNullOrEmpty(field){
         return (field == null || field == '' || field == 0);
+    }
+
+    objectIsEmpty ( obj ) {
+        return ( !obj || Object.keys( obj ).length <= 0 );
     }
 
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/

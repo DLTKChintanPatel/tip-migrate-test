@@ -60,12 +60,13 @@ let ncIdentification = angular.module('sfeNcIdentification',  [
                 params: {
                     ncType : null,   //Used on create of new NC
                     ncsn: null,
-                    ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller.
-                    The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
-                    nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
-                    ncSerial: [],
-                    fromStateData: null,    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
-                    fromState: null,
+                    ncData: null
+                    // ncCreateObj : null, /*This parameter is used to pass the current state of the ncCreate controller.
+                    // The original intent was to save the current state of ncCreate screen across multiple screens within the create workflow. */
+                    // nonconformanceListDto: null,      /*This parameter is intended to be used to pull or create a new Nonconformance.*/
+                    // ncSerial: [],
+                    // fromStateData: null,    //Stores the state of IP Criteria Select for multiple generation of NC from IP looping.
+                    // fromState: null,
                 },
             });
     })

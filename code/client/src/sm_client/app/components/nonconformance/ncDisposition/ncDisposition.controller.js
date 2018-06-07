@@ -779,6 +779,9 @@ class ncDispositionController extends NonconformanceController {
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         }
+        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
+        }
     }
 
     processToNextNcStatus () {
