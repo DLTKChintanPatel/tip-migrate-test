@@ -2270,3 +2270,6 @@ DEPARTMENT_NAME = Department  Name
 =======
 FOLLOW_UP_COMMENTS_REQUIRED = Follow Up Comments are required
 DATE_EXTENDED_COMMENTS_REQUIRED = Date Extended Comments Required
+SHOW_WHERE_USED = Show Where Used
+PARENT_DOC = Parent Document
+OWNED_BY_PARENT = Owned by Parent
