@@ -215,14 +215,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                     } );
                 }
             }
-            // if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
-            //     e.component.selectRowsByIndexes(this.selectedRowIndex);
-            // }
-
-            // if(e.currentDeselectedRowKeys[0]){
-            //     this.saveTaskPlans(true);
-            // }
-            // this.updateViews();
         };
         gridConfig.onRowRemoved = ( e ) => {
             $log.info( 'onRowRemoved', e );

@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsData } from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -16,6 +16,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.fromState = $stateParams.fromState;
         this.sfeSerialAssignService = sfeSerialAssignService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.canEditThisPage = true;
 
         this.sfeSnAssignGridContainer = this.enums.SFE_SNASSIGN_GRID_CONTAINER;
         this.sfeSnAssignGenericName = this.enums.SFE_SNASSIGN_GENERIC_NAME;
@@ -47,11 +48,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.data.totAssign = 0;
         this.data.totPhantomAssign = 0;
 
-        this.workOrderData = {};
-        this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
-        this.workOrderData.partNumber = this.domain.selectedWorkOrderData.partNumber;
-        this.workOrderData.partRevision = this.domain.selectedWorkOrderData.partRevision;
-        this.workOrderData.orderQty = this.domain.selectedWorkOrderData.orderQty;
+        this.setActiveWorkOrder( this.domain.selectedWorkOrderData );
+        this.snSetup = this.domain.snSetup;
+        // this.workOrderData = {};
+        // this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
 
         this.tccData = {};
 
@@ -87,6 +87,15 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.getTccBottom();
         this.getCriticalView();
         this.uidChange();
+        if ( !this.userCanEditPage( this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ) ) {
+            this.setScreenViewOnly ();
+        }
+    }
+
+    setScreenViewOnly () {
+        this.canEditThisPage = false;
+        let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     assignViewDataSources ( criticalView, standardView, tccTopView, tccMiddleView, tccBottomView ) {
@@ -203,66 +212,66 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "bindValue":      "operator",
             },
             {
-                "id":                "workOrder",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSourceName":    "workOrderData",
-                "bindValue":         "workOrder",
-                "ngClickEventName":  "openWorkOrderFind",
-                "ngChangeEventName": "woChanged"
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "workOrderData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openWorkOrderFind",
+                "ngBlurEventName":  "woChanged"
             },
             {
-                "id":                "orderQty",
-                "elementType":       "input",
-                "displayLabelID":    "WO_QUANTITY",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "workOrderData",
-                "bindValue":         "orderQty",
-                "ngChangeEventName": "valChanged"
+                "id":              "orderQty",
+                "elementType":     "input",
+                "displayLabelID":  "WO_QUANTITY",
+                "isVisible":       true,
+                "isReadOnly":      true,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "workOrderData",
+                "bindValue":       "orderQty",
+                "ngBlurEventName": "valChanged"
             },
             {
-                "id":                "partNumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSourceName":    "workOrderData",
-                "bindValue":         "partNumber",
-                "ngClickEventName":  "openPartFind",
-                "ngChangeEventName": "partChanged"
+                "id":               "partNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "workOrderData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openPartFind",
+                "ngBlurEventName":  "partNumberChanged"
             },
             {
-                "id":                "partRevision",
-                "elementType":       "input",
-                "displayLabelID":    "PART_REVISION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "workOrderData",
-                "bindValue":         "partRevision",
-                "ngChangeEventName": "valChanged"
+                "id":              "partRevision",
+                "elementType":     "input",
+                "displayLabelID":  "PART_REVISION",
+                "isVisible":       true,
+                "isReadOnly":      false,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "workOrderData",
+                "bindValue":       "partRevision",
+                "ngBlurEventName": "partRevChanged"
             },
             {
-                "id":                "phantomQty",
-                "elementType":       "input",
-                "displayLabelID":    "PHANTOM_QTY_PER_ASSEMBLY",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "data",
-                "bindValue":         "phantomQty",
-                "ngChangeEventName": "valChanged"
+                "id":              "phantomQty",
+                "elementType":     "input",
+                "displayLabelID":  "PHANTOM_QTY_PER_ASSEMBLY",
+                "isVisible":       true,
+                "isReadOnly":      true,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "data",
+                "bindValue":       "phantomQty",
+                "ngBlurEventName": "valChanged"
             },
             {
                 "id":             "totAssign",
@@ -478,7 +487,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "dataSourceName": "tccData",
                 "bindValue":      "traceCode"
             }
-            
+
         ];
     }
 
@@ -520,6 +529,32 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         ];
     }
 
+    clickWarningOk () {
+        angular.element( '#sfeSnAssignWarnModel' ).modal( 'hide' );
+        this.doFocus();
+    }
+
+    clickWarningYes () {
+        angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
+        // this.doFocus();
+    }
+
+    clickWarningNo () {
+        angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
+        this.doFocus();
+    }
+
+    doFocus () {
+        if ( this.focusId ) {
+            $( '#' + this.focusId ).focus();
+            this.focusId = "";
+        }
+    }
+
+    valChanged () {
+        $log.info( "valChanged : Stub method that needs to be replaced where used" );
+    }
+
     openWorkOrderFind () {
         angular.element( '#WorkOrderFind' ).modal( 'show' );
         this.woFrom = 'main';
@@ -546,22 +581,52 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     woChanged () {
-        let params = {};
-        params.workOrder = this.workOrderData.workOrder;
-        params.businessUnit = this.userData.businessUnit;
-        var self = this;
-        this.sfeSerialAssignService.getWorkOrderData( params ).then( data => {
-            if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
+        $log.info( "woChanged" );
+        if ( this.workOrderData && !this.isNullOrEmpty( this.workOrderData.workOrder ) && ( this.workOrderData.workOrder != this.currentWoNumber ) ) {
+            var self = this;
+            let params = {
+                "workOrder":    this.workOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.sfeSerialAssignService.getWorkOrderData( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    self.setActiveWorkOrder( {} );
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 } else {
-                    self.warningMessage = data.message;
+                    if ( self.objectIsEmpty ( data.workOrder ) ) {
+                        self.setActiveWorkOrder( {} );
+                        self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
+                        self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].WORK_ORDER );
+                        self.focusId = 'workOrder';
+                        angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                    } else {
+                        self.setActiveWorkOrder( data.workOrder );
+                    }
                 }
-                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
-            } else {
-                self.workOrderData = data.workOrder;
+            } );
+        }
+    }
+
+    setActiveWorkOrder ( workOrderData ) {
+        $log.info( "setActiveWorkOrder" );
+        if ( this.objectIsEmpty( workOrderData ) ) {
+            this.currentWoNumber = "";
+            this.itemMaster = {};
+            let self = this;
+            for ( let key in self.workOrderData ) {
+                self.workOrderData[key] = null;
             }
-        } );
+        } else {
+            this.workOrderData = angular.copy( workOrderData );
+            this.currentWoNumber = workOrderData.workOrder;
+            this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
+            this.loadItemMaster();
+        }
     }
 
     openPartFind () {
@@ -587,12 +652,13 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         }
     }
 
-    partChanged () {
-        let params = {};
-        params.partNumber = this.workOrderData.partNumber;
-        params.businessUnit = this.userData.businessUnit;
+    loadItemMaster () {
+        let params = {
+            "partNumber":   this.workOrderData.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
         var self = this;
-        this.sfeSerialAssignService.getPartData( params ).then( data => {
+        return this.sfeSerialAssignService.getPartData( params ).then( data => {
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
                     self.warningMessage = self.vari[0][data.message];
@@ -601,11 +667,34 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 }
                 angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
             } else {
-                self.itemMaster = data.itemMaster;
-                self.workOrderData.partNumber = self.itemMaster.partNumber;
-                self.workOrderData.partRevision = self.itemMaster.partRevision;
+                if ( self.objectIsEmpty ( data.itemMaster ) ) {
+                    self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
+                    self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].PART_NUMBER );
+                    self.focusId = 'partNumber';
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    self.itemMaster = data.itemMaster;
+                }
             }
         } );
+    }
+
+    partNumberChanged () {
+        var self = this;
+        this.loadItemMaster().then( () => {
+            self.workOrderData.partNumber = self.itemMaster.partNumber;
+            self.workOrderData.partRevision = self.itemMaster.partRevision;
+        } );
+    }
+
+    partRevChanged () {
+        if ( this.snSetup.checkPartRev == "T" && !this.isNullOrEmpty( this.workOrderData.partRevision ) ) {
+            if ( this.workOrderData.partRevision != this.itemMaster.partRevision ) {
+                this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
+                this.focusId = 'partRevision';
+                angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            }
+        }
     }
 
     openCustomerFind () {

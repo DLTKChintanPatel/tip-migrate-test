@@ -782,8 +782,8 @@ class DataService {
         return this.doPut( 'getNonconformanceList', request );
     }
 
-    getNonconformanceList(params) {
-        return this.doPut('getNonconformanceList', params);
+    getNonconformanceList ( params ) {
+        return this.doPut( 'getNonconformanceList', params );
     }
 
     //Stop NonconformanceListController
@@ -2788,7 +2788,11 @@ class DataService {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params);
+        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+    }
+
+    getWorkOrder ( params ) {
+        return this.doPut( 'getWorkOrder', params );
     }
 
     static factory ( $q, $http, restService ) {
