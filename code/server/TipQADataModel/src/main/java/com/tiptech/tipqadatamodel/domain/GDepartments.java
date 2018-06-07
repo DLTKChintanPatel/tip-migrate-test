@@ -18,27 +18,9 @@ public class GDepartments  implements java.io.Serializable {
      private String RStatus;
 
     public GDepartments() {
+        super();
     }
 
-	
-    public GDepartments(long GDepartmentsPk, String deptCode, String deptNumber, String businessUnit, String appliesToDmViewer, String RStatus) {
-        this.GDepartmentsPk = GDepartmentsPk;
-        this.deptCode = deptCode;
-        this.deptNumber = deptNumber;
-        this.businessUnit = businessUnit;
-        this.appliesToDmViewer = appliesToDmViewer;
-        this.RStatus = RStatus;
-    }
-    public GDepartments(long GDepartmentsPk, String deptCode, String deptNumber, String deptName, String businessUnit, String appliesToDmViewer, String RStatus) {
-       this.GDepartmentsPk = GDepartmentsPk;
-       this.deptCode = deptCode;
-       this.deptNumber = deptNumber;
-       this.deptName = deptName;
-       this.businessUnit = businessUnit;
-       this.appliesToDmViewer = appliesToDmViewer;
-       this.RStatus = RStatus;
-    }
-   
     public long getGDepartmentsPk() {
         return this.GDepartmentsPk;
     }
