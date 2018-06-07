@@ -156,7 +156,7 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public TraceableConfigurationSetupResponseDTO getTraceableConfigurationSetup(TraceableConfigurationSetupRequestDTO reqDTO) {
+    public TraceableConfigurationSetupResponseDTO getTraceableConfigurationSetup(TraceableConfigurationSetupRequestDTO reqDTO) throws Exception {
         if (isNull(reqDTO)) {
             throw new IllegalArgumentException(objToString(reqDTO, TraceableConfigurationSetupRequestDTO.class));
         }
@@ -168,13 +168,13 @@ public class TraceableConfigurationListService {
             respDTO.setUseDevHistRecsOnly(snSetup.getUseDevHistRecsOnly());  //JPC 5/3/16 ID#32538  
             respDTO.setdeviceApprSkillLevel(snSetup.getDeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
             respDTO.setAllowDupLl(snSetup.getAllowDupLl());  //JPC 8/2/16 ID#32909
+            respDTO.setEnableConfigUpdate(snSetup.getEnableConfigUpdate());
         }
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
                         reqDTO.getLoginId(),
                         reqDTO.getBusinessUnit());
         respDTO.setgSkillsToEmpList(gSkillsToEmpList);
-
      
         setSecurityFlags(reqDTO, respDTO);
         return respDTO;
@@ -182,7 +182,7 @@ public class TraceableConfigurationListService {
 
     //TODO: convert this to use PropertyHelper.consolidateSecurityProperties 
     private void setSecurityFlags(TraceableConfigurationSetupRequestDTO reqDTO, 
-        TraceableConfigurationSetupResponseDTO respDTO) {
+        TraceableConfigurationSetupResponseDTO respDTO) throws Exception {
         if (isNull(reqDTO)) {
             throw new IllegalArgumentException(objToString(reqDTO, TraceableConfigurationSetupRequestDTO.class));
         }
@@ -190,33 +190,18 @@ public class TraceableConfigurationListService {
             throw new IllegalArgumentException(objToString(respDTO, TraceableConfigurationSetupResponseDTO.class));
         }
         if (reqDTO.getSecurityGroups() != null) {
-            List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(reqDTO.getSecurityGroups(), reqDTO.getBusinessUnit());
-            respDTO.setAllowChangeNontraceFields("F");
-            respDTO.setAllowLowerConfigInsert("F");
-            respDTO.setAllowConfigComplete("F");
-            respDTO.setAllowDeviceApprConfig("F");
-            respDTO.setAllowDevhistPriorConfig("F");
-
-            for (SnPwadmin snPwadmin : snPwadminList) {
-                if ("T".equals(snPwadmin.getAllowChangeNontraceFields())) {
-                    respDTO.setAllowChangeNontraceFields("T");
-                }
-                if ("T".equals(snPwadmin.getAllowLowerConfigInsert())) {
-                    respDTO.setAllowLowerConfigInsert("T");
-                }
-                if ("T".equals(snPwadmin.getAllowConfigComplete())) {
-                    respDTO.setAllowConfigComplete("T");
-                }
-                if ("T".equals(snPwadmin.getAllowDeviceApprConfig())) {
-                    respDTO.setAllowDeviceApprConfig("T");
-                }
-                if ("T".equals(snPwadmin.getAllowDevhistPriorConfig())) {
-                    respDTO.setAllowDevhistPriorConfig("T");
-                }
-                if ("T".equals(snPwadmin.getLowerConfigDel())) {
-                    respDTO.setLowerConfigDel("T");
-                }
-            }
+            SnPwadmin snPwadmin = securityDAO.getPwadmin(reqDTO.getSecurityGroups(), reqDTO.getBusinessUnit(), SnPwadmin.class);
+            respDTO.setAllowChangeNontraceFields(snPwadmin.getAllowChangeNontraceFields());
+            respDTO.setAllowLowerConfigInsert(snPwadmin.getAllowLowerConfigInsert());
+            respDTO.setAllowConfigComplete(snPwadmin.getAllowConfigComplete());
+            respDTO.setAllowDeviceApprConfig(snPwadmin.getAllowDeviceApprConfig());
+            respDTO.setAllowDevhistPriorConfig(snPwadmin.getAllowDevhistPriorConfig());
+            respDTO.setLowerConfigDel(snPwadmin.getLowerConfigDel());
+            respDTO.setAllowConfigCreate(snPwadmin.getAllowConfigCreate());
+            respDTO.setAllowConfigUpdate(snPwadmin.getAllowConfigUpdate());
+            respDTO.setAllowConfigComplete(snPwadmin.getAllowConfigComplete());
+        }else{
+            throw new IllegalArgumentException("Security Group not found in request params");
         }
     }
 
@@ -267,8 +252,11 @@ public class TraceableConfigurationListService {
         if (isNull(traceableConfigurationGetResponseDTO)) {
             throw new IllegalArgumentException(objToString(traceableConfigurationGetResponseDTO, TraceableConfigurationGetResponseDTO.class));
         }
-
-        List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev());
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(traceableConfigurationGetResponseDTO.getBusinessUnit())) {
+            businessUnits = businessUnitService.getBusinessUnitList(traceableConfigurationGetResponseDTO.getBusinessUnit());
+        }
+        List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev(), businessUnits);
         List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelResponseDTOList.size());
         for (LowerLevelResponseDTO lowerLevelResponseDTO : lowerLevelResponseDTOList) {
             LowerConfigurationDTO lowerConfigurationDTO = new LowerConfigurationDTO();
@@ -607,7 +595,11 @@ public class TraceableConfigurationListService {
         if(reqList != null){
             response = reqList;
         }
-        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev());
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev(), businessUnits);
         for(LowerLevelResponseDTO lowerList1: lowerList){
             TraceableIndenturedTreeView treeView = new TraceableIndenturedTreeView();
             
@@ -709,14 +701,13 @@ public class TraceableConfigurationListService {
         SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits); 
         
         if(snUpperLevelDto == null){
-            response.setMessage("INVALID_UPPER_LEVER_CONFIG");
+            response.setMessage("INVALID_UPPER_LEVEL_CONFIG");
         }else{
             if (snUpperLevelDto.getUlConfigMtsn() == null) {
                snUpperLevelDto.setUlConfigMtsn(0L);
             }
-            TraceableConfigurationGetResponseDTO request = new TraceableConfigurationGetResponseDTO();
-            org.springframework.beans.BeanUtils.copyProperties(snUpperLevelDto, request);
-            List<LowerConfigurationDTO> lowerLevelConfiguration = loadLowerLevel(request);
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(),snUpperLevelDto.getUlsn(),snUpperLevelDto.getUlRev(), businessUnits);
+        
             response.setSnUpperLevel(snUpperLevelDto);
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
