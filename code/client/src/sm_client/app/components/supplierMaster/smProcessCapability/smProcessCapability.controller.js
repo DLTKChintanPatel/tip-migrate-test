@@ -126,7 +126,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         }
-        gridConfig['customizeColumns'] = (columns) => {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'status') {
                     col.lookup = {
@@ -153,8 +158,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 gridSelectRows(this.smProcessCapabilityGridContainer, e.key, false);
             }
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             this.gridInstance = getGridInstance(this.smProcessCapabilityGridContainer);
             var keys = this.gridInstance.getSelectedRowKeys();
             if (keys.length == 0) {

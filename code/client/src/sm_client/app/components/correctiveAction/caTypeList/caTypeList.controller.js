@@ -52,8 +52,10 @@ class CaTypeListController extends CorrectiveActionController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -72,12 +74,13 @@ class CaTypeListController extends CorrectiveActionController {
     navigateToIdentificationTab ( typeData ) {
         $log.info( 'navigateToAuditIdentification', typeData );
         this.domain.clear();
-        this.domain.setCAList( {} );
-        this.domain.setDomainData( {} );
-        this.domain.setSelectedListRow( null );
+        this.domain.setCaData( {} );
+        this.domain.setCaRecord( {} );
+        this.domain.setIsCaCreating( true );
+        this.domain.setIsCaUpdating( false );
         this.domain.setCaType( typeData );
         this.domain.setIsStateFromCaUIConfig( true );
-        this.navigateToIdentification( typeData );
+        // this.navigateToIdentification( typeData );
     }
 }
 

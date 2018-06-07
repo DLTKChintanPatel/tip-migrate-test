@@ -46,7 +46,9 @@ class AmCommodityCodeListController extends AuditAdministrationController {
                 e.component.state(this.auditadministrationdomain.commodityGridState);
             }
         }
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            superOnContentReady(e);  
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
             let filter =  dataGrid.getCombinedFilter();

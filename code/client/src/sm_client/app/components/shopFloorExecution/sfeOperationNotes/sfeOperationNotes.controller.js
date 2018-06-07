@@ -7,6 +7,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         super('sfeOperationNotes', dataService, shopfloorexecutiondomain, sfeOperationNotesService, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.operationNotesService = sfeOperationNotesService;
+        this.isReadOnly = this.domain.currentOperationInfo.isOperationReadOnly;
 
         this.operationNotes = null;
 

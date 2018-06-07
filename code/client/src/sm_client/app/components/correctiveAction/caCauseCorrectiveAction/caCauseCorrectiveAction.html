@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CACauseParentId" class="white-bk">
         <div class="row">
-            <div class="col-sm-7">
+            <div class="col-sm-4">
                 <button class="btn btn-default" ng-click="vm.clickFirst()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
@@ -14,12 +14,24 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isCaViewOnly">
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
+            <div class="col-sm-8">
+                <div class="pull-right">
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
+                    </div>
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isStatusViewOnly" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
+                    </div>
+                </div>
+            </div>
         </div>
+
         <tipadminuidrawer  ng-show="vm.isFromCaUIConfig" sortable-obptions="vm.sortableOptionsAdminDrawerView" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <b>{{vm.vari[0].GENERAL}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.generalView">
@@ -51,45 +63,28 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRootCauseView" ng-model="vm.rootCauseView" ng-if="vm.caDomainData.caTypes.typeStyle === 'T'">
-            <b><span ng-if="vm.caIdentificationData.caTypes.typeStyle === 'T'">D4 </span>{{vm.vari[0].ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRootCauseView" ng-model="vm.rootCauseView" ng-if="vm.caData.caTypes.typeStyle === 'T'">
+            <b><span ng-if="vm.caData.caTypes.typeStyle === 'T'">D4 </span>{{vm.vari[0].ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.rootCauseView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPermanentView" ng-model="vm.permanentView" ng-if="vm.caDomainData.caTypes.typeStyle === 'T'">
-            <b><span ng-if="vm.caIdentificationData.caTypes.typeStyle === 'T'">D5 </span>{{vm.vari[0].CORRECTIVE_ACTION}}</b><br/><br/>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsHumanFactorView" ng-model="vm.humanFactorView" ng-if="vm.caData.caTypes.activateHumanFactor === 'T'">
+            <b><span ng-if="vm.caData.caTypes.activateHumanFactor === 'T'">{{vm.vari[0].HUMAN_FACTOR}}</span></b><br/><br/>
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.humanFactorView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPermanentView" ng-model="vm.permanentView" ng-if="vm.caData.caTypes.typeStyle === 'T'">
+            <b><span ng-if="vm.caData.caTypes.typeStyle === 'T'">D5 </span>{{vm.vari[0].CORRECTIVE_ACTION}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.permanentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-          <div class="fixed-footer-button" ng-show="!vm.isCaViewOnly">
-           <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-if="!vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
-            </div> -->
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" >{{vm.vari[0].ROOT_TEXT}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-show="vm.caPwadmin.alwReassign" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isCaViewOnly" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-if="vm.caPwadmin.allowProcWca == 'T' && !vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
-            </div>
-        </div>
-        <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig && vm.caPwadmin.alwReassign">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
-            </div>
-        </div>
+
         <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
@@ -98,8 +93,9 @@
 
     </div>
 </div>
+
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessCaCause" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -107,6 +103,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoCaCause" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

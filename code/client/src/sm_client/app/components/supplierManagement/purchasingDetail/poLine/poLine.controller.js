@@ -140,7 +140,12 @@ class PoLineController extends PurchasingDetailController{
         gridConfig['columns'] = this.poLineService.getClausesGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['customizeColumns'] = (columns) =>  {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'clauseCode') {
                     col.lookup = {
@@ -152,7 +157,10 @@ class PoLineController extends PurchasingDetailController{
             });
         }
 
-        gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             this.mapSource.load();
             $log.info('onContentReady', e);
         }

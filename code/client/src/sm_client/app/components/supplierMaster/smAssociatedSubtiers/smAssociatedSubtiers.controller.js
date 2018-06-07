@@ -124,8 +124,10 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             'editing.allowDeleting': 'vm.gridCanEdit', 
             'editing.allowAdding': 'vm.gridCanEdit'
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smAssociatedSubtiersGridContainer);
             this.gridInstance = e.component;
             e.component.selectRowsByIndexes(0);

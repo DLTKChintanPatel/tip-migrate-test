@@ -19,7 +19,11 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "someDate:", someDate.toJSON() );
         let nextDate = new Date( someDate.toJSON() );
         $log.info( "nextDate:", nextDate );
-
+        if ( this.domain.sfeClockState ) {
+            if ( this.domain.sfeClockState.transactType == "O" ) {
+                this.clockOnActive = false;
+            }
+        }
         this.serialNumbers = null;
 
         // this.$stateParams = $stateParams;
@@ -46,9 +50,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
-        this.sfeIPAccess = this.userHasFormAccess( this.userData.menuAccessMap.IPfrmIpInspect4 );
-        this.sfeNCAccess = this.userHasFormAccess( this.userData.menuAccessMap.NCfrmNcProcess65 );
-        this.sfeTestAccess = this.userHasFormAccess( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
+        this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
+        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 );
+        this.sfeTestAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -134,9 +138,13 @@ class ShopFloorExecutionController extends ComponentController {
 */
     }
 
-    userHasFormAccess ( formAccess ) {
+    userCanViewPage ( formAccess ) {
         // Only show if user has edit or view access to form, individual controllers should handle edit/viewonly functionality
         return ( formAccess && ( formAccess.accessType == 'E' || formAccess.accessType == 'V' ) ) ? true : false;
+    }
+
+    userCanEditPage ( formAccess ) {
+        return ( formAccess && formAccess.accessType == 'E' ) ? true : false;
     }
 
     woIsEditable ( parentScope ) {
@@ -367,7 +375,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
             "mode": 'standard'
         };
@@ -375,8 +382,10 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady( e );
             let selectedRow;
     	    if ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord ) {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
@@ -870,7 +879,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.userHasSkill = true;
 
                     if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
-                        if ( selectedRow.operationStatus != "C" ) {
+                        if ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" ) {
                             //process
                             self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                             self.domain.currentOperationInfo.isOperationEditable = true;
@@ -1254,8 +1263,10 @@ class ShopFloorExecutionController extends ComponentController {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getViewTimeGridColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady( e );
             var dataGrid = getGridInstance( self.viewClockedTimeContainer );
             // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
@@ -1643,9 +1654,6 @@ class ShopFloorExecutionController extends ComponentController {
     getShopToolsGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getShopDataCollectionGridColumns( this.vari[0] );
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
@@ -1863,9 +1871,6 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
-        };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
         };
         // gridConfig['onSelectionChanged'] = (e) => {
         //     $log.info('onSelectionChanged', e);

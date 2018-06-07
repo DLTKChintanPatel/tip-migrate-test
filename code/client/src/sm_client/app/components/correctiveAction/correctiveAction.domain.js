@@ -5,8 +5,7 @@ const AP = new WeakMap();
 class CorrectiveActionDomain {
     constructor () {
         AP.set( this, {} );
-        this.caResults = {};
-        this.caRecords = {};
+        this.caData = {};
         this.caPwadmin = {};
         this.isStateFromCaUIConfig = false;
         this.selectedListRow = null;
@@ -16,29 +15,8 @@ class CorrectiveActionDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.isCAFromAM = false;
-    }
-
-    setCaGridList ( list ) {
-        this.caList = list;
-    }
-
-    getCaGridList () {
-        return this.caList;
-    }
-
-    getSelectedListRow () {
-        return this.selectedListRow;
-    }
-    setSelectedListRow ( selectedListRow ) {
-        this.selectedListRow = selectedListRow;
-    }
-
-    setCurrentGridResults ( results ) {
-        this.currentGridResults = results;
-    }
-
-    getCurrentGridResults () {
-        return this.currentGridResults;
+        this.processEnabled = false;
+        this.reassignEnabled = false;
     }
 
     clear () {
@@ -53,6 +31,43 @@ class CorrectiveActionDomain {
         $log.info( 'apDomain ', AP.get( this ) );
     }
 
+    // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
+    //  ie. caRecord, caTypeObject, various CALines, isCaEditing, isCaCreating, etc
+    setCaData ( result ) {
+        this.caData = result;
+    }
+
+    getCaData () {
+        return this.caData;
+    }
+
+    setCaRecord ( caRecord ) {
+        this.caData.caResults = caRecord;
+    }
+
+    getCaRecord () {
+        return this.caData.caResults;
+    }
+
+    // Object that holds the current selected grid row data
+    getSelectedListRow () {
+        return this.selectedListRow;
+    }
+
+    setSelectedListRow ( selectedListRow ) {
+        this.selectedListRow = selectedListRow;
+    }
+
+    // Object that holds the current list grid data
+    setCurrentGridResults ( results ) {
+        this.currentGridResults = results;
+    }
+
+    getCurrentGridResults () {
+        return this.currentGridResults;
+    }
+
+    // users PwAdmin security priv information
     setCaPwadmin ( caPwadmin ) {
         this.caPwadmin = caPwadmin;
     }
@@ -61,24 +76,29 @@ class CorrectiveActionDomain {
         return this.caPwadmin;
     }
 
-    setCAList ( caList ) {
-        this.caResults = caList;
-    }
-
-    getCAList () {
-        return this.caResults;
-    }
-
-    setDomainData ( result ) {
-        this.caRecords = result;
-    }
-
+    // accessors to CaType object
     setCaType ( caType ) {
-        this.caRecords.caTypes = caType;
+        this.caData.caTypes = caType;
     }
 
     getCaType () {
-        return this.caRecords.caTypes;
+        return this.caData.caTypes;
+    }
+
+    setIsCaCreating ( value ) {
+        this.caData.isCaCreating = value;
+    }
+
+    getIsCaCreating () {
+        return ( this.caData.isCaCreating ? this.caData.isCaCreating : false );
+    }
+
+    setIsCaUpdating ( value ) {
+        this.caData.isCaUpdating = value;
+    }
+
+    getIsCaUpdating () {
+        return ( this.caData.isCaUpdating ? this.caData.isCaUpdating : false );
     }
 
     setIsStateFromCaUIConfig ( value ) {
@@ -87,18 +107,6 @@ class CorrectiveActionDomain {
 
     getIsStateFromCaUIConfig () {
         return this.isStateFromNcUIConfig;
-    }
-
-    getDomainData () {
-        return this.caRecords;
-    }
-
-    setCaRecord ( caRecord ) {
-        this.caRecords.caResults = caRecord;
-    }
-
-    getCaRecord () {
-        return this.caRecords.caResults;
     }
 
     getMemoText ( keyString ) {
@@ -115,6 +123,26 @@ class CorrectiveActionDomain {
 
     clearMemoText () {
         this.memoMap.clear();
+    }
+
+    setSelectedViewOnlyStatus ( isViewOnly ) {
+        this.caData.isCaViewOnly = isViewOnly;
+    }
+
+    getProcessEnabled () {
+        return this.processEnabled;
+    }
+
+    setProcessEnabled ( processEnabled ) {
+        this.processEnabled = processEnabled;
+    }
+
+    getReassignEnabled () {
+        return this.reassignEnabled;
+    }
+
+    setReassignEnabled ( reassignEnabled ) {
+        this.reassignEnabled = reassignEnabled;
     }
 
     static factory () {

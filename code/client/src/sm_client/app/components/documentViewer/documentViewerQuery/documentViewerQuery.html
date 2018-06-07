@@ -1,0 +1,127 @@
+<div class="form-horizontal white-bk">
+    <div ng-class="form-group">
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label style="font-size:1.3em;">{{vm.vari[0].COMPONENT_DETAILS}}</label>
+                <hr class="sqm-hr">
+            </div>
+            <div class="col-sm-12 col-md-6 col-lg-6">
+            </div>
+            <div class="col-sm-12 col-md-2 col-lg-2">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply()">{{vm.vari[0].APPLY}}</button>
+            </div>
+
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="dMDocumentNumber">{{vm.vari[0].DM_DOC_NUM}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.dmDocumentNumber">
+                <label for="identifier">{{vm.vari[0].IDENTIFIER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.identifier">
+                <label for="title">{{vm.vari[0].TITLE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.title">
+                <label for="referenceDocument">{{vm.vari[0].REFERENCE_DOCUMENT}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.referenceDocument">
+                <label for="dmType">{{vm.vari[0].DM_TYPE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.dmType">
+                <label for="dmCategoryCode">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.dmCategoryCode">
+                <div class="has-feedback">
+                    <label for="departmentNumber">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.departmentNumber"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <label for="customer">{{vm.vari[0].CUSTOMER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.customer">
+                <div class="has-feedback">
+                    <label for="author">{{vm.vari[0].AUTHOR}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.author"><span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>    
+                <div class="has-feedback">
+                    <label for="owner">{{vm.vari[0].OWNER}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.owner"><span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>    
+                <label for="dateCreated">{{vm.vari[0].DATE_CREATED}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.dateCreated">
+                <label for="dateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.dateReleased">
+                <label for="datePeriodicReviewDue">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.datePeriodicReviewDue">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <div class="has-feedback">
+                    <label for="factoryCode">{{vm.vari[0].FACTORY_CODE}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.factoryCode"><span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <div class="has-feedback">
+                    <label for="locationCode">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.locationCode"><span ng-click="vm.openLocationForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <div class="has-feedback">
+                    <label for="programCode">{{vm.vari[0].Program_CODE}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.programCode"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <label for="keyword">{{vm.vari[0].KEYWORD}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.keyword">
+                <div class="has-feedback">
+                    <label for="contract">{{vm.vari[0].CONTRACT}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.contract"><span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <div class="has-feedback">
+                    <label for="project">{{vm.vari[0].PROJECT}}</label>
+                    <input class="form-control  text-uppercase input-sm" id="project" ng-model="vm.dataObject.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <label for="priorityRating">{{vm.vari[0].PRIORITY_RATING}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.priorityRating">
+                <div style="margin-top: 10px;">
+                    <input type="checkbox" class="sqm-checkbox"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="checkbox" class="sqm-checkbox"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="checkbox" class="sqm-checkbox"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <div class="has-feedback">
+                    <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                    <input class="form-control text-uppercase input-sm" id="partNumber" ng-model="vm.dataObject.partNumber"><span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <div class="has-feedback">
+                    <label for="customer">{{vm.vari[0].CUSTOMER}}</label>
+                    <input class="form-control  text-uppercase input-sm" id="customer" ng-model="vm.dataObject.customer"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <div class="has-feedback">
+                    <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.supplier"><span ng-click="vm.openCaSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                </div>
+                <label for="siteCode">{{vm.vari[0].SITE_CODE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.siteCode">
+                <div style="margin: 0.8em 0em 0.5em 0em">
+                    <label style="font-size:1.3em;">{{vm.vari[0].SHOW_PARENTS}}</label>
+                    <hr class="sqm-hr"> 
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="checkbox" class="sqm-checkbox"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="checkbox" class="sqm-checkbox"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="checkbox" class="sqm-checkbox"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<!--Find Forms -->
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>

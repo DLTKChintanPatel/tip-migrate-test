@@ -111,8 +111,10 @@ class SupplierRecoveryController extends SupplierManagementController{
         gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e); 
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             this.gridInstance = e.component;
             e.component.selectRowsByIndexes(0);        
         }

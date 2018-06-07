@@ -876,8 +876,10 @@ class ncClosureController extends NonconformanceController {
         gridConfig.columns = this.ncClosureService.getSerialAssignGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -1125,8 +1127,10 @@ class ncClosureController extends NonconformanceController {
     getStandardClosureGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncClosureService.getStandardClosureGridColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -1197,8 +1201,10 @@ class ncClosureController extends NonconformanceController {
         gridConfig.columns = this.ncClosureService.getLoginIdGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

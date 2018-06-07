@@ -221,6 +221,14 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'uicheckbox'" ng-show="vm.element.isVisible">
+	<div class="row form-inline">
+		<div class="col-sm-12" ng-class="{'required-field': vm.element.drawRedBorder}" >
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'""/>
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+		</div>
+	</div>
+</div>	
 <div ng-if="vm.element.elementType == 'image'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12">

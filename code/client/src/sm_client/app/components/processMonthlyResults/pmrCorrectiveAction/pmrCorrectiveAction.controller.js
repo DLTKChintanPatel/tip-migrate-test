@@ -50,9 +50,6 @@ class PmrCorrectiveActionController extends ProcessMonthlyResultsController {
         gridConfig['columns'] = this.pmrCorrectiveActionService.getPmrCorrectiveActionGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.pmrCorrectiveActionGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.pmrCorrectiveActionGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   

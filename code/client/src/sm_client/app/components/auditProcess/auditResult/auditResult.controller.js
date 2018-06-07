@@ -198,7 +198,12 @@ class AuditResultController extends AuditProcessController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         }
-        this.gridConfig['customizeColumns'] = (columns) => {
+        let superCustomizeColumns = this.gridConfig['customizeColumns'];
+        this.gridConfig['customizeColumns'] = (columns , refreshColumnOnly) => {
+            superCustomizeColumns(columns); 
+            if(refreshColumnOnly){
+                return;
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'amResult.pfCode') {
                     col.lookup = {
@@ -216,8 +221,10 @@ class AuditResultController extends AuditProcessController {
                 }
             });
         }
-        this.gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = this.gridConfig['onContentReady'];
+        this.gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             this.gridInstance = e.component;
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
@@ -1319,8 +1326,10 @@ class AuditResultController extends AuditProcessController {
         gridConfig['editing'] =  {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
@@ -1388,8 +1397,10 @@ class AuditResultController extends AuditProcessController {
         gridConfig['editing'] =  {
             mode: 'row'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.caTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){

@@ -174,22 +174,45 @@
                 </div>
             </div>
             <div class="modal-body">
-                <div class="container-fluid white-bk" >
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <tipgrid
-                                gridcontainer= "vm.ipTraceGridContainer" 
-                                gridconfig=    "vm.ipTraceGridConfig" 
-                                results=       "vm.ipTraceGridData" 
-                                gridcanedit=   "vm.ipTraceGridCanEdit"
-                                lang=          "vm.vari[0]"
-                                pagescope=     "vm">
-                            </tipgrid>
+                    <div class="container-fluid white-bk" >
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <tipgrid
+                                    gridcontainer= "vm.ipTraceGridContainer" 
+                                    gridconfig=    "vm.ipTraceGridConfig" 
+                                    results=       "vm.ipTraceGridData" 
+                                    gridcanedit=   "vm.ipTraceGridCanEdit"
+                                    lang=          "vm.vari[0]"
+                                    pagescope=     "vm">
+                                </tipgrid>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">&nbsp;</div>
+        </div>
+    </div>
+</div>
+
+<!-- IP Inspection History/NC History Modal -->
+<div class="modal" id="historyModal" tabIndex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row" ng-if="vm.displayIPInspectList">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.ipInspectGridContainer" gridconfig="vm.ipInspectGridConfig" results="vm.ipInspectGridData" gridcanedit="false"></tipgrid>
+                    </div>
+                </div>
+                <div class="row" ng-if="vm.displayNCList">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncGridData" gridcanedit="false"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.continueSaveNewIpRecord()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
         </div>
     </div>
 </div>
@@ -260,3 +283,16 @@
     </div>
 </div>
 
+<!-- General warning modal -->
+<div class="modal2" id="inspectionWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.ipInspectMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

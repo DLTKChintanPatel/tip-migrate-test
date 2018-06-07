@@ -43,7 +43,12 @@ class SupplierStatusController extends CodeMaintenanceController {
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
         }
-        gridConfig['customizeColumns'] = (columns) =>  {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns); 
+            if(refreshColumnOnly){
+                return;
+            }
                 $.each(columns, function (index, col) {
                     console.log("col.dataFiel",col.dataField);
                     if (col.dataField === 'statusCode') {
@@ -65,9 +70,6 @@ class SupplierStatusController extends CodeMaintenanceController {
                     //     }
                     // }
                 });
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);

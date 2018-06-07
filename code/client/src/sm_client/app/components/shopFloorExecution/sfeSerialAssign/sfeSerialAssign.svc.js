@@ -1,0 +1,138 @@
+'use strict';
+import $log from 'hlog';
+
+class sfeSerialAssignService {
+    constructor ( dataService ) {
+        this.dataService = dataService;
+        $log.info( "sfeSerialAssignService" );
+    }
+
+    //
+    getCustomerData ( params ) {
+        return this.dataService.getCustomerData( params ).then ( data => data.data );
+    }
+
+    getWorkOrderData ( params ) {
+        return this.dataService.getWorkOrder( params ).then ( data => data.data );
+    }
+
+    getPartData ( params ) {
+        return this.dataService.getItemMaster( params ).then ( data => data.data );
+    }
+
+    getReassignListColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'serialnum',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'prevWorkOrder',
+                "caption":   lang.PREV_WO
+            }
+        ];
+    }
+
+    getSerialColumn ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'serialnum',
+                "caption":   lang.SERIAL_NUMBER
+            }
+        ];
+    }
+
+    getAssignListColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'configCreated',
+                "caption":   lang.CONFIGURATION_CREATED
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialNum',
+                "caption":   lang.ASSIGN_SERIALNUM
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'itemType',
+                "caption":   lang.ITEM_TYPE
+            },
+            {
+                "alignment":          "center",
+                "dataField":          'labelPrinted',
+                "caption":            lang.LABEL_PRINTED,
+                "dataType":           'boolean',
+                "calculateCellValue": function () {
+                    let cellvalue = ( assignGridData.labelPrinted == 'T' || assignGridData.labelPrinted == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": 'custSerialNumber',
+                "caption":   lang.CUSTOMER_SERIAL_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'assetId',
+                "caption":   lang.ASSET_ID
+            },
+            {
+                "alignment": "center",
+                "dataField": 'locateCode',
+                "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": "center",
+                "dataField": 'contractLine',
+                "caption":   lang.CONTRACT_LINE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'concatenatedUid',
+                "caption":   lang.CONCAT_UID
+            },
+            {
+                "alignment": "center",
+                "dataField": 'storedUid',
+                "caption":   lang.STORED_UID
+            }
+        ];
+    }
+
+    static factory ( dataService ) {
+        return new sfeSerialAssignService( dataService );
+    }
+}
+
+sfeSerialAssignService.factory.$inject = [ 'dataService' ];
+export default sfeSerialAssignService;

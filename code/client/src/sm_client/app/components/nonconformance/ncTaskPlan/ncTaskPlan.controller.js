@@ -189,7 +189,12 @@ class NcTaskPlanController extends NonconformanceController {
                 this.selectTask = true;
             }
         };
-        gridConfig.customizeColumns = ( columns ) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             var self1 = this;
             $.each( columns, function ( index, col ) {
                 if ( self1.ncType.consolidateTaskPlan == 'T' ) {
@@ -203,8 +208,10 @@ class NcTaskPlanController extends NonconformanceController {
                 }
             } );
 		    };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -884,6 +891,7 @@ class NcTaskPlanController extends NonconformanceController {
                 self.ncTaskPlanGridData[targetIndex].taskSequence += draggingDirection;
                 self.ncTaskPlanGridData[draggingIndex].taskSequence = moveTo.taskSequence;
                 $gridElement.dxDataGrid( "instance" ).refresh();
+                $gridElement.dxDataGrid( "instance" ).repaint();
             }
         } );
     }
@@ -1000,8 +1008,10 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.paging = {
             "pageSize": 5
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady getNcTaskCodesGridConfig', e );
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let dataGrid = getGridInstance( this.ncTaskCodesGridContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -1102,8 +1112,10 @@ class NcTaskPlanController extends NonconformanceController {
             "pageSize": 5
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady Template', e );
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             let dataGrid = getGridInstance( this.taskPlanTemplateLowerGridContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
