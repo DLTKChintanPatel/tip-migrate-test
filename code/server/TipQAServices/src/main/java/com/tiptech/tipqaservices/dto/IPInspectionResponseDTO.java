@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,6 +38,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private IpSetup ipSetup;
     private List<GSkillsToEmp> gSkillsToEmpList;
     private List<String> userAcceptedWarnings;
+    private ipDuplicateDTO duplicateWarning;
 
     // used if we shouldn't repeat faiComplete items
     private Long faiIpsn;
@@ -152,5 +154,15 @@ public class IPInspectionResponseDTO extends BaseDTO {
     public void setFaiIpsn ( Long faiIpsn ) {
         this.faiIpsn = faiIpsn;
     }
+
+    public ipDuplicateDTO getDuplicateWarning() {
+        return duplicateWarning;
+    }
+
+    public void setDuplicateWarning(ipDuplicateDTO duplicateWarning) {
+        this.duplicateWarning = duplicateWarning;
+    }
+    
+    
 
 }

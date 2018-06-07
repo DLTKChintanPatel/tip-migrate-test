@@ -1218,7 +1218,7 @@ public class NonconformanceService {
 
         //Validate factory code
         validation = ValidationType.fromString(aType.getFactryCdValidate());
-        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), aNonconformance.getBusinessUnit(), validation);
+        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), aNonconformance.getBusinessUnit(), validation, EnumTypes.MODULE_NAME.NC);
         pass = resultPair.isSuccessful && pass;
         tempMessage = tempMessage + System.lineSeparator() + resultPair.message;
 

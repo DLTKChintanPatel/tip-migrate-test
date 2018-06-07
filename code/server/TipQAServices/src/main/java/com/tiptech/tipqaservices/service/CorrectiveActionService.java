@@ -1,8 +1,10 @@
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.CaHumanFactorCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dao.CaStdLinesDAO;
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
@@ -13,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
+import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -21,14 +24,17 @@ import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
@@ -42,7 +48,9 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -101,7 +109,9 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -116,6 +126,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.lang.ArrayUtils;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -127,112 +138,124 @@ public class CorrectiveActionService {
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
-    
+
     @Autowired
     private ItemDAO itemDAO;
-    
+
     @Autowired
     private  CaTaskPlanDAO  caTaskPlanDAO;
-   
+
     @Autowired
     private CalineClsDAO calineClsDAO;
-    
+
     @Autowired
     private  CalineCaCoDAO calineCaCoDAO;
-   
+
     @Autowired
     private  CalineDDAO  calineDDAO;
-    
+
     @Autowired
     private GCauseCodesDAO gCauseCodesDAO;
-    
+
     @Autowired
     private  GCaCodeDAO  gCaCodeDAO;
-    
+
     @Autowired
     private  CaLinkedDocumentsDAO  caLinkedDocumentsDAO;
-   
+
     @Autowired
     private  GProcessCodesDAO  gProcessCodesDAO;
-   
+
     @Autowired
     private DefectLocationDAO  defectLocationDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private CaCategoryDAO caCategoryDAO;
-    
+
     @Autowired
     private  CaTypeDAO  caTypeDAO;
-            
+
     @Autowired
     private ExportLicenseService exportLicenseSvc;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private AgingService agingService;
-    
+
     @Autowired
     DateUtils dateUtils;
-    
+
     @Autowired
     AgingDAO agingDAO;
-    
-    @Autowired 
+
+    @Autowired
     MemoService memoService;
-    
-    @Autowired 
+
+    @Autowired
     private EmailService emailService;
-        
-    @Autowired 
+
+    @Autowired
     private GWorkDaysDAO gWorkDaysDAO;
-    
+
     @Autowired
     private SecurityDAO securityDAO;
-    
+
     @Autowired
     private SrSetupDAO srSetupDAO;
-    
+
     @Autowired
     private CaStdLinesDAO caStdLinesDAO;
-    
+
     @Autowired
     private NextDateInRange nextDateInRange;
-    
+
     @Autowired
     private GRiskAssessmentLevelDAO gRiskAssessmentLevelDAO;
-    
+
     @Autowired
     private GVendorDAO gVendorDAO;
-    
+
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
-    
+
     @Autowired
     private QueryService queryService;
-    
+
     @Autowired
     private RecordLockingService recordLockingService;
-    
+
     @Autowired
     private AuditDAO auditDAO;
-    
+
     @Autowired
     private ApprovalGroupService approvalGroupService;
-    
+
     @Autowired
     private UtilService utilService;
-    
+
     @Autowired
     private FactoryDAO factoryDAO;
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
-    
+
+    @Autowired
+    private ValidationService validationService;
+
+    @Autowired
+    private FracasIdentifierDAO fracasIdentifierDAO;
+
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
+
+    @Autowired
+    private CaHumanFactorCategoryDAO caHumanFactorCategoryDAO;
+
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -244,8 +267,8 @@ public class CorrectiveActionService {
 //        recordStatus = dto.getRecordStatus();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypes = allowDenyMap.get("CATypesView");
-        
-        
+
+
         List<Correct> receivingCorrectiveActions = correctiveActionDAO.getPortalCorrectiveActions(dto, caTypes);
         List<PortalCorrectiveActionResponseDTO> receivingCorrectiveActionResponseDTOList = new ArrayList(receivingCorrectiveActions.size());
         for (Correct correct : receivingCorrectiveActions) {
@@ -253,11 +276,11 @@ public class CorrectiveActionService {
                 PortalCorrectiveActionResponseDTO receivingCorrectiveActionResponseDTO = new PortalCorrectiveActionResponseDTO();
                 BeanUtils.copyProperties(receivingCorrectiveActionResponseDTO, correct);
                 receivingCorrectiveActionResponseDTOList.add(receivingCorrectiveActionResponseDTO);
-            }    
+            }
         }
         return receivingCorrectiveActionResponseDTOList;
     }
-    
+
     // TODO Remove
     public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception{
         CaListResponseDTO response = new CaListResponseDTO();
@@ -269,7 +292,7 @@ public class CorrectiveActionService {
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
-        
+
         //Filtering with export license
         for(CAListResultDTO caRecord : tempCaRecords){
             if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
@@ -283,7 +306,7 @@ public class CorrectiveActionService {
                 caRecords.add(caRecord);
             }else{
                 List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                boolean hasCauseCode = false; 
+                boolean hasCauseCode = false;
                 for(int i=0; i<calineCaCo.size() && !hasCauseCode; i++){
                     hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(calineCaCo.get(i).getCauseCode());
                 }
@@ -293,33 +316,33 @@ public class CorrectiveActionService {
             }
 
         }
-        
-        
+
+
         HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
-        
+
         //CATypes which are available to view and/or edit
         for(String key: caTypesToView){
             caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
         }
-        
+
         //Keep CATypes which are available to view only(not available for edit)
         for(String key: caTypesToEdit){
             caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
         }
-        
+
         //Mark flag in read only CAs.
         for(CAListResultDTO caRecord : caRecords){
             if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-                caRecord.setIsCaViewOnly(Boolean.TRUE); 
+                caRecord.setIsCaViewOnly(Boolean.TRUE);
             }else{
                 caRecord.setIsCaViewOnly(Boolean.FALSE);
             }
         }
-        
+
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
-        
-        response.setCAResponseDTO(caRecords); 
+
+        response.setCAResponseDTO(caRecords);
         response.setCaPwadmin(caPwAdmin);
         return response;
     }
@@ -328,15 +351,15 @@ public class CorrectiveActionService {
         CaListResponseDTO response = new CaListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        
+
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        
+
         List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
-        
+
         //Filtering with export license
         for(CAListResultDTO caRecord : tempCaRecords){
             if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
@@ -353,7 +376,7 @@ public class CorrectiveActionService {
                 }
             }else{
                 List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                boolean hasCauseCode = false; 
+                boolean hasCauseCode = false;
                 for(int i=0; i<calineCaCo.size() && !hasCauseCode; i++){
                     hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(calineCaCo.get(i).getCauseCode());
                 }
@@ -363,36 +386,36 @@ public class CorrectiveActionService {
             }
 
         }
-        
+
         HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
-        
+
         //CATypes which are available to view and/or edit
         for(String key: caTypesToView){
             caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
         }
-        
+
         //Keep CATypes which are available to view only(not available for edit)
         for(String key: caTypesToEdit){
             caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
         }
-        
+
         //Mark flag in read only CAs.
         for(CAListResultDTO caRecord : caRecords){
             if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
-                caRecord.setIsCaViewOnly(Boolean.TRUE); 
+                caRecord.setIsCaViewOnly(Boolean.TRUE);
             }else{
                 caRecord.setIsCaViewOnly(Boolean.FALSE);
             }
         }
-        
+
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
-        
-        response.setCAResponseDTO(caRecords); 
+
+        response.setCAResponseDTO(caRecords);
         response.setCaPwadmin(caPwAdmin);
         return response;
     }
-    
+
     public CaApprovalsListResponseDTO getCAApprovalsList(CaApprovalsListRequestDTO request) throws Exception{
         CaApprovalsListResponseDTO response = new CaApprovalsListResponseDTO();
         List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
@@ -404,16 +427,16 @@ public class CorrectiveActionService {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaTypeHist caTypes = new CaTypeHist();
+        CaTypeHist caTypes;
         if(request.getCaType() != null){
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
         }
         else{
-           caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType()); 
+           caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType());
         }
-        
+
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
-       
+
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
         List<GDefectLocation> caDefectLocation = defectLocationDAO.getCaDefectLocation(businessUnitList, caTypes.getType(), caTypes.getUseCaToDefectLocation());
@@ -421,12 +444,6 @@ public class CorrectiveActionService {
         List<GCauseCodes> caCauseCodes = gCauseCodesDAO.getCaCauseCodesForCa(businessUnitList, caTypes.getType(), caTypes.getUseCaToCc());
         List<GRiskAssessmentLevel> riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(businessUnitList);
         List<String> subtierSuppliers = new ArrayList<>();
-        if(request.getSupplierNumber() != null && request.getSiteCode() != null){
-            subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
-        }
-        else{
-            subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
-        }
         List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
@@ -434,22 +451,34 @@ public class CorrectiveActionService {
          //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
-        if(!isNull(caRecords.getCaPn())){
-            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
-            if(gItem != null){
-                caRecords.setPartDescription(gItem.getPartDesc());
-                caRecords.setMslLevel(gItem.getMslLevel());
-                caRecords.setPartStdCost(gItem.getPartStdCost());
+        if (!isNull(caRecords)) {
+            if(request.getSupplierNumber() != null && request.getSiteCode() != null){
+                subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
+            }
+            else{
+                subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
+            }
+
+            if(!isNull(caRecords.getCaPn())){
+                GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
+                if(gItem != null){
+                    caRecords.setPartDescription(gItem.getPartDesc());
+                    caRecords.setMslLevel(gItem.getMslLevel());
+                    caRecords.setPartStdCost(gItem.getPartStdCost());
+                }
+            }
+
+            if (!isNull(caRecords.getWorkOrder())) {
+                GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
+                if (!isNull(gWorkOrder)) {
+                    caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
+                }
             }
         }
-        
-        if (!isNull(caRecords.getWorkOrder())) {
-            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
-            if (!isNull(gWorkOrder)) {
-                caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
-            }
-        }
-        
+        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnitList, "A");
+        List<GPartCriticality> partCriticalityList = partCriticalityDAO.getPartCriticalityList(businessUnitList);
+        List<CaHumanFactorCategory> humanFactorCategoryList = caHumanFactorCategoryDAO.getCaHumanFactorCategories(businessUnitList);
+
         response.setCaClosure(CaClosure);
 //        response.setCaTaskPlan(caTaskPlan);
         response.setCalineCaCo(calineCaCo);
@@ -464,7 +493,10 @@ public class CorrectiveActionService {
         response.setCaTypes(caTypes);
         response.setSubtierSuppliers(subtierSuppliers);
         response.setCaResults(caRecords);
-        
+        response.setGFracasIdentifierList(fracasIdentifierList);
+        response.setGPartCriticalityList(partCriticalityList);
+        response.setCaHumanFactorCategoryList(humanFactorCategoryList);
+
         if(!request.getIsCaViewOnly()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit());
             if (!lockResponse.isSuccess()) {
@@ -477,15 +509,19 @@ public class CorrectiveActionService {
         }
         return response;
     }
-    
-    public CaTypesResponseDTO getCaTypesToCreate(CaTypesRequestDTO request)throws Exception {       
+
+    public CaTypesResponseDTO getCaTypesToCreate(CaTypesRequestDTO request)throws Exception {
         CaTypesResponseDTO response = new CaTypesResponseDTO();
-        
+        String module = "";
+        if (StringUtils.isNotEmpty(userInfo.getRestrictSupplier())) {
+            module = "PS";
+        }
+
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList);
-        
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(caTypesToCreate, businessUnitList, module);
+
         response.setCaTypes(caTypes);
         return response;
     }
@@ -502,13 +538,13 @@ public class CorrectiveActionService {
         response.setCaTaskPlans(caTaskPlans);
         return response;
     }
-    
+
     public CaTaskPlanListDTO updateCaTaskPlan (CaTaskPlanUpdateDTO request)throws Exception {
         CaTaskPlanListDTO response = new CaTaskPlanListDTO();
         List<CaTaskPlanDTO> responseList = new ArrayList<>();
         List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
         List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), request.getLetters());
-                
+
         if(!isNull(caTaskPlansFromDb)){
             for(int j =0; j<caTaskPlansFromDb.size(); j++){
                 boolean found = false;
@@ -528,7 +564,7 @@ public class CorrectiveActionService {
                 }
             }
         }
-        
+
         for(CaTaskPlanDTO caTaskPlanDTO: caTaskPlans){
             boolean isNew = !caTaskPlanDTO.isIsExistInDb();
             boolean canSave = false;
@@ -547,7 +583,7 @@ public class CorrectiveActionService {
                 updateTaskPlan(caTaskPlanDTO, caTaskPlanOrig, request, response);
                 this.updateTaskPlanMemoText(caTaskPlanDTO);
                 BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);
-                canSave = (PropertyHelper.isModified(caTaskPlanOrig, caTaskPlan, false, excludedProperties) || 
+                canSave = (PropertyHelper.isModified(caTaskPlanOrig, caTaskPlan, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(caTaskPlanDTO.getIsFollowupTextRevised()))  ||
                         ("T".equalsIgnoreCase(caTaskPlanDTO.getIsTaskPlanTextRevised())));
                 caTaskPlan.setRevision(canSave? caTaskPlanOrig.getRevision() + 1 : caTaskPlanOrig.getRevision());
@@ -563,7 +599,7 @@ public class CorrectiveActionService {
         }
         return response;
     }
-    
+
     private void updateTaskPlan(CaTaskPlanDTO caTaskPlanDTO, CaTaskPlan caTaskPlanOrig, CaTaskPlanUpdateDTO request, CaTaskPlanListDTO response) throws SQLException {
         Date dateToday = dateUtils.getCurrentDBDate();
         //Clear last escalation id on assignedTo field change
@@ -580,12 +616,12 @@ public class CorrectiveActionService {
         //Clear escalation fields on clear of assigned to field
         if(StringHelper.isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !StringHelper.isNullorEmpty(caTaskPlanOrig.getAssignTo())){
             caTaskPlanDTO.setLastEscLoginid(null);
-            caTaskPlanDTO.setNextEscDate(null); 
+            caTaskPlanDTO.setNextEscDate(null);
         }
         //Clear last escalation id on task completion
         if(caTaskPlanDTO.isIsTaskCompleting()){
             caTaskPlanDTO.setLastEscLoginid(null);
-            caTaskPlanDTO.setNextEscDate(null); 
+            caTaskPlanDTO.setNextEscDate(null);
             if("T".equals(request.getRestrictTaskCompletion())){
                 response.setMessage("RESTRICT_TASK_PLAN_TO_ASSIGN_TO_LOGIN_ID");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -608,55 +644,55 @@ public class CorrectiveActionService {
             }
         }
     }
-    
-    public List<CaTaskPlanTemplateResponseDTO> getTaskPlanTemplate (CaTaskPlanTemplateRequestDTO request) throws Exception {       
+
+    public List<CaTaskPlanTemplateResponseDTO> getTaskPlanTemplate (CaTaskPlanTemplateRequestDTO request) throws Exception {
         CaTaskPlanTemplateResponseDTO temp;
         List<CaTaskPlanTemplateLowerDTO> TaskPlanLower;
         List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO;
         //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), businessUnitList);
-        
+
         List<CaTaskPlanTemplateResponseDTO> response = new ArrayList();
-         
-        if (CaTypeTaskPlanTemplateDTO.size() > 0) {    
-            
+
+        if (CaTypeTaskPlanTemplateDTO.size() > 0) {
+
             for(CaTypeTaskPlanTemplateDTO CaTypeTaskPlanTemplateDTO1 : CaTypeTaskPlanTemplateDTO){
                 //lgh - 1/29/2018: We only need the specific business unit from the CA Type associated template we are currently working with.
                 List<String> businessUnits = new ArrayList<>();
-                businessUnits.add(CaTypeTaskPlanTemplateDTO1.getBusinessUnit()); 
-                
+                businessUnits.add(CaTypeTaskPlanTemplateDTO1.getBusinessUnit());
+
                 CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(CaTypeTaskPlanTemplateDTO1.getTemplateName(), businessUnits);
 
                 for(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO){
                     temp = new CaTaskPlanTemplateResponseDTO();
-                    
+
                     TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
-                    
+
                     temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                     temp.setTaskPlanTemplateLower(TaskPlanLower);
-                    
+
                     response.add(temp);
-                }               
+                }
             }
         } else {
             CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null, businessUnitList);
-            
+
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
                 temp = new CaTaskPlanTemplateResponseDTO();
-                
+
                 TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
-                
+
                 temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                 temp.setTaskPlanTemplateLower(TaskPlanLower);
-                
+
                 response.add(temp);
-            }           
+            }
         }
-        
+
         return response;
     }
-    
+
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
@@ -680,52 +716,72 @@ public class CorrectiveActionService {
         if (response == null || !hasAccessToPo) {
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
-    
+
     public CaCreateOrUpdateResponseDTO createOrUpdate (CaCreateOrUpdateRequestDTO request)throws Exception {
         CaCreateOrUpdateResponseDTO response = new CaCreateOrUpdateResponseDTO();
         //CaCreateOrUpdateRequestDTO req = new CaCreateOrUpdateRequestDTO();
         boolean isSuccess = false;
         boolean canSave = false;
-        if(!StringHelper.isNullorEmpty(request.getCaType()) && request.getTypeRev() != 0 && !StringHelper.isNullorEmpty(request.getCaSupplier())){
+        boolean updateAging = false;
+
+        Correct requestCaRecord = !isNull(request.getCorrect()) ? request.getCorrect() : null;
+
+        boolean validSupplier = (StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) || (!StringHelper.isNullorEmpty(userInfo.getRestrictSupplier()) && !StringHelper.isNullorEmpty(requestCaRecord.getCaSupplier())));
+        if(!StringHelper.isNullorEmpty(requestCaRecord.getCaType()) && requestCaRecord.getTypeRev() != 0 && validSupplier ){
             Correct caRecord = null;
             Correct originalCaRecord = new Correct();
             if(request.isIsCaUpdating()){
-                caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+                caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), requestCaRecord.getCasn());
                 BeanUtils.copyProperties(caRecord, originalCaRecord);
                 this.updateCaMemoText(request);
+                updateAging = (!isNull(caRecord.getCaExtension()) && !isNull(requestCaRecord.getCaExtension()) && !caRecord.getCaExtension().equals(requestCaRecord.getCaExtension()) && !StringHelper.isNullorEmpty(request.getDateExtendedComments()));
+
                 if(caRecord == null){
                     response.setMessage("CORRECTIVE_ACTION_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 }
             }else if(request.isIsCaCreating()){
-                caRecord = new Correct(); 
+                caRecord = new Correct();
                 canSave = true;
             }
             if((request.isIsCaUpdating() || request.isIsCaCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
-                BeanUtils.copyProperties(request, caRecord);
+                BeanUtils.copyProperties(requestCaRecord, caRecord);
                 this.initializeOrUpdateCA(request, caRecord);
                 if(request.isIsCaUpdating()){
                     String[] excludedProperties = {"correctPk", "whoModified", "revision", "dateModified", "isFollowupTextRevised", "isApprovalTextRevised", "isEffectTextRevised"};
-                    canSave = (PropertyHelper.isModified(originalCaRecord, caRecord, false, excludedProperties) || 
+                    canSave = (PropertyHelper.isModified(originalCaRecord, caRecord, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(caRecord.getIsFollowupTextRevised()))  ||
                         ("T".equalsIgnoreCase(caRecord.getIsApprovalTextRevised()))  ||
                         ("T".equalsIgnoreCase(caRecord.getIsEffectTextRevised())));
                 }
+                List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+                CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, requestCaRecord.getTypeRev(), requestCaRecord.getCaType());
+                String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
+                if (!resp.equals("")) {
+                    response.setMessage(resp);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 // Insert/update record into CORRECT/history table.
                 if(canSave){
                     isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
                     if(isSuccess){
                         response.setCaRecord(caRecord);
+                        if (request.isIsCaUpdating() && updateAging) {
+                            this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), originalCaRecord.getCaStatus(), request.getDateExtendedComments());
+                        }
                     }
                 }else{
                     response.setCaRecord(originalCaRecord);
                 }
-                if(isSuccess && (request.isIsCaCreating())){ 
+                if (isSuccess){
                     this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
                     CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
@@ -738,20 +794,20 @@ public class CorrectiveActionService {
                     response.setSubtierSuppliers(caData.getSubtierSuppliers());
                     response.getCaRecord().setPartDescription(caData.getCaResults().getPartDescription());
                     response.getCaRecord().setMslLevel(caData.getCaResults().getPartDescription());
-                } 
+                }
             }
         }else{
             response.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             isSuccess = false;
-        } 
+        }
         response.setIsSuccess(isSuccess);
         return response;
     }
-    
+
     private void initializeOrUpdateCA(CaCreateOrUpdateRequestDTO req, Correct caRecord) throws SQLException{
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getTypeRev(), req.getCaType());  
+        CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getCorrect().getTypeRev(), req.getCorrect().getCaType());
         if(req.isIsCaCreating()){
             caRecord.setCaStatus("NEW");
             caRecord.setCaWhoResp(req.getLoginId());
@@ -766,7 +822,7 @@ public class CorrectiveActionService {
             if(caType.getEscNotifyNew() != null){
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
             }
-            caRecord.setBusinessUnit(req.getBusinessUnit());
+            caRecord.setBusinessUnit(req.getCorrect().getBusinessUnit());
             caRecord.setIsFollowupTextRevised("F");
             caRecord.setTaskPlanComplete("F");
             caRecord.setIsIdentPopupRevised("F");
@@ -780,8 +836,8 @@ public class CorrectiveActionService {
             caRecord.setIsEffectAttachmentRevised("F");
             caRecord.setPcaEffectivityVerified("F");
             caRecord.setCaRev("A");
-            caRecord.setFollowupMtsn(new Long(0)); 
-            caRecord.setApprovalMtsn(new Long(0)); 
+            caRecord.setFollowupMtsn(new Long(0));
+            caRecord.setApprovalMtsn(new Long(0));
             caRecord.setEffectMtsn(new Long(0));
             caRecord.setEscsn(Long.parseLong("1"));
             caRecord.setFirstPassYield("U");
@@ -804,11 +860,16 @@ public class CorrectiveActionService {
             caRecord.setFirstPassYield("U");
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
         }
-            caRecord.setWhoModified(req.getLoginId());
-            caRecord.setDateModified(dateUtils.getCurrentDBDate());
-            caRecord.setRevision(caRecord.getRevision() + 1); 
+            if ("WFL".equals(caRecord.getCaStatus())) {
+                caRecord.setFlwWhoModified(req.getLoginId());
+                caRecord.setFlwDateModified(dateUtils.getCurrentDBDate());
+            } else {
+                caRecord.setWhoModified(req.getLoginId());
+                caRecord.setDateModified(dateUtils.getCurrentDBDate());
+            }
+            caRecord.setRevision(caRecord.getRevision() + 1);
     }
-    
+
     // This function will record each Corrective Action as the progression of actions through the status steps within the CA processing flow.
     // It stores what the status was, who processed it to the next status and when it was processed.
     private void updateActionHistory(Correct caRecords, String businessUnit, String loginId, String afterStatus, String beforeStatus, String agingMemo) throws SQLException, Exception{
@@ -819,29 +880,29 @@ public class CorrectiveActionService {
 
         Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
         Date prevActionDate = agingDAO.getPreviousActionDate(module, caRecords.getCasn(), businessUnit);
-        
+
         if (Objects.isNull(prevActionDate)) {
             prevActionDate = actionDate;
         }
-        
+
         long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
         long mtsn = 0;
-        
+
         if (!StringHelper.isNullorEmpty(agingMemo)) {
             mtsn = memoService.saveMemo(module, businessUnit, agingMemo, Long.valueOf(0));
         }
-        
-        agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp, 
+
+        agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp,
                                 revision, loginId, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
     }
-    
+
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
         if (isNull(aPrevActionDate) || isNull(anActionDate) || anActionDate.equals(aPrevActionDate)) {
             return 0;
         }
         return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
     }
-    
+
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception{
         CalineDListDTO response = new CalineDListDTO();
         List<CalineD> calineDListResponse = new ArrayList<>();
@@ -862,7 +923,7 @@ public class CorrectiveActionService {
                 }
             });
         }
-        
+
         for(CalineD calineD: calineDList){
             CalineD calineDUpdate = null;
             CalineD fetchedCalineD = null;
@@ -872,25 +933,25 @@ public class CorrectiveActionService {
             for(int i = 0; i < calineDListFromDb.size() && !found; i++) {
                 if (calineDListFromDb.get(i).getCaLetter().equals(calineD.getCaLetter())) {
                     fetchedCalineD = calineDListFromDb.get(i);
-                    found = true; 
+                    found = true;
                 }
             }
-            
+
             boolean isNew = isNull(fetchedCalineD);
             boolean canSave = false;
-            
+
             CalineD updatesCalineD = new CalineD();
             BeanUtils.copyProperties(calineD, updatesCalineD);
-            
+
             if (isNew) {
                 canSave = true;
                 calineDUpdate = updatesCalineD;
-                //SET DEFAULT PEOPERTIES     
+                //SET DEFAULT PEOPERTIES
                 setDeafultCalineDFields(calineDUpdate);
             } else {
                 updatesCalineD.setRevision(fetchedCalineD.getRevision());
                 String[] excludedProperties = {"revisedDate", "dateEraComplete", "dateContainComplete", "dateContainmentDue", "dateRiskCompleted", "descriptionText", "eraText", "containmentText", "riskAssessmentText", "isAttachmentRevised", "isEraAttachmentRevised", "isContainAttachmentRevised", "isRiskAttachmentRevised"};
-                canSave = (PropertyHelper.isModified(fetchedCalineD, updatesCalineD, false, excludedProperties) || 
+                canSave = (PropertyHelper.isModified(fetchedCalineD, updatesCalineD, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(calineD.getIsTextRevised()))  ||
                         ("T".equalsIgnoreCase(calineD.getIsContainTextRevised()))  ||
                         ("T".equalsIgnoreCase(calineD.getIsEraTextRevised()))  ||
@@ -919,7 +980,7 @@ public class CorrectiveActionService {
                 String[] exclude = {"calineDPk", "revisedBy", "revisedDate", "revision"};
                 BeanUtils.copyProperties(updatesCalineD, calineDUpdate, exclude);
                 this.updateCalineDMemoText(calineDUpdate);
-                calineDUpdate.setRevision(calineDUpdate.getRevision() + 1);    
+                calineDUpdate.setRevision(calineDUpdate.getRevision() + 1);
                 correctiveActionDAO.updateCalineD(calineDUpdate);
             }
             calineDListResponse.add(calineDUpdate);
@@ -927,7 +988,7 @@ public class CorrectiveActionService {
         response.setCaLineDList(calineDListResponse);
         return response;
     }
-    
+
     private void setDeafultCalineDFields(CalineD calineDUpdate){
         calineDUpdate.setPopupComplete("F");
         calineDUpdate.setIsPopupRevised("F");
@@ -971,7 +1032,7 @@ public class CorrectiveActionService {
             calineDUpdate.setIsRiskAttachmentRevised("F");
         }
     }
-    
+
     public CalineCaCoListDTO saveCauseCorrectiveAction(CalineCaCoListDTO req) throws Exception{
         List<CalineCaCo> calineCaCoList = req.getCalineCaCoList();
         List<CalineCaCo> calineCaCoRespList = new ArrayList<>();
@@ -991,7 +1052,7 @@ public class CorrectiveActionService {
                 }
             });
         }
-        
+
         for(CalineCaCo calineCaCo: calineCaCoList){
             CalineCaCo calineCaCoUpdate = null;
             CalineCaCo fetchedCalineCaCo = null;
@@ -1000,13 +1061,13 @@ public class CorrectiveActionService {
             for(int i = 0; i < calineCaCoListFromDb.size() && !found; i++) {
                 if (calineCaCoListFromDb.get(i).getCaLetter().equals(calineCaCo.getCaLetter())) {
                     fetchedCalineCaCo = calineCaCoListFromDb.get(i);
-                    found = true; 
+                    found = true;
                 }
             }
-            
+
             boolean isNew = isNull(fetchedCalineCaCo);
             boolean canSave = false;
-            
+
             CalineCaCo updatesCalineCaCo = new CalineCaCo();
             BeanUtils.copyProperties(calineCaCo, updatesCalineCaCo);
 
@@ -1019,7 +1080,7 @@ public class CorrectiveActionService {
             } else {
                 updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
                 String[] excludedProperties = {"calineCaCoPk", "revisedDate", "dateRcaDefined", "datePcaDefined", "firstPassApprovalDate", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised"};
-                canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, false, excludedProperties) || 
+                canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(calineCaCo.getIsCauseTextRevised()))  ||
                         ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()))  ||
                         ("T".equalsIgnoreCase(calineCaCo.getIsPreventTextRevised()))  ||
@@ -1045,7 +1106,7 @@ public class CorrectiveActionService {
 //                excludedProperties = (String[]) ArrayUtils.addAll(excludedProperties, PropertyHelper.getNullPropertyNames(updatesCalineCaCo));
                 String[] exclude = {"calineCaCoPk", "revisedBy", "revisedDate", "revision"};
                 BeanUtils.copyProperties(updatesCalineCaCo, calineCaCoUpdate, exclude);
-                calineCaCoUpdate.setRevision(calineCaCoUpdate.getRevision() + 1);  
+                calineCaCoUpdate.setRevision(calineCaCoUpdate.getRevision() + 1);
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);
                 correctiveActionDAO.updateCalineCaCo(calineCaCoUpdate);
             }
@@ -1056,7 +1117,7 @@ public class CorrectiveActionService {
         response.setCalineCaCoList(calineCaCoRespList);
         return response;
     }
-    
+
     private void setDeafultValuesCalineCaCo(CalineCaCo calineCaCoUpdate){
         if(StringHelper.isNullorEmpty(calineCaCoUpdate.getPopupComplete())){
             calineCaCoUpdate.setPopupComplete("F");
@@ -1101,7 +1162,7 @@ public class CorrectiveActionService {
             calineCaCoUpdate.setHumanFactorContribution("F");
         }
     }
-    
+
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception{
         List<CalineCls> calineClsList = req.getCalineClsList();
         List<CalineCls> calineClsListResponse = new ArrayList<>();
@@ -1121,7 +1182,7 @@ public class CorrectiveActionService {
                 }
             });
         }
-        
+
         for(CalineCls calineCls: calineClsList){
             CalineCls calineClsUpdate = null;
             CalineCls fetchedCalineCls = null;
@@ -1131,30 +1192,30 @@ public class CorrectiveActionService {
             for(int i = 0; i < calineClsListFromDb.size() && !found; i++) {
                 if (calineClsListFromDb.get(i).getCaLetter().equals(calineCls.getCaLetter())) {
                     fetchedCalineCls = calineClsListFromDb.get(i);
-                    found = true; 
+                    found = true;
                 }
             }
-            
+
             boolean isNew = isNull(fetchedCalineCls);
             boolean canSave = false;
-            
+
             CalineCls updatesCalineCls = new CalineCls();
             BeanUtils.copyProperties(calineCls, updatesCalineCls, PropertyHelper.getNullPropertyNames(calineCls));
 
             if (isNew) {
                 canSave = true;
                 calineClsUpdate = updatesCalineCls;
-                //SET DEFAULT PEOPERTIES       
+                //SET DEFAULT PEOPERTIES
                 setDefaultValuesCalineCls(calineClsUpdate);
             } else {
                 updatesCalineCls.setRevision(fetchedCalineCls.getRevision());
                 String[] excludedProperties = {"calineClsPk", "revision", "closureComment", "isTextRevised", "isAttachmentRevised", "revisedDate"};
-                canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, false, excludedProperties) || 
+                canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, false, excludedProperties) ||
                         ("T".equalsIgnoreCase(calineCls.getIsTextRevised())) ||
                         ("T".equalsIgnoreCase(calineCls.getIsAttachmentRevised()));
                 calineClsUpdate = fetchedCalineCls;
             }
-            
+
             if (!canSave) {
                 calineClsListResponse.add(calineClsUpdate);
             }
@@ -1171,7 +1232,7 @@ public class CorrectiveActionService {
             } else {
                 String[] exclude = {"calineClsPk", "revisedBy", "revisedDate", "revision"};
                 BeanUtils.copyProperties(updatesCalineCls, calineClsUpdate, exclude);
-                calineClsUpdate.setRevision(calineClsUpdate.getRevision() + 1); 
+                calineClsUpdate.setRevision(calineClsUpdate.getRevision() + 1);
                 this.updateCaClosureMemoText(calineClsUpdate);
                 correctiveActionDAO.updateCalineCls(calineClsUpdate);
             }
@@ -1181,7 +1242,7 @@ public class CorrectiveActionService {
         response.setCalineClsList(calineClsListResponse);
         return response;
     }
-    
+
     private void setDefaultValuesCalineCls(CalineCls calineClsUpdate){
         if(StringHelper.isNullorEmpty(calineClsUpdate.getIsAttachmentRevised())){
             calineClsUpdate.setIsAttachmentRevised("F");
@@ -1202,7 +1263,7 @@ public class CorrectiveActionService {
             calineClsUpdate.setIsLetterDeleted("F");
         }
     }
-    
+
     public CaProcessResponseDTO processToNextCaState(CaProcessRequestDTO req) throws Exception{
 //        CaProcessRequestDTO response = new CaProcessRequestDTO();
         //TODO Badri - Doesnt work when its new - CASN is null
@@ -1244,7 +1305,7 @@ public class CorrectiveActionService {
                 correctObj.setProcessDateDis(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 if(!StringHelper.isNullorEmpty(caTypeObj.getWcaAssignmnt())){
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true); 
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWcaAssignmnt(), true);
                 }
                 break;
             case "WA":
@@ -1268,7 +1329,7 @@ public class CorrectiveActionService {
                         }else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())){
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
                         }else if("T".equals(caTypeObj.getActivateParallelEmails())){
-                            //Send parallel emails to all approval rows id enabled 
+                            //Send parallel emails to all approval rows id enabled
                             List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                             Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
                             if (loginIdsToNotify != null) {
@@ -1285,14 +1346,14 @@ public class CorrectiveActionService {
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
                         caAppr.setAsmntOrder(new Long(0));
                         correctiveActionDAO.saveCaAppr(caAppr);
-                    }                
+                    }
                     if(approvalGroups.isEmpty()){
                         CaAppr caAppr = new CaAppr();
                         caAppr.setCasn(req.getCasn());
                         if(req.getIsCreateApprovalGroup()){
                             caAppr.setPresp(req.getGroupId());
                         }else{
-                            caAppr.setPresp(correctObj.getCaInspector());    
+                            caAppr.setPresp(correctObj.getCaInspector());
                         }
                         caAppr.setRevision(correctObj.getCaRev());
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
@@ -1316,12 +1377,12 @@ public class CorrectiveActionService {
                     response.setMessage(baseObj.getMessage());
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
-                }    
+                }
                 break;
             case "WFL":
                 CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
                 updateCaRecordObjFields(correctObj, req.getNextState());
-                if(calineCaCoByA.getActionDueDate() != null){        
+                if(calineCaCoByA.getActionDueDate() != null){
                      correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
                 }else if(caTypeObj.getDfltFollowupDays() != null){
                     Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
@@ -1337,7 +1398,7 @@ public class CorrectiveActionService {
                     assignedTo = correctObj.getCaWhoResp();
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true);
-                
+
                 break;
             case "WCL":
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
@@ -1354,14 +1415,14 @@ public class CorrectiveActionService {
                         calineClsTemp.setRevisedDate(dateUtils.getCurrentDBDate());
                         correctiveActionDAO.saveCalineCls(calineClsTemp);
                         calineCls.add(calineClsTemp);
-                    } 
+                    }
                     response.setCalineCls(calineCls);
                 }
                 correctObj.setProcessDateFlw(dateUtils.getCurrentDBDate());
                 if("T".equals(caTypeObj.getAutoAssignAuthorWcl())){
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getAutoAssignAuthorWcl(), true); 
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getAutoAssignAuthorWcl(), true);
                 }else if(!StringHelper.isNullorEmpty(caTypeObj.getWaitClsAssignmnt())){
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true); 
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, caTypeObj.getWaitClsAssignmnt(), true);
                 }
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
@@ -1374,20 +1435,20 @@ public class CorrectiveActionService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return response;
         }
-        
+
 
         Boolean isCaUpdated = false;
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
         if(isCaUpdated){
             response.setCaRecord(correctObj);
             updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), req.getNextState(), req.getCurrentState(),"");
-        }    
+        }
         return response;
     }
-    
+
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        CaProcessResponseDTO response = new CaProcessResponseDTO(); 
+        CaProcessResponseDTO response = new CaProcessResponseDTO();
         boolean isUpdate = false;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<CaAppr> approvalList = correctiveActionDAO.getCaApprovals(req.getCasn(), req.getBusinessUnit());
@@ -1400,7 +1461,7 @@ public class CorrectiveActionService {
                 if(caApproval.getPresp().equals(req.getGroupId())){
                     response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                     return response;
-                }    
+                }
             }
         }
         CaAppr caAppr = new CaAppr();
@@ -1426,7 +1487,7 @@ public class CorrectiveActionService {
     }
 
     private void assignToNextApproval(CaProcessRequestDTO request, Correct correctObj, List<String> businessUnitList) throws Exception {
-        
+
     List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
     CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
         for(CaAppr apprList : approvalGroups){
@@ -1436,7 +1497,7 @@ public class CorrectiveActionService {
             }
         }
     }
-    
+
     public ReassignCaResponseDTO reassignCaRecord(ReassignCaRequestDTO req) throws Exception{
         ReassignCaResponseDTO response = new ReassignCaResponseDTO();
         Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
@@ -1450,19 +1511,19 @@ public class CorrectiveActionService {
         else{
             reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, req.getNewCaWhoResp(), false);
         }
-        
+
         updateCa(caRecord, req.getReassignComntText());
         Correct correctiveActionRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(),req.getCasn() );
         response.setCaRecord(correctiveActionRecord);
         return response;
-    
+
     }
-    
+
     public Correct updateCa(Correct updates, String agingMemo) throws Exception {
-        
+
         Correct fetched = correctiveActionDAO.getCaRecords(updates.getBusinessUnit(), updates.getCasn());
         updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
-        
+
         long revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
         updates.setCorrectPk(fetched.getCorrectPk());
 
@@ -1482,7 +1543,7 @@ public class CorrectiveActionService {
         correctiveActionDAO.updateCaRecord(fetched);
 
         if (!previousStatus.equals(fetched.getCaStatus()) || !previousResp.equals(fetched.getCaWhoResp())) {
-            agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(), 
+            agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(),
                                     fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
@@ -1490,10 +1551,10 @@ public class CorrectiveActionService {
 //        if (!"CLS".equals(fetched.getCaStatus()) && !previousResp.equals(fetched.getCaWhoResp())) {
 //            createNcEmail(fetched);
 //        }
-        
+
         return fetched;
     }
-    
+
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo, boolean isProcessing) throws SQLException, Exception{
         correctObj.setCaWhoResp(assignedTo);
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
@@ -1508,12 +1569,12 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyNEW, businessUnit));
                 }
             }
-            if("WA".equals(correctObj.getCaStatus())){           
+            if("WA".equals(correctObj.getCaStatus())){
                 Integer escNotifyWa = caTypeObj.getEscNotifyWa();
                 if(escNotifyWa != null && "T".equals(caTypeObj.getResetEscIfReassign())){
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWa, businessUnit));
-                }               
+                }
                 emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
             }
             if("WFL".equals(correctObj.getCaStatus())){
@@ -1539,24 +1600,24 @@ public class CorrectiveActionService {
             }
         }
     }
-    
+
     private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit) throws Exception{
 
-        emailService.createEmailRecord(correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(), 
-            currentLoginId, businessUnit, null, null, 
+        emailService.createEmailRecord(correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(),
+            currentLoginId, businessUnit, null, null,
             null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
             correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
             false,"", "", "");
-    
+
     }
-    
+
     private void updateCaRecordObjFields(Correct correctObj, String nextState) throws SQLException{
         correctObj.setCaStatus(nextState);
         correctObj.setDateModified(dateUtils.getCurrentDBDate());
         correctObj.setWhoModified(userInfo.getLoginId());
-        correctObj.setRevision(correctObj.getRevision() + 1);        
+        correctObj.setRevision(correctObj.getRevision() + 1);
     }
-    
+
     private void setFildsInCaCoTemp(CalineCaCo calineCaCoObj, CalineD calineDObj, CaTypeHist caTypeObj){
         calineCaCoObj.setCasn(calineDObj.getCasn());
         calineCaCoObj.setCaLetter(calineDObj.getCaLetter());
@@ -1573,7 +1634,7 @@ public class CorrectiveActionService {
         }
         setDeafultValuesCalineCaCo(calineCaCoObj);
     }
-    
+
     private void setFildsInClsTemp(CalineCls calineCls, CalineCaCo calineCaCo){
         calineCls.setCasn(calineCaCo.getCasn());
         calineCls.setCaLetter(calineCaCo.getCaLetter());
@@ -1584,55 +1645,55 @@ public class CorrectiveActionService {
 
     private void updateCalineDMemoText(CalineD calineDUpdate) {
         if(calineDUpdate.getIsTextRevised().equalsIgnoreCase("T")){
-            calineDUpdate.setDiscrepMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getDiscrepMtsn()));  
+            calineDUpdate.setDiscrepMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getDiscrepMtsn()));
         }
         if(calineDUpdate.getIsEraTextRevised().equalsIgnoreCase("T")){
-            calineDUpdate.setEraMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getEraText(), calineDUpdate.getEraMtsn()));  
+            calineDUpdate.setEraMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getEraText(), calineDUpdate.getEraMtsn()));
         }
         if(calineDUpdate.getIsContainTextRevised().equalsIgnoreCase("T")){
-            calineDUpdate.setContainMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getContainmentText(), calineDUpdate.getContainMtsn()));    
+            calineDUpdate.setContainMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getContainmentText(), calineDUpdate.getContainMtsn()));
         }
         if(calineDUpdate.getIsRiskTextRevised().equalsIgnoreCase("T")){
-            calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getRiskMtsn()));           
+            calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getRiskMtsn()));
         }
     }
-    
+
     private void updateCalineCaCoMemoText(CalineCaCo caline) {
         if(caline.getIsCauseTextRevised().equalsIgnoreCase("T")){
-            caline.setCauseMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCauseDescription(), caline.getCauseMtsn()));  
+            caline.setCauseMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCauseDescription(), caline.getCauseMtsn()));
         }
         if(caline.getIsCaTextRevised().equalsIgnoreCase("T")){
-            caline.setCorrectMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCorrectiveActionDescription(), caline.getCorrectMtsn()));  
+            caline.setCorrectMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCorrectiveActionDescription(), caline.getCorrectMtsn()));
         }
         if(caline.getIsPreventTextRevised().equalsIgnoreCase("T")){
-            caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), caline.getPreventMtsn()));    
+            caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), caline.getPreventMtsn()));
         }
     }
-    
+
     private void updateTaskPlanMemoText(CaTaskPlanDTO taskPlan) {
         if(taskPlan.getIsTaskPlanTextRevised().equalsIgnoreCase("T")){
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));  
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
         }
         if(taskPlan.getIsFollowupTextRevised().equalsIgnoreCase("T")){
-            taskPlan.setFollowupMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getFollowupText(), taskPlan.getFollowupMtsn()));  
+            taskPlan.setFollowupMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getFollowupText(), taskPlan.getFollowupMtsn()));
         }
     }
-    
-    private void updateCaMemoText(CaCreateOrUpdateRequestDTO caRecord) {
-        if(caRecord.getIsFollowupTextRevised().equalsIgnoreCase("T")){
-            caRecord.setFollowupMtsn(memoService.saveMemo("CA", caRecord.getBusinessUnit(), caRecord.getFollowupText(), caRecord.getFollowupMtsn()));  
+
+    private void updateCaMemoText(CaCreateOrUpdateRequestDTO request) {
+        if(request.getCorrect().getIsFollowupTextRevised().equalsIgnoreCase("T")){
+            request.getCorrect().setFollowupMtsn(memoService.saveMemo("CA", request.getBusinessUnit(), request.getFollowupText(), request.getCorrect().getFollowupMtsn()));
         }
-        if(caRecord.getIsEffectTextRevised().equalsIgnoreCase("T")){
-            caRecord.setEffectMtsn(memoService.saveMemo("CA", caRecord.getBusinessUnit(), caRecord.getEffectivenessText(), caRecord.getEffectMtsn()));  
+        if(request.getCorrect().getIsEffectTextRevised().equalsIgnoreCase("T")){
+            request.getCorrect().setEffectMtsn(memoService.saveMemo("CA", request.getBusinessUnit(), request.getEffectivenessText(), request.getCorrect().getEffectMtsn()));
         }
     }
-    
+
     private void updateCaClosureMemoText(CalineCls caLine) {
         if(caLine.getIsTextRevised().equalsIgnoreCase("T")){
-            caLine.setClosureMtsn(memoService.saveMemo("CA", caLine.getBusinessUnit(), caLine.getClosureComment(), caLine.getClosureMtsn()));  
+            caLine.setClosureMtsn(memoService.saveMemo("CA", caLine.getBusinessUnit(), caLine.getClosureComment(), caLine.getClosureMtsn()));
         }
     }
-    
+
     public CaStdLinesResponseDTO getStandardText(CaStdLinesRequestDTO req) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<CaStdLines> caStandardTexts = caStdLinesDAO.getStandardText(businessUnitList, req.getCaType(), req.getUseCaToStdText());
@@ -1640,7 +1701,7 @@ public class CorrectiveActionService {
         response.setStandardTexts(caStandardTexts);
         return response;
     }
-    
+
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHist caType) throws Exception{
         BaseDTO response = new BaseDTO();
 //        boolean hasTaskPlan = true;
@@ -1674,7 +1735,7 @@ public class CorrectiveActionService {
         }
         return response;
     }
-    
+
     private boolean isTaskPlansCompleted(Correct carecord) throws Exception{
         List<CaTaskPlan> caTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), null);
         for(CaTaskPlan caTaskPlan : caTaskPlans){
@@ -1684,7 +1745,7 @@ public class CorrectiveActionService {
         }
         return true;
     }
-    
+
     public CAApprovalCommentsResponseDTO saveUpdateApprovalComments (CAApprovalCommentsRequestDTO req) throws Exception {
         CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
         Correct caRecord = null;
@@ -1695,7 +1756,7 @@ public class CorrectiveActionService {
         response.setCaRecord(caRecord);
         return response;
     }
-    
+
     public CASortApprovalResponseDTO sortApprovals (CASortApprovalRequestDTO req) throws Exception {
         CASortApprovalResponseDTO response = new CASortApprovalResponseDTO();
         List<CaAppr> caApprovalsList = req.getCaApprList();
@@ -1704,7 +1765,7 @@ public class CorrectiveActionService {
         }
         return response;
     }
-    
+
     public CorrectiveActionResponseDTO createLinkedCA(CreateLinkedCAFromAMRequestDTO request)throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
@@ -1736,14 +1797,21 @@ public class CorrectiveActionService {
         }
         return response;
     }
-    
+
     public CaTypesResponseDTO getCATypesToGenerateCAFromAM(CaTypesForAmRequestDTO request) throws Exception{
         CaTypesResponseDTO response = new CaTypesResponseDTO();
+
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         AmType amTypeRecord  = auditDAO.getAmType(request.getAmType(), request.getAmTypeRev(), buList);
         List<String> caListBySecurityGrp = securityDAO.getUserCATypesCreate(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
         List<String> caTypesFromAmType = new ArrayList<>();
         List<String> finalCaTypes = new ArrayList<>();
+
+        String module = "";
+        if (StringUtils.isNotEmpty(userInfo.getRestrictSupplier())) {
+            module = "PS";
+        }
+
         if(amTypeRecord.getUseTypeToCaTypeRel().equals("T")){
             caTypesFromAmType = auditDAO.getCaTypesBasedOnAmType(request.getAmType(), userInfo.getBusinessUnit());
         }
@@ -1758,11 +1826,11 @@ public class CorrectiveActionService {
         }else{
             finalCaTypes = caListBySecurityGrp;
         }
-        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList);
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList, module);
         response.setCaTypes(caTypes);
         return response;
     }
-    
+
     public CaFactoryCodeResponseDTO getFactoryCodeList(CaFactoryCodeRequestDTO req){
             CaFactoryCodeResponseDTO response = new CaFactoryCodeResponseDTO();
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1771,12 +1839,226 @@ public class CorrectiveActionService {
             response.setFactoryCodes(factoryCodes);
             return response;
     }
-    
+
     public caPwAdminResponseDTO getPwadmin(pwAdminRequestDTO request) throws Exception{
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         caPwAdminResponseDTO response = new caPwAdminResponseDTO();
         response.setCaPwadmin(caPwAdmin);
         return response;
     }
-    
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+//        boolean fail = !resultPair.isSuccessful;
+//        fail = fail && (validation != ValidationType.Lookup);
+//        fail = fail && (validation == ValidationType.Lookup && !userAcceptedWarnings);
+//        fail = (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings));
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
+    }
+
+    private String validateCorrectiveActionData(Correct aCorrect, CaTypeHist aType, boolean userAcceptedWarnings) throws Exception {
+
+        ResultAndMessage resultPair;
+        Map<String, String> fails = new HashMap();
+        String businessUnit = aCorrect.getBusinessUnit();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(businessUnit);
+
+        // rjw :
+        //  We shouldn't be returning a static message as it won't be translated
+        //  correctly on client.  We want to return a key/value pair for each failure,
+        //  and let the client construct the warning message according to it's needs.
+        //
+        //  Validation warnings that the user has already accepted can be ignored, however
+        //  an error is always an error.
+        //
+        //  Some fields can be locked. In theory we should not do validation on those
+        //  as the user can't edit them. However this would be a case of a bad setup
+        //  for NC Type, and should be corrected there not worked around in code
+
+        ValidationType validation;
+
+        validation = ValidationType.fromString(aType.getFactryCdValidate());
+        resultPair = validationService.validateFactory(aCorrect.getCaFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.CA);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caFactoryCode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getPnValidate());
+        resultPair = validationService.validatePart(aCorrect.getCaPn(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caPn", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getWcValidate());
+        resultPair = validationService.validateWorkCenter(aCorrect.getWorkCenter(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workCenter", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getCustomerNumberValidate());
+        resultPair = validationService.validateCustomer(aCorrect.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("customerNumber", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getWorkSupervisorValidate());
+        resultPair = validationService.validateLoginidBum(aCorrect.getWorkSupervisor(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("workSupervisor", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getContractValidate());
+        resultPair = validationService.validateContract(aCorrect.getCaContract(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caContract", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getProjectValidate());
+        resultPair = validationService.validateProject(aCorrect.getCaProject(), aCorrect.getBusinessUnit(), validation, "F", "");
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caProject", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getProgramValidate());
+        resultPair = validationService.validateProgram(aCorrect.getCaProgramcode(), aCorrect.getBusinessUnit(), validation, "", "", aType.getUseProjectToProgram(), aCorrect.getCaProject());
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caProgramcode", validation.getText());
+        }
+
+        validation = ValidationType.fromString(aType.getLocationValidate());
+        resultPair = validationService.validateLocation(aCorrect.getCaLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.CA, "F", "");
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caLocation", validation.getText());
+        }
+
+        // rjw 4/26/2018: WR-II-35481-0122.04
+        //  Per discussion w/Jim on clarifying the requirements for Site Code:
+        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+        //  don't validate because siteCodevalidate can only be O or D
+        validation = ValidationType.fromString(aType.getSnValidate());
+        resultPair = validationService.validateSupplier(aCorrect.getCaSupplier(), aCorrect.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caSupplier", validation.getText());
+        }
+        // If previous check for Supplier is valid, check siteCode using Supplier validation
+        //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
+        //  we want validation to fail if it's not valid. This is a case of bad setup
+        //  in NC Type.
+        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+            resultPair = validationService.validateSupplierSite(aCorrect.getSiteCode(), aCorrect.getBusinessUnit(), validation, aCorrect.getCaSupplier());
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.put("siteCode", validation.getText());
+            }
+        }
+
+        validation = ValidationType.fromString(aType.getPoNumberValidate());
+        resultPair = validationService.validatePO(aCorrect.getCaPo(), aCorrect.getCaLn(), aCorrect.getReleaseNum(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("caPo", validation.getText());
+        }
+
+        if ("M".equals(aType.getRequireCanumber()) && "O".equals(aType.getCustCaNumberValidate()) && !userAcceptedWarnings ) {
+            if (StringHelper.isNullorEmpty(aCorrect.getCustomerCanumber())) {
+                validation = ValidationType.Lookup;
+                fails.put("customerCanumber", validation.getText());
+            }
+        }
+
+//        validation = ValidationType.fromString(aType.getWoValidate());
+//        resultPair = validationService.validateWorkOrder(aNonconformance.getWorkOrder(), businessUnit, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("workOrder", validation.getText());
+//        }
+//
+//        validation = ValidationType.fromString(aType.getRNmbrValidate());
+//        resultPair = validationService.validateReceiver(aNonconformance.getNcRecNum(), businessUnit, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("ncRecNum", validation.getText());
+//        }
+//
+//
+//        validation = ValidationType.fromString(aType.getOperValidate());
+//        resultPair = validationService.validateOperation(aNonconformance.getOperationCode(), businessUnit, validation, EnumTypes.MODULE_NAME.NC, aType.getUseFactoryToOperation(), aNonconformance.getNcFactoryCode());
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("operationCode", validation.getText());
+//        }
+//
+
+//
+//
+//        validation = ValidationType.fromString(aType.getPartCriticalityValidate());
+//        resultPair = validationService.validatePartCriticality(aNonconformance.getNcPartCriticality(), businessUnit, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("ncPartCriticality", validation.getText());
+//        }
+//
+//
+//
+//        validation = ValidationType.fromString(aType.getMfgValidate());
+//        resultPair = validationService.validateManufacturer(aNonconformance.getManufacturer(), businessUnitList, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("manufacturer", validation.getText());
+//        }
+//
+//
+//
+//        validation = ValidationType.fromString(aType.getProcessValidate());
+//        resultPair = validationService.validateProcessCode(aNonconformance.getProcessCode(), businessUnitList, validation, EnumTypes.MODULE_NAME.NC, true);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("processCode", validation.getText());
+//        }
+//
+//        // A part family is really a part number, but we need a part family message instead.
+//        validation = ValidationType.fromString(aType.getPartFamilyValidate());
+//        resultPair = validationService.validatePart(aNonconformance.getPartFamily(), businessUnit, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("partFamily", validation.getText());
+//        }
+//
+//        validation = ValidationType.fromString(aType.getGageValidate());
+//        resultPair = validationService.validateToolNumber(aNonconformance.getNcToolNum(), businessUnit, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("ncToolNum", validation.getText());
+//        }
+//
+//        validation = ValidationType.fromString(aType.getBinLocationValidate());
+//        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), businessUnitList, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("binLocationCode", validation.getText());
+//        }
+//
+
+//
+
+//
+
+//
+//        // This shouldn't occur here, it should have been caught from client
+//        //  call to validateNcRcvrWoPn. But this acts as a last sanity check
+//        //  to ensure we don't save invalid data.
+//        if (!isNcRcvrWoPnValid(aNonconformance, aType)) {
+//            switch (aType.getForceMatchingPart()) {
+//                case "M":
+//                    if (!userAcceptedWarnings) {
+//                        fails.put("ncRcvrWoPn", "L");
+//                    }
+//                    break;
+//                case "N":
+//                    fails.put("ncRcvrWoPn", "V");
+//                    break;
+//                default:  // do nothing
+//                    break;
+//            }
+//        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
 }

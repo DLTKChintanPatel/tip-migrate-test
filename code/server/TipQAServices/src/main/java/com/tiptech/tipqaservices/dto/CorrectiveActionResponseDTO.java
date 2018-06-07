@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
+import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
@@ -18,6 +19,8 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -45,6 +48,9 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<String> subtierSuppliers;
     private List<String> factoryCodes;
     private CaPwadmin caPwadmin;
+    private List<GFracasIdentifier> gFracasIdentifierList;
+    private List<GPartCriticality> gPartCriticalityList;
+    private List<CaHumanFactorCategory> caHumanFactorCategoryList;
 
     public List<String> getFactoryCodes() {
         return factoryCodes;
@@ -53,7 +59,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setFactoryCodes(List<String> factoryCodes) {
         this.factoryCodes = factoryCodes;
     }
-    
+
     public List<String> getSubtierSuppliers() {
         return subtierSuppliers;
     }
@@ -156,7 +162,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
 
     public void setCaDocuments(List<CaLinkedDocuments> caDocuments) {
         this.caDocuments = caDocuments;
-    } 
+    }
 
     public List<GRiskAssessmentLevel> getRiskAssessmentLevels() {
         return riskAssessmentLevels;
@@ -164,7 +170,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
 
     public void setRiskAssessmentLevels(List<GRiskAssessmentLevel> riskAssessmentLevels) {
         this.riskAssessmentLevels = riskAssessmentLevels;
-    }  
+    }
 
     public boolean isRecordAlreadyLocked() {
         return recordAlreadyLocked;
@@ -181,6 +187,28 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setCaPwadmin(CaPwadmin caPwadmin) {
         this.caPwadmin = caPwadmin;
     }
-    
-    
+
+    public List<GFracasIdentifier> getGFracasIdentifierList() {
+        return gFracasIdentifierList;
+    }
+
+    public void setGFracasIdentifierList(List<GFracasIdentifier> gFracasIdentifierList) {
+        this.gFracasIdentifierList = gFracasIdentifierList;
+    }
+
+    public List<GPartCriticality> getGPartCriticalityList() {
+        return gPartCriticalityList;
+    }
+
+    public void setGPartCriticalityList(List<GPartCriticality> gPartCriticalityList) {
+        this.gPartCriticalityList = gPartCriticalityList;
+    }
+
+    public List<CaHumanFactorCategory> getCaHumanFactorCategoryList() {
+        return caHumanFactorCategoryList;
+    }
+
+    public void setCaHumanFactorCategoryList(List <CaHumanFactorCategory> caHumanFactorCategoryList) {
+        this.caHumanFactorCategoryList = caHumanFactorCategoryList;
+    }
 }

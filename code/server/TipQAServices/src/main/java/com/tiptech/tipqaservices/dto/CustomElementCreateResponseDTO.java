@@ -7,11 +7,13 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class CustomElementCreateResponseDTO extends BaseDTO {
 
     private CustomElementDTO element;
+    private GUiCustomRecords customRecordDetail;
     private boolean success;
 
     public CustomElementDTO getElement() {
@@ -29,5 +31,13 @@ public class CustomElementCreateResponseDTO extends BaseDTO {
     public void setSuccess(boolean success) {
         this.success = success;
     }
-    
+
+    public GUiCustomRecords getCustomRecordDetail() {
+        return customRecordDetail;
+    }
+
+    public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
+        this.customRecordDetail = customRecordDetail;
+    }
+
 }

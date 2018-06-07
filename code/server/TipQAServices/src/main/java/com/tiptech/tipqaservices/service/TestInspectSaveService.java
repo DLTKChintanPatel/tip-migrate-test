@@ -258,7 +258,7 @@ public class TestInspectSaveService {
                 }
             }
         }
-        
+        snProcDTO.setReinspect(requestDTO.getRetestInsp());
         snProcDTO.setOpControlInspection("T");  //Test / Inspection always set this op controll inspection to T
         
         return snProcDTO;
@@ -321,9 +321,9 @@ public class TestInspectSaveService {
                 }
             }
             
-            if (!isNull(requestDTO.getOperationCustomPopupDTO())) {
+            if (!isNull(requestDTO.getOperationCustomPopupDTO()) &&(requestDTO.getOperationCustomPopupDTO().getDecimalFields().size() > 0  || requestDTO.getOperationCustomPopupDTO().getStringFields().size() > 0)) {
                 saveOperationCustomPopup(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), requestDTO.getOperationCustomPopupDTO());
-            } else if (requestDTO.getSnDefectPopupDTO() != null) {
+            } else if (requestDTO.getSnDefectPopupDTO() != null && requestDTO.getSnDefectPopupDTO().getSnsn() != 0) {
                 saveSnDefectPopup(snTransSnDTO.getSnTransHistSn(), requestDTO.getBusinessUnit(), requestDTO.getSnDefectPopupDTO());
             }
              

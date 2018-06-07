@@ -12,6 +12,8 @@ import java.util.Date;
 public class NonconformanceListDTO {
     
     private String sn;
+    private String supplier;
+    private String po;
     private String ncnumber;
     private String ncStatus;
     private String operationCode;
@@ -36,30 +38,32 @@ public class NonconformanceListDTO {
 
     public NonconformanceListDTO(Object[] queryResponse) {
         
-        if ((queryResponse != null) && (queryResponse.length != 17)) {
-            throw new UnsupportedOperationException("Supports only 17 elements.");
+        if ((queryResponse != null) && (queryResponse.length != 19)) {
+            throw new UnsupportedOperationException("Supports only 19 elements.");
         }
         this.sn = (String)queryResponse[0];
-        this.ncnumber = (String)queryResponse[1];
-        this.ncStatus = (String)queryResponse[2];
-        this.operationCode = (String)queryResponse[3];
-        if (queryResponse[4] != null) {
-            this.stepOrder = ((BigDecimal)queryResponse[4]).longValueExact();
+        this.supplier = (String)queryResponse[1];
+        this.po = (String)queryResponse[2];
+        this.ncnumber = (String)queryResponse[3];
+        this.ncStatus = (String)queryResponse[4];
+        this.operationCode = (String)queryResponse[5];
+        if (queryResponse[6] != null) {
+            this.stepOrder = ((BigDecimal)queryResponse[6]).longValueExact();
         }
-        if (queryResponse[5] != null) {
-            this.subStepOrder = ((BigDecimal)queryResponse[5]).longValueExact();
+        if (queryResponse[7] != null) {
+            this.subStepOrder = ((BigDecimal)queryResponse[7]).longValueExact();
         }
-        this.ncDateCreat = (Timestamp)queryResponse[6];
-        this.ncInspector = (String)queryResponse[7];
-        this.ncDateCls = (Timestamp)queryResponse[8];
-        this.whoModified = (String)queryResponse[9];
-        this.ncPn = (String)queryResponse[10];
-        this.partDesc = (String)queryResponse[11];
-        this.ncQtyNc = ((BigDecimal) queryResponse[12]).longValue();
-        this.ncSummary = (String)queryResponse[13];  //JPC 3/9/16 ID#31952
-        this.ncWhoResp = (String)queryResponse[14];
-        this.ncsn = ((BigDecimal) queryResponse[15]).longValue();
-        this.activateDispositionManager = (String)queryResponse[16]; 
+        this.ncDateCreat = (Timestamp)queryResponse[8];
+        this.ncInspector = (String)queryResponse[9];
+        this.ncDateCls = (Timestamp)queryResponse[10];
+        this.whoModified = (String)queryResponse[11];
+        this.ncPn = (String)queryResponse[12];
+        this.partDesc = (String)queryResponse[13];
+        this.ncQtyNc = ((BigDecimal) queryResponse[14]).longValue();
+        this.ncSummary = (String)queryResponse[15];  //JPC 3/9/16 ID#31952
+        this.ncWhoResp = (String)queryResponse[16];
+        this.ncsn = ((BigDecimal) queryResponse[17]).longValue();
+        this.activateDispositionManager = (String)queryResponse[18]; 
     }
 
     public String getSn() {
@@ -68,6 +72,22 @@ public class NonconformanceListDTO {
 
     public void setSn(String sn) {
         this.sn = sn;
+    }
+    
+    public String getSupplier() {
+        return supplier;
+    }
+    
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+    
+    public String getPo() {
+        return po;
+    }
+    
+    public void setPo(String po) {
+        this.po = po;
     }
 
     public String getNcnumber() {

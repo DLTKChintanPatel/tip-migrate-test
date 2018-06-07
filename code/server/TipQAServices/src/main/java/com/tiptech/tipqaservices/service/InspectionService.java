@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingRequestDTO;
@@ -110,6 +111,7 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigInteger;
+import java.math.MathContext;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -501,6 +503,14 @@ public class InspectionService {
     
     public IPInspectionResponseDTO createIpRecord( IPInspectionResponseDTO req ) throws Exception {
         
+        IPInspectionResponseDTO response = new IPInspectionResponseDTO();
+        
+        ipDuplicateDTO duplicateReinspection = duplicateReinspection(req);
+        if(duplicateReinspection.getDuplicateWarning() != null){
+            response.setDuplicateWarning(duplicateReinspection);
+            response.setMessage("DUPLICATE_WARNING");
+            return response;
+        }
         // Do Defaults for IpRecord
         IPInspectRecord reqRec = req.getIpRec();
         if ( reqRec.getAttachmentGrp() == null ) {
@@ -610,7 +620,7 @@ public class InspectionService {
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria(ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType);
         req.setSpecificCriteriaDTOList( criteriaDTOList );
         
-        IPInspectionResponseDTO response = saveIpRecord( req, true );
+        response = saveIpRecord( req, true );
         
         return response;
     }
@@ -2742,7 +2752,7 @@ public class InspectionService {
         addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
         
         validationType = ValidationType.fromString(ipType.getFactoryValidate());
-        resultPair = validationService.validateFactory(rec.getFactoryCode(), businessUnit, validationType);
+        resultPair = validationService.validateFactory(rec.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP);
         addThisFailure( fails, resultPair, validationType, "factoryCode", warningsAccepted );
         
         validationType = ValidationType.fromString(ipType.getLocationValidate());
@@ -2837,4 +2847,62 @@ public class InspectionService {
         response.setProcessCodeList(processCodeList);
         return response;
     }
+    
+     public ipDuplicateDTO duplicateReinspection( IPInspectionResponseDTO req ){
+        
+        ipDuplicateDTO warning = new ipDuplicateDTO();
+         
+        IPInspectRecord ipRec = req.getIpRec();
+        List<IpTransact> serialList = req.getSerialList();
+        ipRec.setBusinessUnit(userInfo.getBusinessUnit()); 
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
+         
+        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber());
+        List<Long> ipsnList = new ArrayList<>();
+        for (IPInspectRecord ipListData1 : ipListData) {
+            ipsnList.add(ipListData1.getIpsn());
+        }
+        
+        if(ipsnList.size() > 0)
+        {
+           List<IpTransact> transactData = inspectionDAO.getIpTransactionData(businessUnits, ipsnList); 
+           
+          GWorkOrders workOrder = workOrderDAO.getGWorkOrder(ipListData.get(0).getWorkOrder(), ipListData.get(0).getBusinessUnit());
+          long lotQty = 0;
+          for (IPInspectRecord ipListData1 : ipListData){
+              lotQty = lotQty +  ipListData1.getLotQty().longValue();
+          }
+          
+          System.out.println(workOrder.getOrderQty().longValue());
+          if((workOrder.getOrderQty().longValue()) < (lotQty + ipRec.getLotQty().longValue()) && ipRec.getReinspect().equals("F")){
+             warning.setDuplicateWarning("NO_REMAINING_QTY_TO_INSPECT"); 
+             //warning.setReinspectionWarnData();
+          }
+           
+           List<String> overlap = new ArrayList<>();
+           
+           for(IpTransact serialList1 : serialList){
+               for(IpTransact transactData1 : transactData){
+                   if(serialList1.getSerialNum() == transactData1.getSerialNum()){
+                       overlap.add(serialList1.getSerialNum());
+                   }
+                }
+           }
+           
+           //Can not have mixed inspections
+           if(ipRec.getReinspect().equals("T") && overlap.size() != serialList.size()){
+               warning.setDuplicateWarning("SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION");
+               warning.setReinspectionWarnData(overlap);
+           }
+           
+           //Can not inspect already inspected tracable elements
+           if(ipRec.getReinspect().equals("F") && overlap.size() > 0){
+               warning.setDuplicateWarning("IP_DUPLICATE_NON_REINSPECT");
+               warning.setReinspectionWarnData(overlap);
+           }
+           
+        }
+        
+        return warning;
+     }
 }
