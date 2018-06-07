@@ -19,12 +19,16 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
     private Boolean checkException;
     private Boolean useDeviceHistoryRecordsOnly;
     private Boolean isSerialised;
+//    private Boolean isCheckOpenNC;
+//    private Boolean isCheckClosedNonAcceptedDispoNC;
 
     public DeviceApprovalRequestDTO() {
         this.checkException = false;
         this.useDeviceHistoryRecordsOnly = false;
         this.isSerialised = false;
         this.masterBusinessUnit = "";
+//        this.isCheckOpenNC = true;
+//        this.isCheckClosedNonAcceptedDispoNC = true;
     }
     
     public String getLoginId() {
@@ -194,6 +198,24 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
         
         return result;
     }
+
+//    public Boolean getIsCheckOpenNC() {
+//        return isCheckOpenNC;
+//    }
+//
+//    public void setIsCheckOpenNC(Boolean isCheckOpenNC) {
+//        this.isCheckOpenNC = isCheckOpenNC;
+//    }
+//
+//    public Boolean getIsCheckClosedNonAcceptedDispoNC() {
+//        return isCheckClosedNonAcceptedDispoNC;
+//    }
+//
+//    public void setIsCheckClosedNonAcceptedDispoNC(Boolean isCheckClosedNonAcceptedDispoNC) {
+//        this.isCheckClosedNonAcceptedDispoNC = isCheckClosedNonAcceptedDispoNC;
+//    }
+    
+    
     
     
 }

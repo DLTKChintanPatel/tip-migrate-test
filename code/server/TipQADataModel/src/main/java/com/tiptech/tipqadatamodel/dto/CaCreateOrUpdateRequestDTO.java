@@ -29,6 +29,7 @@ public class CaCreateOrUpdateRequestDTO {
     private Correct correct;
     private String followupText;
     private String effectivenessText;
+    private String dateExtendedComments;
     
 //    private long typeRev;
 //    private String modLinkFrom;
@@ -670,6 +671,14 @@ public class CaCreateOrUpdateRequestDTO {
         result = true;
 
         return result;
+    }
+
+    public String getDateExtendedComments() {
+        return dateExtendedComments;
+    }
+
+    public void setDateExtendedComments(String dateExtendedComments) {
+        this.dateExtendedComments = dateExtendedComments;
     }
 
 }

@@ -13,6 +13,9 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
     private String allowDeviceApprConfig;
     private String allowDevhistPriorConfig;
     private String useDevHistRecsOnly; 
+    private String enableConfigUpdate;
+    private String allowConfigUpdate;
+    private String allowConfigCreate;
     private String deviceApprSkillLevel; //vk 6/16/2016 id#32839//
     private String allowDupLl; //JPC 8/2/16 ID#32909
 
@@ -112,4 +115,29 @@ public class TraceableConfigurationSetupResponseDTO extends UserLoginResponseDTO
     public void setAllowDupLl(String allowDupLl) {
         this.allowDupLl = allowDupLl;
     }
+
+    public String getEnableConfigUpdate() {
+        return enableConfigUpdate;
+    }
+
+    public void setEnableConfigUpdate(String enableConfigUpdate) {
+        this.enableConfigUpdate = enableConfigUpdate;
+    }
+
+    public String getAllowConfigUpdate() {
+        return allowConfigUpdate;
+    }
+
+    public void setAllowConfigUpdate(String allowConfigUpdate) {
+        this.allowConfigUpdate = allowConfigUpdate;
+    }
+
+    public String getAllowConfigCreate() {
+        return allowConfigCreate;
+    }
+
+    public void setAllowConfigCreate(String allowConfigCreate) {
+        this.allowConfigCreate = allowConfigCreate;
+    }
+    
  }

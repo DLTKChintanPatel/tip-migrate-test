@@ -69,6 +69,43 @@ public class UserSettingsController {
         return response;
     }
     
+    @RequestMapping(value = "sn/getSessionVariables", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO getSNSessionVariables(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return userSettingsService.getSNSessionVariables(req);
+            }
+        } catch (Exception e) {
+            response = new UserSettingsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sn/setSessionVariables", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO setSNSessionVariables(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = userSettingsService.setSNSessionVariables(req);
+                if (result == false) {
+                    response = new UserSettingsResponseDTO();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage("The SN session variables update was not successful");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserSettingsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "web/getMRUItems", method = RequestMethod.PUT)
     public @ResponseBody
     UserSettingsResponseDTO getMRUItems(@RequestBody UserSettingsRequestDTO req) {
@@ -95,7 +132,7 @@ public class UserSettingsController {
                 if (result == false) {
                     response = new UserSettingsResponseDTO();
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    response.setMessage("The MRU Items Update was not successfull");
+                    response.setMessage("The MRU Items Update was not successful");
                 }
             }
         } catch (Exception e) {
@@ -132,7 +169,7 @@ public class UserSettingsController {
                 if (result == false) {
                     response = new UserSettingsResponseDTO();
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    response.setMessage("The UserPreference Update was not successfull");
+                    response.setMessage("The UserPreference Update was not successful");
                 }
             }
         } catch (Exception e) {

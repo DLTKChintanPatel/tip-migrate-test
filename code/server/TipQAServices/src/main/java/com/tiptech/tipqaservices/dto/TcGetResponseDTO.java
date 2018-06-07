@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import java.util.List;
 
@@ -14,7 +15,7 @@ import java.util.List;
 public class TcGetResponseDTO extends BaseDTO{
     
     private SnUpperLevelDTO snUpperLevel;
-    private List<LowerConfigurationDTO> lowerConfigurationList; 
+    private List<LowerLevelResponseDTO> lowerConfigurationList; 
 
     public SnUpperLevelDTO getSnUpperLevel() {
         return snUpperLevel;
@@ -24,11 +25,11 @@ public class TcGetResponseDTO extends BaseDTO{
         this.snUpperLevel = snUpperLevel;
     }
 
-    public List<LowerConfigurationDTO> getLowerConfigurationList() {
+    public List<LowerLevelResponseDTO> getLowerConfigurationList() {
         return lowerConfigurationList;
     }
 
-    public void setLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationList) {
+    public void setLowerConfigurationList(List<LowerLevelResponseDTO> lowerConfigurationList) {
         this.lowerConfigurationList = lowerConfigurationList;
     }
 
