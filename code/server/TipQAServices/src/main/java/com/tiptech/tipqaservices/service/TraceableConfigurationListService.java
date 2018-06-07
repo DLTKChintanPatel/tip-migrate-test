@@ -631,9 +631,13 @@ public class TraceableConfigurationListService {
         TraceableIndenturedChartView response = new TraceableIndenturedChartView();
         TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
         List<TraceableIndenturedChartView> chartChildren = new ArrayList<>();
-
         
-        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev());
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
+        
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev(),businessUnits);
         for(LowerLevelResponseDTO lowerList1: lowerList){
             TraceableIndenturedChartView tempChart = new TraceableIndenturedChartView();
             tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(),lowerList1.getPartDesc(),null,null));
