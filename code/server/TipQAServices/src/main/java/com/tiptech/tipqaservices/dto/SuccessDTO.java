@@ -12,20 +12,22 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  * @author pkk
  */
 public class SuccessDTO extends BaseDTO {
+
     private boolean success;
-    
-    public SuccessDTO() {}
-    
-    public SuccessDTO(boolean success) {
+
+    public SuccessDTO () {
+    }
+
+    public SuccessDTO ( boolean success ) {
         this.success = success;
     }
 
-    public boolean isSuccess() {
+    public boolean isSuccess () {
         return success;
     }
 
-    public void setSuccess(boolean success) {
+    public void setSuccess ( boolean success ) {
         this.success = success;
     }
-    
+
 }

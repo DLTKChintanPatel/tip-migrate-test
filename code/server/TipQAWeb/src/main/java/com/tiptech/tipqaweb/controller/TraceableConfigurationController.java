@@ -2,7 +2,6 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationPickListRequestDTO;
@@ -21,6 +20,8 @@ import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
+import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -386,6 +387,21 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/get", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableConfiguration(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

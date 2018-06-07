@@ -1,8 +1,11 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
-import sun.security.x509.SerialNumber;
 
 
 public class SnUpperLevelDTO {
@@ -15,6 +18,8 @@ public class SnUpperLevelDTO {
     private String ulOperation;
     private String RStatus;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String ulPartRev;
     private String businessUnit;
@@ -27,10 +32,14 @@ public class SnUpperLevelDTO {
     private String ulHeatCode;
     private String ulTraceCode;
     private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;
     private BigDecimal ulQuantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date configEffDate;
     private String workOrder;
     private String rawUid;

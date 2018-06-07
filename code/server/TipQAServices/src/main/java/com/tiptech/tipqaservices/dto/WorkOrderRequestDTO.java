@@ -6,12 +6,13 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import org.apache.commons.lang3.StringUtils;
 
-public class WorkOrderSerialsRequestDTO extends BaseDTO{
+public class WorkOrderRequestDTO extends BaseDTO {
     private String workOrder;
     private String businessUnit;
 
-    public String getWoOrder() {
+    public String getWorkOrder() {
         return workOrder;
     }
 
@@ -27,4 +28,16 @@ public class WorkOrderSerialsRequestDTO extends BaseDTO{
         this.businessUnit = businessUnit;
     }
     
+    public boolean validate() throws Exception {
+        if ( StringUtils.isEmpty(workOrder) ) {
+            StringBuffer message;
+            message = new StringBuffer(500)
+                    .append("Expects a value for the following :")
+                    .append("\nReceived the values :")
+                    .append("\nWork Order : ").append(workOrder);
+            throw new IllegalArgumentException(message.toString());
+
+        }
+        return true;
+    }
 }

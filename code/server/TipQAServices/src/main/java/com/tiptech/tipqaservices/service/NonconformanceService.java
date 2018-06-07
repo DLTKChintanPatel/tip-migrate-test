@@ -1307,7 +1307,7 @@ public class NonconformanceService {
         }
 
         validation = ValidationType.fromString(aType.getFactryCdValidate());
-        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), businessUnit, validation);
+        resultPair = validationService.validateFactory(aNonconformance.getNcFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.NC);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncFactoryCode", validation.getText());
         }

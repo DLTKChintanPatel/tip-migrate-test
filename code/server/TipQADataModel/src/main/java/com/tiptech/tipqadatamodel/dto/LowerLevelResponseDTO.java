@@ -96,7 +96,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String partDesc;
     
     private BigDecimal totalQuantity;
-
+    private String partCriticality;
+    private String exeternallyManaged;
+    
     public LowerLevelResponseDTO(Object[] queryResult) {
         this.llUlsn = queryResult[0]!=null ? ((BigDecimal) queryResult[0]).longValue() : 0L;
         this.llSerialNumber = (String) queryResult[1];
@@ -171,10 +173,10 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.phantomNextAssembly = (String) queryResult[70];
         this.ecpNumber = (String) queryResult[71];
         this.snLowerLevelPk = queryResult[72]!=null ?((BigDecimal)queryResult[72]).longValue() : 0L;
-
         this.partDesc = (String) queryResult[73];
         this.totalQuantity = (BigDecimal)queryResult[74];
-        
+        this.partCriticality = (String)queryResult[75];
+        this.exeternallyManaged = (String)queryResult[76];
     }
 
     public long getSnLowerLevelPk() {
@@ -776,6 +778,20 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public void setTotalQuantity(BigDecimal totalQuantity) {
         this.totalQuantity = totalQuantity;
     }
-    
 
+    public String getPartCriticality() {
+        return partCriticality;
+    }
+
+    public void setPartCriticality(String partCriticality) {
+        this.partCriticality = partCriticality;
+    }
+
+    public String getExeternallyManaged() {
+        return exeternallyManaged;
+    }
+
+    public void setExeternallyManaged(String exeternallyManaged) {
+        this.exeternallyManaged = exeternallyManaged;
+    }
 }

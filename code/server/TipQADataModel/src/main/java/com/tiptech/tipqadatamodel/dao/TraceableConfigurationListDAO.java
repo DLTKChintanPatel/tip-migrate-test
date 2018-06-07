@@ -224,7 +224,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
         Object[] queryResponse = (Object[]) query.uniqueResult();
-        SnUpperLevelDTO response = new SnUpperLevelDTO();
+        SnUpperLevelDTO response = null;
         if(queryResponse != null){
             response = new SnUpperLevelDTO(queryResponse);
         }
