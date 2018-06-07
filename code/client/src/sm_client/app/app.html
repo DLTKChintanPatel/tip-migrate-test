@@ -330,13 +330,13 @@
                             <span class="title">{{vm.vari[0].VIEW_MONTHLY_RESULTS}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeProcess822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.shopfloorexecution.sfelist" class="nav-link nav-toggle">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].SHOP_FLOOR }}</span>
-                            <span ng-if="vm.userData.menuAccessMap.SFEfrmGSerialAssignments822" class="arrow "></span>
+                            <span ng-if="vm.userCanViewPage('SFEfrmGSerialAssignments822')" class="arrow "></span>
                         </a>
-                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGSerialAssignments822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                             <li class="nav-item" >
                                 <a ui-sref="app.shopfloorexecution.sfeserialassign">
                                         <i class="glyphicon glyphicon-check"></i>
@@ -346,12 +346,20 @@
                         </ul>
 
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeProcess822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.documentviewer.documentviewerquery" class="nav-link nav-toggle">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DOCUMENT_VIEWER}}</span>
                         </a>
                     </li>
+					
+					<li class="nav-item">
+                        <a ui-sref="app.deviceapproval">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].DEVICE_APPROVAL }}</span>
+                        </a>
+                    </li>
+
 
                 </ul>
                 <!-- END SIDEBAR MENU -->

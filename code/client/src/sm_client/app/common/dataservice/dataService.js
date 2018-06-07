@@ -522,6 +522,10 @@ class DataService {
         return this.doPut( 'ip/update', params );
     }
 
+    getAutoFillingInspectionProcessCodes ( params ) {
+        return this.doPut( 'ip/getAutoFillingInspectionProcessCodes', params );
+    }
+
     findFaiIpRecords ( params ) {
         return this.doPut( 'ip/findFaiRecord', params );
     }
@@ -817,8 +821,8 @@ class DataService {
         return this.doPut( 'getNonconformanceList', request );
     }
 
-    getNonconformanceList(params) {
-        return this.doPut('getNonconformanceList', params);
+    getNonconformanceList ( params ) {
+        return this.doPut( 'getNonconformanceList', params );
     }
 
     //Stop NonconformanceListController
@@ -1124,7 +1128,8 @@ class DataService {
             "traceableElements": traceableElements,
             "operationCode":     operationCode,
             "stepOrder":         stepOrder,
-            "stepOrderSub":      stepOrderSub
+            "stepOrderSub":      stepOrderSub,
+            "isFromSFE":         true
         };
         return this.doPut( 'appendToNonconformance', params, true );
     }
@@ -2816,14 +2821,18 @@ class DataService {
     }
 
     getCustomDataCaptureActivationStatus ( params ) {
-        return this.doPut( 'dataCapture/activation', params );
+        return this.doPut( 'dataCapture/activationStatus', params );
     }
 
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params);
+        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+    }
+
+    getWorkOrder ( params ) {
+        return this.doPut( 'getWorkOrder', params );
     }
 
     static factory ( $q, $http, restService ) {

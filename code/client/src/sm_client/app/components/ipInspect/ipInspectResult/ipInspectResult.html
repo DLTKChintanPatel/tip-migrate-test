@@ -50,7 +50,7 @@
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ng-disabled="vm.isCreateNcDisable"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
@@ -140,7 +140,7 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length" style="width:200px;">{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()" ng-disabled="vm.isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vm.vari[0].REVERSE}}</div></button>
@@ -214,7 +214,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm"  ng-click="vm.getNcTypeListForNCCreation()" ng-disabled="!vm.hasSelected">{{ vm.vari[0].CREATE_NC }}</button> 
+                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.addToExistingNcOrCreateNC()" ng-disabled="!vm.hasSelected">{{ vm.vari[0].CREATE_NC }}</button> 
             </div>
         </div>
     </div>
@@ -236,12 +236,59 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false" ng-click="vm.onclickCreateNC()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false" ng-click="vm.ncTypeSelectClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
+<!-- NC Qty Select for Non-Serialized WO -->
+<div class="modal" id="ncQtySelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-xs-12 h2 text-center">Establish Nonconformance Quantities</div>              
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12 h4 text-center">Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance</div>               
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 form-group">
+                        <label class="control-label col-sm-5 text-right">Lot Quantity</label>
+                        <div class="col-sm-2">
+                            <input class="form-control input-sm" style="" ng-model="vm.lotQty" readonly></input>
+                        </div>
+                    </div>    
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 form-group">
+                        <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
+                        <div class="col-sm-2">
+                            <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.inspectionQty" readonly></input>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 form-group">
+                        <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
+                        <div class="col-sm-2">
+                            <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.ncQty"></input>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
+                <button id="createOrUpdateNc" type="button" class="btn btn-default" ng-click="vm.createNonSNNCFromIP()">Create NC</button>            
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Split OK/Cancel Modal -->
 <div class="modal" id="splitCountForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

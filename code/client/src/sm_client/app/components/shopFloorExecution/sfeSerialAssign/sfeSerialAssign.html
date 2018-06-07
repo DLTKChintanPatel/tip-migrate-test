@@ -44,26 +44,26 @@
         <div id="serialAssign" class="tabcontent white-bk" style="display: block;">
             <div class="row">
                 <span>
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
+                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
+                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
+                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
+                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
                 </span>
                 <span class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                    <button type="button" class="btn btn-primary" ng-click="vm.createSerials()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
-                    <button class="btn btn-default" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
-                    <button class="btn btn-default" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
-                    <button class="btn btn-default" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
+                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-click="vm.createSerials()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                    <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
+                    <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
+                    <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
                 </span>
             </div>
             <div class="row">
                 <div class="col-md-9">
                     <div class="white-bk">
                         <tipgrid
-                            gridcontainer="vm.sfeSnAssignGridContainer" 
-                            gridconfig="vm.assignGridConfig" 
-                            results="vm.assignGridData" 
+                            gridcontainer="vm.sfeSnAssignGridContainer"
+                            gridconfig="vm.assignGridConfig"
+                            results="vm.assignGridData"
                             stategenericname="vm.sfeSnAssignGenericName"
                             gridcanedit="vm.assignGridCanEdit"
                             lang="vm.vari[0]"
@@ -74,13 +74,13 @@
                 <div class="col-md-3">
                     <div class="col-sm-12 pull-right">
                         <br/>
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('assign')" >{{vm.vari[0].SERIALRANGE }}</button>
+                        <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('assign')" >{{vm.vari[0].SERIALRANGE }}</button>
                     </div>
                     <div class="white-bk col-sm-12">
                         <tipgrid
-                            gridcontainer="vm.sfeSnOnlyGridContainer" 
-                            gridconfig="vm.snOnlyGridConfig" 
-                            results="vm.snOnlyGridData" 
+                            gridcontainer="vm.sfeSnOnlyGridContainer"
+                            gridconfig="vm.snOnlyGridConfig"
+                            results="vm.snOnlyGridData"
                             stategenericname="vm.sfeSnOnlyGenericName"
                             gridcanedit="vm.snOnlyGridCanEdit"
                             lang="vm.vari[0]"
@@ -94,23 +94,23 @@
             <div class="row white-bk">
                 <span>
                     <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
-                    <input id="reassignCnt" type="number" ng-model="vm.reassignCount" style="text-align: right;">
+                    <input id="reassignCnt" type="number" ng-disabled="!vm.canEditThisPage" ng-model="vm.reassignCount" style="text-align: right;">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-primary" ng-click="" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
-                        <button class="btn btn-default" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
-                        <button class="btn btn-default" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
-                        <button class="btn btn-default" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
-                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('reassign')" >{{vm.vari[0].SERIALRANGE }}</button>
+                        <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-click="" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
+                        <button type="button" class="btn btn-primary-sm" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('reassign')" >{{vm.vari[0].SERIALRANGE }}</button>
                 </span>
             </div>
             <div class="row white-bk">
                 <div class="white-bk">
                     <tipgrid
-                        gridcontainer="vm.sfeSnReassignGridContainer" 
-                        gridconfig="vm.reassignGridConfig" 
-                        results="vm.reassignGridData" 
+                        gridcontainer="vm.sfeSnReassignGridContainer"
+                        gridconfig="vm.reassignGridConfig"
+                        results="vm.reassignGridData"
                         stategenericname="vm.sfeSnReassignGenericName"
                         gridcanedit="vm.assignGridCanEdit"
                         lang="vm.vari[0]"
@@ -120,17 +120,32 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- General warning modal -->
-<div class="modal" id="sfeSnAssignWarnModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="sfeSnAssignWarnModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickWarningOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2 fade" id="sfeSnAssignYesNoModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -165,20 +180,20 @@
                         <label>{{vm.vari[0].ENDING_SN}}
                         <input type="text" class="form-control" ng-model="vm.rangeEnd">
                         </label>
-                    
-                    
+
+
                     </div>
                     <div>
                         <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{ vm.vari[0].CLEAR }}</button>
                         <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{ vm.vari[0].ADD }}</button>
                     </div>
                 </div>
-                
+
                 <div class="col-sm-4">
                     <tipgrid
-                        gridcontainer="vm.sfeSnRangeGridContainer" 
-                        gridconfig="vm.snRangeGridConfig" 
-                        results="vm.snRangeGridData" 
+                        gridcontainer="vm.sfeSnRangeGridContainer"
+                        gridconfig="vm.snRangeGridConfig"
+                        results="vm.snRangeGridData"
                         stategenericname="vm.sfeSnRangeGenericName"
                         gridcanedit="vm.snRangeGridCanEdit"
                         lang="vm.vari[0]"
@@ -194,7 +209,7 @@
     </div>
 </div>
 
-<div class="modal" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;"> 
+<div class="modal" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" >

@@ -222,7 +222,7 @@ class ReassigneeFindFormController{
             }
         }
         if(!this.userData.restrictSupplier && !this.newWhoResp){
-            $("#newAssignee").css("border-color","red");
+            $("#newAssigneeId").css("border-color","red");
             this.errorShow = true
             return
         }
@@ -262,7 +262,7 @@ class ReassigneeFindFormController{
         this.newWhoResp = ""
         this.isNewAssigneeValid = false;
         this.errorShow = false
-        $("#newAssignee").css("border-color","");
+        $("#newAssigneeId").css("border-color","");
         angular.element('#reassignModel').modal('hide');
     }
 
@@ -281,7 +281,7 @@ class ReassigneeFindFormController{
             else{
                 this.newWhoResp = assigneeRowData.loginId;
             }
-            $("#newAssignee").css("border-color","");
+            $("#newAssigneeId").css("border-color","");
             this.errorShow = false
             if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
@@ -352,7 +352,7 @@ class ReassigneeFindFormController{
         let msg = this.isSingleCase(this.newWhoResp);
         if ( msg ) {
             parentScope.warningMessage = msg;
-            $("#newAssignee").css("border-color","red");
+            $("#newAssigneeId").css("border-color","red");
             this.isNewAssigneeValid = false
             this.errorShow = true
         } else {
@@ -360,12 +360,12 @@ class ReassigneeFindFormController{
                 
                 if(data.data.message){
                     parentScope.warningMessage = data.data.message;
-                    $("#newAssignee").css("border-color","red");
+                    $("#newAssigneeId").css("border-color","red");
                     this.isNewAssigneeValid = false
                     this.errorShow = true
                 }
                 else{
-                    $("#newAssignee").css("border-color","");
+                    $("#newAssigneeId").css("border-color","");
                     this.isNewAssigneeValid = true
                     this.errorShow = false
                 }
