@@ -2083,6 +2083,7 @@ ZIP = Postal Code
 #Merged master into tipweb - 5/10/18
 #All new laguage property goes below this line. If you change the value in any of the above line then move that line below this
 INVALID_UPPER_LEVEL_CONFIG = Upper level configuration not found for given ULSN and Business Unit.
+CONFIGURATION = Configuration
 ASSOCIATE_RECEIVERS = Associate Receivers
 SERIAL_NUM_CANNOT_BE_TRANSACTED = The selected Serial Number(s) (%1%) have been dispositioned as scrap, Destroyed in Test, or Return to Vendor and cannot be transacted.�
 DATE_LOT_HEAT_CODE_ENTRY = Date/Lot/Heat Code Entry
