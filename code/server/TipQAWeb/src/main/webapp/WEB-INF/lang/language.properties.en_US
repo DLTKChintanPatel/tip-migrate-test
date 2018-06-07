@@ -2267,6 +2267,10 @@ SHOW_DOC_USED_AS_TEMPLATES = Show Documents to be used as Templates
 SHOW_PARENTS = Show Parents
 FIND_DEPARTMENT  = Find Department
 DEPARTMENT_NAME = Department  Name
-=======
 FOLLOW_UP_COMMENTS_REQUIRED = Follow Up Comments are required
-DATE_EXTENDED_COMMENTS_REQUIRED = Date Extended Comments Required
+DATE_EXTENDED_COMMENTS = Date Extended Comments
+DATE_EXTENDED_CHANGED = Date Extended changed to
+TRACE_CONFIG_CREATE = Traceability Configuration Creation
+NONSER_TRACE_MSG1 = Non-Serialized Traceability will be applied to all Traceable Configurations created
+USE_TRACE_BOM = Use Traceable BOM
+USE_WO_PICK_LIST = Populate Lower Level using Work Order Pick List

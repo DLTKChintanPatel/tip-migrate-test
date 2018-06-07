@@ -41,7 +41,7 @@ import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
@@ -112,7 +112,7 @@ public class ShopFloorController {
     }
 
     @RequestMapping( value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder ( @RequestBody WorkOrderSerialsRequestDTO req ) {
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder ( @RequestBody WorkOrderRequestDTO req ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {
             response = shopFloorService.getAssignedSerialNumberForWO( req );

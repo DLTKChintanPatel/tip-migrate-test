@@ -4,7 +4,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
@@ -55,7 +55,7 @@ public class WorkOrderControllerTest {
     public void testGetWorkOrderSerials_WorkOrderSerialsRequestDTO_HttpServletRequest_NullRequest() {
         try {
             //Arrange
-            WorkOrderSerialsRequestDTO woSerialsReqDTO = null;
+            WorkOrderRequestDTO woSerialsReqDTO = null;
             HttpServletRequest request = null;
             WorkOrderController instance = new WorkOrderController();
             WorkOrderSerialsResponseDTO expResult = null;
@@ -79,7 +79,7 @@ public class WorkOrderControllerTest {
     public void testGetWorkOrderSerials_WorkOrderSerialsRequestDTO_HttpServletRequest_EmptyRequest() {
         try {
             //Arrange
-            WorkOrderSerialsRequestDTO woSerialsReqDTO = new WorkOrderSerialsRequestDTO();
+            WorkOrderRequestDTO woSerialsReqDTO = new WorkOrderRequestDTO();
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
             WorkOrderController instance = new WorkOrderController();
