@@ -16,6 +16,7 @@ import './processMonthlyResults/processMonthlyResults'
 import './supplierMaster/supplierMaster'
 import './shopFloorExecution/shopFloorExecution'
 import './supplierManagement/supplierManagement'
+import './deviceApproval/deviceApproval'
 import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
 import './ipInspect/ipInspect'
@@ -45,6 +46,7 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.ipinspect',
+    'app.deviceapproval',
      error.name,
      'angularjs-dropdown-multiselect'
     ])

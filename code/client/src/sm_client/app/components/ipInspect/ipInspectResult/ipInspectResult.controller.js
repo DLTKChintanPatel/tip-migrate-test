@@ -1776,7 +1776,7 @@ class IpInspectResultController extends IpInspectController{
         return gridConfig;
     }
 
-        getNcHistoryListGridConfig(){
+    getNcHistoryListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ipInspectResultService.getNcHistoryGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
