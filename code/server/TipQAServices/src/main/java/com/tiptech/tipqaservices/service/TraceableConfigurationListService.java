@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -591,14 +592,22 @@ public class TraceableConfigurationListService {
     
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(TraceableIndenturedViewRequestDTO req) throws IllegalAccessException, InvocationTargetException{
         TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
-        List<TraceableIndenturedTreeView> responseList = new ArrayList<>();
-        
+        List<TraceableIndenturedTreeView> responseTree = new ArrayList<>();
+        TraceableIndenturedChartView responseChart = new TraceableIndenturedChartView();
         //get initail upperLevel record
         SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
         
-        responseList = traceableConfigurationTree(upperLevel, null);
+        responseTree = traceableConfigurationTree(upperLevel, null);
+        responseChart = traceableConfigurationChart(upperLevel);
         
-        response.setTraceableIndenturedTreeView(responseList);
+        TraceableIndenturedTreeView parentRecord = new TraceableIndenturedTreeView();
+        BeanUtils.copyProperties(parentRecord, upperLevel);
+        parentRecord.setKeyId(parentRecord.getUlsn());
+        parentRecord.setParentId(0L);
+        responseTree.add(parentRecord);
+        
+        response.setTraceableIndenturedChartView(responseChart);
+        response.setTraceableIndenturedTreeView(responseTree);
         return response;
     }
     
@@ -623,6 +632,55 @@ public class TraceableConfigurationListService {
             treeView.setParentId(req.getUlsn());
             response.add(treeView);
         }
+        return response;
+    }
+    
+     public TraceableIndenturedChartView traceableConfigurationChart(SnUpperLevel req) throws IllegalAccessException, InvocationTargetException{
+        TraceableIndenturedChartView response = new TraceableIndenturedChartView();
+        TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
+        List<TraceableIndenturedChartView> chartChildren = new ArrayList<>();
+
+        
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev());
+        for(LowerLevelResponseDTO lowerList1: lowerList){
+            TraceableIndenturedChartView tempChart = new TraceableIndenturedChartView();
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(),lowerList1.getPartDesc(),null,null));
+            
+            
+            boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            if(upperLevel != null){
+                childChart = traceableConfigurationChart(upperLevel);
+                chartChildren.add(childChart);
+                
+            }else{
+                chartChildren.add(tempChart);
+            }    
+        }
+        response.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(),req.getUlPartNumber(),null, req.getUlOperation(), null));
+        response.setChildren(chartChildren);
+        return response;
+    }
+     
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, String wo){
+        String response = "";
+        if(sn != null){
+            response += ("S/N: " + sn + "\n"); 
+        }
+        if(pn != null){
+            response += ("P/N: " + pn + "\n"); 
+        }
+        if(partDesc != null){
+            response += (partDesc + "\n"); 
+        }
+        if(op != null){
+            response += ("Operation Code: " + op + "\n"); 
+        }
+        
+        if(wo != null){
+            response += ("\n" + "Work Order: " + wo + "\n"); 
+        }
+        
         return response;
     }
         

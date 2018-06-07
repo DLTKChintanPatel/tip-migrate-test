@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedChartView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import java.util.List;
 
@@ -15,7 +16,16 @@ import java.util.List;
  */
 public class TraceableIndenturedViewResponseDTO extends BaseDTO{
     private List<TraceableIndenturedTreeView> traceableIndenturedTreeView;
+    private TraceableIndenturedChartView traceableIndenturedChartView;
 
+    public TraceableIndenturedChartView getTraceableIndenturedChartView() {
+        return traceableIndenturedChartView;
+    }
+
+    public void setTraceableIndenturedChartView(TraceableIndenturedChartView traceableIndenturedChartView) {
+        this.traceableIndenturedChartView = traceableIndenturedChartView;
+    }
+    
     public List<TraceableIndenturedTreeView> getTraceableIndenturedTreeView() {
         return traceableIndenturedTreeView;
     }
