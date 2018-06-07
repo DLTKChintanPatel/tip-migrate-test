@@ -51,9 +51,9 @@ public class GSerialAssignDAO {
                     "					ELSE 'T'\n" +
                     "					END\n" +
                     "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" +
+                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
+                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
+                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
                     "               AND (R_STATUS = 'A')) ");
         
         sql.append(" SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" +
@@ -73,7 +73,7 @@ public class GSerialAssignDAO {
                     "       G_SERIAL_ASSIGN.ASSET_ID,\n" +
                     "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" +
                     "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" +
-                    "       (SELECT CASE COUNT (*) WHEN 0 THEN 'F' ELSE 'T' END\n" +
+                    "       (SELECT CASE COUNT (*) = 0 THEN 'F' ELSE 'T' END\n" +
                     "          FROM SN_UPPER_LEVEL\n" +
                     "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
                     "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
