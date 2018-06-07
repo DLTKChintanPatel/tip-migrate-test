@@ -2276,3 +2276,4 @@ TRACE_CONFIG_CREATE = Traceability Configuration Creation
 NONSER_TRACE_MSG1 = Non-Serialized Traceability will be applied to all Traceable Configurations created
 USE_TRACE_BOM = Use Traceable BOM
 USE_WO_PICK_LIST = Populate Lower Level using Work Order Pick List
+PART_REV_DOES_NOT_MATCH = The Part Revision does not match the Item Master. Do you wish to continue?

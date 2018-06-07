@@ -18,6 +18,8 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
@@ -96,4 +98,15 @@ public class WorkOrderService {
         return response;
         
     }
+    
+    public WorkOrderResponseDTO getWorkOrder(WorkOrderRequestDTO request) {
+        WorkOrderResponseDTO response = new WorkOrderResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnits);
+        if (!isNull( workOrder )) {
+            response.setWorkOrder(workOrder);
+        }        
+        return response;
+    }    
 }
