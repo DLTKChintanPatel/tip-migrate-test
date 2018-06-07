@@ -20,6 +20,7 @@ import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
 import './ipInspect/ipInspect'
 import './documentViewer/documentViewer'
+import './traceableConfiguration/traceableConfiguration'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -47,13 +48,8 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.documentviewer',
+    'app.traceableconfiguration',
      error.name,
      'angularjs-dropdown-multiselect'
     ])
-    .filter('startFrom', function () {
-        return function (input, start) {
-            start = +start; //parse to int
-            return input.slice(start);
-        };
-    })
     .controller('ComponentController',ComponentController);
