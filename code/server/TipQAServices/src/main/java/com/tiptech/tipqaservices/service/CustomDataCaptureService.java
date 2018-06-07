@@ -49,7 +49,7 @@ public class CustomDataCaptureService {
     
     public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
-        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+        GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
         response.setCustomRecordDetail(customRecord);
         return response;
     }
@@ -58,14 +58,24 @@ public class CustomDataCaptureService {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
         if(customRecord == null){
+            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
             customRecord = new GUiCustomRecords();
             this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
+            if(lastMaxVersioned != null){
+                customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
+            }
+        }else{
+            customRecord.setRevision(customRecord.getRevision() + 1);
         }
         customRecord.setEnableCustomDataCapture(request.isEnableDataCapture()? "T" : "F");
         customRecord.setWhoModified(request.getLoginId());
         customRecord.setDateModified(dateUtils.getCurrentDBDate());
-        customElementDao.createOrUpdateCustomRecord(customRecord);
-        response.setCustomRecordDetail(customRecord);
+        //Do not update existing record. Always create new record with updated revision
+        GUiCustomRecords customRecordToSave = new GUiCustomRecords();
+        String[] propertiesToIgnore = {"GUiCustomRecordsPk"};
+        PropertyHelper.copyProperties(customRecord, customRecordToSave, propertiesToIgnore);
+        customElementDao.createOrUpdateCustomRecord(customRecordToSave);
+        response.setCustomRecordDetail(customRecordToSave);
         return response;
     }
     
@@ -89,7 +99,7 @@ public class CustomDataCaptureService {
             }
             customElementsDto.add(customElement);
         }
-        GUiCustomRecords latestCustomRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+        GUiCustomRecords latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
         response.setElements(customElementsDto);
         response.setCustomRecordDetail(latestCustomRecord);
         return response;
@@ -125,21 +135,33 @@ public class CustomDataCaptureService {
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
         GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
         if(customRecord == null){
-            //create one
+            //create one using last max versioned
+            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
             customRecord = new GUiCustomRecords();
             this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
             customRecord.setWhoModified(request.getLoginId());
             customRecord.setDateModified(dateUtils.getCurrentDBDate());
+            if(lastMaxVersioned != null){
+                customRecord.setEnableCustomDataCapture(lastMaxVersioned.getEnableCustomDataCapture());
+                customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
+            }
             boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
             if(success){
                 this.saveElement(request, response, customRecord);
+                response.setCustomRecordDetail(customRecord);
             }
         }else{
             this.saveElement(request, response, customRecord);
             if(response.isSuccess()){
+                customRecord.setRevision(customRecord.getRevision() + 1);
                 customRecord.setWhoModified(request.getLoginId());
                 customRecord.setDateModified(dateUtils.getCurrentDBDate());
-                customElementDao.createOrUpdateCustomRecord(customRecord);
+                //Do not update existing record. Always create new record with updated revision
+                GUiCustomRecords customRecordToSave = new GUiCustomRecords();
+                String[] propertiesToIgnore1 = {"GUiCustomRecordsPk"};
+                PropertyHelper.copyProperties(customRecord, customRecordToSave, propertiesToIgnore1);
+                customElementDao.createOrUpdateCustomRecord(customRecordToSave);
+                response.setCustomRecordDetail(customRecordToSave);
             }
         }
         return response;
@@ -151,19 +173,27 @@ public class CustomDataCaptureService {
         if(uiElement == null){
             response.setMessage("ELEMENT_NOT_FOUND");
         }else{
-            //Don't update existing record. Insert new row with incremented revision instead
-            GUiElements newUiElement = new GUiElements();
-            String[] propertiesToIgnore = { "GUiElementsPk" };
-            PropertyHelper.copyProperties(uiElement, newUiElement, propertiesToIgnore);
-            newUiElement.setRevision(newUiElement.getRevision() + 1);
-            newUiElement.setRStatus("I");
-            boolean success = customElementDao.createCustomElement(newUiElement, null);
-            if(success){
-                GUiCustomRecords customRecord = customElementDao.getCustomRecordByPk(newUiElement.getGUiCustomRecordsFk());
-                customRecord.setWhoModified(request.getLoginId());
-                customRecord.setDateModified(dateUtils.getCurrentDBDate());
-                customElementDao.createOrUpdateCustomRecord(customRecord);
+            GUiCustomRecords customRecord = new GUiCustomRecords();
+            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
+            this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
+            customRecord.setWhoModified(request.getLoginId());
+            customRecord.setDateModified(dateUtils.getCurrentDBDate());
+            if(lastMaxVersioned != null){
+                customRecord.setEnableCustomDataCapture(lastMaxVersioned.getEnableCustomDataCapture());
+                customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
             }
+            boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
+            if(success){
+                 //Don't update existing record. Insert new row with incremented revision instead
+                GUiElements newUiElement = new GUiElements();
+                String[] propertiesToIgnore = { "GUiElementsPk" };
+                PropertyHelper.copyProperties(uiElement, newUiElement, propertiesToIgnore);
+                newUiElement.setRevision(newUiElement.getRevision() + 1);
+                newUiElement.setRStatus("I");
+                newUiElement.setGUiCustomRecordsFk(customRecord.getGUiCustomRecordsPk());
+                success = customElementDao.createCustomElement(newUiElement, null);
+            }
+            response.setCustomRecordDetail(customRecord);
             response.setSuccess(success);
         }
         return response;

@@ -7,11 +7,13 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 
 public class CustomElementDeleteResponseDTO extends BaseDTO{
     
+    private GUiCustomRecords customRecordDetail;
     private boolean success;
 
     public boolean isSuccess() {
@@ -20,6 +22,14 @@ public class CustomElementDeleteResponseDTO extends BaseDTO{
 
     public void setSuccess(boolean success) {
         this.success = success;
+    }
+
+    public GUiCustomRecords getCustomRecordDetail() {
+        return customRecordDetail;
+    }
+
+    public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
+        this.customRecordDetail = customRecordDetail;
     }
     
 }

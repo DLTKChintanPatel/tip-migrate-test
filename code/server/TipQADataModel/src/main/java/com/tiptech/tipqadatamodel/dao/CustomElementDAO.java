@@ -10,12 +10,17 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
+import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import java.sql.Clob;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,11 +38,34 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
+    public GUiCustomRecords getMaxVersionedCustomRecord(long moduleFk, long moduleRev) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
+        maxRevisionQuery.add(Restrictions.le("moduleRev", moduleRev));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(GUiCustomRecords.class);
+        cr.add(Restrictions.eq("moduleFk", moduleFk));
+        cr.add(Restrictions.le("moduleRev", moduleRev));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
+        return result;
+    }
+    
     public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev) {
         Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
+        maxRevisionQuery.add(Restrictions.eq("moduleRev", moduleRev));
+        maxRevisionQuery.setProjection(proj);
+
         Criteria cr = session.createCriteria(GUiCustomRecords.class);
         cr.add(Restrictions.eq("moduleFk", moduleFk));
         cr.add(Restrictions.eq("moduleRev", moduleRev));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
         return result;
     }
