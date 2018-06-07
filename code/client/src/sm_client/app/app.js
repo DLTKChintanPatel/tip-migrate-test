@@ -9,9 +9,10 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import Grid from './components/grid/grid';
 import domain from './components/transfer/transfer.domain';
+import OperationFindForm from './components/common/operationFindForm/operationFindForm';
 
 let appModule = angular.module('app', [
-	'ui.router','ngStorage','ui.bootstrap','grid',
+	'ui.router','ngStorage','ui.bootstrap','grid','operationfindform',
 	Common.name,
 	Components.name
 ]).factory('domain', domain.factory)

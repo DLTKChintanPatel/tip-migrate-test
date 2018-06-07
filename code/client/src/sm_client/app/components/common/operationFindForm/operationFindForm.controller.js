@@ -15,8 +15,6 @@ class OperationFindFormController extends ComponentController {
         this.dataService = dataService;
         this.scope = $scope;
         this.operationListGridContainer = 'operationListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
@@ -24,6 +22,8 @@ class OperationFindFormController extends ComponentController {
     }
 
     setup () {
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
         this.findForm = {};
         this.operationListGridData = [];
         if ( !this.setupDone ) {
@@ -61,7 +61,7 @@ class OperationFindFormController extends ComponentController {
             this.dataService.addMRUEntry( "operationMRU", this.findForm.operationCode );
         }
         let params = {
-            "businessUnit":           this.userData.businessUnit,
+            "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
             "operationCode":          this.findForm.operationCode,
             "operationDesc":          this.findForm.operationDesc,
             "launchExternalType":     this.findForm.launchExternalType,
@@ -188,12 +188,14 @@ class OperationFindFormController extends ComponentController {
         $log.info( "clickOperationOkFunction" );
         let dataGrid = getGridInstance( this.operationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        angular.element('#OperationFind').modal('hide');
         if ( selectedRows && selectedRows.length > 0 ) {
             parentScope.selectOperationFind( selectedRows[0] );
         }
     }
 
     operationGridClickCancel () {
+        angular.element('#OperationFind').modal('hide');
         this.clearFields();
     }
 
@@ -213,6 +215,7 @@ export function openOperationFindForm ( pageScope, params ) {
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
+    angular.element('#OperationFind').modal('show');
     angular.element( '#ffoQueryTab' ).trigger( 'click' );
 }
 

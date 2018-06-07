@@ -3,6 +3,7 @@ import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import { gridOption } from './components/grid/grid.controller';
+import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import lodash from 'lodash';
 
 const REST = new WeakMap();  //TODO: rename this to dataservice, like in the other controllers.
@@ -476,6 +477,23 @@ class AppController extends ComponentController {
                     this.ShowDashboard = true;
                     this.ClockOffCompletingSFEOP = false;
                 }
+                this.dataService.getSNSessionVariables().then(result => {
+                    if(result.ENABLESESSIONVARS) {
+                        this.enableDefaultOperationCodeForNewTC = result.ENABLESESSIONVARS === 'T';
+                    } else {
+                        this.enableDefaultOperationCodeForNewTC = false;
+                    }
+                    if(result.CONFIRMSESSIONVARS) {
+                        this.promptWhenSNAssignTCCreateIsInited = result.CONFIRMSESSIONVARS === 'T';
+                    } else {
+                        this.promptWhenSNAssignTCCreateIsInited = false;
+                    }
+                    if(result.OPCODENEWCONFIG) {
+                        this.defaultOperationCode = result.OPCODENEWCONFIG;
+                    } else {
+                        this.defaultOperationCode = '';
+                    }
+                })
             });
             angular.element("#userPref").modal('show');
         }
@@ -497,6 +515,18 @@ class AppController extends ComponentController {
                 if(result.message){
                     this.warningMessage = result.message;
                     angular.element('#appWarningMess').modal('show');
+                } else {
+                    let sessionVariables = {
+                        ENABLESESSIONVARS: this.enableDefaultOperationCodeForNewTC ? 'T' : 'F',
+                        CONFIRMSESSIONVARS: this.promptWhenSNAssignTCCreateIsInited ? 'T' : 'F',
+                        OPCODENEWCONFIG: this.defaultOperationCode
+                    }
+                    this.dataService.setSNSessionVariables(sessionVariables).then(result => {
+                        if(result.message){
+                            this.warningMessage = result.message;
+                            angular.element('#appWarningMess').modal('show');
+                        }
+                    });
                 }
             });
         }
@@ -907,6 +937,17 @@ class AppController extends ComponentController {
         });
     }
 
+    openOperationFind () {
+        let findFormParams = {};
+        findFormParams.appliesTo = ['APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC'];;
+        openOperationFindForm( this, findFormParams );
+        angular.element( '#operationQuery' ).modal( 'show' );
+    }
+
+    selectOperationFind ( rowData ) {
+        angular.element( '#operationQuery' ).modal( 'hide' );
+        this.defaultOperationCode = rowData.operationCode;
+    }
 }
 
 export default AppController;
