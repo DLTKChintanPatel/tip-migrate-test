@@ -450,38 +450,30 @@ class AppController extends ComponentController {
                     let userPrefdata = JSON.parse(result.data.ldata);
                     this.ShowDashboard = userPrefdata.ShowDashboard;
                     this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
-                }else{
+                    this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
+                    this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+                    this.defaultOperationCode = userPrefdata.defaultOperationCode;
+                } else {
                     this.ShowDashboard = true;
                     this.ClockOffCompletingSFEOP = false;
+                    this.enableDefaultOperationCodeForNewTC = false;
+                    this.promptWhenSNAssignTCCreateIsInited = false;
+                    this.defaultOperationCode = '';
                 }
-                this.dataService.getSNSessionVariables().then(result => {
-                    if(result.ENABLESESSIONVARS) {
-                        this.enableDefaultOperationCodeForNewTC = result.ENABLESESSIONVARS === 'T';
-                    } else {
-                        this.enableDefaultOperationCodeForNewTC = false;
-                    }
-                    if(result.CONFIRMSESSIONVARS) {
-                        this.promptWhenSNAssignTCCreateIsInited = result.CONFIRMSESSIONVARS === 'T';
-                    } else {
-                        this.promptWhenSNAssignTCCreateIsInited = false;
-                    }
-                    if(result.OPCODENEWCONFIG) {
-                        this.defaultOperationCode = result.OPCODENEWCONFIG;
-                    } else {
-                        this.defaultOperationCode = '';
-                    }
-                })
             });
-            angular.element("#userPref").modal('show');
+            angular.element( "#userPref" ).modal( 'show' );
         };
 
         /** Save user preferences configuration into the database */
         this.saveUserPreference = ()=>{
-            let ShowDashboard = this.ShowDashboard;
-            let ClockOffCompletingSFEOP = this.ClockOffCompletingSFEOP;
-
-            let userPref = {"ShowDashboard": ShowDashboard, "ClockOffCompletingSFEOP": ClockOffCompletingSFEOP};
-            let userPreference = angular.toJson(userPref);  //Angular toJson strips out any $$ properties.
+            let userPref = {
+                ShowDashboard: this.ShowDashboard,
+                ClockOffCompletingSFEOP: this.ClockOffCompletingSFEOP,
+                enableDefaultOperationCodeForNewTC: this.enableDefaultOperationCodeForNewTC,
+                promptWhenSNAssignTCCreateIsInited: this.promptWhenSNAssignTCCreateIsInited,
+                defaultOperationCode: this.defaultOperationCode
+            };
+            let userPreference = angular.toJson( userPref ); //Angular toJson strips out any $$ properties.
 
             let params = {
                 "loginId" : this.userData.loginId,
@@ -492,19 +484,7 @@ class AppController extends ComponentController {
                 if(result.message){
                     this.warningMessage = result.message;
                     angular.element('#appWarningMess').modal('show');
-                } else {
-                    let sessionVariables = {
-                        ENABLESESSIONVARS: this.enableDefaultOperationCodeForNewTC ? 'T' : 'F',
-                        CONFIRMSESSIONVARS: this.promptWhenSNAssignTCCreateIsInited ? 'T' : 'F',
-                        OPCODENEWCONFIG: this.defaultOperationCode
                 }
-                    this.dataService.setSNSessionVariables(sessionVariables).then(result => {
-                        if(result.message){
-                            this.warningMessage = result.message;
-                            angular.element('#appWarningMess').modal('show');
-                        }
-            });
-        }
             });
         };
 
@@ -906,7 +886,7 @@ class AppController extends ComponentController {
 
     openOperationFind () {
         let findFormParams = {};
-        findFormParams.appliesTo = ['APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC'];;
+        findFormParams.appliesTo = ['APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC'];
         openOperationFindForm( this, findFormParams );
         angular.element( '#operationQuery' ).modal( 'show' );
 }

@@ -1,0 +1,1 @@
+delete from AUTOTESTING.ri_po_line_shipment;
