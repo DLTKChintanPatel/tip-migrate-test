@@ -30,32 +30,32 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GSerialAssignDAO")
 @Transactional
 public class GSerialAssignDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-    
+
+
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         StringBuilder sql = new StringBuilder(2048);
-        
-        StringBuilder oracleQuery = new StringBuilder(1024);
-            oracleQuery.append(" (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
-                    "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
-                    "               AND (R_STATUS = 'A')) ");
-        StringBuilder sqlQuery = new StringBuilder(1024);
-            sqlQuery.append(" (SELECT CASE WHEN COUNT (*) > 0 THEN 'F'\n" +
-                    "					ELSE 'T'\n" +
-                    "					END\n" +
-                    "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
-                    "               AND (R_STATUS = 'A')) ");
-        
+
+//        StringBuilder oracleQuery = new StringBuilder(1024);
+//            oracleQuery.append(" (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
+//                    "          FROM SN_UPPER_LEVEL\n" +
+//                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
+//                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
+//                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
+//                    "               AND (R_STATUS = 'A')) ");
+//        StringBuilder sqlQuery = new StringBuilder(1024);
+//            sqlQuery.append(" (SELECT CASE WHEN COUNT (*) > 0 THEN 'F'\n" +
+//                    "					ELSE 'T'\n" +
+//                    "					END\n" +
+//                    "          FROM SN_UPPER_LEVEL\n" +
+//                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
+//                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
+//                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
+//                    "               AND (R_STATUS = 'A')) ");
+
         sql.append(" SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" +
                     "       G_SERIAL_ASSIGN.PART_NUMBER,\n" +
                     "       G_SERIAL_ASSIGN.BUSINESS_UNIT,\n" +
@@ -72,14 +72,25 @@ public class GSerialAssignDAO {
                     "       G_SERIAL_ASSIGN.CONTRACT_LINE,\n" +
                     "       G_SERIAL_ASSIGN.ASSET_ID,\n" +
                     "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" +
-                    "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" +
-                    "       (SELECT CASE COUNT (*) = 0 THEN 'F' ELSE 'T' END\n" +
-                    "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" +
-                    "               AND (R_STATUS = 'A'))\n" +
-                    "           AS CONFIG_CREATED,\n" +
+                    "       G_SERIAL_ASSIGN.LOCATE_CODE,\n");
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append( " (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
+                        "          FROM SN_UPPER_LEVEL\n" +
+                        "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
+                        "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
+                        "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" +
+                        "               AND (R_STATUS = 'A')) ");
+        } else {
+            sql.append(" (SELECT CASE WHEN COUNT (*) > 0 THEN 'F' ELSE 'T' END\n" +
+                        "          FROM SN_UPPER_LEVEL\n" +
+                        "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
+                        "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
+                        "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" +
+                        "               AND (R_STATUS = 'A')) ");
+        }
+
+        sql.append("        AS CONFIG_CREATED,\n" +
                     "       G_ITEM_MASTER.ITEM_TYPE,\n" +
                     "       G_ITEM_MASTER.PART_DESC\n" +
                     "  FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" +
@@ -111,13 +122,25 @@ public class GSerialAssignDAO {
                     "       INT_SN_TRANS_TMP.ASSET_ID,\n" +
                     "       INT_SN_TRANS_TMP.CUSTOMER_NUMBER,\n" +
                     "       INT_SN_TRANS_TMP.LOCATE_CODE,\n " );
-                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                        sql.append(oracleQuery.toString());
-                    }
-                    else{
-                        sql.append(sqlQuery.toString());
-                    }
-                    sql.append("           AS CONFIG_CREATED,\n" +
+
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
+                    "          FROM SN_UPPER_LEVEL\n" +
+                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
+                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
+                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
+                    "               AND (R_STATUS = 'A')) ");
+        }
+        else{
+            sql.append(" (SELECT CASE WHEN COUNT (*) > 0 THEN 'F' ELSE 'T' END\n" +
+                    "          FROM SN_UPPER_LEVEL\n" +
+                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
+                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
+                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
+                    "               AND (R_STATUS = 'A')) ");
+        }
+
+        sql.append("           AS CONFIG_CREATED,\n" +
                     "       G_ITEM_MASTER.ITEM_TYPE,\n" +
                     "       G_ITEM_MASTER.PART_DESC\n" +
                     "  FROM INT_SN_TRANS_TMP  INT_SN_TRANS_TMP\n" +
@@ -131,7 +154,7 @@ public class GSerialAssignDAO {
                     "       AND (   (INT_SN_TRANS_TMP.SERIALNUM IS NOT NULL)\n" +
                     "            OR (INT_SN_TRANS_TMP.SERIALNUM <> ''))\n" +
                     " ORDER BY SERIALNUM");
-                    
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
@@ -143,11 +166,11 @@ public class GSerialAssignDAO {
             AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element);
             assignedSerialNumberList.add(record);
         }
-            
+
         response.setAssignedSerialNumberList(assignedSerialNumberList);
         return response;
     }
-    
+
     public List<GSerialAssign> getGSerialAssignRecords(String workOrder, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSerialAssign.class);
@@ -156,7 +179,7 @@ public class GSerialAssignDAO {
         List<GSerialAssign> records = (List<GSerialAssign>) ca.list();
         return records;
     }
-    
+
     public List<String> getGSerailUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SERIALNUM " +
@@ -172,7 +195,7 @@ public class GSerialAssignDAO {
                     " AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) " +
                     " AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) " +
                     " AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg)) ");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("operation", operation);
@@ -182,9 +205,9 @@ public class GSerialAssignDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("controlMfg", controlMfg);
         List<String> queryResult = query.list();
-        return queryResult;               
+        return queryResult;
     }
-    
+
     public List<GSerialAssign> getSerialAssignList(FindFormSerialAssignRequestDTO req, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssign.class);
@@ -240,7 +263,7 @@ public class GSerialAssignDAO {
         List<GSerialAssign> records =  cr.list();
         return records;
     }
-    
+
     public List<SnTransHist> getMultSnOperationTransHist(List<String> serialNums, String workOrder, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
@@ -249,7 +272,7 @@ public class GSerialAssignDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<SnTransHist> transHistory = cr.list();
-        
-        return transHistory;        
+
+        return transHistory;
     }
 }
