@@ -1,5 +1,5 @@
 <!-- Project Find Form -->
-<div class="modal" id="projectQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="projectQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -42,7 +42,7 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
                         </div>
-                    </div> 
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label >{{vm.lang.CONTRACT}}</label>
@@ -50,7 +50,7 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.contract" />
                         </div>
-                    </div> 
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label >{{vm.lang.CONTRACT_TYPE}}</label>
@@ -58,7 +58,7 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.contractType" />
                         </div>
-                    </div> 
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label >{{vm.lang.PRIORITY_RATING}}</label>
@@ -66,21 +66,21 @@
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.priorityRating" />
                         </div>
-                    </div> 
+                    </div>
                     <div class="row">
                         <div class="col-sm-3">
                             <label for="routeCode">{{vm.lang.APPLIES_TO_FRACAS}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="checkbox" class="input-sm " ng-model="vm.findForm.fracas" ng-true-value="'T'" ng-false-value="'F'"/>
+                            <input type="checkbox" class="input-sm" ng-model="vm.findForm.fracas" ng-true-value="'T'" ng-false-value="'F'"/>
                         </div>
-                    </div>                  
+                    </div>
                 </div>
                 <div id="findProjectQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.projectGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary"  ng-click="vm.clickProjectOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.projectGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickProjectOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

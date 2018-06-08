@@ -1,0 +1,820 @@
+'use strict';
+import $log from 'hlog';
+import ShopFloorExecutionController from '../shopFloorExecution.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+
+class SfeSerialAssignController extends ShopFloorExecutionController {
+    constructor ( sfeSerialAssignService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'sfeSerialAssign', dataService, shopfloorexecutiondomain, sfeSerialAssignService, $state, $stateParams, $q, $scope, $timeout, $location );
+
+        this.location = $location;
+        this.fromState = $stateParams.fromState;
+        this.sfeSerialAssignService = sfeSerialAssignService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.canEditThisPage = true;
+
+        this.sfeSnAssignGridContainer = this.enums.SFE_SNASSIGN_GRID_CONTAINER;
+        this.sfeSnAssignGenericName = this.enums.SFE_SNASSIGN_GENERIC_NAME;
+        this.assignGridConfig = this.getAssignGrid( this.vari[0] );
+        this.assignGridData = [];
+        this.assignGridCanEdit = false;
+
+        this.sfeSnOnlyGridContainer = this.enums.SFE_SNONLY_GRID_CONTAINER;
+        this.sfeSnOnlyGenericName = this.enums.SFE_SNONLY_GENERIC_NAME;
+        this.snOnlyGridConfig = this.getSnOnlyGrid( this.vari[0] );
+        this.snOnlyGridData = [];
+        this.snOnlyGridCanEdit = true;
+
+        this.sfeSnRangeGridContainer = this.enums.SFE_SNRANGE_GRID_CONTAINER;
+        this.sfeSnRangeGenericName = this.enums.SFE_SNRANGE_GENERIC_NAME;
+        this.snRangeGridConfig = this.getRangeGrid( this.vari[0] );
+        this.snRangeGridData = [];
+        this.snRangeGridCanEdit = false;
+
+        this.sfeSnReassignGridContainer = this.enums.SFE_SNREASSIGN_GRID_CONTAINER;
+        this.sfeSnReassignGenericName = this.enums.SFE_SNREASSIGN_GENERIC_NAME;
+        this.reassignGridConfig = this.getReassignGrid( this.vari[0] );
+        this.reassignGridData = [];
+        this.reassignGridCanEdit = true;
+
+        this.data = {};
+        this.data.operator = this.userData.loginId;
+        this.data.phantomQty = 0;
+        this.data.totAssign = 0;
+        this.data.totPhantomAssign = 0;
+
+        this.setActiveWorkOrder( this.domain.selectedWorkOrderData );
+        this.snSetup = this.domain.snSetup;
+        // this.workOrderData = {};
+        // this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
+
+        this.tccData = {};
+
+        this.choice = "B";
+        this.reassignCount = 0;
+
+        this.buildUid = true;
+
+        this.activate();
+    }
+
+    activate () {
+        super.activate();
+        // load data here
+        this.loadScreen();
+        setTimeout( "angular.element( '#snAssign' ).trigger( 'click' )", 10 );
+    }
+
+    uidChange () {
+        if ( this.choice === 'B' ) {
+            this.getStandardBU();
+        } else {
+            this.getStandardCU();
+        }
+        let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+        this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
+    }
+
+    loadScreen () {
+        this.getTccTop();
+        this.getTccMiddle();
+        this.getTccBottom();
+        this.getCriticalView();
+        this.uidChange();
+        if ( !this.userCanEditPage( this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ) ) {
+            this.setScreenViewOnly ();
+        }
+    }
+
+    setScreenViewOnly () {
+        this.canEditThisPage = false;
+        let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        super.setScreenViewOnly( combinedArrayOfAllSection );
+    }
+
+    assignViewDataSources ( criticalView, standardView, tccTopView, tccMiddleView, tccBottomView ) {
+        this.assignUILayoutDataSources( criticalView );
+        this.assignUILayoutDataSources( standardView );
+        this.assignUILayoutDataSources( tccTopView );
+        this.assignUILayoutDataSources( tccMiddleView );
+        this.assignUILayoutDataSources( tccBottomView );
+    }
+
+    getAssignGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeSerialAssignService.getAssignListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        return gridConfig;
+    }
+
+    getSnOnlyGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeSerialAssignService.getSerialColumn( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        return gridConfig;
+    }
+
+    getRangeGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeSerialAssignService.getSerialColumn( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        //gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        return gridConfig;
+    }
+
+    getReassignGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeSerialAssignService.getReassignListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        return gridConfig;
+    }
+
+    getCriticalView () {
+        this.criticalView = [
+
+            {
+                "id":             "operator",
+                "elementType":    "input",
+                "displayLabelID": "OPERATOR",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "data",
+                "bindValue":      "operator",
+            },
+            {
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "workOrderData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openWorkOrderFind",
+                "ngBlurEventName":  "woChanged"
+            },
+            {
+                "id":              "orderQty",
+                "elementType":     "input",
+                "displayLabelID":  "WO_QUANTITY",
+                "isVisible":       true,
+                "isReadOnly":      true,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "workOrderData",
+                "bindValue":       "orderQty",
+                "ngBlurEventName": "valChanged"
+            },
+            {
+                "id":               "partNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "workOrderData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openPartFind",
+                "ngBlurEventName":  "partNumberChanged"
+            },
+            {
+                "id":              "partRevision",
+                "elementType":     "input",
+                "displayLabelID":  "PART_REVISION",
+                "isVisible":       true,
+                "isReadOnly":      false,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "workOrderData",
+                "bindValue":       "partRevision",
+                "ngBlurEventName": "partRevChanged"
+            },
+            {
+                "id":              "phantomQty",
+                "elementType":     "input",
+                "displayLabelID":  "PHANTOM_QTY_PER_ASSEMBLY",
+                "isVisible":       true,
+                "isReadOnly":      true,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "data",
+                "bindValue":       "phantomQty",
+                "ngBlurEventName": "valChanged"
+            },
+            {
+                "id":             "totAssign",
+                "elementType":    "input",
+                "displayLabelID": "TOTAL_SERIAL_ASSIGN",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "data",
+                "bindValue":      "totAssign"
+            },
+            {
+                "id":             "totPhantomAssign",
+                "elementType":    "input",
+                "displayLabelID": "TOTAL_PHANTOM_SN_ASSIGN",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "data",
+                "bindValue":      "totPhantomAssign"
+            }
+        ];
+    }
+
+    getStandardBU () {
+        this.standardView = [
+            {
+                "id":             "businessUnit",
+                "elementType":    "input",
+                "displayLabelID": "BUSINESS_UNIT",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "userData.businessUnitObj",
+                "bindValue":      "businessUnit"
+            },
+            {
+                "id":             "enterpriseId",
+                "elementType":    "input",
+                "displayLabelID": "ENTERPRISE_IDENTIFIER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "userData.businessUnitObj",
+                "bindValue":      "enterpriseIdentifier"
+            },
+            {
+                "id":             "agencyCode",
+                "elementType":    "input",
+                "displayLabelID": "ISSUING_AGENCY_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "userData.businessUnitObj",
+                "bindValue":      "issuingAgencyCode"
+            }
+
+        ];
+    }
+
+    getStandardCU () {
+        this.standardView = [
+            {
+                "id":                "customer",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "CUSTOMER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "customerData",
+                "bindValue":         "customerNumber",
+                "ngClickEventName":  "openCustomerFind",
+                "ngChangeEventName": "custChanged"
+            },
+            {
+                "id":             "enterpriseId",
+                "elementType":    "input",
+                "displayLabelID": "ENTERPRISE_IDENTIFIER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "customerData",
+                "bindValue":      "enterpriseId"
+            },
+            {
+                "id":             "agencyCode",
+                "elementType":    "input",
+                "displayLabelID": "ISSUING_AGENCY_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "customerData",
+                "bindValue":      "agencyCode"
+            }
+
+        ];
+    }
+
+    getTccTop () {
+        this.tccTopView = [
+            {
+                "id":               "operationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind"
+            },
+            {
+                "id":               "tccWorkOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openTccWorkOrderFind",
+            },
+            {
+                "id":               "tccPartNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openTccPartFind"
+            },
+            {
+                "id":             "tccSerialNumber",
+                "elementType":    "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "serialNumber"
+            }
+        ];
+    }
+
+    getTccMiddle () {
+        this.tccMiddleView = [
+            {
+                "id":             "tccQuantity",
+                "elementType":    "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "quantity"
+            },
+            {
+                "id":             "lotCode",
+                "elementType":    "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "lotCode"
+            },
+            {
+                "id":             "dateCode",
+                "elementType":    "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "dateCode"
+            },
+            {
+                "id":             "heatCode",
+                "elementType":    "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "heatCode"
+            },
+            {
+                "id":             "traceCode",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "traceCode"
+            }
+
+        ];
+    }
+
+    getTccBottom () {
+        this.tccBottomView = [
+            {
+                "id":             "useTraceBom",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_TRACE_BOM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "useTraceBom"
+            },
+            {
+                "id":             "usePickList",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_WO_PICK_LIST",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "usePickList"
+            },
+            {
+                "id":             "ulComments",
+                "elementType":    "textarea",
+                "displayLabelID": "UPPER_LEVEL_COMMENTS",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "ulComments"
+            }
+        ];
+    }
+
+    clickWarningOk () {
+        angular.element( '#sfeSnAssignWarnModel' ).modal( 'hide' );
+        this.doFocus();
+    }
+
+    clickWarningYes () {
+        angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
+        // this.doFocus();
+    }
+
+    clickWarningNo () {
+        angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
+        this.doFocus();
+    }
+
+    doFocus () {
+        if ( this.focusId ) {
+            $( '#' + this.focusId ).focus();
+            this.focusId = "";
+        }
+    }
+
+    valChanged () {
+        $log.info( "valChanged : Stub method that needs to be replaced where used" );
+    }
+
+    openWorkOrderFind () {
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
+        this.woFrom = 'main';
+        openWorkOrderFindForm( this );
+    }
+
+    openTccWorkOrderFind () {
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
+        this.woFrom = 'tcc';
+        openWorkOrderFindForm( this );
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+        switch ( this.woFrom ) {
+            case 'tcc':
+                this.tccData.workOrder = selectedRow.workOrder;
+                break;
+            default:
+                this.workOrderData.workOrder = selectedRow.workOrder;
+                this.woChanged();
+                break;
+        }
+    }
+
+    woChanged () {
+        $log.info( "woChanged" );
+        if ( this.workOrderData && !this.isNullOrEmpty( this.workOrderData.workOrder ) && ( this.workOrderData.workOrder != this.currentWoNumber ) ) {
+            var self = this;
+            let params = {
+                "workOrder":    this.workOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.sfeSerialAssignService.getWorkOrderData( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    self.setActiveWorkOrder( {} );
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    if ( self.objectIsEmpty ( data.workOrder ) ) {
+                        self.setActiveWorkOrder( {} );
+                        self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
+                        self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].WORK_ORDER );
+                        self.focusId = 'workOrder';
+                        angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                    } else {
+                        self.setActiveWorkOrder( data.workOrder );
+                    }
+                }
+            } );
+        }
+    }
+
+    setActiveWorkOrder ( workOrderData ) {
+        $log.info( "setActiveWorkOrder" );
+        if ( this.objectIsEmpty( workOrderData ) ) {
+            this.currentWoNumber = "";
+            this.itemMaster = {};
+            let self = this;
+            for ( let key in self.workOrderData ) {
+                self.workOrderData[key] = null;
+            }
+        } else {
+            this.workOrderData = angular.copy( workOrderData );
+            this.currentWoNumber = workOrderData.workOrder;
+            this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
+            this.loadItemMaster();
+        }
+    }
+
+    openPartFind () {
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+        this.partFrom = 'main';
+        openPartNumberFindForm( this, true );
+    }
+
+    openTccPartFind () {
+        this.partFrom = 'tcc';
+    }
+
+    partNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        switch ( this.partFrom ) {
+            case 'tcc':
+                this.tccData.partNumber = selectedRow[0].partNumber;
+                break;
+            default:
+                this.workOrderData.partNumber = selectedRow[0].partNumber;
+                this.workOrderData.partRevision = selectedRow[0].partRevision;
+                break;
+        }
+    }
+
+    loadItemMaster () {
+        let params = {
+            "partNumber":   this.workOrderData.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        var self = this;
+        return this.sfeSerialAssignService.getPartData( params ).then( data => {
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            } else {
+                if ( self.objectIsEmpty ( data.itemMaster ) ) {
+                    self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
+                    self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].PART_NUMBER );
+                    self.focusId = 'partNumber';
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    self.itemMaster = data.itemMaster;
+                }
+            }
+        } );
+    }
+
+    partNumberChanged () {
+        var self = this;
+        this.loadItemMaster().then( () => {
+            self.workOrderData.partNumber = self.itemMaster.partNumber;
+            self.workOrderData.partRevision = self.itemMaster.partRevision;
+        } );
+    }
+
+    partRevChanged () {
+        if ( this.snSetup.checkPartRev == "T" && !this.isNullOrEmpty( this.workOrderData.partRevision ) ) {
+            if ( this.workOrderData.partRevision != this.itemMaster.partRevision ) {
+                this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
+                this.focusId = 'partRevision';
+                angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            }
+        }
+    }
+
+    openCustomerFind () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRows ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        if ( selectedRows && selectedRows.length > 0 ) {
+            this.customerData.customerNumber = selectedRows[0].customer;
+            this.custChanged();
+        }
+    }
+
+    custChanged () {
+        let params = {};
+        params.customerNumber = this.customerData.customerNumber;
+        params.businessUnit = this.userData.businessUnit;
+        var self = this;
+        this.sfeSerialAssignService.getCustomerData( params ).then( data => {
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            } else {
+                self.customerData = data.customer;
+            }
+        } );
+    }
+
+    openOperationFind () {
+        let opFindParams = {};
+        opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+        angular.element( '#OperationFind' ).modal( 'show' );
+        openOperationFindForm ( this, opFindParams );
+    }
+
+    selectOperationFind ( selectedRow ) {
+        angular.element( '#OperationFind' ).modal( 'hide' );
+        if ( selectedRow ) {
+            this.tccData.operationCode = selectedRow.operationCode;
+        }
+    }
+
+    unassignSerials () {
+        $log.info( "unassignSerials" );
+    }
+
+    autoAssignSerials () {
+        $log.info( "autoAssignSerials" );
+    }
+
+    printSerialLabels () {
+        $log.info( "printSerialLabels" );
+    }
+
+    createSerials () {
+        $log.info( "createSerials" );
+    }
+
+    openSerialRange ( val ) {
+        if ( this.workOrderData ) {
+            this.rangePattern = this.workOrderData.snPattern;
+        }
+        this.rangeFrom = val;
+        angular.element( '#sfeSnAssignRangeModal' ).modal( 'show' );
+    }
+
+    serialRange () {
+        $log.info( "serialRange" );
+        angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
+        switch ( this.rangeFrom ) {
+            case 'assign':
+                break;
+            case 'reassign':
+                break;
+            default:
+                break;
+        }
+    }
+
+    serialRangeClear () {
+        this.snRangeGridData = [];
+    }
+
+    serialRangeAdd () {
+        $log.info( "serialRangeAdd" );
+    }
+
+    openCreateConfig () {
+        //
+        let dataGrid = getGridInstance( this.sfeSnAssignGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        // validations here
+
+        //
+        // if ( selectedRows && selectedRows.length > 0 ) {
+        this.tccData.workOrder = this.workOrderData.workOrder;
+        this.tccData.partNumber = this.workOrderData.partNumber;
+        // this.tccData.serialNumber = selectedRows[0].serialNum;
+        this.tccData.quantity = 1;
+        this.tccData.lotCode = '';
+        this.tccData.dateCode = '';
+        this.tccData.heatCode = '';
+        this.tccData.traceCode = '';
+        this.tccData.useTraceBom = 'T';
+        this.tccData.usePickList = 'T';
+        this.tccData.ulComments = '';
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'show' );
+        // }
+    }
+
+    createConfig () {
+        $log.info( "createConfig" );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+}
+
+export default SfeSerialAssignController;

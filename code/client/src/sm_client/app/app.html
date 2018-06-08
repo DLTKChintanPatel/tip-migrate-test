@@ -257,32 +257,32 @@
                             </li>
                         </ul> -->
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
+                    <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.auditprocess.auditlist">
                             <i class="glyphicon glyphicon-edit"></i>
                             <span class="title">{{vm.vari[0].AM}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.correctiveaction.calist">
                             <i class="glyphicon glyphicon-ok" aria-hidden="true"></i>
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
 
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.nonconformance.nclist">
                             <i class="glyphicon glyphicon-remove-circle"></i>
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.sourceinspection.sourcelist">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].SI}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermaster.supplierquery">
                             <i class="fa fa-truck"></i>
                             <span class="title">{{vm.vari[0].SM}}</span>
@@ -300,42 +300,67 @@
                             <span class="title">{{vm.vari[0].BID_CALCULATOR}}</span>
                         </a>
                     </li> -->
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.letterdistribution">
                             <i class="glyphicon glyphicon-envelope"></i>
                             <span class="title">{{vm.vari[0].LETTER_DISTRIBUTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCalcRating3 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.SRfrmCalcRating3)}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCalcRating3 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.SRfrmCalcRating3)}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.processmonthlyresults.receivingdelivery">
                             <i class="icon-wrench"></i>
                             <span class="title">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.purchasingdetail.gridview">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">{{vm.vari[0].PURCHASING_DETAIL}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.supplierrecovery">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">{{vm.vari[0].SM_SUPPLIER_RECOVERY}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.viewmonthlyresults.suppliergridview">
                             <i class="icon-wrench"></i>
                             <span class="title">{{vm.vari[0].VIEW_MONTHLY_RESULTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmSfeProcess822}">
-                        <a ui-sref="app.shopfloorexecution.sfelist">
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeProcess822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                        <a ui-sref="app.shopfloorexecution.sfelist" class="nav-link nav-toggle">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].SHOP_FLOOR }}</span>
+                            <span ng-if="vm.userCanViewPage('SFEfrmGSerialAssignments822')" class="arrow "></span>
+                        </a>
+                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                            <li class="nav-item" >
+                                <a ui-sref="app.shopfloorexecution.sfeserialassign">
+                                        <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].SERIALNUM_ASSIGNMENT}}</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeProcess822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                        <a ui-sref="app.documentviewer.documentviewerquery" class="nav-link nav-toggle">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].DOCUMENT_VIEWER}}</span>
                         </a>
                     </li>
+					
+					<li class="nav-item">
+                        <a ui-sref="app.deviceapproval">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].DEVICE_APPROVAL }}</span>
+                        </a>
+                    </li>
+
+
                 </ul>
                 <!-- END SIDEBAR MENU -->
             </div>
@@ -593,15 +618,24 @@
 <!--User Preference Modal-->
 <div class="modal" id="userPref" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top:165px;">
-        <div class="modal-content" style="height:250px; width:350px;">
+        <div class="modal-content" style="width:350px;">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].USER_PREFERENCE}}">
                     <div class="fixed-length" style="width: 270px;">{{vm.vari[0].USER_PREFERENCE}}</div>
                 </h5>
             </div>
             <div class="modal-body" style="white-space:pre-line;">
-                <div><input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span></div>
-                <div><input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span></div>
+                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span></div></div>
+                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span></div></div>
+                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span></div></div>
+                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.promptWhenSNAssignTCCreateIsInited" ng-disabled="!vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].PROMPT_WHEN_SN_ASSIGN_TC_CREATE_IS_INITED}}</span></div></div>
+                <div class="row"><div class="col-sm-12"><label>{{vm.vari[0].OPERATION_CODE}}</label></div></div>
+                <div class="row" style="margin-top: -65px;">
+                    <div class="col-sm-6" style="height: 30px;">
+                        <input type="text" id="defaultOperationCode" style="width: 100%;" ng-model="vm.defaultOperationCode"/>
+                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 15px" ng-click="vm.openOperationFind()"></span>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUserPreference()">{{vm.vari[0].SAVE}}</button>
@@ -640,6 +674,20 @@
     </div>
 </div>
 
+<!-- General warning modal -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- General warning model -->
 <div class="modal" id="appWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -670,4 +718,16 @@
     </div>
 </div>
 
+<!--License verification message-->
+<div class="modal fade" id="licenseVerificationMessage" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" id="body" ng-attr-title="{{vm.vari[0].THIS_IS_A_VERIFICATION_MESSAGE}}">
+                This is a verification message
+            </div>
+        </div>
+    </div>
+</div>
 
+<!--Operation find form-->
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>

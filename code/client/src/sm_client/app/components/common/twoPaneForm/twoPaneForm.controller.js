@@ -1,0 +1,101 @@
+'use strict';
+import $log from 'hlog';
+
+var parentScope = {};
+var lrmc;
+
+//Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
+
+class TwoPaneFormController {
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+        this.name = 'twoPaneForm';
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        lrmc = this;
+    }
+
+    moveItems ( arrayFrom, arrayTo, selectedOpts ) {
+        let selectedSerials = [];
+        if ( selectedOpts ) {
+            for ( let i = 0;i < selectedOpts.length;i++ ) {
+                let elementIndex = arrayFrom.indexOf( selectedOpts[i].value );
+                if ( elementIndex > -1 ) {
+                    arrayTo.push( arrayFrom[elementIndex] );
+                    arrayFrom.splice( elementIndex, 1 );
+                }
+            }
+        }
+    }
+
+    lToR () {
+        var selectedOpts = $( '#leftSide option:selected' );
+        this.moveItems( this.leftItems, this.rightItems, selectedOpts );
+    }
+
+    lToRall () {
+        var selectedOpts = $( '#leftSide option' );
+        this.moveItems( this.leftItems, this.rightItems, selectedOpts );
+    }
+
+    rToL () {
+        var selectedOpts = $( '#rightSide option:selected' );
+        this.moveItems( this.rightItems, this.leftItems, selectedOpts );
+    }
+
+    rToLall () {
+        var selectedOpts = $( '#rightSide option' );
+        this.moveItems( this.rightItems, this.leftItems, selectedOpts );
+    }
+
+    inputOption () {
+        var found = false;
+        var selectedOpts = $( '#rightSide option' );
+        for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
+            if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
+                var found = true;
+                this.moveItems( this.rightItems, this.leftItems, selectedOpts[i] );
+                $( '#inputField' ).val( "" );
+                break;
+            }
+        }
+        if ( found == false ) {
+            selectedOpts = $( '#leftSide option' );
+            for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
+                if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
+                    var found = true;
+                    this.moveItems( this.leftItems, this.rightItems, selectedOpts[i] );
+                    $( '#inputField' ).val( "" );
+                    break;
+                }
+            }
+        }
+    }
+
+    setup ( params ) {
+        this.title = params.title;
+        this.itemOneTitle = params.itemOneTitle;
+        this.itemOne = params.itemOne;
+        this.itemTwoTitle = params.itemTwoTitle;
+        this.itemTwo = params.itemTwo;
+        this.leftTitle = params.leftTitle;
+        this.leftItems = params.leftItems;
+        this.rightTitle = params.rightTitle;
+        this.rightItems = params.rightItems;
+        this.minLeft = params.minLeft;
+        this.minRight = params.minRight;
+    }
+
+    sendResult () {
+        parentScope.twoPaneDone.call ( parentScope );
+        angular.element( "#twoPaneForm" ).modal( "hide" );
+    }
+}
+
+export function openTwoPaneForm ( pageScope, params ) {
+    parentScope = pageScope;
+    lrmc.setup( params );
+}
+
+export default TwoPaneFormController;

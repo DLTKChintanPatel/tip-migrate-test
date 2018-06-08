@@ -13,6 +13,8 @@ class IpInspectDomain {
         this.ipSelectRow = { };
         this.ipInspectListGridData = [];
         this.flagChange = false;
+        this.ncPwAdmin = {}
+        this.isShopFloorIP = false
     }
 
     clear() {
@@ -62,6 +64,14 @@ class IpInspectDomain {
 
     setIpType(type) {
         this.ipType = type;
+    }
+
+    getNcPwAdmin(){
+        return this.ncPwAdmin
+    }
+
+    setNcPwAdmin(ncPwAdmin){
+        this.ncPwAdmin = ncPwAdmin
     }
 
     static factory () {

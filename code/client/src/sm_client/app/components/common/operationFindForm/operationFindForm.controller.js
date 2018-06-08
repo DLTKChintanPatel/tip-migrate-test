@@ -8,205 +8,206 @@ var parentScope = {};
 var lookupParams = {};
 var ffo;
 
-
 class OperationFindFormController extends ComponentController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        super('OperationFindFormController', dataService, $state, $q, $scope);
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+        super( 'OperationFindFormController', dataService, $state, $q, $scope );
         this.name = 'operationFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.operationListGridContainer = 'operationListGridContainer'
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.operationListGridContainer = 'operationListGridContainer';
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
         ffo = this;
     }
 
-    setup() {
+    setup () {
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
         this.findForm = {};
         this.operationListGridData = [];
-        if (!this.setupDone) {
+        if ( !this.setupDone ) {
             this.operationListGridConfig = this.getOperationListGridConfig();
 
             this.isOKDisabled = true;
-            this.ocMRU = this.dataService.getMRUList("operationMRU");
+            this.ocMRU = this.dataService.getMRUList( "operationMRU" );
 
             let item = {
-                "id": "I",
+                "id":   "I",
                 "name": this.lang.IP_INSPECTION
-            }
-            this.methodTypes.push(item);
+            };
+            this.methodTypes.push( item );
             item = {
-                "id": "S",
+                "id":   "S",
                 "name": this.lang.SIMPLE_PF_INSPECT
-            }
-            this.methodTypes.push(item);
+            };
+            this.methodTypes.push( item );
             item = {
-                "id": "N",
+                "id":   "N",
                 "name": this.lang.NORMAL_MANUFACTURING
-            }
-            this.methodTypes.push(item);
+            };
+            this.methodTypes.push( item );
 
             this.setupDone = true;
         }
     }
 
-    findOperation() {
-        $log.info("findOperation");
-        angular.element('#ffoResultTab').trigger('click');
+    findOperation () {
+        $log.info( "findOperation" );
+        angular.element( '#ffoResultTab' ).trigger( 'click' );
         this.operationListGridData = [];
 
-        if (this.findForm.operationCode) {
-            this.addToArray(this.ocMRU, this.findForm.operationCode, 10);
+        if ( this.findForm.operationCode ) {
+            this.dataService.addMRUEntry( "operationMRU", this.findForm.operationCode );
         }
         let params = {
-            businessUnit: this.userData.businessUnit,
-            operationCode: this.findForm.operationCode,
-            operationDesc: this.findForm.operationDesc,
-            launchExternalType: this.findForm.launchExternalType,
-            reworkStep: this.findForm.reworkStep,
-            opControlInspection: this.findForm.opControlInspection,
-            opControlManufacturing: this.findForm.opControlManufacturing,
-            opControlOsp: this.findForm.opControlOsp,
-            appliesTo: lookupParams.appliesTo,
-            useFactoryToOperation: (lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T")? "T": "F",
-            factory: (lookupParams.factory)? lookupParams.factory: "",
+            "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
+            "operationCode":          this.findForm.operationCode,
+            "operationDesc":          this.findForm.operationDesc,
+            "launchExternalType":     this.findForm.launchExternalType,
+            "reworkStep":             this.findForm.reworkStep,
+            "opControlInspection":    this.findForm.opControlInspection,
+            "opControlManufacturing": this.findForm.opControlManufacturing,
+            "opControlOsp":           this.findForm.opControlOsp,
+            "appliesTo":              lookupParams.appliesTo,
+            "useFactoryToOperation":  ( lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T" ) ? "T" : "F",
+            "factory":                ( lookupParams.factory ) ? lookupParams.factory : "",
 
-        }
+        };
 
-        this.dataService.findOperationList(params).then(data => {
-            if (data.data.message) {
+        this.dataService.findOperationList( params ).then( data => {
+            if ( data.data.message ) {
                 parentScope.warningMessage = data.data.message;
-                angular.element('#OperationQuery').modal('hide');
-                angular.element('#warningMess').modal('show');
-            }
-            else {
+                angular.element( '#OperationQuery' ).modal( 'hide' );
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
                 this.operationListGridData = data.data.operationList;
-                if (!this.operationListGridData || !(this.operationListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                if ( !this.operationListGridData || !( this.operationListGridData.length > 0 ) ) {
+                    this.isOKDisabled = true;
                 }
             }
-        });
+        } );
     }
 
-    getOperationListGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getOperationListGridColumns(this.lang);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.operationListGridContainer);
+    getOperationListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getOperationListGridColumns( this.lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.operationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.operationRowData = e.component.getSelectedRowsData(0)[0];
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.operationRowData = e.component.getSelectedRowsData( 0 )[0];
                 this.isOKDisabled = false;
             }
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             this.operationRowData = e.data;
             this.isOKDisabled = false;
-        }
+        };
         return gridConfig;
     }
 
-    getOperationListGridColumns(lang) {
+    getOperationListGridColumns ( lang ) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'operationDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'launchExternalType',
-                caption: lang.OPERATION_METHOD
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption":   lang.OPERATION_METHOD
             },
             {
-                alignment: 'center',
-                dataField: 'reworkStep',
-                caption: lang.REWORK_STEP
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption":   lang.REWORK_STEP
             },
             {
-                alignment: 'center',
-                dataField: 'opControlInspection',
-                caption: lang.INSPECTION
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption":   lang.INSPECTION
             },
             {
-                alignment: 'center',
-                dataField: 'opControlManufacturing',
-                caption: lang.MANUFACTURING
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption":   lang.MANUFACTURING
             },
             {
-                alignment: 'center',
-                dataField: 'opControlOsp',
-                caption: lang.OSP
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption":   lang.OSP
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption":   lang.APPLIES_TO_IP
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToRouting',
-                caption: lang.APPLIES_TO_SN
+                "alignment": 'center',
+                "dataField": 'appliesToRouting',
+                "caption":   lang.APPLIES_TO_SN
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSpc',
-                caption: lang.APPLIES_TO_SPC
+                "alignment": 'center',
+                "dataField": 'appliesToSpc',
+                "caption":   lang.APPLIES_TO_SPC
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption":   lang.APPLIES_TO_NC
             },
             {
-                alignment: 'center',
-                dataField: 'useAsDevhistRec',
-                caption: lang.USE_AS_HIST_FOR_IPSN
+                "alignment": 'center',
+                "dataField": 'useAsDevhistRec',
+                "caption":   lang.USE_AS_HIST_FOR_IPSN
             }
         ];
         return columns;
     }
 
-    clickOperationOkFunction() {
-        $log.info("clickOperationOkFunction");
-        let dataGrid = getGridInstance(this.operationListGridContainer);
+    clickOperationOkFunction () {
+        $log.info( "clickOperationOkFunction" );
+        let dataGrid = getGridInstance( this.operationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows && selectedRows.length > 0) {
-            parentScope.selectOperationFind(selectedRows[0]);
+        angular.element('#OperationFind').modal('hide');
+        if ( selectedRows && selectedRows.length > 0 ) {
+            parentScope.selectOperationFind( selectedRows[0] );
         }
     }
 
-    operationGridClickCancel() {
+    operationGridClickCancel () {
+        angular.element('#OperationFind').modal('hide');
         this.clearFields();
     }
 
-    clearFields() {
-        $log.info("clearFields");
-        this.findForm = {}
-        this.operationRowData = {}
+    clearFields () {
+        $log.info( "clearFields" );
+        this.findForm = {};
+        this.operationRowData = {};
     }
-
 }
 
-export function openOperationFindForm(pageScope, params) {
-    $log.info("openOperationFindForm");
+export function openOperationFindForm ( pageScope, params ) {
+    $log.info( "openOperationFindForm" );
     parentScope = pageScope;
     lookupParams = params;
     ffo.setup();
@@ -214,7 +215,8 @@ export function openOperationFindForm(pageScope, params) {
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    angular.element('#ffoQueryTab').trigger('click');
+    angular.element('#OperationFind').modal('show');
+    angular.element( '#ffoQueryTab' ).trigger( 'click' );
 }
 
 export default OperationFindFormController;

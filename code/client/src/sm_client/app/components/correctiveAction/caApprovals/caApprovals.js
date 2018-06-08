@@ -8,10 +8,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caApprovalsComponent from './caApprovals.component';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import caApprovalsService from './caApprovals.svc';
 
 let caApprovals = angular.module('caApprovals', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

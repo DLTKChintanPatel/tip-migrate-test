@@ -3,20 +3,27 @@
         <tipadminuidrawer ng-show="vm.isFromCaUIConfig" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
                 <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>
-                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.quantityView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.quantityView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-              <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.standardView">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPartView" ng-model="vm.partView">
+                <b>{{vm.vari[0].ITEM_DETAILS}}</b><br/><br/>
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.partView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.standardView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
@@ -29,9 +36,9 @@
             <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickCancel()" ng-if="!vm.isCaViewOnly">{{vm.vari[0].CANCEL}}</button>
             </div> -->
-            <div class="div-display-inline">
+            <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-show="vm.caPwadmin.alwReassign && !vm.isFromCaUIConfig" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
-            </div>
+            </div> -->
             <!--div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-if="vm.caPwadmin.allowProcNew == 'T' && !vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
             </div-->
@@ -41,29 +48,30 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
-        <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig && vm.caPwadmin.alwReassign">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig && vm.caPwadmin.alwReassign">
                 <div class="div-display-inline">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
                 </div>
-            </div>
+            </div> -->
     </div>
 </div>
+
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="warningMessCaIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!--Saving Confirmation-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+<div class="modal2" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
@@ -78,28 +86,72 @@
     </div>
 </div>
 
-<!-- Supplier Find Form -->
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoCaIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
-<!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<!-- Date Extended Comments model -->
+<div class="modal2" id="addCommentsCaIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DATE_EXTENDED_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row" id="commentSection">
+                    <div class="col-sm-12 ">
+                        <textarea id="commentsTextArea" ng-model="vm.dateExtendedComments" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="!vm.extendedCommentsOk()" ng-click="vm.extendedCommentsOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
-<!-- Part Number Find Form -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
-
-<!-- PO Number Find Form -->
-<tipponumberfindform lang='vm.vari[0]' pagescope='vm' ></tipponumberfindform>
-
-<!-- Program Find Form -->
-<tipprogramfindform lang='vm.vari[0]' pagescope='vm'></tipprogramfindform>
-
-<!-- Project Find Form -->
-<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
-
-<!-- Factory Find Form -->
-<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
-
-<!-- Location Find Form -->
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
+
+<tipponumberfindform lang='vm.vari[0]' pagescope='vm' ></tipponumberfindform>
+
+<tipprogramfindform lang='vm.vari[0]' pagescope='vm'></tipprogramfindform>
+
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
+
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
+
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
+
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
+
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>

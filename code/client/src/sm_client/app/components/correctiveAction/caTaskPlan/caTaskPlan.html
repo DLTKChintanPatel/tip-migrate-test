@@ -28,32 +28,33 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-           <div class="div-display-inline"> 
+           <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.openCorrectiveActionCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATE}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()" ng-disabled="!vm.canCompleteReopen">Complete/Reopen</button>
             </div>
         </div>
     </div>
 </div>
+
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessCaTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -65,6 +66,7 @@
         </div>
     </div>
 </div>
+
 <!-- Insert Task Model -->
 <div class="modal" id="CategoryCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -89,7 +91,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 <!-- Task plan templates model -->
 <div class="modal" id="TaskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -117,6 +119,21 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoCaTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

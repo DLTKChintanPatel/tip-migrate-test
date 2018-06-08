@@ -21,8 +21,6 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="true">{{vm.vari[0].AUDIT_TRAIL}}
-                        </button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || vm.isStatusViewOnly">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardClosure()" ng-disabled="vm.isStatusViewOnly">{{vm.vari[0].STANDARD_CLOSURE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="!vm.isTaskPlanEnable || vm.isStatusViewOnly">{{vm.vari[0].TASK_PLANNING}}</button>
@@ -59,23 +57,21 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal2 fade" id="warningMessNcClose" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">Ok</div>
-                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessYesNoNcClose" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -210,7 +206,7 @@
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
-                {{vm.warningMessage}} 
+                {{vm.warningMessage}}
                 <br/>
                 {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
                 <br/>

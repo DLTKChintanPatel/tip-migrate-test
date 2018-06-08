@@ -84,7 +84,12 @@ class SmStatusUpdateController extends SupplierMasterController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         }
-        gridConfig['customizeColumns'] = (columns) =>  {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
                 $.each(columns, function (index, col) {
                     if (col.dataField === 'supplierStatus') {
                         col.lookup = {
@@ -113,9 +118,6 @@ class SmStatusUpdateController extends SupplierMasterController {
             if(this.selectedRowIndex !== currentRow){
                 gridSelectRows(this.smSupplierStatusGridContainer, e.key, false);
             }
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);

@@ -1,0 +1,99 @@
+<div role="tabpanel" class="tab-pane active">
+    <div class="white-bk" id="panelTest">
+        <div class="row">
+            <div class="pull-right">
+                <div class="col-md-10">
+                    <button class="btn" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
+                    <button class="btn btn-primary" title="{{vm.vari[0].SHOW_ALL_OPERATIONS}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_ALL_OPERATIONS}}</button>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.displayIPInspectRecordDetailList && (vm.noListExpanded || vm.ipInspectRecordDetailListExpanded)">
+            <div class="row">
+                <div class="col-md-10">
+                    {{vm.vari[0].IP_INSPECTION_RECORD_DETAIL}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.ipInspectRecordDetailGridContainer" gridconfig="vm.ipInspectRecordDetailGridConfig" results="vm.ipInspectRecordDetailGridData" gridcanedit="false"></tipgrid>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center;">
+                <div>
+                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandIPInspectRecordDetailList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.displayTestInspectRecordDetailList && (vm.noListExpanded || vm.testInspectRecordDetailListExpanded)">
+            <div class="row">
+                <div class="col-md-10">
+                    {{vm.vari[0].TEST_INSPECTION_RECORD_DETAIL}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.testInspectRecordDetailGridContainer" gridconfig="vm.testInspectRecordDetailGridConfig" results="vm.testInspectRecordDetailGridData" gridcanedit="false"></tipgrid>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center;">
+                <div>
+                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandTestInspectRecordDetailList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.displayNonconformanceList && (vm.noListExpanded || vm.nonconformanceListExpanded)">
+            <div class="row">
+                <div class="col-md-10">
+                    {{vm.vari[0].NONCONFORMANCE}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.nonconformanceGridContainer" gridconfig="vm.nonconformanceGridConfig" results="vm.nonconformanceGridData" gridcanedit="false"></tipgrid>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center;">
+                <div>
+                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandNonconformanceList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.displayTraceableConfigurationList && (vm.noListExpanded || vm.traceableConfigurationListExpanded)">
+            <div class="row">
+                <div class="col-md-10">
+                    {{vm.vari[0].TRACEABLE_CONFIGURATION}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <tipgrid gridcontainer="vm.traceableConfigurationGridContainer" gridconfig="vm.traceableConfigurationGridConfig" results="vm.traceableConfigurationGridData" gridcanedit="false"></tipgrid>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center;">
+                <div>
+                    <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.expandTraceableConfigurationList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="white-bk" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+

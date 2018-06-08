@@ -123,8 +123,10 @@ activate() {
             'editing.allowDeleting': 'false',//false, 
             'editing.allowAdding': 'false'//false
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smCommodityGridContainer);
             this.gridInstance = e.component;
             var keys = this.gridInstance.getSelectedRowKeys();
@@ -183,7 +185,12 @@ activate() {
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
         }
-        gridConfig['customizeColumns'] = (columns) =>  {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             let self1 = this;
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {

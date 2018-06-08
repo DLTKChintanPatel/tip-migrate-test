@@ -36,9 +36,6 @@ class ReceiptsController extends PurchasingDetailController{
         gridConfig['columns'] = this.receiptsService.getReceiptsGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);         
-        }
         
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchaseReceiptsGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.purchaseReceiptsGenericName, this.gridConfigList, this.vari[0]);

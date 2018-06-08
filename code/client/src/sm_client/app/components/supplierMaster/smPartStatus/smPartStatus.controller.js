@@ -112,8 +112,10 @@ class SmPartStatusController extends SupplierMasterController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smPartStatusGridContainer);
             this.gridInstance = e.component;
             var keys = dataGrid.getSelectedRowKeys();
@@ -140,7 +142,12 @@ class SmPartStatusController extends SupplierMasterController {
             }
             // this.domain.setDomainData(e.data);
         }
-        gridConfig['customizeColumns'] = (columns) => {
+        let superCustomizeColumns = gridConfig['customizeColumns'];
+        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
             let self1 = this;
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {

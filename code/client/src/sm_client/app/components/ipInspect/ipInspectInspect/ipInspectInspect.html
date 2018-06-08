@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_ipInspectInspect">
-    <div id="IPInspectInspect" class="white-bk">
+    <div id="IPInspectInspect" class="white-bk" style="margin-bottom: 40px">
         <div class="row">
             <!-- left column-->
             <div class="col-xs-12 col-sm-12 col-md-6">
@@ -22,7 +22,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.instructionsMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.selectedCriteria.instructions" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -38,12 +38,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <textarea id="resultRemarks" ng-model="vm.resultMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="resultRemarks" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveresultRemarksAttachments(attachmentGrp)"></attachmentbar>
+                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
                 <!-- Result/Traceability No. -->
@@ -65,11 +65,11 @@
             <div style='display:inline-block; margin-left:15px;'> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.selectedCriteria.measurementType == 'A'" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.inspectionData.ipPwadmin.inspectionData == 'F'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click=""> {{ vm.vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.ipType.activateFaiButton == 'F'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
             </div>
         </div>
@@ -131,7 +131,7 @@
                 <div class="row margin-btn-rows" style="text-align: center">
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType == 'D'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
                         <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
                         <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(flase)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
@@ -141,7 +141,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria.critCode" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                         </div>
                     </div>
                 </div>
@@ -170,7 +170,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -188,16 +188,131 @@
     </div>
 </div>
 
-<!-- Warning message -->
-<div class="modal" id="ipInspectInspect" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Warning YES/NO Ip Inspect message -->
+<div class="modal2" id="ipInspectInspectOk" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].ipInspectInspectMessage}}
+                {{vm.ipInspectInspectMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modalClickNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Record Tools Modal -->
+<div class="modal fade" id="ipRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY }}</h5>
+                    </div>   
+                </div>          
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input type="text" class="text-uppercase form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated ">
+                        <!-- || vm.recordIsViewOnly -->
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" >{{vm.vari[0].ADD }}</button> 
+                        <!-- ng-disabled="vm.recordIsViewOnly" -->
+                    </div>
+                </div>    
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12" style="height: 300px">
+                        <tipgrid 
+                            gridcontainer= "vm.ipToolUsageGridContainer" 
+                            gridconfig= "vm.ipToolUsageGridConfiguration" 
+                            results= "vm.criteriaToolUsageData" 
+                            gridcanedit= "false"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+           </div>
+           <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" >{{vm.vari[0].DELETE_SELECTED_TOOLS }}</button>
+                <!-- ng-disabled="vm.recordIsViewOnly" -->
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].OK }}</button>
+           </div>
+        </div>
+    </div>
+</div>
+
+
+ <!-- Warning Yes/No Modal  -->
+<div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.modalContinueClickYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarningYesNo()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Warning message -->
+<div class="modal" id="ipInspectInspectWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.ipInspectInspectMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Row Modal -->
+<div class="modal" style="margin-top: 160px" id="ipInspectManageRows" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MANAGE_ROWS_TO_RECORD }}"><div class="fixed-length">{{ vm.vari[0].MANAGE_ROWS_TO_RECORD }}</div> </h4>
+
+                <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].VARIABLE_DATA }}"><div class="fixed-length">{{ vm.vari[0].VARIABLE_DATA }}</div></h4>
+
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ADDITIONAL_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ADDITIONAL_ROW}}</div></button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.addRemainingMeasureRows()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD_ALL_ADDITIONAL }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].ADD_ALL_ADDITIONAL }}</div></button>
+                    </div>
+                </div>
+                </br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary center-block" type="submit" ng-click="vm.deleteMeasurement()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].REMOVE_ADDED_ROW }}"><div class="fixed-length" style="width: 140px;">{{ vm.vari[0].REMOVE_ADDED_ROW }}</div></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
             </div>
         </div>
     </div>

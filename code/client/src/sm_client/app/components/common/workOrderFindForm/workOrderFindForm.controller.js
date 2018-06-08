@@ -74,10 +74,10 @@ class WorkOrderFindFormController extends ComponentController {
         this.workOrderListGridData = [];
 
         if (this.findForm.workOrder) {
-            this.addToArray(this.woMRU, this.findForm.workOrder, 10);
+            this.dataService.addMRUEntry("workOrderMRU", this.findForm.workOrder);
         }
         if (this.findForm.partNumber) {
-            this.addToArray(this.pnMRU, this.findForm.partNumber, 10);
+            this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
         }
         let params = {
             "workOrder": this.findForm.workOrder,
@@ -132,8 +132,10 @@ class WorkOrderFindFormController extends ComponentController {
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.workOrderListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

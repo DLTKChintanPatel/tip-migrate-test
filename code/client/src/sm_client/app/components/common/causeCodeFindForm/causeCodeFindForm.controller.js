@@ -22,18 +22,22 @@ class CauseCodeFindFormController{
         this.causeCodeListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
+        this.causeCodeMRUValues = this.dataService.getMRUList("causeCodeMRU");
     }
 
     isNullOrEmpty(field){
         if(field == '' || field == null || field == 0){
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findCauseCode(){
         angular.element('#causeCodeListTab').trigger('click');
+
+        if(this.findForm.causeCode) {
+            this.dataService.addMRUEntry("causeCodeMRU", this.findForm.causeCode);
+        }
 
         this.causeCodeListGridData = [];
         let params ={
@@ -63,8 +67,10 @@ class CauseCodeFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.causeCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

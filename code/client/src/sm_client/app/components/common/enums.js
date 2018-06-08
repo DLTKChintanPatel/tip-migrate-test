@@ -2,13 +2,14 @@
 import $log from 'hlog';
 
 class Enums {
-    constructor() {
+    constructor () {
         /**Module Names*/
         this.MODULE_NAME = {};
         this.MODULE_NAME.AM = 'AM';
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
         this.MODULE_NAME.DM = 'DM';
+        this.MODULE_NAME.SFE = 'SFS';   //Need to rename from 'SFS' to something else when we have have name for Web SFE
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
@@ -27,8 +28,8 @@ class Enums {
         this.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME = 'auditToCaList';
 
         /**Supplier Master */
-        this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer'
-        this.SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery'
+        this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer';
+        this.SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery';
         this.PROCESS_CAPABILITY_GRID_CONTAINER = 'smProcessCapabilityGridContainer';
         this.PROCESS_CAPABILITY_GRID_GENERIC_NAME = 'processcapability';
         this.PROCESS_CODES_SELECT_GRID_CONTAINER = 'processCodesSelectGridContainer';
@@ -69,12 +70,29 @@ class Enums {
         //IP Grids
         this.IP_LIST_GRID_CONTAINER = 'ipGridContainer';
         this.IP_LIST_GRID_GENERIC_NAME = 'iplist';
-        
+        this.IP_TRACEABLE_GRID_CONTAINER = 'ipTraceGridContainer';
+        this.IP_TRACEABLE_GRID_GENERIC_NAME = 'ipTraceList';
+        this.IP_RESULT_TRACEABLE_CONTAINER = 'ipResultTraceGridContainer';
+        this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
+
+        //TC grids
+        this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
+        this.TC_LIST_GRID_GENERIC_NAME = 'tclist';
 
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
-        this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist"
+        
+        this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist";
+
+        this.SFE_SNASSIGN_GENERIC_NAME = "sfeserialassignlist";
+        this.SFE_SNASSIGN_GRID_CONTAINER = "sfeserialassigngrid";
+        this.SFE_SNONLY_GENERIC_NAME = "sfeserialonlylist";
+        this.SFE_SNONLY_GRID_CONTAINER = "sfeserialonlygrid";
+        this.SFE_SNREASSIGN_GENERIC_NAME = "sfeserialreassignlist";
+        this.SER_SNREASSIGN_GRID_CONTAINER = "sfeserialreassigngrid";
+        this.SFE_SNRANGE_GENERIC_NAME = "sfeserialrangelist";
+        this.SFE_SNRANGE_GRID_CONTAINER = "sfeserialrangegrid";
 
         // MRU
         this.MRUWORKORDER = "workorder";
@@ -101,23 +119,23 @@ class Enums {
 
         this.QEBase = [
             {
-                "key": "WO",
+                "key":     "WO",
                 "display": "WORK_ORDER"
             },
             {
-                "key": "SN",
+                "key":     "SN",
                 "display": "SERIAL_NUMBER"
             },
             {
-                "key": "PN",
+                "key":     "PN",
                 "display": "PART_NUMBER"
             },
             {
-                "key": "LO",
+                "key":     "LO",
                 "display": "LAST_OP_CODE"
             },
             {
-                "key": "NO",
+                "key":     "NO",
                 "display": "NEXT_OP_CODE"
             }
         ];
@@ -129,51 +147,51 @@ class Enums {
             'E',
             'S',
             'D'
-        ]
+        ];
 
         /**Module Names*/
         this.ITEM_MASTER_HOLD = {
-            CLOSEWORKORDER:0,
-            ASSIGNSERIALS:1,
-            COMPLETECONFIGURATION:2,
-            DEVICEAPPROVAL:3,
-            ADDLOWERCONFIGURATION:4,
-            INTERNALSERIALS:5,
-            SCANTOSTOCK:6,
-            TESTINSPECTION:7,
-            COMPLETEIPINSPECTION:8,
-            COMPLETERIINSPECTION:9,
-            GIVEWARNING:10,
-            COMPLETESFEOPERATION:11,
-            BEGINIPINSPECTION:12,
-            BEGINRIINSPECTION:13,
-            BEGINSFEOPERATION:14
+            "CLOSEWORKORDER":        0,
+            "ASSIGNSERIALS":         1,
+            "COMPLETECONFIGURATION": 2,
+            "DEVICEAPPROVAL":        3,
+            "ADDLOWERCONFIGURATION": 4,
+            "INTERNALSERIALS":       5,
+            "SCANTOSTOCK":           6,
+            "TESTINSPECTION":        7,
+            "COMPLETEIPINSPECTION":  8,
+            "COMPLETERIINSPECTION":  9,
+            "GIVEWARNING":           10,
+            "COMPLETESFEOPERATION":  11,
+            "BEGINIPINSPECTION":     12,
+            "BEGINRIINSPECTION":     13,
+            "BEGINSFEOPERATION":     14
         };
 
         // Operation Code
-        this.OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER= "operationCodeDefectRelationGridContainer";
-        this.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME="operationCodeDefectRelation";
+        this.OPERATION_CODE_DEFECT_RELATION_LIST_GRID_CONTAINER = "operationCodeDefectRelationGridContainer";
+        this.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME = "operationCodeDefectRelation";
         this.OPERATION_CODE_LIST_GRID_CONTAINER = "operationCodeListGridContainer";
         this.OPERATION_CODE_LIST_GENERIC_NAME = "operationCodeList";
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER = "operationCodeSkillLevelRelationGridContainer";
         this.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME = "operationCodeSkillLevelRelation";
         this.OPERATION_CODE_AUDIT_TRAIL_CONTAINER = "operationCodeAuditTrailContainer";
-        this.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME =  "operationCodeDetails";
-        this.ROUTE_CODE_TEMPLATE_GENERIC_NAME =  "routeCodeTemplate";
-        this.ROUTE_CODE_TEMPLATE_CONTAINER =  "routeCodeContainer";
-        this.OPEN_WORK_ORDER_CONTAINER =  "openWorkOrderContainer";
-        this.OPEN_WORK_ORDER_GENERIC_NAME=  "openWorkOrder";
+        this.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME = "operationCodeDetails";
+        this.ROUTE_CODE_TEMPLATE_GENERIC_NAME = "routeCodeTemplate";
+        this.ROUTE_CODE_TEMPLATE_CONTAINER = "routeCodeContainer";
+        this.OPEN_WORK_ORDER_CONTAINER = "openWorkOrderContainer";
+        this.OPEN_WORK_ORDER_GENERIC_NAME = "openWorkOrder";
 
         this.INFO_DRILLDOWN_TYPE = {
-            ASSIGNTO:0,
-            ITEMMASTER:1,
-            BUYER:2,
-            PLANNER:3
-        }
+            "ASSIGNTO":   0,
+            "ITEMMASTER": 1,
+            "BUYER":      2,
+            "PLANNER":    3
+        };
 
         // nonconformance
-        this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER="ncActionHistoryGridContainer";
-        this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME="ncActionHistoryGenericName";
+        this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
+        this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
     }
 }
 

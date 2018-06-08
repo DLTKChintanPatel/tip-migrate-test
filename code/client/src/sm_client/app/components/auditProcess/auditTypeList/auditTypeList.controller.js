@@ -62,8 +62,10 @@ class AuditTypeListController extends AuditProcessController {
             super.setHeaderInfo(e.data, this.parentScope);
             this.navigateToIdentificationTab(e.data, this.fromState);
         }
-        this.gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = this.gridConfig['onContentReady'];
+        this.gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.gridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

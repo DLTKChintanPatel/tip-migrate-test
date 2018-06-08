@@ -79,8 +79,10 @@ class OperationCodeSkillLevelController extends OperationCodeController {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             let dataGrid = getGridInstance(this.operationCodeSkillLevelRelationListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
             if(selectedRows && selectedRows.length > 0){
@@ -99,10 +101,14 @@ class OperationCodeSkillLevelController extends OperationCodeController {
 
     loadSkillLevelRelationList(){
         this.screenIsViewOnly = false
-        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
+        if(!this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V" || !this.userData.menuAccessMap.SFEfrmGOperation828.accessType){
             this.screenIsViewOnly = true
             this.domain.deleteDisable = true
             this.domain.saveDataDisable = true
+            if( !this.userData.menuAccessMap.SFEfrmGOperation828){
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.$state.go('error', { data: this.warningMessage });
+            }
         }
         if(this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode){
             let params ={

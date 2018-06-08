@@ -1,0 +1,165 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-3 col-sm-3" style="padding-top: 20px">
+            <div class="equal-margin">
+                <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+            </div>
+        </div>   
+        <div class="col-md-3 col-sm-3">
+            <div class="equal-margin">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly>    
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control" ng-model="vm.whoModified" readonly>    
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <div class="equal-margin">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
+                        <input type="number" class="form-control" ng-model="vm.customRecordRev" readonly>    
+                    </div>
+                    <div class="col-md-6" style="padding-top: 20px">
+                        <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.saveUiConfig()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <div class="equal-margin">
+                <div class="row">
+                    <div class="pull-right" style="margin-bottom:5px; padding-top: 20px">
+                        <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.clickPlus()">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
+            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+    </div>
+</div>
+
+    
+<!--Modal to add new Custom Element-->
+<div class="modal fade" id="addCustomElement" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Data Element Configuration</h5>
+            </div>
+            <div class="modal-body col-md-12 col-sm-12">
+                <div class="equal-margin">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ELEMENT_TYPE}}">{{vm.vari[0].ELEMENT_TYPE}}</label>
+                            <select id="elementChooser" ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.elementTypes track by option.id"></select>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_LABEL}}">{{vm.vari[0].FIELD_LABEL}}</label><span class="required">*</span>
+                            <input type="text" class="form-control" ng-model="vm.label">    
+                        </div>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.numMinValue">    
+                        </div>
+                        <!-- Don't know what is the use of group name field-->
+                        <!-- <div class="col-md-6 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].GROUP_NAME}}">{{vm.vari[0].GROUP_NAME}}</label>
+                            <input type="text" class="form-control" ng-model="vm.groupName">    
+                        </div> -->
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'number'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MAXIMUM_VALUE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.numMaxValue">    
+                        </div>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'input'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
+                            <input type="number" class="form-control" ng-model="vm.maxlength">    
+                        </div>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.defaultSelectedOption">    
+                        </div>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RADIO_GROUP_OPTIONS}}">{{vm.vari[0].RADIO_GROUP_OPTIONS}}</label><span class="required">*</span>
+                            <input type="text" class="form-control" ng-model="vm.radioGroupOptions">    
+                        </div>
+                        <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'dropdown'">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DROP_DOWN_OPTIONS}}">{{vm.vari[0].DROP_DOWN_OPTIONS}}</label><span class="required">*</span>
+                            <input type="text" class="form-control" ng-model="vm.dropDownOptions">    
+                        </div>
+                        <div class="row col-md-6 col-sm-6">
+                            <div class="col-md-6 col-sm-6" style="padding-top: 20px;">
+                                <input type="checkbox" ng-model="vm.isRequired"  ng-attr-title="{{vm.vari[0].REQUIRED}}"/> <label>{{vm.vari[0].REQUIRED}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6" style="padding-top: 20px;" ng-show="vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number'">
+                                <input type="checkbox" ng-model="vm.mruCapable"  ng-attr-title="{{vm.vari[0].MRU_CAPABLE}}"/> <label>{{vm.vari[0].MRU_CAPABLE}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vm.vari[0].CLEAR}}</div></button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL}}</div></button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.addCustomElement()" ng-disabled="!vm.label || (vm.selectedElementType.id == 'radiogroup' && !vm.radioGroupOptions ) ||  (vm.selectedElementType.id == 'dropdown' && !vm.dropDownOptions)" style="margin-right: 15px;" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <div class="fixed-footer-button">
+    <div class="div-display-inline">
+        <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+    </div>
+</div> -->
+    
+<!-- Warning Modal -->
+<div class="modal" id="operationCustomDataCaptureWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Custom Element Delete Conformation -->
+<div class="modal" id="customElementDeleteConfirm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteElement(vm.elemetToDelete, true)">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    

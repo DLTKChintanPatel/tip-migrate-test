@@ -13,7 +13,7 @@
                         </span>
                         <textarea id="taskPlanTextArea" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-change="vm.updateTaskPlanText()" ></textarea>
                         <attachmentbar class="dropdown" settings="vm.dispoTaskInsAttachSettings" save-parent="vm.saveTaskPlanAttachments(attachmentGrp)"></attachmentbar>
-                    </div>    
+                    </div>
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12" id="resultsTextArea">
                     <div ng-attr-title="{{vm.vari[0].RESULTS}}">
@@ -28,40 +28,42 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-           <div class="div-display-inline"> 
+           <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].OK}}</button>
             </div>
-            <!-- <div class="div-display-inline"> 
+            <!-- <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div> -->
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.addDeleteDisable" ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATE}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.reSeqDisable" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
             </div>
         </div>
     </div>
 </div>
+
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+<div class="modal2 fade" id="warningMessNcTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
+
 <!-- Insert Task Model -->
 <div class="modal" id="NcTaskCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -90,7 +92,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 <!-- Task plan templates model -->
 <div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -108,7 +110,7 @@
                             <div class="col-sm-12">
                                 <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
                             </div>
-                            <div class="col-sm-12">   
+                            <div class="col-sm-12">
                                 <textarea id="" class="form-control" rows="6" ng-model="vm.ncTaskTemplateCodeText" readonly ></textarea>
                                 <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
                             </div>
@@ -122,13 +124,13 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 <!--Empty closure comment warn modal-->
 <div class="modal" id="warnOnEmptyComment" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
-                {{vm.warningMessage}} 
+                {{vm.warningMessage}}
                 <br/>
                 {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
                 <br/>

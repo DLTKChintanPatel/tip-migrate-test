@@ -63,7 +63,10 @@ class GridViewController extends PurchasingDetailController{
         gridConfig['columns'] = this.gridViewService.getGridViewGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);   
             var dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource().sort();

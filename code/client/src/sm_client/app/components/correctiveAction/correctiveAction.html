@@ -10,34 +10,46 @@
     </ul>
 </div>
 <div id="print-view-container">
-    <h4 class="header-contents" style="margin: 0px;">
-        <div class="hidden-xs" style="display: inline-block;">
-            <span><i class="glyphicon glyphicon-ok"></i></span>
+    <div class="row">
+        <h4 class="header-contents" style="margin: 0px;">
+            <div class="hidden-xs" style="display: inline-block;">
+                <span><i class="glyphicon glyphicon-ok"></i></span>
+            </div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.canumber}}">{{vm.canumber}}</div>
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.caStatus]}}">{{vm.caStatus}}</div>
+            <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+            <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+            <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.caWhoResp}}">{{vm.caWhoResp}}</div>
+            <div class="hidden-xs" style="display: inline-block;">
+                <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.caWhoResp, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
+            </div>
+            <div class="hidden-xs" style="display: inline-block;">
+                <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+            </div>
+            <div class="pull-right">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-disabled="!vm.canCreateCorrectiveAction()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.createCorrectiveAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
+                <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </h4>
+    </div>
+    <div class="row">
+        <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.canumber}}">{{vm.canumber}}</div>
-        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.caStatus]}}">{{vm.caStatus}}</div>
-        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.caWhoResp}}">{{vm.caWhoResp}}</div>
-        <div class="hidden-xs" style="display: inline-block;">
-            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
-        </div>
-        <div class="pull-right">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="!vm.canCreateCorrectiveAction()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.createCorrectiveAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-        </div>
-    </h4>
+    </div>
+
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
             <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.canumber}}</span></p>
@@ -115,13 +127,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                gridcontainer="vm.caTypeListGridContainer" 
-                                gridconfig="vm.caTypeListGridConfig" 
+                                <tipgrid
+                                gridcontainer="vm.caTypeListGridContainer"
+                                gridconfig="vm.caTypeListGridConfig"
                                 results="vm.caTypeListGridData"
                                 gridcanedit= "vm.caListgridCanEdit",
                                 stategenericname= "vm.caTypeListConfigGenericName",
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]" 
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]"
                                 lang= "vm.vari[0]",
                                 securitygroups= "vm.securityGroups"
                                 savestate= "vm.saveGridConfigOkClick"
@@ -140,14 +152,14 @@
     </div>
 </div>
     </div>
-</div> 
+</div>
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button> 
-                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>   
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
             </div>
             <div class="modal-body">
                 {{vm.auditTrailWarningMessage}}
@@ -161,10 +173,10 @@
                             </div>
                             <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
                                 <div class="panel-body">
-                                    <tipgrid 
-                                        gridcontainer= "vm.auditTrailGridContainers[$index]" 
-                                        gridconfig= "vm.auditTrailGridConfigs[$index]" 
-                                        results= "vm.auditTrailGridData[$index]" 
+                                    <tipgrid
+                                        gridcontainer= "vm.auditTrailGridContainers[$index]"
+                                        gridconfig= "vm.auditTrailGridConfigs[$index]"
+                                        results= "vm.auditTrailGridData[$index]"
                                         gridcanedit= "false">
                                     </tipgrid>
                                 </div>
@@ -178,3 +190,6 @@
     </div>
 </div>
 
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

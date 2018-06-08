@@ -62,6 +62,11 @@ class ShopFloorExecutionDomain {
         this.opGridResults = [];
         this.sfeOperationsListGenericName = "";
         this.opResIndex;
+        
+        this.ipInspectionRecordGridData = [];
+        this.testInspectRecordGridData = [];
+        this.nonconformanceGridData = [];
+        this.traceableConfigGridData = [];
 
         this.QEChoices = [];
     }

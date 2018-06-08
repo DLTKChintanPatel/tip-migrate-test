@@ -6,17 +6,17 @@ var parentScope = {};
 var infoDrilldownData = {};
 var formCaption = '';
 var warningMessage = '';
+var lang = {};
 
-class InfoDrilldownFormController extends ComponentController {
+class InfoDrilldownFormController {
 	constructor($stateParams, $state, $q, $scope, dataService){
-        super('InfoDrilldownFormController', dataService, $state, $q, $scope);
+        //super('InfoDrilldownFormController', dataService, $state, $q, $scope);
         $log.info("InfoDrilldownFormController");
         this.name = 'infoDrilldownForm';
         this.dataService = dataService
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.lang = this.vari[0];
         this.clearData();
     }
 
@@ -44,8 +44,8 @@ class InfoDrilldownFormController extends ComponentController {
 
     getLangTrans(key) {
         // do not display untranslatable values, this may be a number like the row, used to simulate a blank "name"
-        if (this.lang.hasOwnProperty(key)) {
-            return this.lang[key];
+        if (lang.hasOwnProperty(key)) {
+            return lang[key];
         } else {
             return '';
         }
@@ -64,18 +64,21 @@ export function showInfoDrilldown(pageScope, caption, params){
 
     return pageScope.dataService.getInfoDrilldownData(params).then(data =>{
         let result = [];
-
+        console.log(`DRILLDOWN SUCCESS: ${JSON.stringify(data)}`);
 
         if(data.data.message){
             warningMessage = data.data.message;
-            angular.element('#warningMessage').modal('show');
+            angular.element('#drilldownWarningMessage').modal('show');
             return result;
         } else {
             infoDrilldownData = data.data.items;
+            lang = pageScope.vari[0];
             angular.element("#infoDrilldownModal").modal("show");
 
             return result;
         }
+    }, data => {
+        console.log(`DRILLDOWN ERROR: ${JSON.stringify(data)}`);
     });
 }
 

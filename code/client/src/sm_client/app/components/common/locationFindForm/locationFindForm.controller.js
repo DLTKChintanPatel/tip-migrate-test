@@ -73,8 +73,10 @@ class LocationFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.locationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -326,7 +328,11 @@ class LocationFindFormController{
 export function openLocationFindForm(pageScope, params){
     angular.element('#findlocQuery').trigger('click');
     parentScope = pageScope;
-    lookupParams = params;
+    if (params) {
+        lookupParams = params;
+    } else {
+        lookupParams ={};
+    }
 }
 
 export default LocationFindFormController;

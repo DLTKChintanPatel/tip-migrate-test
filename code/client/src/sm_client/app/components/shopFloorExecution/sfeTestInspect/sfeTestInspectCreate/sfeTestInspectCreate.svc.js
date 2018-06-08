@@ -11,10 +11,6 @@ class sfeTestInspectCreateService {
     getTestInspectCreateSetup(domain, entryStateParams, parms){
         var deferred = this.$q.defer();
         let data = domain.getData();
-        if (data && data.gWorkOrders) {
-            data.ncsn = entryStateParams ? entryStateParams.ncsn : '';
-            deferred.resolve(data);
-        } else {
             this.dataService.getTestInspectCreateSetup(parms).then(result => {
                 result.data.selectedSerials = this.dataService.getUser().getUserData().serials;  //initial all serial numbers as selected
                 result.data.isSerialized = this.dataService.getUser().getIsSerialized();
@@ -69,29 +65,29 @@ class sfeTestInspectCreateService {
                 // It seems to create a different object so need to retrieve the new object and pass that back.
                 deferred.resolve(domain.getData());
             });
-        }
 
         return deferred.promise;
     }
 
     //******************************************************************************************
     // grid configurations
-    getStandardRemarkColumns() {
+    getStandardRemarkColumns(lang) {
         return [
             {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Description',
+                caption: lang.DESCRIPTION,
                 dataField: 'shortDesc'
             }, {
                 alignment: "center",
                 allowEditing: false,
-                caption: 'Business Unit',
+                caption: lang.BUSINESS_UNIT,
                 dataField: 'businessUnit'
             }
         ];
     }
-    getMultDefectColumns(lang, data) {
+    getMultDefectColumns(lang, dataObject) {
+        let data = dataObject.defectCodeList;
         return [
             {
                 alignment: "center",
@@ -116,14 +112,16 @@ class sfeTestInspectCreateService {
                 caption: 'Ref Designator',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.refDesignator) ? options.data.refDesignator.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentRefDesigValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'partNumber',
                 caption: 'Part Number',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.partNumber) ? options.data.partNumber.toUpperCase() : "";
-                }
+                },
+                visible:dataObject.snSetup.componentValidate === 'D'? false : true,
             },{
                 alignment: "center",
                 dataField: 'ncRequired',
@@ -150,28 +148,32 @@ class sfeTestInspectCreateService {
                 caption: 'Serial Number',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.serialNumber) ? options.data.serialNumber.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentSnValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'lotCode',
                 caption: 'Lot Code',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.lotCode) ? options.data.lotCode.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentLotValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'heatCode',
                 caption: 'Heat Code',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.heatCode) ? options.data.heatCode.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentHeatValidate === 'D'? false : true,
             }, {
                 alignment: "center",
                 dataField: 'dateCode',
                 caption: 'Date Code',
                 cellTemplate: function (container, options) {
                     container[0].innerText = (options.data.dateCode) ? options.data.dateCode.toUpperCase() : "";
-                }
+                },
+                visible: dataObject.snSetup.componentDateValidate === 'D'? false : true,
             }
         ];
     }
@@ -354,6 +356,12 @@ class sfeTestInspectCreateService {
         return this.dataService.getComponentPartFromBOM(qryParams).then(result => result.data);
     }
 
+    getOpenNcSnList(params){
+        return this.dataService.getOpenNcSnList(params).then(result => result.data);
+    }
+    getNotCompleteSnOperations(params){
+        return this.dataService.getNotCompleteSnOperations(params).then(result => result.data);
+    }
     validateTestInspect(params) {
         return this.dataService.validateTestInspect(params);
     }
@@ -417,17 +425,17 @@ class sfeTestInspectCreateService {
             item.operatorResponsible = item.operatorResponsible.toLowerCase();
         }
     }
-    setRetestReinspect(serials, setRetstReinspct, partNumber) {
+    setRetestReinspect(serials, setRetstReinspct, dataObj, currentOperationInfo) {
         var deferred = this.$q.defer();
         let userData = this.dataService.getUser().getUserData();
         if (setRetstReinspct === 'T') {
              let parms = {
                 serialNums: serials,
-                partNumber: partNumber,
-                operation: userData.operation,
+                partNumber: dataObj.partNumber,
+                operation: currentOperationInfo.operationCode,
                 businessUnit: userData.businessUnit,
-                stepOrder: userData.stepOrder,
-                stepOrderSub: userData.subStepOrder
+                stepOrder: currentOperationInfo.stepOrder,
+                stepOrderSub: currentOperationInfo.stepOrderSub
             }
             userData = '';
             this.getSerialRework(parms).then(result => {
@@ -581,6 +589,12 @@ class sfeTestInspectCreateService {
             }
         };
     }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    
     // End controller init functions
     //******************************************************************************************
     static factory(dataService, $q) {

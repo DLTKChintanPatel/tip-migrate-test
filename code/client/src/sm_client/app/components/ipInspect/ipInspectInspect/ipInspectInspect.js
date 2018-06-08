@@ -23,7 +23,10 @@ let ipInspectInspect = angular.module('ipinspectinspect', [
         $stateProvider
             .state('app.ipinspect.ipinspectinspect', {
                 url: '/ipinspectinspect',
-                template: '<ipinspectinspect></ipinspectinspect>'
+                template: '<ipinspectinspect></ipinspectinspect>',
+				params: {
+                    ipSelectRow: null
+                }
             });
     })
 .directive('ipinspectinspect', ipInspectInspectComponent)

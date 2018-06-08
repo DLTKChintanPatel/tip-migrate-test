@@ -1,0 +1,190 @@
+'use strict';
+
+class documentViewerQueryService {
+    constructor ( dataService ) {
+        this.dataService = dataService;
+    }
+
+    getTcSetup ( params ) {
+        return this.dataService.getTcSetup( params ).then( result => result.data );
+    }
+
+    getTraceableConfigList ( params ) {
+        return this.dataService.getTraceableConfigList( params ).then( result => result.data );
+    }
+
+    getTraceableConfig ( params ) {
+        return this.dataService.getTraceableConfig( params ).then( result => result.data );
+    }
+
+    getTcListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ulSerialNumber',
+                "caption":   lang.UPPER_LEVEL_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulLotCode',
+                "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulOperation',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'isConfigComplete',
+                "dataType":  "boolean",
+                "caption":   lang.CONFIGURATION_COMPLETE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceApproved',
+                "dataType":  "boolean",
+                "caption":   lang.DEVICE_APPROVED
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "date",
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulPartNumber',
+                "caption":   lang.UPPER_LEVEL_PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDescription',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partCriticality',
+                "caption":   lang.PART_CRITICALITY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulPartRev',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.UPPER_LEVEL_WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulReceiverNumber',
+                "caption":   lang.UPPER_LEVEL_RECEIVER_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "boolean",
+                "dataField": 'exeternallyManaged',
+                "caption":   lang.EXTERNALLY_MANAGED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerSerialNumber',
+                "caption":   lang.CUSTOMER_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulBomRev',
+                "caption":   lang.CONFIGURATION_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulQuantity',
+                "caption":   lang.QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulDateCode',
+                "caption":   lang.DATE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulHeatCode',
+                "caption":   lang.HEAT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulTraceCode',
+                "caption":   lang.TRACE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "date",
+                "dataField": 'configEffDate',
+                "caption":   lang.DATE_CONFIGURATION_EFFECTIVE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang.STORED_UID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
+                "caption":   lang.CONCATENATED_UID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'drawingRev',
+                "caption":   lang.DRAWING_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'drawingNumber',
+                "caption":   lang.DRAWING_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'systemVersion',
+                "caption":   lang.SYSTEM_VERSION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'systemRevision',
+                "caption":   lang.SYSTEM_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "boolean",
+                "dataField": 'lineReplaceableUnit',
+                "caption":   lang.LINE_REPLACEMENT_UNIT
+            },       
+            {
+                "alignment": 'center',
+                "dataType":  "boolean",
+                "dataField": 'customerReportable',
+                "caption":   lang.CUSTOMER_REPORTABLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulPartPlanner',
+                "caption":   lang.PART_PLANNER
+            }, 
+        ];
+        return columns;
+    }
+
+
+    static factory ( dataService ) {
+        return new documentViewerQueryService( dataService );
+    }
+}
+
+documentViewerQueryService.factory.$inject = [ 'dataService' ];
+export default documentViewerQueryService;

@@ -19,6 +19,8 @@ import caTaskPlan from './caTaskPlan/caTaskPlan';
 import caTypeList from './caTypeList/caTypeList';
 /// import auditResult from './auditResult/auditResult';
 import correctiveActionDomain from './correctiveAction.domain';
+import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
+
 import 'angular-ui-sortable';
 
 let correctiveAction = angular.module('app.correctiveaction', [
@@ -32,7 +34,8 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caApprovals.name,
      caFollowUp.name,
      caTaskPlan.name,
-     caTypeList.name
+     caTypeList.name,
+     'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

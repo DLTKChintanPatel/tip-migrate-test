@@ -39,4 +39,3 @@ let ncApprovals = angular.module('sfeNcApprovals', [
 .factory('ncApprovalsService', ncApprovalsService.factory);
 
 export default ncApprovals;
-// export default ncApprovalsComponent;

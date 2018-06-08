@@ -1751,8 +1751,10 @@ class SourceResultsController extends SourceInspectionController {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
            // e.component.element().find(".dx-datagrid-header-panel").hide();
 
             //e.component.pageSize(5);
@@ -1767,7 +1769,12 @@ class SourceResultsController extends SourceInspectionController {
             $log.info('onSelectionChanged', e);
             this.changeRow(e.selectedRowsData[0]);
         }
-        gridConfig['customizeColumns'] = (columns) =>  {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            if(refreshColumnOnly){
+                return;
+            }
               $.each(columns, function (index, col) {
                     if (col.dataField === 'defectCode') {
                         col.lookup = {
@@ -2410,8 +2417,10 @@ class SourceResultsController extends SourceInspectionController {
     geStandardTextGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.sourceResultsService.getStandardTextGridColumns(this.vari[0]);
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             e.component.selectRowsByIndexes(0);
         }
         gridConfig['paging'] = {

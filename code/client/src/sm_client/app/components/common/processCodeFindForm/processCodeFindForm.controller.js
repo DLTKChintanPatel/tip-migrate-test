@@ -32,6 +32,9 @@ class ProcessCodeFindFormController{
         if(parentScope.name =="auditIdentification"){
             screen = "AM"
         }
+        else if(parentScope.name == "ipInspect"){
+            screen = "IP"
+        }
         this.processCodeListGridData = [];
         let params ={
             processCode:this.findForm.processCode? this.findForm.processCode.toUpperCase():"",
@@ -66,8 +69,10 @@ class ProcessCodeFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.processCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

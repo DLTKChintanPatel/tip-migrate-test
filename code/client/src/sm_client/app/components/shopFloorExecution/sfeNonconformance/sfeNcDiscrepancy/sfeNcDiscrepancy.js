@@ -33,11 +33,15 @@ let ncDiscrepancy = angular.module('sfeNcDiscrepancy', [
         $stateProvider
             .state('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', {
                 url: '/sfencdiscrepancy',
-                template: '<sfencdiscrepancy></sfencdiscrepancy>'
+				template: '<sfencdiscrepancy></sfencdiscrepancy>',
+				params: {
+                    ncType : null,   //Used on create of new NC
+                    ncsn: null,
+                    ncData: null
+                },
             });
     })
 .directive('sfencdiscrepancy', ncDiscrepancyComponent)
 .factory('ncDiscrepancyService', ncDiscrepancyService.factory);
 
 export default ncDiscrepancy;
-// export default ncDiscrepancyComponent;

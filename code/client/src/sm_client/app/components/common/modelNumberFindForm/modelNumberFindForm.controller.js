@@ -19,7 +19,7 @@ class ModelNumberFindFormController{
         this.modelNumberListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
+        this.modelNumberMRUValues = this.dataService.getMRUList("modelNumberMRU");
     }
 
     isNullOrEmpty(field){
@@ -31,6 +31,10 @@ class ModelNumberFindFormController{
 
     findModelNumber(){
         angular.element('#modelNumberListTab').trigger('click');
+
+        if(this.findForm.modelNumber) {
+            this.dataService.addMRUEntry("moduleNumberMRU", this.findForm.modelNumber);
+        }
 
         this.modelNumberListGridData = [];
         let params ={
@@ -59,8 +63,10 @@ class ModelNumberFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e);   
             var dataGrid = getGridInstance(this.modelNumberListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {

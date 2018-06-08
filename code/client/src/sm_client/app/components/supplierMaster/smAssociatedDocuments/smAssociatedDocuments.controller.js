@@ -108,8 +108,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             dataSource: 'vm.results',
             'editing.allowAdding': 'vm.gridcanedit'
         }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smAssociatedDocumentsGridContainer);
             this.gridInstance = e.component;
             e.component.selectRowsByIndexes(0);
@@ -147,8 +149,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             };
             this.showDocument(dmDocumentDownloadRequestDTO);
 
-        }
-        gridConfig['customizeColumns'] = (columns) => {
         }
                 
         gridConfig['onRowRemoving'] = (e) => {

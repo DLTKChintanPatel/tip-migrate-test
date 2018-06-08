@@ -2,8 +2,9 @@
 import $log from 'hlog';
 
 class ipInspectInspectService {
-    constructor(dataService) {
+    constructor(dataService, $q) {
         this.dataService = dataService;
+        this.$q = $q;
     }
 
     getIpFaiDetailList(request){
@@ -34,84 +35,214 @@ class ipInspectInspectService {
         return this.dataService.ipDeleteCriteria(params).then( data =>  data.data);
     }
 
-    getIpInspectInspectionColumns(lang,ipType) {
+    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
+        var deferred = this.$q.defer();        
+        let validation = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
+        });
+
+        if (dupExits){
+            validation.validated = false;
+            validation.message = "ERROR: The Tool, " + toolNum + ", has already been entered for this criteria "+ criteriaRow.critCode +".";
+            validation.askToContinue = false; 
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else {        
+            this.doToolValidation(toolNum, gageValidate).then(result => {
+                deferred.resolve(result);
+            });
+        }
+        return deferred.promise;
+    }
+
+    doToolValidation(toolNum, gageValidate){
+        //call server to validate tool and skill. 
+        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result =>{
+            return {validated: result.data.validated, message: result.data.message, askToContinue: result.data.askToContinue, toolNumDesc: result.data.toolNumDesc};
+        });
+    } 
+
+    saveToolNumEntered(toolNum, currentCriteriaRow, ipsn, businessUnit, loginId, ipToolUsageData, criteriaToolUsageData) {
+        //add tool to grid.
+        let newTool = {
+            usageSn: 0,
+            ipsn: ipsn,
+            toolNum: toolNum.toolNum,
+            toolNumDesc: toolNum.toolNumDesc,
+            critCode: currentCriteriaRow.critCode,
+            critType: currentCriteriaRow.critType,
+            critSn: currentCriteriaRow.critSN,
+            loginid: loginId,
+            dateUsed: 0,
+            businessUnit: businessUnit,
+            revision: 1,
+            reasonModified: "I",
+            ipResultToolUsagePk: 0                     
+        }; 
+        $log.info('New Tool entered. ', newTool);
+        //Save to database
+        return this.saveTool(newTool).then(result => {
+            if (result.ipToolUsage) {
+                ipToolUsageData.push(result.ipToolUsage);
+                criteriaToolUsageData.push(result.ipToolUsage);
+            }
+        }); 
+    }    
+    saveTool(ipToolUsageRec){
+        return this.dataService.ipSaveTool(ipToolUsageRec).then(result => result.data);  
+    }
+
+    deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
+        let index = -1;
+        for(let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++ ){
+            if (criteriaToolUsageData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            criteriaToolUsageData.splice(index,1);  //Delete tool from local array.
+        }
+        index = -1; 
+        for(let i = 0; (i < ipToolUsageData.length) && (index == -1); i++ ){
+            if (ipToolUsageData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            this.dataService.ipDeleteTool(ipToolUsageData[index]);  //Delete from database.        
+            ipToolUsageData.splice(index,1);  //Delete tool from tool storage array.
+        }
+    }
+
+    getIpToolUsageColumns(lang){
+        return [
+            {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.TOOL_NUMBER,
+                dataField: 'toolNum'
+            }, {
+                alignment: "center",
+                allowEditing: false,
+                caption: lang.DESCRIPTION,
+                dataField: 'toolNumDesc'
+            }
+        ];
+    }
+
+
+
+    getIpInspectInspectionColumns(lang,ipType, ipRec) {
         return [
             {
                 alignment: "center",
                 dataField: 'critCode',
                 caption: lang.CRITERIA_CODE,
                 allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: "center",
                 dataField: 'critDesc',
                 caption: lang.DESCRIPTION, 
                 allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: "center",
-                dataField: 'critSN',
+                dataField: 'serialNumber',
                 caption: lang.SERIAL_NUMBER, 
-                allowEditing: false,
+                visible: ipRec.isSerialized == 'T' ? true : false,
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.serialNumber? options.data.serialNumber : "";
+                }
             },
             {
                 alignment: "center",
                 dataField: 'piece',
                 caption: lang.PIECE, 
-                allowEditing: false,
+                //allowEditing: false,
+                //cssClass: 'readonly',
             },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.VARIABLE_ACTUAL, 
-            //     allowEditing: false,
-            // },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.PASS_FAIL, 
-            //     allowEditing: false,
-            // },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.FAI_COMPLETE, 
-            //     visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
-            //     allowEditing: false,
-            // },
+            {
+                alignment: "center",
+                dataField: 'measure',
+                caption: lang.VARIABLE_ACTUAL, 
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.measure
+                    if(options.data.measurementType == "A"){
+                        container.addClass('readonly');
+                    }
+                }
+            },
+            {
+                alignment: "center",
+                dataField: 'attribute',
+                caption: lang.PASS_FAIL, 
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.attribute
+                    if(options.data.measurementType == "V"){
+                        container.addClass('readonly');
+                    }
+                }
+            },
+            {
+                alignment: "center",
+                dataField: 'faiComplete',
+                caption: lang.FAI_COMPLETE, 
+                visible: ( ipType.activateFaiButton == 'T' && ipType.faiProcessType == 'A') ? true : false,
+                allowEditing: false,
+                cssClass: 'readonly',
+            },
             {
                 alignment: "center",
                 dataField: 'sampleSize',
                 caption: lang.SAMPLE_SIZE, 
                 allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: "center",
                 dataField: 'specMin',
                 caption: lang.MIN, 
                 allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: "center",
-                dataField: 'target',
-                caption: lang.TARGET_MAX, 
+                dataField: 'specMax',
+                caption: lang.MAX, 
                 allowEditing: false,
+                cssClass: 'readonly',
             },
             {
                 alignment: "center",
                 dataField: 'passQty',
                 caption: lang.PASS_QUANTITY, 
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.passQty;
+                    if (options.data.passQty > 0) {
+                        container.css('background-color', '#01FF33');
+                    }
+                }
             },
             {
                 alignment: "center",
                 dataField: 'failQty',
                 caption: lang.FAIL_QUANTITY, 
+                cellTemplate: function (container, options) {
+                    container[0].innerText = options.data.failQty;
+                    if (options.data.failQty > 0) {
+                        container.css('background-color', 'red');
+                    }
+                }
             },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.CRITERIA_STATUS, 
-            // },
+            {
+                alignment: "center",
+                dataField: 'operationStatus',
+                caption: lang.CRITERIA_STATUS, 
+            },
             {
                 id: 'defectCode',
                 alignment: "center",
@@ -128,23 +259,26 @@ class ipInspectInspectService {
             //     caption: lang.CAUSE_CODE,
             //     visible: ( ipType.allowCauseCode == 'T') ? true : false,
             // },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.DEFECT_LOCATION, 
-            //     allowEditing: false,
-            // },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.CLASSIFICATION_CODE, 
-            //     allowEditing: false,
-            // },
+            {
+                alignment: "center",
+                dataField: 'defectLocation',
+                caption: lang.DEFECT_LOCATION, 
+                allowEditing: false,
+                cssClass: 'readonly',
+            },
+            {
+                alignment: "center",
+                dataField: 'classification',
+                caption: lang.CLASSIFICATION_CODE, 
+                allowEditing: false,
+                cssClass: 'readonly',
+            },
             {
                 alignment: "center",
                 dataField: 'skillLevel',
                 caption: lang.SKILL_LEVEL, 
                 allowEditing: false,
+                cssClass: 'readonly',
             },
         ];
     }
@@ -344,11 +478,23 @@ class ipInspectInspectService {
         ];
     }
 
+    ipInspectionSave(request){
+        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    }
 
-    static factory(dataService) {
-        return new ipInspectInspectService(dataService);
+    getSingleCommonCriteriaLookup(params){
+        return this.dataService.getSingleCommonCriteriaLookup(params).then(result => result.data);
+    }
+
+    setInsertCommonCriteria(params){
+        return this.dataService.setInsertCommonCriteria(params).then(result => result.data);
+    }
+
+
+    static factory(dataService,  $q) {
+        return new ipInspectInspectService(dataService,  $q);
     }
 }
 
-ipInspectInspectService.factory.$inject = ['dataService'];
+ipInspectInspectService.factory.$inject = ['dataService','$q'];
 export default ipInspectInspectService;

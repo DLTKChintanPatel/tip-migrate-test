@@ -116,8 +116,10 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         gridConfig['editing'] =  {
             mode: 'cell'
         }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
             var dataGrid = getGridInstance(this.smQAContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if(keys.length == 0){
