@@ -2348,3 +2348,5 @@ UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING = Warning: Receipt records exist with 
 SHOW_WHERE_USED = Show Where Used
 PARENT_DOC = Parent Document
 OWNED_BY_PARENT = Owned by Parent
+PART_NOT_PHANTOM_OR_WO = The Part Number entered is not a phantom Part Number, or does not match the Part Number from the Work Order
+PHANTOM_SERIAL_ASSIGN = Do you wish to assign Serial Numbers to Phantom Part Number: (%1%)?
