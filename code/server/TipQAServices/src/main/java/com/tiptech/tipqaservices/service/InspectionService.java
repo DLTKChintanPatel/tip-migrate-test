@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -38,6 +39,8 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -49,7 +52,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
@@ -111,7 +113,6 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.math.BigInteger;
-import java.math.MathContext;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -138,6 +139,9 @@ public class InspectionService {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
     
     @Autowired
     private InspectionDAO inspectionDAO;
@@ -333,12 +337,17 @@ public class InspectionService {
     
     public SerialListResponseDTO getWorkOrderSerialList(IPWorkOrderSerialListRequestDTO req) {
         SerialListResponseDTO response = new SerialListResponseDTO();
+        String busUnit = req.getBusinessUnit();
+        if ( StringUtils.isEmpty( busUnit ) ) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
         if ( "T".equals( req.getReinspect() ) ) {
             List<String> serialList = new ArrayList<>();
             Set<String> sset = new HashSet();
-            List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( req.getBusinessUnit(), req.getWorkOrder() );
+            List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder() );
             if ( ipsnList.size() > 0 ) {
-                List<IpTransact> list = transactionDAO.getIpTransactList( req.getBusinessUnit(), ipsnList );
+                List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
                 for ( int i = 0 ; i < list.size() ; i++ ) {
                     IpTransact t = list.get( i );
                     sset.add( t.getSerialNum() );
@@ -347,7 +356,14 @@ public class InspectionService {
             }
             response.setSerialList( serialList );
         } else {
-            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
+            List<String> list = new ArrayList<>();
+            AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, busUnit, req.getWorkOrder());
+            if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
+                for ( AssignedSerialNumberForWorkOrderDTO item : dto.getAssignedSerialNumberList() ) {
+                    list.add( item.getSerialNum() );
+                }
+            }
+//            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
             response.setSerialList( list );
         }
         return response;

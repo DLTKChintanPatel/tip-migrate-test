@@ -14,11 +14,14 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,106 +37,93 @@ public class GSerialAssignDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
+    
     
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
-        StringBuilder sql = new StringBuilder(2048);
-        
-        StringBuilder oracleQuery = new StringBuilder(1024);
-            oracleQuery.append(" (SELECT DECODE (COUNT (*), 0, 'F', 'T')\n" +
-                    "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
-                    "               AND (R_STATUS = 'A')) ");
-        StringBuilder sqlQuery = new StringBuilder(1024);
-            sqlQuery.append(" (SELECT CASE WHEN COUNT (*) > 0 THEN 'F'\n" +
-                    "					ELSE 'T'\n" +
-                    "					END\n" +
-                    "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" +
-                    "               AND (R_STATUS = 'A')) ");
-        
-        sql.append(" SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" +
-                    "       G_SERIAL_ASSIGN.PART_NUMBER,\n" +
-                    "       G_SERIAL_ASSIGN.BUSINESS_UNIT,\n" +
-                    "       G_SERIAL_ASSIGN.STORED_UID,\n" +
-                    "       G_SERIAL_ASSIGN.RAW_UID,\n" +
-                    "       G_SERIAL_ASSIGN.OPERATOR,\n" +
-                    "       G_SERIAL_ASSIGN.OPDATETIME,\n" +
-                    "       G_SERIAL_ASSIGN.WORK_ORDER,\n" +
-                    "       G_SERIAL_ASSIGN.CONCATENATED_UID,\n" +
-                    "       G_SERIAL_ASSIGN.LABEL_PRINTED,\n" +
-                    "       G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER,\n" +
-                    "       G_SERIAL_ASSIGN.PROJECT,\n" +
-                    "       G_SERIAL_ASSIGN.CONTRACT,\n" +
-                    "       G_SERIAL_ASSIGN.CONTRACT_LINE,\n" +
-                    "       G_SERIAL_ASSIGN.ASSET_ID,\n" +
-                    "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" +
-                    "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" +
-                    "       (SELECT CASE COUNT (*) = 0 THEN 'F' ELSE 'T' END\n" +
-                    "          FROM SN_UPPER_LEVEL\n" +
-                    "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" +
-                    "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" +
-                    "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" +
-                    "               AND (R_STATUS = 'A'))\n" +
-                    "           AS CONFIG_CREATED,\n" +
-                    "       G_ITEM_MASTER.ITEM_TYPE,\n" +
-                    "       G_ITEM_MASTER.PART_DESC\n" +
-                    "  FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" +
-                    "       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
-                    "           ON     (G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
-                    "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" +
-                    " WHERE     G_SERIAL_ASSIGN.WORK_ORDER = :workOrder \n" +
-                    "       AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" +
-                    "       AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" +
-                    "       AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" +
-                    "                (SELECT SERIALNUM\n" +
-                    "                   FROM INT_SN_TRANS_TMP\n" +
-                    "                  WHERE (OPERATION = 'UNASSIGN') AND (BUSINESS_UNIT = :businessUnit)))\n" +
-                    " UNION\n" +
-                    " SELECT INT_SN_TRANS_TMP.SERIALNUM,\n" +
-                    "       INT_SN_TRANS_TMP.PART_NUMBER,\n" +
-                    "       INT_SN_TRANS_TMP.BUSINESS_UNIT,\n" +
-                    "       INT_SN_TRANS_TMP.STORED_UID,\n" +
-                    "       INT_SN_TRANS_TMP.RAW_UID,\n" +
-                    "       INT_SN_TRANS_TMP.OPERATOR,\n" +
-                    "       INT_SN_TRANS_TMP.OPDATETIME,\n" +
-                    "       INT_SN_TRANS_TMP.WORK_ORDER,\n" +
-                    "       INT_SN_TRANS_TMP.CONCATENATED_UID,\n" +
-                    "       INT_SN_TRANS_TMP.LABEL_PRINTED,\n" +
-                    "       INT_SN_TRANS_TMP.CUST_SERIAL_NUMBER,\n" +
-                    "       INT_SN_TRANS_TMP.PROJECT,\n" +
-                    "       INT_SN_TRANS_TMP.CONTRACT,\n" +
-                    "       INT_SN_TRANS_TMP.CONTRACT_LINE,\n" +
-                    "       INT_SN_TRANS_TMP.ASSET_ID,\n" +
-                    "       INT_SN_TRANS_TMP.CUSTOMER_NUMBER,\n" +
-                    "       INT_SN_TRANS_TMP.LOCATE_CODE,\n " );
-                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                        sql.append(oracleQuery.toString());
-                    }
-                    else{
-                        sql.append(sqlQuery.toString());
-                    }
-                    sql.append("           AS CONFIG_CREATED,\n" +
-                    "       G_ITEM_MASTER.ITEM_TYPE,\n" +
-                    "       G_ITEM_MASTER.PART_DESC\n" +
-                    "  FROM INT_SN_TRANS_TMP  INT_SN_TRANS_TMP\n" +
-                    "       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
-                    "           ON     (INT_SN_TRANS_TMP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" +
-                    "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" +
-                    " WHERE     (INT_SN_TRANS_TMP.WORK_ORDER = :workOrder )\n" +
-                    "       AND (INT_SN_TRANS_TMP.OPERATION <> 'UNASSIGN')\n" +
-                    "       AND (INT_SN_TRANS_TMP.OPERATION <> ' UNASSIGN')\n" +
-                    "       AND (INT_SN_TRANS_TMP.BUSINESS_UNIT = :businessUnit)\n" +
-                    "       AND (   (INT_SN_TRANS_TMP.SERIALNUM IS NOT NULL)\n" +
-                    "            OR (INT_SN_TRANS_TMP.SERIALNUM <> ''))\n" +
-                    " ORDER BY SERIALNUM");
+        StringBuilder sql = new StringBuilder(3800);
+        sql.append( " SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.PART_NUMBER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.BUSINESS_UNIT,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.STORED_UID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.RAW_UID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.OPERATOR,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.OPDATETIME,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.WORK_ORDER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CONCATENATED_UID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.LABEL_PRINTED,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.PROJECT,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CONTRACT,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CONTRACT_LINE,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.ASSET_ID,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.CUSTOMER_NUMBER,\n" );
+        sql.append( "       G_SERIAL_ASSIGN.LOCATE_CODE,\n" );
+        sql.append( "       (SELECT CASE WHEN COUNT (*) = 0 THEN 'F' ELSE 'T' END\n" );
+        sql.append( "          FROM SN_UPPER_LEVEL\n" );
+        sql.append( "         WHERE     (UL_PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER)\n" );
+        sql.append( "               AND (UL_SERIAL_NUMBER = G_SERIAL_ASSIGN.SERIALNUM)\n" );
+        sql.append( "               AND (BUSINESS_UNIT = G_SERIAL_ASSIGN.BUSINESS_UNIT)\n" );
+        sql.append( "               AND (R_STATUS = 'A'))\n" );
+        sql.append( "           AS CONFIG_CREATED,\n" );
+        sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
+        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
+        sql.append( "FROM G_SERIAL_ASSIGN  G_SERIAL_ASSIGN\n" );
+        sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" );
+        sql.append( "           ON     (G_SERIAL_ASSIGN.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
+        sql.append( "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" );
+        sql.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = :workOrder \n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> ' UNASSIGN')\n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.LAST_OPERATION <> 'UNASSIGN')\n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit)\n" );
+        sql.append( "   AND (G_SERIAL_ASSIGN.SERIALNUM NOT IN\n" );
+        sql.append( "                (SELECT SERIALNUM\n" );
+        sql.append( "                 FROM INT_SN_TRANS_TMP\n" );
+        sql.append( "                 WHERE (OPERATION LIKE '%UNASSIGN') AND (BUSINESS_UNIT = :businessUnit)))\n" );
+        sql.append( " UNION\n" );
+        sql.append( " SELECT INT_SN_TRANS_TMP.SERIALNUM,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.PART_NUMBER,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.BUSINESS_UNIT,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.STORED_UID,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.RAW_UID,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.OPERATOR,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.OPDATETIME,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.WORK_ORDER,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.CONCATENATED_UID,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.LABEL_PRINTED,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.CUST_SERIAL_NUMBER,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.PROJECT,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.CONTRACT,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.CONTRACT_LINE,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.ASSET_ID,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.CUSTOMER_NUMBER,\n" );
+        sql.append( "       INT_SN_TRANS_TMP.LOCATE_CODE,\n " );
+        sql.append( "       (SELECT CASE WHEN COUNT (*) > 0 THEN 'F'\n" );
+        sql.append( "             ELSE 'T'\n" );
+        sql.append( "             END\n" );
+        sql.append( "          FROM SN_UPPER_LEVEL\n" );
+        sql.append( "         WHERE     (UL_PART_NUMBER = INT_SN_TRANS_TMP.PART_NUMBER)\n" );
+        sql.append( "               AND (UL_SERIAL_NUMBER = INT_SN_TRANS_TMP.SERIALNUM)\n" );
+        sql.append( "               AND (BUSINESS_UNIT = INT_SN_TRANS_TMP.BUSINESS_UNIT)\n" );
+        sql.append( "               AND (R_STATUS = 'A')) AS CONFIG_CREATED,\n" );
+        sql.append( "       G_ITEM_MASTER.ITEM_TYPE,\n" );
+        sql.append( "       G_ITEM_MASTER.PART_DESC\n" );
+        sql.append( "FROM INT_SN_TRANS_TMP  INT_SN_TRANS_TMP\n" );
+        sql.append( "LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER \n" );
+        sql.append( "           ON     (INT_SN_TRANS_TMP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n" );
+        sql.append( "              AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n" );
+        sql.append( "WHERE (INT_SN_TRANS_TMP.WORK_ORDER = :workOrder )\n" );
+        sql.append( "  AND (INT_SN_TRANS_TMP.OPERATION <> 'UNASSIGN')\n" );
+        sql.append( "  AND (INT_SN_TRANS_TMP.OPERATION <> ' UNASSIGN')\n" );
+        sql.append( "  AND (INT_SN_TRANS_TMP.BUSINESS_UNIT = :businessUnit)\n" );
+        sql.append( "  AND (   (INT_SN_TRANS_TMP.SERIALNUM IS NOT NULL)\n" );
+        sql.append( "       OR (INT_SN_TRANS_TMP.SERIALNUM <> ''))\n" );
+        sql.append( " ORDER BY SERIALNUM");
                     
+        logger.debug( sql.toString() );
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
