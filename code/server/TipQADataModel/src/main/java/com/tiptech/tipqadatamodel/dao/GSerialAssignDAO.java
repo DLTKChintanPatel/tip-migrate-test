@@ -33,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GSerialAssignDAO")
 @Transactional
 public class GSerialAssignDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -120,7 +120,7 @@ public class GSerialAssignDAO {
         sql.append( "  AND (   (INT_SN_TRANS_TMP.SERIALNUM IS NOT NULL)\n" );
         sql.append( "       OR (INT_SN_TRANS_TMP.SERIALNUM <> ''))\n" );
         sql.append( " ORDER BY SERIALNUM");
-                    
+
         logger.debug( sql.toString() );
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -133,11 +133,11 @@ public class GSerialAssignDAO {
             AssignedSerialNumberForWorkOrderDTO record = new AssignedSerialNumberForWorkOrderDTO(element);
             assignedSerialNumberList.add(record);
         }
-            
+
         response.setAssignedSerialNumberList(assignedSerialNumberList);
         return response;
     }
-    
+
     public List<GSerialAssign> getGSerialAssignRecords(String workOrder, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSerialAssign.class);
@@ -146,7 +146,7 @@ public class GSerialAssignDAO {
         List<GSerialAssign> records = (List<GSerialAssign>) ca.list();
         return records;
     }
-    
+
     public List<String> getGSerailUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SERIALNUM " +
@@ -162,7 +162,7 @@ public class GSerialAssignDAO {
                     " AND (SN_TRANS_HIST.WORK_ORDER = :workOrder) " +
                     " AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) " +
                     " AND (SN_TRANS_HIST.OP_CONTROL_MANUFACTURING = :controlMfg)) ");
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("operation", operation);
@@ -172,9 +172,9 @@ public class GSerialAssignDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("controlMfg", controlMfg);
         List<String> queryResult = query.list();
-        return queryResult;               
+        return queryResult;
     }
-    
+
     public List<GSerialAssign> getSerialAssignList(FindFormSerialAssignRequestDTO req, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssign.class);
@@ -230,7 +230,7 @@ public class GSerialAssignDAO {
         List<GSerialAssign> records =  cr.list();
         return records;
     }
-    
+
     public List<SnTransHist> getMultSnOperationTransHist(List<String> serialNums, String workOrder, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
@@ -239,7 +239,7 @@ public class GSerialAssignDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<SnTransHist> transHistory = cr.list();
-        
-        return transHistory;        
+
+        return transHistory;
     }
 }
