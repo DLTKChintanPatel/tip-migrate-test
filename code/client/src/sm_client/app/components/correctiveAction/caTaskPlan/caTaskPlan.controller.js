@@ -22,6 +22,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
         this.isDataValid = false;
+        this.isModified = false;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
 
         $scope.$on( 'tip:logout', () => {
@@ -204,22 +205,21 @@ class CaTaskPlanController extends CorrectiveActionController {
                 let currentRow = gridGetRowIndexByKey( this.caTaskPlanGridContainer, e.selectedRowsData[0] );
                 if ( ( this.selectedRowIndex !== currentRow ) && ( currentRow != -1 ) ) {
                     gridSaveEditData( this.caTaskPlanGridContainer ).then( () => {
-                        this.saveTaskPlans( true );
+                        if ( this.isModified ) {
+                            this.saveTaskPlans().then( () => {
+                                this.updateViews();
+                            } );
+                        } else {
+                            this.updateViews();
+                        }
                     } );
                 }
             }
-            // if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
-            //     e.component.selectRowsByIndexes(this.selectedRowIndex);
-            // }
-
-            // if(e.currentDeselectedRowKeys[0]){
-            //     this.saveTaskPlans(true);
-            // }
-            // this.updateViews();
         };
         gridConfig.onRowRemoved = ( e ) => {
             $log.info( 'onRowRemoved', e );
             gridSaveEditData( this.caTaskPlanGridContainer );
+            this.isModified = true;
             this.saveTaskPlans( true );
         };
         gridConfig.forceIsoDateParsing = false;
@@ -334,13 +334,17 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     saveAndNavBack () {
-        if ( this.validateRequiredFields () ) {
-            let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
-            dataGrid.saveEditData().then( () => {
-                this.saveTaskPlans().then( () => {
-                    this.changeStateOnSaveOrCancel();
+        if ( !this.isModified ) {
+            this.changeStateOnSaveOrCancel();
+        } else {
+            if ( this.validateRequiredFields () ) {
+                let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
+                dataGrid.saveEditData().then( () => {
+                    this.saveTaskPlans().then( () => {
+                        this.changeStateOnSaveOrCancel();
+                    } );
                 } );
-            } );
+            }
         }
     }
 
@@ -401,41 +405,44 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     saveTaskPlans ( hideLoadPanel, cleanup ) {
         $log.info( 'saveTaskPlans' );
-        this.dateToString();
-        this.fillMemoText();
-        let request = {
-            "businessUnit": this.userData.businessUnit,
-            "casn":         this.caRecord.casn,
-            "loginId":      this.userData.loginId,
-            "escNotifyWfl": this.caData.caTypes.escNotifyWfl,
-            "caTaskPlans":  this.caTaskPlanGridData,
-            "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.currentLetter ? [ this.currentLetter ] : null )
-        };
-        if ( cleanup ) {
-            super.saveAndCleanup( request, cleanup );
-        } else {
-            return this.caTaskPlanService.saveTaskPlans( request, hideLoadPanel )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    let message = data.message;
-                    if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
+        if ( this.isModified ) {
+            this.dateToString();
+            this.fillMemoText();
+            let request = {
+                "businessUnit": this.userData.businessUnit,
+                "casn":         this.caRecord.casn,
+                "loginId":      this.userData.loginId,
+                "escNotifyWfl": this.caData.caTypes.escNotifyWfl,
+                "caTaskPlans":  this.caTaskPlanGridData,
+                "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.currentLetter ? [ this.currentLetter ] : null )
+            };
+            if ( cleanup ) {
+                super.saveAndCleanup( request, cleanup );
+            } else {
+                return this.caTaskPlanService.saveTaskPlans( request, hideLoadPanel )
+                    .then( data => {
+                        $log.info( 'Received: ', data );
+                        let message = data.message;
+                        if ( message ) {
+                            if ( message.indexOf( "exception" ) >= 0 ) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element( '#warningMessCaTask' ).modal( 'show' );
                         } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element( '#warningMessCaTask' ).modal( 'show' );
-                    } else {
-                        if ( data.caTaskPlans ) {
-                            this.caTaskPlanGridData = data.caTaskPlans;
-                        } else {
-                            this.caTaskPlanGridData = [];
-                        }
+                            if ( data.caTaskPlans ) {
+                                this.caTaskPlanGridData = data.caTaskPlans;
+                            } else {
+                                this.caTaskPlanGridData = [];
+                            }
 
-                        this.resetRevisionFlag();
-                        this.updateViews();
-                    }
-                } );
+                            this.resetRevisionFlag();
+                            this.updateViews();
+                            this.isModified = false;
+                        }
+                    } );
+            }
         }
     }
 
@@ -444,6 +451,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         if ( row && this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA ) ) {
             row.isTaskCompleting = !row.dateVerified ? true : false;
             row.isTaskReopening = row.dateVerified ? true : false;
+            this.isModified = true;
             this.saveTaskPlans();
         }
     }
@@ -464,6 +472,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
+            this.isModified = true;
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = this.taskPlanText;
         }
@@ -473,6 +482,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         $log.info( 'updateFollowupText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
+            this.isModified = true;
             row.isFollowupTextRevised = 'T';
             row.followupText = this.followupText;
         }
@@ -496,6 +506,7 @@ class CaTaskPlanController extends CorrectiveActionController {
     saveCapaAttachments ( attachmentGrp ) {
         let row = this.getSelectedRow();
         if ( row != null ) {
+            this.isModified = true;
             row.attachGrpTaskPlan = attachmentGrp;
         }
     }
@@ -503,6 +514,7 @@ class CaTaskPlanController extends CorrectiveActionController {
     saveFollowUpAttachments ( attachmentGrp ) {
         let row = this.getSelectedRow();
         if ( row != null ) {
+            this.isModified = true;
             row.attachGrpFollowup = attachmentGrp;
         }
     }
@@ -574,6 +586,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             let selectedRowIndex = this.caTaskPlanGridData.indexOf( selectedRows[dataIndex] );
             this.caTaskPlanGridData.splice( selectedRowIndex, 1 );
         }
+        this.isModified = true;
         this.saveTaskPlans();
     }
 
@@ -647,6 +660,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             };
             this.caTaskPlanGridData.push( taskObject );
         }
+        this.isModified = true;
         this.saveTaskPlans( true );
     }
 
@@ -726,6 +740,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             sortedList[i].taskSequence = i + 1;
         }
         this.caTaskPlanGridData = angular.copy( sortedList );
+        this.isModified = true;
         this.saveTaskPlans();
     }
 
@@ -753,8 +768,13 @@ class CaTaskPlanController extends CorrectiveActionController {
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
-                    this.saveTaskPlans( true, true );
-                    super.unlockCa( this.caRecord.casn );
+                    if ( this.isModified ) {
+                        this.saveTaskPlans( true, true ).then( () => {
+                            super.unlockCa( this.caRecord.casn );
+                        } );
+                    } else {
+                        super.unlockCa( this.caRecord.casn );
+                    }
                 }
                 doLogout = false;
                 break;
