@@ -630,8 +630,8 @@
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span></div></div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.promptWhenSNAssignTCCreateIsInited" ng-disabled="!vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].PROMPT_WHEN_SN_ASSIGN_TC_CREATE_IS_INITED}}</span></div></div>
                 <div class="row"><div class="col-sm-12"><label>{{vm.vari[0].OPERATION_CODE}}</label></div></div>
-                <div class="row">
-                    <div class="col-sm-6">
+                <div class="row" style="margin-top: -65px;">
+                    <div class="col-sm-6" style="height: 30px;">
                         <input type="text" id="defaultOperationCode" style="width: 100%;" ng-model="vm.defaultOperationCode"/>
                         <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 15px" ng-click="vm.openOperationFind()"></span>
                     </div>
