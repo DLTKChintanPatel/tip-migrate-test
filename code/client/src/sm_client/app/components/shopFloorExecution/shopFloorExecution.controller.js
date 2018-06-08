@@ -51,7 +51,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
         this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
-        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 );
+        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 ) && this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
         this.sfeTestAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
 
         this.domain.sfeOperationsgridCanEdit = false;
@@ -763,11 +763,12 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = this.$q.defer();
         $log.info( "loadWoOperationsList" );
         let self = thisScope;
-        if ( selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
+        if ( selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
             let params = {
                 "workOrder":    selectedWorkOrderData.workOrder,
                 "routeRev":     selectedWorkOrderData.routeRev,
                 "businessUnit": this.userData.businessUnit,
+                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             self.opListResPromise = self.dataService.getOperationsList( params ).then( data =>{
                 $log.info( "loadWoOperationsList: ", data );

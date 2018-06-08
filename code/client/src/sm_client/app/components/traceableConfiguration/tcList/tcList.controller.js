@@ -34,12 +34,11 @@ class TcListController extends TraceableConfigurationController {
         } );
 
         if ( this.vari ) {
-            //    $log.info("this.vari", this.vari );
-                this.caListGridConfig = this.getListGridConfig( this.vari );
+            this.tcListGridConfig = this.getListGridConfig( this.vari );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                self.caListGridConfig = self.getListGridConfig( self.vari );
+                self.tcListGridConfig = self.getListGridConfig( self.vari );
             } );
         }
 
@@ -71,21 +70,10 @@ class TcListController extends TraceableConfigurationController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            // let defer = this.getCA( e.data );
-            // defer.then( data => {
-            //     $log.info( 'Received Selected Row Data: ', data );
-            //     if ( data.message && data.messageType === 'ERROR' ) {
-            //         this.$state.go( 'error', { "data": data.message } );
-            //     } else {
-            //         if ( data ) {
-            //             this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-            //             this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentCaRecordIndex] );
-            //             super.updateDomainData( data, this.parentScope );
-            //             // this.domain.setDomainData( data );
-            //             this.navigateToIdentificationTab( data.caResults );
-            //         }
-            //     }
-            // } );
+            if ( e.key ) {
+                self.domain.tcSelectedRow = e.key;
+                self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail');
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -105,7 +93,7 @@ class TcListController extends TraceableConfigurationController {
                     let message = data.message;
                     if ( message ) {
                         this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
-                        angular.element( '#warningMessCaIdent' ).modal( 'show' );
+                        angular.element( '#warningMessageTcList' ).modal( 'show' );
                     } else {
                         this.traceableConfigList = data.tcList;
                     }

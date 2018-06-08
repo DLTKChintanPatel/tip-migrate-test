@@ -64,24 +64,24 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
     }
 
     getOperationNotesData(){
+        if(this.domain.currentOperationInfo.woOperationStepRecord) {
+            let request = {
+                "stepSn": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                "businessUnit": this.userData.businessUnit
+            }
 
-         let request = {
-            "stepSn": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-            "businessUnit": this.userData.businessUnit
-        }
-
-        this.operationNotesService.getOperationNotes(request)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    self.$state.go('error', { data: data.message });
-                } 
-                else{
-                    this.operationNotes = data;
-                    this.domain.setSfeOperationNotesData(data);
-                }
+            this.operationNotesService.getOperationNotes(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data.message });
+                    } 
+                    else{
+                        this.operationNotes = data;
+                        this.domain.setSfeOperationNotesData(data);
+                    }
             });
-
+        }
     } 
     
     saveOperationData(){
