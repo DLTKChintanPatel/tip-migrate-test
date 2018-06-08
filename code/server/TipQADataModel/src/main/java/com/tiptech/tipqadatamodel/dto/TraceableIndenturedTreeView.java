@@ -22,6 +22,8 @@ public class TraceableIndenturedTreeView {
     private Long keyId;
     private Long parentId;
     
+    private Boolean hasNc;
+    
     //snUpperLevel
     private long ulsn;
     private String ulSerialNumber;
@@ -886,4 +888,13 @@ public class TraceableIndenturedTreeView {
     public void setEcpNumber(String ecpNumber) {
         this.ecpNumber = ecpNumber;
     }
+
+    public Boolean getHasNc() {
+        return hasNc;
+    }
+
+    public void setHasNc(Boolean hasNc) {
+        this.hasNc = hasNc;
+    }
+    
 }

@@ -95,7 +95,7 @@ public class UserSettingsController {
                 if (result == false) {
                     response = new UserSettingsResponseDTO();
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    response.setMessage("The MRU Items Update was not successfull");
+                    response.setMessage("The MRU Items Update was not successful");
                 }
             }
         } catch (Exception e) {
@@ -132,7 +132,7 @@ public class UserSettingsController {
                 if (result == false) {
                     response = new UserSettingsResponseDTO();
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    response.setMessage("The UserPreference Update was not successfull");
+                    response.setMessage("The UserPreference Update was not successful");
                 }
             }
         } catch (Exception e) {

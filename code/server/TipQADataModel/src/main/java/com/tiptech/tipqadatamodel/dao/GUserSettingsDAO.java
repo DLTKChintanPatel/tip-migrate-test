@@ -97,7 +97,7 @@ public class GUserSettingsDAO extends BaseDAO{
             int result = query.executeUpdate();
             return result > 0;
         }            
-    } 
+    }
     
     /**
      *

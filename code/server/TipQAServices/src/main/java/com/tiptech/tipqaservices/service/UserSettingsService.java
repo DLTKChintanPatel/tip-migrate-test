@@ -85,7 +85,7 @@ public class UserSettingsService {
             
         return response;
     }
-
+    
     public UserSettingsResponseDTO getSfeSessionVars(UserSettingsRequestDTO request) throws Exception{
         final String settingType = "4";
         final String genericName = "SFESESSIONVARS";
