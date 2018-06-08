@@ -65,5 +65,5 @@ public class DepartmentDAO extends BaseDAO {
         
         return departmentCodes;
     }
-    
+        
 }

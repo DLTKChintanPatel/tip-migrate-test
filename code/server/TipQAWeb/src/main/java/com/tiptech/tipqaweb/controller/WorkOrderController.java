@@ -15,10 +15,10 @@ import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
-import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -127,4 +127,20 @@ public class WorkOrderController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/getWorkOrder", method = RequestMethod.PUT)
+     public WorkOrderResponseDTO getWorkOrder(@RequestBody WorkOrderRequestDTO request){
+         WorkOrderResponseDTO response = null;
+         try{
+             if (request.validate()) {
+                response = workOrderService.getWorkOrder(request);
+             }
+         }catch(Throwable th){
+             response = new WorkOrderResponseDTO();
+             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             logger.error(th.getMessage(), th);
+             response.setMessage(th.getMessage()); 
+         }
+         return response;
+     }    
 }

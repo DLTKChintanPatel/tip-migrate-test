@@ -1,0 +1,54 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqaservices.service.AttachmentsService;
+import com.tiptech.tipqaservices.service.DMDocumentService;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author Anand
+ */
+@RestController(value = "DMDocumentController")
+public class DMDocumentController {
+    
+    final static Logger logger = LogManager.getLogger(DMDocumentController.class);
+    
+    @Autowired
+    private DMDocumentService dmDocumentService;
+    
+    @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DmDocumentListResultDTO getDmDocumentList(@RequestBody DMDocumentQueryRequestDTO req) {
+        DmDocumentListResultDTO response = null;
+        List<DmDocumentResultDTO> resultList = null;
+        try {
+            if (req != null && req.validate()) {
+                response = new DmDocumentListResultDTO();
+                resultList = dmDocumentService.getDmDocumentList(req);
+                response.setResultList(resultList);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentListResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+}
