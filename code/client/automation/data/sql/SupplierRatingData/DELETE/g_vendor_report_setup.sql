@@ -1,0 +1,1 @@
+Delete from AUTOTESTING.g_vendor_report_setup;
