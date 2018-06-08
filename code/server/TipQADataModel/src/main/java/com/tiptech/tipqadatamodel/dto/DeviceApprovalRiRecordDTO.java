@@ -22,6 +22,11 @@ public class DeviceApprovalRiRecordDTO {
     private Date dateInsp;
     private Date dateCompleted;
     private String action;
+    private String dateCode;
+    private String heatCode;
+    private String lotCode;
+    private String inspStatus;
+    private String serialNumber;
 
     public long getRisn() {
         return risn;
@@ -98,5 +103,47 @@ public class DeviceApprovalRiRecordDTO {
     public void setAction(String action) {
         this.action = action;
     }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getInspStatus() {
+        return inspStatus;
+    }
+
+    public void setInspStatus(String inspStatus) {
+        this.inspStatus = inspStatus;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+    
+    
     
 }

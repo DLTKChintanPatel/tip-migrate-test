@@ -557,7 +557,7 @@ public class TraceableConfigurationListService {
 
     public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
         SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);        
-        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel);
+        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel, false, null);
         return resultList;
     }
     

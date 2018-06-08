@@ -7,9 +7,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -23,6 +24,7 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -156,7 +158,7 @@ public class DMDocumentDAO extends BaseDAO {
     }
 
 
-        public Boolean saveDmDocument(DmDocument smRecord) throws Exception{
+    public Boolean saveDmDocument(DmDocument smRecord) throws Exception{
             Transaction tx = null;
         ZNextId zNextIdDmDocument = null;
         if(smRecord.getDmsn() == 0){
@@ -182,6 +184,163 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return isSuccess;
     }
+    
+    public List<DmDocumentResultDTO> getDmDocumentQueryList(DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT d.dmsn, \n");
+        sql.append(" d.doc_title, \n");
+        sql.append(" d.document_revision, \n");
+        sql.append(" d.date_create, \n");
+        sql.append(" d.dm_reference_doc, \n");
+        sql.append(" d.Project, \n");
+        sql.append(" d.Contract, \n");
+        sql.append(" d.priority_rating, \n");
+        sql.append(" d.Factory_code, \n");
+        sql.append(" d.location, \n");
+        sql.append(" d.program_code, \n");
+        sql.append(" d.fracas_identifier, \n");
+        sql.append(" d.product_group, \n");
+        sql.append(" d.product_subgroup, \n");
+        sql.append(" d.date_released, \n");
+        sql.append(" d.dept_number, \n");
+        sql.append(" d.dm_status, \n");
+        sql.append(" r.doc_superseded, \n");
+        sql.append(" d.document_identifier, \n");
+        sql.append(" d.who_resp, \n");
+        sql.append(" d.doc_review_date, \n");
+        sql.append(" t.type_restricted, \n");
+        sql.append(" d.doc_rev, \n");
+        sql.append(" r.doc_rev_index, \n");
+        sql.append(" r.dmrsn AS RelDmrsn, \n");
+        sql.append(" r.filename, \n");
+        sql.append(" d.dm_category, \n");
+        sql.append(" d.dm_type_code, \n");
+        sql.append(" d.dmrsn, \n");
+        sql.append(" d.doc_author, \n");
+        sql.append(" d.owner, \n");
+        sql.append(" d.business_unit, \n");
+        sql.append(" t.alw_view_obs_doc, \n");
+        sql.append(" t.alw_view_superseded_doc, \n");
+        sql.append(" t.alw_view_exp_review_date_doc, \n");
+        sql.append(" r.document_stored_as\n");
+        sql.append(" FROM  dm_released r, dm_type t, DM_DOCUMENT_HIST D \n");
+        sql.append(" WHERE (r.dmsn = d.dmsn \n");
+        sql.append(" AND r.business_unit = d.business_unit \n");
+        sql.append(" AND r.doc_rev = d.doc_rev) \n");
+        sql.append(" AND d.revision = \n");
+        sql.append(" (SELECT MAX (revision) \n");
+        sql.append("  FROM dm_document_hist x \n");
+        sql.append(" WHERE     x.doc_rev = r.doc_rev \n");
+        sql.append("  AND x.dmsn = d.dmsn \n");
+        sql.append(" AND x.business_unit = d.business_unit) \n");
+        sql.append(" AND t.dm_type_code = d.dm_type_code \n");
+        sql.append(" AND (   (t.business_unit = d.business_unit) \n");
+        sql.append(" OR (t.BUSINESS_UNIT IN (:businessUnitList))) \n");
+        sql.append(" AND d.dm_type_code NOT IN \n");
+        sql.append(" (SELECT dm_type_code \n");
+        sql.append(" FROM g_sec_to_dm_type \n");
+        sql.append(" WHERE     security_group IN \n");
+        sql.append(" (SELECT security_group \n");
+        sql.append(" FROM ac_id_secgrp_rel \n");
+        sql.append(" WHERE     loginid = :loginid \n");
+        sql.append(" AND business_unit = d.business_unit) \n");
+        sql.append(" AND business_unit = d.business_unit \n");
+        sql.append(" AND deny_view_edit = 'T') \n");
+        sql.append(" AND ( (d.dm_status <> 'VD')) \n");
+        sql.append(" AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = :docSuperseded)) \n");
+        sql.append(" AND r.business_unit IN (:businessUnitList) \n");
+        sql.append(" AND d.dmsn IN \n");
+        sql.append(" (SELECT dmsn \n");
+        sql.append(" FROM dm_document \n");
+        sql.append(" WHERE     dm_status NOT IN ('OBS') \n");
+        sql.append(" AND (business_unit = d.business_unit)) \n");
+        sql.append(" AND (r.doc_superseded = :docSuperseded) \n");
+        sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n");
+        sql.append(" (SELECT project \n");
+        sql.append(" FROM G_PROJECT_ID_REL \n");
+        sql.append(" WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n");
+        sql.append(" OR (d.project IS NULL))) \n");
+        if (allowedTypes != null && !allowedTypes.isEmpty()) {
+            sql.append(" AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) ");
+        } else {
+            sql.append(" AND (d.DM_TYPE_CODE = '999') ");
+        }
+    
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnits);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameter("loginid", req.getLoginId());
+        query.setParameter("docSuperseded", req.getDocSuperseded());
+        if (allowedTypes != null && !allowedTypes.isEmpty()) {
+            query.setParameterList("DM_TYPE_CODES", allowedTypes);
+        }
+        
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<DmDocumentResultDTO> response = new ArrayList<>();
+        for(Object[] element : queryResponseList){
+            DmDocumentResultDTO record = new DmDocumentResultDTO();
+            record.setDmsn(((BigDecimal)element[0]).longValueExact());
+            record.setDocTitle((String)element[1]);
+            record.setDocumentRevision((String)element[2]);
+            record.setDateCreate((Date)element[3]);
+            record.setDmReferenceDoc((String)element[4]);
+            record.setProject((String)element[5]);
+            record.setContract((String)element[6]);
+            record.setPriorityRating((String)element[7]);
+            record.setFactoryCode((String)element[8]);
+            record.setLocation((String)element[9]);
+            record.setProgramCode((String)element[10]);
+            record.setFracasIdentifier((String)element[11]);
+            record.setProductGroup((String)element[12]);
+            record.setProductSubgroup((String)element[13]);
+            record.setDateReleased((Date)element[14]);
+            record.setDeptNumber((String)element[15]);
+            record.setDmStatus((String)element[16]);
+            record.setDocSuperseded((String)element[17]);
+            record.setDocumentIdentifier((String)element[18]);
+            record.setWhoResp((String)element[19]);
+            record.setDocReviewDate((Date)element[20]);
+            record.setTypeRestricted((String)element[21]);
+            record.setDocRev((String)element[22]);
+            record.setDocRevIndex((String)element[23]);
+            record.setDmrsn(((BigDecimal)element[24]).longValueExact());
+            record.setFilename((String)element[25]);
+            record.setDmCategory((String)element[26]);
+            record.setDmTypeCode((String)element[27]);
+            record.setDmsn(((BigDecimal)element[28]).longValueExact());
+            record.setDocAuthor((String)element[29]);
+            record.setOwner((String)element[30]);
+            record.setBusinessUnit((String)element[31]);
+            record.setAlwViewObsDoc((String)element[32]);
+            record.setAlwViewSupersededDoc((String)element[33]);
+            record.setAlwViewExpReviewDateDoc((String)element[34]);
+            record.setDocumentStoredAs((String)element[35]);
+            
+            
+            response.add(record);
+        }
+        return response;
+            
+    }
+    
+    
+//    SELECT d.dm_type_code
+//  FROM dm_type d
+// WHERE     d.dm_type_code NOT IN
+//               (SELECT dm_type_code
+//                  FROM g_sec_to_dm_type
+//                 WHERE     security_group IN
+//                               (SELECT security_group
+//                                  FROM ac_id_secgrp_rel
+//                                 WHERE     loginid = 
+//                                       AND business_unit = D.BUSINESS_UNIT)
+//                       AND allow_view = 'F')
+//       AND d.business_unit = 
 
 }
 
