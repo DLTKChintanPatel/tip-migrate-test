@@ -13,10 +13,6 @@ class documentViewerQueryService {
         return this.dataService.getTraceableConfigList( params ).then( result => result.data );
     }
 
-    getTraceableConfig ( params ) {
-        return this.dataService.getTraceableConfig( params ).then( result => result.data );
-    }
-
     getTcListGridColumns ( lang ) {
         let columns = [
             {
@@ -38,13 +34,29 @@ class documentViewerQueryService {
                 "alignment": 'center',
                 "dataField": 'isConfigComplete',
                 "dataType":  "boolean",
-                "caption":   lang.CONFIGURATION_COMPLETE
+                "caption":   lang.CONFIGURATION_COMPLETE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },
             {
                 "alignment": 'center',
                 "dataField": 'deviceApproved',
                 "dataType":  "boolean",
-                "caption":   lang.DEVICE_APPROVED
+                "caption":   lang.DEVICE_APPROVED,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },
             {
                 "alignment": 'center',
@@ -91,7 +103,15 @@ class documentViewerQueryService {
                 "alignment": 'center',
                 "dataType":  "boolean",
                 "dataField": 'exeternallyManaged',
-                "caption":   lang.EXTERNALLY_MANAGED
+                "caption":   lang.EXTERNALLY_MANAGED,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.exeternallyManaged == 'T' || data.exeternallyManaged == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },
             {
                 "alignment": 'center',
@@ -163,13 +183,29 @@ class documentViewerQueryService {
                 "alignment": 'center',
                 "dataType":  "boolean",
                 "dataField": 'lineReplaceableUnit',
-                "caption":   lang.LINE_REPLACEMENT_UNIT
+                "caption":   lang.LINE_REPLACEMENT_UNIT,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },       
             {
                 "alignment": 'center',
                 "dataType":  "boolean",
                 "dataField": 'customerReportable',
-                "caption":   lang.CUSTOMER_REPORTABLE
+                "caption":   lang.CUSTOMER_REPORTABLE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.customerReportable == 'T' || data.customerReportable == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             },
             {
                 "alignment": 'center',
