@@ -2,7 +2,6 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import sun.security.x509.SerialNumber;
 
 
 public class SnUpperLevelDTO {
