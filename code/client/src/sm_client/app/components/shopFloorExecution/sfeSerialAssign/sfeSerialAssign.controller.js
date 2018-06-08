@@ -17,6 +17,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.sfeSerialAssignService = sfeSerialAssignService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.canEditThisPage = true;
+        this.canAutoAssign = false;
 
         this.sfeSnAssignGridContainer = this.enums.SFE_SNASSIGN_GRID_CONTAINER;
         this.sfeSnAssignGenericName = this.enums.SFE_SNASSIGN_GENERIC_NAME;
@@ -42,16 +43,14 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.reassignGridData = [];
         this.reassignGridCanEdit = true;
 
-        this.data = {};
-        this.data.operator = this.userData.loginId;
-        this.data.phantomQty = 0;
-        this.data.totAssign = 0;
-        this.data.totPhantomAssign = 0;
+        this.headerData = {};
+        this.headerData.operator = this.userData.loginId;
+        this.headerData.phantomQty = 1;
+        this.headerData.totAssign = 0;
+        this.headerData.totPhantomAssign = 0;
 
         this.setActiveWorkOrder( this.domain.selectedWorkOrderData );
         this.snSetup = this.domain.snSetup;
-        // this.workOrderData = {};
-        // this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
 
         this.tccData = {};
 
@@ -208,7 +207,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "data",
+                "dataSourceName": "headerData",
                 "bindValue":      "operator",
             },
             {
@@ -262,18 +261,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "ngBlurEventName": "partRevChanged"
             },
             {
-                "id":              "phantomQty",
-                "elementType":     "input",
-                "displayLabelID":  "PHANTOM_QTY_PER_ASSEMBLY",
-                "isVisible":       true,
-                "isReadOnly":      true,
-                "isRequired":      false,
-                "drawRedBorder":   false,
-                "dataSourceName":  "data",
-                "bindValue":       "phantomQty",
-                "ngBlurEventName": "valChanged"
-            },
-            {
                 "id":             "totAssign",
                 "elementType":    "input",
                 "displayLabelID": "TOTAL_SERIAL_ASSIGN",
@@ -281,8 +268,20 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "data",
+                "dataSourceName": "headerData",
                 "bindValue":      "totAssign"
+            },
+            {
+                "id":              "phantomQty",
+                "elementType":     "input",
+                "displayLabelID":  "PHANTOM_QTY_PER_ASSEMBLY",
+                "isVisible":       true,
+                "isReadOnly":      true,
+                "isRequired":      false,
+                "drawRedBorder":   false,
+                "dataSourceName":  "headerData",
+                "bindValue":       "phantomQty",
+                "ngBlurEventName": "valChanged"
             },
             {
                 "id":             "totPhantomAssign",
@@ -292,7 +291,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "data",
+                "dataSourceName": "headerData",
                 "bindValue":      "totPhantomAssign"
             }
         ];
@@ -536,11 +535,14 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     clickWarningYes () {
         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
-        // this.doFocus();
+        if ( this.validatingPhantomPart ) {
+            this.assignPhantomPart();
+        }
     }
 
     clickWarningNo () {
         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
+        this.validatingPhantomPart = false;
         this.doFocus();
     }
 
@@ -553,6 +555,18 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     valChanged () {
         $log.info( "valChanged : Stub method that needs to be replaced where used" );
+    }
+
+    enableDisableFields () {
+        let canEditPart = ( this.canEditThisPage && this.snSetup.allowPhantomSnAssign && ( this.headerData.totAssign >= this.workOrderData.orderQty ) );
+        this.lookUpUIElementById.partNumber.isReadOnly = !canEditPart;
+
+        this.lookUpUIElementById.phantomQty.isVisible = ( this.snSetup.allowPhantomSnAssign );
+        this.lookUpUIElementById.phantomQty.isReadOnly = ( !this.canEditThisPage || !this.lookUpUIElementById.phantomQty.isVisible || this.itemMaster.itemType != 'P' );
+
+        this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign );
+
+        this.canAutoAssign = ( canEditPart && this.itemMaster.autoGenSerialNumber == "S" );
     }
 
     openWorkOrderFind () {
@@ -624,8 +638,42 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         } else {
             this.workOrderData = angular.copy( workOrderData );
             this.currentWoNumber = workOrderData.workOrder;
+            this.origWoPartNumber = workOrderData.partNumber;
             this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
             this.loadItemMaster();
+            this.loadSerialAssign();
+        }
+    }
+
+    loadSerialAssign () {
+        if ( this.workOrderData && !this.isNullOrEmpty( this.workOrderData.workOrder ) ) {
+            var self = this;
+            let params = {
+                "workOrder":    this.workOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.sfeSerialAssignService.getSerialAssign( params ).then( data => {
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    self.assignGridData = data.assignedSerialNumberList;
+
+                    self.headerData.totAssign = ( self.assignGridData.filter( function ( e ) {
+                        return e.itemType == 'Manufacturing';
+                    } ).length );
+
+                    self.headerData.totPhantomAssign = ( self.assignGridData.filter( function ( e ) {
+                        return e.itemType == 'Phantom';
+                    } ).length );
+
+                    self.enableDisableFields();
+                }
+            } );
         }
     }
 
@@ -673,10 +721,43 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     self.focusId = 'partNumber';
                     angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 } else {
-                    self.itemMaster = data.itemMaster;
+                    self.setActivePartNumber( data.itemMaster );
                 }
             }
         } );
+    }
+
+    setActivePartNumber ( itemMaster ) {
+        if ( itemMaster.partNumber == this.origWoPartNumber ) {
+            this.itemMaster = itemMaster;
+            this.enableDisableFields();
+        } else if ( itemMaster.itemType == 'P' ) {
+            this.focusId = 'partNumber';
+            this.validatingPhantomPart = true;
+            this.phantomPart = itemMaster;
+            this.warningMessage = this.vari[0].PHANTOM_SERIAL_ASSIGN;
+            this.warningMessage = this.warningMessage.replace( "%1%", itemMaster.partNumber );
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+        } else {
+            this.workOrder.partNumber = this.origWoPartNumber;
+            this.headerData.phantomQty = 1;
+            this.warningMessage = this.vari[0].PART_NOT_PHANTOM_OR_WO;
+            this.focusId = 'partNumber';
+            angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            this.enableDisableFields();
+        }
+    }
+
+    assignPhantomPart () {
+        // ToDO: For phantom parts we need to check BOM to figure out the Phantom Qty Per Assy
+        //  WR-III-35482-0004.08+
+
+        if ( this.validatingPhantomPart ) {
+            this.validatingPhantomPart = false;
+            this.itemMaster = angular.copy( this.phantomPart );
+            this.phantomPart = {};
+            this.enableDisableFields();
+        }
     }
 
     partNumberChanged () {

@@ -232,7 +232,7 @@ class SfeListController extends ShopFloorExecutionController {
                 e.component.selectRowsByIndexes( lastSelectedRow );
             }
             //if there is only 1 work order, and that work order does not have any operations
-            if ( self.domain.current.gridData.length == 1 && !( this.domain.originalOperationGridData.length > 0 ) ) {
+            if ( self.domain.current.gridData.length == 1 && !( this.domain.selectedWorkOrderData || this.domain.selectedWorkOrderData.routeReleased == "T" ) ) {
                 $log.info( 'noRoutingModal' );
                 super.noRoutingModal( this.parentScope );
             } else {

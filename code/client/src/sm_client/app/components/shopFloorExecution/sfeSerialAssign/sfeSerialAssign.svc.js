@@ -20,11 +20,15 @@ class sfeSerialAssignService {
         return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
 
+    getSerialAssign ( params ) {
+        return this.dataService.getAssignedSerialNumbersForWorkOrder( params ).then ( data => data.data );
+    }
+
     getReassignListColumns ( lang ) {
         return [
             {
                 "alignment": "center",
-                "dataField": 'serialnum',
+                "dataField": 'serialNum',
                 "caption":   lang.SERIAL_NUMBER
             },
             {
@@ -77,8 +81,8 @@ class sfeSerialAssignService {
                 "dataField":          'labelPrinted',
                 "caption":            lang.LABEL_PRINTED,
                 "dataType":           'boolean',
-                "calculateCellValue": function () {
-                    let cellvalue = ( assignGridData.labelPrinted == 'T' || assignGridData.labelPrinted == true ) ? true : false;
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.labelPrinted == 'T' || data.labelPrinted == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
