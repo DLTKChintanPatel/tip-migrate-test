@@ -15,6 +15,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -104,7 +105,7 @@ public class DeviceApprovalDAO {
         return snLowerLevel;
     }
 
-    public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig) throws SQLException {
+    public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig, SnSetup snSetup, Boolean isFromException) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query;
         StringBuilder sql = new StringBuilder(1000);
@@ -149,7 +150,7 @@ public class DeviceApprovalDAO {
             });
         }
 
-        if ((resultList == null || resultList.isEmpty()) && (!nullOrEmpty(snUpperLevel.getWorkOrder()))) {
+        if ((resultList == null || resultList.isEmpty()) && (!nullOrEmpty(snUpperLevel.getWorkOrder())) && !snSetup.getAllowDevApprOpenNc().equals("N") && (!isNull(isFromException) && isFromException)) {
             sql.setLength(0);
             sql.append(baseSql);
             sql.append(" and nc_pn = :NC_PN ");
@@ -174,7 +175,7 @@ public class DeviceApprovalDAO {
             });            
         }
 
-        if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+        if (nullOrEmpty(snUpperLevel.getUlSerialNumber()) && !snSetup.getAllowDevApprOpenNc().equals("N") && (!isNull(isFromException) && isFromException)) {
             if (!nullOrEmpty(snUpperLevel.getUlReceiverNumber())) {
                 resultList = getNcByReceiver(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
@@ -443,27 +444,31 @@ public class DeviceApprovalDAO {
         StringBuilder sb = new StringBuilder(200);
         sb.append("select ri.RISN, ri.RECEIVER_NUM, ");
         sb.append("ri.QTY_ACCEPTED, ri.QTY_REJECTED, ri.DATE_COMPLETED, ");
-        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION ");
+        sb.append("ri.INSP_BY, ri.DATE_INSP, ri.PART_NUMBER, rs.ACTION, rs.LOT_CODE, rs.HEAT_CODE, rs.DATE_CODE, ri.INSP_STATUS, ri.BEGINNING_SN  ");
         sb.append("from RI_RECORD RI, RI_TRANSACT rs ");
         sb.append("where (ri.RECEIVER_NUM = rs.RECEIVER_NUM) ");
         sb.append("and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
         sb.append("and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
         sb.append("and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) { // Check "Prevent Device Approval for Serial Number without Accept RI Disposition", if true then check combinations else no
             sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
         }
-        if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
-            sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
+        if(true){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
+            if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+                sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
+            }
+            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+                sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
+            }
+            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+                sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
+            }
+            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+                sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
+            }
         }
-        if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
-            sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
-        }
-        if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
-            sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
-        }
-        if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
-            sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
-        }
+
+
         if (snUniquePartSerial) {
             sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
         }
@@ -505,6 +510,11 @@ public class DeviceApprovalDAO {
             responseDTO.setDateInsp((Date) receiver[6]);
             responseDTO.setPartNumber((String) receiver[7]);
             responseDTO.setAction((String) receiver[8]);
+            responseDTO.setLotCode((String) receiver[9]);
+            responseDTO.setHeatCode((String) receiver[10]);
+            responseDTO.setDateCode((String) receiver[11]);
+            responseDTO.setInspStatus((String) receiver[12]);
+            responseDTO.setSerialNumber((String) receiver[13]);
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
