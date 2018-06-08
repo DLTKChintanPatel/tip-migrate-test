@@ -1,0 +1,83 @@
+var ProcessMonthlyResults = function () {
+    var self = this;
+    self.name = 'ProcessMonthlyResults';
+    self.title = browser.params.appTitle;
+    self.url = browser.params.baseUrl + browser.params.appUrl + 'processmonthlyresults/';
+    self.scope = $('processmonthlyresults');
+    
+    //Data input section - Shown for all sub-tabs
+    self.bySupplierRadio = self.scope.$('input#bySupplier');
+        self.supplierBySupplierField = self.scope.$('input#supplierBySupp');
+        self.supplierNameBySupplierField = self.scope.$('input#supplierDescriptionBySupplier');
+    self.byPartNumberRadio = self.scope.$('input#byPartNumber');
+        self.supplierByPartNumberField = self.scope.$('input#supplierByPartNum');
+        self.supplierNameByPartNumberField = self.scope.$('input#supplierDescriptionByPartNum');
+        self.partNumberField = self.scope.$('input#partNumber');
+    self.byCommodityCodeRadio = self.scope.$('input#byCommodityCode');
+        self.supplierByCommodityCodeField = self.scope.$('input#supplierByCommodityCode');
+        self.supplierNameByCommodityCodeField = self.scope.$('input#supplierDescriptionByCommodityCode');
+        self.commodityCodeField = self.scope.$('input#commodityCode');
+    self.distributionGroupField = self.scope.$('input#distributionGroup');
+    self.monthField = self.scope.$('input#ratingMonth');
+    self.yearField = self.scope.$('input#ratingYear');
+    self.fromDateField = self.scope.$('input#fromDate');
+    self.toDateField = self.scope.$('input#toDate');
+    self.calculateButton = self.scope.$('button[ng-click="vm.clickCalculate()"]');
+
+    //Navigation
+    self.receivingDeliveryTab = self.scope.$('a#receivingDeliveryTab');
+    self.receivingDeliveryUrl = self.url+'receivingdelivery';
+    self.receivingQualityTab = self.scope.$('a#receivingQualityTab');
+    self.receivingQualityUrl = self.url+'receivingquality';
+    self.poDeliveryTab = self.scope.$('a#poDeliveryTab');
+    self.poDeliveryUrl = self.url+'podelivery';
+    self.correctiveActionTab = self.scope.$('a#correctiveActionTab');
+    self.correctiveActionUrl = self.url+'pmrcorrectiveaction';
+    self.nonconformanceTab = self.scope.$('a#nonconformanceTab');
+    self.nonconformanceUrl = self.url+'pmrnonconformance';
+    self.qualitativeTab = self.scope.$('a#qualitativeTab');
+    self.qualitativeUrl = self.url+'qualitative';
+    self.oneMonthTab = self.scope.$('a#oneMonthTab');
+    self.oneMonthUrl = self.url+'onemonth';
+    self.threeMonthTab = self.scope.$('a#threeMonthTab');
+    self.threeMonthUrl = self.url+'threemonth';
+    self.sixMonthTab = self.scope.$('a#sixMonthTab');
+    self.sixMonthUrl = self.url+'sixmonth';
+    self.twelveMonthTab = self.scope.$('a#twelveMonthTab');
+    self.twelveMonthUrl = self.url+'twelvemonth';
+
+    self.goTo = function() {
+        browser.get(self.receivingDeliveryUrl);
+    };
+
+    //This method needs to be fixed to account for the multiple selection options:
+    self.enterSupplier = function(supplierId) {
+        self.bySupplierRadio.click();
+        self.supplierBySupplierField.click().clear().sendKeys(supplierId);
+    };
+
+    self.enterPartNumber = function(partNumber) {
+        self.byPartNumberRadio.click();
+        self.partNumberField.click().clear().sendKeys(partNumber);
+    };
+
+    self.enterCommodityCode = function(commodityCode) {
+        self.byCommodityCodeRadio.click();
+        self.commodityCodeField.click().clear().sendKeys(commodityCode);
+    };
+
+    self.enterMonth = function(month) {
+        self.monthField.click().clear().sendKeys(month);
+    };
+
+    self.enterYear = function(year) {
+        self.yearField.click().clear().sendKeys(year);
+    }
+
+    self.calculate = function() {
+        browser.wait(self.calculateButton.isDisplayed(), 10000).then(function() {
+            self.calculateButton.click();
+        });
+    };
+};
+module.exports = new ProcessMonthlyResults();
