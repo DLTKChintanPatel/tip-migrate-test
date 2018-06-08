@@ -137,18 +137,24 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
 
     updateDataWithWOStatus(data) {
         this.ipInspectRecordDetailGridData = data.ip;
-        for(let entry of this.ipInspectRecordDetailGridData) {
-            entry.linkedNC = entry.ncNumber != null && entry.ncNumber != "";    
+        if(this.ipInspectRecordDetailGridData) {
+            for(let entry of this.ipInspectRecordDetailGridData) {
+                entry.linkedNC = entry.ncNumber != null && entry.ncNumber != "";    
+            }
         }
         this.testInspectRecordDetailGridData = data.ti;
-        for(let entry of this.testInspectRecordDetailGridData) {
-            entry.linkedNC = entry.defectnum != null && entry.defectnum != "";
+        if(this.testInspectRecordDetailGridData) {
+            for(let entry of this.testInspectRecordDetailGridData) {
+                entry.linkedNC = entry.defectnum != null && entry.defectnum != "";
+            }
         }
         this.nonconformanceGridData = data.nc;
         this.traceableConfigurationGridData = data.tc;
-        for(let entry of this.traceableConfigurationGridData) {
-            entry.completed = entry.isConfigComplete === 'T';
-            entry.approved = entry.deviceApproved === 'T';
+        if(this.traceableConfigurationGridData) {
+            for(let entry of this.traceableConfigurationGridData) {
+                entry.completed = entry.isConfigComplete === 'T';
+                entry.approved = entry.deviceApproved === 'T';
+            }
         }
     }
 
