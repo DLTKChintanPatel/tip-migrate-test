@@ -22,16 +22,16 @@ class IpInspectController extends ComponentController {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope ) {
         super( name, dataService, $state, $q, $scope );
-        this.name = "ipInspect"
+        this.name = "ipInspect";
         this.dataService = dataService;
         this.domain = ipinspectdomain;
         this.ipInspectService = ipinspectservice;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.performNextOperation = null
-        this.inspectionProcessCodeGridContainer ="inspectionProcessCodeGridContainer"
-        this.inspectionProcessCodeGridData = []
-        this.disableProcessCodeDelete = true
+        this.performNextOperation = null;
+        this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
+        this.inspectionProcessCodeGridData = [];
+        this.disableProcessCodeDelete = true;
 
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -849,11 +849,11 @@ class IpInspectController extends ComponentController {
     // Actually create a new IP record
     continueSaveNewIpRecord () {
         var self = this;
-        let processCodeList = []
-        for(let i =0;i<this.inspectionProcessCodeGridData.length;i++){
-            processCodeList.push(this.inspectionProcessCodeGridData[i].processCode)
+        let processCodeList = [];
+        for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
+            processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
         }
-        this.domain.ipDto.processCodeList = processCodeList
+        this.domain.ipDto.processCodeList = processCodeList;
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
@@ -870,7 +870,7 @@ class IpInspectController extends ComponentController {
                             this.ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace( "%1%", data.duplicateWarning.reinspectionWarnData );
                             angular.element( "#inspectionWarning" ).modal( "show" );
                         }
-                    }else {
+                    } else {
                         self.setLookupObj( self.lookUpCreateElementById );
                         self.handleValidationErrors( data.message );
                     }
@@ -1502,7 +1502,7 @@ class IpInspectController extends ComponentController {
 
     isSerialized () {
         if ( this.domain.locus === 'SFE' ) {
-            return this.domain.woInfo.woSerialCount ? true : false ;
+            return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
         } else {
             //TODO figure out for standalone
             return false;
@@ -1697,32 +1697,31 @@ class IpInspectController extends ComponentController {
         angular.element( '#ipTraceabilityModal' ).modal( 'hide' );
     }
 
-    openInpspectionProcessCodeModal() {
+    openInpspectionProcessCodeModal () {
         angular.element( '#inspectionProcessCodeModal' ).modal( 'show' );
-        this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig()
-        if(this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0){
+        this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig();
+        if ( this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0 ) {
             let ipType = this.getIPType( this.newRec.typeCode );
             let params = {
-                partNumber: this.domain.woInfo.partNumber,
-                operationCode: this.domain.step.operationCode,
-                businessUnit: this.userData.businessUnit
-            }
-            this.dataService.getAutoFillingInspectionProcessCodes(params).then(data =>{
-                if(data.data.message){
-                    this.setIpInspectMessage(data.data.message);
-                    angular.element("#ipInspectWarn").modal("show");
-                }
-                else{
-                    if(data.data.processCodeList){
+                "partNumber":    this.domain.woInfo.partNumber,
+                "operationCode": this.domain.step.operationCode,
+                "businessUnit":  this.userData.businessUnit
+            };
+            this.dataService.getAutoFillingInspectionProcessCodes( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.setIpInspectMessage( data.data.message );
+                    angular.element( "#ipInspectWarn" ).modal( "show" );
+                } else {
+                    if ( data.data.processCodeList ) {
                         this.inspectionProcessCodeGridData = data.data.processCodeList;
-                        for(let i=0;i<this.inspectionProcessCodeGridData.length;i++){
+                        for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
                             this.inspectionProcessCodeGridData[i].ipsn = 0;
                             this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
-                            this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true: false;
+                            this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
                         }
                     }
                 }
-            })
+            } );
         }
     }
 
@@ -1732,64 +1731,63 @@ class IpInspectController extends ComponentController {
         this.performNextOperation = this.addProcessCodesToInspectionProcessCode;
     }
 
-    processCodeFindFormGridClickOK(selectedProcessCodeRows){
+    processCodeFindFormGridClickOK ( selectedProcessCodeRows ) {
         angular.element( '#processCodeQuery' ).modal( 'hide' );
-        this.performNextOperation(selectedProcessCodeRows);
+        this.performNextOperation( selectedProcessCodeRows );
     }
 
-    addProcessCodesToInspectionProcessCode(selectedProcessCodeRows){
-        if(selectedProcessCodeRows){
+    addProcessCodesToInspectionProcessCode ( selectedProcessCodeRows ) {
+        if ( selectedProcessCodeRows ) {
             self = this;
             let isProcessCodeExist = false;
-            let duplicateProcessCode = ""
-            parentLoop: for(let j=0;j<selectedProcessCodeRows.length;j++){
-            childLoop:      for(let i=0;i<this.inspectionProcessCodeGridData.length; i++){
-                        if(selectedProcessCodeRows[j].processCode == this.inspectionProcessCodeGridData[i].processCode){
-                            isProcessCodeExist = true
-                            duplicateProcessCode = selectedProcessCodeRows[j].processCode
-                            break parentLoop;
-                        }
+            let duplicateProcessCode = "";
+            parentLoop: for ( let j = 0;j < selectedProcessCodeRows.length;j++ ) {
+                childLoop: for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
+                    if ( selectedProcessCodeRows[j].processCode == this.inspectionProcessCodeGridData[i].processCode ) {
+                        isProcessCodeExist = true;
+                        duplicateProcessCode = selectedProcessCodeRows[j].processCode;
+                        break parentLoop;
+                    }
                 }
             }
 
-            if(isProcessCodeExist){
-                this.setIpInspectMessage(this.vari[0].DUPLICATE_PROCESS_CODE);
-                angular.element("#ipInspectWarn").modal("show");
-            }
-            else{
-                for(let i=0;i<selectedProcessCodeRows.length;i++){
+            if ( isProcessCodeExist ) {
+                this.setIpInspectMessage( this.vari[0].DUPLICATE_PROCESS_CODE );
+                angular.element( "#ipInspectWarn" ).modal( "show" );
+            } else {
+                for ( let i = 0;i < selectedProcessCodeRows.length;i++ ) {
                     let element = {
-                        ipsn: 0,
-                        processCode: selectedProcessCodeRows[i].processCode,
-                        businessUnit: this.userData.businessUnit,
-                        whoModified: this.userData.loginId,
-                        dateModified: null,
-                        ipRecordToProcPk:0,
-                        processDesc: selectedProcessCodeRows[i].processDesc,
-                        processSpec: selectedProcessCodeRows[i].processSpec,
-                        customerApproval: selectedProcessCodeRows[i].customerApproval,
-                        specialProcess: selectedProcessCodeRows[i].specialProcess,
-                        canDelete: true
-                    }
-                    this.inspectionProcessCodeGridData.push(element)
+                        "ipsn":             0,
+                        "processCode":      selectedProcessCodeRows[i].processCode,
+                        "businessUnit":     this.userData.businessUnit,
+                        "whoModified":      this.userData.loginId,
+                        "dateModified":     null,
+                        "ipRecordToProcPk": 0,
+                        "processDesc":      selectedProcessCodeRows[i].processDesc,
+                        "processSpec":      selectedProcessCodeRows[i].processSpec,
+                        "customerApproval": selectedProcessCodeRows[i].customerApproval,
+                        "specialProcess":   selectedProcessCodeRows[i].specialProcess,
+                        "canDelete":        true
+                    };
+                    this.inspectionProcessCodeGridData.push( element );
                 }
             }
         }
     }
 
-    removeProcessCode(){
-        let dataGrid = getGridInstance(this.inspectionProcessCodeGridContainer);
+    removeProcessCode () {
+        let dataGrid = getGridInstance( this.inspectionProcessCodeGridContainer );
         let rowKeys = dataGrid.getSelectedRowKeys();
 
         let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            $log.info('clickDelete row', row);
-            let rIndex = gridGetRowIndexByKey(self.inspectionProcessCodeGridContainer, row);
-            gridDeleteRow(self.inspectionProcessCodeGridContainer, rIndex);
-        });
+        angular.forEach( rowKeys, ( row, key ) => {
+            $log.info( 'clickDelete row', row );
+            let rIndex = gridGetRowIndexByKey( self.inspectionProcessCodeGridContainer, row );
+            gridDeleteRow( self.inspectionProcessCodeGridContainer, rIndex );
+        } );
     }
 
-    getInspectionProcessCodeConfig(){
+    getInspectionProcessCodeConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getInspectionProcessCodeColumns( this.vari[0] );
         gridConfig.bindingOptions = {
@@ -1816,7 +1814,7 @@ class IpInspectController extends ComponentController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.canDeleteProcessCode(e.data);
+            this.canDeleteProcessCode( e.data );
         };
         // gridConfig['onRowRemoving'] = (e) => {
         //     $log.info('onRowRemoving', e);
@@ -1831,57 +1829,54 @@ class IpInspectController extends ComponentController {
         return gridConfig;
     }
 
-    canDeleteProcessCode(processCodeRowData){
-        if(processCodeRowData){
-            if(processCodeRowData.canDelete == true){
-                this.disableProcessCodeDelete = false
-                
+    canDeleteProcessCode ( processCodeRowData ) {
+        if ( processCodeRowData ) {
+            if ( processCodeRowData.canDelete == true ) {
+                this.disableProcessCodeDelete = false;
+            } else {
+                this.disableProcessCodeDelete = true;
             }
-            else{
-                this.disableProcessCodeDelete = true
-            }
-        }
-        else{
-            this.disableProcessCodeDelete = true
+        } else {
+            this.disableProcessCodeDelete = true;
         }
     }
 
-    getInspectionProcessCodeColumns(lang){
+    getInspectionProcessCodeColumns ( lang ) {
         return [
             {
-                "alignment":    "center",
-                "dataField":    "processCode",
-                "caption":      lang.PROCESS_CODE,
+                "alignment": "center",
+                "dataField": "processCode",
+                "caption":   lang.PROCESS_CODE,
             },
             {
-                "alignment":    "center",
-                "dataField":    "processDesc",
-                "caption":      lang.DESCRIPTION,
+                "alignment": "center",
+                "dataField": "processDesc",
+                "caption":   lang.DESCRIPTION,
             },
             {
-                "alignment":    "center",
-                "dataField":    "processSpec",
-                "caption":      lang.SPECIFICATION,
+                "alignment": "center",
+                "dataField": "processSpec",
+                "caption":   lang.SPECIFICATION,
             },
             {
-                "alignment":    "center",
-                "dataField":    "customerApproval",
-                "caption":      lang.CUSTOMER_APPROVAL_VARIFICATION,
+                "alignment": "center",
+                "dataField": "customerApproval",
+                "caption":   lang.CUSTOMER_APPROVAL_VARIFICATION,
             },
             {
-                "alignment":    "center",
-                "dataField":    "specialProcess",
-                "caption":      lang.SPECIAL_PROCESS_SUPPLIER_CODE,
+                "alignment": "center",
+                "dataField": "specialProcess",
+                "caption":   lang.SPECIAL_PROCESS_SUPPLIER_CODE,
             },
             {
-                "alignment":    "center",
-                "dataField":    "whoModified",
-                "caption":      lang.REVISED_BY,
+                "alignment": "center",
+                "dataField": "whoModified",
+                "caption":   lang.REVISED_BY,
             },
             {
-                "alignment":    "center",
-                "dataField":    "dateModified",
-                "caption":      lang.DATE_REVISED,
+                "alignment": "center",
+                "dataField": "dateModified",
+                "caption":   lang.DATE_REVISED,
             }
         ];
     }
@@ -2133,7 +2128,7 @@ class IpInspectController extends ComponentController {
         if ( this.domain.isShopFloorIP && this.domain.clockState ) {
             if ( this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode ) {
                 this.checkClockOn();
-            } else{
+            } else {
                 this.createIPInspect();
             }
         } else {
@@ -2182,7 +2177,7 @@ class IpInspectController extends ComponentController {
                     self.setIpInspectMessage( data.data.message );
                 }
                 angular.element( "#ipInspectWarn" ).modal( "show" );
-            } else{
+            } else {
                 $log.info( "clocked off" );
                 this.getClockState();
             }
@@ -2329,23 +2324,23 @@ class IpInspectController extends ComponentController {
     updateNC ( defects, traceableElements, nonconformanceListDto, ncStatus, ncNumber, businessUnit, loginId, ipsn, inspectionData, selectedNcType ) {
         if ( ncStatus == "NEW" ) {
             //if we are updating a status NEW NC, there is no need to reverse, just add the new defects and serials and open the NC Create screen
-            this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
-                if(response){
-                    this.getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn);
-                    // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType); 
+            this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( response =>{
+                if ( response ) {
+                    this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
+                    // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
                 }
             } );
         } else {
             //if we are updating a non-NEW NC, we need to reverse the NC to status NEW, then add the new defects and serial, then opent the NC Create screen
-            this.dataService.reverseNonconformance(ncNumber, businessUnit, loginId).then(response =>{
-                if(response){
-                     this.dataService.appendToNonconformance(ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub).then(response =>{
-                            this.getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn);
-                            // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);    
-                    });
+            this.dataService.reverseNonconformance( ncNumber, businessUnit, loginId ).then( response =>{
+                if ( response ) {
+                    this.dataService.appendToNonconformance( ncNumber, businessUnit, loginId, ipsn, defects, traceableElements, inspectionData.ipRec.operationCode, inspectionData.ipRec.stepOrder, inspectionData.ipRec.stepOrderSub ).then( response2 =>{
+                        this.getNcRecordInfoAndNavigate( ncNumber, businessUnit, loginId, nonconformanceListDto.ncsn );
+                        // this.navigateToCreate(null, nonconformanceListDto, null, inspectionData, selectedNcType);
+                    } );
                 }
-            });
-        }    
+            } );
+        }
     }
 
     // navigateToCreate(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType){
@@ -2354,12 +2349,12 @@ class IpInspectController extends ComponentController {
     //     this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
     // };
 
-    getNcRecordInfoAndNavigate(ncNumber, businessUnit, loginId, ncsn){
+    getNcRecordInfoAndNavigate ( ncNumber, businessUnit, loginId, ncsn ) {
         let reqParams = {
             "ncnumber":       ncNumber,
             "loginId":        loginId,
             "businessUnit":   businessUnit,
-            "ncsn":           ncsn? ncsn: 0,
+            "ncsn":           ncsn ? ncsn: 0,
             "siteCode":       null,
             "supplierNumber": null,
             "securityGroups": this.userData.securityGroups
@@ -2367,35 +2362,34 @@ class IpInspectController extends ComponentController {
         this.dataService.getNcRecord( reqParams )
             .then( data => {
                 if ( data.data.message ) {
-                    this.setIpInspectMessage(data.data.message);
+                    this.setIpInspectMessage( data.data.message );
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
-                } 
-                else{ 
+                }
+                else {
                     this.navigateToCreate( data.data );
                 }
-            })
+            } );
     }
 
-    navigateToCreate(ncData){
-        let params = { ncData: ncData};
-        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params);
-    };
+    navigateToCreate ( ncData ) {
+        let params = { "ncData": ncData };
+        this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+    }
 
-    createNewNCFromIP(ncNumber, inspectionData, nonconformanceListDto, selectedNcType){
-        let ncQtyNc = 0
-        let ncLotQty = 0
-        let ncInspQty = 0
-        if(inspectionData.ipRec.isSerialized == "T"){
-            for(let i =0; i< nonconformanceListDto.defects.length ;i++){
-                ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty
+    createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType ) {
+        let ncQtyNc = 0;
+        let ncLotQty = 0;
+        let ncInspQty = 0;
+        if ( inspectionData.ipRec.isSerialized == "T" ) {
+            for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
+                ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
             }
-            ncLotQty = nonconformanceListDto.lotQty
-            ncInspQty = ncQtyNc
-        }
-        else{
-            ncQtyNc = nonconformanceListDto.ncQty
-            ncInspQty = nonconformanceListDto.inspectionQty
-            ncLotQty = nonconformanceListDto.lotQty
+            ncLotQty = nonconformanceListDto.lotQty;
+            ncInspQty = ncQtyNc;
+        } else {
+            ncQtyNc = nonconformanceListDto.ncQty;
+            ncInspQty = nonconformanceListDto.inspectionQty;
+            ncLotQty = nonconformanceListDto.lotQty;
         }
         let params = {
             "ncnumber":          "",
@@ -2417,17 +2411,16 @@ class IpInspectController extends ComponentController {
             "isFromSFE":         true,
             "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
         };
-        this.dataService.nonconformanceCreateFromLinked(params).then(data =>{
-            if(data.data.message){
-                this.setIpInspectMessage(data.data.message);
-                angular.element("#ipInspectWarn").modal('show');
+        this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
+            if ( data.data.message ) {
+                this.setIpInspectMessage( data.data.message );
+                angular.element( "#ipInspectWarn" ).modal( 'show' );
+            } else {
+                this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
             }
-            else{
-                this.getNcRecordInfoAndNavigate(data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn);
-            }
-        })
+        } );
     }
-    
+
 
     // navigateToCreate ( ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ) {
     //     var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "fromStateData": ipStateData, "ncType": ncType };
