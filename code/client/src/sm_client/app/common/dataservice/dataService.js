@@ -2695,6 +2695,15 @@ class DataService {
         return this.doPut( 'find/getIpCommonCriteriaList', params );
     }
 
+    //Traceable Configuration
+    getTraceableConfigList ( params ) {
+        return this.doPut( 'tc/list', params );
+    }
+
+    getTraceableConfig ( params ) {
+        return this.doPut( 'tc/get', params );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );

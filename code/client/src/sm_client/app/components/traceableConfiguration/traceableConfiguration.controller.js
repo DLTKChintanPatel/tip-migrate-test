@@ -15,6 +15,8 @@ class TraceableConfigurationController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.domain.isShopFloorTc = ( $state.current.name.includes( 'shopfloorexecution' ) );
     }
 }
 
