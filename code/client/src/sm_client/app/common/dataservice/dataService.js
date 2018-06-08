@@ -59,41 +59,6 @@ class DataService {
         return this.systemDelimiter;
     }
 
-    getSNSessionVariables() {
-        return this.doPut('sn/getSessionVariables', { loginId: this.getUser().getUserData().loginId }).then(resp => {
-            if(resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
-                let parts = resp.data.ldata.split("\r\n");
-                if(parts.length > 0) {
-                    if(parts[parts.length - 1] === "") {
-                        parts.splice(parts.length - 1, 1);
-                    }
-                }
-                let values = {};
-                for(let part of parts) {
-                    let partParts = part.match(/(.*)=(.*)/);
-                    if(partParts && partParts.length == 3) {
-                        values[partParts[1]] = partParts[2];
-                    }
-                }
-                return values;
-            } else {
-                return {};
-            }
-        });
-    }
-
-    setSNSessionVariables(values) {
-        let formattedValues = [];
-        Object.keys(values).forEach(key => {
-            formattedValues.push(`${key}=${values[key]}\r\n`);
-        });
-        let params = {
-            loginId: this.getUser().getUserData().loginId,
-            lData: formattedValues.join("")
-        };
-        return this.doPut('sn/setSessionVariables', params);
-    }
-
     getMRUList ( mapname ) {
         if ( !this.mruMapLoaded ) {
             this.readMRUItems();
