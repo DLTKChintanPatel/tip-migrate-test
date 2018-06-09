@@ -30,6 +30,7 @@ var CommonTools = function() {
         for(x in fields) {
             var elem = eval(page[x]);
             since(page.name+"."+x+": #{message}").expect(elem.getAttribute('value')).toEqual(fields[x]);
+            // console.log("Validated that "+page.name+"."+x+" equals: \'"+fields[x]+"\'");
         }
     };
 
@@ -38,6 +39,7 @@ var CommonTools = function() {
         for(x in checkboxes) {
             var elem = eval(page[x]);
             since(page.name+"."+x+": #{message}").expect(elem.getAttribute('checked')).toEqual(checkboxes[x]);
+            // console.log("Validated that "+page.name+"."+x+" equals: \'"+checkboxes[x]+"\'");
         }
     };
 

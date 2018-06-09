@@ -19,14 +19,36 @@ var TipGrid = function () {
 
         //If passing in data pulled as JSON from node-oracledb, you will have to extract the "rows" JSON object from it - that will be expectedData.
 
-        var tg = $('tipgrid[gridcontainer="'+gridId+'"]');
+        var gridName = '';
+
+        //Not ALL tables are tipgrid elements; this allows you to pass in an element finder that contains the table, 
+        //like a div with an ID, OR a string containing the tipgrid element ID. Then it sets gridName for error messages to reference.
+        if(c.isElementFinder(gridId)) {
+            var tg = gridId;
+            if (gridId.getAttribute('id')) {
+                gridId.getAttribute('id').then(function(text) {
+                    gridName = text;
+                });
+            } else if (gridId.getAttribute('name')) {
+                gridId.getAttribute('name').then(function(text) {
+                    gridName = text;
+                });
+            } else {
+                gridName = 'namelessTable';
+            }
+        } else {
+            var tg = $('tipgrid[gridcontainer="'+gridId+'"]');
+            gridName = gridId;
+        }
+
+        // var tg = $('tipgrid[gridcontainer="'+gridId+'"]');
         var headers = tg.$('tr.dx-header-row').$$('td');
         var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
 
         if(expectedData == 'No data') {
             //TODO Doesn't seem to work right? Or did I fix this?
-            since('Table '+gridId+' is expected to be empty, but is not.').expect(tg.$('span.dx-datagrid-nodata.dx-hidden').isPresent()).toBe(false);
-            // console.log("Grid " + gridId + " is empty.");
+            since('Table '+gridName+' is expected to be empty, but is not.').expect(tg.$('span.dx-datagrid-nodata.dx-hidden').isPresent()).toBe(false);
+            // console.log("Grid " + gridName + " is empty.");
             return;
         } else {
             //BELOW CODE WORKS PERFECTLY; DO NOT TOUCH!
@@ -39,7 +61,7 @@ var TipGrid = function () {
             //console.log(expectedHeaders);
 
             //Makes sure the table has the same number of headers as the expected data:
-            since('Expected #{expected} headers in table '+gridId+', but there are #{actual} headers.').expect(headers.count()).toBe(expectedHeaders.length);
+            since('Expected #{expected} headers in table '+gridName+', but there are #{actual} headers.').expect(headers.count()).toBe(expectedHeaders.length);
 
             //This may look weird, but the below will make sure that all expected headers exist, regardless of the order they appear in on screen.
             //Then, I add the headers in the order they actually appear in on screen to the actualHeaders array for use later.
@@ -48,7 +70,7 @@ var TipGrid = function () {
                 //Added scrollTo because some tables were big enough to be off screen and cause undefined errors
                 c.scrollTo(header);
                 header.getText().then(function(text) {
-                    since('Column header \'#{actual}\' does not exist in expected data set for table '+gridId+'.').expect(expectedHeaders.includes(text)).toBe(true);
+                    since('Column header \'#{actual}\' does not exist in expected data set for table '+gridName+'.').expect(expectedHeaders.includes(text)).toBe(true);
                     actualHeaders.push(text);
                 });
                 //This was how I checked it before, just assuming the order of the columns on screen would match the expected data,
@@ -57,20 +79,39 @@ var TipGrid = function () {
             });
 
             //Check to make sure that the number of rows in the table matches the number of rows in the expected data before continuing:
-            since('Expected #{expected} rows in table '+gridId+', but there are #{actual} rows.').expect(rows.count()).toBe(expectedData.length);
+            since('Expected #{expected} rows in table '+gridName+', but there are #{actual} rows.').expect(rows.count()).toBe(expectedData.length);
 
+//START TEST CODE
+//Need to make this read in each row to a JSON object, use a compare method to find a matching JSON in the tempExpected object, 
+//then shift() that row off afterwards; that way the order of the rows won't matter.
+            // var tempExpected = expectedData;
+
+            // rows.each(function(row, x) {
+            //     var tempRow = row;
+            //     var cells = row.$$('td');
+            //     since('Expected #{expected} cells in row '+(x+1)+' in table '+gridName+', but there are #{actual} cells.').expect(cells.count()).toBe(expectedHeaders.length);
+            //     // cells.each(function(cell, y) {
+            //     //     c.scrollTo(cell);
+            //     //     since('Expected \''+actualHeaders[y]+'\' in row '+(x+1)+' in table '+gridName+' to equal \'#{expected}\', but it equals \'#{actual}\'').expect(cell.getText()).toEqual(temp[x][actualHeaders[y]]);
+            //     // });
+            //     tempExpected.shift();
+            //     console.log("Size of temp JSON array: "+tempExpected.length);
+            // });
+//END TEST CODE
+
+//Original working code below:
             //Check table contents to see if they match with the expected data:
             //TODO Ensure that this can successfully check regardless of row order as well since it can check any header order...
             rows.each(function(row, x) {
                 var cells = row.$$('td');
-                since('Expected #{expected} cells in row '+(x+1)+' in table '+gridId+', but there are #{actual} cells.').expect(cells.count()).toBe(expectedHeaders.length);
+                since('Expected #{expected} cells in row '+(x+1)+' in table '+gridName+', but there are #{actual} cells.').expect(cells.count()).toBe(expectedHeaders.length);
                 cells.each(function(cell, y) {
                     //Added scrollTo because some tables were big enough to be off screen and cause undefined errors
                     c.scrollTo(cell);
                     //This checks cell[x,y] to ensure that the value is the expected data, and uses actualHeaders[y] to ensure it's comparing against the desired column/key.
                     //If you base it on expectedHeaders[y] then you run the risk of comparing a cell value to expected data
                     //  for a different column/key if they are not in the same order as your expected JSON object.
-                    since('Expected \''+actualHeaders[y]+'\' in row '+(x+1)+' in table '+gridId+' to equal \'#{expected}\', but it equals \'#{actual}\'').expect(cell.getText()).toEqual(expectedData[x][actualHeaders[y]]);
+                    since('Expected \''+actualHeaders[y]+'\' in row '+(x+1)+' in table '+gridName+' to equal \'#{expected}\', but it equals \'#{actual}\'').expect(cell.getText()).toEqual(expectedData[x][actualHeaders[y]]);
                     //I was worried that the above line wouldn't necessarily compare every piece of data, but it will because the test will fail 
                     //if there are a different number of rows or headers between the table on screen and the expectedData passed in.
                 });
