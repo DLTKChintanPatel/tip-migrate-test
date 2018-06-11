@@ -44,14 +44,14 @@
         <div id="serialAssign" class="tabcontent white-bk" style="display: block;">
             <div class="row">
                 <span>
-                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
-                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
-                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
-                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoAssign" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
                 </span>
                 <span class="pull-right">
-                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                    <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-click="vm.createSerials()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-click="vm.createSerials()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
                     <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
                     <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
                     <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
@@ -74,7 +74,7 @@
                 <div class="col-md-3">
                     <div class="col-sm-12 pull-right">
                         <br/>
-                        <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('assign')" >{{vm.vari[0].SERIALRANGE }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('assign')" >{{vm.vari[0].SERIALRANGE }}</button>
                     </div>
                     <div class="white-bk col-sm-12">
                         <tipgrid
@@ -97,12 +97,12 @@
                     <input id="reassignCnt" type="number" ng-disabled="!vm.canEditThisPage" ng-model="vm.reassignCount" style="text-align: right;">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-primary-sm" ng-disabled="!vm.canEditThisPage" ng-click="" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-click="" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
                         <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
                         <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
                         <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
-                        <button type="button" class="btn btn-primary-sm" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('reassign')" >{{vm.vari[0].SERIALRANGE }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('reassign')" >{{vm.vari[0].SERIALRANGE }}</button>
                 </span>
             </div>
             <div class="row white-bk">

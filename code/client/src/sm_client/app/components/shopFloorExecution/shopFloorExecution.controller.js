@@ -45,13 +45,14 @@ class ShopFloorExecutionController extends ComponentController {
         this.shopToolsGridData = [];
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.laborType = "REG";
+        this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
         this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
-        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 );
+        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 ) && this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
         this.sfeTestAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
 
         this.domain.sfeOperationsgridCanEdit = false;
@@ -70,7 +71,9 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.domain.fullScreenDisable = true;
         this.isQuickQueryEntry = false;
-
+        // this.domain.witness = {
+        //     loginId,
+        // }
         let self = this;
         if ( this.vari ) {
             if ( this.domain.QEChoices.length == 0 ) {
@@ -95,7 +98,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.getSessionVars();
         this.QEValue = "";
 
-        this.initAttachmentBars();
+        this.initAttachmentBars();        
         this.serialNumbersDisabled = true;
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
@@ -165,8 +168,22 @@ class ShopFloorExecutionController extends ComponentController {
             "viewingDoc":          false
         };
 
+        this.witnessCommentAttachmentSettings = {
+            "isViewOnly":          !this.witnessAuthenticated,
+            "moduleType":          "G",//TODO
+            "canInsertAttachment": !this.witnessAuthenticated,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        }
+
         this.setupAttachBars( this.resultsAttachSettings );
+        this.setupAttachBars( this.witnessCommentAttachmentSettings)
     }
+    
 
     disableSubMenu ( thisScope ) {
         $log.info( "disableSubMenu" );
@@ -763,11 +780,12 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = this.$q.defer();
         $log.info( "loadWoOperationsList" );
         let self = thisScope;
-        if ( selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
+        if ( selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
             let params = {
                 "workOrder":    selectedWorkOrderData.workOrder,
                 "routeRev":     selectedWorkOrderData.routeRev,
                 "businessUnit": this.userData.businessUnit,
+                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             self.opListResPromise = self.dataService.getOperationsList( params ).then( data =>{
                 $log.info( "loadWoOperationsList: ", data );
@@ -2256,6 +2274,67 @@ class ShopFloorExecutionController extends ComponentController {
     // Legend Modal
     openLegendModal () {
         angular.element( "#legendModal" ).modal( "show" );
+    }
+
+    addWitness () {
+        
+        if(this.domain.clockState){
+            this.witnessAuthenticated = false;
+            angular.element( "#witnessModal" ).modal( "show" );
+        } else {
+            this.performClockOn;
+        }
+    }
+    checkWitnessLogin(){
+        if(this.witnessLoginId == this.userData.loginId){
+            angular.element( "#witnessSameUserPrevModal").modal( "show" );
+        }
+    }
+
+    authWitnessLogin(){
+        this.ssoAuth = false;
+        //TODO sso logic
+        if(this.ssoAuth){
+            //TODO when ssoAuth is done, just add in here
+        }else{
+            let params ={
+                "loginId": this.witnessLoginId,
+                "password": this.witnessPassword,//TODO encrypt somehow?
+            };
+            this.dataService.supervisorAuthenticate(params).then(data => {
+                if (data.data.message == "INVALID_LOGIN_PASS") {
+                    this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
+                    angular.element('#warningMess').modal('show');
+                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    this.warningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    angular.element('#warningMess').modal('show');
+                } else if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.witness.loginId = this.witnessLoginId;
+                    this.witnessAuthenticated = true;
+                }
+            });
+        }
+    }
+    clearSameWitnessLogin(){
+        angular.element('#witnessSameUserPrevModal').modal( "hide" );
+        this.witnessLoginId = "";
+        this.witnessPassword = "";
+        angular.element('#witnessLoginId').focus();
+    }
+    cancelAddWitness(){
+        this.witnessAuthenticated = false;
+        this.witnessLoginId = "";
+        this.witnessPassword = "";
+    }
+    completeAddWitness(){
+        //TODO save witness record
+        this.domain.witness.loginId = this.witnessLoginId;
+        this.witnessLoginId = "";
+        this.witnessPassword = "";
+        angular.element('#witnessSameUserPrevModal').modal( "hide" );
     }
 }
 
