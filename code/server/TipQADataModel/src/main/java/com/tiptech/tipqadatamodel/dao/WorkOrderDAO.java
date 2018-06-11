@@ -616,7 +616,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     
-    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev){
+    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu){
         StringBuffer sb = new StringBuffer(11000);
         sb.append("  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n" );
         sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n" );
@@ -707,13 +707,25 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n" );
         sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n" );
         sb.append("           (SELECT MAX(STEP_SN) \n" );
-        sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS \n" );
+        sb.append("            FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS_1 \n" );
         sb.append("            WHERE WORK_ORDER = :workOrder \n" );
-        sb.append("            AND BUSINESS_UNIT = :businessUnit \n" );
+        if(allowQueryLbu) {
+            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit))) \n");
+        } else {
+            sb.append("            AND BUSINESS_UNIT = :businessUnit \n" );
+        }
         sb.append("            AND ROUTE_REV <= :routeRev \n" );
         sb.append("            GROUP BY GROUP_ID) \n" );
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder) \n" );
-        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n" );
+        if(allowQueryLbu) {
+            sb.append("            AND ((G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) OR \n");
+            sb.append("                 (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN \n");
+            sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit))) \n");
+        } else {
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n" );
+        }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n" );
         sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
         String sql = sb.toString();

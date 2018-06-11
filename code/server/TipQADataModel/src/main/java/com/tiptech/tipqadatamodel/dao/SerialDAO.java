@@ -284,11 +284,9 @@ public class SerialDAO extends BaseDAO {
         query.setParameter( "serialNum", serialNum );
         query.setParameter( "operation", opCode );
         
-        //long result = ((BigDecimal) query.uniqueResult()).longValueExact();
-        Object result = (Number) query.uniqueResult();
-        long lResult = Long.parseLong(result.toString());
+        long result = ((Number) query.uniqueResult()).longValue();
         
-        return lResult;
+        return result;
     }
 
     public IntSnTransTmp getLastSnTransTmp ( List<String> buList, List<String> partList, String serialNum ) throws Exception {

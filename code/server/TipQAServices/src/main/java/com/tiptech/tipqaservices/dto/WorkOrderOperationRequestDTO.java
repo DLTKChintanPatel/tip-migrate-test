@@ -32,7 +32,6 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
         this.routeRev = routeRev;
     }
     
-    
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
