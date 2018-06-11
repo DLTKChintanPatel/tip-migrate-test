@@ -120,7 +120,7 @@ class documentViewerQueryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'ulBomRev',
+                "dataField": 'ulRev',
                 "caption":   lang.CONFIGURATION_REVISION
             },
             {
