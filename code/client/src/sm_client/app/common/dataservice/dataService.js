@@ -487,6 +487,10 @@ class DataService {
         return this.doPut( 'ip/update', params );
     }
 
+    getAutoFillingInspectionProcessCodes ( params ) {
+        return this.doPut( 'ip/getAutoFillingInspectionProcessCodes', params );
+    }
+
     findFaiIpRecords ( params ) {
         return this.doPut( 'ip/findFaiRecord', params );
     }
@@ -782,8 +786,8 @@ class DataService {
         return this.doPut( 'getNonconformanceList', request );
     }
 
-    getNonconformanceList(params) {
-        return this.doPut('getNonconformanceList', params);
+    getNonconformanceList ( params ) {
+        return this.doPut( 'getNonconformanceList', params );
     }
 
     //Stop NonconformanceListController
@@ -1089,7 +1093,8 @@ class DataService {
             "traceableElements": traceableElements,
             "operationCode":     operationCode,
             "stepOrder":         stepOrder,
-            "stepOrderSub":      stepOrderSub
+            "stepOrderSub":      stepOrderSub,
+            "isFromSFE":         true
         };
         return this.doPut( 'appendToNonconformance', params, true );
     }
@@ -2690,6 +2695,15 @@ class DataService {
         return this.doPut( 'find/getIpCommonCriteriaList', params );
     }
 
+    //Traceable Configuration
+    getTraceableConfigList ( params ) {
+        return this.doPut( 'tc/list', params );
+    }
+
+    getTraceableConfig ( params ) {
+        return this.doPut( 'tc/get', params );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
@@ -2768,7 +2782,9 @@ class DataService {
 
     getNonconformList ( params ) {
         return this.doPut( '/nc/getNonconformList', params );
-    } getAllCustomElements ( params ) {
+    } 
+    
+    getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 
@@ -2788,7 +2804,11 @@ class DataService {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params);
+        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+    }
+
+    getWorkOrder ( params ) {
+        return this.doPut( 'getWorkOrder', params );
     }
 
     static factory ( $q, $http, restService ) {

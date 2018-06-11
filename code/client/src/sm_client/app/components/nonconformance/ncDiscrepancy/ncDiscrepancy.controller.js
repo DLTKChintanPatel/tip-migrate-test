@@ -12,6 +12,7 @@ class ncDiscrepancyController extends NonconformanceController {
     constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
+        this.$stateParams = $stateParams
         this.name = 'ncDiscrepancy';
         this.domain = nonconformancedomain;
         this.ncDiscrepancyService = ncDiscrepancyService;
@@ -51,6 +52,11 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.setNcData( this.dataService.getNcData() );
             this.domain.setSiStateData( this.siState );
             this.domain.setSelectedListRow( this.dataService.getNcData().ncRecord );
+            this.domain.selectedListRow.isNcViewOnly = false;
+        }
+        else if(this.$state.previousState.name == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+            this.domain.setNcData(this.$stateParams.ncData)
+            this.domain.setSelectedListRow(this.domain.getNcData().ncRecord)
             this.domain.selectedListRow.isNcViewOnly = false;
         }
 
@@ -1061,6 +1067,9 @@ class ncDiscrepancyController extends NonconformanceController {
             this.$state.go( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        }
+        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
         }
     }
 

@@ -205,6 +205,13 @@
                     {{vm.vari[0].ORDER_STATUS}}
                 </a>
         </li>
+        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined">
+            <a id="traceableConfig" ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CONFIGURATION}}
+            </a>
+        </li>
+        
     </ul>
 </div>
 </div>

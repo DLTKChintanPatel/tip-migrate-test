@@ -30,7 +30,9 @@ class IpInspectListController extends IpInspectController {
                 this.domain.clockState = this.domain.externalDomain.clockState;
                 this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
             }
-            if ( this.domain.externalDomain.current && this.domain.externalDomain.current.gridResults ) {
+            if ( this.domain.externalDomain.selectedWorkOrderData ) {
+                this.domain.woInfo = this.domain.externalDomain.selectedWorkOrderData;
+            } else if ( this.domain.externalDomain.current && this.domain.externalDomain.current.gridResults ) {
                 this.domain.woInfo = this.domain.externalDomain.current.gridResults[this.domain.externalDomain.current.recordIndex];
             }
         } else {

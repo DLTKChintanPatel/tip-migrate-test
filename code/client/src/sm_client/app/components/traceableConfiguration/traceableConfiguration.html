@@ -1,0 +1,17 @@
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="caList" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.traceableconfiguration.tclist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.traceableconfiguration.tcdetail" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].DETAILS}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

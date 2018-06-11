@@ -10,7 +10,7 @@ class ncClosureController extends NonconformanceController {
     constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
-        this.siState = this.domain.getSiStateData();
+        // this.siState = this.domain.getSiStateData();
         this.processClick = false;
         this.name = 'ncClosure';
         this.ncClosureService = ncClosureService;
@@ -443,6 +443,9 @@ class ncClosureController extends NonconformanceController {
             this.$state.go( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        }
+        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
 

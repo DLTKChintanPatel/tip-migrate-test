@@ -41,6 +41,10 @@ class ItemMasterControlFormController extends ComponentController {
 
     btnOkClick() {
         this.clearData();
+        if (typeof parentScope.itemMasterClickOk === "function")
+        {
+            parentScope.itemMasterClickOk();
+        }
     }
 
     btnNoClick() {

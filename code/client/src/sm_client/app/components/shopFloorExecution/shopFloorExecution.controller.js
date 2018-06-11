@@ -19,8 +19,8 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "someDate:", someDate.toJSON() );
         let nextDate = new Date( someDate.toJSON() );
         $log.info( "nextDate:", nextDate );
-        if(this.domain.sfeClockState){
-            if(this.domain.sfeClockState.transactType == "O"){
+        if ( this.domain.sfeClockState ) {
+            if ( this.domain.sfeClockState.transactType == "O" ) {
                 this.clockOnActive = false;
             }
         }
@@ -51,9 +51,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
-        this.sfeIPAccess = this.userHasFormAccess( this.userData.menuAccessMap.IPfrmIpInspect4 );
-        this.sfeNCAccess = this.userHasFormAccess( this.userData.menuAccessMap.NCfrmNcProcess65 );
-        this.sfeTestAccess = this.userHasFormAccess( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
+        this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
+        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 ) && this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
+        this.sfeTestAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
 
         this.domain.sfeOperationsgridCanEdit = false;
 
@@ -141,9 +141,13 @@ class ShopFloorExecutionController extends ComponentController {
 */
     }
 
-    userHasFormAccess ( formAccess ) {
+    userCanViewPage ( formAccess ) {
         // Only show if user has edit or view access to form, individual controllers should handle edit/viewonly functionality
         return ( formAccess && ( formAccess.accessType == 'E' || formAccess.accessType == 'V' ) ) ? true : false;
+    }
+
+    userCanEditPage ( formAccess ) {
+        return ( formAccess && formAccess.accessType == 'E' ) ? true : false;
     }
 
     woIsEditable ( parentScope ) {
@@ -398,7 +402,7 @@ class ShopFloorExecutionController extends ComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             let selectedRow;
     	    if ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord ) {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
@@ -776,11 +780,12 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = this.$q.defer();
         $log.info( "loadWoOperationsList" );
         let self = thisScope;
-        if ( selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
+        if ( selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
             let params = {
                 "workOrder":    selectedWorkOrderData.workOrder,
                 "routeRev":     selectedWorkOrderData.routeRev,
                 "businessUnit": this.userData.businessUnit,
+                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             self.opListResPromise = self.dataService.getOperationsList( params ).then( data =>{
                 $log.info( "loadWoOperationsList: ", data );
@@ -892,7 +897,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.userHasSkill = true;
 
                     if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
-                        if ( selectedRow.operationStatus != "C"  && self.domain.selectedWorkOrderData.rstatus != "I") {
+                        if ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" ) {
                             //process
                             self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                             self.domain.currentOperationInfo.isOperationEditable = true;
@@ -1279,7 +1284,7 @@ class ShopFloorExecutionController extends ComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             var dataGrid = getGridInstance( self.viewClockedTimeContainer );
             // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
