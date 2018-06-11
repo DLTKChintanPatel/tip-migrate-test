@@ -2348,3 +2348,6 @@ UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING = Warning: Receipt records exist with 
 SHOW_WHERE_USED = Show Where Used
 PARENT_DOC = Parent Document
 OWNED_BY_PARENT = Owned by Parent
+NC_INVEST_REQUIRED = Investigation Text is required before continuing
+NC_MATCHING_DISCREPANCY_LETTER = Cannot delete this letter as one or more disposition records exist.  You must first delete the associated disposition records in order to delete this letter
+TOOL_USAGE = Tool Usage
