@@ -2782,8 +2782,8 @@ class DataService {
 
     getNonconformList ( params ) {
         return this.doPut( '/nc/getNonconformList', params );
-    } 
-    
+    }
+
     getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
