@@ -71,9 +71,14 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.domain.fullScreenDisable = true;
         this.isQuickQueryEntry = false;
-        // this.domain.witness = {
-        //     loginId,
-        // }
+        if(!this.domain.witness){
+            this.domain.witness = {
+                "loginId": "",
+            }
+        }
+        this.witnessSkillLevelList = [];
+        this.opValidateSkillFor ="";
+        
         let self = this;
         if ( this.vari ) {
             if ( this.domain.QEChoices.length == 0 ) {
@@ -914,7 +919,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
                         self.domain.userHasSkill = false;
-                        self.openSkillLevelModal( data, self );
+                        self.openSkillLevelModal( data, self, 'USER' );
                         self.disableSubMenu( self );
                     }
                 } else {
@@ -968,11 +973,12 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.viewTimeDisabled = !isEnabled;
     }
 
-    openSkillLevelModal ( data, thisScope ) {
+    openSkillLevelModal ( data, thisScope, validFor ) {
         thisScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         thisScope.skillLevelWarning = thisScope.skillLevelWarning.replace( "%1%", data.operationRecord.operationCode );
         angular.element( "#skillLevelModal" ).modal( "show" );
         thisScope.skillLevelInfoGridData = [];
+        this.opValidateSkillFor = validFor;
         if ( data.userRequiredSkillLevelAccessInfo ) {
             thisScope.skillLevelInfoGridData = data.userRequiredSkillLevelAccessInfo;
         }
@@ -1023,7 +1029,12 @@ class ShopFloorExecutionController extends ComponentController {
         ];
         return columns;
     }
-
+    skillLevelValidationCancel(){
+        angular.element( "#skillLevelModal" ).modal( "hide" );
+        if(this.opValidateSkillFor == "WITNESS"){
+            this.cancelAddWitness();
+        }
+    }
     openSupervisorOverrideModal () {
         this.errorMessageShow = false;
         this.supervisorLoginId = "";
@@ -1286,7 +1297,6 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = getGridInstance( self.viewClockedTimeContainer );
-            // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -2325,17 +2335,62 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#witnessLoginId').focus();
     }
     cancelAddWitness(){
+        angular.element('#witnessModal').modal( "hide" );
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
     }
-    completeAddWitness(){
+
+    validateAndCompleteAddWitness(){
         //TODO save witness record
+        this.validateWitnessSkillLevel();
+        if(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S'){
+            this.validateWitnessSkillLevel();            
+        }else{
+            this.completeAddWitness();
+        }
+    }
+
+    completeAddWitness(){
         this.domain.witness.loginId = this.witnessLoginId;
         this.witnessLoginId = "";
         this.witnessPassword = "";
         angular.element('#witnessSameUserPrevModal').modal( "hide" );
     }
+
+    validateWitnessSkillLevel(){
+        let currentOpStep = this.domain.currentOperationInfo.woOperationStepRecord
+        if(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S'){
+            let params = {
+                "operationCode":      currentOpStep.operationCode,
+                "businessUnit":       this.userData.businessUnit,
+                "masterBusinessUnit": this.userData.masterBusinessUnit,
+                "loginid":            this.witnessLoginId,
+                "workOrder":          this.domain.selectedWorkOrderData.workOrder,
+                "stepOrder":          currentOpStep.stepOrder ? currentOpStep.stepOrder.toString() : "",
+                "stepOrderSub":       currentOpStep.stepOrderSub ? currentOpStep.stepOrderSub.toString() : "",
+            };
+            this.shopFloorExecutionService.validateUserSkillLevelForOperation().then(data => {
+                this.witnessSkillLevelList = [];
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.openWarningModel();
+                    return false;
+                }
+                else if(!data.hasSkills){
+                    this.warningMessage = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
+                    this.witnessSkillLevelList = data.userRequiredSkillLevelAccessInfo;
+                    this.openSkillLevelModal( data, this, 'WITNESS' );
+                }else{
+                    this.completeAddWitness();
+                }
+            });
+        }else{
+           this.completeAddWitness();
+        }
+
+    }
 }
+
 
 export default ShopFloorExecutionController;
