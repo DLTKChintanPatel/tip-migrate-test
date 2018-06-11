@@ -2563,6 +2563,10 @@ class DataService {
         return this.doPut( 'sf/pwAdmin', params );
     }
 
+    getDmPwAdmin ( params ) {
+        return this.doPut( 'dm/pwAdmin', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -2828,7 +2832,7 @@ class DataService {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+        return this.doPut( '/dv/dmDocumentList', params );
     }
 
     getWorkOrder ( params ) {

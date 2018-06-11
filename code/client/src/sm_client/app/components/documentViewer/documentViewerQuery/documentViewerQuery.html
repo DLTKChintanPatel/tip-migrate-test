@@ -74,10 +74,10 @@
                 <label for="priorityRating">{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.priorityRating">
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.docSuperseded" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
+                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.docSuperseded" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.dmPwadmin.alwSupersededDocPrint == 'F'" /><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
+                    <input type="checkbox" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.dmPwadmin.alwObsoleteDocPrint == 'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
                     <input type="checkbox" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>
