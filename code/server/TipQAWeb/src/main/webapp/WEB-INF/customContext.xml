@@ -105,6 +105,7 @@
         <property name="defaultProfileOptions">
             <bean class="org.springframework.security.saml.websso.WebSSOProfileOptions">
                 <property name="includeScoping" value="false"/>
+                <property name="forceAuthN" value="true"/>
             </bean>
         </property>
     </bean>
