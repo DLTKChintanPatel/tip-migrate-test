@@ -17,7 +17,10 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
         this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
         var self = this;
+        this.snUpperLevel = {};
         this.tcLowerLevelList = [];
+        this.upperLevelComments = "";
+        this.lowerLevelComments = "";
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
@@ -53,8 +56,66 @@ class TcDetailController extends TraceableConfigurationController {
 
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(self.vari);
         this.getTcLowerLevelList();
+        this.initAttachmentBars();
+        this.applyMenuItemAccess();
         this.activate();
     }
+
+    initAttachmentBars () {
+        this.upperLevelTextArea = {
+            "id":            "upperLevelTextArea",
+            "isReadOnly":    false,
+            "dataSource":    this,
+            "bindValue":     "upperLevelComments",
+            "ngChangeEvent": "updateUpperLevelCommentsText"
+        };
+
+        this.lowerLevelTextArea = {
+            "id":            "lowerLevelTextArea",
+            "isReadOnly":    false,
+            "dataSource":    this,
+            "bindValue":     "lowerLevelComments",
+            "ngChangeEvent": "updateLowerLevelCommentsText"
+        };
+
+        
+        this.upperLevelAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.lowerLevelComments = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.upperLevelAttachSettings );
+        this.setupAttachBars( this.lowerLevelComments );
+    }
+
+    applyMenuItemAccess () {
+        if ( !this.userData.menuAccessMap.SNfrmSnConfiguration20 ) {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType == "E" ) {
+            this.isScreenViewOnly = false;
+        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration20.accessType == "V" ) {
+            this.isScreenViewOnly = true;
+        }
+    }
+
 
     getLowerLevelGridConfig ( vari ) {
         let self = this;
@@ -68,9 +129,9 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelGridContainer );
+        gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelGridContainer, this.gridConfigList, this.vari[0] );
+            getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
         };
         return gridConfig;
     }
@@ -89,6 +150,7 @@ class TcDetailController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     } else {
                         this.tcLowerLevelList = data.lowerConfigurationList;
+                        this.snUpperLevel = data.snUpperLevel;
                     }
                 } );
         }
