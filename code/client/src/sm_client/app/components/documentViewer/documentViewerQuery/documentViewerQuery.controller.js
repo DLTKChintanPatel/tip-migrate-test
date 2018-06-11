@@ -52,6 +52,13 @@ class DocumentViewerQueryController extends DocumentViewerController {
     activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
+        if(this.domain.getDmPwadmin()){
+            this.dmPwadmin = this.domain.getDmPwadmin();
+        }
+        else{
+            this.getPwadmin();
+        }
+        
        
     }
 
@@ -189,6 +196,25 @@ class DocumentViewerQueryController extends DocumentViewerController {
             default:
         }
     }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setDmPwadmin( data.data.dmPwadmin );
+                    this.dmPwadmin = data.data.dmPwadmin;
+                }
+            } );
+    }
+
 
 
 
