@@ -220,7 +220,7 @@ public class TestInspectValidateService {
             //check it's a Non serialized and the param is on
             if("F".equals(itemMaster.getTraceBySerialNumber()) && "T".equals(gOperation.getPreventIfPriorIncomplete())){
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
-                WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), businessUnits, record.getRouteRev());
+                WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit(), businessUnits, record.getRouteRev(), false);
                 int prevInspQty = 0;
                 for (WorkOrderOperationsResponseDTO workOrderOperation : operationList.getWorkOrderOperationsList()) {
                     if(!requestDTO.getOperationCode().equals(workOrderOperation.getOperationCode())){
