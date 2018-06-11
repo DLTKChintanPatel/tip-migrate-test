@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -207,7 +208,7 @@ public class ItemDAO extends BaseDAO {
         return snUpperLevel;
     }
 
-    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
+    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" SELECT SN_LOWER_LEVEL.LL_ULSN, SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, ");
         sb.append(" SN_LOWER_LEVEL.LL_CUST_CODE, SN_LOWER_LEVEL.LLSN, SN_LOWER_LEVEL.LL_PART_REVISION, ");
@@ -233,11 +234,12 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL.DATE_QA_CONFIRMED, SN_LOWER_LEVEL.WHO_QA_CONFIRMED, SN_LOWER_LEVEL.DRAWING_REV, ");
         sb.append(" SN_LOWER_LEVEL.DRAWING_NUMBER, SN_LOWER_LEVEL.SUPPLIER, SN_LOWER_LEVEL.FAI_NUMBER, ");
         sb.append(" SN_LOWER_LEVEL.CUSTOMER_REPORTABLE, SN_LOWER_LEVEL.LL_PART_PLANNER, SN_LOWER_LEVEL.PHANTOM_NEXT_ASSEMBLY, ");
-        sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC, SN_LOWER_LEVEL.TOTAL_QUANTITY ");
+        sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC, SN_LOWER_LEVEL.TOTAL_QUANTITY, ");
+        sb.append(" G_ITEM_MASTER.PART_CRITICALITY_CODE, G_ITEM_MASTER.EXTERNALLY_MANAGED ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN G_ITEM_MASTER ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)  ");
-        sb.append("        AND (SN_LOWER_LEVEL.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT)   ");
+        sb.append("        AND (SN_LOWER_LEVEL.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
         sb.append("   AND SN_LOWER_LEVEL.UL_REV = :UL_REV ");
         sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :BUSINESS_UNIT ");
@@ -246,6 +248,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
         query.setParameter("LL_ULSN", ulsn);
         query.setParameter("UL_REV", ulRev);
 
@@ -859,5 +862,175 @@ public class ItemDAO extends BaseDAO {
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
+    
+    public List<String> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT i.ipsn  \n");
+        sb.append("FROM ip_record i, ip_transact ism  \n");
+        sb.append("WHERE i.business_unit = :businessUnit  \n");
+        sb.append("AND i.business_unit = ism.business_unit  \n");
+        sb.append("AND i.ipsn = ism.ipsn  \n");
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND ism.serial_num = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND ism.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND ism.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND ism.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+        List<String> result = query.getResultList();
+        
+        return result;
+    }
+    
+    public List<String> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT n.ncsn  \n");
+        sb.append("FROM nonconform n, nc_serial_master nsm  \n");
+        sb.append("WHERE n.business_unit = :businessUnit  \n");
+        sb.append("AND n.business_unit = nsm.business_unit  \n");
+        sb.append("AND  n.ncsn = nsm.ncsn  \n");
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND nsm.sn = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND nsm.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND nsm.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND nsm.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+        List<String> result = query.getResultList();
+ 
+        return result;
+    }
+    
+    public List<String> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT r.risn  \n");
+        sb.append("FROM ri_record r, ri_transact rsm  \n");
+        sb.append("WHERE r.business_unit = :businessUnit  \n");
+        sb.append("AND r.business_unit = rsm.business_unit  \n");
+        sb.append("AND r.receiver_num = rsm.receiver_num  \n");
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND rsm.beginning_sn = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND rsm.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND rsm.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND rsm.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+        List<String> result = query.getResultList();
+        
+        return result;
+    }
+    
+    public List<String> getTi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT t.snsn  \n");
+        sb.append("FROM sn_trans_hist t  \n");
+        sb.append("WHERE t.business_unit = :businessUnit  \n");
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND t.serialnum = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND t.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND t.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND t.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+        List<String> result = query.getResultList();
+        
+        return result;
     }
 }
