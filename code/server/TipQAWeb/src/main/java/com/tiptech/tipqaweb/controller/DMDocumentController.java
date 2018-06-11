@@ -8,6 +8,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.List;
@@ -38,7 +40,7 @@ public class DMDocumentController {
         DmDocumentListResultDTO response = null;
         List<DmDocumentResultDTO> resultList = null;
         try {
-            if (req != null && req.validate()) {
+            if (req.validate()) {
                 response = new DmDocumentListResultDTO();
                 resultList = dmDocumentService.getDmDocumentList(req);
                 response.setResultList(resultList);
@@ -46,6 +48,23 @@ public class DMDocumentController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentListResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    dmPwAdminResponseDTO getDmadmin(@RequestBody pwAdminRequestDTO request) {
+        dmPwAdminResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = dmDocumentService.getPwadmin(request);
+            }
+        } catch (Exception e) {
+            response = new dmPwAdminResponseDTO();
+            //System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
