@@ -272,7 +272,7 @@ public class OperationCodeService {
         }
     }
     
-    public SaveOperationCodeResponseDTO copyOpeartionCodeData(CopyOperationCodeRequestDTO request) throws SQLException{
+    public SaveOperationCodeResponseDTO copyOperationCodeData(CopyOperationCodeRequestDTO request) throws SQLException{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
