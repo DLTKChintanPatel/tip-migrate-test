@@ -671,7 +671,7 @@ class ncDispositionController extends NonconformanceController {
                 }
 
                 if ( self.lookUpUIElementById.ncInvestigation.isVisible ) {
-                    if ( self.isRequired( "ncInvestigation", self.ncLineItem.ncInvestigation, self.vari[0].INVESTIGATION_REQUIRED ) ) {
+                    if ( self.isRequired( "ncInvestigation", self.ncLineItem.ncInvestigation, self.vari[0].NC_INVEST_REQUIRED ) ) {
                         return false;
                     } else if ( self.ncType.mustEnterInvestigation == "M" && self.isNullOrEmpty( self.ncLineItem.ncInvestigation ) ) {
                         if ( !self.userClickedOkayForNcInvestWarning.includes( i ) ) {
