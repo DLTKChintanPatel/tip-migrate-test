@@ -2354,7 +2354,7 @@ class IpInspectController extends ComponentController {
             "ncnumber":       ncNumber,
             "loginId":        loginId,
             "businessUnit":   businessUnit,
-            "ncsn":           ncsn ? ncsn: 0,
+            "ncsn":           ncsn ? ncsn : 0,
             "siteCode":       null,
             "supplierNumber": null,
             "securityGroups": this.userData.securityGroups
@@ -2364,8 +2364,7 @@ class IpInspectController extends ComponentController {
                 if ( data.data.message ) {
                     this.setIpInspectMessage( data.data.message );
                     angular.element( '#ipInspectWarn' ).modal( 'show' );
-                }
-                else {
+                } else {
                     this.navigateToCreate( data.data );
                 }
             } );
@@ -2420,7 +2419,6 @@ class IpInspectController extends ComponentController {
             }
         } );
     }
-
 
     // navigateToCreate ( ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, ncType ) {
     //     var params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "fromStateData": ipStateData, "ncType": ncType };

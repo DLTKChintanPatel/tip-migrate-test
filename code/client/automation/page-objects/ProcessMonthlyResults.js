@@ -6,16 +6,19 @@ var ProcessMonthlyResults = function () {
     self.scope = $('processmonthlyresults');
     
     //Data input section - Shown for all sub-tabs
+    self.supplierId = self.scope.$('input[ng-model="vm.supplier"]');
+    self.supplierDescription = self.scope.$('input[ng-model="vm.supplierDescription"]');
+
     self.bySupplierRadio = self.scope.$('input#bySupplier');
         self.supplierBySupplierField = self.scope.$('input#supplierBySupp');
-        self.supplierNameBySupplierField = self.scope.$('input#supplierDescriptionBySupplier');
+        self.supplierDescriptionBySupplierField = self.scope.$('input#supplierDescriptionBySupplier');
     self.byPartNumberRadio = self.scope.$('input#byPartNumber');
         self.supplierByPartNumberField = self.scope.$('input#supplierByPartNum');
-        self.supplierNameByPartNumberField = self.scope.$('input#supplierDescriptionByPartNum');
+        self.supplierDescriptionByPartNumberField = self.scope.$('input#supplierDescriptionByPartNum');
         self.partNumberField = self.scope.$('input#partNumber');
     self.byCommodityCodeRadio = self.scope.$('input#byCommodityCode');
         self.supplierByCommodityCodeField = self.scope.$('input#supplierByCommodityCode');
-        self.supplierNameByCommodityCodeField = self.scope.$('input#supplierDescriptionByCommodityCode');
+        self.supplierDescriptionByCommodityCodeField = self.scope.$('input#supplierDescriptionByCommodityCode');
         self.commodityCodeField = self.scope.$('input#commodityCode');
     self.distributionGroupField = self.scope.$('input#distributionGroup');
     self.monthField = self.scope.$('input#ratingMonth');

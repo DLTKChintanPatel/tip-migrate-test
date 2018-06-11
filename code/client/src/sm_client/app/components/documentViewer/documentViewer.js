@@ -9,7 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import documentViewerService from './documentViewer.svc';
 import documentViewerQuery from './documentViewerQuery/documentViewerQuery';
-/// import auditResult from './auditResult/auditResult';
+import documentViewerList from './documentViewerList/documentViewerList';
 import documentViewerDomain from './documentViewer.domain';
 
 import 'angular-ui-sortable';
@@ -18,6 +18,7 @@ let documentViewer = angular.module('app.documentviewer', [
     'ui.router',
     'ui.bootstrap',
     documentViewerQuery.name,
+    documentViewerList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

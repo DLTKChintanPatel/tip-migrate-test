@@ -237,8 +237,10 @@ class IpInspectInspectController extends IpInspectController {
                         e.cancel = true;
                     }
                     e.row.data.attribute = args.value;
-                    self.setHasChanged();
-                    self.recordEdited = true;
+                    if ( args.value != args.previousValue ) {
+                        self.setHasChanged();
+                        self.recordEdited = true;
+                    }
                 };
             }
 
@@ -1051,7 +1053,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     saveRow ( rowData ) {
-        $log.info( 'saveRow' );
+        $log.info( 'saveRow', rowData );
 
         let saveInspectionRowRequestDTO = {
             "ipsn":                this.inspectionData.ipRec.ipsn,
@@ -1100,6 +1102,7 @@ class IpInspectInspectController extends IpInspectController {
             saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
             rowData = angular.merge( {}, saveChecks, rowData ); //set some defaults.
+            $log.info( "rowData: ", rowData );
             saveInspectionRowRequestDTO.ipCrit.push( rowData );
         }
         $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );

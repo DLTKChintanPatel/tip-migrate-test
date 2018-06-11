@@ -205,7 +205,7 @@
                     {{vm.vari[0].ORDER_STATUS}}
                 </a>
         </li>
-        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined">
+        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined && vm.snTcAccess">
             <a id="traceableConfig" ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CONFIGURATION}}
@@ -230,6 +230,7 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.toolUsageDisabled" ng-click="vm.toolUsage()"> {{ vm.vari[0].TOOL_USAGE }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
         </div>
         <div class=" col-md-offset-2 col-md-3 col-sm-4 ">
             <!-- enable -->
@@ -288,7 +289,7 @@
 </div>
 
 <!-- Skill Level Warning Modal -->
-<div class="modal" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -300,8 +301,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.skillLevelValidationCancel()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-hide="vm.opValidateSkillFor=='WITNESS'"data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
             </div>
         </div>
     </div>
@@ -324,7 +325,6 @@
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
                         <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
-                    </div
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -560,7 +560,7 @@
     </div>
 </div>
 <!-- info Model -->
-<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -675,5 +675,72 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].OPERATION_WITNESS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="tipitem margin-betn-divs">
+                    <div style="padding-bottom:10px;" ng-hide="vm.witnessAuthenticated">
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-2">
+                                <label>{{ vm.vari[0].LOGIN_ID }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" id="witnessLoginId" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()" class="form-control">
+                            </div>
+                            <div class="col-sm-2">
+                                <label>{{ vm.vari[0].PASSWORD }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="password" ng-model="vm.witnessPassword" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-hide="vm.witnessAuthenticated">
+                        <iframe src="https://www.bing.com" style="width:100%; height:300px">
+                            <!-- THIS IS AN IFRAME PLACEHOLDER.. enjoy bing because google won't allow iframes-->
+                            <p>Your browser does not support iframes.</p>
+                        </iframe>
+                    </div>
+                    <label ng-hide="!vm.witnessAuthenticated">Authentication Successful</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class=" col-sm-offset-9 col-sm-2">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                        <textarea  class="form-control" rows="6" ng-model="vm.witnessComments" ng-disabled="true" ng-change="TODO vm.updateResultText()"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.witnessCommentAttachmentSettings" ng-disabled="true" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.witnessAuthenticated" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- witness same as user error modal-->
+<div class="modal2 fade" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].WITNESS_CANNOT_BE_SAME_USER}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clearSameWitnessLogin()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
