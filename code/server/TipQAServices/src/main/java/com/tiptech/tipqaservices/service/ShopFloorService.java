@@ -322,17 +322,17 @@ public class ShopFloorService {
         return response;
     }
     
-    private SupervisorAuthenticateResponseDTO completeSupervisorValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
+    private void completeSupervisorValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
         if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( acIds.getLoginid(), req.getPassword(), acIds ) ) {
                 response.setMessage( "INVALID_LOGIN_PASS" );
                 businessUnitDAO.setLoginSuccess( acIds.getLoginid(), false );
-                return response;
+                return;
             }
 
         GSetup gSetup = gSetupDAO.getGSetup();
         if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
             response.setMessage( "CONTACT_SYSTEM_ADMIN" );
-            return response;
+            return;
         }
 
         //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
@@ -341,7 +341,7 @@ public class ShopFloorService {
         businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
         response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
 
-        return response;
+        return;
     }
 
     public SFEClockResponseDTO getViewTime ( SFEClockRequestDTO req ) throws Exception {
