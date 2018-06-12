@@ -195,7 +195,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "disableSubMenu" );
         let self = thisScope;
         self.enableCompletion( self, false );
-        self.enableToolUsage( self, false );
+        self.enableShopData( self, false );
         self.activeClockOn( self, false );
         self.enableClockOn( self, false );
     }
@@ -874,7 +874,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             self.enableCompletion( self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive );
             self.enableClockOn( self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive );
-            self.enableToolUsage( self, isNotAlt && self.canInitiateOp && self.woIsActive );
+            self.enableShopData( self, isNotAlt && self.canInitiateOp && self.woIsActive );
             self.enableSerialNumbers( self, isNotAlt && self.woIsActive );
             self.enableViewTime( self, isNotAlt );
         }
@@ -954,8 +954,8 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.completionDisabled = !isEnabled;
     }
 
-    enableToolUsage ( thisScope, isEnabled ) {
-        thisScope.toopUsageDisabled = !isEnabled;
+    enableShopData ( thisScope, isEnabled ) {
+        thisScope.shopDataDisabled = !isEnabled;
     }
 
     enableSerialNumbers ( thisScope, isEnabled ) {
@@ -1084,7 +1084,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.userHasSkill = true;
             this.drawRedBorder = false;
             this.enableCompletion( this, true );
-            this.enableToolUsage( this, true );
+            this.enableShopData( this, true );
             this.enableClockOn( this, true );
             angular.element( "#supervisorOverride" ).modal( "hide" );
         } else {
@@ -1634,7 +1634,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.ctOperationCode = data.operationCode;
     }
 
-    toolUsage () {
+    shopData () {
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder ) {
             let params = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
@@ -1651,7 +1651,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.warningMessage = data.data.message;
                         angular.element( "#warningModalParent" ).modal( "show" );
                     } else {
-                        angular.element( "#toolUsageModal" ).modal( "show" );
+                        angular.element( "#shopDataModal" ).modal( "show" );
                         if ( data.data.sfeToolUsage ) {
                             this.shopToolsGridData = data.data.sfeToolUsage;
                             this.domain.setSnSetup( data.data.snSetup );
@@ -1662,10 +1662,11 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 } );
         } else {
-            angular.element( "#toolUsageModal" ).modal( "show" );
+            angular.element( "#shopDataModal" ).modal( "show" );
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
+        this.loadCustomElements();
     }
 
     fullScreenModal () {
@@ -1682,7 +1683,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getShopToolsGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getToolUsageCollectionGridColumns( this.vari[0] );
+        gridConfig.columns = this.getShopDataCollectionGridColumns( this.vari[0] );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
@@ -1692,7 +1693,7 @@ class ShopFloorExecutionController extends ComponentController {
         return gridConfig;
     }
 
-    getToolUsageCollectionGridColumns ( lang ) {
+    getShopDataCollectionGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -2391,6 +2392,89 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
     }
+
+    loadCustomElements() {
+        this.sortableOptionsCustomDataCaptureView = {
+            "connectWith": '#CAIdentificationParentId .tipitem',
+            'ui-floating': true,
+            'disabled': true
+        };
+        let params = {
+            moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
+            moduleRev: this.domain.currentOperationInfo.operation.revision
+        };
+        this.customDataCaptureView = [];
+        this.customElementData = {};
+        this.enableCustomDataCapture = false;
+        this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                if (data.customRecordDetail) {
+                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                }
+                if (data.elements && data.elements.length > 0) {
+                    this.customDataCaptureView = data.elements;
+                    for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                        //
+                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
+                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
+                        this.customDataCaptureView[i].isReadOnly = false;
+                        this.customDataCaptureView[i].isVisible = true;
+                        this.customDataCaptureView[i].canDelete = false;
+                        this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                        this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                        //Convert String to JSON object
+                        if (this.customDataCaptureView[i].attributes) {
+                            let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                            for (var key in lData) {
+                                this.customDataCaptureView[i][key] = lData[key];
+                            }
+                        }
+                        if(this.customDataCaptureView[i].defaultSelectedOption){
+                            this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                        }
+                    }
+                    this.loadUILayout();
+                }
+            }
+        });
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout() {
+        let operationCode = this.domain.currentOperationInfo.operation.operationCode;
+        let typeRev = this.domain.currentOperationInfo.operation.revision;
+        //let operationCode = 'OPCODE1'
+        let params = {
+            loginId: this.userData.loginId,
+            screenName: 'operationCustomDataCapture',
+            typeCode: operationCode,
+            typeRev: typeRev,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.customDataCaptureView]);
+                    if (uiLayoutObj.customDataCaptureView) {
+                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
+                    }
+                }
+            }
+            if (this.inspectionViewOnly) {
+                super.setScreenViewOnly([this.customDataCaptureView]);
+            }
+            this.assignUILayoutDataSources(this.customDataCaptureView);
+        });
+    }
+
 }
 
 
