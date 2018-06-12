@@ -43,9 +43,11 @@ public class UserSkillLevelAccessInfo {
             skillExpired ="";
         }
         else if(!isNull((Date)element[3]) && (( ((Date)element[3]).compareTo(today)>0 ) ||  ((Date)element[3]).equals(today))){
+            //if there is an expire date, but the expire date is today or later
             skillExpired = "No";
         }
         else if(!isNull((Date)element[3]) &&  !isNull((Date)element[4]) && (( ((Date)element[4]).compareTo(today)>0 ) ||  ((Date)element[4]).equals(today))){
+            //if the expire date has passed, but the date_extended is today or later
             skillExpired = "No";
         }
         else{

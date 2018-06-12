@@ -360,7 +360,7 @@ public class UserDAO extends BaseDAO {
         return getSecurityGrps;
     }
     
-    public List<UserSkillLevelAccessInfo> getRequriedSkillLevelList(String operationCode, String businessUnit, String loginId) throws SQLException {
+    public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId) throws SQLException {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_OPERATION_TO_SKILL.SKILL_LEVEL,\n" +
                         "  G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
