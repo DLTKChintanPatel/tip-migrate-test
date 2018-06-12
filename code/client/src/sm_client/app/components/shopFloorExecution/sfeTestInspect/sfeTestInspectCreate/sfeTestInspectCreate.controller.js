@@ -1103,7 +1103,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     defaultWarningOkEvent() { }
     warningMessOkClick() {
         if (this.isToolsValidationFail) {
-            angular.element("#toolUsageModal").modal("show");
+            angular.element("#shopDataModal").modal("show");
         }
         this.warningMessOkEvent();
         this.warningMessOkEvent = this.defaultWarningOkEvent;
@@ -2127,7 +2127,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
     }
 
-    toolUsage() {
+    shopData() {
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
@@ -2144,7 +2144,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         this.warningMessage = data.data.message;
                         angular.element("#warningModalParent").modal("show");
                     } else {
-                        angular.element("#toolUsageModal").modal("show");
+                        angular.element("#shopDataModal").modal("show");
                         if (data.data.sfeToolUsage) {
                             this.shopToolsGridData = data.data.sfeToolUsage;
                             this.domain.setSnSetup(data.data.snSetup);
@@ -2155,7 +2155,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     }
                 });
         } else {
-            angular.element("#toolUsageModal").modal("show");
+            angular.element("#shopDataModal").modal("show");
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }

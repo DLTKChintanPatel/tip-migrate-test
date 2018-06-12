@@ -179,7 +179,7 @@
                         ng-disabled="vm.recordIsViewOnly || vm.disableStandardRemarkButton || vm.inspectionViewOnly">{{vm.vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" ng-click="vm.createTimeStamp()" ng-disabled="vm.recordIsViewOnly || vm.inspectionViewOnly">
                         {{vm.vari[0].TIMESTAMP}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.toolUsageDisabled || vm.inspectionViewOnly" ng-click="vm.toolUsage()">{{vm.vari[0].RECORD_TOOLS}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled || vm.inspectionViewOnly" ng-click="vm.shopData()">{{vm.vari[0].RECORD_TOOLS}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" ng-hide="vm.hideDateCodeEntry" ng-disabled="!(vm.inspectionQuantity == 1) || !vm.isSerialized" data-target="#dateCodeEntry" ng-click="vm.openDateCodeEntry()">{{vm.vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>
@@ -416,7 +416,7 @@
     <!-- end of container-->
 
     <!-- Shop Data Modal -->
-    <div class="modal" id="toolUsageModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">

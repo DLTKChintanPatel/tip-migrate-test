@@ -195,7 +195,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info( "disableSubMenu" );
         let self = thisScope;
         self.enableCompletion( self, false );
-        self.enableToolUsage( self, false );
+        self.enableShopData( self, false );
         self.activeClockOn( self, false );
         self.enableClockOn( self, false );
     }
@@ -874,7 +874,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             self.enableCompletion( self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive );
             self.enableClockOn( self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive );
-            self.enableToolUsage( self, isNotAlt && self.canInitiateOp && self.woIsActive );
+            self.enableShopData( self, isNotAlt && self.canInitiateOp && self.woIsActive );
             self.enableSerialNumbers( self, isNotAlt && self.woIsActive );
             self.enableViewTime( self, isNotAlt );
         }
@@ -954,8 +954,8 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.completionDisabled = !isEnabled;
     }
 
-    enableToolUsage ( thisScope, isEnabled ) {
-        thisScope.toopUsageDisabled = !isEnabled;
+    enableShopData ( thisScope, isEnabled ) {
+        thisScope.shopDataDisabled = !isEnabled;
     }
 
     enableSerialNumbers ( thisScope, isEnabled ) {
@@ -1084,7 +1084,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.userHasSkill = true;
             this.drawRedBorder = false;
             this.enableCompletion( this, true );
-            this.enableToolUsage( this, true );
+            this.enableShopData( this, true );
             this.enableClockOn( this, true );
             angular.element( "#supervisorOverride" ).modal( "hide" );
         } else {
@@ -1634,7 +1634,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.ctOperationCode = data.operationCode;
     }
 
-    toolUsage () {
+    shopData () {
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder ) {
             let params = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
@@ -1651,7 +1651,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.warningMessage = data.data.message;
                         angular.element( "#warningModalParent" ).modal( "show" );
                     } else {
-                        angular.element( "#toolUsageModal" ).modal( "show" );
+                        angular.element( "#shopDataModal" ).modal( "show" );
                         if ( data.data.sfeToolUsage ) {
                             this.shopToolsGridData = data.data.sfeToolUsage;
                             this.domain.setSnSetup( data.data.snSetup );
@@ -1662,7 +1662,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 } );
         } else {
-            angular.element( "#toolUsageModal" ).modal( "show" );
+            angular.element( "#shopDataModal" ).modal( "show" );
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
@@ -1682,7 +1682,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getShopToolsGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getToolUsageCollectionGridColumns( this.vari[0] );
+        gridConfig.columns = this.getShopDataCollectionGridColumns( this.vari[0] );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
@@ -1692,7 +1692,7 @@ class ShopFloorExecutionController extends ComponentController {
         return gridConfig;
     }
 
-    getToolUsageCollectionGridColumns ( lang ) {
+    getShopDataCollectionGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
