@@ -82,6 +82,7 @@ import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnOperationsDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
+import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
@@ -303,29 +304,42 @@ public class ShopFloorService {
         return response;
     }
 
-    public BaseDTO validateSupervisor ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
-        BaseDTO response = new BaseDTO();
+    public SupervisorAuthenticateResponseDTO validateSupervisor ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
+        //included the AcId loginId 
+        SupervisorAuthenticateResponseDTO response = new SupervisorAuthenticateResponseDTO();
         AcIds acIds = businessUnitDAO.getAcIds( req.getLoginId() );
+        AcIds alias = businessUnitDAO.getLoginAlias( req.getLoginId() );
+        
         if ( !isNull( acIds ) ) {
-            if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( req.getLoginId(), req.getPassword(), acIds ) ) {
-                response.setMessage( "INVALID_LOGIN_PASS" );
-                businessUnitDAO.setLoginSuccess( req.getLoginId(), false );
-                return response;
-            }
-
-            GSetup gSetup = gSetupDAO.getGSetup();
-            if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
-                response.setMessage( "CONTACT_SYSTEM_ADMIN" );
-                return response;
-            }
-
-            //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-            //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
-            // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018) 
-            businessUnitDAO.setLoginSuccess( req.getLoginId(), true ); // need to update table on successful login
-        } else {
+            completeSupervisorValidate(acIds, req, response);
+        } else if(!isNull(alias)){
+            completeSupervisorValidate(alias, req, response);
+        }
+        else{
             response.setMessage( "INVALID_LOGIN_PASS" );
         }
+
+        return response;
+    }
+    
+    private SupervisorAuthenticateResponseDTO completeSupervisorValidate(AcIds acIds, SupervisorAuthenticateRequestDTO req, SupervisorAuthenticateResponseDTO response) throws SQLException, Exception{
+        if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( acIds.getLoginid(), req.getPassword(), acIds ) ) {
+                response.setMessage( "INVALID_LOGIN_PASS" );
+                businessUnitDAO.setLoginSuccess( acIds.getLoginid(), false );
+                return response;
+            }
+
+        GSetup gSetup = gSetupDAO.getGSetup();
+        if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
+            response.setMessage( "CONTACT_SYSTEM_ADMIN" );
+            return response;
+        }
+
+        //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+        //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
+        // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018) 
+        businessUnitDAO.setLoginSuccess( acIds.getLoginid(), true ); // need to update table on successful login
+        response.setLoginId(acIds.getLoginid());//added for when an alias is set. we need the true loginID for record keeping
 
         return response;
     }
