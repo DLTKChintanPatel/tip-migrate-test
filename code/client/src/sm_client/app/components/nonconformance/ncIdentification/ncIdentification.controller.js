@@ -1634,7 +1634,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             "id":                "ncReferenceDoc",
             "elementType":       "input",
-            "displayLabelID":    "REFERENCE_DOC",
+            "displayLabelID":    "REFERENCE_DOCUMENT",
             "isVisible":         true,
             "drawRedBorder":     false,
             "isReadOnly":        false,

@@ -1,1 +1,23 @@
-DocumentViewerList
+<div class="container-fluid white-bk" >
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-12">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_DOC_FAMILY}}">{{vm.vari[0].VIEW_DOC_FAMILY}}</button>
+        </div>
+        <div class="col-lg-9 col-md-8 col-sm-12">
+            <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
+        </div>
+    </div>
+    <br/>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid
+                gridcontainer= "vm.gridContainer" 
+                gridconfig= "vm.dmViewerListGridConfig" 
+                results= "vm.domain.dmViewerListGridData" 
+                gridcanedit= "vm.dmViewerListgridCanEdit"
+                lang= "vm.vari[0]"
+                pagescope= "vm">
+            </tipgrid>
+      </div>
+    </div>
+</div>
