@@ -263,9 +263,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" FROM dm_document \n");
         sql.append(" WHERE     dm_status NOT IN ('OBS') \n");
         sql.append(" AND (business_unit = d.business_unit)) \n");
-        if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
+        //if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             sql.append(" AND (t.alw_view_obs_doc <> 'P') \n");
-        }
+       // }
 
 //        if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
         sql.append(" AND (r.doc_superseded = 'F') \n");
@@ -282,7 +282,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n");
         }
         if (req.getDmsn() != 0) {
-            sql.append(" AND (D.DMSN = 'DM NUMBER') \n");
+            sql.append(" AND (D.DMSN = :dmsn) \n");
         }
         if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
             sql.append(" AND (UPPER (D.DOC_TITLE) = :docTitle) \n");
@@ -367,6 +367,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" WHERE (SITE_CODE = :siteCode) \n");
             sql.append(" AND business_unit = r.business_unit) \n");
         }
+        sql.append("order by d.dmsn ASC");
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -387,15 +388,9 @@ public class DMDocumentDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             query.setParameter("customerNumber", req.getCustomerNumber());
         }
-        if (!StringHelper.isNullorEmpty(req.getIsParentDocument())) {
-            query.setParameter("isParentDocument", req.getIsParentDocument());
-        }
-        if (!StringHelper.isNullorEmpty(req.getIsOwnedByParent())) {
-            query.setParameter("isOwnedByParent", req.getIsOwnedByParent());
-        }
-        if (!StringHelper.isNullorEmpty(req.getIsFillInTemplate())) {
-            query.setParameter("isFillInTemplate", req.getIsFillInTemplate());
-        }
+        query.setParameter("isParentDocument", req.getIsParentDocument());
+        query.setParameter("isOwnedByParent", req.getIsOwnedByParent());
+        query.setParameter("isFillInTemplate", req.getIsFillInTemplate());
         if (allowedTypes != null && !allowedTypes.isEmpty()) {
             query.setParameterList("DM_TYPE_CODES", allowedTypes);
         }
@@ -434,6 +429,9 @@ public class DMDocumentDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(req.getProject())) {
             query.setParameter("project", req.getProject());
+        }
+        if (req.getDmsn() != 0) {
+            query.setParameter("dmsn", req.getDmsn());
         }
 
         //Execute query and get response:
