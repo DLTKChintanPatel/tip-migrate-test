@@ -1192,7 +1192,7 @@ public class InspectionService {
                 default:
                     break;
             }
-        }else if(inputInspectionCriteriaDTO.getCritType().equals("X")){
+        } else if (inputInspectionCriteriaDTO.getCritType().equals("X")){
             ipNumResult = appendMeasurement(dto, serialnum, ipsn, 0, displayNum++);
             critList.add(mergeBackIpNumResult(dto,ipNumResult));
         }
@@ -2462,7 +2462,7 @@ public class InspectionService {
                 ipRecord.setStartedBy(saveInspectionRowRequestDTO.getLoginId());
                 ipRecord.setDateInsp(dateUtils.getCurrentDBDate());                
                 inspectionDAO.saveIpRecord(ipRecord);
-        }
+            }
         }
         
         if (saveInspectionRowRequestDTO.isIsCompleting() || saveInspectionRowRequestDTO.isIsSaving()) {
