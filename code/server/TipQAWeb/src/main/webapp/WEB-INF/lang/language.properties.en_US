@@ -2245,6 +2245,8 @@ DROPDOWN_SELECT = Dropdown Select
 LINE_SEPARATOR = Line Separator
 SECTION_HEADER = Section Header
 RADIO_SELECT = Radio Select
+CUSTOM_ELEMENTS = Custom Elements
+CUSTOM_ELEMENTS_NOT_FOUND = Custom Elements have not been added yet
 CONFIRM_CUSTOM_ELEMENT_DELETE = Do you really want to delete this element?
 INSPQTY_WARRING = Inspection Quantity should not be a greater than the Work Order Lot Quantity.CSV_CREATED = A.csv label file has been created in Downloads folder.ENABLE_CUSTOM_DATA_CAPTURE_OPERATION = Enable Custom Data Capture for this Operation
 PREVENT_PROCESS_OPEN_NC_SN = One or more open Nonconformance exist for one or more Serial Numbers (%1%) associated with this Work Order. Inspection and/or Shop Floor Manufacturing transactions are not allowed until the Nonconformance are closed
