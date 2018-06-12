@@ -72,9 +72,14 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.domain.fullScreenDisable = true;
         this.isQuickQueryEntry = false;
-        // this.domain.witness = {
-        //     loginId,
-        // }
+        if(!this.domain.witness){
+            this.domain.witness = {
+                "loginId": "",
+            }
+        }
+        this.witnessSkillLevelList = [];
+        this.opValidateSkillFor ="";
+        
         let self = this;
         if ( this.vari ) {
             if ( this.domain.QEChoices.length == 0 ) {
@@ -915,7 +920,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
                         self.domain.userHasSkill = false;
-                        self.openSkillLevelModal( data, self );
+                        self.openSkillLevelModal( data, self, 'USER' );
                         self.disableSubMenu( self );
                     }
                 } else {
@@ -969,11 +974,12 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.viewTimeDisabled = !isEnabled;
     }
 
-    openSkillLevelModal ( data, thisScope ) {
+    openSkillLevelModal ( data, thisScope, validFor ) {
         thisScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         thisScope.skillLevelWarning = thisScope.skillLevelWarning.replace( "%1%", data.operationRecord.operationCode );
         angular.element( "#skillLevelModal" ).modal( "show" );
         thisScope.skillLevelInfoGridData = [];
+        this.opValidateSkillFor = validFor;
         if ( data.userRequiredSkillLevelAccessInfo ) {
             thisScope.skillLevelInfoGridData = data.userRequiredSkillLevelAccessInfo;
         }
@@ -1024,7 +1030,12 @@ class ShopFloorExecutionController extends ComponentController {
         ];
         return columns;
     }
-
+    skillLevelValidationCancel(){
+        angular.element( "#skillLevelModal" ).modal( "hide" );
+        if(this.opValidateSkillFor == "WITNESS"){
+            this.cancelAddWitness();
+        }
+    }
     openSupervisorOverrideModal () {
         this.errorMessageShow = false;
         this.supervisorLoginId = "";
@@ -1287,7 +1298,6 @@ class ShopFloorExecutionController extends ComponentController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             var dataGrid = getGridInstance( self.viewClockedTimeContainer );
-            // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -1656,6 +1666,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
+        this.loadCustomElements();
     }
 
     fullScreenModal () {
@@ -2326,17 +2337,145 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element('#witnessLoginId').focus();
     }
     cancelAddWitness(){
+        angular.element('#witnessModal').modal( "hide" );
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
     }
-    completeAddWitness(){
+
+    validateAndCompleteAddWitness(){
         //TODO save witness record
+        this.validateWitnessSkillLevel();
+        if(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S'){
+            this.validateWitnessSkillLevel();            
+        }else{
+            this.completeAddWitness();
+        }
+    }
+
+    completeAddWitness(){
         this.domain.witness.loginId = this.witnessLoginId;
         this.witnessLoginId = "";
         this.witnessPassword = "";
         angular.element('#witnessSameUserPrevModal').modal( "hide" );
     }
+
+    validateWitnessSkillLevel(){
+        let currentOpStep = this.domain.currentOperationInfo.woOperationStepRecord
+        if(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S'){
+            let params = {
+                "operationCode":      currentOpStep.operationCode,
+                "businessUnit":       this.userData.businessUnit,
+                "masterBusinessUnit": this.userData.masterBusinessUnit,
+                "loginid":            this.witnessLoginId,
+                "workOrder":          this.domain.selectedWorkOrderData.workOrder,
+                "stepOrder":          currentOpStep.stepOrder ? currentOpStep.stepOrder.toString() : "",
+                "stepOrderSub":       currentOpStep.stepOrderSub ? currentOpStep.stepOrderSub.toString() : "",
+            };
+            this.shopFloorExecutionService.validateUserSkillLevelForOperation().then(data => {
+                this.witnessSkillLevelList = [];
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.openWarningModel();
+                    return false;
+                }
+                else if(!data.hasSkills){
+                    this.warningMessage = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
+                    this.witnessSkillLevelList = data.userRequiredSkillLevelAccessInfo;
+                    this.openSkillLevelModal( data, this, 'WITNESS' );
+                }else{
+                    this.completeAddWitness();
+                }
+            });
+        }else{
+           this.completeAddWitness();
+        }
+
+    }
+
+    loadCustomElements() {
+        this.sortableOptionsCustomDataCaptureView = {
+            "connectWith": '#CAIdentificationParentId .tipitem',
+            'ui-floating': true,
+            'disabled': true
+        };
+        let params = {
+            moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
+            moduleRev: this.domain.currentOperationInfo.operation.revision
+        };
+        this.customDataCaptureView = [];
+        this.customElementData = {};
+        this.enableCustomDataCapture = false;
+        this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                if (data.customRecordDetail) {
+                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                }
+                if (data.elements && data.elements.length > 0) {
+                    this.customDataCaptureView = data.elements;
+                    for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                        //
+                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
+                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
+                        this.customDataCaptureView[i].isReadOnly = false;
+                        this.customDataCaptureView[i].isVisible = true;
+                        this.customDataCaptureView[i].canDelete = false;
+                        this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                        this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                        //Convert String to JSON object
+                        if (this.customDataCaptureView[i].attributes) {
+                            let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                            for (var key in lData) {
+                                this.customDataCaptureView[i][key] = lData[key];
+                            }
+                        }
+                        if(this.customDataCaptureView[i].defaultSelectedOption){
+                            this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                        }
+                    }
+                    this.loadUILayout();
+                }
+            }
+        });
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout() {
+        let operationCode = this.domain.currentOperationInfo.operation.operationCode;
+        let typeRev = this.domain.currentOperationInfo.operation.revision;
+        //let operationCode = 'OPCODE1'
+        let params = {
+            loginId: this.userData.loginId,
+            screenName: 'operationCustomDataCapture',
+            typeCode: operationCode,
+            typeRev: typeRev,
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([this.customDataCaptureView]);
+                    if (uiLayoutObj.customDataCaptureView) {
+                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
+                    }
+                }
+            }
+            if (this.inspectionViewOnly) {
+                super.setScreenViewOnly([this.customDataCaptureView]);
+            }
+            this.assignUILayoutDataSources(this.customDataCaptureView);
+        });
+    }
+
 }
+
 
 export default ShopFloorExecutionController;
