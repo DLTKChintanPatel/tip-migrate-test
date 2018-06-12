@@ -63,9 +63,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
     }
 
     queryApply(){
-        let params = this.dataObject;
+        let params = this.setBaseParams();
         this.service.retriveDMDocuments(params).then(dmDocRtn => {
-
         });
     }
 
@@ -215,9 +214,74 @@ class DocumentViewerQueryController extends DocumentViewerController {
             } );
     }
 
+    setBaseParams(){
+        return{
+            "loginId": this.userData.loginId ? this.userData.loginId : null,
+            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
+            "dmsn": this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
+            "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
+            "docTitle": this.dataObject.title ? this.dataObject.title : null,
+            "mReferenceDoc": this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
+            "dmTypeCode": this.dataObject.dmType ? this.dataObject.dmType : null,
+            "dmCategory": this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
+            "deptNumber": this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
+            "customerNumber": this.dataObject.customer ? this.dataObject.customer : null,
+            "docAuthor": this.dataObject.author ? this.dataObject.author : null,
+            "owner": this.dataObject.owner ? this.dataObject.owner : null,
+            "dateCreate": this.dataObject.dateCreated ? this.dataObject.dateCreated : null,
+            "dateReleased": this.dataObject.dateReleased ? this.dataObject.dateReleased : null,
+            "docReviewDate": this.dataObject.datePeriodicReviewDue ? this.dataObject.datePeriodicReviewDue : null,
+            "factoryCode": this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
+            "location": this.dataObject.locationCode ? this.dataObject.locationCode : null,
+            "programCode": this.dataObject.programCode ? this.dataObject.programCode : null,
+            "Keyword": this.dataObject.keyword ? this.dataObject.keyword : null,
+            "contract": this.dataObject.contract ? this.dataObject.contract : null,
+            "project": this.dataObject.project ? this.dataObject.project : null,
+            "priorityRating": this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
+            "isdocSuperseded": this.dataObject.docSuperseded ? this.dataObject.docSuperseded : 'F',
+            "isObsoleteDocument": this.dataObject.showObsoleteDoc ? this.dataObject.showObsoleteDoc : 'F',
+            "isFillInTemplate": this.dataObject.docUsedAsTemplates ? this.dataObject.docUsedAsTemplates : 'F',
+            "partNumber": this.dataObject.partNumber ? this.dataObject.partNumber : null,
+            "supplier": this.dataObject.supplier ? this.dataObject.supplier : null,
+            "siteCode": this.dataObject.siteCode ? this.dataObject.siteCode : null,
+            "showWhereUsed": this.dataObject.showWhereUsed ? this.dataObject.showWhereUsed : 'F',
+            "isParentDocument": this.dataObject.parentDoc ? this.dataObject.parentDoc : 'F',
+            "isOwnedByParent": this.dataObject.isOwnedByparent ? this.dataObject.isOwnedByparent : 'F'
+        }
+    }
 
+    clearAllFields(){
+        this.dataObject.dmDocumentNumber = "";
+        this.dataObject.identifier = "";
+        this.dataObject.title = "";
+        this.dataObject.referenceDocument = "";
+        this.dataObject.dmType = "";
+        this.dataObject.dmCategoryCode = "";
+        this.dataObject.departmentNumber = "";
+        this.dataObject.customer = "";
+        this.dataObject.author = "";
+        this.dataObject.owner = "";
+        this.dataObject.dateCreated = "";
+        this.dataObject.dateReleased = "";
+        this.dataObject.datePeriodicReviewDue = "";
+        this.dataObject.factoryCode = "";
+        this.dataObject.locationCode = "";
+        this.dataObject.programCode = "";
+        this.dataObject.keyword = "";
+        this.dataObject.contract = "";
+        this.dataObject.project = "";
+        this.dataObject.priorityRating = "";
+        this.dataObject.docSuperseded = "";
+        this.dataObject.showObsoleteDoc = "";
+        this.dataObject.docUsedAsTemplates = "";
+        this.dataObject.partNumber = "";
+        this.dataObject.supplier = "";
+        this.dataObject.siteCode = "";
+        this.dataObject.showWhereUsed = "";
+        this.dataObject.parentDoc = "";
+        this.dataObject.isOwnedByparent = "";
 
-
+    }
 
   
 }
