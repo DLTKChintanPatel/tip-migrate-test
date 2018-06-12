@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class TcDetailController extends TraceableConfigurationController {
-    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout , shopfloorexecutiondomain ) {
+    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
         super( 'tcDetail', dataService, traceableconfigurationdomain, tcDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
@@ -54,11 +54,11 @@ class TcDetailController extends TraceableConfigurationController {
             this.domain.externalDomain = null;
         }
 
-        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(self.vari);
+        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( self.vari );
         this.getTcLowerLevelList();
         this.initAttachmentBars();
         this.applyMenuItemAccess();
-        this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
+        this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
         this.activate();
     }
 
@@ -79,7 +79,6 @@ class TcDetailController extends TraceableConfigurationController {
             "ngChangeEvent": "updateLowerLevelCommentsText"
         };
 
-        
         this.upperLevelAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "SN",
@@ -117,9 +116,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-
     getLowerLevelGridConfig ( vari ) {
-        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -142,21 +139,21 @@ class TcDetailController extends TraceableConfigurationController {
                     this.loadLowerLevelCommentAttachments( row );
                 }
             }
-        }
+        };
         return gridConfig;
     }
 
-    getTcLowerLevelList() {
-        if(this.domain.tcSelectedRow){
+    getTcLowerLevelList () {
+        if ( this.domain.tcSelectedRow ) {
             let params = {
-                "ulsn"     : this.domain.tcSelectedRow.ulsn,
-                "businessUnit"  : this.userData.businessUnit
+                "ulsn":         this.domain.tcSelectedRow.ulsn,
+                "businessUnit": this.userData.businessUnit
             };
             this.tcDetailService.getTraceableConfig( params )
                 .then( data => {
                     let message = data.message;
                     if ( message ) {
-                        this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                     } else {
                         this.tcLowerLevelList = data.lowerConfigurationList;
@@ -171,20 +168,20 @@ class TcDetailController extends TraceableConfigurationController {
         return rows[0];
     }
 
-    toggleView(toggleFullView) {
-        if(!toggleFullView) {
+    toggleView ( toggleFullView ) {
+        if ( !toggleFullView ) {
             this.domain.fullView = false;
-            $("#shopView").addClass("btn-info");
-            $("#fullView").removeClass("btn-info");
-        }else{
+            $( "#shopView" ).addClass( "btn-info" );
+            $( "#fullView" ).removeClass( "btn-info" );
+        } else {
             this.domain.fullView = true;
-            $("#fullView").addClass("btn-info");
-            $("#shopView").removeClass("btn-info");
+            $( "#fullView" ).addClass( "btn-info" );
+            $( "#shopView" ).removeClass( "btn-info" );
         }
     }
 
-    loadUpperLevelCommentAttachments(upperLevelData) {
-        if(upperLevelData){
+    loadUpperLevelCommentAttachments ( upperLevelData ) {
+        if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
                 "moduleType":   "SN",
@@ -203,8 +200,8 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    loadLowerLevelCommentAttachments(lowerLevelData) {
-        if(lowerLevelData){
+    loadLowerLevelCommentAttachments ( lowerLevelData ) {
+        if ( lowerLevelData ) {
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
                 "moduleType":   "SN",

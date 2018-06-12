@@ -4,7 +4,6 @@ import TraceableConfigurationController from '../traceableConfiguration.controll
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
-
 class TcListController extends TraceableConfigurationController {
     constructor ( tcListService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
         super( 'tcList', dataService, traceableconfigurationdomain, tcListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -51,7 +50,7 @@ class TcListController extends TraceableConfigurationController {
             this.domain.externalDomain = null;
         }
 
-        this.tcListGridConfig = this.getListGridConfig(self.vari);
+        this.tcListGridConfig = this.getListGridConfig( self.vari );
         this.getTcList();
         this.activate();
     }
@@ -73,8 +72,8 @@ class TcListController extends TraceableConfigurationController {
             if ( e.key ) {
                 this.domain.partNumberList = [];
                 self.domain.tcSelectedRow = e.key;
-                this.domain.partNumberList.push(e.key.ulPartNumber);
-                self.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail');
+                this.domain.partNumberList.push( e.key.ulPartNumber );
+                self.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
@@ -85,22 +84,22 @@ class TcListController extends TraceableConfigurationController {
     }
 
     getTcList () {
-        if(this.domain.externalDomain && this.domain.externalDomain.selectedWorkOrderData){
+        if ( this.domain.externalDomain && this.domain.externalDomain.selectedWorkOrderData ) {
             let params = {
-                "workOrder"     : this.domain.externalDomain.selectedWorkOrderData.workOrder,
-                "businessUnit"  : this.userData.businessUnit
+                "workOrder":    this.domain.externalDomain.selectedWorkOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit
             };
             this.tcListService.getTraceableConfigList( params )
                 .then( data => {
                     let message = data.message;
                     if ( message ) {
-                        this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element( '#warningMessageTcList' ).modal( 'show' );
                     } else {
                         this.traceableConfigList = data.tcList;
                     }
                 } );
-        }else{
+        } else {
             //TODO standalone TC
         }
     }
