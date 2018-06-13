@@ -55,16 +55,22 @@ public class BusinessUnitService {
         }
         return stringList;
     }
-    /* If current BU is MBU then return MBU as well as all CBU. If current BU is CBU then return CBU and its MBU*/
+    /* If current BU is MBU and Security Group Param "Allow user to Query Local Business Unit data from the Master Business Unit" being enabled then return MBU as well as all CBU or only MBU. If current BU is CBU then return CBU and its MBU*/
     public List<String> getChildrenOrParentBusinessUnits(String businessUnit) {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
         List<String> businessUnitList = new ArrayList<>();
         if (gBusinessUnit.getParentBu() != null) {
             if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
-                List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
-                for (GBusinessUnit bu : childBusinessUnits) {
+                if("T".equals(allowQueryLbuCodeMaint)){
+                    List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+                    for (GBusinessUnit bu : childBusinessUnits) {
                     businessUnitList.add(bu.getBusinessUnit());
+                    }
+                }else{
+                    businessUnitList.add(gBusinessUnit.getParentBu());
                 }
+                
             } else {
                 businessUnitList.add(gBusinessUnit.getBusinessUnit());
                 businessUnitList.add(gBusinessUnit.getParentBu());

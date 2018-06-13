@@ -224,7 +224,7 @@ public class SerialNumberRangeService {
         return serials;
     }
 
-    private boolean serialPatternMatch(String snPattern, String serialNumber) {
+    public boolean serialPatternMatch(String snPattern, String serialNumber) {
         boolean serialPassed = true;
         int pos = 0;
         char[] pattern = snPattern.toUpperCase().toCharArray();

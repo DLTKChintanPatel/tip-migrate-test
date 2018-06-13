@@ -284,7 +284,7 @@ public class SerialDAO extends BaseDAO {
         query.setParameter( "serialNum", serialNum );
         query.setParameter( "operation", opCode );
         
-        long result = ((BigDecimal) query.uniqueResult()).longValueExact();
+        long result = ((Number) query.uniqueResult()).longValue();
         
         return result;
     }
