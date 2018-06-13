@@ -1,0 +1,74 @@
+<div id="print-view-container">
+    <div>
+        <div style="display: inline-block;" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
+        <button class="btn btn-md btn-sm btn-default; pull-right" ng-click="">{{vm.vari[0].OK}}</button>
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="indentureConfig" role="presentation"  ui-sref-active="active" style="max-width:14em">
+                <a ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].CONFIGURATION}}
+                </a>
+            </li>
+            <li id="indentureRouting" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].ROUTING}}
+                </a>
+            </li>
+            <li id="indentureIp" role="presentation" ui-sref-active="active" style="max-width:16em">
+                <a ng-attr-title="{{vm.vari[0].IP_INSPECTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureip" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].IP_INSPECTIONS}}
+                </a>
+            </li>
+            <li id="indentureNc" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturenc" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].NONCONFORMANCE}}
+                </a>
+            </li>
+            <li id="indentureRi" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureri" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].RECEIVING_INSPECTIONS}}
+                </a>
+            </li>
+            <li id="indentureTi" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a ng-attr-title="{{vm.vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].TEST_INSPECTION}}
+                </a>
+            </li>
+            <li id="indentureDm" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a ng-attr-title="{{vm.vari[0].RELATED_DOCUMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturedm" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].RELATED_DOCUMENTS}}
+                </a>
+            </li>
+        </ul>
+        <div class="row">
+            <div class="{{vm.chartWidth}}">
+                <div class="white-bk">
+                    <div>
+                        <button class="btn btn-md btn-sm btn-default" ng-click="vm.toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
+                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" value="true" checked>
+                        <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" value="false">
+                        <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label> 
+                    </div>
+
+                    <div id="showChart" ng-hide="vm.showChartView == 'false'">
+                        <!-- <tipgrid 
+                            gridcontainer= "vm.tcIndenturedGridContainer" 
+                            results= "vm.tcIndenturedGridList"
+                            gridconfig= "vm.tcIndenturedGridConfig" 
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid> -->
+                        <div id="" dx-tree-list="vm.treeListOptions"></div>
+                    </div>
+                    <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                        <div id="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">          
+                <ui-view></ui-view>
+            </div>
+        </div>
+    </div>
+    
+</div>
