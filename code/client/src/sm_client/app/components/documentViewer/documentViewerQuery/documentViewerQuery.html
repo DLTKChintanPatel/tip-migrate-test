@@ -9,7 +9,7 @@
             </div>
             <div class="col-sm-12 col-md-2 col-lg-2">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearAllFields()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply(vm.vari[0])">{{vm.vari[0].APPLY}}</button>
             </div>
 
         </div>
@@ -114,6 +114,22 @@
         </div>
     </div>
 </div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!--Find Forms -->
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>

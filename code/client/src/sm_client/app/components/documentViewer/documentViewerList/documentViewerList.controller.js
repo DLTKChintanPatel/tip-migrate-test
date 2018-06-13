@@ -10,11 +10,24 @@ class DocumentViewerListController extends DocumentViewerController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.domain.clear();
+        this.domain = documentviewerdomain;
+        // this.domain.clear();
         this.documentViewerListService = documentViewerListService;
         this.parentScope = $scope.$parent.$parent.vm;
-
+        this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
+        this.dmViewerListgridCanEdit = false;
         var self = this;
+
+        if ( this.vari ) {
+            this.dmViewerListGridConfig = this.getListGridConfig( this.vari[0] );
+            self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
+        } else {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.dmViewerListGridConfig = self.getListGridConfig( self.vari[0] );
+                self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
+            } );
+        }
 
         $scope.$on( 'tip:logout', () => {
             $log.info("documentViewerList tip:logout");
@@ -30,6 +43,36 @@ class DocumentViewerListController extends DocumentViewerController {
             }
         });
 
+    }
+
+    getListGridConfig ( lang ) {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.documentViewerListService.getDmViewerListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        gridConfig.paginate = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
     }
     
   

@@ -221,6 +221,7 @@ class IpInspectListController extends IpInspectController {
         if ( this.domain.ipSelectRow.typeCode ) {
             ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
         }
+        // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
         let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
         let dest;
         if ( ipType && ipType.dispIpNcBthHst ) {

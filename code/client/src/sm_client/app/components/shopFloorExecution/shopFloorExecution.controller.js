@@ -788,9 +788,9 @@ class ShopFloorExecutionController extends ComponentController {
         let self = thisScope;
         if ( selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
             let params = {
-                "workOrder":    selectedWorkOrderData.workOrder,
-                "routeRev":     selectedWorkOrderData.routeRev,
-                "businessUnit": this.userData.businessUnit,
+                "workOrder":     selectedWorkOrderData.workOrder,
+                "routeRev":      selectedWorkOrderData.routeRev,
+                "businessUnit":  this.userData.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
             self.opListResPromise = self.dataService.getOperationsList( params ).then( data =>{
