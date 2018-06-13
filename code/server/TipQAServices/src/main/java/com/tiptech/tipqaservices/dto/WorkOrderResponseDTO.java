@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class WorkOrderResponseDTO extends BaseDTO {
 
     private GWorkOrders workOrder;
+    private GWorkOrderType workOrderType;
 
     public WorkOrderResponseDTO () {
     }
@@ -25,6 +27,14 @@ public class WorkOrderResponseDTO extends BaseDTO {
 
     public void setWorkOrder ( GWorkOrders workOrder ) {
         this.workOrder = workOrder;
+    }
+
+    public GWorkOrderType getWorkOrderType() {
+        return workOrderType;
+    }
+
+    public void setWorkOrderType(GWorkOrderType workOrderType) {
+        this.workOrderType = workOrderType;
     }
 
 }

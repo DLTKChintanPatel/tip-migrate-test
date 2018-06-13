@@ -18,6 +18,7 @@ import java.util.Date;
 public class GSerialAssignDTO {
     private String serialNum;
     private String partNumber;
+    private String partRevision;
     private String businessUnit;
     private String storedUid;
     private String rawUid;
@@ -48,8 +49,8 @@ public class GSerialAssignDTO {
     private Long custSnMtsn;
     private Long custSnAttachmentGrp;
     private String isCustSnAttachmentRevised;
-    private String isCustSnTextRevised;
-    
+    private String isCustSnTextRevised;    
+
     public String getSerialNum() {
         return serialNum;
     }
@@ -66,6 +67,14 @@ public class GSerialAssignDTO {
         this.partNumber = partNumber;
     }
 
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
