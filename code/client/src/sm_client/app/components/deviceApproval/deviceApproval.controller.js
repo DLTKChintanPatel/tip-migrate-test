@@ -58,6 +58,7 @@ class DeviceApprovalController extends ComponentController {
         this.hasOpenNcWarningVisited = false
         this.hasUnacceptedNcDispWarningVisited = false
         this.hasUnacceptedRecDispWarningVisited = false
+        this.hasUnacceptedIpDispWarningVisited = false
     }
 
     getSnSetUp(){
@@ -190,6 +191,10 @@ class DeviceApprovalController extends ComponentController {
             this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING
             return;
         }
+        else if(this.exceptionTxt.includes("POTENTIAL EXCEPTION [UNACCEPTABLE IN-PROCESS DISPOSITION]") && !this.hasUnacceptedIpDispWarningVisited){
+            this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING
+            return;
+        }
     }
 
     warningClickYes(){
@@ -200,7 +205,7 @@ class DeviceApprovalController extends ComponentController {
         else if(this.warningMessageYesNo == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING){
             this.removeMessageFromException("OPEN NONCONFORMANCE");
             this.removeMessageFromException("Resp");
-            this.removeMessageFromException("EMPTY")
+            // this.removeMessageFromException("EMPTY")
             this.exceptionTxt = this.exceptionResponse.join("\n");
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasOpenNcWarningVisited = true;
@@ -208,7 +213,7 @@ class DeviceApprovalController extends ComponentController {
         else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING){
             this.removeMessageFromException("UNACCEPTABLE NC DISPOSITION");
             this.removeMessageFromException("Disposition");
-            this.removeMessageFromException("EMPTY")
+            // this.removeMessageFromException("EMPTY")
             this.exceptionTxt = this.exceptionResponse.join("\n");
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasUnacceptedNcDispWarningVisited = true
@@ -216,10 +221,18 @@ class DeviceApprovalController extends ComponentController {
         else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING){
             this.removeMessageFromException("POTENTIAL EXCEPTION [UNACCEPTABLE RECEIVER DISPOSITION]");
             this.removeMessageFromException("RI");
-            this.removeMessageFromException("EMPTY")
+            // this.removeMessageFromException("EMPTY")
             this.exceptionTxt = this.exceptionResponse.join("\n");
             this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
             this.hasUnacceptedNcDispWarningVisited = true
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING){
+            this.removeMessageFromException("POTENTIAL EXCEPTION [UNACCEPTABLE IN-PROCESS DISPOSITION]");
+            this.removeMessageFromException("IP");
+            // this.removeMessageFromException("EMPTY")
+            this.exceptionTxt = this.exceptionResponse.join("\n");
+            this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
+            this.hasUnacceptedIpDispWarningVisited = true
         }
         angular.element("#warningYesNoModalDeviceAppr").modal("hide")
         if(this.warningMessageYesNo != this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING){
@@ -240,6 +253,9 @@ class DeviceApprovalController extends ComponentController {
         }
         else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING){
             this.hasUnacceptedRecDispWarningVisited = true
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING){
+            this.hasUnacceptedIpDispWarningVisited = true
         }
         angular.element("#warningYesNoModalDeviceAppr").modal("hide")
         this.displayWarning();
