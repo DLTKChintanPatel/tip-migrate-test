@@ -450,8 +450,20 @@ public class DeviceApprovalDAO {
         sb.append("and (ri.BUSINESS_UNIT = rs.BUSINESS_UNIT) ");
         sb.append("and (ri.R_STATUS = 'A') and (rs.R_STATUS = 'A') ");
         sb.append("and (ri.BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        //        if (snUniquePartSerial) {
+            sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
+//        }
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) { // Check "Prevent Device Approval for Serial Number without Accept RI Disposition", if true then check combinations else no
+            //if() Check "Prevent Device Approval for Serial Number without Accept RI Disposition" if true, else Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt"
             sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
+            //else{ Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt" if true, else no
+//                sb.append(" AND rs.RI_TRANSACT_SN IN \n" +
+//                        " (SELECT MAX(RI_TRANSACT_SN) \n" +
+//                        " FROM RI_TRANSACT\n" +
+//                        " WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n" +
+//                        " AND RI_TRANSACT.R_STATUS = 'A' \n" +
+//                        " AND RI_TRANSACT.BEGINNING_SN = :serialNumber) \n" );
+            //}
         }
         if(true){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
@@ -469,9 +481,7 @@ public class DeviceApprovalDAO {
         }
 
 
-        if (snUniquePartSerial) {
-            sb.append("and (rs.PART_NUMBER = :PART_NUMBER) ");
-        }
+
         sb.append("ORDER BY ri.DATE_INSP desc");
 
         SQLQuery query = session.createSQLQuery(sb.toString());
@@ -528,20 +538,39 @@ public class DeviceApprovalDAO {
         StringBuilder sb = new StringBuilder(200);
         sb.append("SELECT IP.IPSN, IP.PART_NUMBER, ");
         sb.append("IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, ");
-        sb.append("IP.DATE_COMPLETED, IP.INSP_BY, IT.MRP_STATUS ");
-        sb.append("FROM IP_TRANSACT IT, IP_RECORD IP ");
-        sb.append("WHERE (it.SERIAL_NUM = :SERIAL_NUM) AND (it.IPSN = ip.IPSN) ");
+        sb.append("IP.DATE_COMPLETED, IP.INSP_BY, IT.MRP_STATUS, IT.SERIAL_NUM, IT.LOT_CODE, IT.DATE_CODE, IT.HEAT_CODE ");
+        sb.append("FROM IP_TRANSACT IT, IP_RECORD IP WHERE ");
+        //if(true) Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
+        //{
+        sb.append(" (it.SERIAL_NUM = :SERIAL_NUM) AND ");
+        //}
+        sb.append(" (it.IPSN = ip.IPSN) ");
         sb.append("and (it.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
         sb.append("and (it.R_STATUS = 'A')");
         sb.append("and (ip.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-
+        
+//        if(true) Check if "Show all Non-Unique IP Trace by Exceptions in Device Approval" is on, else do not
+//        { 
+//            if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+//                sb.append("and (it.LOT_CODE = :LOT_CODE) ");
+//            }
+//            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+//                sb.append("and (it.HEAT_CODE = :HEAT_CODE) ");
+//            }
+//            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+//                sb.append("and (it.DATE_CODE = :DATE_CODE) ");
+//            }
+        //}
         if (useDeviceHistoryOnly) {
             sb.append("and (ip.operation_code in (select OPERATION_CODE from G_OPERATION g ");
             sb.append("where g.business_unit = ip.business_unit and USE_AS_DEVHIST_REC = 'T')) ");
         }
-        if (snUniquePartSerial) {
+//        if (snUniquePartSerial) {
             sb.append("and (ip.PART_NUMBER = :PART_NUMBER) ");
-        }
+//        }
+
+
+
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -566,6 +595,10 @@ public class DeviceApprovalDAO {
             responseDTO.setDateCompleted((Date) inspection[5]);
             responseDTO.setInspBy((String) inspection[6]);
             responseDTO.setMrpStatus((String) inspection[7]);
+            responseDTO.setSerialNumber((String) inspection[8]);
+            responseDTO.setLotCode((String) inspection[9]);
+            responseDTO.setDateCode((String) inspection[10]);
+            responseDTO.setHeatCode((String) inspection[11]);
             return responseDTO;
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);

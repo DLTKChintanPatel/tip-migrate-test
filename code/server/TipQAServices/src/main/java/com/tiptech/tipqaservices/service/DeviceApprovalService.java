@@ -687,7 +687,12 @@ public class DeviceApprovalService {
             foundException = false;
 
             if (!inspection.getMrpStatus().equalsIgnoreCase("A")) {
-                resultList.add(getExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
+//                if(true) Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
+//                { 
+//                    resultList.add(getExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
+//                }
+//                else{}
+                resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
                 foundException = true;
             }
 
@@ -699,6 +704,14 @@ public class DeviceApprovalService {
                         .append(denull(inspection.getOperationCode()))
                         .append("  Status: ")
                         .append(denull(inspection.getMrpStatus()))
+                        .append("  SN: ")
+                        .append(denull(inspection.getSerialNumber()))
+                        .append("  Lot Code: ")
+                        .append(denull(inspection.getLotCode()))
+                        .append("  Date Code: ")
+                        .append(denull(inspection.getDateCode()))
+                        .append("  Heat Code: ")
+                        .append(denull(inspection.getHeatCode()))
                         .append("  Date Completed: ")
                         .append(denull(formatDateTime(inspection.getDateCompleted())))
                         .append("  Completed By: ")

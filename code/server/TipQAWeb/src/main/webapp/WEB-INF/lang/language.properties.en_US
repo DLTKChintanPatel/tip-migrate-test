@@ -2285,3 +2285,5 @@ OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION =  Device History Exceptions were found
 UNACCEPTABLE_NC_DISPOSITION_WARNING = Warning: Nonconformance records exist with non-unique traceability and potentially unacceptable dispostions within this Traceable Configuration. Continuing will remove these non-unqiue exceptions. Would you like to continue?
 UNACCEPTABLE_NC_DISPOSITION_EXCEPTION = Device History Exceptions were found: Closed Nonconformance records exist with non-unique traceability and potentially unacceptable dispostions within this Traceable Configuration. Cannot Approve
 UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING = Warning: Receipt records exist with non-unique traceability and potentially unacceptable dispostions within this Traceable Configuration. Continuing will remove these non-unqiue exceptions. Would you like to continue?
+UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING = Warning: In-Process Inspection records exist with non-unique traceability and potentially unacceptable dispostions within this Traceable Configuration. Continuing will remove these non-unqiue exceptions. Would you like to continue?
+
