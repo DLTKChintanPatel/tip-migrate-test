@@ -580,57 +580,33 @@ public class TraceableConfigurationListService {
     
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(TraceableIndenturedViewRequestDTO req) throws IllegalAccessException, InvocationTargetException{
         TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
-        List<TraceableIndenturedTreeView> responseTree = new ArrayList<>();
+        SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());       
+      
+        TraceableIndenturedViewResponseDTO tempResponse = traceableConfigurationViews(upperLevel);
+        
+        List<TraceableIndenturedTreeView> tempTree = tempResponse.getTraceableIndenturedTreeView();
+        TraceableIndenturedTreeView parentTree = new TraceableIndenturedTreeView();
+        BeanUtils.copyProperties(parentTree, upperLevel);
+        parentTree.setKeyId(upperLevel.getUlsn());
+        parentTree.setParentId(0L);
+        tempTree.add(parentTree);
+        tempResponse.setTraceableIndenturedTreeView(tempTree);
+        
+        response = tempResponse;
+
+        return response;
+    }
+     
+    
+    public TraceableIndenturedViewResponseDTO traceableConfigurationViews(SnUpperLevel req) throws IllegalAccessException, InvocationTargetException{
+        TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
+        
         TraceableIndenturedChartView responseChart = new TraceableIndenturedChartView();
-        //get initail upperLevel record
-        SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
-        
-        responseTree = traceableConfigurationTree(upperLevel, null);
-        responseChart = traceableConfigurationChart(upperLevel);
-        
-        TraceableIndenturedTreeView parentRecord = new TraceableIndenturedTreeView();
-        BeanUtils.copyProperties(parentRecord, upperLevel);
-        parentRecord.setKeyId(parentRecord.getUlsn());
-        parentRecord.setParentId(0L);
-        responseTree.add(parentRecord);
-        
-        response.setTraceableIndenturedChartView(responseChart);
-        response.setTraceableIndenturedTreeView(responseTree);
-        return response;
-    }
-    
-    public List<TraceableIndenturedTreeView> traceableConfigurationTree(SnUpperLevel req, List<TraceableIndenturedTreeView> reqList) throws IllegalAccessException, InvocationTargetException{
-        List<TraceableIndenturedTreeView> response = new ArrayList<>();
-        if(reqList != null){
-            response = reqList;
-        }
-        List<String> businessUnits = null;
-        if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
-            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        }
-        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev(), businessUnits);
-        for(LowerLevelResponseDTO lowerList1: lowerList){
-            TraceableIndenturedTreeView treeView = new TraceableIndenturedTreeView();
-            
-            boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
-            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
-            if(upperLevel != null){
-                BeanUtils.copyProperties(treeView, upperLevel);
-                treeView.setKeyId(upperLevel.getUlsn());
-                response = traceableConfigurationTree(upperLevel, response);
-            }
-            
-            BeanUtils.copyProperties(treeView, lowerList1);
-            treeView.setParentId(req.getUlsn());
-            response.add(treeView);
-        }
-        return response;
-    }
-    
-     public TraceableIndenturedChartView traceableConfigurationChart(SnUpperLevel req) throws IllegalAccessException, InvocationTargetException{
-        TraceableIndenturedChartView response = new TraceableIndenturedChartView();
         TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
         List<TraceableIndenturedChartView> chartChildren = new ArrayList<>();
+        
+        List<TraceableIndenturedTreeView> responseTree = new ArrayList<>();
+
         
         List<String> businessUnits = null;
         if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
@@ -640,41 +616,94 @@ public class TraceableConfigurationListService {
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(),req.getUlsn(),req.getUlRev(),businessUnits);
         for(LowerLevelResponseDTO lowerList1: lowerList){
             TraceableIndenturedChartView tempChart = new TraceableIndenturedChartView();
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(),lowerList1.getPartDesc(),null,null));
             
+            TraceableIndenturedTreeView tempTree = new TraceableIndenturedTreeView();
+            
+            BeanUtils.copyProperties(tempTree, lowerList1);
+            tempTree.setParentId(req.getUlsn());
+            
+            //temp till further requirments 
+            List<String> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+            tempChart.setNcCount(ncList.size());
+            List<String> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+            tempChart.setIpCount(ipList.size());
+            List<String> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+            tempChart.setRiCount(riList.size());
+            List<String> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+            tempChart.setTiCount(tiList.size()); 
+            
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(),lowerList1.getPartDesc(),null,tempChart.getNcCount(),tempChart.getIpCount(),tempChart.getRiCount(),tempChart.getTiCount(),null));
             
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
             if(upperLevel != null){
-                childChart = traceableConfigurationChart(upperLevel);
+                TraceableIndenturedViewResponseDTO responseTemp = new TraceableIndenturedViewResponseDTO();
+                
+                responseTemp = traceableConfigurationViews(upperLevel);
+                childChart = responseTemp.getTraceableIndenturedChartView();
                 chartChildren.add(childChart);
+                
+                tempTree.setKeyId(upperLevel.getUlsn());
+                responseTree.add(tempTree);
+                responseTree.addAll(responseTemp.getTraceableIndenturedTreeView());
                 
             }else{
                 chartChildren.add(tempChart);
+                
+                //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
+                tempTree.setKeyId((lowerList1.getLlsn()*-1));
+                responseTree.add(tempTree);
             }    
         }
-        response.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(),req.getUlPartNumber(),null, req.getUlOperation(), null));
-        response.setChildren(chartChildren);
+
+        //temp till further requirements 
+        List<String> ncList = itemDAO.getNc(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
+        responseChart.setNcCount(ncList.size());
+        List<String> ipList = itemDAO.getIp(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
+        responseChart.setIpCount(ipList.size());
+        List<String> riList = itemDAO.getRi(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
+        responseChart.setRiCount(riList.size());
+        List<String> tiList = itemDAO.getTi(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
+        responseChart.setTiCount(tiList.size()); 
+        
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(),req.getUlPartNumber(),null, req.getUlOperation(),responseChart.getNcCount(),responseChart.getIpCount(),responseChart.getRiCount(),responseChart.getTiCount(),req.getWorkOrder()));
+        responseChart.setChildren(chartChildren);
+        
+        response.setTraceableIndenturedTreeView(responseTree);
+      
+        response.setTraceableIndenturedChartView(responseChart);
+        
         return response;
     }
      
-    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, String wo){
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op,int nc,int ip, int ri,int ti, String wo){
         String response = "";
         if(sn != null){
-            response += ("S/N: " + sn + "\n"); 
+            response += ("S/N: " + sn + "</br>"); 
         }
         if(pn != null){
-            response += ("P/N: " + pn + "\n"); 
+            response += ("P/N: " + pn + "</br>"); 
         }
         if(partDesc != null){
-            response += (partDesc + "\n"); 
+            response += (partDesc + "</br>"); 
         }
         if(op != null){
-            response += ("Operation Code: " + op + "\n"); 
+            response += ("Operation Code: " + op + "</br>"); 
         }
-        
+        if(nc > 0){
+            response += ("Nonconformances: " + nc + "</br>"); 
+        }
+        if(ip > 0){
+            response += ("Inprocess Inspections: " + ip + "</br>"); 
+        }
+        if(ri > 0){
+            response += ("Receiving Inspections: " + ri + "</br>"); 
+        }
+        if(ti > 0){
+            response += ("Test/Inspections: " + ti + "</br>"); 
+        }
         if(wo != null){
-            response += ("\n" + "Work Order: " + wo + "\n"); 
+            response += ("</br>" + "Work Order: " + wo + "</br>"); 
         }
         
         return response;

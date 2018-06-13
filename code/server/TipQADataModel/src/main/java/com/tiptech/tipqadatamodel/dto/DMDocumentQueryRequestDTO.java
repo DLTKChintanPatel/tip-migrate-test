@@ -1,0 +1,289 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+
+/**
+ *
+ * @author Anand
+ */
+public class DMDocumentQueryRequestDTO {
+    
+    private String loginId;
+    private String businessUnit;
+    private long dmsn;
+    private String documentIdentifier;
+    private String docTitle;
+    private String dmReferenceDoc;
+    private String dmTypeCode;
+    private String dmCategory;
+    private String deptNumber;
+    //customer
+    private String docAuthor;
+    private String owner;
+    private Date dateCreate;
+    private Date dateReleased;
+    private Date docReviewDate;
+    private String factoryCode;
+    private String location;
+    private String programCode;
+    //Keyword
+    private String contract;
+    private String project;
+    private String priorityRating;
+    private String isdocSuperseded;
+    //show Obsolete Document
+    private String isFillInTemplate;
+    private String partNumber;
+    private String customerNumber;
+    private String supplier;
+    private String siteCode;
+    //show where used
+    private String isParentDocument;
+    private String isOwnedByParent;
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getDmsn() {
+        return dmsn;
+    }
+
+    public void setDmsn(long dmsn) {
+        this.dmsn = dmsn;
+    }
+
+    public String getDocumentIdentifier() {
+        return documentIdentifier;
+    }
+
+    public void setDocumentIdentifier(String documentIdentifier) {
+        this.documentIdentifier = documentIdentifier;
+    }
+
+    public String getDocTitle() {
+        return docTitle;
+    }
+
+    public void setDocTitle(String docTitle) {
+        this.docTitle = docTitle;
+    }
+
+    public String getDmReferenceDoc() {
+        return dmReferenceDoc;
+    }
+
+    public void setDmReferenceDoc(String dmReferenceDoc) {
+        this.dmReferenceDoc = dmReferenceDoc;
+    }
+
+    public String getDmTypeCode() {
+        return dmTypeCode;
+    }
+
+    public void setDmTypeCode(String dmTypeCode) {
+        this.dmTypeCode = dmTypeCode;
+    }
+
+    public String getDmCategory() {
+        return dmCategory;
+    }
+
+    public void setDmCategory(String dmCategory) {
+        this.dmCategory = dmCategory;
+    }
+
+    public String getDeptNumber() {
+        return deptNumber;
+    }
+
+    public void setDeptNumber(String deptNumber) {
+        this.deptNumber = deptNumber;
+    }
+
+    public String getDocAuthor() {
+        return docAuthor;
+    }
+
+    public void setDocAuthor(String docAuthor) {
+        this.docAuthor = docAuthor;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public Date getDateCreate() {
+        return dateCreate;
+    }
+
+    public void setDateCreate(Date dateCreate) {
+        this.dateCreate = dateCreate;
+    }
+
+    public Date getDateReleased() {
+        return dateReleased;
+    }
+
+    public void setDateReleased(Date dateReleased) {
+        this.dateReleased = dateReleased;
+    }
+
+    public Date getDocReviewDate() {
+        return docReviewDate;
+    }
+
+    public void setDocReviewDate(Date docReviewDate) {
+        this.docReviewDate = docReviewDate;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public String getIsdocSuperseded() {
+        return isdocSuperseded;
+    }
+
+    public void setIsdocSuperseded(String isdocSuperseded) {
+        this.isdocSuperseded = isdocSuperseded;
+    }
+
+    public String getIsFillInTemplate() {
+        return isFillInTemplate;
+    }
+
+    public void setIsFillInTemplate(String isFillInTemplate) {
+        this.isFillInTemplate = isFillInTemplate;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getIsParentDocument() {
+        return isParentDocument;
+    }
+
+    public void setIsParentDocument(String isParentDocument) {
+        this.isParentDocument = isParentDocument;
+    }
+
+    public String getIsOwnedByParent() {
+        return isOwnedByParent;
+    }
+
+    public void setIsOwnedByParent(String isOwnedByParent) {
+        this.isOwnedByParent = isOwnedByParent;
+    }
+    
+    
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "DM Document request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+                    //+ ":\nDMSN : " + getDmsn();
+                    //+ ":\nSite Code : " + getSiteCode()
+                    //+ ":\nSupplier Number : " + getSupplierNumber();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
+}

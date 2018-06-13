@@ -17,106 +17,113 @@ import java.util.Date;
  */
 public class DmDocumentResultDTO {
   
-     private long dmDocumentPk;
-     private long dmsn;
-     private long revision;
-     private String docRev;
-     private String dmStatus;
-     private String whoResp;
-     private String docAuthor;
-     private String owner;
-     private String docTitle;
-     private String dmCategory;
-     private String deptNumber;
-     private String dmTypeCode;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateCheckedout;
-     private String checkedoutBy;
-     private Long evalMtsn;
-     private long attachGrpEval;
-     private Long relMtsn;
-     private long attachGrpRel;
-     private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateModified;
-     private String revSupersedesPreRev;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateVerified;
-     private String verifiedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date docReviewDate;
-     private String isVerified;
-     private String businessUnit;
-     private String filename;
-     private Long approvalMtsn;
-     private long attachGrpAppr;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date nextEscDate;
-     private String lastEscLoginid;
-     private String docPath;
-     private long dmrsn;
-     private String docSuperseded;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateReleased;
-     private String factoryCode;
-     private String location;
-     private String dmReferenceDoc;
-     private String documentRevision;
-     private String documentIdentifier;
-     private String isApprovalTextRevised;
-     private String isApprovalAttachmentRevised;
-     private String parentDocument;
-     private Long docLinkSn;
-     private String docLinkFrom;
-     private String docLinkActive;
-     private Long ncsn;
-     private String poNumber;
-     private Long poLine;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateCreate;
-     private String contract;
-     private String project;
-     private String priorityRating;
-     private String allowViewFromPortal;
-     private String isFillInTemplate;
-     private String productGroup;
-     private String productSubgroup;
-     private String fracasIdentifier;
-     private String programCode;
-     private Long escsn;
-     private String whoModifiedSecondary;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateModifiedSecondary;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateCreateSecondary;
-     private String filenameSecondary;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateFileModifiedPrimary;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateFileModifiedSecondary;
-     private String statusSecondary;
-     private String alwReleaseSecdOnly;
-     private String docPathSecondary;
-     private long dmrsnSecondary;
-     private String alwEditPeriodicReviewC;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateCheckedin;
-     private String checkedinBy;
-     private String statusChkoutinundo;
-     private String message;
-     private Boolean success;
+    private long dmDocumentPk;
+    private long dmsn;
+    private long revision;
+    private String docRev;
+    private String dmStatus;
+    private String whoResp;
+    private String docAuthor;
+    private String owner;
+    private String docTitle;
+    private String dmCategory;
+    private String deptNumber;
+    private String dmTypeCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCheckedout;
+    private String checkedoutBy;
+    private Long evalMtsn;
+    private long attachGrpEval;
+    private Long relMtsn;
+    private long attachGrpRel;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private String revSupersedesPreRev;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateVerified;
+    private String verifiedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date docReviewDate;
+    private String isVerified;
+    private String businessUnit;
+    private String filename;
+    private Long approvalMtsn;
+    private long attachGrpAppr;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date nextEscDate;
+    private String lastEscLoginid;
+    private String docPath;
+    private long dmrsn;
+    private String docSuperseded;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReleased;
+    private String factoryCode;
+    private String location;
+    private String dmReferenceDoc;
+    private String documentRevision;
+    private String documentIdentifier;
+    private String isApprovalTextRevised;
+    private String isApprovalAttachmentRevised;
+    private String parentDocument;
+    private Long docLinkSn;
+    private String docLinkFrom;
+    private String docLinkActive;
+    private Long ncsn;
+    private String poNumber;
+    private Long poLine;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreate;
+    private String contract;
+    private String project;
+    private String priorityRating;
+    private String allowViewFromPortal;
+    private String isFillInTemplate;
+    private String productGroup;
+    private String productSubgroup;
+    private String fracasIdentifier;
+    private String programCode;
+    private Long escsn;
+    private String whoModifiedSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModifiedSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreateSecondary;
+    private String filenameSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateFileModifiedPrimary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateFileModifiedSecondary;
+    private String statusSecondary;
+    private String alwReleaseSecdOnly;
+    private String docPathSecondary;
+    private long dmrsnSecondary;
+    private String alwEditPeriodicReviewC;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCheckedin;
+    private String checkedinBy;
+    private String statusChkoutinundo;
+    private String message;
+    private Boolean success;
+    private String alwViewExpReviewDateDoc;
+    private String alwViewSupersededDoc;
+    private String alwViewObsDoc;
+    private String typeRestricted;
+    private String docRevIndex;
+    private String documentStoredAs;
+
 
     public DmDocumentResultDTO() {
     }
@@ -728,7 +735,54 @@ public class DmDocumentResultDTO {
     public void setSuccess(Boolean success) {
         this.success = success;
     }
-    
+
+    public String getAlwViewExpReviewDateDoc() {
+        return alwViewExpReviewDateDoc;
+    }
+
+    public void setAlwViewExpReviewDateDoc(String alwViewExpReviewDateDoc) {
+        this.alwViewExpReviewDateDoc = alwViewExpReviewDateDoc;
+    }
+
+    public String getAlwViewSupersededDoc() {
+        return alwViewSupersededDoc;
+    }
+
+    public void setAlwViewSupersededDoc(String alwViewSupersededDoc) {
+        this.alwViewSupersededDoc = alwViewSupersededDoc;
+    }
+
+    public String getAlwViewObsDoc() {
+        return alwViewObsDoc;
+    }
+
+    public void setAlwViewObsDoc(String alwViewObsDoc) {
+        this.alwViewObsDoc = alwViewObsDoc;
+    }
+
+    public String getTypeRestricted() {
+        return typeRestricted;
+    }
+
+    public void setTypeRestricted(String typeRestricted) {
+        this.typeRestricted = typeRestricted;
+    }
+
+    public String getDocRevIndex() {
+        return docRevIndex;
+    }
+
+    public void setDocRevIndex(String docRevIndex) {
+        this.docRevIndex = docRevIndex;
+    }
+
+    public String getDocumentStoredAs() {
+        return documentStoredAs;
+    }
+
+    public void setDocumentStoredAs(String documentStoredAs) {
+        this.documentStoredAs = documentStoredAs;
+    }
     
      
 }
