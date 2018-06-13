@@ -1034,7 +1034,7 @@ public class UserService {
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
         clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
         if(!hasSkill){
-            List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequriedSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
+            List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequiredSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
             response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
         }
         GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);

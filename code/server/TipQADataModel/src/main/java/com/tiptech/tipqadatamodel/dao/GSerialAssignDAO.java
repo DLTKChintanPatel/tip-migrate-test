@@ -10,7 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
+
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,10 +36,10 @@ public class GSerialAssignDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
-    
-    
+
+
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         StringBuilder sql = new StringBuilder(3800);
@@ -242,4 +242,5 @@ public class GSerialAssignDAO {
 
         return transHistory;
     }
+
 }

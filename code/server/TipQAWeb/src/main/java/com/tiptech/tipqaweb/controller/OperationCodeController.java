@@ -121,7 +121,7 @@ public class OperationCodeController {
     public SaveOperationCodeResponseDTO copyOperationCodeData(@RequestBody CopyOperationCodeRequestDTO request){
         SaveOperationCodeResponseDTO response = null;
         try {
-            response = operationCodeService.copyOpeartionCodeData(request);
+            response = operationCodeService.copyOperationCodeData(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOperationCodeResponseDTO();

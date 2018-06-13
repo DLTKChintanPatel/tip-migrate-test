@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
@@ -24,6 +25,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -33,6 +35,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -606,5 +609,62 @@ public class SnProcDAO extends BaseDAO {
             session.close();
         }
     }
+
+    // will likely be using this for reassign operations also
+    private GSerialAssign getGSerialAssignFromDTO(GSerialAssignDTO serialAssignDTO) {
+        GSerialAssign gSerialAssign = new GSerialAssign();
+        // handle NotNull fields
+        BeanUtils.copyProperties(serialAssignDTO, gSerialAssign, PropertyHelper.getNullPropertyNames(serialAssignDTO));
+        gSerialAssign.setRevision( isNull(serialAssignDTO.getRevision()) ? 1 : serialAssignDTO.getRevision());
+        gSerialAssign.setLabelPrinted( isNull(serialAssignDTO.getLabelPrinted()) ? "F" : serialAssignDTO.getLabelPrinted());
+        gSerialAssign.setCustSnMtsn( isNull(serialAssignDTO.getCustSnMtsn()) ? 0 : serialAssignDTO.getCustSnMtsn());
+        gSerialAssign.setIsCustSnTextRevised( isNull(serialAssignDTO.getIsCustSnTextRevised()) ? "F" : serialAssignDTO.getIsCustSnTextRevised());
+        gSerialAssign.setCustSnAttachmentGrp( isNull(serialAssignDTO.getCustSnAttachmentGrp()) ? 0 : serialAssignDTO.getCustSnAttachmentGrp());
+        gSerialAssign.setIsCustSnAttachmentRevised( isNull(serialAssignDTO.getIsCustSnAttachmentRevised()) ? "F" : serialAssignDTO.getIsCustSnAttachmentRevised());
+        gSerialAssign.setAssetNumber( isNull(serialAssignDTO.getAssetNumber()) ? 0 : serialAssignDTO.getAssetNumber());
+        return gSerialAssign;        
+    }
     
+    public boolean assignSerialNumbersToWO(String businessUnit, List<GSerialAssignDTO> request ) throws Exception {
+        boolean result = false;
+//        Transaction tx = null;
+//        Session session = sessionFactory.openSession();
+
+        try {
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
+            SnSetup snSetup = getSnSetup(businessUnit);
+
+            for (GSerialAssignDTO serialAssignment: request) {
+                GSerialAssign gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
+                // DTO handles it as serialNum, but table is serialnum (SERIALNUM).  It was done this way
+                // for other places like RI & IP transact where the field is serialNum (SERIAL_NUM).
+                gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
+                saveGSerialAssign(gSerialAssign);
+//                gSerialAssign.setWhoModified(whoModified);
+//                gSerialAssign.setDateModified(dateModified);
+//                session.save(gSerialAssign);
+
+                SnTransCurr snTransCurrRecord = new SnTransCurr();
+                BeanUtils.copyProperties(gSerialAssign, snTransCurrRecord, PropertyHelper.getNullPropertyNames(gSerialAssign));
+                snTransCurrRecord.setLastOperation(snSetup.getDfltLabelOpCode());
+//                snTransCurrRecord.setWhoModified(whoModified);
+                snTransCurrRecord.setOpControlInspection("F");
+                snTransCurrRecord.setOpControlManufacturing("T");
+                snTransCurrRecord.setOpControlOsp("F");
+                snTransCurrRecord.setDateCodeQuantity(1L);
+                saveSnTransCurr(snTransCurrRecord);                
+            }
+//            tx.commit();
+//            session.close();
+            result = true;
+        } catch (Exception e) {
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
+            throw e;
+        }
+        return result;
+    }    
 }

@@ -59,7 +59,7 @@ public class AssignedSerialNumberForWorkOrderDTO {
         this.assetId = (String)element[14];
         this.customerNumber = (String)element[15];
         this.locateCode = (String)element[16];
-        this.configCreated = (String)element[17];
+        this.configCreated = String.valueOf(element[17]); // Oracle is tossing java.lang.Character cannot be cast to java.lang.String error coming from GSerialAssignDAO
         this.itemType = !isNullorEmpty((String)element[18])? getIemTypeString((String)element[18]) : "";
         this.partDesc = (String)element[19];
     }
