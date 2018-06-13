@@ -15,9 +15,6 @@ public class SerialAssignRequestDTO extends RequestDTO {
     private String operator;
     private List<GSerialAssignDTO> serialAssignments;
 
-//    public SerialAssignRequestDTO () {
-//    }
-
     public List<GSerialAssignDTO> getSerialAssignments () {
         return serialAssignments;
     }
@@ -49,7 +46,7 @@ public class SerialAssignRequestDTO extends RequestDTO {
     public void setOperator(String operator) {
         this.operator = operator;
     }
-    
+
     @Override
     protected StringBuffer validateMsg () {
         StringBuffer message = null;

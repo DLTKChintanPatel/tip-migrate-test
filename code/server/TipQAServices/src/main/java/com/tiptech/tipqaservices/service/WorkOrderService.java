@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -84,14 +85,14 @@ public class WorkOrderService {
     
     public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(GetGSerialAssignRecordsRequestDTO request){
         GetGSerialAssignRecordsResponseDTO response = new GetGSerialAssignRecordsResponseDTO();
-        boolean serializedWorkOrder = true;
+        
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GSerialAssign> gSerialAssignList = new ArrayList<>();
-        gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), businessUnitList);
-        if(gSerialAssignList.isEmpty()){
-            serializedWorkOrder = false;
-        }
+
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(request.getWorkOrder(), businessUnitList);
         List<String> gSerialUnassigned = gSerialAssignDAO.getGSerailUnassigned(request.getWorkOrder(), request.getBusinessUnit(),request.getOperation(), request.getStepOrder(), request.getSubStepOrder(), request.getControlMfg());
+
+        boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
+        
         response.setSerializedWorkOrder(serializedWorkOrder);
         response.setgSerialAssignList(gSerialAssignList);
         response.setgSerialUnassigned(gSerialUnassigned);
@@ -106,7 +107,12 @@ public class WorkOrderService {
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnits);
         if (!isNull( workOrder )) {
             response.setWorkOrder(workOrder);
+            GWorkOrderType woType = workOrderDAO.getGWorkOrderType(workOrder.getWorkOrderType(), workOrder.getBusinessUnit());
+            if (!isNull( workOrder )) {
+                response.setWorkOrderType(woType);
+            }                    
         }        
+
         return response;
     }    
 }
