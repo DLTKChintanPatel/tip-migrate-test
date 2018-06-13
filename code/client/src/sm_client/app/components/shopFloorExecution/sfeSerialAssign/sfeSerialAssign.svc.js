@@ -28,7 +28,7 @@ class sfeSerialAssignService {
         return [
             {
                 "alignment": "center",
-                "dataField": 'serialNum',
+                "dataField": 'serialNumber',
                 "caption":   lang.SERIAL_NUMBER
             },
             {
@@ -48,7 +48,7 @@ class sfeSerialAssignService {
         return [
             {
                 "alignment": "center",
-                "dataField": 'serialnum',
+                "dataField": 'serialNumber',
                 "caption":   lang.SERIAL_NUMBER
             }
         ];
