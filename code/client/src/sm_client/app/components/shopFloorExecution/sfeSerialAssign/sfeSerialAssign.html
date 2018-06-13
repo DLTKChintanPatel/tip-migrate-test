@@ -163,7 +163,7 @@
                     <div>
                         <div class="row">
                             <label>{{vm.vari[0].PART_NUMBER}}
-                            <input type="text" class="form-control" ng-model="vm.workOrderData.partNumber" readonly>
+                            <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly>
                             </label>
                         </div>
                         <div class="row">
@@ -175,7 +175,7 @@
                             </label>
                         </div>
                         <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                            <input type="text" class="form-control" ng-disabled="vm.workOrderData.snFormat != ''" ng-model="vm.rangePattern">
+                            <input type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
                         </label>
                         <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
                         <input type="text" class="form-control" ng-model="vm.rangeStart">
