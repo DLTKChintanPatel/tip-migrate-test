@@ -15,7 +15,10 @@ class TransferController extends ComponentController {
         this.domain = domain;
         this.$timeout = $timeout;
         REST.set(this, dataService);
-        this.vari;
+        this.vari = this.dataService.returnLanguage();
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
 
         super.activate();
         //$('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -87,7 +90,14 @@ class TransferController extends ComponentController {
         if ( this.forcePasswordChange === 'T' ) {
             this.openForcePassword();
         } else {
-            this.doTransfer();
+            if ( this.vari ) {
+                this.doTransfer();
+            } else {
+                $scope.$on( 'LANGUAGE_READY', function () {
+                    self.vari = self.dataService.returnLanguage();
+                    self.doTransfer();
+                } );
+            }
         }
     }
 

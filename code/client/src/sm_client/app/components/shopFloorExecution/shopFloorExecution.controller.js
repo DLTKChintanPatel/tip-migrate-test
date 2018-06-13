@@ -81,16 +81,19 @@ class ShopFloorExecutionController extends ComponentController {
         this.opValidateSkillFor ="";
         
         let self = this;
+        this.sfeOperationQuickGridConfig = {};
         if ( this.vari ) {
             if ( this.domain.QEChoices.length == 0 ) {
                 this.buildQuickEntry( this.vari[0] );
             }
+            this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 if ( self.domain.QEChoices.length == 0 ) {
                     self.buildQuickEntry( self.vari[0] );
                 }
+                self.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig( self );
             } );
         }
 
@@ -109,8 +112,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
         // this.disableSubMenu();
-
-        this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
+        // this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
         this.sfeOperationQuickGridData = [];
         this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
 

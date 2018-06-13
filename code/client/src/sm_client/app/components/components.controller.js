@@ -23,7 +23,6 @@ class ComponentController {
         this.$state = $state;
         this.dataService = dataService;
         this.vari;
-
         this.initialize();
         this.leavingState;
         this.goingToState;
