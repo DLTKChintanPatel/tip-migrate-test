@@ -1,8 +1,8 @@
 <div class="active" style="padding: 10px">
     <div class="row white-bk">
-        <div id="sfeSnAssignParentId" class="white-bk">
+        <div id="sfeSnAssignParentId">
             <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
@@ -18,9 +18,9 @@
             </div>
         </div>
         <div class="row white-bk">
-            <div id="sfeUidParentId" class="white-bk">
+            <div id="sfeUidParentId">
                 <div class="tipitem margin-betn-divs" ng-model="vm.standardView">
-                    <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.standardView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
@@ -50,11 +50,11 @@
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
                 </span>
                 <span class="pull-right">
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-click="vm.createSerials()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
-                    <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
-                    <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
-                    <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.assignDataIsModified" ng-click="vm.cancelAddSerials()"data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.assignDataIsModified" ng-click="vm.applyAddSerials()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                    <button class="btn btn-default-sm" ng-disabled="vm.assignDataIsModified || !vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
+                    <button class="btn btn-default-sm" ng-disabled="vm.assignDataIsModified || !vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
+                    <button class="btn btn-default-sm" ng-disabled="vm.assignDataIsModified || !vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
                 </span>
             </div>
             <div class="row">
@@ -75,6 +75,9 @@
                     <div class="col-sm-12 pull-right">
                         <br/>
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('assign')" >{{vm.vari[0].SERIALRANGE }}</button>
+                        <br/>
+                        <label for="snToAssignCnt">{{vm.vari[0].SN_TO_BE_ASSIGNED}}</label>
+                        <input id="snToAssignCnt" type="number" class="form-control input-sm" ng-disabled="true" ng-model="vm.snToAssignCnt" style="text-align: right;">
                     </div>
                     <div class="white-bk col-sm-12">
                         <tipgrid
@@ -154,7 +157,7 @@
 <div class="modal" id="sfeSnAssignRangeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
-            <div class="modal-header" />
+            <!-- <div class="modal-header" /> -->
             <div class="modal-body">
                 <div class="col-sm-8">
                     <div>
@@ -165,14 +168,14 @@
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].LOT_QTY}}
-                            <input type="text" class="form-control" ng-model="vm.workOrderData.orderQty" readonly>
+                            <input type="text" class="form-control" ng-model="vm.assignSerialLotQty" readonly>
                             </label>
                             <label>{{vm.vari[0].TOTAL_SNS}}
-                            <input type="text" class="form-control" ng-model="vm.data.totAssign" readonly>
+                            <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly>
                             </label>
                         </div>
                         <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                        <input type="text" class="form-control" ng-model="vm.rangePattern">
+                            <input type="text" class="form-control" ng-disabled="vm.workOrderData.snFormat != ''" ng-model="vm.rangePattern">
                         </label>
                         <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
                         <input type="text" class="form-control" ng-model="vm.rangeStart">
@@ -180,9 +183,8 @@
                         <label>{{vm.vari[0].ENDING_SN}}
                         <input type="text" class="form-control" ng-model="vm.rangeEnd">
                         </label>
-
-
                     </div>
+
                     <div>
                         <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{ vm.vari[0].CLEAR }}</button>
                         <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{ vm.vari[0].ADD }}</button>
@@ -203,7 +205,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.serialRange()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.serialRangeOk()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
             </div>
         </div>
     </div>

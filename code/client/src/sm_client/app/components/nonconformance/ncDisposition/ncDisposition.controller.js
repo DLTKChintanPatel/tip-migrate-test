@@ -801,9 +801,8 @@ class ncDispositionController extends NonconformanceController {
             this.$state.go( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-        }
-        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
-            this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
+        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
     }
 
@@ -1557,7 +1556,7 @@ class ncDispositionController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -1816,7 +1815,7 @@ class ncDispositionController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
         };
         gridConfig.paging = {
@@ -1892,7 +1891,7 @@ class ncDispositionController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             let dataGrid = getGridInstance( this.loginIdContainer );
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

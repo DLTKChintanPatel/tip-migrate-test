@@ -2426,6 +2426,10 @@ class DataService {
         return this.doPut( '/getSerialNumberRange', params );
     }
 
+    getValidateSerialPattern ( params ) {
+        return this.doPut( '/validateSerialPattern', params );
+    }
+
     getNextStatusAssignTo ( params ) {
         return this.doPut( 'nc/getNextStatusAssignTo', params );
     }
@@ -2563,6 +2567,10 @@ class DataService {
 
     getAssignedSerialNumbersForWorkOrder ( params ) {
         return this.doPut( 'sf/getAssignedSerialNumbersForWO', params );
+    }
+
+    assignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
     getSFETraceableItemList ( params ) {
