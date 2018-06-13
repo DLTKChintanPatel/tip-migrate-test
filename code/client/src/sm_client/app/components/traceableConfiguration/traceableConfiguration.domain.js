@@ -7,6 +7,9 @@ class TraceableConfigurationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.fullView = false;
+        this.showTraceCodes = true;
+        this.partNumberList = [];
     }
 
     clear () {

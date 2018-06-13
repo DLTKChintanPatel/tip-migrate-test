@@ -2426,6 +2426,10 @@ class DataService {
         return this.doPut( '/getSerialNumberRange', params );
     }
 
+    getValidateSerialPattern ( params ) {
+        return this.doPut( '/validateSerialPattern', params );
+    }
+
     getNextStatusAssignTo ( params ) {
         return this.doPut( 'nc/getNextStatusAssignTo', params );
     }
@@ -2528,6 +2532,10 @@ class DataService {
         return this.doPut( 'sf/pwAdmin', params );
     }
 
+    getDmPwAdmin ( params ) {
+        return this.doPut( 'dm/pwAdmin', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -2559,6 +2567,10 @@ class DataService {
 
     getAssignedSerialNumbersForWorkOrder ( params ) {
         return this.doPut( 'sf/getAssignedSerialNumbersForWO', params );
+    }
+
+    assignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
     getSFETraceableItemList ( params ) {
@@ -2782,7 +2794,9 @@ class DataService {
 
     getNonconformList ( params ) {
         return this.doPut( '/nc/getNonconformList', params );
-    } getAllCustomElements ( params ) {
+    }
+
+    getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 
@@ -2802,7 +2816,7 @@ class DataService {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+        return this.doPut( '/dv/dmDocumentList', params );
     }
 
     getWorkOrder ( params ) {

@@ -14,48 +14,63 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 
-class IpInspectIdentController extends IpInspectController{
-    constructor(ipInspectIdentService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipInspectIdent', dataService, ipinspectdomain, ipInspectIdentService, $state, $stateParams, $q, $scope, $timeout);
+class IpInspectIdentController extends IpInspectController {
+    constructor ( ipInspectIdentService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'ipInspectIdent', dataService, ipinspectdomain, ipInspectIdentService, $state, $stateParams, $q, $scope, $timeout );
 
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectIdentService;
 
-        $log.info("ipInspectController-state: ", $state);
+        $log.info( "ipInspectController-state: ", $state );
 
-        this.sfeRO = (this.domain.locus === 'SFE' ? true : false);
+        this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
 
         this.activate();
 
         var self = this;
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "auditident tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         $scope.$on( 'IP_RECORD_CHANGED', function () {
-            self.unlockIP(false);
+            self.unlockIP( false );
             self.getInspectionData();
-        });
-        
+        } );
+
         $scope.$on( 'IP_RECORD_SAVE', function () {
             self.saveIpIdent();
-        });
+        } );
 
         $scope.$on( 'IP_RECORD_CANCEL', function () {
             self.cancelIpIdent();
-        });
+        } );
 
         $scope.$on( 'IP_FOCUS', function ( arg ) {
-            $log.info("IP_FOCUS", arg);
-        });
+            $log.info( "IP_FOCUS", arg );
+        } );
     }
 
-    activate() {
+    activate () {
         super.activate();
         this.initUISortingOptions();
         this.getInspectionData();
     }
 
     cleanup ( eventType ) {
-        $log.info("cleanup eventType =" + eventType);
+        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
-        switch(eventType) {
+        switch ( eventType ) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
@@ -63,17 +78,17 @@ class IpInspectIdentController extends IpInspectController{
             case "stateChange":
                 super.cleanup();
                 let goingTo = super.getGoingToState();
-                $log.info("goingtostate=", goingTo);
-                if ( goingTo != "app.ipinspect.ipinspectinspect" || 
+                $log.info( "goingtostate=", goingTo );
+                if ( goingTo != "app.ipinspect.ipinspectinspect" ||
                     goingTo != "app.ipinspect.ipinspectresult" ||
                     goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
-                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-                    this.unlockIP(false);
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+                    this.unlockIP( false );
                 }
                 doLogout = false;
                 break;
             case "tip:download":
-                if (this.standardAuditObjectiveAttachSettings.viewingDoc) {
+                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
                     doLogout = false;
                 }
@@ -81,26 +96,26 @@ class IpInspectIdentController extends IpInspectController{
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.unlockIP(true);
+                this.unlockIP( true );
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
 
-    typeCodeShift() {
-        this.setConditionalAttributes('domain.inspectDetails.ipRec');
+    typeCodeShift () {
+        this.setConditionalAttributes( 'domain.inspectDetails.ipRec' );
     }
 
-    getInspectionData() {
+    getInspectionData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             let params = {
                 "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
                 "lockRecord": this.canEditIP()
             };
             var self = this;
-            this.ipIdentService.getIPInspectDTO(params).then( data => {
-                $log.info("getInspectionData: ", data);
+            this.ipIdentService.getIPInspectDTO( params ).then( data => {
+                $log.info( "getInspectionData: ", data );
                 //
                 if ( data.message ) {
                     if ( self.vari[0][data.message] ) {
@@ -108,20 +123,20 @@ class IpInspectIdentController extends IpInspectController{
                     } else {
                         self.warningMessage = data.message;
                     }
-                    angular.element('#warningMess').modal('show');
+                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     self.domain.inspectDetails = data; // TODO
-                    self.domain.origDetails = angular.copy(self.domain.inspectDetails);
+                    self.domain.origDetails = angular.copy( self.domain.inspectDetails );
                     self.modified = false;
-                    self.loadUILayout(self);
+                    self.loadUILayout( self );
                 }
-            });
+            } );
         } else {
-            this.loadUILayout(this);
+            this.loadUILayout( this );
         }
     }
 
-    loadUILayout(self){
+    loadUILayout ( self ) {
         self.myType = self.domain.getIsStateFromIpUIConfig() ? self.domain.ipType : self.domain.inspectDetails.ipTypeObj;
         let tcode = self.myType.typeCode;
         let typeRev = self.myType.typeRev;
@@ -129,28 +144,28 @@ class IpInspectIdentController extends IpInspectController{
             "loginId":      self.userData.loginId,
             "screenName":   'ipInspectIdent',
             "typeCode":     tcode,
-			"typeRev": 		typeRev,
+            "typeRev": 		   typeRev,
             "businessUnit": self.userData.businessUnit
         };
         //var self = this;
-        super.loadUILayout(params).then(result =>{
-            if(result && angular.isString(result.layoutObject)){
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if(uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    if(uiLayoutObj.criticalView) {
+        super.loadUILayout( params ).then( result =>{
+            if ( result && angular.isString( result.layoutObject ) ) {
+                let uiLayoutObj = angular.fromJson( result.layoutObject );
+                if ( uiLayoutObj ) {
+                    $log.info( "Loading custom layout from server" );
+                    if ( uiLayoutObj.criticalView ) {
                         self.criticalView = uiLayoutObj.criticalView;
                     }
-                    if(uiLayoutObj.quantityView) {
+                    if ( uiLayoutObj.quantityView ) {
                         self.quantityView = uiLayoutObj.quantityView;
                     }
-                    if(uiLayoutObj.standardView) {
+                    if ( uiLayoutObj.standardView ) {
                         self.standardView = uiLayoutObj.standardView;
                     }
-                    if(uiLayoutObj.partView) {
+                    if ( uiLayoutObj.partView ) {
                         self.partView = uiLayoutObj.partView;
                     }
-                    if(uiLayoutObj.adminDrawerView) {
+                    if ( uiLayoutObj.adminDrawerView ) {
                         self.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
@@ -158,44 +173,44 @@ class IpInspectIdentController extends IpInspectController{
                 }
             } else {
                 self.defaultUiFields();
-                $log.info("using default UI Layout for screen:"+params.screenName);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                $log.info( "using default UI Layout for screen:" + params.screenName );
+                if ( result && result.message ) {
+                    $log.warn( "Error from server on uiLoad: ", result.message );
                 }
             }
-             
+
             self.initUISortingOptions();
-            let combinedArrayOfAllSection = [self.criticalView, self.adminDrawerView];
-            self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            self.enableDisableShowHideFields(self);
-            self.assignViewDataSources(self.criticalView, self.adminDrawerView);
-        });
+            let combinedArrayOfAllSection = [ self.criticalView, self.adminDrawerView ];
+            self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            self.enableDisableShowHideFields( self );
+            self.assignViewDataSources( self.criticalView, self.adminDrawerView );
+        } );
     }
 
     //**Draw red borders around required fields. */
-    drawRedBorders() {
+    drawRedBorders () {
         //this.lookUpUIElementById["??"].drawRedBorder = true;
     }
 
     /**Draw red asterisk after field label */
-    drawAsterisks() {
-        
+    drawAsterisks () {
+
         // this.lookUpUIElementById["??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false;
 
     }
 
-    assignViewDataSources(criticalView, adminDrawerView) {
-        this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(adminDrawerView);
+    assignViewDataSources ( criticalView, adminDrawerView ) {
+        this.assignUILayoutDataSources( criticalView );
+        this.assignUILayoutDataSources( adminDrawerView );
     }
 
-    defaultUiFields() { 
+    defaultUiFields () {
         this.adminDrawerView = [
-            
+
         ];
 
-        this.criticalView = [         
-            
+        this.criticalView = [
+
             {
                 "id":             "ipsn",
                 "elementType":    "input",
@@ -706,26 +721,26 @@ class IpInspectIdentController extends IpInspectController{
         this.viewlooker = this.criticalView;
     }
 
-    dataModified() {
+    dataModified () {
         this.modified = true;
     }
 
-    enableDisableShowHideFields(self) {
-        $log.info("enableDisableShowHideFields", self.myType);
+    enableDisableShowHideFields ( self ) {
+        $log.info( "enableDisableShowHideFields", self.myType );
 
         // set default readonly and change...
-        Object.keys(self.lookUpUIElementById).forEach(function(key) {
+        Object.keys( self.lookUpUIElementById ).forEach( function ( key ) {
             let item = self.lookUpUIElementById[key];
             item.isReadOnly = false;
             item.ngChangeEventName = "valChanged";
-          });
+        } );
         // special readonly
         self.lookUpUIElementById.ipsn.isReadOnly = true;
         self.lookUpUIElementById.typeCode.isReadOnly = true;
 
-        // do conditional 
+        // do conditional
         let elem;
-        self.setConditionalAttributes(self, self.domain.inspectDetails.ipRec, self.lookUpUIElementById);
+        self.setConditionalAttributes( self, self.domain.inspectDetails.ipRec, self.lookUpUIElementById );
 
         if ( self.myType ) {
             // work supervisor
@@ -778,7 +793,7 @@ class IpInspectIdentController extends IpInspectController{
             if ( self.myType.hostOrderNumValidate == 'D' ) {
                 elem.isVisible = false;
             }
-            
+
             // supplier part number
             elem = self.lookUpUIElementById.supplierPartNumber;
             elem.isVisible = true;
@@ -866,21 +881,21 @@ class IpInspectIdentController extends IpInspectController{
             }
 
             //
-            if ( self.domain.IPAccess !== 'E' || self.domain.inspectDetails.ipRec.inspStatus !== 'S') {
+            if ( self.domain.IPAccess !== 'E' || self.domain.inspectDetails.ipRec.inspStatus !== 'S' ) {
                 self.setScreenViewOnly();
             }
         }
     }
 
-    initUISortingOptions() {
-        $log.info("initUISortingOptions");
+    initUISortingOptions () {
+        $log.info( "initUISortingOptions" );
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#ipInspectIdentParentId .tipitem',
             'ui-floating': true,
             "stop":        () => {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             }
         };
         this.sortableOptionsCriticalView = {
@@ -889,84 +904,84 @@ class IpInspectIdentController extends IpInspectController{
             "stop":        () => {
                 this.criticalView.map( function ( i ) {
                     return i.id;
-                }).join(', ');
+                } ).join( ', ' );
             },
             "update": function ( e, ui ) {
                 if ( !ui.item.sortable.received &&
                     ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
                     ui.item.sortable.model.isRequired ) {
-                        ui.item.sortable.cancel();
+                    ui.item.sortable.cancel();
                 }
             }
         };
-        
+
         //Disable drag and drop when accessType is 'N' or 'V'
-        if(this.userData.isWebAdmin == false){
+        if ( this.userData.isWebAdmin == false ) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
             this.sortableOptionsCriticalView = {
                 "disabled": true
             };
-            }
         }
+    }
 
-    saveConfiguration() {
+    saveConfiguration () {
         let tCode = this.domain.ipType.typeCode;
         let typeRev = this.domain.ipType.typeRev;
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = this.getViewWithoutDataSources( this.criticalView );
+        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     tCode,
- 			"typeRev": 		typeRev,
+ 			"typeRev": 		   typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
-            if(result.message){
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result =>{
+            if ( result.message ) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             }
-        });
+        } );
     }
 
-    setScreenViewOnly() {
-        let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+    setScreenViewOnly () {
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
-    auditTrail() {
+    auditTrail () {
         this.warningMessage = "Coming Soon!";
-        angular.element('#warningMess').modal('show');
+        angular.element( '#warningMess' ).modal( 'show' );
     }
 
-    findPlanner() {
+    findPlanner () {
         this.idSwitch = 'planner';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm( this );
+        angular.element( '#loginIdQuery' ).modal( 'show' );
     }
 
-    findStartBy() {
+    findStartBy () {
         this.idSwitch = 'started';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm( this );
+        angular.element( '#loginIdQuery' ).modal( 'show' );
     }
 
-    findSuper() {
+    findSuper () {
         this.idSwitch = 'super';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm( this );
+        angular.element( '#loginIdQuery' ).modal( 'show' );
     }
 
-    loginIdFindFormGridClickOK(rowData) {
-        angular.element('#loginIdQuery').modal('hide');
+    loginIdFindFormGridClickOK ( rowData ) {
+        angular.element( '#loginIdQuery' ).modal( 'hide' );
         switch ( this.idSwitch ) {
             case 'planner':
                 this.domain.inspectDetails.ipRec.partPlanner = rowData[0].loginId;
@@ -981,19 +996,19 @@ class IpInspectIdentController extends IpInspectController{
         }
     }
 
-    openPartFind() {
-        openPartNumberFindForm(this, true);
-        angular.element('#partNumberQuery').modal('show');
+    openPartFind () {
+        openPartNumberFindForm( this, true );
+        angular.element( '#partNumberQuery' ).modal( 'show' );
     }
 
-    partNumberFindFormGridClickOK(rowData) {
-        angular.element('#partNumberQuery').modal('hide');
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
         this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
         this.domain.inspectDetails.ipRec.partRevision = rowData[0].partRevision;
     }
 
-    openProgramFind() {
+    openProgramFind () {
         let params = {};
         params.moduleType = 'IP';
         if ( this.domain.inspectDetails.ipRec.contract ) {
@@ -1002,152 +1017,152 @@ class IpInspectIdentController extends IpInspectController{
         if ( this.domain.inspectDetails.ipRec.project ) {
             params.project = this.domain.inspectDetails.ipRec.project;
         }
-        openProgramFindForm(this, params);
-        angular.element('#programQuery').modal('show');
+        openProgramFindForm( this, params );
+        angular.element( '#programQuery' ).modal( 'show' );
     }
 
-    programFindFormGridClickOK(rowData) {
-        angular.element('#programQuery').modal('hide');
+    programFindFormGridClickOK ( rowData ) {
+        angular.element( '#programQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
         // angular.element("#ipCreateModal").modal("hide");
         // angular.element("#ipCreateModal").modal("show");
     }
 
-    openCommodityFind() {
-        openCommodityFindForm(this);
-        angular.element('#commodityQuery').modal('show');
+    openCommodityFind () {
+        openCommodityFindForm( this );
+        angular.element( '#commodityQuery' ).modal( 'show' );
     }
 
-    commodityFindFormGridClickOK(rowData) {
-        angular.element('#commodityQuery').modal('hide');
+    commodityFindFormGridClickOK ( rowData ) {
+        angular.element( '#commodityQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.commRefNum = rowData[0].commRefNum;
     }
 
-    openPartGroupFind() {
-        openPartGroupFindForm(this);
-        angular.element('#partGroupQuery').modal('show');
+    openPartGroupFind () {
+        openPartGroupFindForm( this );
+        angular.element( '#partGroupQuery' ).modal( 'show' );
     }
 
-    partGroupFindFormGridClickOK(rowData) {
-        angular.element('#partGroupQuery').modal('hide');
+    partGroupFindFormGridClickOK ( rowData ) {
+        angular.element( '#partGroupQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
     }
 
-    openProdGroupFind() {
-        openProductGroupFindForm(this);
-        angular.element('#productGroupQuery').modal('show');
+    openProdGroupFind () {
+        openProductGroupFindForm( this );
+        angular.element( '#productGroupQuery' ).modal( 'show' );
     }
 
-    productGroupFindFormGridClickOK(rowData) {
-        angular.element('#productGroupQuery').modal('hide');
+    productGroupFindFormGridClickOK ( rowData ) {
+        angular.element( '#productGroupQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.productGroup = rowData[0].productGroup;
     }
 
-    openProdSubGroupFind() {
-        openProductSubGroupFindForm(this);
-        angular.element('#productSubGroupQuery').modal('show');
+    openProdSubGroupFind () {
+        openProductSubGroupFindForm( this );
+        angular.element( '#productSubGroupQuery' ).modal( 'show' );
     }
 
-    productSubGroupFindFormGridClickOK(rowData) {
-        angular.element('#productSubGroupQuery').modal('hide');
+    productSubGroupFindFormGridClickOK ( rowData ) {
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
     }
 
-    openWorkOrderFind() {
-        openWorkOrderFindForm(this);
-        angular.element('#workOrderQuery').modal('show');
+    openWorkOrderFind () {
+        openWorkOrderFindForm( this );
+        angular.element( '#workOrderQuery' ).modal( 'show' );
     }
 
-    selectWorkOrderFind(rowData) {
-        angular.element('#workOrderQuery').modal('hide');
+    selectWorkOrderFind ( rowData ) {
+        angular.element( '#workOrderQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.workOrder = rowData.workOrder;
     }
 
-    openContractFind() {
-        openContractFindForm(this, 'IP');
-        angular.element('#contractQuery').modal('show');
+    openContractFind () {
+        openContractFindForm( this, 'IP' );
+        angular.element( '#contractQuery' ).modal( 'show' );
     }
 
-    contractFindFormGridClickOK(rowData) {
-        angular.element('#contractQuery').modal('hide');
+    contractFindFormGridClickOK ( rowData ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
     }
 
-    openProjectFind() {
+    openProjectFind () {
         let params = {};
         params.programCode = this.domain.inspectDetails.ipRec.programCode;
-        openProjectFindForm(this, params);
-        angular.element('#projectQuery').modal('show');
+        openProjectFindForm( this, params );
+        angular.element( '#projectQuery' ).modal( 'show' );
     }
 
-    projectFindFormGridClickOK(rowData) {
-        angular.element('#projectQuery').modal('hide');
+    projectFindFormGridClickOK ( rowData ) {
+        angular.element( '#projectQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.project = rowData[0].project;
     }
 
-    openWorkCenterFind() {
-        openWorkCenterFindForm(this);
-        angular.element('#workCenterQuery').modal('show');
+    openWorkCenterFind () {
+        openWorkCenterFindForm( this );
+        angular.element( '#workCenterQuery' ).modal( 'show' );
     }
 
-    workCenterFindFormGridClickOK(rowData) {
-        angular.element('#workCenterQuery').modal('hide');
+    workCenterFindFormGridClickOK ( rowData ) {
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
     }
 
-    openCustomerFind() {
-        openCustomerFindForm(this, "IP");
-        angular.element('#customerQuery').modal('show');
+    openCustomerFind () {
+        openCustomerFindForm( this, "IP" );
+        angular.element( '#customerQuery' ).modal( 'show' );
     }
 
-    customerFindFormGridClickOK(rowData) {
-        angular.element('#customerQuery').modal('show');
+    customerFindFormGridClickOK ( rowData ) {
+        angular.element( '#customerQuery' ).modal( 'show' );
         this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
     }
 
-    unlockIP(cleanup) {
+    unlockIP ( cleanup ) {
         if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
             let params = {
-                "ipsn": this.domain.inspectDetails.ipRec.ipsn,
+                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
                 "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
             };
-            $log.info('params: ' + params);
-            this.dataService.unlockIP(params, cleanup);
+            $log.info( 'params: ' + params );
+            this.dataService.unlockIP( params, cleanup );
         }
     }
 
-    saveIpIdent() {
-        $log.info("saveIpIdent");
+    saveIpIdent () {
+        $log.info( "saveIpIdent" );
         var self = this;
-        
-        this.ipIdentService.saveIPInspectDTO(this.domain.inspectDetails).then( data => {
-            $log.info("saveIpIdent: ", data);
+
+        this.ipIdentService.saveIPInspectDTO( this.domain.inspectDetails ).then( data => {
+            $log.info( "saveIpIdent: ", data );
             if ( data.message ) {
-                super.setLookupObj(self.lookUpUIElementById);
-                super.setIpDto(self.domain.inspectDetails);
-                self.handleValidationErrors(data.message);
+                super.setLookupObj( self.lookUpUIElementById );
+                super.setIpDto( self.domain.inspectDetails );
+                self.handleValidationErrors( data.message );
             } else {
                 if ( data ) {
                     self.domain.inspectDetails = data;
-                    self.domain.origDetails = angular.copy(self.domain.inspectDetails);
-                    self.domain.setFlagChange(false);
+                    self.domain.origDetails = angular.copy( self.domain.inspectDetails );
+                    self.domain.setFlagChange( false );
                     super.ipDataWasSaved();
                 }
-                //TODO 
-                self.loadUILayout(self);
+                //TODO
+                self.loadUILayout( self );
             }
-        });
+        } );
     }
 
-    cancelIpIdent() {
+    cancelIpIdent () {
         $log.info( "cancelIpIdent" );
-        this.domain.inspectDetails = angular.copy(this.domain.origDetails);
-        this.domain.setFlagChange(false);
-        this.loadUILayout(this);
+        this.domain.inspectDetails = angular.copy( this.domain.origDetails );
+        this.domain.setFlagChange( false );
+        this.loadUILayout( this );
     }
 
-    valChanged() {
-        this.domain.setFlagChange(true);
+    valChanged () {
+        this.domain.setFlagChange( true );
     }
 }
 
