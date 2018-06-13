@@ -79,23 +79,22 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         } );
 
-        let self = this;
-        $scope.$on( 'NC_RECORD_CHANGED', function () {
-            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        $scope.$on( 'NC_RECORD_CHANGED', () => {
+            this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             // Activate not needed, state.go reloads the page & data already
-            // self.activate();
+            // this.activate();
         } );
 
-        $scope.$on( 'NC_RECORD_SAVE', function () {
+        $scope.$on( 'NC_RECORD_SAVE', () => {
             this.validateNclinesData().then(result => {
                 if(result) {
-                    self.saveData();
+                    this.saveData();
                 }
             })
         } );
 
-        $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.process();
+        $scope.$on( 'NC_RECORD_PROCESS', () => {
+            this.process();
         } );
 
         this.ncStdDisElement = {
@@ -128,6 +127,10 @@ class ncDiscrepancyController extends NonconformanceController {
         super.activate();
         this.initUISortingOptions();
         this.loadNCDiscrepancyData();
+    }
+
+    warningClickOk() {
+        this.doFocus();
     }
 
     clickOkWarnModal () {
@@ -803,8 +806,8 @@ class ncDiscrepancyController extends NonconformanceController {
 
     process () {
         this.processClick = true;
-        this.saveData().then(() => {
-            self.validateNclinesData().then(result => {
+        this.validateNclinesData().then(result => {
+            this.saveData().then(() => {
                 this.validateQty().then(() => {
                     this.processToNextNcStatus();
                 });
