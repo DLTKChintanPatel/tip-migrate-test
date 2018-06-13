@@ -10,55 +10,55 @@ class sfeTestInspectListService {
         return this.dataService.getTestInspectList(parms).then(result => result.data);
     }
 
-    getTestInspectListColumns(isSerailized) {
+    getTestInspectListColumns(lang) {
         return [
             {
                 alignment: "center",
                 dataField: 'serialnum',
-                caption: 'Serial Number',
-                visible: isSerailized
+                caption: lang.SERIAL_NUMBER,
+                // visible: isSerailized
             }, {
                 alignment: "center",
                 dataField: 'snsn',
-                caption: 'Sequence Number'
+                caption: lang.SEQUENCE_NUMBER,
             }, {
                 alignment: "center",
                 dataField: 'dateCodeQuantity',
-                caption: 'Insp. Qty'
+                caption: lang.INSPECTION_QTY,
             }, {
                 alignment: "center",
                 dataField: 'defectQty',
-                caption: 'Defect Quantity'
+                caption: lang.DEFECT_QTY,
             }, {
                 alignment: "center",
                 dataField: 'defectnum',
-                caption: 'Defect Code',
+                caption: lang.DEFECT_CODE,
             }, {
                 alignment: "center",
                 dataField: 'retestInsp',
-                caption: 'Reinspection',
+                caption: lang.REINSPECTION,
                 dataType: 'boolean'
             }, {
                 alignment: "center",
                 dataField: 'operation',
-                caption: 'Operation Code'
+                caption: lang.OPERATION_CODE,
             }, {
                 alignment: "center",
                 dataField: 'stepOrder',
-                caption: 'Operation'
+                caption: lang.OPERATION
             }, {
                 alignment: "center",
                 dataField: 'stepOrderSub',
-                caption: 'Sub Step Order'
+                caption: lang.SUB_STEP_ORDER
             }, {
                 alignment: "center",
                 dataField: 'opdatetime',
-                caption: 'Date Completed',
+                caption: lang.DATE_COMPLETED,
                 dataType: 'string'
             }, {
                 alignment: "center",
                 dataField: 'operator',
-                caption: 'Completed By'
+                caption: lang.COMPLETED_BY
             }
         ];
     }
