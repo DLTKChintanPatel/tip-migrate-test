@@ -30,7 +30,9 @@ class IpInspectListController extends IpInspectController {
                 this.domain.clockState = this.domain.externalDomain.clockState;
                 this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
             }
-            if ( this.domain.externalDomain.current && this.domain.externalDomain.current.gridResults ) {
+            if ( this.domain.externalDomain.selectedWorkOrderData ) {
+                this.domain.woInfo = this.domain.externalDomain.selectedWorkOrderData;
+            } else if ( this.domain.externalDomain.current && this.domain.externalDomain.current.gridResults ) {
                 this.domain.woInfo = this.domain.externalDomain.current.gridResults[this.domain.externalDomain.current.recordIndex];
             }
         } else {
@@ -86,6 +88,20 @@ class IpInspectListController extends IpInspectController {
 
         this.activate();
 
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "auditident tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         $scope.$on( 'IP_RECORD_CHANGED', function () {
             self.changeSelectedRow();
         } );
@@ -93,6 +109,35 @@ class IpInspectListController extends IpInspectController {
 
     activate () {
         super.activate();
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                let goingTo = super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
+                doLogout = false;
+                break;
+            case "tip:download":
+                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
+                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
     getListGridConfig ( lang ) {
@@ -219,6 +264,7 @@ class IpInspectListController extends IpInspectController {
         if ( this.domain.ipSelectRow.typeCode ) {
             ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
         }
+        // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
         let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
         let dest;
         if ( ipType && ipType.dispIpNcBthHst ) {

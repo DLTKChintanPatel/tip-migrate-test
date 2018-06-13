@@ -166,6 +166,10 @@ class ShopFloorExecutionService {
        return columns;
    }
 
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);

@@ -59,41 +59,6 @@ class DataService {
         return this.systemDelimiter;
     }
 
-    getSNSessionVariables() {
-        return this.doPut('sn/getSessionVariables', { loginId: this.getUser().getUserData().loginId }).then(resp => {
-            if(resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
-                let parts = resp.data.ldata.split("\r\n");
-                if(parts.length > 0) {
-                    if(parts[parts.length - 1] === "") {
-                        parts.splice(parts.length - 1, 1);
-                    }
-                }
-                let values = {};
-                for(let part of parts) {
-                    let partParts = part.match(/(.*)=(.*)/);
-                    if(partParts && partParts.length == 3) {
-                        values[partParts[1]] = partParts[2];
-                    }
-                }
-                return values;
-            } else {
-                return {};
-            }
-        });
-    }
-
-    setSNSessionVariables(values) {
-        let formattedValues = [];
-        Object.keys(values).forEach(key => {
-            formattedValues.push(`${key}=${values[key]}\r\n`);
-        });
-        let params = {
-            loginId: this.getUser().getUserData().loginId,
-            lData: formattedValues.join("")
-        };
-        return this.doPut('sn/setSessionVariables', params);
-    }
-
     getMRUList ( mapname ) {
         if ( !this.mruMapLoaded ) {
             this.readMRUItems();
@@ -2461,6 +2426,10 @@ class DataService {
         return this.doPut( '/getSerialNumberRange', params );
     }
 
+    getValidateSerialPattern ( params ) {
+        return this.doPut( '/validateSerialPattern', params );
+    }
+
     getNextStatusAssignTo ( params ) {
         return this.doPut( 'nc/getNextStatusAssignTo', params );
     }
@@ -2563,6 +2532,10 @@ class DataService {
         return this.doPut( 'sf/pwAdmin', params );
     }
 
+    getDmPwAdmin ( params ) {
+        return this.doPut( 'dm/pwAdmin', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -2594,6 +2567,10 @@ class DataService {
 
     getAssignedSerialNumbersForWorkOrder ( params ) {
         return this.doPut( 'sf/getAssignedSerialNumbersForWO', params );
+    }
+
+    assignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
     getSFETraceableItemList ( params ) {
@@ -2730,6 +2707,15 @@ class DataService {
         return this.doPut( 'find/getIpCommonCriteriaList', params );
     }
 
+    //Traceable Configuration
+    getTraceableConfigList ( params ) {
+        return this.doPut( 'tc/list', params );
+    }
+
+    getTraceableConfig ( params ) {
+        return this.doPut( 'tc/get', params );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
@@ -2808,7 +2794,9 @@ class DataService {
 
     getNonconformList ( params ) {
         return this.doPut( '/nc/getNonconformList', params );
-    } getAllCustomElements ( params ) {
+    }
+
+    getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 
@@ -2828,11 +2816,15 @@ class DataService {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+        return this.doPut( '/dv/dmDocumentList', params );
     }
 
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
+    }
+
+    getTcManageIndentureList( params ) {
+        return this.doPut( '/getTraceableIndenturedView', params );
     }
 
     static factory ( $q, $http, restService ) {

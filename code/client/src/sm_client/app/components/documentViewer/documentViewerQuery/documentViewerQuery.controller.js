@@ -52,13 +52,34 @@ class DocumentViewerQueryController extends DocumentViewerController {
     activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
+        if(this.domain.getDmPwadmin()){
+            this.dmPwadmin = this.domain.getDmPwadmin();
+        }
+        else{
+            this.getPwadmin();
+        }
+        
        
     }
 
-    queryApply(){
-        let params = this.dataObject;
+    queryApply(lang){
+        var self = this;
+        let params = this.setBaseParams();
         this.service.retriveDMDocuments(params).then(dmDocRtn => {
-
+            $log.info( 'DMViewerQueryResult Received: ', dmDocRtn.data );
+            let data = dmDocRtn.data;
+            if ( data.message ) {
+                // error message
+                if ( lang[data.message] ) {
+                    self.warningMessage = lang[data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.dmViewerListGridData = data.resultList;
+                this.$state.go("app.documentviewer.documentviewerlist");
+            }
         });
     }
 
@@ -190,8 +211,92 @@ class DocumentViewerQueryController extends DocumentViewerController {
         }
     }
 
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
 
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setDmPwadmin( data.data.dmPwadmin );
+                    this.dmPwadmin = data.data.dmPwadmin;
+                }
+            } );
+    }
 
+    setBaseParams(){
+        return{
+            "loginId": this.userData.loginId ? this.userData.loginId : null,
+            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
+            "dmsn": this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
+            "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
+            "docTitle": this.dataObject.title ? this.dataObject.title : null,
+            "mReferenceDoc": this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
+            "dmTypeCode": this.dataObject.dmType ? this.dataObject.dmType : null,
+            "dmCategory": this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
+            "deptNumber": this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
+            "customerNumber": this.dataObject.customer ? this.dataObject.customer : null,
+            "docAuthor": this.dataObject.author ? this.dataObject.author : null,
+            "owner": this.dataObject.owner ? this.dataObject.owner : null,
+            "dateCreate": this.dataObject.dateCreated ? this.dataObject.dateCreated : null,
+            "dateReleased": this.dataObject.dateReleased ? this.dataObject.dateReleased : null,
+            "docReviewDate": this.dataObject.datePeriodicReviewDue ? this.dataObject.datePeriodicReviewDue : null,
+            "factoryCode": this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
+            "location": this.dataObject.locationCode ? this.dataObject.locationCode : null,
+            "programCode": this.dataObject.programCode ? this.dataObject.programCode : null,
+            "Keyword": this.dataObject.keyword ? this.dataObject.keyword : null,
+            "contract": this.dataObject.contract ? this.dataObject.contract : null,
+            "project": this.dataObject.project ? this.dataObject.project : null,
+            "priorityRating": this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
+            "isdocSuperseded": this.dataObject.docSuperseded ? this.dataObject.docSuperseded : 'F',
+            "isObsoleteDocument": this.dataObject.showObsoleteDoc ? this.dataObject.showObsoleteDoc : 'F',
+            "isFillInTemplate": this.dataObject.docUsedAsTemplates ? this.dataObject.docUsedAsTemplates : 'F',
+            "partNumber": this.dataObject.partNumber ? this.dataObject.partNumber : null,
+            "supplier": this.dataObject.supplier ? this.dataObject.supplier : null,
+            "siteCode": this.dataObject.siteCode ? this.dataObject.siteCode : null,
+            "showWhereUsed": this.dataObject.showWhereUsed ? this.dataObject.showWhereUsed : 'F',
+            "isParentDocument": this.dataObject.parentDoc ? this.dataObject.parentDoc : 'F',
+            "isOwnedByParent": this.dataObject.isOwnedByparent ? this.dataObject.isOwnedByparent : 'F'
+        }
+    }
+
+    clearAllFields(){
+        this.dataObject.dmDocumentNumber = "";
+        this.dataObject.identifier = "";
+        this.dataObject.title = "";
+        this.dataObject.referenceDocument = "";
+        this.dataObject.dmType = "";
+        this.dataObject.dmCategoryCode = "";
+        this.dataObject.departmentNumber = "";
+        this.dataObject.customer = "";
+        this.dataObject.author = "";
+        this.dataObject.owner = "";
+        this.dataObject.dateCreated = "";
+        this.dataObject.dateReleased = "";
+        this.dataObject.datePeriodicReviewDue = "";
+        this.dataObject.factoryCode = "";
+        this.dataObject.locationCode = "";
+        this.dataObject.programCode = "";
+        this.dataObject.keyword = "";
+        this.dataObject.contract = "";
+        this.dataObject.project = "";
+        this.dataObject.priorityRating = "";
+        this.dataObject.docSuperseded = "";
+        this.dataObject.showObsoleteDoc = "";
+        this.dataObject.docUsedAsTemplates = "";
+        this.dataObject.partNumber = "";
+        this.dataObject.supplier = "";
+        this.dataObject.siteCode = "";
+        this.dataObject.showWhereUsed = "";
+        this.dataObject.parentDoc = "";
+        this.dataObject.isOwnedByparent = "";
+
+    }
 
   
 }

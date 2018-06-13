@@ -1039,7 +1039,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc );
         this.setElementState( "ncSummary", "F", "O", this.ncType.forceNcSummary );
         this.setElementState( "ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse );
-        this.setElementState( "ncSupPn", "F", this.ncType.supplierPartValidate, "F" );
+        this.setElementState( "ncSupPn", "F", this.domain.isNcCreating ? "D" : this.ncType.supplierPartValidate, "F" );
         this.setElementState( "operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F" );
         this.setElementState( "partFamily", "F", this.ncType.partFamilyValidate, "F" );
         this.setElementState( "planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F" );
@@ -1634,7 +1634,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             "id":                "ncReferenceDoc",
             "elementType":       "input",
-            "displayLabelID":    "REFERENCE_DOC",
+            "displayLabelID":    "REFERENCE_DOCUMENT",
             "isVisible":         true,
             "drawRedBorder":     false,
             "isReadOnly":        false,

@@ -13,3 +13,6 @@ report/
 sh.exe.stackdump
 build/
 dist/
+/automation/.vscode
+tmp
+reports

@@ -1,18 +1,18 @@
 'use strict';
 import $log from 'hlog';
-import Enums from '../common/enums'
+import Enums from '../common/enums';
 
 const SFE = new WeakMap();
-const TIC =  new WeakMap();
-const AP =  new WeakMap();
+const TIC = new WeakMap();
+const AP = new WeakMap();
 class ShopFloorExecutionDomain {
-    constructor(){
-        SFE.set(this,{});
-        TIC.set(this, {});
-        AP.set(this, {});
-        $log.info("shopFloorDomain");
-        this.isOperationAccesible = true
-        this.fullScreenDisable = true
+    constructor () {
+        SFE.set( this, {} );
+        TIC.set( this, {} );
+        AP.set( this, {} );
+        $log.info( "shopFloorDomain" );
+        this.isOperationAccesible = true;
+        this.fullScreenDisable = true;
         this.currentOperationInfo = {};
         this.selectedWorkOrderData = {};
         this.ncType = {};
@@ -21,34 +21,34 @@ class ShopFloorExecutionDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
-        this.originalOperationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
+        this.originalOperationGridData = []; // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
         this.enums = new Enums();
 
         this.infoTI = {
-            "queryType" : 'SFE_TI',
-            "query" : 'getSFETraceableItemList',
-            "recordIndex" : 0,
-            "gridController" : "sfeListGridContainerTI",
-            "gridConfig" : {},
-            "gridData" : [],
-            "gridContainer": 'gridContainerTI',
-            "gridResults": [],
-            "genericName": this.enums.SFE_LIST_GENERIC_NAME_TI
-        }
-    
+            "queryType":      'SFE_TI',
+            "query":          'getSFETraceableItemList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerTI",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerTI',
+            "gridResults":    [],
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_TI
+        };
+
         this.infoWO = {
-            "queryType" : 'SFE_WO',
-            "query" : 'getSFEWorkOrderList',
-            "recordIndex" : 0,
-            "gridController" : "sfeListGridContainerWO",
-            "gridConfig" : {},
-            "gridData" : [],
-            "gridContainer": 'gridContainerWO',
-            "gridResults": [],
-            "genericName": this.enums.SFE_LIST_GENERIC_NAME_WO
-        }
+            "queryType":      'SFE_WO',
+            "query":          'getSFEWorkOrderList',
+            "recordIndex":    0,
+            "gridController": "sfeListGridContainerWO",
+            "gridConfig":     {},
+            "gridData":       [],
+            "gridContainer":  'gridContainerWO',
+            "gridResults":    [],
+            "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
+        };
 
         this.snSetup = {};
         this.current = this.infoWO;
@@ -62,98 +62,100 @@ class ShopFloorExecutionDomain {
         this.opGridResults = [];
         this.sfeOperationsListGenericName = "";
         this.opResIndex;
-        
+
         this.ipInspectionRecordGridData = [];
         this.testInspectRecordGridData = [];
         this.nonconformanceGridData = [];
         this.traceableConfigGridData = [];
 
         this.QEChoices = [];
+
+        this.quickQueryEntry = false;
     }
 
-    clear() {
-        AP.set(this, {});
-        this.setNcData({});
+    clear () {
+        AP.set( this, {} );
+        this.setNcData( {} );
         this.ncType = {};
         this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
-        this.highestLetter ='';
+        this.highestLetter = '';
     }
 
-    clearData() {
-        TIC.set(this, {});
+    clearData () {
+        TIC.set( this, {} );
         //this.setTiCreateObj(null);
     }
-    addData(tiData) {
-        TIC.set(this, angular.merge(TIC.get(this), tiData));
+    addData ( tiData ) {
+        TIC.set( this, angular.merge( TIC.get( this ), tiData ) );
         this.dumpToLog();
     }
-    getData() {
-        return TIC.get(this);
+    getData () {
+        return TIC.get( this );
     }
 
-    get tiCreateObj() {
-        let val = this.getData()['tiCreateObj'];
-        if (!val) {
-            this.addData({ tiCreateObj: null });
-            val = this.getData()['tiCreateObj'];
+    get tiCreateObj () {
+        let val = this.getData().tiCreateObj;
+        if ( !val ) {
+            this.addData( { "tiCreateObj": null } );
+            val = this.getData().tiCreateObj;
         }
         return val;
     }
-    setTiCreateObj(dto) {
-        this.addData({ tiCreateObj: null });
-        this.addData({ tiCreateObj: dto });
-        $log.info('ticDomain::tiCreateObj', dto);
+    setTiCreateObj ( dto ) {
+        this.addData( { "tiCreateObj": null } );
+        this.addData( { "tiCreateObj": dto } );
+        $log.info( 'ticDomain::tiCreateObj', dto );
     }
 
-    dumpToLog() {
-        $log.info('testInspectCreate', TIC.get(this));
+    dumpToLog () {
+        $log.info( 'testInspectCreate', TIC.get( this ) );
     }
     static factory () {
         return new SfeTestInspectCreateDomain();
     }
 
-    clearDomain(){
+    clearDomain () {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
     }
 
-    clearOperationDependentData(){
+    clearOperationDependentData () {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
     }
 
-    setCurrentGridResults(results){
+    setCurrentGridResults ( results ) {
         this.current.gridResults = results;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults () {
         return this.current.gridResults;
     }
 
-    setOpCurrentGridResults(results){
+    setOpCurrentGridResults ( results ) {
         this.opGridResults = results;
     }
 
-    getOpCurrentGridResults() {
+    getOpCurrentGridResults () {
         return this.opGridResults;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow () {
         return this.current.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow ( selectedListRow ) {
         this.current.selectedListRow = selectedListRow;
     }
 
-    getQueryType() {
+    getQueryType () {
         return this.current.queryType;
     }
 
-    setQueryType(qt) {
+    setQueryType ( qt ) {
         if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
         }
@@ -162,50 +164,50 @@ class ShopFloorExecutionDomain {
         }
     }
 
-    setSfePwadmin(pwadmin){
+    setSfePwadmin ( pwadmin ) {
         this.sfePwAdmin = pwadmin;
     }
 
-    getSfePwadmin(){
+    getSfePwadmin () {
         return this.sfePwAdmin;
     }
 
-    setSnSetup(snSetup){
+    setSnSetup ( snSetup ) {
         this.snSetup = snSetup;
     }
 
-    getSnSetup(){
+    getSnSetup () {
         return this.snSetup;
     }
 
-    setSfeInstructionData(data){
+    setSfeInstructionData ( data ) {
         this.sfeInstructionData = data;
     }
 
-    getSfeInstructionData(){
+    getSfeInstructionData () {
         return this.sfeInstructionData;
     }
 
-    setNcData(result){
+    setNcData ( result ) {
         this.ncData = result;
     }
 
-    getNcData(){
+    getNcData () {
         return this.ncData;
     }
 
-    setNcType(type){
+    setNcType ( type ) {
         this.ncType = type;
     }
 
-    getNcType(){
+    getNcType () {
         return this.ncType;
     }
 
     // getSelectedClockedListRow(){
     //     return this.selectedClockedListRow;
     // }
-    
+
     // setSelectedClockedListRow(selectedClockedListRow){
     //     this.selectedClockedListRow = selectedClockedListRow;
     // }
@@ -218,11 +220,11 @@ class ShopFloorExecutionDomain {
     //     return this.clockedGridResults;
     // }
 
-    setSfeOperationNotesData(data){
+    setSfeOperationNotesData ( data ) {
         this.sfeOperationNotesData = data;
     }
 
-    getSfeOperationNotesData(){
+    getSfeOperationNotesData () {
         return this.sfeOperationNotesData;
     }
 
