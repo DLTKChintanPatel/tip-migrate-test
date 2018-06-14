@@ -63,6 +63,20 @@ class IpInspectResultController extends IpInspectController {
         this.tNcr = false;
         this.tAccept = false;
 
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "auditident tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         $scope.$on( 'IP_RECORD_SAVE', function () {
             this.checkClockOff();
         } );
@@ -70,6 +84,53 @@ class IpInspectResultController extends IpInspectController {
 
     activate () {
         super.activate();
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                let goingTo = super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
+                if ( goingTo != "app.ipinspect.ipinspectinspect" ||
+                    goingTo != "app.ipinspect.ipinspectresult" ||
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+                    this.unlockIP( false );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
+                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockIP( true );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
+    unlockIP ( cleanup ) {
+        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+            let params = {
+                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            };
+            $log.info( 'params: ' + params );
+            this.dataService.unlockIP( params, cleanup );
+        }
     }
 
     getInspectionData () {

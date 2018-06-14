@@ -88,7 +88,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" />
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
                         </datalist>
@@ -217,22 +217,20 @@
 </div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
         <div class="col-md-1 col-sm-1">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
         </div>
-        <div class="col-md-2 col-sm-3">
+        <div class="col-md-8 col-sm-8">
             <i class="tasks"></i>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        </div>
-        <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
         </div>
-        <div class=" col-md-offset-2 col-md-3 col-sm-4 ">
+        <div class="col-md-3 col-sm-3 ">
             <!-- enable -->
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <!-- disabled -->
@@ -738,10 +736,9 @@
                         </div>
                     </div>
                     <div ng-hide="vm.witnessAuthenticated">
-                        <iframe src="https://www.bing.com" style="width:100%; height:300px">
-                            <!-- THIS IS AN IFRAME PLACEHOLDER.. enjoy bing because google won't allow iframes-->
+                        <!-- <iframe src="https://www.bing.com" style="width:100%; height:300px">
                             <p>Your browser does not support iframes.</p>
-                        </iframe>
+                        </iframe> -->
                     </div>
                     <label ng-hide="!vm.witnessAuthenticated">Authentication Successful</label>
                 </div>

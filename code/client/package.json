@@ -15,7 +15,8 @@
     "express": "^4.13.3",
     "jquery-ui-dist": "^1.12.1",
     "morgan": "^1.6.1",
-    "serve-favicon": "^2.3.0"
+    "serve-favicon": "^2.3.0",
+    "orgchart": "^2.1.1"
   },
   "devDependencies": {
     "bardjs": "^0.1.8",
@@ -132,6 +133,7 @@
       "lodash": "npm:lodash@^3.10.1",
       "moment": "npm:moment@^2.10.6",
       "normalize.css": "github:necolas/normalize.css@^3.0.3",
+      "orgchart": "npm:orgchart@2.1.1",
       "text": "github:systemjs/plugin-text@^0.0.3",
       "toastr": "github:CodeSeven/toastr@^2.1.2"
     },

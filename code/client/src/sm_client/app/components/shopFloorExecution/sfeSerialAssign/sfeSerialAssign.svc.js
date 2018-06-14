@@ -24,6 +24,10 @@ class sfeSerialAssignService {
         return this.dataService.getAssignedSerialNumbersForWorkOrder( params ).then ( data => data.data );
     }
 
+    assignSerialNumbersToWO ( params ) {
+        return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
+    }
+
     getReassignListColumns ( lang ) {
         return [
             {

@@ -39,6 +39,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
         this.serialNumbersGridContainer = "serialNumbersGridContainer";
         this.shopToolsGridContainer = "shopToolsGridContainer";
+        this.sfeOperationQuickGridContainer = this.enums.SFE_OPERATION_MIN_GRID_CONTAINER;
+        this.sfeOperationQuickListGenericName = this.enums.SFE_OPERATION_MIN_GENERIC_NAME;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -71,26 +73,28 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
 
         this.domain.fullScreenDisable = true;
-        this.isQuickQueryEntry = false;
-        if(!this.domain.witness){
+        if ( !this.domain.witness ) {
             this.domain.witness = {
                 "loginId": "",
-            }
+            };
         }
         this.witnessSkillLevelList = [];
-        this.opValidateSkillFor ="";
-        
+        this.opValidateSkillFor = "";
+
         let self = this;
+        this.sfeOperationQuickGridConfig = {};
         if ( this.vari ) {
             if ( this.domain.QEChoices.length == 0 ) {
                 this.buildQuickEntry( this.vari[0] );
             }
+            this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 if ( self.domain.QEChoices.length == 0 ) {
                     self.buildQuickEntry( self.vari[0] );
                 }
+                self.sfeOperationQuickGridConfig = self.OperationQuickGetGridConfig( self );
             } );
         }
 
@@ -104,16 +108,13 @@ class ShopFloorExecutionController extends ComponentController {
         this.getSessionVars();
         this.QEValue = "";
 
-        this.initAttachmentBars();        
+        this.initAttachmentBars();
         this.serialNumbersDisabled = true;
         this.isNcNumberDisabled = true;
         this.laborTypeDisable = false;
         // this.disableSubMenu();
-
-        this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
+        // this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
         this.sfeOperationQuickGridData = [];
-        this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
-
         $( document ).keyup( function ( e ) {
             var keyCode = e.keyCode || e.which;
             if ( keyCode == 27 ) {
@@ -131,7 +132,8 @@ class ShopFloorExecutionController extends ComponentController {
                 self.refreshCurrentData();
             }
         } );
-
+        //Auto focus input field when page opens
+        angular.element( '#qeInput' ).focus();
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
@@ -145,6 +147,13 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    getQuickQueryEntry() {
+        return this.domain.quickQueryEntry;
+    }
+    setQuickQueryEntry( val ) {
+        this.domain.quickQueryEntry = val ? true : false;
     }
 
     userCanViewPage ( formAccess ) {
@@ -176,7 +185,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.witnessCommentAttachmentSettings = {
             "isViewOnly":          !this.witnessAuthenticated,
-            "moduleType":          "G",//TODO
+            "moduleType":          "G", //TODO
             "canInsertAttachment": !this.witnessAuthenticated,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -184,12 +193,11 @@ class ShopFloorExecutionController extends ComponentController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
-        }
+        };
 
         this.setupAttachBars( this.resultsAttachSettings );
-        this.setupAttachBars( this.witnessCommentAttachmentSettings)
+        this.setupAttachBars( this.witnessCommentAttachmentSettings );
     }
-    
 
     disableSubMenu ( thisScope ) {
         $log.info( "disableSubMenu" );
@@ -234,7 +242,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin () {
         $log.info( "qeQueryBegin" );
-        this.isQuickQueryEntry = true;
+        this.setQuickQueryEntry( true );
         this.QEValue = this.QEValue.trim();
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
@@ -713,7 +721,11 @@ class ShopFloorExecutionController extends ComponentController {
         let currPath = self.$state.current.name;
         let opMethod = this.domain.currentOperationInfo.woOperationStepRecord ? this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType : '';
 
-        if ( currPath.includes( 'sfenonconformance' ) ) {
+        if ( self.getQuickQueryEntry() ) {
+            if ( !currPath.includes( 'sfelist' ) ) {
+                newPath = 'app.shopfloorexecution.sfelist';
+            }            
+        } else if ( currPath.includes( 'sfenonconformance' ) ) {
             if ( opMethod != 'N' ) {
                 newPath = 'app.shopfloorexecution.sfeoperations';
             } else if ( !currPath.includes( 'sfenclist' ) ) {
@@ -786,6 +798,8 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = this.$q.defer();
         $log.info( "loadWoOperationsList" );
         let self = thisScope;
+        this.domain.originalOperationGridData = [];
+        this.sfeOperationQuickGridData = [];
         if ( selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
             let params = {
                 "workOrder":     selectedWorkOrderData.workOrder,
@@ -1030,9 +1044,9 @@ class ShopFloorExecutionController extends ComponentController {
         ];
         return columns;
     }
-    skillLevelValidationCancel(){
+    skillLevelValidationCancel () {
         angular.element( "#skillLevelModal" ).modal( "hide" );
-        if(this.opValidateSkillFor == "WITNESS"){
+        if ( this.opValidateSkillFor == "WITNESS" ) {
             this.cancelAddWitness();
         }
     }
@@ -1103,10 +1117,10 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         } else if ( this.warningMessage && ( this.warningMessage.indexOf( "cannot be greater than the remaining Work Order" ) !== -1 ) ) {
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
-        } else if ( this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.isQuickQueryEntry && ( this.domain.current.gridData.length == 1 ) ) {
+        } else if ( this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && ( this.domain.current.gridData.length == 1 ) ) {
             angular.element( '#qeInput' ).focus();
-        }
-        this.isQuickQueryEntry = false;
+            this.setQuickQueryEntry( false );
+        }    
     }
 
     openSerialNumbersModal () {
@@ -1864,17 +1878,19 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element( '#warningModalParent' ).modal( 'show' );
     }
 
-    sideBar () {
-        $( 'body' ).addClass( "page-sidebar-closed" );
-        $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
-
+    sideBar (openQuickView) {
         if ( document.getElementById( "operationQuickView" ).style.width == "0px" ) {
-            document.getElementById( "operationQuickView" ).style.width = "250px";
-            document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
+            this.showSideBar();
         } else {
             this.hideSideBar();
         }
+    }
 
+    showSideBar () {
+        $( 'body' ).addClass( "page-sidebar-closed" );
+        $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
+        document.getElementById( "operationQuickView" ).style.width = "250px";
+        document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
     }
@@ -1885,6 +1901,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     OperationQuickGetGridConfig () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getOperationQuickGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -1919,9 +1936,9 @@ class ShopFloorExecutionController extends ComponentController {
         // gridConfig['onInitNewRow'] = (e) => {
         //     $log.info('onInitNewRow', e);
         // }
-        // gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
+        gridConfig['stateStoring'] = initGridStateStoring(self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => {
-        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         // }
         return gridConfig;
     }
@@ -2289,137 +2306,124 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     addWitness () {
-        
-        if(this.domain.clockState){
+        if ( this.domain.clockState ) {
             this.witnessAuthenticated = false;
             angular.element( "#witnessModal" ).modal( "show" );
         } else {
             this.performClockOn;
         }
     }
-    checkWitnessLogin(){
-        if(this.witnessLoginId == this.userData.loginId){
-            angular.element( "#witnessSameUserPrevModal").modal( "show" );
+    checkWitnessLogin () {
+        if ( this.witnessLoginId == this.userData.loginId ) {
+            angular.element( "#witnessSameUserPrevModal" ).modal( "show" );
         }
     }
 
-    authWitnessLogin(){
+    authWitnessLogin () {
         this.ssoAuth = false;
         //TODO sso logic
-        if(this.ssoAuth){
+        if ( this.ssoAuth ) {
             //TODO when ssoAuth is done, just add in here
-        }else{
-            let params ={
-                "loginId": this.witnessLoginId,
-                "password": this.witnessPassword,//TODO encrypt somehow?
+        } else {
+            let params = {
+                "loginId":  this.witnessLoginId,
+                "password": this.witnessPassword, //TODO encrypt somehow?
             };
-            this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
+            this.dataService.supervisorAuthenticate( params ).then( data => {
+                if ( data.data.message == "INVALID_LOGIN_PASS" ) {
                     this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
-                    angular.element('#warningMess').modal('show');
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else if ( data.data.message == "CONTACT_SYSTEM_ADMIN" ) {
                     this.warningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    angular.element('#warningMess').modal('show');
-                } else if (data.data.message) {
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.domain.witness.loginId = this.witnessLoginId;
                     this.witnessAuthenticated = true;
                 }
-            });
+            } );
         }
     }
-    clearSameWitnessLogin(){
-        angular.element('#witnessSameUserPrevModal').modal( "hide" );
+    clearSameWitnessLogin () {
+        angular.element( '#witnessSameUserPrevModal' ).modal( "hide" );
         this.witnessLoginId = "";
         this.witnessPassword = "";
-        angular.element('#witnessLoginId').focus();
+        angular.element( '#witnessLoginId' ).focus();
     }
-    cancelAddWitness(){
-        angular.element('#witnessModal').modal( "hide" );
+    cancelAddWitness () {
+        angular.element( '#witnessModal' ).modal( "hide" );
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
     }
 
-    validateAndCompleteAddWitness(){
+    validateAndCompleteAddWitness () {
         //TODO save witness record
         this.validateWitnessSkillLevel();
-        if(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S'){
-            this.validateWitnessSkillLevel();            
-        }else{
+        if ( this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' ) {
+            this.validateWitnessSkillLevel();
+        } else {
             this.completeAddWitness();
         }
     }
 
-    completeAddWitness(){
+    completeAddWitness () {
         this.domain.witness.loginId = this.witnessLoginId;
         this.witnessLoginId = "";
         this.witnessPassword = "";
-        angular.element('#witnessSameUserPrevModal').modal( "hide" );
+        angular.element( '#witnessSameUserPrevModal' ).modal( "hide" );
     }
 
-    validateWitnessSkillLevel(){
-        let currentOpStep = this.domain.currentOperationInfo.woOperationStepRecord
-        if(this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S'){
-            let params = {
-                "operationCode":      currentOpStep.operationCode,
-                "businessUnit":       this.userData.businessUnit,
-                "masterBusinessUnit": this.userData.masterBusinessUnit,
-                "loginid":            this.witnessLoginId,
-                "workOrder":          this.domain.selectedWorkOrderData.workOrder,
-                "stepOrder":          currentOpStep.stepOrder ? currentOpStep.stepOrder.toString() : "",
-                "stepOrderSub":       currentOpStep.stepOrderSub ? currentOpStep.stepOrderSub.toString() : "",
-            };
-            this.shopFloorExecutionService.validateUserSkillLevelForOperation().then(data => {
+    validateWitnessSkillLevel () {
+        if ( this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' ) {
+            this.shopFloorExecutionService.validateUserSkillLevelForOperation().then( data => {
                 this.witnessSkillLevelList = [];
-                if (data.message) {
+                if ( data.message ) {
                     this.warningMessage = data.message;
                     this.openWarningModel();
                     return false;
-                }
-                else if(!data.hasSkills){
+                } else if ( !data.hasSkills ) {
                     this.warningMessage = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
                     this.witnessSkillLevelList = data.userRequiredSkillLevelAccessInfo;
                     this.openSkillLevelModal( data, this, 'WITNESS' );
-                }else{
+                } else {
                     this.completeAddWitness();
                 }
-            });
-        }else{
-           this.completeAddWitness();
+            } );
+        } else {
+            this.completeAddWitness();
         }
-
     }
 
-    loadCustomElements() {
+    loadCustomElements () {
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true,
-            'disabled': true
+            'disabled':    true
         };
         let params = {
-            moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
-            moduleRev: this.domain.currentOperationInfo.operation.revision
+            "moduleFk":  this.domain.currentOperationInfo.operation.goperationPk,
+            "moduleRev": this.domain.currentOperationInfo.operation.revision
         };
         this.customDataCaptureView = [];
         this.customElementData = {};
         this.enableCustomDataCapture = false;
-        this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
+        this.shopFloorExecutionService.getAllCustomElements( params ).then( data => {
             let message = data.message;
-            if (message) {
+            if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
             } else {
-                if (data.customRecordDetail) {
+                if ( data.customRecordDetail ) {
                     this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
                 }
-                if (data.elements && data.elements.length > 0) {
+                if ( data.elements && data.elements.length > 0 ) {
                     this.customDataCaptureView = data.elements;
-                    for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                    for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
                         //
-                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
+                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                         this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
                         this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
                         this.customDataCaptureView[i].isReadOnly = false;
@@ -2428,54 +2432,52 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].dataSourceName = 'customElementData';
                         this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
                         //Convert String to JSON object
-                        if (this.customDataCaptureView[i].attributes) {
-                            let lData = JSON.parse(this.customDataCaptureView[i].attributes);
-                            for (var key in lData) {
+                        if ( this.customDataCaptureView[i].attributes ) {
+                            let lData = JSON.parse( this.customDataCaptureView[i].attributes );
+                            for ( var key in lData ) {
                                 this.customDataCaptureView[i][key] = lData[key];
                             }
                         }
-                        if(this.customDataCaptureView[i].defaultSelectedOption){
+                        if ( this.customDataCaptureView[i].defaultSelectedOption ) {
                             this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
                         }
                     }
                     this.loadUILayout();
                 }
             }
-        });
+        } );
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout() {
+    loadUILayout () {
         let operationCode = this.domain.currentOperationInfo.operation.operationCode;
         let typeRev = this.domain.currentOperationInfo.operation.revision;
         //let operationCode = 'OPCODE1'
         let params = {
-            loginId: this.userData.loginId,
-            screenName: 'operationCustomDataCapture',
-            typeCode: operationCode,
-            typeRev: typeRev,
-            businessUnit: this.userData.businessUnit
-        }
-        super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.customDataCaptureView]);
-                    if (uiLayoutObj.customDataCaptureView) {
-                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
+            "loginId":      this.userData.loginId,
+            "screenName":   'operationCustomDataCapture',
+            "typeCode":     operationCode,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit
+        };
+        super.loadUILayout( params ).then( result => {
+            if ( result && angular.isString( result.layoutObject ) ) {
+                let uiLayoutObj = angular.fromJson( result.layoutObject );
+                if ( uiLayoutObj ) {
+                    $log.info( "Loading custom layout from server" );
+                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.customDataCaptureView ] );
+                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.customDataCaptureView ] );
+                    if ( uiLayoutObj.customDataCaptureView ) {
+                        this.customDataCaptureView = this.mergeUiLayout( uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements );
                     }
                 }
             }
-            if (this.inspectionViewOnly) {
-                super.setScreenViewOnly([this.customDataCaptureView]);
+            if ( this.inspectionViewOnly ) {
+                super.setScreenViewOnly( [ this.customDataCaptureView ] );
             }
-            this.assignUILayoutDataSources(this.customDataCaptureView);
-        });
+            this.assignUILayoutDataSources( this.customDataCaptureView );
+        } );
     }
-
 }
-
 
 export default ShopFloorExecutionController;
