@@ -41,6 +41,7 @@ class ncDispositionController extends NonconformanceController {
         this.userClickedOkayForNcInvestWarning = [];
         this.cannotDelete = true;
         this.isMutipleReceiverAttachedWithNC = false;
+        this.readyCreateLetter = false;
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
@@ -1507,12 +1508,15 @@ class ncDispositionController extends NonconformanceController {
             self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
             let combinedArrayOfAllSection = [ self.generalView, self.standardView, self.NCDrawerView ];
             self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            console.log("LOADING!!!");
+            self.determineCanEditThisStatus();
             if ( self.isNullOrEmpty( self.ncData.nclinesD ) ) {
                 self.isFirstLoad = true;
-                self.selectedLetter = 'A';
-                self.addLetter();
+                if(this.readyCreateLetter) {
+                    self.selectedLetter = 'A';
+                    self.addLetter();
+                }
             }
-            self.determineCanEditThisStatus();
             self.enableDisableFields();
         } );
     }
@@ -1523,6 +1527,7 @@ class ncDispositionController extends NonconformanceController {
             this.setIsStatusViewOnly(true);
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';
+            this.readyCreateLetter = false;
         } else {
             let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
             this.canEditWithoutReverse = false;
@@ -1544,6 +1549,10 @@ class ncDispositionController extends NonconformanceController {
             }
             if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
                 this.setScreenViewOnly();
+                this.readyCreateLetter = false;
+            } else {
+                this.setIsStatusViewOnly(false);
+                this.readyCreateLetter = this.canEditThisStatus;
             }
         }
     }
