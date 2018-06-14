@@ -183,7 +183,7 @@ class SfeListController extends ShopFloorExecutionController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             let gridContainer = ( queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController );
             $log.info( "gridContainer: " + gridContainer );
             var dataGrid = getGridInstance( gridContainer );
@@ -221,7 +221,7 @@ class SfeListController extends ShopFloorExecutionController {
                             if ( !self.firstLoad ) {
                                 self.domain.current.recordIndex = 0;
                                 // self.setRecord((self.domain.getCurrentGridResults()[self.domain.current.recordIndex]), self.parentScope);
-                                self.changeSelectedRow();
+                                //self.changeSelectedRow();
                             } else {
                                 self.firstLoad = false;
                             }
@@ -230,15 +230,15 @@ class SfeListController extends ShopFloorExecutionController {
             } else {
                 e.component.selectRowsByIndexes( lastSelectedRow );
             }
-            //if there is only 1 work order, and that work order does not have any operations
-            if ( self.domain.current.gridData.length == 1 && !( this.domain.selectedWorkOrderData || this.domain.selectedWorkOrderData.routeReleased == "T" ) ) {
-                $log.info( 'noRoutingModal' );
-                super.noRoutingModal( this.parentScope );
-            } else {
-                //logic value for focusing quickQuery box. is only relevant in the 'if' portion.
-                //is used only during quickEntry query. is set to false after in noRoutingModal in shopFloorExecution.Controller
-                this.parentScope.isQuickQueryEntry = false;
-            }
+            // if there is only 1 work order, and that work order does not have any operations
+            // if ( self.domain.current.gridData.length == 1 && !( self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.routeReleased == "T" ) ) {
+            //     $log.info( 'noRoutingModal' );
+            //     super.noRoutingModal( self.parentScope );
+            // } else {
+            //     // logic value for focusing quickQuery box. is only relevant in the 'if' portion.
+            //     // is used only during quickEntry query. is set to false after in noRoutingModal in shopFloorExecution.Controller
+            //     self.parentScope.isQuickQueryEntry = false;
+            // }
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -290,15 +290,6 @@ class SfeListController extends ShopFloorExecutionController {
                     }
                 };
                 e.toolbarOptions.items.unshift( mr );
-            }
-        };
-        gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'onRowPrepared', e );
-            if ( e.rowType == 'data' ) {
-                if ( e.data.partIsOnHold == 'T' ) {
-                    $log.info( 'partIsOnHold', e );
-                    e.rowElement.css( 'background', 'red' );
-                }
             }
         };
         gridConfig.onRowPrepared = ( e ) => {
@@ -377,6 +368,12 @@ class SfeListController extends ShopFloorExecutionController {
 
         dataGrid = getGridInstance( this.domain.current.gridController );
         dataGrid.selectRows( this.domain.selectedWorkOrderData, false );
+
+        if ( this.getQuickQueryEntry() && this.domain.current.gridData.length == 1 ) {
+            this.setQuickQueryEntry( false );
+            this.navigateToInstructionTab( this.sfeRowData );
+        }
+        this.setQuickQueryEntry( false );
     }
 }
 
