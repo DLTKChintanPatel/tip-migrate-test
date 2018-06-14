@@ -21,6 +21,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcLowerLevelList = [];
         this.upperLevelComments = "";
         this.lowerLevelComments = "";
+        this.traceableconfigurationdomain = traceableconfigurationdomain;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
@@ -242,6 +243,26 @@ class TcDetailController extends TraceableConfigurationController {
                 break;
         }
         return doLogout;
+    }
+
+    getIndenturedList(){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            ulsn: this.traceableconfigurationdomain.tcSelectedRow.ulsn,
+        }
+
+        this.tcDetailService.getTcManageIndentureList(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    this.traceableconfigurationdomain.manageIndenturedList = data;
+                    if ( this.domain.isShopFloorTc ) {
+                        this.$state.go("app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig");
+                    }
+                }
+            });
     }
 }
 
