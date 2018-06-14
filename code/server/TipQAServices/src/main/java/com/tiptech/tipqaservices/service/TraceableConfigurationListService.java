@@ -584,6 +584,7 @@ public class TraceableConfigurationListService {
       
         TraceableIndenturedViewResponseDTO tempResponse = traceableConfigurationViews(upperLevel);
         
+        //setting parent record for tree view with parentId of 0(top node)
         List<TraceableIndenturedTreeView> tempTree = tempResponse.getTraceableIndenturedTreeView();
         TraceableIndenturedTreeView parentTree = new TraceableIndenturedTreeView();
         BeanUtils.copyProperties(parentTree, upperLevel);
