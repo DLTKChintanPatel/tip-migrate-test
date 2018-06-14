@@ -2536,6 +2536,10 @@ class DataService {
         return this.doPut( 'dm/pwAdmin', params );
     }
 
+    getDmType ( params ) {
+        return this.doPut( 'dm/dmType', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
