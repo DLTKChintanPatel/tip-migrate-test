@@ -2504,7 +2504,7 @@ class IpinspectiondetailController extends IpInspectionController {
                                 }
                             }
 
-                            if (e.column.datafield === 'failComplete') {
+                            if (e.column.datafield === 'faiComplete') {
                                if (!((this.data.ipPwadmin.allowCheckFaiRecComplete.toUpperCase() == 'T') && 
                                (this.data.ipType == "F" || this.data.ipType == "D") &&
                                !(this.data.ipTypeObj.prevFailCritFaiComplete.toUpperCase() == 'T' && this.attibute == 'FAIL'))){
