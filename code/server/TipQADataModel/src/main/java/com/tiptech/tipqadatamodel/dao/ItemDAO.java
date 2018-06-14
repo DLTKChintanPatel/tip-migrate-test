@@ -3,7 +3,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -309,6 +308,22 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+
+    public void updateItemMaster(GItemMaster itemMaster) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.update(itemMaster);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
     }
     
     public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, List<String> businessUnits) {

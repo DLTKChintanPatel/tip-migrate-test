@@ -11,13 +11,13 @@ import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -82,6 +83,9 @@ import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.SnOperationsDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
@@ -183,9 +187,6 @@ public class ShopFloorService {
     private AttachmentsService attachmentsService;
 
     @Autowired
-    private ToolDAO toolDAO;
-
-    @Autowired
     private InspectionDAO inspectionDAO;
 
     @Autowired
@@ -203,6 +204,11 @@ public class ShopFloorService {
     @Autowired
     private GRouteOperationStepsDAO gRouteOperationStepsDAO;
 
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private SerialNumberRangeService serialNumberRangeService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -399,25 +405,42 @@ public class ShopFloorService {
     }
 
     public snSetupResponseDTO getSnSetup () throws Exception {
-
         SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
-       snSetupResponseDTO response = new snSetupResponseDTO();
+        snSetupResponseDTO response = new snSetupResponseDTO();
         response.setSnSetup(snSetup);
         return response;
     }
 
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderRequestDTO request ) {
-        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        AssignedSerialNumberForWorkOrderResponseDTO response;
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder() );
         return response;
     }
 
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
-        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
+            boolean result;
+
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-            boolean result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+            String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
+            
+
+            if ( request.getIsAutoAssign() ) {
+                SerialAssignResponseDTO serialAssignResponseDTO = autoAssignSerialNumbersToWO( buList, snUniqueOrSnPn, request );
+                if (serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+                    response = new AssignedSerialNumberForWorkOrderResponseDTO();
+                    response.setMessageType(serialAssignResponseDTO.getMessageType());
+                    response.setMessage(serialAssignResponseDTO.getMessage());
+                    return response;
+                }
+                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
+            } else {
+                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+            }
+
             if (result) {
                 WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
                 woRequest.setWorkOrder(request.getWorkOrder());
@@ -426,11 +449,92 @@ public class ShopFloorService {
             }
 
         } catch ( ParseException e ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
+
+    private SerialAssignResponseDTO autoAssignSerialNumbersToWO( List<String> businessUnits, String snUniqueOrSnPn, SerialAssignRequestDTO request) throws Exception {
+        SerialAssignResponseDTO result = new SerialAssignResponseDTO();
+        result.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
+
+        String serialPattern = "";
+        String startingSerial = "";
+        boolean removeStarting = false;
+
+        // Validate required data to be able to Auto Assign Serials
+        if (isNull(gItemMaster)) {
+            result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } else if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
+            gItemMaster = itemDAO.getItemMaster(gItemMaster.getPartFamily(), businessUnits);
+            if (isNull(gItemMaster)) {
+                result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }
+
+        if (!isNull(gItemMaster)) {
+            serialPattern = gItemMaster.getPatternNumber();
+            if (!StringHelper.isNullorEmpty(gItemMaster.getLastSerialNumberUsed())) {
+                startingSerial = gItemMaster.getLastSerialNumberUsed();
+                removeStarting = true;
+            } else if (!StringHelper.isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
+                startingSerial = gItemMaster.getStartingSerialNumber();
+            }
+            if (StringHelper.isNullorEmpty(serialPattern) || StringHelper.isNullorEmpty(startingSerial)) {
+                result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }
+
+        if (result.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+            result.setMessage("INVALID_SERIAL_CONTROL_FOR_AUTOASSIGN");
+            return result;
+        } else if (request.getLotQuantity() <= 0) {
+            return result;
+        }
+
+        // Validation passed, try to build the serial numbers
+        SerialNumberRangeRequestDTO rangeDTO = new SerialNumberRangeRequestDTO();
+        rangeDTO.setCheckDupPnSn("P");
+        rangeDTO.setModuleType("G");
+        rangeDTO.setSerialPattern(serialPattern);
+        rangeDTO.setStartingSerial(startingSerial);
+        rangeDTO.setSnUniqueOrSnPn(snUniqueOrSnPn);
+        rangeDTO.setPartNumber(request.getPartNumber());
+        
+        if (removeStarting) {
+            rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
+        } else {
+            rangeDTO.setQuantity(request.getLotQuantity().intValue());
+        }        
+
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(rangeDTO);
+        if (response.getSerialNumbers().size() > 0) {
+            if (removeStarting ) {
+                response.getSerialNumbers().remove(0);
+            }
+            
+            List<GSerialAssignDTO> serialList = new ArrayList<>();
+            String lastSn = startingSerial;
+            
+            for (String serialNum : response.getSerialNumbers() ) {
+                GSerialAssignDTO gSerialAssignDTO = new GSerialAssignDTO();
+                BeanUtils.copyProperties(request, gSerialAssignDTO);
+                gSerialAssignDTO.setSerialNum(serialNum);
+                serialList.add(gSerialAssignDTO);
+                lastSn = serialNum;
+            }            
+            result.setGSerialAssign(serialList);
+            
+            gItemMaster.setLastSerialNumberUsed(lastSn);
+            itemDAO.updateItemMaster(gItemMaster);
+        }
+        
+        return result;
+    }
+
 
     private String buildDateCriteria ( List<String> temp, String col, Integer dcnt, Map<String, Date> dates ) {
         DateFormat df = new SimpleDateFormat( "MM/dd/yyyy" );
