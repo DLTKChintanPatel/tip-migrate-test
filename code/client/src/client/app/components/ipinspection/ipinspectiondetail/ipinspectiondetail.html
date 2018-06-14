@@ -440,6 +440,83 @@
         </div>
     </div>
 </div>
+<!-- FAI Completion Modal -->
+<div class="modal fade" id="faiCompletion" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h5 class="modal-title text-left">FAI Completion Information</h5>
+                    </div>
+                </div>   
+            </div>
+            <div class="modal-body">
+                <div class="row form-inline">
+                    <div class="col-sm-12">
+                         <label for="cbxFaiComplete">FAI Complete</label>
+                         <input type="checkbox" class="form-control input-sm" name="cbxFaiComplete" ng-model="vm.faiComplete" ng-true-value="'T'" ng-false-value="'F'">
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="faiPartType">Part Type</label>
+                        <select id="faiPartType" class="form-control input-sm" ng-model="vm.faiPartType"> 
+                            <option value="A">A</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="faiType">FAI Type</label>
+                        <select id="faiType" class="form-control input-sm" ng-model="vm.faiType"> 
+                            <option value="F">F</option>
+                            <option value="P">P</option>
+                        </select>
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                         <label for="faiSerialNumber">Serial Number</label>
+                         <input type="text" class="form-control input-sm" id="faiSerialNumber" ng-model="vm.faiSerialNumber">
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                         <label for="faiSupplierCode">Supplier Code</label>
+                         <input type="text" class="form-control input-sm" id="faiSupplierCode" ng-model="vm.faiSupplierCode">
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                         <label for="faiPoNumber">PO Number</label>
+                         <input type="text" class="form-control input-sm" id="faiPoNumber" ng-model="vm.faiPoNumber">
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                         <label for="faiPartialReason">Reason for Partial FAI</label>
+                         <input type="text" class="form-control input-sm" id="faiPartialReason" ng-model="vm.faiPartialReason">
+                    </div>
+                </div> 
+                <br>
+                <div class="row">
+                    <div class="col-sm-offset-4 col-sm-4 text-center">
+                        <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn-sm btn-primary" ng-click="vm.faiValidations()">OK</button>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

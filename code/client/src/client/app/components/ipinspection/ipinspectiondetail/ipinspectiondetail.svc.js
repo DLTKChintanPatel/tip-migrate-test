@@ -322,6 +322,10 @@ class IpDetailService {
         }
         return updatedValue;
     }
+
+    writeFAIRecord(params){
+        return this.dataService.writeFAIRecord(params).then(result => result.data);
+    }
 }
 
 IpDetailService.factory.$inject = ['dataService', '$q'];

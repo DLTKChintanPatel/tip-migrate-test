@@ -468,12 +468,12 @@ class IpinspectiondetailController extends IpInspectionController {
                 angular.element('#InspectionCompleteConfirm').modal('show');
             }
         } else {
-            this.doInspectionComplete();
+            this.promptForFAI();
         }
     }
     clickInspectionCompleteConfirmOk() {
         angular.element('#InspectionCompleteConfirm').modal('hide');
-        this.doInspectionComplete();
+        this.promptForFAI();
     }
     clickInspectionCompleteConfirmCancel() {
         $log.info('clickInspectionCompleteConfirmCancel');
@@ -482,6 +482,39 @@ class IpinspectiondetailController extends IpInspectionController {
             $('#' + this.focusId).focus();
             this.focusId = "";
         }
+    }
+    promptForFAI(){
+        if ((this.data.ipType == "F" || this.data.ipType == "D") && this.data.ipTypeObj.faiProcessType == "A"){
+            let fullFAI = true;
+            if (this.data.ipType == "D"){
+                this.specificCriteriaDTOList.forEach(c => {
+                    if (c.faiComplete == "F" && !c.internalCritType == "U") {
+                        fullFAI = false;
+                    }
+                });
+            } else{
+                this.specificCriteriaDTOList.forEach(c => {
+                    if (c.faiComplete == "F") {
+                        fullFAI = false;
+                    }
+                });
+            }
+            if (fullFAI){
+                this.faiType = "F";
+                this.faiComplete = "T";
+            } else {
+                this.faiType = "P";
+                this.faiComplete = "F";
+            }
+            this.faiPartType = "D";
+            if (this.serialList.length === 1) {
+                this.faiSerialNumber = this.serialList[0].serialNum;
+            }
+            angular.element('#faiCompletion').modal('show');
+        } else {
+            this.doInspectionComplete();
+        }
+        
     }
     doInspectionComplete() {
         this.getAvailableNcCriteria(); //mwi 6/6/2016 #31965 - added a new method so the functionality could be called from multiple places
@@ -1500,6 +1533,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     e.key.measurePassQty = 1;
                 }
                 e.key.measureFailQty = 0;
+                if (this.data.ipTypeObj.defPassCritFaiComplete.toUpperCase() == 'T' && (this.data.ipType.toUpperCase() == 'F' || this.data.ipType.toUpperCase() == 'D')){
+                    e.newData.faiComplete = 'T';
+                }
             }
             if (e.newData.attribute.toUpperCase() === 'FAIL') {
                 e.key.measurePassQty = 0;
@@ -1512,6 +1548,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     }
                 } else {
                     e.key.measureFailQty = 1;
+                }
+                if (this.data.ipTypeObj.defPassCritFaiComplete.toUpperCase() == 'T' && (this.data.ipType.toUpperCase() == 'F' || this.data.ipType.toUpperCase() == 'D')){
+                    e.newData.faiComplete = 'F';
                 }
             }
             if (e.newData.attribute === "") {
@@ -1572,6 +1611,13 @@ class IpinspectiondetailController extends IpInspectionController {
             if (!this.isSerialized && e.key.preloadQtyType === '1') {
                 e.key.passQty = e.key.measurePassQty;
                 e.key.failQty = e.key.measureFailQty;
+            }
+            if (this.data.ipTypeObj.defPassCritFaiComplete.toUpperCase() == 'T' && (this.data.ipType.toUpperCase() == 'F' || this.data.ipType.toUpperCase() == 'D')){
+                if (e.key.measurePassQty > 0 && e.key.measureFailQty == 0 && e.key.passQty >= e.key.sampleSize) {
+                    e.newData.faiComplete = 'T';
+                } else {
+                    e.newData.faiComplete = 'F';
+                }
             }
         }
         //JPC 4/13/16 ID#32326 If pass or fail updated and non-serilzed preloadqtytype 1 then set qtys directly. 
@@ -2137,7 +2183,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 caption: 'Piece',
                 dataField: 'piece',
                 width: '57px',
-		        visibieIndex: 3,
+		        visibleIndex: 3,
                 cellTemplate: function (container, options) {
                     if (options.data.serialAutoPop) {
                         container.addClass('readonly'); 
@@ -2202,6 +2248,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     if (options.data.measurePassQty > 0) {
                         container.css('background-color', '#01FF33');
                     }
+                    if (options.data.internalCritType.toUpperCase() == 'U' && this.data.ipType.toUpperCase() == 'D'){
+                        container.css('background-color', '#FFFF00');
+                    }
                 }
             }, {
                 caption: 'Fail Qty',
@@ -2212,6 +2261,9 @@ class IpinspectiondetailController extends IpInspectionController {
                     container[0].innerText = options.data.measureFailQty;
                     if (options.data.measureFailQty > 0) {
                         container.css('background-color', 'red');
+                    }
+                    if (options.data.internalCritType.toUpperCase() == 'U' && this.data.ipType.toUpperCase() == 'D'){
+                        container.css('background-color', '#FFFF00');
                     }
                 }
             }, {
@@ -2255,12 +2307,20 @@ class IpinspectiondetailController extends IpInspectionController {
                     }
                 }                
             }, {
+                caption: 'FAI Complete',
+                datafield: 'faiComplete',
+                width: '65px',
+                //visible: this.data.ipType.toUpperCase() == 'F' || this.data.ipType.toUpperCase() == 'D',
+                visibleIndex: 12,
+                dataType: 'boolean'
+                //allowEditing: (this.data.ipPwadmin.allowCheckFaiRecComplete.toUpperCase() == 'T') && !(this.data.ipTypeObj.prevFailCritFaiComplete.toUpperCase() == 'T' && this.attibute == 'FAIL')
+            }, {
                 allowEditing: false,
                 caption: 'Row Order',
                 cssClass: 'readonly',
                 dataField: 'rowOrder',
                 width: '57px',
-		        visibleIndex: 12
+		        visibleIndex: 13
             }, {
                 allowEditing: false,
                 caption: 'Failed Row',
@@ -2998,12 +3058,81 @@ class IpinspectiondetailController extends IpInspectionController {
         return this.ipDetailService.allowCriteriaValidationFromOperationStatus(operationStatus, this.operationStatus)
     }
 
-     stripMetaTitleTag(textHTML){
+    stripMetaTitleTag(textHTML){
         let htmlText = textHTML;
         let wrapped = $("<div>" + htmlText + "</div>");
         wrapped.find("meta").remove();
         wrapped.find("title").remove();
         return wrapped.html();
+    }
+    faiValidations(){
+        if (!this.faiType == 'F' && !this.faiType == 'P'){
+            this.warningMessage = "Please enter a valid FAI Type before continuing.";
+            angular.element('#warningMess').modal('show');
+        } else {
+            if (this.faiType == 'P' && !this.faiPartialReason.length > 0){
+                this.warningMessage = "Please enter a Reason for Partial FAI before continuing.";
+                angular.element('#warningMess').modal('show');
+            } else {
+                if (!this.faiPartType == 'A' && !this.faiPartType == 'D'){
+                    this.warningMessage = "Please enter a valid Part Type before continuing.";
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (this.isSerialized && !this.faiSerialNumber.length > 0){
+                        this.warningMessage = "Please enter a Serial Number before continuing.";
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        let serialFound = false;
+                        this.serialDisplayList.forEach(serialRow => {
+                            if (serialRow.serialNum != '' && serialRow.serialNum === this.faiSerialNumber){
+                                serialFound = true;
+                            }
+                        })
+                        if (this.isSerialized && !serialFound){
+                            this.warningMessage = "Please enter a valid Serial Number before continuing.";
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            angular.element('#faiCompletion').modal('hide');
+                            this.writeFAIRecord();
+                            this.doInspectionComplete();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    writeFAIRecord(){
+        let userData = super.getUser().getUserData();
+        let faiOperation = null;
+        if (this.data.ipTypeObj.firstArticleKeyRel == 'O'){
+            faiOperation = this.data.operation;
+        } else {
+            faiOperation = this.data.ipTypeObj.deftKeyValue;
+        }
+        let faiBusinessUnit = null;
+        if (userData.businessUnitObj.controlInspectionsAsMBU == 'T'){
+            faiBusinessUnit = userData.masterBusinessUnit;
+        } else {
+            faiBusinessUnit = userData.businessUnit;
+        }
+        let params = {
+            faiOrgCode: this.faiSupplierCode,
+            faiType: this.faiType,
+            partType: this.faiPartType,
+            poNumber: this.faiPoNumber,
+            serialNum: this.faiSerialNumber,
+            faiComplete: this.faiComplete,
+            partNumber: this.data.partNumber, 
+            partRevision: this.data.partRevision,
+            operationCode: faiOperation,
+            ipsn: this.data.ipsn,
+            whoModified: this.data.loginId,
+            businessUnit: faiBusinessUnit,
+            originatingBusinessUnit: userData.businessUnit,
+            reason: this.faiPartialReason
+        };
+        this.ipDetailService.writeFAIRecord(params);
     }
 }
 export default IpinspectiondetailController;
