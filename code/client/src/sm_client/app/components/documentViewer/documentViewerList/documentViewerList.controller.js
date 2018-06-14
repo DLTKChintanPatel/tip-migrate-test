@@ -121,10 +121,10 @@ class DocumentViewerListController extends DocumentViewerController {
                 }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")){
                     this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
-                }else if((e.data.docReviewDate < currDate) && (dmType.alwViewExpReviewDateDoc == "M")){
+                }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")){
                     this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.docReviewDate < currDate) && (dmType.alwViewExpReviewDateDoc == "P")){
+                }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")){
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
                 }else if((e.data.dmStatus == "REL")){
