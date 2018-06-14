@@ -24,6 +24,7 @@ class TcManageIndentureDmController extends TcManageIndentureController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.height = 580;
         gridConfig.onContentReady = ( e ) => {
         };
         gridConfig.onRowClick = ( e ) => {

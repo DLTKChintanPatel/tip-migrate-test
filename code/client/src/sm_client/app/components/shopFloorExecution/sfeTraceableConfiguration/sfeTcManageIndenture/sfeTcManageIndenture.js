@@ -18,6 +18,8 @@ import tcManageIndentureConfig from './sfeTcManageIndentureConfig/sfeTcManageInd
 import template from './sfeTcManageIndenture.html!text';
 import controller from '../../../traceableconfiguration/tcManageIndenture/tcManageIndenture.controller';
 
+import sfeTcDetail from '../sfeTcDetail/sfeTcDetail'
+
 import 'orgchart';
 
 let tcManageIndentureComponent = function () {
@@ -34,7 +36,7 @@ let tcManageIndentureComponent = function () {
 let tcManageIndenture = angular.module( 'sfeTcManageIndenture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', tcManageIndentureIp.name, tcManageIndentureNc.name,
      tcManageIndentureRi.name, tcManageIndentureTi.name, tcManageIndentureDm.name, tcManageIndentureRouting.name,
-     tcManageIndentureConfig.name
+     tcManageIndentureConfig.name, 'sfeTcDetail'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

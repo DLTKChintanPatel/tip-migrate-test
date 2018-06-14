@@ -8,20 +8,22 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.domain.clear();
         this.tcManageIndentureService = tcManageIndentureService;
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
 
-        this.chartWidth = "col-md-4";
-        this.pageWidth = "col-md-8";
+        //dynamic setting of column width
+        this.chartWidth = "col-md-12";
+        this.pageWidth = "hide";
         this.showChartView = "true";
 
         this.tcIndenturedGridContainer = "tcIndenturedGridContainer";               
-        //this.tcIndenturedGridConfig = this.getListGridConfig(this.vari);
-        this.tcIndenturedGridList = [];
-        this.getListData();
+        this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
+        this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
+
+        this.treeListOptions = this.getListGridConfig( this.vari )
+        this.chartConfig();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcManageIndenture tip:logout" );
@@ -49,6 +51,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             selection: {
                 mode: "single"
             },
+            height : 550,
             showRowLines: true,
             columns: this.tcManageIndentureService.getIndentureGridColumns( vari[0] ),
         }
@@ -56,38 +59,29 @@ class TcManageIndentureController extends TraceableConfigurationController {
         return gridConfig;
     }
 
-    getListData(){
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            ulsn: 39
-        }
-
-        this.tcManageIndentureService.getTcManageIndentureList(params)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.tcIndenturedGridList = data.traceableIndenturedTreeView;
-                    this.tcIndenturedNodeList = data.traceableIndenturedChartView
-                    this.tcIndenturedGridConfig = this.getListGridConfig(this.vari);
-                    this.treeListOptions = this.getListGridConfig(this.vari);
-                    this.chartConfig();
-                }
-            });
-    }
-
     chartConfig(){
-
-        $('#chart-container').orgchart({
-            'data' : this.tcIndenturedNodeList,
-            'nodeTitle': 'description',
-            //'visibleLevel': 2,
-            'pan': true,
-            'zoom': true
-          });
+        // $('#chart-container') = $orgchart({
+        //     'data' : this.tcIndenturedNodeList,
+        //     'nodeTitle': 'description',
+        //     //'visibleLevel': 2,
+        //     'pan': true,
+        //     'zoom': true
+        // })
+        
+        if($('#chart-container').is(':empty')){
+           $('#chart-container').orgchart({
+                'data' : this.tcIndenturedNodeList,
+                'nodeTitle': 'description',
+                //'visibleLevel': 2,
+                'pan': true,
+                'zoom': true
+              });
+        }else{
+            $('#chart-container').init();
+        } 
     }
 
+    //toggle widths
     toggleCharts(){
         if(this.pageWidth == "hide"){
             this.pageWidth = "col-md-8";
@@ -98,8 +92,10 @@ class TcManageIndentureController extends TraceableConfigurationController {
         }
     }
 
+    //sets tab width when tab is selected
     openPage(){
-
+        this.pageWidth = "col-md-8";
+        this.chartWidth = "col-md-4";
     }
 }
 

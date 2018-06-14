@@ -13,6 +13,10 @@ class tcDetailService {
         return this.dataService.getMemo( request ).then( result => result.data );
     }
 
+    getTcManageIndentureList(request) {
+        return this.dataService.getTcManageIndentureList(request).then(result => result.data);
+    }
+
     getLowerLevelGridColumns ( lang ) {
         let columns = [
             {
