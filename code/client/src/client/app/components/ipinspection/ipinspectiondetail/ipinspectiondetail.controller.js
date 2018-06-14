@@ -2312,8 +2312,15 @@ class IpinspectiondetailController extends IpInspectionController {
                 width: '65px',
                 //visible: this.data.ipType.toUpperCase() == 'F' || this.data.ipType.toUpperCase() == 'D',
                 visibleIndex: 12,
-                dataType: 'boolean'
-                //allowEditing: (this.data.ipPwadmin.allowCheckFaiRecComplete.toUpperCase() == 'T') && !(this.data.ipTypeObj.prevFailCritFaiComplete.toUpperCase() == 'T' && this.attibute == 'FAIL')
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.faiComplete == 'T' || data.faiComplete == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (newData, value, rowData) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    newData.faiComplete = newValue;
+                }
             }, {
                 allowEditing: false,
                 caption: 'Row Order',
@@ -2495,6 +2502,14 @@ class IpinspectiondetailController extends IpInspectionController {
                                     (e.data.measurementType === 'V' && (!angular.isNumber(e.data.measure) || this.isMeasurementPass(e.data.measure, e.data.specMin, e.data.specMax, e.data.toleranceType))))) {
                                     e.cancel = true;
                                 }
+                            }
+
+                            if (e.column.datafield === 'failComplete') {
+                               if (!((this.data.ipPwadmin.allowCheckFaiRecComplete.toUpperCase() == 'T') && 
+                               (this.data.ipType == "F" || this.data.ipType == "D") &&
+                               !(this.data.ipTypeObj.prevFailCritFaiComplete.toUpperCase() == 'T' && this.attibute == 'FAIL'))){
+                                   e.cancel = true;
+                               }
                             }
                         } else {  //JPC 5/2/16 ID#32409 this is a measurement suppressed criteria, only can edit operationStatus. 
                             e.cancel = e.column.dataField != 'operationStatus';
