@@ -41,7 +41,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             $log.info("specificInstructions OPERATION_CHANGED");
             self.getSpecificInstructions();
         });
-        
+
         if( !this.vari ) {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
@@ -66,6 +66,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.getSpecificInstructions();
         }
 
+        this.showSideBar();
     }
 
     getSpecificInstructions(){

@@ -39,6 +39,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
         this.serialNumbersGridContainer = "serialNumbersGridContainer";
         this.shopToolsGridContainer = "shopToolsGridContainer";
+        this.sfeOperationQuickGridContainer = this.enums.SFE_OPERATION_MIN_GRID_CONTAINER;
+        this.sfeOperationQuickListGenericName = this.enums.SFE_OPERATION_MIN_GENERIC_NAME;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -114,8 +116,6 @@ class ShopFloorExecutionController extends ComponentController {
         // this.disableSubMenu();
         // this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
         this.sfeOperationQuickGridData = [];
-        this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
-
         $( document ).keyup( function ( e ) {
             var keyCode = e.keyCode || e.which;
             if ( keyCode == 27 ) {
@@ -133,7 +133,8 @@ class ShopFloorExecutionController extends ComponentController {
                 self.refreshCurrentData();
             }
         } );
-
+        //Auto focus input field when page opens
+        angular.element( '#qeInput' ).focus();
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
@@ -788,6 +789,8 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = this.$q.defer();
         $log.info( "loadWoOperationsList" );
         let self = thisScope;
+        this.domain.originalOperationGridData = [];
+        this.sfeOperationQuickGridData = [];
         if ( selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev ) {
             let params = {
                 "workOrder":     selectedWorkOrderData.workOrder,
@@ -1866,17 +1869,19 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element( '#warningModalParent' ).modal( 'show' );
     }
 
-    sideBar () {
-        $( 'body' ).addClass( "page-sidebar-closed" );
-        $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
-
+    sideBar (openQuickView) {
         if ( document.getElementById( "operationQuickView" ).style.width == "0px" ) {
-            document.getElementById( "operationQuickView" ).style.width = "250px";
-            document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
+            this.showSideBar();
         } else {
             this.hideSideBar();
         }
+    }
 
+    showSideBar () {
+        $( 'body' ).addClass( "page-sidebar-closed" );
+        $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
+        document.getElementById( "operationQuickView" ).style.width = "250px";
+        document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
     }
@@ -1887,6 +1892,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     OperationQuickGetGridConfig () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getOperationQuickGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -1921,9 +1927,9 @@ class ShopFloorExecutionController extends ComponentController {
         // gridConfig['onInitNewRow'] = (e) => {
         //     $log.info('onInitNewRow', e);
         // }
-        // gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
+        gridConfig['stateStoring'] = initGridStateStoring(self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => {
-        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         // }
         return gridConfig;
     }
