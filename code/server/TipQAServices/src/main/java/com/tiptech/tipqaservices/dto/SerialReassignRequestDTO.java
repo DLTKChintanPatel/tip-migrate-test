@@ -22,7 +22,7 @@ public class SerialReassignRequestDTO extends SerialBaseRequestDTO {
     public void setReassignList ( List<GSerialAssign> reassignList ) {
         this.reassignList = reassignList;
     }
-    
+
     @Override
     protected StringBuffer validateMsg () {
         StringBuffer message = super.validateMsg();

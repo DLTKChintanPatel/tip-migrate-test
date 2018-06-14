@@ -1,33 +1,58 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
 /**
  *
- * @author Paul
+ * @author Rich
  */
-public class SerialAssignRequestDTO extends SerialBaseRequestDTO {
+public class SerialAssignRequestDTO extends RequestDTO {
 
-    private List<String> serialList;
+    private String workOrder;
+    private String businessUnit;
+    private String operator;
+    private List<GSerialAssignDTO> serialAssignments;
 
-    public SerialAssignRequestDTO () {
+    public List<GSerialAssignDTO> getSerialAssignments () {
+        return serialAssignments;
     }
 
-    public List<String> getSerialList () {
-        return serialList;
+    public void setGSerialAssign ( List<GSerialAssignDTO> serialAssignments ) {
+        this.serialAssignments = serialAssignments;
     }
 
-    public void setSerialList ( List<String> serialList ) {
-        this.serialList = serialList;
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getOperator() {
+        return operator;
+    }
+
+    public void setOperator(String operator) {
+        this.operator = operator;
     }
 
     @Override
     protected StringBuffer validateMsg () {
-        StringBuffer message = super.validateMsg();
-        if ( serialList == null || serialList.size() == 0 ) {
+        StringBuffer message = null;
+        if ( serialAssignments == null || serialAssignments.isEmpty() ) {
             message = addMessage( message, "\nSerial Number List : " );
-            message.append( serialList );
+            message.append( serialAssignments );
         }
         return message;
     }

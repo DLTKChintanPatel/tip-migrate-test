@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
@@ -24,6 +26,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -33,6 +36,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,11 +46,11 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "SnProcDAO")
 @Transactional
-public class SnProcDAO extends BaseDAO {    
+public class SnProcDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
-    final static Logger logger = LogManager.getLogger(SnProcDAO.class);    
+
+    final static Logger logger = LogManager.getLogger(SnProcDAO.class);
 
     public SnSetup getSnSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -64,7 +68,7 @@ public class SnProcDAO extends BaseDAO {
         SnSetup snSetup = (SnSetup) query.uniqueResult();
         return snSetup;
     }
-    
+
     public SnTransCurr getSnTransCurr(SnProcRequestDTO aRequest, String dfltReAsgnOpcde, String serialnum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransCurr.class);
@@ -72,7 +76,7 @@ public class SnProcDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(serialnum)) {
             cr.add(Restrictions.eq("serialnum", serialnum));
             if (Objects.equals(dfltReAsgnOpcde, aRequest.getOperationCode())) {
-                cr.add(Restrictions.eq("partNumber", aRequest.getComponentPart()));            
+                cr.add(Restrictions.eq("partNumber", aRequest.getComponentPart()));
             } else {
                 cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));
             }
@@ -82,31 +86,31 @@ public class SnProcDAO extends BaseDAO {
             } else {
                 cr.add(Restrictions.or(Restrictions.isNull("workOrder"), Restrictions.eq("workOrder", "")));
                 if (!StringHelper.isNullorEmpty(aRequest.getHeatCode())) {
-                    cr.add(Restrictions.eq("heatCode", aRequest.getHeatCode()));                
+                    cr.add(Restrictions.eq("heatCode", aRequest.getHeatCode()));
                 } else {
-                    cr.add(Restrictions.or(Restrictions.isNull("heatCode"), Restrictions.eq("heatCode", "")));                    
+                    cr.add(Restrictions.or(Restrictions.isNull("heatCode"), Restrictions.eq("heatCode", "")));
                 }
                 if (!StringHelper.isNullorEmpty(aRequest.getDateCode())) {
-                    cr.add(Restrictions.eq("dateCode", aRequest.getHeatCode()));                
+                    cr.add(Restrictions.eq("dateCode", aRequest.getHeatCode()));
                 } else {
-                    cr.add(Restrictions.or(Restrictions.isNull("dateCode"), Restrictions.eq("dateCode", "")));                    
+                    cr.add(Restrictions.or(Restrictions.isNull("dateCode"), Restrictions.eq("dateCode", "")));
                 }
                 if (!StringHelper.isNullorEmpty(aRequest.getLotCode())) {
-                    cr.add(Restrictions.eq("lotCode", aRequest.getLotCode()));                
+                    cr.add(Restrictions.eq("lotCode", aRequest.getLotCode()));
                 } else {
-                    cr.add(Restrictions.or(Restrictions.isNull("lotCode"), Restrictions.eq("lotCode", "")));                    
+                    cr.add(Restrictions.or(Restrictions.isNull("lotCode"), Restrictions.eq("lotCode", "")));
                 }
                 if (!StringHelper.isNullorEmpty(aRequest.getTraceCode())) {
-                    cr.add(Restrictions.eq("traceCode", aRequest.getTraceCode()));                
+                    cr.add(Restrictions.eq("traceCode", aRequest.getTraceCode()));
                 } else {
-                    cr.add(Restrictions.or(Restrictions.isNull("traceCode"), Restrictions.eq("traceCode", "")));                    
+                    cr.add(Restrictions.or(Restrictions.isNull("traceCode"), Restrictions.eq("traceCode", "")));
                 }
             }
             cr.add(Restrictions.or(Restrictions.isNull("serialnum"), Restrictions.eq("serialnum", "")));
-            cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));            
-        }        
+            cr.add(Restrictions.eq("partNumber", aRequest.getPartNumber()));
+        }
         cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
-        return (SnTransCurr) cr.uniqueResult();        
+        return (SnTransCurr) cr.uniqueResult();
     }
 
     public SnTransSnDTO saveSnTransCurr(SnTransCurr snTransCurr) throws Exception {
@@ -117,7 +121,7 @@ public class SnProcDAO extends BaseDAO {
         snTransCurr.setWhoModified("system");
         snTransCurr.setDateModified(dateUtils.getCurrentDBDate());
         snTransCurr.setOpdatetime(snTransCurr.getDateModified());
-        
+
         if (snTransCurr.getRStatus() == null) {snTransCurr.setRStatus("A");}
         if (snTransCurr.getFromHost() == null) {snTransCurr.setFromHost("F");}
         if (snTransCurr.getReworkStep() == null) {snTransCurr.setReworkStep("F");}
@@ -136,27 +140,27 @@ public class SnProcDAO extends BaseDAO {
             session.saveOrUpdate(snTransCurr);
             response.setSnTransCurrSn(snTransCurr.getSnsn());
             response.setRevision(snTransCurr.getRevision());
-        } catch (Throwable e) {            
+        } catch (Throwable e) {
             throw e;
         }
         try {
             SnTransCurrAudit snTransCurrAudit = new SnTransCurrAudit();
             PropertyHelper.copyProperties(snTransCurr, snTransCurrAudit);
             snTransCurrAudit.setSnTransCurrPk(snTransCurr.getSnTransCurrPk());
-            session.save(snTransCurrAudit);   
+            session.save(snTransCurrAudit);
         } catch (Throwable e) {
             logger.error("Error saving Sn Trans Curr audit trail", e);
         }
-        /*try {    
+        /*try {
             SnTransHist snTransHist = new SnTransHist();
             PropertyHelper.copyProperties(snTransCurr, snTransHist);
             snTransHist.setOperation(snTransCurr.getLastOperation());
             snTransHist.setDefectnum(aRequest.getDefectCode());
             snTransHist.setDefectQty(aRequest.getDefectQty());
             snTransHist.setRetestInsp(aRequest.getReinspect() ? "T" : "F");
-            
+
             saveSnTransHist(snTransHist);
-            
+
         } catch (Throwable e) {
             throw e;
         }*/
@@ -179,11 +183,11 @@ public class SnProcDAO extends BaseDAO {
         if (snTransHist.getEssSetPosition()== null) {snTransHist.setEssSetPosition(0L);}
         if (snTransHist.getEssSessionSn()== null) {snTransHist.setEssSessionSn(0L);}
         if (snTransHist.getCustomPopRevision()== null) {snTransHist.setCustomPopRevision(0L);}
-        
+
         ZNextId zNextId = getNext("SN_TRANS_HIST", snTransHist.getBusinessUnit(), "SNSN");
         snTransHist.setSnsn(zNextId.getNextId());
 
-        
+
         SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
         PropertyHelper.copyProperties(snTransHist, snTransHistAudit);
 
@@ -192,16 +196,16 @@ public class SnProcDAO extends BaseDAO {
             response = snTransHist.getSnsn();
         } catch (Throwable e) {
             throw e;
-        }        
+        }
         try {
             session.save(snTransHistAudit);
         } catch (Throwable e) {
             logger.error("Error saving Sn Trans Hist audit trail", e);
-        }        
-        
+        }
+
         return response;
     }
-    
+
     public SnTransHist getRecentSNTransactionFromHistSerialized(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit) throws Exception{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
@@ -214,7 +218,7 @@ public class SnProcDAO extends BaseDAO {
         cr.addOrder(Order.desc("dateModified"));
 
         List<SnTransHist> snTransHist = cr.list();
-        
+
         if(!snTransHist.isEmpty()){
             return snTransHist.get(0);
         }
@@ -222,7 +226,7 @@ public class SnProcDAO extends BaseDAO {
             return null;
         }
     }
-    
+
     public SnTransHist getRecentSNTransactionFromHistNonSerialized(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String businessUnit) throws Exception{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnTransHist.class);
@@ -234,7 +238,7 @@ public class SnProcDAO extends BaseDAO {
         cr.addOrder(Order.desc("dateModified"));
 
         List<SnTransHist> snTransHist = cr.list();
-        
+
         if(!snTransHist.isEmpty()){
             return snTransHist.get(0);
         }
@@ -242,12 +246,12 @@ public class SnProcDAO extends BaseDAO {
             return null;
         }
     }
-    
+
     public List<OperationStepDTO> getNextOperations(SnProcRequestDTO aRequest, String overrideWorkOrder) {
         Session session = sessionFactory.getCurrentSession();
         String workOrder;
         long revision = 0;
-        
+
         if (StringHelper.isNullorEmpty(overrideWorkOrder)) {
             workOrder = aRequest.getWorkOrder();
         } else {
@@ -255,7 +259,7 @@ public class SnProcDAO extends BaseDAO {
         }
 
         StringBuilder sb = new StringBuilder(300);
-        sb.append("select ROUTE_REV from G_WORK_ORDERS "); 
+        sb.append("select ROUTE_REV from G_WORK_ORDERS ");
         sb.append(" where (WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) ");
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("WORK_ORDER", workOrder);
@@ -263,10 +267,10 @@ public class SnProcDAO extends BaseDAO {
 //        BigDecimal rev  = (BigDecimal) query.uniqueResult();
         Object result = (Number)query.uniqueResult();
         BigDecimal rev = new BigDecimal(result.toString());
-        if (rev != null) {            
+        if (rev != null) {
             revision = rev.longValue();
         }
-        
+
         sb.setLength(0);
         sb.append("select op.STEP_SN, op.OPERATION_CODE, op.STEP_ORDER, op.STEP_ORDER_SUB ");
         sb.append("from G_WORK_ORDER_OPERATION_STEPS op ");
@@ -290,16 +294,16 @@ public class SnProcDAO extends BaseDAO {
         for (Object[] queryResponse : queryResponseList) {
             response.add(new OperationStepDTO(queryResponse));
         }
-        
+
 //        query.addEntity(GWorkOrderOperationSteps.class);
 //        query.setParameter("WORK_ORDER", workOrder);
 //        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
 //        query.setParameter("ROUTE_REV", revision);
 //        List<GWorkOrderOperationSteps> operationSteps = query.list();
-        
-        return response;        
+
+        return response;
     }
-    
+
     /**
      * This method validates if the provided serial number value is valid by checking the G_SERIAL_ASSIGN table.
      * It also uses the SnUniqueOrSnPn flag to perform a check using part number if the flag has a value of P.
@@ -310,11 +314,11 @@ public class SnProcDAO extends BaseDAO {
      * @return True or False
      */
     public boolean gSerialAssignExists(
-            String serialNum, 
-            String partNumber, 
+            String serialNum,
+            String partNumber,
             String businessUnit,
             String snSetUpSnUniqueOrSnPn) {
-        
+
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT G_SERIAL_ASSIGN_PK FROM G_SERIAL_ASSIGN ");
@@ -331,7 +335,7 @@ public class SnProcDAO extends BaseDAO {
         Object pk  = (Number) query.uniqueResult();
         return (pk != null);
     }
-    
+
     public Boolean assignQtyExceedOrderQty(SnProcRequestDTO aRequest, String dfltUnAsgnOpCde) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -341,7 +345,7 @@ public class SnProcDAO extends BaseDAO {
             sql.append("AND LAST_OPERATION = :LAST_OPERATION ");
         }
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
- 
+
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("WORK_ORDER", aRequest.getWorkOrder());
         query.setParameter("PART_NUMBER", aRequest.getPartNumber());
@@ -354,21 +358,21 @@ public class SnProcDAO extends BaseDAO {
         if (o != null) {
             totalCount = (BigDecimal) o[0];
         }
-        
+
         sql.setLength(0);
         sql.append("select order_qty from g_work_orders ");
         sql.append("where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT ");
         query = session.createSQLQuery(sql.toString());
         query.setParameter("WORK_ORDER", aRequest.getWorkOrder());
-        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());        
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         BigDecimal orderQty = BigDecimal.ZERO;
         if (o != null) {
             orderQty = (BigDecimal) o[0];
         }
-        
+
         return (totalCount.compareTo(orderQty) <= 0);
     }
-    
+
     public boolean isAssetManaged(SnProcRequestDTO aRequest) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -381,7 +385,7 @@ public class SnProcDAO extends BaseDAO {
         String manageByAsset  = (String) query.uniqueResult();
         return "T".equals(manageByAsset);
     }
-    
+
     public long getAssetId(SnProcRequestDTO aRequest) {
         Session session = sessionFactory.getCurrentSession();
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
@@ -391,13 +395,13 @@ public class SnProcDAO extends BaseDAO {
         long result = 0;
         Random random = new Random();
         boolean found = false;
-        
+
         StringBuilder sql = new StringBuilder(200);
         sql.append("Select ASSET_NUMBER from G_SERIAL_ASSIGN_AUDIT ");
         sql.append("where (ASSET_NUMBER = :ASSET_NUMBER) ");
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
         SQLQuery query = session.createSQLQuery(sql.toString());
-       
+
         for (int i = 0; i < 20; i++) {
             result = random.nextInt(upperLimit) + lowerLimit;
             query.setParameter("ASSET_NUMBER", i);
@@ -408,7 +412,7 @@ public class SnProcDAO extends BaseDAO {
                 break;
             }
         };
-        
+
         if (!found) {
             aRequest.setMessage(" Current Lower Limit: " + lowerLimit
                             + " Current Upper Limit: " + upperLimit);
@@ -416,7 +420,7 @@ public class SnProcDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public long getMaxRev(SnProcRequestDTO aRequest, String serialnum) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -435,17 +439,17 @@ public class SnProcDAO extends BaseDAO {
 //        }
         long rev = ((Number)query.uniqueResult()).longValue();
         long response = 1;
-        
+
         return response;
     }
-       
+
     public GSerialAssign getGSerialAssign(SnProcRequestDTO aRequest, String serialnum) {
         List<GSerialAssign> results = getGSerialAssignRecordsForPartSerialAndBUCombination(aRequest.getPartNumber(), serialnum, aRequest.getBusinessUnit());
         assert(results != null && results.size() == 1) : "Unique GSerialAssign record is what is expected here.";
         return ((GSerialAssign)results.get(0));
     }
-    
-        
+
+
     public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -458,7 +462,7 @@ public class SnProcDAO extends BaseDAO {
         return gSerialAssign;
     }
 
-    
+
     public void saveGSerialAssign(GSerialAssign gSerialAssign) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         gSerialAssign.setWhoModified("system");
@@ -467,7 +471,7 @@ public class SnProcDAO extends BaseDAO {
         if (gSerialAssign.getAssignRevision() == null) {gSerialAssign.setAssignRevision("A");}
         if (gSerialAssign.getIsCustSnAttachmentRevised()== null) {gSerialAssign.setIsCustSnAttachmentRevised("F");}
         if (gSerialAssign.getIsCustSnTextRevised()== null) {gSerialAssign.setIsCustSnTextRevised("F");}
-        
+
         try {
             session.saveOrUpdate(gSerialAssign);
         } catch (Throwable e) {
@@ -477,7 +481,7 @@ public class SnProcDAO extends BaseDAO {
             throw exception;
         }
     }
-    
+
     public List<String> getSnTransCurr(String workOrder, String businessUnit){
         logger.info("workOrder :"+ workOrder);
         logger.info("businessUnit :"+ businessUnit);
@@ -495,7 +499,7 @@ public class SnProcDAO extends BaseDAO {
         List<Object> queryResponseList = query.list();
         List<String> response = new ArrayList();
         for (Object queryResponse : queryResponseList) {
-            response.add((String)queryResponse); 
+            response.add((String)queryResponse);
         }
         return response;
     }
@@ -514,7 +518,7 @@ public class SnProcDAO extends BaseDAO {
         ZNextId zNextId = getNext("SN_TRANS_HIST", businessUnit, "FAILURE_SN");
         return zNextId.getNextId();
     }
-    
+
     /**
      * This method retrieves the part revision from G_WORK_ORDERS table for the given Serial number,
      * part number and Business unit. The query looks into G_SERIAL_ASSIGN table for the given SN, PN and BU
@@ -524,7 +528,7 @@ public class SnProcDAO extends BaseDAO {
      * @param businessUnit
      * @return Part Revision String.
      */
-    public String getPartRevFromGWorkOrder(String partNumber, String serialNumber, String businessUnit){ 
+    public String getPartRevFromGWorkOrder(String partNumber, String serialNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(300);
 
         sql.append(" select PART_REVISION ");
@@ -545,14 +549,14 @@ public class SnProcDAO extends BaseDAO {
 
         return (String) query.uniqueResult();
     }
-    
+
 
     /**
      * This method fetches the list of Heat Code Operations.
      * @param partNumber
      * @param serialNumber
      * @param businessUnit
-     * @return 
+     * @return
      */
     public SnTransCurr getSnTranCurrRecord(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -565,7 +569,7 @@ public class SnProcDAO extends BaseDAO {
         SnTransCurr  snTransCurr = (SnTransCurr) cr.uniqueResult();
         return snTransCurr;
     }
-    
+
     public SnTransHist getSnTransHist(String partNumber, String serialNumber, String businessUnit, String wokrOrder, Long stepOrder, Long stepOrderSub) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -581,17 +585,17 @@ public class SnProcDAO extends BaseDAO {
         SnTransHist  snTranHist = (SnTransHist) cr.uniqueResult();
         return snTranHist;
     }
-    
+
     public void changeAcceptanceInSnTransHist(SnTransHist snTransHist){
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
         snTransHist.setRevision(snTransHist.getRevision() + 1);
         SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
         PropertyHelper.copyProperties(snTransHist, snTransHistAudit);
         try {
-            
-            
+
+
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
             session.update( snTransHist );
@@ -606,5 +610,94 @@ public class SnProcDAO extends BaseDAO {
             session.close();
         }
     }
-    
+
+    // will likely be using this for reassign operations also
+    private GSerialAssign getGSerialAssignFromDTO(GSerialAssignDTO serialAssignDTO) {
+        GSerialAssign gSerialAssign = new GSerialAssign();
+        // handle NotNull fields
+        BeanUtils.copyProperties(serialAssignDTO, gSerialAssign, PropertyHelper.getNullPropertyNames(serialAssignDTO));
+        gSerialAssign.setRevision( isNull(serialAssignDTO.getRevision()) ? 1 : serialAssignDTO.getRevision());
+        gSerialAssign.setLabelPrinted( isNull(serialAssignDTO.getLabelPrinted()) ? "F" : serialAssignDTO.getLabelPrinted());
+        gSerialAssign.setCustSnMtsn( isNull(serialAssignDTO.getCustSnMtsn()) ? 0 : serialAssignDTO.getCustSnMtsn());
+        gSerialAssign.setIsCustSnTextRevised( isNull(serialAssignDTO.getIsCustSnTextRevised()) ? "F" : serialAssignDTO.getIsCustSnTextRevised());
+        gSerialAssign.setCustSnAttachmentGrp( isNull(serialAssignDTO.getCustSnAttachmentGrp()) ? 0 : serialAssignDTO.getCustSnAttachmentGrp());
+        gSerialAssign.setIsCustSnAttachmentRevised( isNull(serialAssignDTO.getIsCustSnAttachmentRevised()) ? "F" : serialAssignDTO.getIsCustSnAttachmentRevised());
+        gSerialAssign.setAssetNumber( isNull(serialAssignDTO.getAssetNumber()) ? 0 : serialAssignDTO.getAssetNumber());
+        return gSerialAssign;
+    }
+
+    public boolean assignSerialNumbersToWO(List<String> buList, String businessUnit, List<GSerialAssignDTO> request ) throws Exception {
+        boolean result = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SnSetup snSetup = getSnSetup(businessUnit);
+            GOperation gOperation = getOperation(snSetup.getDfltLabelOpCode(), buList);
+            String opCode = "NOOP FOUND";
+            long opRev = 1L;
+            String passFail = "P";
+            String opCtrlIns = "F";
+            String opCtrlMfg = "F";
+            String opCtrlOsp = "F";
+
+            if (!isNull(gOperation)) {
+                opCode = gOperation.getOperationCode();
+                opRev = gOperation.getRevision();
+                opCtrlIns = gOperation.getOpControlInspection();
+                opCtrlMfg = gOperation.getOpControlManufacturing();
+                opCtrlOsp = gOperation.getOpControlOsp();
+            }
+
+            for (GSerialAssignDTO serialAssignment: request) {
+                GSerialAssign gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
+                // DTO handles it as serialNum, but table is serialnum (SERIALNUM).  It was done this way
+                // for other places like RI & IP transact where the field is serialNum (SERIAL_NUM).
+                gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
+                gSerialAssign.setLastOperation(opCode);
+                saveGSerialAssign(gSerialAssign);
+
+                SnTransCurr snTransCurrRecord = new SnTransCurr();
+                BeanUtils.copyProperties(gSerialAssign, snTransCurrRecord, PropertyHelper.getNullPropertyNames(gSerialAssign));
+                snTransCurrRecord.setPartRevision(serialAssignment.getPartRevision());
+                snTransCurrRecord.setOpControlInspection(opCtrlIns);
+                snTransCurrRecord.setOpControlManufacturing(opCtrlMfg);
+                snTransCurrRecord.setOpControlOsp(opCtrlOsp);
+                snTransCurrRecord.setDateCodeQuantity(1L);
+                snTransCurrRecord.setPassFail("P");
+                snTransCurrRecord.setLineQty(0L);
+                snTransCurrRecord.setOpcodeRevision(opRev);
+                snTransCurrRecord.setAccepted("F");
+                snTransCurrRecord.setStepOrder(0L);
+                snTransCurrRecord.setStepOrderSub(0L);
+                snTransCurrRecord.setNextOperationStepOrder(0L);
+                snTransCurrRecord.setNextOperationStepOrderSub(0L);
+                saveSnTransCurr(snTransCurrRecord);
+            }
+
+            tx.commit();
+            session.close();
+            result = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return result;
+    }
+
+    private GOperation getOperation(String operationCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        return (GOperation) cr.uniqueResult();
+    }
 }

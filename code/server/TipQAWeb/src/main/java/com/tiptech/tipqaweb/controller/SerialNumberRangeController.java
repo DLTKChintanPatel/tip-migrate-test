@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.service.SerialNumberRangeService;
@@ -39,4 +40,28 @@ public class SerialNumberRangeController {
         return response;
     }
 
+    @RequestMapping(value = "/validateSerialPattern", method = RequestMethod.PUT)
+    public @ResponseBody SerialNumberRangeResponseDTO validateSerialPattern(@RequestBody SerialNumberRangeRequestDTO req){
+        SerialNumberRangeResponseDTO response = new SerialNumberRangeResponseDTO();
+        response.setMessageCode(0);
+        boolean result = true;
+        try {
+            if (req != null && req.validate()) {
+                if (!StringHelper.isNullorEmpty(req.getSerialPattern())) {
+                    result = serialNumberRangeService.serialPatternMatch(req.getStartingSerial(), req.getSerialPattern());
+                }                
+                if (!result) {
+                    response.setMessageCode(1);
+                    response.setMessageText("SN_MATCH_PATTERN");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+//            response = new SerialNumberRangeResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
 }
