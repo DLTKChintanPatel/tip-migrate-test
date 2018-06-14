@@ -1358,8 +1358,10 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     return this.ncDispositionService.getMemoText(memoTextReqDto)
                         .then(data => {
-                            self.ncData.nclinesD[lineIndex].dispDescription = data.text;
-                            self.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            if (data && data.text !== null && data.text !== "") {
+                                self.ncData.nclinesD[lineIndex].dispDescription = data.text;
+                                self.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            }
                             deferred.resolve([]);
                         });
                 }
