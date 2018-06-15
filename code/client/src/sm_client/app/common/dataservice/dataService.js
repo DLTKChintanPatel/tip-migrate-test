@@ -2827,7 +2827,7 @@ class DataService {
         return this.doPut( 'getWorkOrder', params );
     }
 
-    getTcManageIndentureList( params ) {
+    getTcManageIndentureList ( params ) {
         return this.doPut( '/getTraceableIndenturedView', params );
     }
 

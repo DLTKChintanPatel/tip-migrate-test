@@ -95,7 +95,11 @@ class TransferController extends ComponentController {
             } else {
                 $scope.$on( 'LANGUAGE_READY', function () {
                     self.vari = self.dataService.returnLanguage();
-                    self.doTransfer();
+                    if(!self.vari){
+                        self.initLanguage($timeout);
+                    }else{
+                        self.doTransfer();
+                    }
                 } );
             }
         }
