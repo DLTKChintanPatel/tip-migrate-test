@@ -216,6 +216,10 @@ class SfeTestInspectListController extends SfeTestInspectController {
         angular.element( "#tiClockOnModal" ).modal( "hide" );
 
         let currentOp = this.domain.sfeOperation;
+        /*
+        Badri : This is dead code. What are we doing here.
+        TODO : Remove by 12/15/2018 if this commented block exists.
+        Commenting this code since this.domain.woInfo is null in this case.
         let params = {
             "workOrder":    this.domain.woInfo.workOrder,
             "businessUnit": this.userData.businessUnit,
@@ -224,6 +228,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
             "controlMfg":   currentOp.operation.opControlManufacturing
         };
+        */
         this.clockOnOrClockOff( true );
         this.createTestInspect();
     }
