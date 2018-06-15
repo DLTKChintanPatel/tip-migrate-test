@@ -10,7 +10,7 @@ import * as dx from 'DevExpress';
 import traceableConfigurationService from './traceableConfiguration.svc';
 import tcList from './tcList/tcList';
 import tcDetail from './tcDetail/tcDetail';
-import tcManageIndenture from './tcManageIndenture/tcManageIndenture';
+// import tcManageIndenture from './tcManageIndenture/tcManageIndenture';
 import traceableConfigurationDomain from './traceableConfiguration.domain';
 
 import 'angular-ui-sortable';
@@ -19,8 +19,8 @@ let traceableConfiguration = angular.module( 'app.traceableconfiguration', [
     'ui.router',
     'ui.bootstrap',
     tcList.name,
-    tcDetail.name,
-    tcManageIndenture.name
+    tcDetail.name
+    // tcManageIndenture.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

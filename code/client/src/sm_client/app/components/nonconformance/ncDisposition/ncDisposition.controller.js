@@ -41,6 +41,7 @@ class ncDispositionController extends NonconformanceController {
         this.userClickedOkayForNcInvestWarning = [];
         this.cannotDelete = true;
         this.isMutipleReceiverAttachedWithNC = false;
+        this.readyCreateLetter = false;
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
@@ -65,11 +66,10 @@ class ncDispositionController extends NonconformanceController {
             // this.activate();
         } );
         $scope.$on( 'NC_RECORD_SAVE', () => {
-            this.validateNclinesData().then(result => {
-                if(result) {
-                    this.saveData();
-                }
-            })
+            this.validateNclinesData().then(() => {
+                this.saveData();
+            }, () => {
+            });
         } );
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.process();
@@ -535,7 +535,7 @@ class ncDispositionController extends NonconformanceController {
         this.setElementState( "referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig );
 
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
-        this.setElementState( "lineQty", !this.isNcNonTraceable, "O", "F" );
+        this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
 
         let validate = "O";
         validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
@@ -589,10 +589,15 @@ class ncDispositionController extends NonconformanceController {
     clickWarningYes () {
         if ( this.focusId == "ncInvestigation" ) {
             this.userClickedOkayForNcInvestWarning.push( this.currentLineIndex );
+            this.lookUpUIElementById.ncInvestigation.drawRedBorder = false;
         }
 
         angular.element( '#warningMessYesNoNcDisp' ).modal( 'hide' );
-        this.doFocus();
+        this.focusId = '';
+
+        if(this.validateNclinesRequired()) {
+            this.saveData();
+        }
     }
 
     clickWarningNo () {
@@ -605,6 +610,15 @@ class ncDispositionController extends NonconformanceController {
 
         angular.element( '#warningMessYesNoNcDisp' ).modal( 'hide' );
         this.doFocus();
+    }
+
+    doFocus () {
+        if ( this.focusId ) { //set focus for validation.
+            setTimeout(() => {
+                $( '#' + this.focusId ).focus();
+                this.focusId = "";
+            }, 1);
+        }
     }
 
     isRequired ( element, value, message ) {
@@ -655,6 +669,8 @@ class ncDispositionController extends NonconformanceController {
             else {
                 deferred.resolve([]);
             }
+        }, () => {
+            deferred.reject("nclines not valid");
         });
 
         return deferred.promise;
@@ -662,10 +678,8 @@ class ncDispositionController extends NonconformanceController {
 
     validateNclinesRequired () {
         for (let i = 0; i < this.ncData.nclinesD.length; i++) {
-            if (this.scope.currentNumber != i) {
-                this.scope.currentNumber = i;
-                this.ncLineItem = this.getNCLine(i);
-            }
+            this.scope.currentNumber = i;
+            this.ncLineItem = this.getNCLine(i);
 
             if (this.isRequired("causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
                 return false;
@@ -707,6 +721,11 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
         }
+
+        this.scope.currentNumber = this.origIdx;
+        this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+        this.updateViews();
+        
         return true;
     }
 
@@ -765,6 +784,7 @@ class ncDispositionController extends NonconformanceController {
         if ( cleanup ) {
             super.saveAndCleanup( params, cleanup );
         } else {
+            this.updateMemosTextForLetter();
             return this.ncDispositionService.saveNcDisposition( params )
                 .then( data => {
                     $log.info( 'Received: ', data );
@@ -1178,6 +1198,7 @@ class ncDispositionController extends NonconformanceController {
         let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
         this.setActiveRecord(index);
         if (this.isFirstLoad) {
+            this.determineCanEditThisStatus();
             this.enableDisableFields();
             this.isFirstLoad = false;
         }
@@ -1224,7 +1245,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     getNCLine ( index ) {
-        this.resetMemoTextFlags();
+        //this.resetMemoTextFlags();
         if ( index > -1 ) {
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.currentNumber = index;
@@ -1321,63 +1342,77 @@ class ncDispositionController extends NonconformanceController {
 
     loadMemoTextForLetter ( lineIndex ) {
         var deferred = this.$q.defer();
-        let self = this;
-        let memoTextReqDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         this.ncData.nclinesD[lineIndex].dispMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
+        if (this.ncData.nclinesD[lineIndex].dispDescription === null || this.ncData.nclinesD[lineIndex].dispDescription === "") {
+            let self = this;
+            let memoTextReqDto = {
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": this.ncData.nclinesD[lineIndex].dispMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
 
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
+            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
 
-            if ( memoText != null ) {
-                this.ncData.nclinesD[lineIndex].dispDescription = memoText;
-                deferred.resolve( [] );
+                if (memoText != null) {
+                    this.ncData.nclinesD[lineIndex].dispDescription = memoText;
+                    deferred.resolve([]);
+                } else {
+                    return this.ncDispositionService.getMemoText(memoTextReqDto)
+                        .then(data => {
+                            if (data && data.text !== null && data.text !== "") {
+                                self.ncData.nclinesD[lineIndex].dispDescription = data.text;
+                                self.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            }
+                            deferred.resolve([]);
+                        });
+                }
             } else {
-                return this.ncDispositionService.getMemoText( memoTextReqDto )
-                    .then( data => {
-                        self.ncData.nclinesD[lineIndex].dispDescription = data.text;
-                        self.domain.setMemoText( memoTextReqDto.mtsn, data.text );
-                        deferred.resolve( [] );
-                    } );
+                this.ncData.nclinesD[lineIndex].dispDescription = '';
+                deferred.resolve([]);
             }
         } else {
-            this.ncData.nclinesD[lineIndex].dispDescription = '';
-            deferred.resolve( [] );
+            deferred.resolve([]);
         }
         return deferred.promise;
     }
 
     loadInvestMemoTextForLetter ( lineIndex ) {
         var deferred = this.$q.defer();
-        let self = this;
-        // Investigation Description
-        let memoTextReqDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         this.ncData.nclinesD[lineIndex].investigationMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
+        if (this.ncData.nclinesD[lineIndex].ncInvestigation === null || this.ncData.nclinesD[lineIndex].ncInvestigation === "") {
+            let self = this;
+            // Investigation Description
+            let memoTextReqDto = {
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": this.ncData.nclinesD[lineIndex].investigationMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
 
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            let memoText = this.domain.getMemoText( memoTextReqDto.mtsn );
+            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
 
-            if ( memoText != null ) {
-                this.ncData.nclinesD[lineIndex].ncInvestigation = memoText;
-                deferred.resolve( [] );
+                if (memoText != null) {
+                    if (memoText !== "") {
+                        this.ncData.nclinesD[lineIndex].ncInvestigation = memoText;
+                    }
+                    deferred.resolve([]);
+                } else {
+                    return this.ncDispositionService.getMemoText(memoTextReqDto)
+                        .then(data => {
+                            if (data && data.text !== null && data.text !== "") {
+                                self.ncData.nclinesD[lineIndex].ncInvestigation = data.text;
+                                self.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            }
+                            deferred.resolve([]);
+                        });
+                }
             } else {
-                return this.ncDispositionService.getMemoText( memoTextReqDto )
-                    .then( data => {
-                        self.ncData.nclinesD[lineIndex].ncInvestigation = data.text;
-                        self.domain.setMemoText( memoTextReqDto.mtsn, data.text );
-                        deferred.resolve( [] );
-                    } );
+                this.ncData.nclinesD[lineIndex].ncInvestigation = '';
+                deferred.resolve([]);
             }
         } else {
-            this.ncData.nclinesD[lineIndex].ncInvestigation = '';
-            deferred.resolve( [] );
+            deferred.resolve([]);
         }
         return deferred.promise;
     }
@@ -1473,41 +1508,53 @@ class ncDispositionController extends NonconformanceController {
             self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
             let combinedArrayOfAllSection = [ self.generalView, self.standardView, self.NCDrawerView ];
             self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            console.log("LOADING!!!");
+            self.determineCanEditThisStatus();
             if ( self.isNullOrEmpty( self.ncData.nclinesD ) ) {
-                self.setScreenViewOnly();
                 self.isFirstLoad = true;
-            }
-            super.setHeaderInfo( self.ncRecord, self.parentScope );
-            if ( self.domain.getIsStateFromNcUIConfig() == true ) {
-                self.setIsStatusViewOnly( true );
-                self.isFromNcUIConfig = true;
-                self.scope.highestLine = '';
-            } else {
-                let userCanEdit = ( self.domain.userHasEditAccess && self.ncRecord && self.ncRecord.ncStatus && !self.ncData.recordAlreadyLocked );
-                self.canEditWithoutReverse = false;
-                self.canEditThisStatus = false;
-                if ( userCanEdit ) {
-                    self.canEditThisStatus = ( self.ncRecord.ncStatus == "WD" );
-                    if ( !self.canEditThisStatus ) {
-                        switch ( self.ncRecord.ncStatus ) {
-                            case "VD":
-                                self.canEditWithoutReverse = false;
-                                break;
-                            case "CLS":
-                                self.canEditWithoutReverse = ( self.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                break;
-                            default:
-                                self.canEditWithoutReverse = ( self.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
-                        }
-                    }
-                }
-                if ( !userCanEdit || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
-                    self.setScreenViewOnly();
+                if(this.readyCreateLetter) {
+                    self.selectedLetter = 'A';
+                    self.addLetter();
                 }
             }
-
             self.enableDisableFields();
         } );
+    }
+
+    determineCanEditThisStatus() {
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
+        if (this.domain.getIsStateFromNcUIConfig() == true) {
+            this.setIsStatusViewOnly(true);
+            this.isFromNcUIConfig = true;
+            this.scope.highestLine = '';
+            this.readyCreateLetter = false;
+        } else {
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
+            this.canEditWithoutReverse = false;
+            this.canEditThisStatus = false;
+            if (userCanEdit) {
+                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD");
+                if (!this.canEditThisStatus) {
+                    switch (this.ncRecord.ncStatus) {
+                        case "VD":
+                            this.canEditWithoutReverse = false;
+                            break;
+                        case "CLS":
+                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                            break;
+                        default:
+                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
+                    }
+                }
+            }
+            if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+                this.setScreenViewOnly();
+                this.readyCreateLetter = false;
+            } else {
+                this.setIsStatusViewOnly(false);
+                this.readyCreateLetter = this.canEditThisStatus;
+            }
+        }
     }
 
     /** Save UI layout configuration into the database */
