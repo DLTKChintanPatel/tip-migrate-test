@@ -3135,7 +3135,7 @@ class IpinspectiondetailController extends IpInspectionController {
         if (this.data.ipTypeObj.firstArticleKeyRel == 'O'){
             faiOperation = this.data.operation;
         } else {
-            faiOperation = this.data.ipTypeObj.deftKeyValue;
+            faiOperation = this.data.ipSetup.dfltKeyValue;
         }
         let faiBusinessUnit = null;
         if (userData.businessUnitObj.controlInspectionsAsMBU == 'T'){
