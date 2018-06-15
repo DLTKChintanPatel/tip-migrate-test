@@ -821,12 +821,18 @@ class ncDiscrepancyController extends NonconformanceController {
     clickWarningYes () {
         if ( this.focusId == "ncDesc" ) {
             this.userClickedOkayForNcDescWarning.push( this.currentLineIndex );
+            this.lookUpUIElementById.ncDesc.drawRedBorder = false;
         } else if ( this.focusId == "ncInvestigation" ) {
             this.userClickedOkayForNcInvestWarning.push( this.currentLineIndex );
+            this.lookUpUIElementById.ncInvestigation.drawRedBorder = false;
         }
 
         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'hide' );
-        this.doFocus();
+        this.focusId = '';
+        if(this.validateNclinesRequired()) {
+            this.saveData().then(() => {
+            });
+        }
     }
 
     clickWarningNo () {
@@ -848,8 +854,10 @@ class ncDiscrepancyController extends NonconformanceController {
 
     doFocus () {
         if ( this.focusId ) { //set focus for validation.
-            $( '#' + this.focusId ).focus();
-            this.focusId = "";
+            setTimeout(() => {
+                $( '#' + this.focusId ).focus();
+                this.focusId = "";
+            }, 1);
         }
     }
 
@@ -1536,8 +1544,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else {
                     return this.ncDiscrepancyService.getMemoText(memoTextReqDto)
                         .then(data => {
-                            this.ncData.nclines[lineIndex].ncDesc = data.text;
-                            this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            if (data && data.text !== null && data.text !== "") {
+                                this.ncData.nclines[lineIndex].ncDesc = data.text;
+                                this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            }
                             deferred.resolve([]);
                         });
                 }
@@ -1584,8 +1594,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         .then(data => {
                             if (data && data.text !== null && data.text !== "") {
                                 this.ncData.nclines[lineIndex].ncInvestigation = data.text;
+                                this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
                             }
-                            this.domain.setMemoText(memoTextReqDto.mtsn, data.text);
                             deferred.resolve([]);
                         });
                 }
