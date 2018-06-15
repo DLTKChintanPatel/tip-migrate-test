@@ -2,7 +2,7 @@ package com.tiptech.tipqaservices.dto;
 
 /**
  *
- * @author rjw
+ * @author Rich
  */
 public class SerialNumberRangeRequestDTO {
     private String startingSerial;
@@ -12,7 +12,9 @@ public class SerialNumberRangeRequestDTO {
     private String businessUnit;
     private String moduleType;
     private String checkDupPnSn;
-    
+    private String snUniqueOrSnPn;
+    private String partNumber;
+
     public String getStartingSerial() {
         return startingSerial;
     }
@@ -68,17 +70,33 @@ public class SerialNumberRangeRequestDTO {
     public void setCheckDupPnSn(String checkDupPnSn) {
         this.checkDupPnSn = checkDupPnSn;
     }
-    
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getStartingSerial() == null) { // || this.getEndingSerial() == null) {
             String message = " request expects a value for the following : \nReceived the values :\nStarting Serial Number : " + getStartingSerial()
                     + ":\nEnding Serial Number : " + getEndingSerial();
             throw new IllegalArgumentException(message);
-        } 
+        }
         result = true;
-        
+
         return result;
     }
-    
+
+    public String getSnUniqueOrSnPn() {
+        return snUniqueOrSnPn;
+    }
+
+    public void setSnUniqueOrSnPn(String snUniqueOrSnPn) {
+        this.snUniqueOrSnPn = snUniqueOrSnPn;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
 }

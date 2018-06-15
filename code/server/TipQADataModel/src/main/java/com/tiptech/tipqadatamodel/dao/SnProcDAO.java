@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -42,7 +43,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
- * @author rjw
+ * @author Rich
  */
 @Repository(value = "SnProcDAO")
 @Transactional
@@ -638,7 +639,6 @@ public class SnProcDAO extends BaseDAO {
             GOperation gOperation = getOperation(snSetup.getDfltLabelOpCode(), buList);
             String opCode = "NOOP FOUND";
             long opRev = 1L;
-            String passFail = "P";
             String opCtrlIns = "F";
             String opCtrlMfg = "F";
             String opCtrlOsp = "F";
@@ -689,6 +689,17 @@ public class SnProcDAO extends BaseDAO {
         }
         return result;
     }
+    
+    public boolean autoAssignSerialNumbersToWO( List<String> buList, String businessUnit, String workOrder, String partNumber, String partRevision) throws Exception {
+        boolean result = false;
+        
+//        GItemMaster gItemMaster = getItemMaster( partNumber, buList);
+//        if (!isNull(gItemMaster) && !"O".equals(gItemMaster.getAutoGenSerialNumber())) {
+//            
+//        }
+        
+        return result;
+    }
 
     private GOperation getOperation(String operationCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -700,4 +711,5 @@ public class SnProcDAO extends BaseDAO {
 
         return (GOperation) cr.uniqueResult();
     }
+
 }

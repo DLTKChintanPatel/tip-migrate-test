@@ -1961,7 +1961,7 @@ USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN = Use as Device History Record for IP
 USE_AS_HIST_FOR_IPSN = Use as Device History Record for IP and SN
 USE_CAUSE_CODE_FOR_COUNT = Use Cause Code (from Cause / Corrective Action Tab) for Counting
 USE_DEVICE_HISTORY_RECORDS_ONLY = Use Device History Records Only
-USE_FOR_FAI_PROCESSING = Use for First Artical Inspection Processing
+USE_FOR_FAI_PROCESSING = Use for First Article Inspection Processing
 USE_FOR_QUANTIFYING_EXCESSIVE_REWORK = Use Quantifying Excessive Rework
 USE_FOR_REPORTS = Use for reports
 USE_IN_SKIP_LOT = Category used in Skip Lot processing
@@ -2423,7 +2423,11 @@ DM_SUPERSED_DOCUMENT_DOWNLOAD_OK = The Document Revision is flagged as Supersede
 DM_OBS_DOCUMENT_DOWNLOAD_YES_NO = The Document flagged as Obsolete. Do you wish to view this Document?
 DM_OBS_DOCUMENT_DOWNLOAD_OK = The Document flagged as Obsolete and cannot be viewed.
 DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO = The Document is currently past due for Periodic Review. Do you wish to view this Document?
-DM_PERIODIC_DOCUMENT_DOWNLOAD_OK = The Document is past due for Periodic Review and cannot be viewed.
+
+INVALID_SERIAL_CONTROL_FOR_AUTOASSIGN = Invalid Serial Control configured for this part, cannot Auto Assign serial numbers
+MANUAL_ASSIGN = Manual Assign
+SERIAL_ALREADY_EXISTS = One or more Serial Numbers that the system is attempting to Assign are already in the system
+
 END_ITEM = End Item
 DETAIL = Detail
 ASSIGN_REVISION = Assign Revision

@@ -243,4 +243,33 @@ public class GSerialAssignDAO {
         return transHistory;
     }
 
+    public boolean checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        boolean includePart = (!StringHelper.isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
+        sql.append("SELECT SERIALNUM " +
+                    " FROM G_SERIAL_ASSIGN " +
+                    " WHERE SERIALNUM = :serialNum " +
+                    " AND (BUSINESS_UNIT = :businessUnit) ");
+        if (includePart) {
+            sql.append(" AND PART_NUMBER = :partNumber ");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        if (includePart) {
+            query.setParameter("partNumber", partNumber);
+        }
+        
+        for (String serialNum: serialNums) {
+            query.setParameter("serialNum", serialNum);
+            List<String> queryResult = query.list();
+            if (queryResult.size() > 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    
 }
