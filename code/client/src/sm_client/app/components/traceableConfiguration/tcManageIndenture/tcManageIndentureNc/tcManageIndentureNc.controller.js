@@ -9,10 +9,16 @@ class TcManageIndentureNcController extends TcManageIndentureController {
         super(tcManageIndentureNcService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
         
         this.tcManageIndentureNcService = tcManageIndentureNcService; 
-
+        this.traceableconfigurationdomain = traceableconfigurationdomain;
         this.tcNcListGridContainer = "tcNcListGridContainer";
         this.tcNcListGridConfig = this.getNcListGridConfig(this.vari);
-        this.traceableConfigNcList = [];
+        if(this.traceableconfigurationdomain.manageIndenturedListsData){
+            this.traceableConfigNcList = this.traceableconfigurationdomain.manageIndenturedListsData.ncList;
+        }
+
+        $scope.$on( 'tcManageIndentureRowChange', () => {
+            this.traceableConfigNcList = this.traceableconfigurationdomain.manageIndenturedListsData.ncList;  
+        });
 
     }
 

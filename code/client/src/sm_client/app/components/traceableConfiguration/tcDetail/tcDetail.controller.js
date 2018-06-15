@@ -248,7 +248,7 @@ class TcDetailController extends TraceableConfigurationController {
     getIndenturedList(){
         let params = {
             businessUnit: this.userData.businessUnit,
-            ulsn: this.traceableconfigurationdomain.tcSelectedRow.ulsn,
+            ulsn: 39,
         }
 
         this.tcDetailService.getTcManageIndentureList(params)
