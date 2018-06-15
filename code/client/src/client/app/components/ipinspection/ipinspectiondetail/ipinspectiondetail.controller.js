@@ -509,6 +509,8 @@ class IpinspectiondetailController extends IpInspectionController {
             this.faiPartType = "D";
             if (this.serialList.length === 1) {
                 this.faiSerialNumber = this.serialList[0].serialNum;
+            } else {
+                this.faiSerialNumber = "";
             }
             angular.element('#faiCompletion').modal('show');
         } else {
