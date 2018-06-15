@@ -9,7 +9,7 @@
                 </a>
             </li>
             <li id="indentureRouting" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
+                <a ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ng-hide="!vm.traceableconfigurationdomain.manageIndenturedSelectedRow.workOrder" ng-click="vm.openPage()" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].ROUTING}}
                 </a>
             </li>

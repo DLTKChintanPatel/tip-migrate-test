@@ -10,7 +10,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.fromState = $stateParams.fromState;
         this.tcManageIndentureService = tcManageIndentureService;
         this.parentScope = $scope.$parent.$parent.vm;
-
+        this.traceableconfigurationdomain = traceableconfigurationdomain;
         var self = this;
 
         //dynamic setting of column width
@@ -54,19 +54,52 @@ class TcManageIndentureController extends TraceableConfigurationController {
             height : 550,
             showRowLines: true,
             columns: this.tcManageIndentureService.getIndentureGridColumns( vari[0] ),
+
+            onRowClick: ( e ) => {
+                $log.info( 'onRowClick', e );
+            },
+
+            onSelectionChanged: (e) => {
+                $log.info( 'Selection Changed', e );
+                this.traceableIndenturedListsData(e.selectedRowsData[0]);
+                this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
+            }
         }
 
         return gridConfig;
     }
 
+    traceableIndenturedListsData(data){
+        let params = [];
+        if(data.ulsn){
+           params = {
+                ulsn: data.ulsn,
+                businessUnit: this.userData.businessUnit
+            } 
+        }else{
+            params = {
+                llPartNumber: data.llPartNumber,
+                llSerialNumber: data.llSerialNumber,
+                lotCode: data.lotCode,
+                heatCode: data.heatCode,
+                dateCode: data.dateCode,
+                businessUnit: data.businessUnit,
+            }
+        }
+        
+        this.tcManageIndentureService.getTraceableIndenturedLists(params)
+        .then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                this.traceableconfigurationdomain.manageIndenturedListsData = data;
+                this.scope.$broadcast('tcManageIndentureRowChange');
+            }
+        });
+    }
+
     chartConfig(){
-        // $('#chart-container') = $orgchart({
-        //     'data' : this.tcIndenturedNodeList,
-        //     'nodeTitle': 'description',
-        //     //'visibleLevel': 2,
-        //     'pan': true,
-        //     'zoom': true
-        // })
         
         if($('#chart-container').is(':empty')){
            $('#chart-container').orgchart({
@@ -76,8 +109,6 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 'pan': true,
                 'zoom': true
               });
-        }else{
-            $('#chart-container').init();
         } 
     }
 
