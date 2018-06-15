@@ -2434,7 +2434,7 @@ class IpinspectiondetailController extends IpInspectionController {
             },
             onEditingStart: (e) => {
 
-                if(this.selectedRows != e.data && e.column.dataField === 'faiComplete') {
+                if ((e.column.datafield === 'faiComplete') && (!this.selectedRows || this.selectedRows != e.data)) {
                     e.cancel = true;
                     return;
                 }

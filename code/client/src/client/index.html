@@ -26,24 +26,24 @@
 	}
 </style>
 <script>
-       var ipInspectionPostMessage = {
-        loginID: "mwi",
-        businessUnit: "ORA",
-        orderNum: "MWI06122018_001",
-		partNum: "JDJ101",
-        operation: "INSP",
+        var ipInspectionPostMessage = {
+        loginID: "jdj",
+        businessUnit: "JJ1",
+        orderNum: "JDJ061518-WO1",
+		partNum: "AT68331",
+        operation: "PRECHECK",
         stepOrder: "10",
-        subStepOrder: "17",
-        serials:  ["JDJ101-094"],
-        ipType: "GE_DEFAULT",
-        lotQty: "1",
-        location: "",
-        factory: "",
-        workCenter: "WC100",
+        subStepOrder: "1",
+        serials: ["0615-001", "0615-002"],
+        ipType: "LAB TEST",
+        lotQty: "2",
+        location: null,
+        factory: "JJ1FACT1",
+        workCenter: null,
         drawingRev: null,
         releaseNum: null,
-        warehouse: null,
-        programCode: "",
+        warehouse: "M1",
+        programCode: "REPORTING",
         processCodes: null,
 		createFAI: "T"
     //    processCodes: ["PROCESS1"]
@@ -92,14 +92,14 @@
 
 
 var woPostMessage = {
-        loginID: "mwi",
-		businessUnit: "ORA",
-      	orderNum: "WO-22",
-        serials:  [""],
-		operation: "INSP",
-      	stepOrder: "2",
+        loginID: "jdj",
+		businessUnit: "JJ1",
+      	orderNum: "JDJ061518-WO1",
+        serials: ["0615-001", "0615-002"],
+		operation: "PRECHECK",
+      	stepOrder: "10",
       	subStepOrder: "1",
-        ipType: "DEFAULT",
+        ipType: "LAB TEST"
 	};
 	
     //listener for postmessage
