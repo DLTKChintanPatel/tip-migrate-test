@@ -108,6 +108,10 @@
     </div>
 </div>
 <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
+        <label>{{vm.vari[0].WO_NOTES}}:</label>
+        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
+    </p>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
     </p>
@@ -138,10 +142,7 @@
     <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
         <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
     </p>
-    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
-        <label>{{vm.vari[0].WO_NOTES}}:</label>
-        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
-    </p>
+    
 </div>
 <div class="mru-menu detail-wrapper collapse" style="margin-bottom: 10px;">
     <p>MRU Menu</p>
