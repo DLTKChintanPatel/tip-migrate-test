@@ -2427,9 +2427,10 @@ DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO = The Document is currently past due for Pe
 INVALID_SERIAL_CONTROL_FOR_AUTOASSIGN = Invalid Serial Control configured for this part, cannot Auto Assign serial numbers
 MANUAL_ASSIGN = Manual Assign
 SERIAL_ALREADY_EXISTS = One or more Serial Numbers that the system is attempting to Assign are already in the system
-
 END_ITEM = End Item
 DETAIL = Detail
 ASSIGN_REVISION = Assign Revision
 END_USE_PART_MODEL_NUMBER = End Use/Part Model Number
 ASSET_IDENTIFIER = Asset Identifier
+SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY = Serial Numbers assigned must be less than or equal to the Work Order Quantity
+SERIAL_QTY_EXCEEDS_YES_NO = You have entered more Serial Numbers than the Work Order Quantity. Do you wish to continue?
