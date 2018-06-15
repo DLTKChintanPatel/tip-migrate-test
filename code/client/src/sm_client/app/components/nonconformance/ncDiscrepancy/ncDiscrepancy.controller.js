@@ -47,6 +47,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData = [];
         this.internalUser = this.userData.restrictSupplier ? false : true;
+        this.textLoadedSet = new Set();
+        this.investTextLoadedSet = new Set();
         this.initAttachmentBars();
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.domain.setNcData( this.dataService.getNcData() );
@@ -1526,8 +1528,9 @@ class ncDiscrepancyController extends NonconformanceController {
     loadDescMemoTextForLetter ( lineIndex ) {
         var deferred = this.$q.defer();
 
-        if (this.ncData.nclines[lineIndex].ncDesc === null || this.ncData.nclines[lineIndex].ncDesc === "") {
-        // Nonconformance Description
+        if (!this.textLoadedSet.has(lineIndex)) {
+            this.textLoadedSet.add(lineIndex);
+            // Nonconformance Description
             let memoTextReqDto = {
                 "moduleType": "NC",
                 "rStatus": "A",
@@ -1572,7 +1575,8 @@ class ncDiscrepancyController extends NonconformanceController {
     loadInvestMemoTextForLetter ( lineIndex ) {
         var deferred = this.$q.defer();
 
-        if (this.ncData.nclines[lineIndex].ncInvestigation === null || this.ncData.nclines[lineIndex].ncInvestigation === "") {
+        if (!this.investTextLoadedSet.has(lineIndex)) {
+            this.investTextLoadedSet.add(lineIndex);
             // Investigation Description
             let memoTextReqDto = {
                 "moduleType": "NC",
