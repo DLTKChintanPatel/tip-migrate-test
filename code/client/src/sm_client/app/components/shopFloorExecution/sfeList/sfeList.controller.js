@@ -45,6 +45,7 @@ class SfeListController extends ShopFloorExecutionController {
                 self.springlogout();
             }
         } );
+        this.vari = this.dataService.returnLanguage();
         if ( this.vari ) {
             let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType( "SFE_WO" );

@@ -41,6 +41,7 @@ class ncDispositionController extends NonconformanceController {
         this.userClickedOkayForNcInvestWarning = [];
         this.cannotDelete = true;
         this.isMutipleReceiverAttachedWithNC = false;
+        this.readyCreateLetter = false;
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
@@ -534,7 +535,7 @@ class ncDispositionController extends NonconformanceController {
         this.setElementState( "referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig );
 
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
-        this.setElementState( "lineQty", !this.isNcNonTraceable, "O", "F" );
+        this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
 
         let validate = "O";
         validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
@@ -1197,6 +1198,7 @@ class ncDispositionController extends NonconformanceController {
         let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
         this.setActiveRecord(index);
         if (this.isFirstLoad) {
+            this.determineCanEditThisStatus();
             this.enableDisableFields();
             this.isFirstLoad = false;
         }
@@ -1358,8 +1360,10 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     return this.ncDispositionService.getMemoText(memoTextReqDto)
                         .then(data => {
-                            self.ncData.nclinesD[lineIndex].dispDescription = data.text;
-                            self.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            if (data && data.text !== null && data.text !== "") {
+                                self.ncData.nclinesD[lineIndex].dispDescription = data.text;
+                                self.domain.setMemoText(memoTextReqDto.mtsn, data.text);
+                            }
                             deferred.resolve([]);
                         });
                 }
@@ -1504,42 +1508,53 @@ class ncDispositionController extends NonconformanceController {
             self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
             let combinedArrayOfAllSection = [ self.generalView, self.standardView, self.NCDrawerView ];
             self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+            console.log("LOADING!!!");
+            self.determineCanEditThisStatus();
             if ( self.isNullOrEmpty( self.ncData.nclinesD ) ) {
                 self.isFirstLoad = true;
-                self.selectedLetter = 'A';
-                self.addLetter();
-            }
-            super.setHeaderInfo( self.ncRecord, self.parentScope );
-            if ( self.domain.getIsStateFromNcUIConfig() == true ) {
-                self.setIsStatusViewOnly( true );
-                self.isFromNcUIConfig = true;
-                self.scope.highestLine = '';
-            } else {
-                let userCanEdit = ( self.domain.userHasEditAccess && self.ncRecord && self.ncRecord.ncStatus && !self.ncData.recordAlreadyLocked );
-                self.canEditWithoutReverse = false;
-                self.canEditThisStatus = false;
-                if ( userCanEdit ) {
-                    self.canEditThisStatus = ( self.ncRecord.ncStatus == "WD" );
-                    if ( !self.canEditThisStatus ) {
-                        switch ( self.ncRecord.ncStatus ) {
-                            case "VD":
-                                self.canEditWithoutReverse = false;
-                                break;
-                            case "CLS":
-                                self.canEditWithoutReverse = ( self.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                break;
-                            default:
-                                self.canEditWithoutReverse = ( self.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
-                        }
-                    }
-                }
-                if ( !userCanEdit || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
-                    self.setScreenViewOnly();
+                if(this.readyCreateLetter) {
+                    self.selectedLetter = 'A';
+                    self.addLetter();
                 }
             }
-
             self.enableDisableFields();
         } );
+    }
+
+    determineCanEditThisStatus() {
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
+        if (this.domain.getIsStateFromNcUIConfig() == true) {
+            this.setIsStatusViewOnly(true);
+            this.isFromNcUIConfig = true;
+            this.scope.highestLine = '';
+            this.readyCreateLetter = false;
+        } else {
+            let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
+            this.canEditWithoutReverse = false;
+            this.canEditThisStatus = false;
+            if (userCanEdit) {
+                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD");
+                if (!this.canEditThisStatus) {
+                    switch (this.ncRecord.ncStatus) {
+                        case "VD":
+                            this.canEditWithoutReverse = false;
+                            break;
+                        case "CLS":
+                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                            break;
+                        default:
+                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
+                    }
+                }
+            }
+            if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
+                this.setScreenViewOnly();
+                this.readyCreateLetter = false;
+            } else {
+                this.setIsStatusViewOnly(false);
+                this.readyCreateLetter = this.canEditThisStatus;
+            }
+        }
     }
 
     /** Save UI layout configuration into the database */
