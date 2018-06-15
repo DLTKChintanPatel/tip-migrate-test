@@ -15,11 +15,15 @@
         </div>
             
         <!-- build:js -->
+        <link rel="stylesheet" href="./assets/global/css/jquery.orgchart.min.css">
         <script src="./scripts/jszip.min.js"></script>
         <script src="jspm_packages/system.js"></script>
         <script src="config.js"></script>       
         <script>
             System.import('./bootstrap').catch(console.error.bind(console));
+        </script>
+        <script>
+            System.import('./scripts/jquery.orgchart.min.js').catch(console.error.bind(console));
         </script>
         <!-- endbuild -->
 
