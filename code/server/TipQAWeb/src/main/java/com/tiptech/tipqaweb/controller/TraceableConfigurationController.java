@@ -13,6 +13,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.service.TraceableConfigurationListService;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -27,6 +28,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDT
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -407,7 +409,7 @@ public class TraceableConfigurationController {
         return response;
     }
 
- 	@RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
         TraceableIndenturedViewResponseDTO response = null;
         try {
@@ -419,6 +421,23 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TraceableIndenturedViewResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getTraceableIndenturedLists", method = RequestMethod.PUT)
+    public TraceableIndenturedListsResponseDTO getTraceableIndenturedLists(@RequestBody TraceableIndenturedListsRequestDTO req) throws Exception {
+        TraceableIndenturedListsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = traceableConfigurationListService.getTraceableIndenturedLists(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TraceableIndenturedListsResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

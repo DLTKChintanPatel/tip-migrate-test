@@ -900,6 +900,39 @@ public class InspectionDAO extends BaseDAO {
         return records;
     }
     
+    public List<IPInspectRecord> getIPInspectList ( List<String> busUnits, List<Long> ipsn ) {
+        StringBuilder sb = new StringBuilder( 4096 );
+        List<IPInspectRecord> records = new ArrayList<>();
+
+        ipInspectSelect(sb);
+        sb.append( "FROM IP_RECORD \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
+        sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
+        sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
+        sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
+        sb.append( "AND IP_RECORD.IPSN IN ( :ipsn ) \n" );
+       
+     
+
+        logger.debug( "IP Inspect List Query is : " + sb.toString() );
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "bus", busUnits );
+        query.setParameter( "bu", busUnits.get( 0 ) );
+        query.setParameterList( "ipsn", ipsn );
+
+        List<Object[]> qList = query.list();
+
+        for ( Object item[] : qList ) {
+            IPInspectRecord newRec = arrayToIPInspectRecord(item);
+            records.add( newRec );
+        }
+
+        return records;
+    }
+    
     public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecord.class );

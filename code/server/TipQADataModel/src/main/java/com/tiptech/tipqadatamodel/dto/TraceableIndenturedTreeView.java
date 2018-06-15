@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -63,6 +64,12 @@ public class TraceableIndenturedTreeView {
     private String drawingRev;
     private String drawingNumber;
     private String customerReportable;
+    
+    //added
+    private String partNumber;
+    private String serialNumber;
+    private String partDesc;
+    
     
     // from SnLowerLevel
     private long snLowerLevelPk;
@@ -128,6 +135,7 @@ public class TraceableIndenturedTreeView {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+  
 
     public Long getKeyId() {
         return keyId;
@@ -895,6 +903,46 @@ public class TraceableIndenturedTreeView {
 
     public void setHasNc(Boolean hasNc) {
         this.hasNc = hasNc;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+    
+    public void setIndenturedData(){
+        
+        if(!StringHelper.isNullorEmpty(this.ulPartNumber)){
+            this.partNumber = this.ulPartNumber;
+        }else if (!StringHelper.isNullorEmpty(this.llPartNumber)){
+            this.partNumber = this.llPartNumber;
+        }
+        
+        if(!StringHelper.isNullorEmpty(this.ulSerialNumber)){
+            this.serialNumber = this.ulSerialNumber;
+        }else if (!StringHelper.isNullorEmpty(this.llSerialNumber)){
+            this.serialNumber = this.llSerialNumber;
+        }
+
     }
     
 }
