@@ -20,7 +20,7 @@ import controller from '../../../traceableconfiguration/tcManageIndenture/tcMana
 
 import sfeTcDetail from '../sfeTcDetail/sfeTcDetail'
 
-import 'orgchart';
+// import 'orgchart';
 
 let tcManageIndentureComponent = function () {
     return {
