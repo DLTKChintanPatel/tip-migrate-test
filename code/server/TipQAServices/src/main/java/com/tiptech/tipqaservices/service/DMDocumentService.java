@@ -6,11 +6,15 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.List;
@@ -43,6 +47,9 @@ public class DMDocumentService {
     private SecurityDAO securityDAO;
     
     @Autowired
+    private DMTypeDAO dmTypeDAO;
+    
+    @Autowired
     private BusinessUnitService businessUnitService;
     
     public List<DmDocumentResultDTO> getDmDocumentList(DMDocumentQueryRequestDTO req) throws Exception {
@@ -67,4 +74,12 @@ public class DMDocumentService {
         return response;
     }
     
+    public DMTypeResponseDTO getDmType(DmTypeRequestDTO request) throws Exception{
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        DmTypeHist dmType = dmTypeDAO.getDmType(businessUnitList, request.getTypeRev(), request.getDmType());
+        DMTypeResponseDTO response = new DMTypeResponseDTO();
+        response.setDmType(dmType);
+        return response;
+    }
+   
 }

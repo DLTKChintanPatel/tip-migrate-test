@@ -5,9 +5,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
@@ -64,6 +67,22 @@ public class DMDocumentController {
         } catch (Exception e) {
             response = new dmPwAdminResponseDTO();
             //System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
+    public @ResponseBody
+    DMTypeResponseDTO getDmadmin(@RequestBody DmTypeRequestDTO request) {
+        DMTypeResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = dmDocumentService.getDmType(request);
+            }
+        } catch (Exception e) {
+            response = new DMTypeResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

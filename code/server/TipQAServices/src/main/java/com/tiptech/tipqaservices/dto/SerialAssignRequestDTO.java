@@ -13,6 +13,11 @@ public class SerialAssignRequestDTO extends RequestDTO {
     private String workOrder;
     private String businessUnit;
     private String operator;
+    private String partNumber;
+    private String partRevision;
+    private Boolean isAutoAssign;
+    private Long lotQuantity;
+    
     private List<GSerialAssignDTO> serialAssignments;
 
     public List<GSerialAssignDTO> getSerialAssignments () {
@@ -47,14 +52,46 @@ public class SerialAssignRequestDTO extends RequestDTO {
         this.operator = operator;
     }
 
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+    
     @Override
     protected StringBuffer validateMsg () {
         StringBuffer message = null;
-        if ( serialAssignments == null || serialAssignments.isEmpty() ) {
-            message = addMessage( message, "\nSerial Number List : " );
-            message.append( serialAssignments );
-        }
+//        if ( serialAssignments == null || serialAssignments.isEmpty() ) {
+//            message = addMessage( message, "\nSerial Number List : " );
+//            message.append( serialAssignments );
+//        }
         return message;
+    }
+
+    public Boolean getIsAutoAssign() {
+        return isAutoAssign;
+    }
+
+    public void setIsAutoAssign(Boolean isAutoAssign) {
+        this.isAutoAssign = isAutoAssign;
+    }
+
+    public Long getLotQuantity() {
+        return lotQuantity;
+    }
+
+    public void setLotQuantity(Long lotQuantity) {
+        this.lotQuantity = lotQuantity;
     }
 
 }

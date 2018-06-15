@@ -13,11 +13,20 @@ import java.util.List;
  */
 public class TraceableIndenturedChartView {
     private String description;
+    private String className;
     private int ipCount;
     private int ncCount;
     private int riCount;
     private int tiCount;
     private List<TraceableIndenturedChartView> children;
+
+    public String getClassName() {
+        return className;
+    }
+
+    public void setClassName(String className) {
+        this.className = className;
+    }
 
     public String getDescription() {
         return description;
