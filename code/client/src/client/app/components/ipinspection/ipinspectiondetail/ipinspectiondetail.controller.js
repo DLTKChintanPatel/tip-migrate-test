@@ -2428,7 +2428,17 @@ class IpinspectiondetailController extends IpInspectionController {
                     e.component.selectRowsByIndexes(0);
                 }
             },
+            onCellClick: (e) => {
+                    $log.info('onCellClick ', e);
+                    this.selectedRows = e.key;
+            },
             onEditingStart: (e) => {
+
+                if(this.selectedRows != e.data && e.column.dataField === 'faiComplete') {
+                    e.cancel = true;
+                    return;
+                }
+
                 e.cancel = false;
                 $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
                 let osCode = this.ipDetailService.getOperationStatusRecordFromCode(e.key.operationStatus, this.operationStatus);
