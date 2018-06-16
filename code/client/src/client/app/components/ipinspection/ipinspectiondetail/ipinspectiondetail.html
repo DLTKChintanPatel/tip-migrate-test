@@ -455,7 +455,7 @@
                 <div class="row form-inline">
                     <div class="col-sm-12">
                          <label for="cbxFaiComplete">FAI Complete</label>
-                         <input type="checkbox" class="form-control input-sm" name="cbxFaiComplete" ng-model="vm.faiComplete" ng-true-value="'T'" ng-false-value="'F'">
+                         <input type="checkbox" class="form-control input-sm" name="cbxFaiComplete" ng-model="vm.faiComplete" ng-disabled="vm.data.ipPwadmin.allowCheckFaiRecComplete === 'F' " ng-true-value="'T'" ng-false-value="'F'">
                     </div>
                 </div>
                 <br>
