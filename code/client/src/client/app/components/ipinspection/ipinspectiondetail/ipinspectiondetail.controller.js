@@ -1636,7 +1636,7 @@ class IpinspectiondetailController extends IpInspectionController {
                 e.key.failQty = e.key.measureFailQty;
             }
             if (this.data.ipTypeObj.defPassCritFaiComplete.toUpperCase() == 'T' && (this.data.ipType.toUpperCase() == 'F' || this.data.ipType.toUpperCase() == 'D')){
-                if (e.key.measurePassQty > 0 && e.key.measureFailQty == 0 && e.key.passQty >= e.key.sampleSize) {
+                if (e.key.measurePassQty > 0 && e.key.measureFailQty == 0 && e.key.measurePassQty >= e.key.sampleSize) {
                     e.newData.faiComplete = 'T';
                 } else {
                     e.newData.faiComplete = 'F';
