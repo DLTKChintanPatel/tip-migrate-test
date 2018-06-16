@@ -292,7 +292,9 @@ class IpinspectiondetailController extends IpInspectionController {
         let failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validateMeasureRecorded(row);
+                if (!row.internalCritType == 'U'){
+                    failed = this.validateMeasureRecorded(row);
+                }
             }
             return failed;
         });
@@ -304,7 +306,9 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validatePassFail(row);
+                if (!row.internalCritType == 'U'){
+                    failed = this.validatePassFail(row);
+                }
             }
             return failed;
         });
@@ -316,7 +320,9 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validatePassFailForLotQty(row);
+                if (!row.internalCritType == 'U'){
+                    failed = this.validatePassFailForLotQty(row);
+                }
             }
             return failed;
         });
@@ -328,7 +334,9 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validateMeasurementFailQty(row);
+                if (!row.internalCritType == 'U'){
+                    failed = this.validateMeasurementFailQty(row);
+                }
             }
             return failed;
         });
@@ -340,7 +348,9 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validateOperationStatus(row);
+                if (!row.internalCritType == 'U'){
+                    failed = this.validateOperationStatus(row);
+                }
             }
             return failed;
         });
@@ -352,7 +362,9 @@ class IpinspectiondetailController extends IpInspectionController {
         failedCrit = this.specificCriteriaDTOList.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                failed = this.validateDefectCode(row);
+                if (!row.internalCritType == 'U'){
+                    failed = this.validateDefectCode(row);
+                }
             }
             return failed;
         });
@@ -365,7 +377,9 @@ class IpinspectiondetailController extends IpInspectionController {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    failed = this.validateOnePiecePerSerial(row);
+                    if (!row.internalCritType == 'U'){
+                        failed = this.validateOnePiecePerSerial(row);
+                    }
                 }
                 return failed;
             });
@@ -377,14 +391,16 @@ class IpinspectiondetailController extends IpInspectionController {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    failed = this.validateOneSerialPerPiece(row);
+                    if (!row.internalCritType == 'U'){
+                        failed = this.validateOneSerialPerPiece(row);
+                    }
                 }
             });
             if (failedCrit.length > 0) {
                 validationMessage = validationMessage.concat("Piece contains more than one serial number. \n");
                 someCriteriaFailed = true;
             }
-            // -	mwi 4/25/2016 #32414 all serial numbers have been used        
+            // -	mwi 4/25/2016 #32414 all serial numbers have been used 
             failedCrit = this.validateAllSerialNumbersUsed();
             if (failedCrit) {
                 validationMessage = validationMessage.concat("One or more serial numbers have not been used. \n");
@@ -395,10 +411,12 @@ class IpinspectiondetailController extends IpInspectionController {
         if (this.data.ipTypeObj.reqResultText.toUpperCase() != "N") {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let ok = true;
-                if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    ok = row.result ? row.result.length > 0 : false;
+                if (!row.internalCritType == 'U'){
+                    if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
+                        ok = row.result ? row.result.length > 0 : false;
+                    }
+                    if (!ok) { row.failed = true; }
                 }
-                if (!ok) { row.failed = true; }
                 return !ok;
             });
             if (failedCrit.length > 0) {
@@ -424,7 +442,9 @@ class IpinspectiondetailController extends IpInspectionController {
             failedCrit = this.specificCriteriaDTOList.filter(row => {
                 let failed = false;
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
-                    failed = this.validateSerialNumberExists(row);
+                    if (!row.internalCritType == 'U'){
+                        failed = this.validateSerialNumberExists(row);
+                    }
                 }
                 return failed;
             });
@@ -512,6 +532,7 @@ class IpinspectiondetailController extends IpInspectionController {
             } else {
                 this.faiSerialNumber = "";
             }
+            this.faiPartialReason = "";
             angular.element('#faiCompletion').modal('show');
         } else {
             this.doInspectionComplete();

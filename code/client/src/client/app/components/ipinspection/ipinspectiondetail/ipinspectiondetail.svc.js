@@ -191,19 +191,21 @@ class IpDetailService {
         let failedCrit = [];
         if (ipSetup.toolNumbersEntered != "N") {
             failedCrit = specificCriteriaDTOList.filter(row => {
-                if(!this.IsSuppressCriteriaMeasureIp(row.operationStatus, operationStatusList)){
-                    if (row.toolNumbersRequired === "T") {
-                        let critTools = ipToolUsageData.filter(tool => {
-                            return (tool.critCode === row.critCode) && (tool.critSn === row.critSN) && (tool.critType === row.critType);
-                        });
-                        let failed = critTools.length < row.minimumNumberToolsRequired;
-                        return failed;
-                    } else {
+                if (!row.internalCritType == 'U'){
+                    if(!this.IsSuppressCriteriaMeasureIp(row.operationStatus, operationStatusList)){
+                        if (row.toolNumbersRequired === "T") {
+                            let critTools = ipToolUsageData.filter(tool => {
+                                return (tool.critCode === row.critCode) && (tool.critSn === row.critSN) && (tool.critType === row.critType);
+                            });
+                            let failed = critTools.length < row.minimumNumberToolsRequired;
+                            return failed;
+                        } else {
+                        return false;
+                        }
+                    }
+                    else{
                         return false;
                     }
-                }
-                else{
-                    return false;
                 }
             });
         }
