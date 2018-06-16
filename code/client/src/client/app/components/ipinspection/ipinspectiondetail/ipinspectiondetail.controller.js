@@ -2250,8 +2250,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     if (options.data.measurePassQty > 0) {
                         container.css('background-color', '#01FF33');
                     }
-                    if (options.data.internalCritType.toUpperCase() == 'U' && this.data.ipType.toUpperCase() == 'D'){
-                        container.css('background-color', '#FFFF00');
+                    if (options.data.internalCritType.toUpperCase() == 'U'){
+                        container.css('background-color', '#FFFF66');
                     }
                 }
             }, {
@@ -2264,8 +2264,8 @@ class IpinspectiondetailController extends IpInspectionController {
                     if (options.data.measureFailQty > 0) {
                         container.css('background-color', 'red');
                     }
-                    if (options.data.internalCritType.toUpperCase() == 'U' && this.data.ipType.toUpperCase() == 'D'){
-                        container.css('background-color', '#FFFF00');
+                    if (options.data.internalCritType.toUpperCase() == 'U'){
+                        container.css('background-color', '#FFFF66');
                     }
                 }
             }, {
