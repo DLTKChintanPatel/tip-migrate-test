@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsData } from '../../grid/grid.controller';
 
 class SfeListController extends ShopFloorExecutionController {
-    constructor(sfeOperationsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sfeOperations', dataService, shopfloorexecutiondomain, sfeOperationsService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor ( sfeOperationsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'sfeOperations', dataService, shopfloorexecutiondomain, sfeOperationsService, $state, $stateParams, $q, $scope, $timeout, $location );
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -14,7 +14,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.sfeOperationsGridContainer = 'sfeOperationsGridContainer';
         this.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
-        super.viewTimeEnable(this.parentScope);
+        super.viewTimeEnable( this.parentScope );
         //this.sfeOperationsGridData = [];
         // this.fromBroadcast= false
         // if(this.internalUserOrAdmin){
@@ -26,32 +26,32 @@ class SfeListController extends ShopFloorExecutionController {
 
         var self = this;
 
-        $scope.$on('tip:logout', (event) => {
-            $log.info("caList tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "caList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if (doLogout) {
-                self.logout(true);
+            if ( doLogout ) {
+                self.logout( true );
             } else {
                 self.springlogout();
             }
-        });
+        } );
 
-        if (this.vari) {
+        if ( this.vari ) {
             // this.sfeOperationsGridConfig = this.listGetGridConfig(this);
         } else {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
+            $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
                 self.vari = self.dataService.returnLanguage();
                 // self.sfeOperationsGridConfig = self.listGetGridConfig(self);
-            });
+            } );
         }
 
-        $scope.$on('LOAD_OPERATIONS', function (event, arg) {
+        $scope.$on( 'LOAD_OPERATIONS', function ( event, arg ) {
             //self.loadOperationsList();
-        });
+        } );
 
         //this.loadOperationsList();
         this.hideSideBar();
@@ -90,7 +90,7 @@ class SfeListController extends ShopFloorExecutionController {
     // 	    if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
     //             let selectedRow = this.domain.currentOperationInfo.woOperationStepRecord;
     //             this.changeSelectedRow(selectedRow);
-	//        }
+    //        }
     //     }
     //     gridConfig['onSelectionChanged'] = (e) => {
     //         $log.info('onSelectionChanged', e);
@@ -137,15 +137,15 @@ class SfeListController extends ShopFloorExecutionController {
     // 	}
     // }
 
-    openWarningModel(){
-        angular.element("#sfeOperationListWarnModel").modal("show");
+    openWarningModel () {
+        angular.element( "#sfeOperationListWarnModel" ).modal( "show" );
     }
 
-    priorStepOrdersIncomplete(row){
-        if(row && this.workOrderOperationsList && this.workOrderOperationsList.length > 1){
-            let selectedRowIndex = this.workOrderOperationsList.indexOf(row)
-            for(let i=0;i<selectedRowIndex;i++){
-                if(this.workOrderOperationsList[i].operationStatus != "C"){
+    priorStepOrdersIncomplete ( row ) {
+        if ( row && this.workOrderOperationsList && this.workOrderOperationsList.length > 1 ) {
+            let selectedRowIndex = this.workOrderOperationsList.indexOf( row );
+            for ( let i = 0;i < selectedRowIndex;i++ ) {
+                if ( this.workOrderOperationsList[i].operationStatus != "C" ) {
                     break;
                 }
             }
@@ -154,9 +154,8 @@ class SfeListController extends ShopFloorExecutionController {
         return false;
     }
 
-    warningClickOk(){
+    warningClickOk () {
     }
-
 }
 
 export default SfeListController;
