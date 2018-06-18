@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
@@ -86,7 +87,6 @@ import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.SnOperationsDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
@@ -209,6 +209,9 @@ public class ShopFloorService {
 
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
+    
+    @Autowired
+    private NonconformanceListDAO nonconformanceListDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -1188,9 +1191,18 @@ public class ShopFloorService {
 
     public SFEClockOnValidationsResponseDTO clockOnValidation(SFEClockOnValidationsRequestDTO req){
         SFEClockOnValidationsResponseDTO response = new SFEClockOnValidationsResponseDTO();
+        
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<String> openNcList = shopFloorDAO.checkOpenNcPerSerialList(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
+        
+        List<String> openNcList = new ArrayList<>();
+        List<String> ncSerials = nonconformanceListDAO.getNonconformanceSerialList( businessUnitList, req.getWorkOrder(),req.getOperation(), req.getStepOrder(), req.getSubStepOrder(), req.getNextOperation(), req.getNextStepOrder(), req.getNextStepOrderSub() );
+        for ( String serial : req.getSerialNumbers() ) {
+            if ( ncSerials.contains( serial ) ) {
+                openNcList.add( serial );
+            }
+        }
         response.setOpenNcList(openNcList);
+        
         List<SnTransCurr> transCurrlist = shopFloorDAO.checkSnNextStep(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
         Set<String> compPriorSerial = new HashSet<>();
         for (SnTransCurr transCurrlist1 : transCurrlist) {
