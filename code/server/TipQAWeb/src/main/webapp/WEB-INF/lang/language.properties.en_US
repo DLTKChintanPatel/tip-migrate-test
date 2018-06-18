@@ -2432,5 +2432,6 @@ END_USE_PART_MODEL_NUMBER = End Use/Part Model Number
 ASSET_IDENTIFIER = Asset Identifier
 SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY = Serial Numbers assigned must be less than or equal to the Work Order Quantity
 SERIAL_QTY_EXCEEDS_YES_NO = You have entered more Serial Numbers than the Work Order Quantity. Do you wish to continue?
+SERIAL_UNASSIGN_OPEN_TRANS = One or more Serial Numbers listed have transactions associated to them and cannot be unassigned
 ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one or more Serial Numbers (%1%) associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers.
 WARN_PREVENT_PRIOR_SERIALIZED = One or more prior operation steps (%1%) have not been completed for one or more Serial Numbers against this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete. Serial Number transactions are not allowed on Serial Numbers with incomplete prior operations.

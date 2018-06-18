@@ -538,7 +538,29 @@ public class ShopFloorService {
         return result;
     }
 
+    public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( SerialAssignRequestDTO request ) throws Exception {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            BaseDTO result = snProcDAO.unassignSerialNumbersFromWO(request.getBusinessUnit(), request.getWorkOrder(), request.getPartNumber(), request.getSerialAssignments());
 
+            if (result.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+                response.setMessageType(result.getMessageType());
+                response.setMessage(result.getMessage());
+            } else {
+                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
+                woRequest.setWorkOrder(request.getWorkOrder());
+                woRequest.setBusinessUnit(request.getBusinessUnit());
+                response = getAssignedSerialNumberForWO(woRequest);
+            }
+
+        } catch ( ParseException e ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     private String buildDateCriteria ( List<String> temp, String col, Integer dcnt, Map<String, Date> dates ) {
         DateFormat df = new SimpleDateFormat( "MM/dd/yyyy" );
         Date one = null;
