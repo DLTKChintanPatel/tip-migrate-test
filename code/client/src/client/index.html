@@ -26,38 +26,37 @@
 	}
 </style>
 <script>
-        var ipInspectionPostMessage = {
-        loginID: "jdj",
-        businessUnit: "JJ1",
-        orderNum: "JDJ061518-WO1",
-		partNum: "AT68331",
-        operation: "PRECHECK",
-        stepOrder: "10",
+         var ipInspectionPostMessage = {
+        loginID: "pre",
+        businessUnit: "ERP",
+        orderNum: "6.15.18.4",
+		partNum: "UWA13357-001",
+        operation: "T/I",
+        stepOrder: "45",
         subStepOrder: "1",
-        serials: ["0615-001", "0615-002"],
-        ipType: "LAB TEST",
-        lotQty: "2",
+       serials: ["SN00342"],
+        ipType: "DEFAULT",
+        lotQty: "1",
         location: null,
-        factory: "JJ1FACT1",
+        factory: "FAC1",
         workCenter: null,
         drawingRev: null,
         releaseNum: null,
-        warehouse: "M1",
-        programCode: "REPORTING",
-        processCodes: null,
-		createFAI: "T"
+        warehouse: null,
+        programCode: "PROGRAM1",
+        processCodes: null
     //    processCodes: ["PROCESS1"]
     //    processCodes: ["PROCESS1", "PROCESS2"]
     };		
 
     var nonconformancePostMessage = {
         atRework: "N",
-        businessUnit: "ORA",	
-        operation: "IRD",
-        orderNum: "QTY_UP",
-        stepOrder: "10",
-        subStepOrder: "3",
-        serials:  ["QTY01"],
+        businessUnit: "ERP",	
+        operation: "T/I",
+        orderNum:    "6.15.18.4",
+        stepOrder: "45",
+        subStepOrder: "1",
+        serials:  ["SN00342"],
         lotQty: "1",
         buyer: null,
         commodity: null,
@@ -65,41 +64,41 @@
         customerNum: null,
         drawingNum: null,
         drawingRev: null,
-        factory: "",
+        factory: "FAC1",
         inspectionQty: null,
-        location: "",
-        loginID: "ajg",
+        location: null,
+        loginID: "pre",
         ncQty: null,
-        ncType: 'GE',
+        ncType: 'AX',
         partCost: null,
         partNum: null,
         partRev: null,
         planner: null,
         priority: null,
-        programCode: "",
+        programCode: "PROGRAM1",
         project: null,
         summary: null,
         supplierPart: null,
-        workCenter: "WC100"
+        workCenter: null,
     };
 
     var tcPostMessage = {
-        businessUnit: "ORA",
-        orderNum: "QTY_UP",
-        loginID: "ajg",
-        serials:  ["QTY01"],
+        businessUnit: "ERP",
+        orderNum:    "6.15.18.4",
+        loginID: "pre",
+        serials:  ["SN00342"],
     };
 
 
 var woPostMessage = {
-        loginID: "jdj",
-		businessUnit: "JJ1",
-      	orderNum: "JDJ061518-WO1",
-        serials: ["0615-001", "0615-002"],
-		operation: "PRECHECK",
-      	stepOrder: "10",
+        loginID: "pre",
+		businessUnit: "ERP",
+      	orderNum:    "6.15.18.4",
+        serials:  ["SN00342"],
+		operation: "T/I",
+      	stepOrder: "45",
       	subStepOrder: "1",
-        ipType: "LAB TEST"
+        ipType: "DEFAULT",
 	};
 	
     //listener for postmessage

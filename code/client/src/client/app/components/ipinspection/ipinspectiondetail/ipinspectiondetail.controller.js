@@ -3118,7 +3118,7 @@ class IpinspectiondetailController extends IpInspectionController {
             this.warningMessage = "Please enter a valid FAI Type before continuing.";
             angular.element('#warningMess').modal('show');
         } else {
-            if (this.faiType == 'P' && !this.faiPartialReason.length > 0){
+            if (this.faiType == 'P' && this.faiPartialReason && !this.faiPartialReason.length > 0){
                 this.warningMessage = "Please enter a Reason for Partial FAI before continuing.";
                 angular.element('#warningMess').modal('show');
             } else {
@@ -3126,7 +3126,7 @@ class IpinspectiondetailController extends IpInspectionController {
                     this.warningMessage = "Please enter a valid Part Type before continuing.";
                     angular.element('#warningMess').modal('show');
                 } else {
-                    if (this.isSerialized && !this.faiSerialNumber.length > 0){
+                    if (this.isSerialized && this.faiSerialNumber && !this.faiSerialNumber.length > 0){
                         this.warningMessage = "Please enter a Serial Number before continuing.";
                         angular.element('#warningMess').modal('show');
                     } else {
