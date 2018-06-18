@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
+import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -38,6 +40,7 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
@@ -106,6 +109,12 @@ public class TestInspectService {
     @Autowired
     InspectionDAO ipTransactDAO;
 
+    @Autowired
+    private SecurityDAO securityDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
     @Autowired
     private BusinessUnitService businessUnitService;
     
@@ -427,4 +436,10 @@ public class TestInspectService {
         return response;
     }
 
+    public SnPwAdminResponseDTO getPwAdmin() throws Exception {
+        SnPwadmin pwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
+        SnPwAdminResponseDTO response = new SnPwAdminResponseDTO();
+        response.setSnPwadmin( pwadmin );
+        return response;
+    }    
 }

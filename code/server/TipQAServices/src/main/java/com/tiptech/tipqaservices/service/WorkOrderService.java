@@ -7,12 +7,17 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
@@ -23,9 +28,12 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,19 +45,25 @@ import org.springframework.stereotype.Service;
 public class WorkOrderService {
     
     @Autowired
-    private SnProcDAO snProcDAO;
-    
-    @Autowired
-    private WorkOrderDAO workOrderDAO;  
+    private BusinessUnitService businessUnitService;  
     
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
     
     @Autowired
-    private BusinessUnitService businessUnitService;   
+    private NcTypeDAO ncTypeDAO;
+    
+    @Autowired
+    private NonconformanceListDAO nonconformanceListDAO;
+    
+    @Autowired
+    private SnProcDAO snProcDAO;
     
     @Autowired
     private UserInfo userInfo;  
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;  
     
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
     
@@ -78,7 +92,138 @@ public class WorkOrderService {
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request){
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        response = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), request.getAllowQueryLbu().equals("T"));
+        List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), request.getAllowQueryLbu().equals("T"));
+        // for each response
+        Map<String, NcType> tmap = new HashMap<>();
+        
+        WorkOrderOperationsResponseDTO previous = null;
+        for ( WorkOrderOperationsResponseDTO item : resultList ) {
+            // Get NCs for each
+            List<Nonconform> ncList = nonconformanceListDAO.getNonconformList( item.getBusinessUnit(), item.getWorkOrder(), item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub() );
+            
+            int operationCnt = 0;
+            int holdCnt = 0;
+            int holdCloseCnt = 0;
+            int reworkCnt = 0;
+            int reworkCloseCnt = 0;
+            int closeCnt = 0;
+            
+            nextNc:
+            for ( Nonconform nc : ncList ) {
+                // get NC_TYPE
+                String tCode = nc.getNcType() + ":" + ( nc.getNcTypeRev() != null ? nc.getNcTypeRev().toString() : "" );
+                NcType nt = tmap.get( tCode );
+                if ( nt == null ) {
+                    nt = ncTypeDAO.getNcType( nc.getNcType(), nc.getNcTypeRev(), nc.getBusinessUnit() );
+                    if ( nt != null ) {
+                        tmap.put( tCode , nt );
+                    }
+                }
+                
+                if ( "T".equals( nt.getUseSerialFromSn() ) ) {
+                
+                    // sort the counts
+                    if ( "T".equals( nt.getEnableNcHold() ) ) {
+
+                        if ( "NEW".equals( nc.getNcStatus() ) ) {
+                            operationCnt++;
+                            continue nextNc;
+                        }
+
+                        if ( "CLS".equals( nc.getNcStatus() ) ) {
+                            if ( StringUtils.isNotEmpty( nc.getReworkOperationCode() ) &&
+                                 nc.getReworkOperationCode().equals( item.getOperationCode() ) &&
+                                 nc.getReworkStepOrder() == item.getStepOrder() &&
+                                 nc.getReworkStepOrderSub() == item.getStepOrderSub() 
+                                ) {
+                                reworkCloseCnt++;
+                                continue nextNc;
+                            }
+                            if ( StringUtils.isNotEmpty( nc.getHoldOperationCode() ) &&
+                                 nc.getHoldOperationCode().equals( item.getOperationCode() ) &&
+                                 nc.getHoldStepOrder() == item.getStepOrder() &&
+                                 nc.getHoldStepOrderSub() == item.getStepOrderSub()
+                                ) {
+                                holdCloseCnt++;
+                                continue nextNc;
+                            }
+                        }
+
+                        if ( StringUtils.isNotEmpty( nc.getReworkOperationCode() )  &&
+                             ( "WCL".equals( nc.getNcStatus() ) ||
+                             ( "WCA".equals( nc.getNcStatus() ) && "T".equals( nt.getMoveCcaToCls() ) ) ) ) {
+                            
+                            if ( nc.getReworkOperationCode().equals( item.getOperationCode() ) &&
+                                 nc.getReworkStepOrder() == item.getStepOrder() &&
+                                 nc.getReworkStepOrderSub() == item.getStepOrderSub() ) {
+                                reworkCnt++;
+                            }
+                            continue nextNc;
+                        }
+                        
+                        if ( StringUtils.isNotEmpty( nc.getHoldOperationCode() ) &&
+                             ( "SPR".equals( nc.getNcStatus() ) ||
+                               "WPD".equals( nc.getNcStatus() ) ||
+                               "WD".equals( nc.getNcStatus() ) ||
+                               "WA".equals( nc.getNcStatus() ) ||
+                              ("WCA".equals( nc.getNcStatus() ) && !"T".equals( nt.getMoveCcaToCls() ) ) ) ) {
+                            
+                            if ( nc.getHoldOperationCode().equals( item.getOperationCode() ) &&
+                                 nc.getHoldStepOrder() == item.getStepOrder() &&
+                                 nc.getHoldStepOrderSub() == item.getStepOrderSub() ) {
+                                holdCnt++;
+                            }
+                            continue nextNc;
+                        }
+                    }
+                
+                } // end of serialized
+                
+                 if ( "CLS".equals( nc.getNcStatus() ) &&
+                      nc.getOperationCode().equals( item.getOperationCode() ) &&
+                      nc.getStepOrder() == item.getStepOrder() &&
+                      nc.getStepOrderSub() == item.getStepOrderSub()
+                    ) {
+                    closeCnt++;
+                    continue nextNc;
+                }
+                
+                if ( "VD".equals( nc.getNcStatus() ) ) {
+                    continue nextNc;
+                }
+                
+                if ( "NC".equals( nc.getModLinkFrom() ) ) {
+                    continue nextNc;
+                }
+                
+                if ( StringUtils.isNotEmpty( nc.getOperationCode() ) &&
+                      nc.getOperationCode().equals( item.getOperationCode() ) &&
+                      nc.getStepOrder() == item.getStepOrder() &&
+                      nc.getStepOrderSub() == item.getStepOrderSub() ) {
+                    operationCnt++;
+                }
+            } // end of loop over non-conformances
+            
+            // handle first step by using itself as previous
+            if ( previous == null ) {
+                previous = item;
+            }
+            
+            item.setNcFlagCount( Long.valueOf( holdCnt + operationCnt ) );
+            item.setNcClosedFlagCount( Long.valueOf( holdCloseCnt + closeCnt ) );
+            
+            if ( reworkCnt > 0 ) {
+                previous.setNcFlagCount( previous.getNcFlagCount() + reworkCnt );
+            }
+            if ( reworkCloseCnt > 0 ) {
+                previous.setNcClosedFlagCount( Long.valueOf( previous.getNcClosedFlagCount() + reworkCloseCnt ) );
+            }
+            
+            previous = item;
+        }
+        
+        response.setWorkOrderOperationsList( resultList );
+        
         return response;
         
     }

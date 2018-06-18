@@ -130,7 +130,6 @@ public class ShopFloorController {
     
     @RequestMapping( value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT )
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
-//    public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialReassignRequestDTO request ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             if (request != null && request.validate()) {
@@ -144,7 +143,24 @@ public class ShopFloorController {
         }
         return response;        
     }
-	
+
+    @RequestMapping( value = "sf/unassignSerialNumbersFromWO", method = RequestMethod.PUT )
+    public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( @RequestBody SerialAssignRequestDTO request ) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.unassignSerialNumbersFromWO( request );
+            }
+        } catch ( Exception e ) {
+            System.out.println( request.toString() );
+            logger.error( e.getMessage(), e );
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;        
+    }    
+    
+            
     @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
     public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
         SFEClockResponseDTO response = null;

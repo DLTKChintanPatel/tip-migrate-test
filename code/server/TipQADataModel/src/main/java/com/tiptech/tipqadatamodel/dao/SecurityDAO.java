@@ -30,6 +30,12 @@ public class SecurityDAO extends BaseDAO {
         List<SnPwadmin>  snPwadminList =  cr.list();
         return snPwadminList;
     }
+
+    public SnPwadmin getSnPwadmin(List securityGroupList, String businessUnit) throws Exception {
+        List<SnPwadmin> SnPwadminList = getSnPwadminList(securityGroupList, businessUnit);
+        SnPwadmin consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(SnPwadminList, SnPwadmin.class);
+        return consolidatedAdmin;        
+    }
     
     public List<IpPwadmin> getIpPwadminList(List securityGroupList, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
