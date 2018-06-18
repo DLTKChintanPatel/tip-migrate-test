@@ -6,6 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
+import TreeList from '../../../treeList/treeList';
 import tcManageIndentureService from '../../../traceableconfiguration/tcManageIndenture/tcManageIndenture.svc';
 import tcManageIndentureIp from './sfeTcManageIndentureIp/sfeTcManageIndentureIp';
 import tcManageIndentureNc from './sfeTcManageIndentureNc/sfeTcManageIndentureNc';
@@ -34,7 +35,7 @@ let tcManageIndentureComponent = function () {
 };
 
 let tcManageIndenture = angular.module( 'sfeTcManageIndenture', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', tcManageIndentureIp.name, tcManageIndentureNc.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'treeList', tcManageIndentureIp.name, tcManageIndentureNc.name,
      tcManageIndentureRi.name, tcManageIndentureTi.name, tcManageIndentureDm.name, tcManageIndentureRouting.name,
      tcManageIndentureConfig.name, 'sfeTcDetail'
 ] )

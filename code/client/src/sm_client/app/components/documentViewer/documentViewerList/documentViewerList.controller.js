@@ -188,7 +188,10 @@ class DocumentViewerListController extends DocumentViewerController {
     modalContinue(){
         this.showDocument(this.dmDocumentDownloadRequestDTO);
     }
-  
+
+    viewDocFamily(){
+        angular.element('#viewDocumentFamily').modal('show');
+    }
 }
 
 export default DocumentViewerListController;
