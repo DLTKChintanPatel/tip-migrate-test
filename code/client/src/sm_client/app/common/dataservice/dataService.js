@@ -449,10 +449,6 @@ class DataService {
         return this.doPut( 'IPTypeList' );
     }
 
-    getIPPwAdmin () {
-        return this.doPut( 'ip/pwAdmin' );
-    }
-
     getIpInspectList ( params ) {
         return this.doPut( 'IPInspectList', params );
     }
@@ -1280,10 +1276,6 @@ class DataService {
 
     getCaTypesListForCaGeneration ( params ) {
         return this.doPut( 'ca/getCATypesToGenerateCAFromAM', params );
-    }
-
-    getAMPwadmin () {
-        return this.doPut( 'audit/getAmPwadmin' );
     }
 
     deleteAudit ( params ) {
@@ -2510,10 +2502,17 @@ class DataService {
         return this.doPut( '/find/getDefectCodesList', params );
     }
 
-    //PwAdmins
-
     findOperationList ( params ) {
         return this.doPut( 'find/findOperationList', params );
+    }
+
+    //PwAdmins
+    getIPPwAdmin () {
+        return this.doPut( 'ip/pwAdmin' );
+    }
+
+    getAMPwadmin () {
+        return this.doPut( 'audit/getAmPwadmin' );
     }
 
     getNcPwAdmin ( params ) {
@@ -2534,6 +2533,10 @@ class DataService {
 
     getDmPwAdmin ( params ) {
         return this.doPut( 'dm/pwAdmin', params );
+    }
+
+    getSnPwAdmin ( params ) {
+        return this.doPut( 'sn/pwAdmin', params );
     }
 
     getDmType ( params ) {
@@ -2575,6 +2578,10 @@ class DataService {
 
     assignSerialNumbersToWO ( params ) {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
+    }
+
+    unassignSerialNumbersFromWO ( params ) {
+        return this.doPut( 'sf/unassignSerialNumbersFromWO', params );
     }
 
     getSFETraceableItemList ( params ) {
@@ -2831,7 +2838,7 @@ class DataService {
         return this.doPut( '/getTraceableIndenturedView', params );
     }
 
-    getTraceableIndenturedLists( params ){
+    getTraceableIndenturedLists ( params ) {
         return this.doPut( '/getTraceableIndenturedLists', params );
     }
 
