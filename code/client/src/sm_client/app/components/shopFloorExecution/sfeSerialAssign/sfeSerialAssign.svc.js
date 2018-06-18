@@ -28,6 +28,10 @@ class sfeSerialAssignService {
         return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
     }
 
+    unassignSerialNumbersFromWO ( params ) {
+        return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
+    }
+
     getReassignListColumns ( lang ) {
         return [
             {
