@@ -2434,3 +2434,5 @@ END_USE_PART_MODEL_NUMBER = End Use/Part Model Number
 ASSET_IDENTIFIER = Asset Identifier
 SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY = Serial Numbers assigned must be less than or equal to the Work Order Quantity
 SERIAL_QTY_EXCEEDS_YES_NO = You have entered more Serial Numbers than the Work Order Quantity. Do you wish to continue?
+FIND_CORRECTIVE_ACTION = Find Corrective Action
+INVALID_DATE_FORMAT = Invalid date format. Dates are expected to be in MM/DD/YYYY format.
