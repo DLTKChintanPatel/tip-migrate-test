@@ -1,7 +1,7 @@
 <div class="container-fluid white-bk" >
     <div class="row">
         <div class="col-lg-3 col-md-4 col-sm-12">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_DOC_FAMILY}}">{{vm.vari[0].VIEW_DOC_FAMILY}}</button>
+            <button type="button" class="btn btn-primary" ng-click="vm.viewDocFamily()" ng-attr-title="{{vm.vari[0].VIEW_DOC_FAMILY}}"><span class="fa fa-file-o"></span> {{vm.vari[0].VIEW_DOC_FAMILY}}</button>
         </div>
         <div class="col-lg-9 col-md-8 col-sm-12">
             <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
@@ -51,3 +51,44 @@
     </div>
 </div>
 
+<!--Modal to View Document Family-->
+<div class="modal fade" id="viewDocumentFamily" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].VIEW_DOC_FAMILY}}</h5>
+            </div>
+            <div class="row">
+                <div class="{{vm.chartWidth}}">
+                    <div class="white-bk">
+                        <div>
+                            <label for="showTreeView">{{vm.vari[0].PARENT_DM_NUMBER}}</label>
+                            <input type="input" id="parentDmNumber" readonly>   
+                            <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" value="true" checked>
+                            <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                            <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" value="false">
+                            <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label> 
+                        </div>
+    
+                        <div id="showChart" ng-hide="vm.showChartView == 'false'">
+                           
+                        </div>
+                        <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                            <div id="chart-container"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">          
+                    <ui-view></ui-view>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="pull-right">
+                        <button type="button" class="btn btn-primary" style="margin-right: 15px;" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

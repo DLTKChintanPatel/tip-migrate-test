@@ -5,7 +5,7 @@
             gridconfig="vm.sfeOperationQuickGridConfig"
             results="vm.sfeOperationQuickGridData"
             gridcanedit="vm.sfeOperationQuickgridCanEdit"
-            stategenericname="vm.sfeOperationQuickGenericName"
+            stategenericname="vm.sfeOperationQuickListGenericName"
             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeOperationQuickGridContainer]"
             lang="vm.vari[0]"
             securitygroups= "vm.securityGroups"
@@ -107,7 +107,7 @@
         </div>
     </div>
 </div>
-<div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<div class="header-menu detail-wrapper collapse">
     <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
         <label>{{vm.vari[0].WO_NOTES}}:</label>
         <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
@@ -144,10 +144,10 @@
     </p>
     
 </div>
-<div class="mru-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<div class="mru-menu detail-wrapper collapse">
     <p>MRU Menu</p>
 </div>
-<div class="find-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<div class="find-menu detail-wrapper collapse">
     <p>Find Screen</p>
 </div>
 <div class="Header-drawable-wrapper">
@@ -243,6 +243,14 @@
         </div>
     </div>
     <ui-view></ui-view>
+    <!-- <div class="example-6 white-bk">
+        <div id="oprationGridView1" class="split split-vertical">
+            pane1              
+        </div>
+        <div id="oprationGridView" class="split split-horizontal">
+            pane2
+        </div>
+    </div> -->
 </div>
 
 <tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>

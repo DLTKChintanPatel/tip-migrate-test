@@ -6,6 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
+import TreeList from '../../treeList/treeList';
 import tcManageIndentureIp from './tcManageIndentureIp/tcManageIndentureIp';
 import tcManageIndentureNc from './tcManageIndentureNc/tcManageIndentureNc';
 import tcManageIndentureRi from './tcManageIndentureRi/tcManageIndentureRi';
@@ -20,7 +21,7 @@ import tcManageIndentureService from './tcManageIndenture.svc';
 // import 'orgchart'
 
 let tcManageIndenture = angular.module( 'tcManageIndenture', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',tcManageIndentureIp.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'treeList',tcManageIndentureIp.name,
      tcManageIndentureNc.name, tcManageIndentureRi.name, tcManageIndentureTi.name, 
      tcManageIndentureDm.name, tcManageIndentureRouting.name, tcManageIndentureConfig.name
 ] )

@@ -43,9 +43,9 @@ class GridController{
             sorting: {
                 mode: 'multiple'
             },
-            rowAlternationEnabled: true,           
-            selection: { 
-                mode: 'single' 
+            rowAlternationEnabled: true,
+            selection: {
+                mode: 'single'
             },
             paging: {
                 enabled: false
@@ -65,19 +65,19 @@ class GridController{
                     columnChooserView._popupContainer.on("shown", function (e) {
                         console.info('colum chooser open event');
                         // updateColumnChooserData(gridInstance);
-                        initDragging(gridInstance); 
+                        initDragging(gridInstance);
                     });
                 }
                 else{
                     // updateColumnChooserData(gridInstance);
-                    initDragging(gridInstance); 
+                    initDragging(gridInstance);
                 }
             },
             customizeColumns : (columns) => {
                 columns.sort(function(column1, column2) {
                     return column1.visibleIndex - column2.visibleIndex;
                 });
-                for (let i = 0; i < columns.length; i++) { 
+                for (let i = 0; i < columns.length; i++) {
                     columns[i].index = columns[i].visibleIndex;
                 }
             }
@@ -107,7 +107,7 @@ class GridController{
         //                 }
         //             }
         //         }
-        //     } 
+        //     }
         //  });
         return this.gridDefaultConfig;
     }
@@ -196,12 +196,12 @@ export function initGridStateStoring(pageScope, gridContainer, genericConfigName
         customSave: (e) => {
             return pageScope.dataService.setGridLayout(pageScope.getUser(), genericConfigName, null, e);
         }
-    }  
-    return config;              
+    }
+    return config;
 }
 
 export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton) {
-    var dataGrid = thisGrid.component; 
+    var dataGrid = thisGrid.component;
     let configList = globalConfigList[gridContainer] = [];
     /**Uncomment following code for filter builder */
     // let gridColumns = dataGrid._options.columns;
@@ -221,11 +221,11 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
     //     },
     //     toolbarItems: [
     //         {
-    //             toolbar: "bottom", 
-    //             location: "after", 
-    //             widget: "dxButton", 
+    //             toolbar: "bottom",
+    //             location: "after",
+    //             widget: "dxButton",
     //             options: {
-    //                 text: "OK", 
+    //                 text: "OK",
     //                 onClick: function(e) {
     //                     var filter = filterBuilder.option("value");
 
@@ -237,11 +237,11 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
     //             }
     //         },
     //         {
-    //             toolbar: "bottom", 
-    //             location: "after", 
-    //             widget: "dxButton", 
+    //             toolbar: "bottom",
+    //             location: "after",
+    //             widget: "dxButton",
     //             options: {
-    //                 text: "Cancel", 
+    //                 text: "Cancel",
     //                 onClick: function(e) {
     //                     popup.hide();
     //                 }
@@ -297,7 +297,7 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
         //             type: "success",
         //             icon: "filter",
         //             onClick: function(e) {
-        //                 popup.show(); 
+        //                 popup.show();
         //             },
         //             onInitialized: function(e) {
         //                 filterButton = e.component;
@@ -358,15 +358,15 @@ export function activatePivotGrid(thisGrid, lang) {
                 var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
                 let dataSource = pivotGridInstance.getDataSource();
                 //Hold execution until pivot grid popup open completely
-                setTimeout(function(){ 
+                setTimeout(function(){
                     if(dataSource._data.rows.length == 0){
                         pivotGridInstance.getFieldChooserPopup().show();
-                    } 
+                    }
                 }, 250);
             }
         }
     };
-    thisGrid.toolbarOptions.items.unshift(pivotbutton); 
+    thisGrid.toolbarOptions.items.unshift(pivotbutton);
 }
 
 export function updatePivotGridConfig(listGridData){
@@ -509,7 +509,7 @@ export function gridDoubleClick(e) {
     $log.info('gridDoubleClick');
     var component = e.component;
     var idx = e.dataIndex;
-    
+
     if (!component.clickCount) {
         component.clickCount = 1;
         component.clickIdx = idx;
@@ -519,12 +519,12 @@ export function gridDoubleClick(e) {
         component.clickCount = 1;
         component.clickIdx = idx;
     }
-    
+
     if (component.clickCount == 1) {
         // Capture clicktime on first click
         component.clickTime = new Date();
 
-        /* Set a timer to clear the click info if no second click occurs within the interval... 
+        /* Set a timer to clear the click info if no second click occurs within the interval...
             should be just longer than your double click interval test */
         setTimeout(function () { component.clickTime = 0; component.clickCount = 0; }, 350);
     }

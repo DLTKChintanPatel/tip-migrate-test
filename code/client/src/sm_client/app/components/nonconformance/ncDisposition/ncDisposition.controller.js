@@ -41,7 +41,8 @@ class ncDispositionController extends NonconformanceController {
         this.userClickedOkayForNcInvestWarning = [];
         this.cannotDelete = true;
         this.isMutipleReceiverAttachedWithNC = false;
-        this.readyCreateLetter = false;
+        this.textLoadedSet = new Set();
+        this.investTextLoadedSet = new Set();
 
         this.setIsStatusViewOnly( false );
         this.loadData( this );
@@ -799,6 +800,7 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         let self = this;
                         this.ncData.nclinesD = data.ncLineDList;
+                        this.resetMemoTextFlags();
                         super.ncDataWasSaved ();
                         self.dataLoading = true;
 
@@ -807,7 +809,9 @@ class ncDispositionController extends NonconformanceController {
                         if ( !this.processClick ) {
                             this.checkFromState();
                         }
-                        // this.updateViews();
+                        this.textLoadedSet.clear();
+                        this.investTextLoadedSet.clear();
+                        this.updateViews();
                         setTimeout( function () {
                             self.dataLoading = false;
                         }, 250 );
@@ -1132,17 +1136,18 @@ class ncDispositionController extends NonconformanceController {
 
     clickAdd () {
         $log.info( 'clickAdd' );
-        angular.element( '#letterSelect' ).modal( 'show' );
+        this.validateNclinesData().then(() => {
+            angular.element( '#letterSelect' ).modal( 'show' );
+        }, () => {
+        });
     }
 
     clickAddLetter () {
         $log.info('clickAddLeter');
-        this.validateNclinesData().then(() => {
-            angular.element('#letterSelect').modal('hide');
-            let self = this;
-            this.saveData().then(() => {
-                this.addLetter();
-            });
+        angular.element('#letterSelect').modal('hide');
+        let self = this;
+        this.saveData().then(() => {
+            this.addLetter();
         });
     }
 
@@ -1326,7 +1331,7 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    loadMemosForLine ( lineIndex ) {
+    loadMemosForLine ( lineIndex) {
         var deferred = this.$q.defer();
         if ( lineIndex > -1 && this.ncData.nclinesD.length > lineIndex ) {
             let promise1 = this.loadMemoTextForLetter( lineIndex );
@@ -1342,7 +1347,8 @@ class ncDispositionController extends NonconformanceController {
 
     loadMemoTextForLetter ( lineIndex ) {
         var deferred = this.$q.defer();
-        if (this.ncData.nclinesD[lineIndex].dispDescription === null || this.ncData.nclinesD[lineIndex].dispDescription === "") {
+        if (!this.textLoadedSet.has(lineIndex)) {
+            this.textLoadedSet.add(lineIndex);
             let self = this;
             let memoTextReqDto = {
                 "moduleType": "NC",
@@ -1379,7 +1385,8 @@ class ncDispositionController extends NonconformanceController {
 
     loadInvestMemoTextForLetter ( lineIndex ) {
         var deferred = this.$q.defer();
-        if (this.ncData.nclinesD[lineIndex].ncInvestigation === null || this.ncData.nclinesD[lineIndex].ncInvestigation === "") {
+        if (!this.investTextLoadedSet.has(lineIndex)) {
+            this.investTextLoadedSet.add(lineIndex);
             let self = this;
             // Investigation Description
             let memoTextReqDto = {
@@ -1388,7 +1395,6 @@ class ncDispositionController extends NonconformanceController {
                 "mtsn": this.ncData.nclinesD[lineIndex].investigationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
-
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 let memoText = this.domain.getMemoText(memoTextReqDto.mtsn);
 
@@ -1508,14 +1514,10 @@ class ncDispositionController extends NonconformanceController {
             self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
             let combinedArrayOfAllSection = [ self.generalView, self.standardView, self.NCDrawerView ];
             self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            console.log("LOADING!!!");
+            this.resetMemoTextFlags();
             self.determineCanEditThisStatus();
             if ( self.isNullOrEmpty( self.ncData.nclinesD ) ) {
                 self.isFirstLoad = true;
-                if(this.readyCreateLetter) {
-                    self.selectedLetter = 'A';
-                    self.addLetter();
-                }
             }
             self.enableDisableFields();
         } );
@@ -1527,7 +1529,6 @@ class ncDispositionController extends NonconformanceController {
             this.setIsStatusViewOnly(true);
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';
-            this.readyCreateLetter = false;
         } else {
             let userCanEdit = (this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked);
             this.canEditWithoutReverse = false;
@@ -1549,10 +1550,8 @@ class ncDispositionController extends NonconformanceController {
             }
             if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))) {
                 this.setScreenViewOnly();
-                this.readyCreateLetter = false;
             } else {
                 this.setIsStatusViewOnly(false);
-                this.readyCreateLetter = this.canEditThisStatus;
             }
         }
     }

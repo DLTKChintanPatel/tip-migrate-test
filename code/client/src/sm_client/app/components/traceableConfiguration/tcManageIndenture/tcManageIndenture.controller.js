@@ -1,6 +1,8 @@
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
+import TreeListController from '../../treeList/treeList.controller';
+import NodeViewController from '../../nodeView/nodeView.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
     constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -11,6 +13,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcManageIndentureService = tcManageIndentureService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
+        this.treeViewListGridContainer = 'treeViewListGridContainer';
         var self = this;
 
         //dynamic setting of column width
@@ -22,8 +25,9 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
 
-        this.treeListOptions = this.getListGridConfig( this.vari )
-        this.chartConfig();
+        this.treeListOptions = this.getTreeListGridConfig();
+        let nodeView = new NodeViewController();
+        nodeView.nodeViewConfig(this.tcIndenturedNodeList);
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcManageIndenture tip:logout" );
@@ -40,31 +44,28 @@ class TcManageIndentureController extends TraceableConfigurationController {
         } );
     }
 
-    //todo setup tree view
-    getListGridConfig ( vari ) {
-        let gridConfig = {
-            dataSource: this.tcIndenturedGridList,
-            keyExpr: "keyId",
-            parentIdExpr: "parentId",
-            columnAutoWidth: true,
-            wordWrapEnabled: true,
-            selection: {
-                mode: "single"
-            },
-            height : 550,
-            showRowLines: true,
-            columns: this.tcManageIndentureService.getIndentureGridColumns( vari[0] ),
-
-            onRowClick: ( e ) => {
-                $log.info( 'onRowClick', e );
-            },
-
-            onSelectionChanged: (e) => {
-                $log.info( 'Selection Changed', e );
-                this.traceableIndenturedListsData(e.selectedRowsData[0]);
-                this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
-            }
+    getTreeListGridConfig(){
+        let gridConfig = new TreeListController().getGridDefaultConfig();
+        gridConfig['columns'] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['height'] = 550
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
         }
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['keyExpr'] = "keyId";
+        gridConfig['parentIdExpr'] = "parentId";
+        gridConfig['showRowLines'] = true;    
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            this.traceableIndenturedListsData(e.selectedRowsData[0]);
+            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
+
+        }
+        gridConfig['onRowClick'] = (e) => {
+                $log.info( 'onRowClick', e );
+
+            }
 
         return gridConfig;
     }

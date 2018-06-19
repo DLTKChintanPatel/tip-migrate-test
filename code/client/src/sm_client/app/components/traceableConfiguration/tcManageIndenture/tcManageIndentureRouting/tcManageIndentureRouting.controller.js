@@ -11,7 +11,7 @@ class TcManageIndentureRoutingController extends TcManageIndentureController {
         this.tcManageIndentureRoutingService = tcManageIndentureRoutingService; 
 
         this.tcRoutingListGridContainer = "tcRoutingListGridContainer";
-        this.tcRoutingListGridConfig = this.getRoutingListGridConfig(this.vari);
+        this.tcRoutingListGridConfig = this.getRoutingListGridConfig(this.vari[0]);
         this.traceableConfigRoutingList = [];
 
         if(this.traceableconfigurationdomain.manageIndenturedListsData){
@@ -20,10 +20,10 @@ class TcManageIndentureRoutingController extends TcManageIndentureController {
 
     }
 
-    getRoutingListGridConfig ( vari ) {
+    getRoutingListGridConfig ( lang ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getTcRoutingListGridColumns( vari[0] );
+        gridConfig.columns = this.getTcRoutingListGridColumns( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

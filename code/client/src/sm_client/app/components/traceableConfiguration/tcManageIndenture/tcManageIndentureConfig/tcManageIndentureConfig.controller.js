@@ -49,8 +49,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
     loadUi(){
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+		let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView];        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assingViewDataSources(this.snRelation, this.securityControlled, this.detailView);
     }
 
