@@ -1,6 +1,6 @@
-var loginPage = require('../../page-objects/LoginPage.js');
-var sideMenu = require('../../page-objects/SideMenu.js');
-var topMenu = require('../../page-objects/TopMenu.js');
+var loginPage = require('../../../page-objects/LoginPage.js');
+var sideMenu = require('../../../page-objects/SideMenu.js');
+var topMenu = require('../../../page-objects/TopMenu.js');
 
 describe('Login Page', function() {
 	beforeEach(function() {

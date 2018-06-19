@@ -12,11 +12,7 @@ var since = require('jasmine2-custom-message');
 
 
 describe('Temp Test', function() {
-    var EC = protractor.ExpectedConditions;
-	var searchData = [
-		{"SR Category":"DEFAULT"},
-		{"Description":"mwi test sr catergory"}
-	];
+
 	
 	// beforeEach(function() {
 	// 	browser.waitForAngularEnabled(false);
