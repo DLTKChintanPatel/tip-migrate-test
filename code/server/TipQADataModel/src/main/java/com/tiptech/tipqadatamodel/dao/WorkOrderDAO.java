@@ -616,8 +616,8 @@ public class WorkOrderDAO extends BaseDAO {
         return workOrders;
     }
 
-
-    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu){
+    
+    public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu){
         StringBuffer sb = new StringBuffer(11000);
         sb.append("  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n" );
         sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n" );
@@ -740,15 +740,21 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
         List<Object[]> queryResult = query.list();
-        WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
+        
         List<WorkOrderOperationsResponseDTO> resultList = new ArrayList<>();
         for(Object[] element : queryResult){
             WorkOrderOperationsResponseDTO record =  new WorkOrderOperationsResponseDTO(element);
             resultList.add(record);
         }
+        
+        return resultList;
+    }
+    
+    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu){
+        WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
+        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu);
         response.setWorkOrderOperationsList(resultList);
         return response;
-
     }
 
     public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, List<String> businessUnitList) {

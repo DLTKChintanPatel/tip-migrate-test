@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -65,6 +66,9 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
@@ -244,6 +248,9 @@ public class LookupService {
     
     @Autowired
     private StandardRemarkDAO standardRemarkDAO;
+    
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -750,4 +757,10 @@ public class LookupService {
         return response;
     }
     
+    public FindFormCorrectiveActionListResponseDTO getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
+        FindFormCorrectiveActionListResponseDTO response = new FindFormCorrectiveActionListResponseDTO();
+        List<FindFormCorrectiveActionResponseDTO> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
+        response.setCorrectiveActionList(correctiveActionList);
+        return response;
+    }
 }
