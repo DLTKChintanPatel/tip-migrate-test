@@ -44,10 +44,19 @@ class SFEQueryPopupController extends ComponentController {
         this.opsrc = this.opsrcWO;
         this.valsrc = this.valsrcWO;
         this.columns = this.columnsWO;
-
-        this.lang = this.vari[0];
         this.initialSetup = true;
-        this.getSetup(this);
+
+        let self = this;
+        if ( this.vari ) {
+            this.lang = this.vari[0];
+            this.getSetup(this);
+        } else {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.lang = self.vari[0];
+                self.getSetup(self);
+            } );
+        }
     }
 
     setLocalType(qType) {

@@ -15,11 +15,18 @@ class PartNumberFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.partNumberListGridConfig = [];
         this.initialize();
-        
+        let self = this;
+        if ( this.vari ) {
+            this.partNumberListGridConfig = this.getPartNumberListGridConfig();
+        } else {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.partNumberListGridConfig = self.getPartNumberListGridConfig();
+            } );
+        }
     }
     
     initialize(){
-        this.partNumberListGridConfig = this.getPartNumberListGridConfig();
         this.partNumberQueryListGridData = [];
         this.findForm ={}
         this.isOKDisabled = false

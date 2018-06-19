@@ -15,11 +15,30 @@ class DocumentViewerController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.documentViewerService = documentviewerservice;
         this.vari = this.dataService.returnLanguage();
+        this.getPwadmin();
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
+    }
+
+    
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setDmPwadmin( data.data.dmPwadmin );
+                }
+            } );
     }
 
 

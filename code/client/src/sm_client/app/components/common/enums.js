@@ -96,6 +96,8 @@ class Enums {
         this.SFE_SNRANGE_GENERIC_NAME = "sfeserialrangelist";
         this.SFE_SNRANGE_GRID_CONTAINER = "sfeserialrangegrid";
 
+        this.SFE_OPERATION_MIN_GRID_CONTAINER = 'sfeOperationQuickGridContainer';
+        this.SFE_OPERATION_MIN_GENERIC_NAME = 'sfeOperationMinimizedView'
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";

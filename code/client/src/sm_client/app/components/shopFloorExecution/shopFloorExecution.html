@@ -1,5 +1,5 @@
 <div id="operationQuickView" style="margin-left:-10px;height:100%;width: 0;position: fixed;z-index: 1;overflow-x: hidden;transition: 0.5s;">
-    <div class="col-sm-12" style="top:15%; padding-right: 0px; padding-left: 0px">
+    <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
         <tipgrid
             gridcontainer="vm.sfeOperationQuickGridContainer"
             gridconfig="vm.sfeOperationQuickGridConfig"
@@ -88,7 +88,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" />
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
                         </datalist>
@@ -108,6 +108,10 @@
     </div>
 </div>
 <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
+        <label>{{vm.vari[0].WO_NOTES}}:</label>
+        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
+    </p>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
     </p>
@@ -138,10 +142,7 @@
     <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
         <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
     </p>
-    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
-        <label>{{vm.vari[0].WO_NOTES}}:</label>
-        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
-    </p>
+    
 </div>
 <div class="mru-menu detail-wrapper collapse" style="margin-bottom: 10px;">
     <p>MRU Menu</p>
@@ -205,7 +206,7 @@
                     {{vm.vari[0].ORDER_STATUS}}
                 </a>
         </li>
-        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined">
+        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined && vm.snTcAccess">
             <a id="traceableConfig" ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CONFIGURATION}}
@@ -217,21 +218,20 @@
 </div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
         <div class="col-md-1 col-sm-1">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
         </div>
-        <div class="col-md-2 col-sm-3">
+        <div class="col-md-8 col-sm-8">
             <i class="tasks"></i>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        </div>
-        <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
         </div>
-        <div class=" col-md-offset-2 col-md-3 col-sm-4 ">
+        <div class="col-md-3 col-sm-3 ">
             <!-- enable -->
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <!-- disabled -->
@@ -288,7 +288,7 @@
 </div>
 
 <!-- Skill Level Warning Modal -->
-<div class="modal" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -300,8 +300,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.skillLevelValidationCancel()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-hide="vm.opValidateSkillFor=='WITNESS'"data-dismiss="modal" ng-click="vm.openSupervisorOverrideModal()">{{vm.vari[0].SUPERVISOR_OVERRIDE}}</button>
             </div>
         </div>
     </div>
@@ -324,7 +324,6 @@
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
                         <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
-                    </div
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -470,30 +469,67 @@
 
 <!-- Shop Data Modal -->
 <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].SHOP_DATA_COLLECTION}}</h5>
             </div>
             <div class="modal-body">
-                <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
-            <div class="row">
-                <div class="col-sm-12">
-                    <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
-                    <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="toolUsageEntryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'toolUsageEntry')">
+                        <a id="mtffquery" ng-attr-title="{{vm.vari[0].TOOL_USAGE_ENTRY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].TOOL_USAGE_ENTRY}}
+                        </a>
+                    </li>
+                    <li id="customElementsTab" role="presentation" class="tablinks" onclick="openTab(event, 'customElements')">
+                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].SHOP_DATA}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="toolUsageEntry" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
+                            <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
+                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-8 col-md-4">
+                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="customElements" class="tabcontent white-bk" style="display: none;">
+                    <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.enableCustomDataCapture">
+                        {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-8 col-md-4">
+                            <button type="button" class="btn btn-sm btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-sm-12" style="height: 300px">
-                    <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
-                </div>
-            </div>
-        </div>
-            <div class="modal-footer">
+            <!-- <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>
@@ -675,5 +711,71 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].OPERATION_WITNESS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="tipitem margin-betn-divs">
+                    <div style="padding-bottom:10px;" ng-hide="vm.witnessAuthenticated">
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-2">
+                                <label>{{ vm.vari[0].LOGIN_ID }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" id="witnessLoginId" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()" class="form-control">
+                            </div>
+                            <div class="col-sm-2">
+                                <label>{{ vm.vari[0].PASSWORD }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="password" ng-model="vm.witnessPassword" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-hide="vm.witnessAuthenticated">
+                        <!-- <iframe src="https://www.bing.com" style="width:100%; height:300px">
+                            <p>Your browser does not support iframes.</p>
+                        </iframe> -->
+                    </div>
+                    <label ng-hide="!vm.witnessAuthenticated">Authentication Successful</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class=" col-sm-offset-9 col-sm-2">
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.authWitnessLogin()">{{vm.vari[0].AUTHENTICATE }}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                        <textarea  class="form-control" rows="6" ng-model="vm.witnessComments" ng-disabled="true" ng-change="TODO vm.updateResultText()"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.witnessCommentAttachmentSettings" ng-disabled="true" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.witnessAuthenticated" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- witness same as user error modal-->
+<div class="modal2 fade" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].WITNESS_CANNOT_BE_SAME_USER}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.clearSameWitnessLogin()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

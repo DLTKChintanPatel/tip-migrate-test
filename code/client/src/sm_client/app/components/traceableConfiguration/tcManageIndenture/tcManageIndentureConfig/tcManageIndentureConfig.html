@@ -1,0 +1,35 @@
+<div role="tabpanel" class="tab-pane active" style="margin-bottom: 100px; display: flex">
+    <div id="" class="white-bk">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active"  ui-sref-active="active" style="max-width:14em">
+                <a ng-attr-title="{{vm.vari[0].END_ITEM}}" href="#indentureConfigEndItem" data-toggle="tab" class="inner_tab wrap-lablel" ng-click=""  aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].END_ITEM}}
+                </a>
+            </li>
+            <li role="presentation"  ui-sref-active="active" style="max-width:14em">
+                <a ng-attr-title="{{vm.vari[0].DETAIL}}" href="#indentureConfigDetail" data-toggle="tab" class="inner_tab wrap-lablel" ng-click=""  aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].DETAIL}}
+                </a>
+            </li>
+        </ul>
+        <!-- Tab content -->
+        <div class="tab-content" style="display: flex">
+            <div id="indentureConfigEndItem" class="tab-pane fade in active">
+                <div class="tipitem margin-betn-divs" ng-model="vm.snRelation">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.snRelation">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs" ng-model="vm.securityControlled">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.securityControlled">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                </div>
+            </div>
+            <div id="indentureConfigDetail" class="tab-pane fade">
+                
+            </div>
+        </div>
+    </div>
+</div>
+

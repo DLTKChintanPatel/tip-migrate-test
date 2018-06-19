@@ -42,6 +42,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             self.getSpecificInstructions();
         });
 
+        if( !this.vari ) {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+            } );
+        }
+
         this.activate();
 
     }
@@ -60,6 +66,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.getSpecificInstructions();
         }
 
+        this.showSideBar();
     }
 
     getSpecificInstructions(){

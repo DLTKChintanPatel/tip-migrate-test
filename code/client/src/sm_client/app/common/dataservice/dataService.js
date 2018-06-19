@@ -449,10 +449,6 @@ class DataService {
         return this.doPut( 'IPTypeList' );
     }
 
-    getIPPwAdmin () {
-        return this.doPut( 'ip/pwAdmin' );
-    }
-
     getIpInspectList ( params ) {
         return this.doPut( 'IPInspectList', params );
     }
@@ -1282,10 +1278,6 @@ class DataService {
         return this.doPut( 'ca/getCATypesToGenerateCAFromAM', params );
     }
 
-    getAMPwadmin () {
-        return this.doPut( 'audit/getAmPwadmin' );
-    }
-
     deleteAudit ( params ) {
         return this.doPut( 'audit/deleteScheduledAudit', params );
     }
@@ -1544,6 +1536,10 @@ class DataService {
 
     getSupplierHistoryComments ( params ) {
         return this.doPut( 'memo', params );
+    }
+    
+    findCorrectiveAction ( params ) {
+        return this.doPut( 'find/correctiveAction', params );
     }
 
     //Corrective Action
@@ -2426,6 +2422,10 @@ class DataService {
         return this.doPut( '/getSerialNumberRange', params );
     }
 
+    getValidateSerialPattern ( params ) {
+        return this.doPut( '/validateSerialPattern', params );
+    }
+
     getNextStatusAssignTo ( params ) {
         return this.doPut( 'nc/getNextStatusAssignTo', params );
     }
@@ -2506,10 +2506,17 @@ class DataService {
         return this.doPut( '/find/getDefectCodesList', params );
     }
 
-    //PwAdmins
-
     findOperationList ( params ) {
         return this.doPut( 'find/findOperationList', params );
+    }
+
+    //PwAdmins
+    getIPPwAdmin () {
+        return this.doPut( 'ip/pwAdmin' );
+    }
+
+    getAMPwadmin () {
+        return this.doPut( 'audit/getAmPwadmin' );
     }
 
     getNcPwAdmin ( params ) {
@@ -2526,6 +2533,18 @@ class DataService {
 
     getSFEPwAdmin ( params ) {
         return this.doPut( 'sf/pwAdmin', params );
+    }
+
+    getDmPwAdmin ( params ) {
+        return this.doPut( 'dm/pwAdmin', params );
+    }
+
+    getSnPwAdmin ( params ) {
+        return this.doPut( 'sn/pwAdmin', params );
+    }
+
+    getDmType ( params ) {
+        return this.doPut( 'dm/dmType', params );
     }
 
     getSnSetup () {
@@ -2559,6 +2578,14 @@ class DataService {
 
     getAssignedSerialNumbersForWorkOrder ( params ) {
         return this.doPut( 'sf/getAssignedSerialNumbersForWO', params );
+    }
+
+    assignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/assignSerialNumbersToWO', params );
+    }
+
+    unassignSerialNumbersFromWO ( params ) {
+        return this.doPut( 'sf/unassignSerialNumbersFromWO', params );
     }
 
     getSFETraceableItemList ( params ) {
@@ -2782,8 +2809,8 @@ class DataService {
 
     getNonconformList ( params ) {
         return this.doPut( '/nc/getNonconformList', params );
-    } 
-    
+    }
+
     getAllCustomElements ( params ) {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
@@ -2804,11 +2831,19 @@ class DataService {
         return this.doPut( 'dataCapture/activate', params );
     }
     retriveDMDocuments ( params ) {
-        return this.doPut( 'DMViewer/retriveDMDocuments', params );
+        return this.doPut( '/dv/dmDocumentList', params );
     }
 
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
+    }
+
+    getTcManageIndentureList ( params ) {
+        return this.doPut( '/getTraceableIndenturedView', params );
+    }
+
+    getTraceableIndenturedLists ( params ) {
+        return this.doPut( '/getTraceableIndenturedLists', params );
     }
 
     static factory ( $q, $http, restService ) {

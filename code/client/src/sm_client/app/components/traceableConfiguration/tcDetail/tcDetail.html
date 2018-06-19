@@ -1,17 +1,296 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="" class="white-bk">
-        <tipgrid 
-            gridcontainer= "vm.tcLowerLevelGridContainer" 
-            gridconfig= "vm.tcLowerLevelGridConfig" 
-            results= "vm.tcLowerLevelList" 
-            stategenericname= "vm.tcLowerLevelConfigGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
-        </tipgrid>
+        <div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(false)" id="shopView" name="shopView" ng-click="">{{vm.vari[0].SHOP_VIEW}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" ng-click="">{{vm.vari[0].FULL_VIEW}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
+            </div>
+            <div class="col-sm-4">
+                <div>
+                    <input type="checkbox" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
+                </div>
+                <div>
+                    <input type="checkbox" ng-model="vm.deviceApproved"/>{{vm.vari[0].DEVICE_APPROVED}}
+                </div>
+            </div>
+            <div class="pull-right">
+                <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div>
+        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
+            <div ng-repeat="item in vm.domain.partNumberList">
+                <li><a ui-sref="#">{{item}}</a></li>
+            </div>
+        </ul>    
+        <div style="display: -webkit-inline-box;">
+            <div class='row' style="width: 92%">
+                <div class='col-md-4 col-sm-6 col-xs-12'>    
+                    <div class='form-group'>
+                        <label for="user_title">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12'>
+                    <div class='form-group'>
+                        <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12'>
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].HEAT_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].DATE_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].OPERATION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].PART_DESCRIPTION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].DRAWING_REVISION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].BOM_REVISION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].SYSTEM_REVISION}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" />
+                    </div>
+                </div>
+            </div>
+            <div class="rotate-left-180" ng-if="vm.domain.fullView">
+                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
+                    <div class='form-group'>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].APPROVE}}</button>
+                    </div>
+                </div>
+                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
+                    <div class='form-group'>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                    </div>
+                </div>
+                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
+                    <div class='form-group'>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].COMPLETE}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="slimAttachmentBar col-md-4 col-sm-12">
+                <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
+                    <span>
+                        <label class="wrap-lablel" style="width:95px">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
+                        <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </span>
+                    <textarea id="" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="false"></textarea>
+                    <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
+                </div>
+            </div>
+            <div class="slimAttachmentBar col-md-8 col-sm-12">
+                <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
+                    <span>
+                        <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
+                        <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </span>
+                    <textarea id="" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="false"></textarea>
+                    <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
+                </div>
+            </div>
+        </div>
+        <div class='row'>
+            <div class='col-md-4 col-sm-6 col-xs-12'>  
+                <div>
+                    <input type="checkbox" ng-model=""/>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}
+                </div>
+            </div>
+            <div class='col-md-3 col-sm-6 col-xs-12'>  
+                <div>
+                    <input type="checkbox" ng-model=""/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
+                </div>
+            </div>
+            <div class='col-md-3 col-sm-6 col-xs-12'>  
+                <div>
+                    <input type="checkbox" ng-model=""/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
+                </div>
+            </div>
+            <div class='col-md-2 col-sm-6 col-xs-12'>    
+                <div class='form-group pull-right'>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="position:relative;">
+            <div class="col-sm-4">
+                <div>
+                    <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
+                </div>
+                <div>
+                    <input class="form-control" ng-model="" type="text" />
+                </div>
+            </div>
+            <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
+                    <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" ng-click="">{{vm.vari[0].DRILL_UP}}</button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].DRILL_DOWN}}</button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CONFIRM_ROW}}</button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].APPLY}}</button>
+                        </div>
+                        <div class="pull-right">
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                                <span class="glyphicon glyphicon-step-backward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                                <span class="glyphicon glyphicon-backward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                                <span class="glyphicon glyphicon-forward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                                <span class="glyphicon glyphicon-step-forward "></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                                <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                                <span class="glyphicon glyphicon-ok"></span>
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                        </div>
+            </div>
+        </div>
+        <br/>
+        <div class='row'>
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <tipgrid 
+                    gridcontainer= "vm.tcLowerLevelGridContainer" 
+                    gridconfig= "vm.tcLowerLevelGridConfig" 
+                    results= "vm.tcLowerLevelList" 
+                    stategenericname= "vm.tcLowerLevelConfigGenericName"
+                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate= "vm.saveGridConfigOkClick"
+                    deletestate= "vm.onGridConfigDeleteClick"
+                    pagescope= "vm">
+                </tipgrid>
+            </div>
+        </div>
     </div>
 </div>
 <!-- General warning model -->
