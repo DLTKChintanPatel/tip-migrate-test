@@ -69,29 +69,7 @@ class CorrectiveActionFindFormController{
             this.dataService.addMRUEntry("customerMRU", this.findForm.customer);
         }
 
-        if(this.findForm.dateCreated) {
-            if(!this.isValidDate(this.findForm.dateCreated)) {
-                this.warningMessage = this.vari[0].INVALID_DATE_FORMAT;
-                angular.element('#warningMess').modal('show');
-                return;
-            }
-        }
-
-        if(this.findForm.dateClosed) {
-            if(!this.isValidDate(this.findForm.dateClosed)) {
-                this.warningMessage = this.vari[0].INVALID_DATE_FORMAT;
-                angular.element('#warningMess').modal('show');
-                return;
-            }
-        }
-
-        if(this.findForm.dateModified) {
-            if(!this.isValidDate(this.findForm.dateModified)) {
-                this.warningMessage = this.vari[0].INVALID_DATE_FORMAT;
-                angular.element('#warningMess').modal('show');
-                return;
-            }
-        }
+        console.log(`this.findForm.dateCreated: ${JSON.stringify(this.findForm.dateCreated)}`);
 
         this.correctiveActionListGridData = [];
         let params = {
@@ -104,9 +82,9 @@ class CorrectiveActionFindFormController{
             factoryCode: this.findForm.factoryCode || null,
             locationCode: this.findForm.locationCode || null,
             customer: this.findForm.customer || null,
-            dateCreated: this.findForm.dateCreated || null,
-            dateClosed: this.findForm.dateClosed || null,
-            dateModified: this.findForm.dateModified || null,
+            dateCreated: this.findForm.dateCreated ? this.convertDate(this.findForm.dateCreated) : null,
+            dateClosed: this.findForm.dateClosed ? this.convertDate(this.findForm.dateClosed) : null,
+            dateModified: this.findForm.dateModified ? this.convertDate(this.findForm.dateModified) : null,
             project: this.findForm.project || null,
             programCode: this.findForm.programCode || null,
             partCriticalityCode: this.findForm.partCriticalityCode || null,
@@ -117,39 +95,17 @@ class CorrectiveActionFindFormController{
         this.dataService.findCorrectiveAction(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+                angular.element('#warningMessCaFindForm').modal('show');
             }
             else{
                 this.correctiveActionListGridData = data.data.correctiveActionList;
-                angular.element('#findCorrectiveActionQueryResultTab').trigger('click')
+                document.getElementById('findCorrectiveActionQueryResultTab').click();
             }
         });
     }
 
-    // Validates that the input string is a valid date formatted as "mm/dd/yyyy"
-    isValidDate(dateString) {
-        // First check for the pattern
-        if (!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dateString))
-            return false;
-
-        // Parse the date parts to integers
-        var parts = dateString.split("/");
-        var day = parseInt(parts[1], 10);
-        var month = parseInt(parts[0], 10);
-        var year = parseInt(parts[2], 10);
-
-        // Check the ranges of month and year
-        if (year < 1000 || year > 3000 || month == 0 || month > 12)
-            return false;
-
-        var monthLength = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-
-        // Adjust for leap years
-        if (year % 400 == 0 || (year % 100 != 0 && year % 4 == 0))
-            monthLength[1] = 29;
-
-        // Check the range of the day
-        return day > 0 && day <= monthLength[month - 1];
+    convertDate(date) {
+        return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;
     }
 
     getCorrectiveActionListGridConfig(){
