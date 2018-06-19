@@ -142,6 +142,9 @@ class FactoryFindFormController {
 
     factoryGridClickCancel () {
         this.clearFields();
+        if(parentScope.factoryFindFormClickCancel) {
+            parentScope.factoryFindFormClickCancel();
+        }
     }
 
     clearFields () {
