@@ -424,12 +424,11 @@ public class ShopFloorService {
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
-            boolean result;
+            boolean result = false;
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
             String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
-            
 
             if ( request.getIsAutoAssign() ) {
                 SerialAssignResponseDTO serialAssignResponseDTO = autoAssignSerialNumbersToWO( buList, snUniqueOrSnPn, request );
@@ -441,7 +440,17 @@ public class ShopFloorService {
                 }
                 result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
             } else {
-                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+                BaseDTO validateResp = new BaseDTO();
+                if ( !request.getUserAcceptedAllWarnings() ) {
+                    validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
+                }
+                
+                if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+                    response.setMessageType(validateResp.getMessageType());
+                    response.setMessage(validateResp.getMessage());
+                } else {
+                    result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+                }
             }
 
             if (result) {
@@ -506,35 +515,35 @@ public class ShopFloorService {
         rangeDTO.setStartingSerial(startingSerial);
         rangeDTO.setSnUniqueOrSnPn(snUniqueOrSnPn);
         rangeDTO.setPartNumber(request.getPartNumber());
-        
+
         if (removeStarting) {
             rangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
         } else {
             rangeDTO.setQuantity(request.getLotQuantity().intValue());
-        }        
+        }
 
         SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(rangeDTO);
         if (response.getSerialNumbers().size() > 0) {
             if (removeStarting ) {
                 response.getSerialNumbers().remove(0);
             }
-            
+
             List<GSerialAssignDTO> serialList = new ArrayList<>();
             String lastSn = startingSerial;
-            
+
             for (String serialNum : response.getSerialNumbers() ) {
                 GSerialAssignDTO gSerialAssignDTO = new GSerialAssignDTO();
                 BeanUtils.copyProperties(request, gSerialAssignDTO);
                 gSerialAssignDTO.setSerialNum(serialNum);
                 serialList.add(gSerialAssignDTO);
                 lastSn = serialNum;
-            }            
+            }
             result.setGSerialAssign(serialList);
-            
+
             gItemMaster.setLastSerialNumberUsed(lastSn);
             itemDAO.updateItemMaster(gItemMaster);
         }
-        
+
         return result;
     }
 
@@ -560,7 +569,7 @@ public class ShopFloorService {
         }
         return response;
     }
-    
+
     private String buildDateCriteria ( List<String> temp, String col, Integer dcnt, Map<String, Date> dates ) {
         DateFormat df = new SimpleDateFormat( "MM/dd/yyyy" );
         Date one = null;

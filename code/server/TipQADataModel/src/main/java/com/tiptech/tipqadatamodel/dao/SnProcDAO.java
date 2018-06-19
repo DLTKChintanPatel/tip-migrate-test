@@ -38,6 +38,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.BeanUtils;
@@ -427,25 +428,16 @@ public class SnProcDAO extends BaseDAO {
         return result;
     }
 
-    public long getMaxRev(SnProcRequestDTO aRequest, String serialnum) {
+    public long getMaxRev(GSerialAssign gSerialAssign) {
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(200);
-        sql.append("Select max(REVISION) as MaxRev from G_SERIAL_ASSIGN_AUDIT ");
-        sql.append("where (SERIALNUM = :SERIALNUM) ");
-        sql.append("and (PART_NUMBER = :PART_NUMBER) ");
-        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("SERIALNUM", serialnum);
-        query.setParameter("PART_NUMBER", aRequest.getPartNumber());
-        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-//        BigDecimal rev  = (BigDecimal) query.uniqueResult();
-//        long response = 1L;
-//        if (rev != null) {
-//            response = rev.longValue() + 1;
-//        }
-        long rev = ((Number)query.uniqueResult()).longValue();
-        long response = 1;
+        Criteria cr = session.createCriteria(GSerialAssignAudit.class);
+        cr.add(Restrictions.eq("partNumber", gSerialAssign.getPartNumber()));
+        cr.add(Restrictions.eq("serialnum", gSerialAssign.getSerialnum()));
+        cr.add(Restrictions.eq("businessUnit", gSerialAssign.getBusinessUnit()));
+        cr.setProjection(Projections.max("revision"));
 
+        Long maxRev = (Long)cr.uniqueResult();
+        long response = (isNull(maxRev)) ? 1 : maxRev + 1;
         return response;
     }
 
@@ -477,6 +469,8 @@ public class SnProcDAO extends BaseDAO {
         if (gSerialAssign.getAssignRevision() == null) {gSerialAssign.setAssignRevision("A");}
         if (gSerialAssign.getIsCustSnAttachmentRevised()== null) {gSerialAssign.setIsCustSnAttachmentRevised("F");}
         if (gSerialAssign.getIsCustSnTextRevised()== null) {gSerialAssign.setIsCustSnTextRevised("F");}
+
+        gSerialAssign.setRevision(getMaxRev(gSerialAssign));
 
         try {
             session.saveOrUpdate(gSerialAssign);
@@ -647,6 +641,42 @@ public class SnProcDAO extends BaseDAO {
         return gSerialAssign;
     }
 
+    public BaseDTO validateSerialNumbersForWO(SnSetup snSetup, List<GSerialAssignDTO> request ) throws Exception {
+        BaseDTO response = new BaseDTO();
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+
+        if ("O".equals(snSetup.getCustSnValidate())) {
+            return response;
+        }
+
+        for (GSerialAssignDTO serialAssignment: request) {
+            if ("N".equals(snSetup.getCustSnValidate()) && StringHelper.isNullorEmpty(serialAssignment.getCustSerialNumber())) {
+                continue;
+            }
+
+            if (custSerialExists(serialAssignment.getCustSerialNumber(), serialAssignment.getPartNumber(), serialAssignment.getBusinessUnit(), snSetup.getCsnUniqOrSnPn())) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                response.setMessage(serialAssignment.getCustSerialNumber());
+                break;
+            }
+        }
+
+        return response;
+    }
+
+    private boolean custSerialExists(String custSerialNumber, String partNumber, String businessUnit, String snUniqueOrSnPn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("custSerialNumber", custSerialNumber));
+        if ("P".equals(snUniqueOrSnPn)) {
+            cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+
+        List<String> results = cr.list();
+        return (!results.isEmpty());
+    }
+
     public boolean assignSerialNumbersToWO(List<String> buList, String businessUnit, List<GSerialAssignDTO> request ) throws Exception {
         boolean result = false;
         Transaction tx = null;
@@ -671,6 +701,10 @@ public class SnProcDAO extends BaseDAO {
                 opCtrlOsp = gOperation.getOpControlOsp();
             }
 
+            SnTransCurr snTransCurrRecord;
+            SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
+            snProcRequest.setBusinessUnit(businessUnit);
+
             for (GSerialAssignDTO serialAssignment: request) {
                 GSerialAssign gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
                 // DTO handles it as serialNum, but table is serialnum (SERIALNUM).  It was done this way
@@ -679,8 +713,17 @@ public class SnProcDAO extends BaseDAO {
                 gSerialAssign.setLastOperation(opCode);
                 saveGSerialAssign(gSerialAssign);
 
-                SnTransCurr snTransCurrRecord = new SnTransCurr();
+                snProcRequest.setPartNumber(serialAssignment.getPartNumber());
+                long revision = 0;
+
+                snTransCurrRecord = getSnTransCurr(snProcRequest, "", serialAssignment.getSerialNum());
+                if (isNull(snTransCurrRecord)) {
+                    snTransCurrRecord = new SnTransCurr();
+                } else {
+                    revision = snTransCurrRecord.getRevision();
+                }
                 BeanUtils.copyProperties(gSerialAssign, snTransCurrRecord, PropertyHelper.getNullPropertyNames(gSerialAssign));
+                snTransCurrRecord.setRevision(revision); // we do not want the gSerialAssign revision, they're different
                 snTransCurrRecord.setPartRevision(serialAssignment.getPartRevision());
                 snTransCurrRecord.setOpControlInspection(opCtrlIns);
                 snTransCurrRecord.setOpControlManufacturing(opCtrlMfg);
@@ -692,6 +735,7 @@ public class SnProcDAO extends BaseDAO {
                 snTransCurrRecord.setAccepted("F");
                 snTransCurrRecord.setStepOrder(0L);
                 snTransCurrRecord.setStepOrderSub(0L);
+                snTransCurrRecord.setNextOperation("");
                 snTransCurrRecord.setNextOperationStepOrder(0L);
                 snTransCurrRecord.setNextOperationStepOrderSub(0L);
                 saveSnTransCurr(snTransCurrRecord);
