@@ -149,10 +149,10 @@ class ShopFloorExecutionController extends ComponentController {
 */
     }
 
-    getQuickQueryEntry() {
+    getQuickQueryEntry () {
         return this.domain.quickQueryEntry;
     }
-    setQuickQueryEntry( val ) {
+    setQuickQueryEntry ( val ) {
         this.domain.quickQueryEntry = val ? true : false;
     }
 
@@ -724,7 +724,7 @@ class ShopFloorExecutionController extends ComponentController {
         if ( self.getQuickQueryEntry() ) {
             if ( !currPath.includes( 'sfelist' ) ) {
                 newPath = 'app.shopfloorexecution.sfelist';
-            }            
+            }
         } else if ( currPath.includes( 'sfenonconformance' ) ) {
             if ( opMethod != 'N' ) {
                 newPath = 'app.shopfloorexecution.sfeoperations';
@@ -1120,7 +1120,7 @@ class ShopFloorExecutionController extends ComponentController {
         } else if ( this.warningMessage = this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && ( this.domain.current.gridData.length == 1 ) ) {
             angular.element( '#qeInput' ).focus();
             this.setQuickQueryEntry( false );
-        }    
+        }
     }
 
     openSerialNumbersModal () {
@@ -1470,30 +1470,39 @@ class ShopFloorExecutionController extends ComponentController {
             "subStepOrder":  currentOp.woOperationStepRecord.stepOrderSub,
             "serialNumbers": this.assignedSerialNumbers,
         };
+        let nextIdx = 1 + this.domain.opGridResults.indexOf( currentOp.woOperationStepRecord );
+        let nextOp = this.domain.opGridResults[nextIdx];
+        if ( nextOp ) {
+            params.nextOperation = nextOp.operationCode;
+            params.nextStepOrder = nextOp.stepOrder;
+            params.nextStepOrderSub = nextOp.stepOrderSub;
+        }
+        var self = this;
         this.dataService.clockOnValidation( params ).then( data =>{
+            $log.info( "clockOnValidation: ", data );
             if ( data.data.message ) {
-                this.warningMessage = data.data.message;
+                self.warningMessage = data.data.message;
                 angular.element( "#warningModalParent" ).modal( "show" );
             } else {
-                this.domain.currentOperationInfo.operation.serialValidate = data.data;
-                if ( this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0 ) {
-                    this.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace( "%opSteps%", data.data.compPriorSerial.toString() );
+                self.domain.currentOperationInfo.operation.serialValidate = data.data;
+                if ( self.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0 ) {
+                    self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace( "%1%", data.data.compPriorSerial.toString() );
                     angular.element( "#warningMess" ).modal( "show" );
                 } else {
-                    if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && ( data.data.openNcList.length > 0 ) ) {
-                        this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", data.data.openNcList.toString() );
+                    if ( self.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && self.domain.currentOperationInfo.operation.allowProWOpennc == "T" && ( data.data.openNcList.length > 0 ) ) {
+                        self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", data.data.openNcList.toString() );
                         angular.element( "#clockOnModal" ).modal( "hide" );
                         angular.element( "#openNcWarningModal" ).modal( "show" );
-                    } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && ( data.data.openNcList.length > 0 ) ) {
-                        this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", data.data.openNcList.toString() );
+                    } else if ( self.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && self.domain.currentOperationInfo.operation.allowProWOpennc == "F" && ( data.data.openNcList.length > 0 ) ) {
+                        self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", data.data.openNcList.toString() );
                         angular.element( "#clockOnModal" ).modal( "hide" );
                         angular.element( "#openNcWarningModal" ).modal( "show" );
-                    } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && ( data.data.openNcList.length > 0 ) ) {
-                        this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", data.data.openNcList.toString() );
+                    } else if ( self.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && self.domain.currentOperationInfo.operation.allowProWOpennc == "F" && ( data.data.openNcList.length > 0 ) ) {
+                        self.warningMessage = self.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", data.data.openNcList.toString() );
                         angular.element( "#clockOnModal" ).modal( "hide" );
                         angular.element( "#openNcWarningModal" ).modal( "show" );
                     } else {
-                        this.clockOnOrClockOff( true );
+                        self.clockOnOrClockOff( true );
                     }
                 }
             }
@@ -1502,14 +1511,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     openNcWarningModalClickYes () {
         angular.element( "#openNcWarningModal" ).modal( "hide" );
-        if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
-            this.clockOnOrClockOff( true );
-            this.domain.currentOperationInfo.isOperationEditable = true;
-            this.domain.currentOperationInfo.isOperationReadOnly = false;
-        } else if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) ) {
+        if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) ) {
             this.clockOnOrClockOff( false );
         } else if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.clockState.operationCode ) ) {
             this.clockOffPreviousClockOnOperation();
+        } else if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
+            this.clockOnOrClockOff( true );
+            this.domain.currentOperationInfo.isOperationEditable = true;
+            this.domain.currentOperationInfo.isOperationReadOnly = false;
         }
     }
 
@@ -1878,7 +1887,8 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element( '#warningModalParent' ).modal( 'show' );
     }
 
-    sideBar (openQuickView) {
+    sideBar ( openQuickView ) {
+        $log.info( "sideBar", openQuickView );
         if ( document.getElementById( "operationQuickView" ).style.width == "0px" ) {
             this.showSideBar();
         } else {
@@ -1943,7 +1953,7 @@ class ShopFloorExecutionController extends ComponentController {
         // gridConfig['onInitNewRow'] = (e) => {
         //     $log.info('onInitNewRow', e);
         // }
-        gridConfig['stateStoring'] = initGridStateStoring(self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
+        gridConfig.stateStoring = initGridStateStoring( self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
         // gridConfig['onToolbarPreparing'] = (e) => {
         //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
         // }
@@ -1962,18 +1972,18 @@ class ShopFloorExecutionController extends ComponentController {
                 "dataField":    'operationStatus',
                 "caption":      lang.OPERATION_STATUS,
                 "cellTemplate": function ( container, options ) {
-                    if ( ( options.data.openNcCount == 0 ) && ( options.data.closedNcCount > 0 ) ) {
-                        container.addClass( 'tip-purple-background' );
-                    } else if ( ( options.data.openNcCount + options.data.closedNcCount ) > 0 ) {
+                    if ( options.data.ncFlagCount > 0 ) {
                         container.addClass( 'tip-red-background' );
-                    } else if ( options.data.operationStatus == "W" && ( ( options.data.openNcCount + options.data.closedNcCount ) == 0 ) ) {
+                    } else if ( options.data.ncClosedFlagCount > 0 ) {
+                        container.addClass( 'tip-purple-background' );
+                    } else if ( options.data.operationStatus == "W" ) {
                         container.addClass( 'tip-light-blue-background' );
-                    } else if ( options.data.operationStatus == "C" && ( ( options.data.openNcCount + options.data.closedNcCount ) == 0 ) ) {
+                    } else if ( options.data.operationStatus == "C" ) {
                         container.addClass( 'tip-green-background' );
-                    } else if ( options.data.operationStatus == "S" && ( ( options.data.openNcCount + options.data.closedNcCount ) == 0 ) ) {
-                        container.addClass( 'tip-yellow-background' );
                     } else if ( options.data.operationStatus == "S" && ( options.data.openFailchainNcCount > 0 ) ) {
                         container.addClass( 'tip-orange-background' );
+                    } else if ( options.data.operationStatus == "S" ) {
+                        container.addClass( 'tip-yellow-background' );
                     }
                     container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 },

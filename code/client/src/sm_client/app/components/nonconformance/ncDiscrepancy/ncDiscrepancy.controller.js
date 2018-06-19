@@ -7,6 +7,7 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -388,12 +389,13 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 "id":             "canumber",
-                "elementType":    "input",
+                "elementType":    "searchableinput",
                 "displayLabelID": "CANUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "canumber",
+                "ngClickEventName": "handleCaSearch"
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -478,6 +480,16 @@ class ncDiscrepancyController extends NonconformanceController {
             value => {
                 this.ncLineItem.dispPnSn = value;
             } );
+    }
+
+    handleCaSearch() {
+        openCorrectiveActionFindForm(this);
+    }
+
+    correctiveActionFindFormGridClickOK(row) {
+        if(row && row.caNumber && this.ncLineItem) {
+            this.ncLineItem.canumber = row.caNumber;
+        }
     }
 
     loadDefectCodeBasedOnDefLocation () {
@@ -726,6 +738,13 @@ class ncDiscrepancyController extends NonconformanceController {
         let readOnly = ( this.ncPwAdmin.allowEditInvestigation == "1" ) ? "T" : "F";
         validate = ( this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2" ) ? "O" : "D";
         this.setElementState( "ncInvestigation", readOnly, validate, ( this.ncType.mustEnterInvestigation == "P" ) ? "T" : "F", this.ncType.editInvestOnCreateTab );
+        
+        if((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
+            let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
+            console.log(`allowCaAssociation: ${this.ncType.allowCaAssociation}`);
+            this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
+            this.lookUpUIElementById.canumber.isSearch = allowCaNumberEdit;
+        }
 
         switch ( this.ncRecord.ncStatus ) {
             case "NEW":

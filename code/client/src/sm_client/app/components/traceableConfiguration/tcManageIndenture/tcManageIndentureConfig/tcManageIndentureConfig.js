@@ -6,6 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
+import TreeList from '../../../treeList/treeList';
 import tcManageIndentureConfigComponent from './tcManageIndentureConfig.component';
 import tcManageIndentureConfigService from './tcManageIndentureConfig.svc';
 

@@ -8,11 +8,12 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import CorrectiveActionFindForm from '../../common/correctiveActionFindForm/correctiveActionFindForm';
 import ncDiscrepancyService from './ncDiscrepancy.svc';
 import ncDiscrepancyComponent from './ncDiscrepancy.component';
 
 let ncDiscrepancy = angular.module('ncDiscrepancy', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'zoommemoform', 'correctiveactionfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
