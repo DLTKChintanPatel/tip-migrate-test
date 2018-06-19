@@ -301,5 +301,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GUiCustomRecords.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaHumanFactorCategory.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderType.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GSerialAssignAudit.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

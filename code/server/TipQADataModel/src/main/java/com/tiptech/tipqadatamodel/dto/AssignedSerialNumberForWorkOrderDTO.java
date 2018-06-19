@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.util.Date;
 import static java.util.Objects.isNull;
 
@@ -55,7 +56,7 @@ public class AssignedSerialNumberForWorkOrderDTO {
         this.custSerialNumber = (String)element[10];
         this.project = (String)element[11];
         this.contract = (String)element[12];
-        this.contractLine = (!isNull(element[13]))? (Long)element[13]: null;
+        this.contractLine = (!isNull(element[13]))? ((BigDecimal)element[13]).longValueExact() : 0;
         this.assetId = (String)element[14];
         this.customerNumber = (String)element[15];
         this.locateCode = (String)element[16];

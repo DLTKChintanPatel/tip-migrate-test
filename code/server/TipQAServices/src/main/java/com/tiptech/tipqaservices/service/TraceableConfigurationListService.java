@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
@@ -10,8 +11,10 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -113,6 +116,12 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private RiRecordDAO riRecordDAO;
+    
+    @Autowired 
+    private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
     
     @Autowired
     private TestInspectListDAO testInspectListDAO;
@@ -757,6 +766,8 @@ public class TraceableConfigurationListService {
             if(tiList.size() > 0){
                 response.setTiList(testInspectListDAO.getTestInspectList(tiList, businessUnits));
             }
+            
+            response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecords(req.getLlSerialNumber(), req.getLlPartNumber(), req.getBusinessUnit()));
              
         }else{
            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn()); 
@@ -773,6 +784,9 @@ public class TraceableConfigurationListService {
            if(indentRecList.getTiList().size() > 0){
                response.setTiList(testInspectListDAO.getTestInspectList(indentRecList.getTiList(), businessUnits));
            }
+           GWorkOrders workOrder = workOrderDAO.getGWorkOrder(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit());
+           response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(),upperLevel.getBusinessUnit(),businessUnits,workOrder.getRouteRev(),true));
+           response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecords(upperLevel.getUlSerialNumber(),upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit()));
         }
         
         
