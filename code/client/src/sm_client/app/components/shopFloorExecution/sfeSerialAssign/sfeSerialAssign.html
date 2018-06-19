@@ -227,6 +227,35 @@
     </div>
 </div>
 
+<div class="modal" id="sfeIternalCustomerModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span style="font-size:170%">{{vm.vari[0].SN_ASSIGN_INT_CUST_DATA}}</span>
+            </div>
+
+            <div class="modal-body">
+                <div class="col-sm-12">
+                    <tipgrid
+                        gridcontainer="vm.sfeSnIntCustGridContainer"
+                        gridconfig="vm.snIntCustGridConfig"
+                        results= "vm.snRangeGridData"
+                        stategenericname="vm.sfeSnIntCustGenericName"
+                        gridcanedit="true"
+                        lang="vm.vari[0]"
+                        pagescope="vm">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-sm-12">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.internalCustomerOkClick()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 
