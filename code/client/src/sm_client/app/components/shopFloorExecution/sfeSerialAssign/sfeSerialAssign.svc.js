@@ -141,6 +141,53 @@ class sfeSerialAssignService {
         ];
     }
 
+    getIntCustListColumns ( lang ) {
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    'serialNumber',
+                "caption":      lang.ASSIGN_SERIALNUM,
+                "readOnly":     true,
+                "allowEditing": false
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'custSerialNumber',
+                "caption":      lang.CUSTOMER_SERIAL_NUMBER,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'locateCode',
+                "caption":      lang.LOCATION_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'customerNumber',
+                "caption":      lang.CUSTOMER,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'contract',
+                "caption":      lang.CONTRACT,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'contractLine',
+                "caption":      lang.CONTRACT_LINE,
+                "allowEditing": true
+            },
+            {
+                "alignment": "center",
+                "dataField": 'assetId',
+                "caption":   lang.ASSET_ID
+            },
+        ];
+    }
+
     static factory ( dataService ) {
         return new sfeSerialAssignService( dataService );
     }
