@@ -227,13 +227,13 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND CORRECT.CUSTOMER_NUMBER = :customer ");
             }
             if(req.getDateCreated() != null) {
-                sql.append("AND CORRECT.CA_DATE_CREAT = :dateCreated ");
+                sql.append("AND CAST(CORRECT.CA_DATE_CREAT AS DATE) = :dateCreated ");
             }
             if(req.getDateClosed() != null) {
-                sql.append("AND CORRECT.PROCESS_DATE_CLS = :dateClosed ");
+                sql.append("AND CAST(CORRECT.PROCESS_DATE_CLS AS DATE) = :dateClosed ");
             }
             if(req.getDateModified() != null) {
-                sql.append("AND CORRECT.DATE_MODIFIED = :dateModified ");
+                sql.append("AND CAST(CORRECT.DATE_MODIFIED AS DATE) = :dateModified ");
             }
             if(req.getProject() != null) {
                 sql.append("AND CORRECT.CA_PROJECT = :project ");
