@@ -94,22 +94,48 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 angular.element('#warningMessageTcDetail').modal('show');
             } else {
                 this.traceableconfigurationdomain.manageIndenturedListsData = data;
-                this.scope.$broadcast('tcManageIndentureRowChange');
+                if(data.serialRelation){
+                    this.getMemoData();
+                }else{
+                    this.traceableconfigurationdomain.manageIndenturedMemoText = "";
+                    this.scope.$broadcast('tcManageIndentureRowChange');
+                }
             }
         });
     }
 
+    getMemoData(){
+        let params = {
+            moduleType: "SN",
+            rStatus: "A",
+            mtsn: this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.custSnMtsn,
+            businessUnit: this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.businessUnit
+        }
+        this.tcManageIndentureService.getMemoText(params)
+        .then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                this.traceableconfigurationdomain.manageIndenturedMemoText = data;
+                this.scope.$broadcast('tcManageIndentureRowChange');
+            }
+        });
+
+
+    }
+
     chartConfig(){
         
-        if($('#chart-container').is(':empty')){
-           $('#chart-container').orgchart({
-                'data' : this.tcIndenturedNodeList,
-                'nodeTitle': 'description',
-                //'visibleLevel': 2,
-                'pan': true,
-                'zoom': true
-              });
-        } 
+        // if($('#chart-container').is(':empty')){
+        //    $('#chart-container').orgchart({
+        //         'data' : this.tcIndenturedNodeList,
+        //         'nodeTitle': 'description',
+        //         //'visibleLevel': 2,
+        //         'pan': true,
+        //         'zoom': true
+        //       });
+        // } 
     }
 
     //toggle widths

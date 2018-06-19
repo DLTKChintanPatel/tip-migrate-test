@@ -2835,6 +2835,10 @@ class DataService {
         return this.doPut( '/getTraceableIndenturedLists', params );
     }
 
+    updateGSerialAssign( params ){
+        return this.doPut( '/serial/updateGSerialAssign', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

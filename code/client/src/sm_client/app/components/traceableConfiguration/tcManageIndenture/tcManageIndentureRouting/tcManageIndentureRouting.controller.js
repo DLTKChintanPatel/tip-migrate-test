@@ -14,6 +14,10 @@ class TcManageIndentureRoutingController extends TcManageIndentureController {
         this.tcRoutingListGridConfig = this.getRoutingListGridConfig(this.vari);
         this.traceableConfigRoutingList = [];
 
+        if(this.traceableconfigurationdomain.manageIndenturedListsData){
+            this.traceableConfigRoutingList = this.traceableconfigurationdomain.manageIndenturedListsData.routerList.workOrderOperationsList;
+        }
+
     }
 
     getRoutingListGridConfig ( vari ) {
