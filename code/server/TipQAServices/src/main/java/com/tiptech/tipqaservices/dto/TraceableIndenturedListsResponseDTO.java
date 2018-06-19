@@ -5,11 +5,14 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import java.util.List;
 
 /**
@@ -21,6 +24,25 @@ public class TraceableIndenturedListsResponseDTO extends BaseDTO{
     private List<IPInspectRecord> ipList;
     private List<RiRecord> riList;
     private List<TestInspectDTO> tiList;
+    private WorkOrderOperationsListResponseDTO routerList;
+    
+    private GSerialAssign serialRelation;
+
+    public GSerialAssign getSerialRelation() {
+        return serialRelation;
+    }
+
+    public void setSerialRelation(GSerialAssign serialRelation) {
+        this.serialRelation = serialRelation;
+    }
+
+    public WorkOrderOperationsListResponseDTO getRouterList() {
+        return routerList;
+    }
+
+    public void setRouterList(WorkOrderOperationsListResponseDTO routerList) {
+        this.routerList = routerList;
+    }
 
     public List<TestInspectDTO> getTiList() {
         return tiList;
