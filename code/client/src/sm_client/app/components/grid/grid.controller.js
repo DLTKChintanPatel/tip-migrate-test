@@ -2,98 +2,97 @@
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
 
-class GridController{
-	constructor($stateParams, $state, $q,$scope){
-		this.name = 'grid';
+class GridController {
+    constructor ( $stateParams, $state, $q, $scope ) {
+        this.name = 'grid';
         this.gridDefaultConfig = null;
     }
 
-    getGridDefaultConfig(){
+    getGridDefaultConfig () {
         this.gridDefaultConfig = {
-            allowColumnReordering: true,
-            columnResizingMode :'widget',
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            columnChooser: {
-                visible: true,
-                enabled: true,
-                height: 180,
-                width: 400,
-                mode: 'select',
-                emptyPanelText: 'A place to hide the columns'
+            "allowColumnReordering": true,
+            "columnResizingMode":    'widget',
+            "allowColumnResizing":   true,
+            "columnAutoWidth":       true,
+            "columnChooser":         {
+                "visible":        true,
+                "enabled":        true,
+                "height":         180,
+                "width":          400,
+                "mode":           'select',
+                "emptyPanelText": 'A place to hide the columns'
             },
-            bindingOptions: {
-                dataSource: 'vm.results'
+            "bindingOptions": {
+                "dataSource": 'vm.results'
             },
-            export: {
-                enabled: true,
-                fileName: "DataFile",
-                allowExportSelectedData: true
+            "export": {
+                "enabled":                 true,
+                "fileName":                "DataFile",
+                "allowExportSelectedData": true
             },
-            grouping: {
-                autoExpandAll: true,
+            "grouping": {
+                "autoExpandAll": true,
             },
-            groupPanel: {
-                visible: true
+            "groupPanel": {
+                "visible": true
             },
-            headerFilter: {
-                visible: true,
-                allowSearch: true
+            "headerFilter": {
+                "visible":     true,
+                "allowSearch": true
             },
-            sorting: {
-                mode: 'multiple'
+            "sorting": {
+                "mode": 'multiple'
             },
-            rowAlternationEnabled: true,           
-            selection: { 
-                mode: 'single' 
+            "rowAlternationEnabled": true,
+            "selection":             {
+                "mode": 'single'
             },
-            paging: {
-                enabled: false
+            "paging": {
+                "enabled": false
             },
-            scrolling : {
+            "scrolling": {
                 "mode": "virtual"
             },
-            height : 500,
-            wordWrapEnabled: true,
-            onContentReady: (e) => {
-                console.info('onContentReady super');
+            "height":          500,
+            "wordWrapEnabled": true,
+            "onContentReady":  ( e ) => {
+                console.info( 'onContentReady super' );
                 let gridInstance = e.component;
-                let columnChooserView = e.component.getView("columnChooserView");
-                if (!columnChooserView._popupContainer) {
+                let columnChooserView = e.component.getView( "columnChooserView" );
+                if ( !columnChooserView._popupContainer ) {
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
-                    columnChooserView._popupContainer.on("shown", function (e) {
-                        console.info('colum chooser open event');
+                    columnChooserView._popupContainer.on( "shown", function ( e ) {
+                        console.info( 'colum chooser open event' );
                         // updateColumnChooserData(gridInstance);
-                        initDragging(gridInstance); 
-                    });
-                }
-                else{
+                        initDragging( gridInstance );
+                    } );
+                } else {
                     // updateColumnChooserData(gridInstance);
-                    initDragging(gridInstance); 
+                    initDragging( gridInstance );
                 }
             },
-            customizeColumns : (columns) => {
-                columns.sort(function(column1, column2) {
+            "customizeColumns": ( columns ) => {
+                columns.sort( function ( column1, column2 ) {
                     return column1.visibleIndex - column2.visibleIndex;
-                });
-                for (let i = 0; i < columns.length; i++) { 
+                } );
+                for ( let i = 0; i < columns.length; i++ ) {
                     columns[i].index = columns[i].visibleIndex;
                 }
             }
         };
-        DevExpress.ui.dxTreeView.defaultOptions({
-            options: {
-              onInitialized: function(e) {
-                e.component.on("contentReady", function(args) {
-                  args.element
-                    .find(".dx-scrollable")
-                    .data("dxScrollable")
-                    .option("useNative", true);
-                });
-              }
+        DevExpress.ui.dxTreeView.defaultOptions( {
+            "options": {
+                "onInitialized": function ( e ) {
+                    e.component.on( "contentReady", function ( args ) {
+                        args.element
+                            .find( ".dx-scrollable" )
+                            .data( "dxScrollable" )
+                            .option( "useNative", true );
+                    } );
+                }
             }
-          });
+        } );
         // DevExpress.ui.dxDataGrid.registerModule("columnChooserSorting", {
         //     extenders: {
         //         controllers: {
@@ -107,66 +106,66 @@ class GridController{
         //                 }
         //             }
         //         }
-        //     } 
+        //     }
         //  });
         return this.gridDefaultConfig;
     }
 
-    closeModal(modal) {
-        angular.element('#'+modal).modal('hide');
+    closeModal ( modal ) {
+        angular.element( '#' + modal ).modal( 'hide' );
     }
 }
 
-function getColumnIndex(columns, dataIndex) {
-    for(let i = 0; i < columns.length; i++){
-        if(columns[i].index == dataIndex){
+function getColumnIndex ( columns, dataIndex ) {
+    for ( let i = 0; i < columns.length; i++ ) {
+        if ( columns[i].index == dataIndex ) {
             return i;
         }
     }
 }
 
-function updateColumnChooserData(gridInstance) {
-    let columnChooserView = gridInstance.getView("columnChooserView");
-    columnChooserView._updateList(true);
+function updateColumnChooserData ( gridInstance ) {
+    let columnChooserView = gridInstance.getView( "columnChooserView" );
+    columnChooserView._updateList( true );
 }
 
-function initDragging(gridInstance) {
-    $(".dx-treeview-node-container").find('.dx-treeview-node').draggable({
-        cursor: "move",
-        helper: 'clone',
-        scroll: true,
-        start: function(event, ui) {
-        var $originalRow = $(this),
-            $clonedRow = ui.helper;
-        var $originalRowCells = $originalRow.children(),
-            $clonedRowCells = $clonedRow.children();
-        for (var i = 0; i < $originalRowCells.length; i++)
-            $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-        $clonedRow
-        .width($originalRow.width())
-        .addClass('drag-helper');
+function initDragging ( gridInstance ) {
+    $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).draggable( {
+        "cursor": "move",
+        "helper": 'clone',
+        "scroll": true,
+        "start":  function ( event, ui ) {
+            var $originalRow = $( this ),
+                $clonedRow = ui.helper;
+            var $originalRowCells = $originalRow.children(),
+                $clonedRowCells = $clonedRow.children();
+            for ( var i = 0; i < $originalRowCells.length; i++ )
+                {$($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());}
+            $clonedRow
+                .width( $originalRow.width() )
+                .addClass( 'drag-helper' );
         }
-    });
+    } );
 
-    $(".dx-treeview-node-container").find('.dx-treeview-node').droppable({
-        hoverClass: 'column-chooser-drop-hover',
-        drop: function(event, ui) {
-            let columnChooserView = gridInstance.getView("columnChooserView");
+    $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
+        "hoverClass": 'column-chooser-drop-hover',
+        "drop":       function ( event, ui ) {
+            let columnChooserView = gridInstance.getView( "columnChooserView" );
             let visibleColumns = columnChooserView._columnsController._columns;
-            let draggingRowKey = getColumnIndex(visibleColumns, ui.draggable.data("itemId"));
-            let targetRowKey = getColumnIndex(visibleColumns, $(event.target).data("itemId"));
+            let draggingRowKey = getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
+            let targetRowKey = getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
 
             let draggingIndex = null;
             let targetIndex = null;
-            let dragginColumn = gridInstance.columnOption(ui.draggable.data("itemId"));
-            let targetColumn = gridInstance.columnOption($(event.target).data("itemId"));
+            let dragginColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
+            let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
 
             draggingIndex = draggingRowKey;
             targetIndex = targetRowKey;
-            var  draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
-            var moveTo = angular.copy(visibleColumns[targetColumn.visibleIndex]);
-            for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
-                if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
+            var draggingDirection = ( targetColumn.visibleIndex < dragginColumn.visibleIndex ) ? 1 : -1;
+            var moveTo = angular.copy( visibleColumns[targetColumn.visibleIndex] );
+            for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
+                if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) ) {
                     let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
                     visibleColumns[dataIndex].visibleIndex = updatedIndex;
                     // gridInstance.columnOption(visibleColumns[dataIndex].dataField, "visibleIndex", updatedIndex);
@@ -177,31 +176,31 @@ function initDragging(gridInstance) {
             // gridInstance.columnOption(visibleColumns[targetIndex].dataField, "visibleIndex",  visibleColumns[targetIndex].visibleIndex + draggingDirection);
             // gridInstance.columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
             let allOptions = gridInstance.option();
-            allOptions.customizeColumns(visibleColumns, true);
-            columnChooserView._updateList(true);
+            allOptions.customizeColumns( visibleColumns, true );
+            columnChooserView._updateList( true );
             gridInstance.refresh();
             gridInstance.repaint();
         }
-    });
+    } );
 }
 
-export function initGridStateStoring(pageScope, gridContainer, genericConfigName) {
+export function initGridStateStoring ( pageScope, gridContainer, genericConfigName ) {
     let config = {
-        enabled: true,
-        savingTimeout: 5000,
-        type: 'custom',
-        customLoad: () => {
-            return pageScope.dataService.getGridLayout(pageScope.getUser(), genericConfigName, null);
+        "enabled":       true,
+        "savingTimeout": 5000,
+        "type":          'custom',
+        "customLoad":    () => {
+            return pageScope.dataService.getGridLayout( pageScope.getUser(), genericConfigName, null );
         },
-        customSave: (e) => {
-            return pageScope.dataService.setGridLayout(pageScope.getUser(), genericConfigName, null, e);
+        "customSave": ( e ) => {
+            return pageScope.dataService.setGridLayout( pageScope.getUser(), genericConfigName, null, e );
         }
-    }  
-    return config;              
+    };
+    return config;
 }
 
-export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton) {
-    var dataGrid = thisGrid.component; 
+export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericConfigName, globalConfigList, lang, qyeryButton ) {
+    var dataGrid = thisGrid.component;
     let configList = globalConfigList[gridContainer] = [];
     /**Uncomment following code for filter builder */
     // let gridColumns = dataGrid._options.columns;
@@ -221,11 +220,11 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
     //     },
     //     toolbarItems: [
     //         {
-    //             toolbar: "bottom", 
-    //             location: "after", 
-    //             widget: "dxButton", 
+    //             toolbar: "bottom",
+    //             location: "after",
+    //             widget: "dxButton",
     //             options: {
-    //                 text: "OK", 
+    //                 text: "OK",
     //                 onClick: function(e) {
     //                     var filter = filterBuilder.option("value");
 
@@ -237,11 +236,11 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
     //             }
     //         },
     //         {
-    //             toolbar: "bottom", 
-    //             location: "after", 
-    //             widget: "dxButton", 
+    //             toolbar: "bottom",
+    //             location: "after",
+    //             widget: "dxButton",
     //             options: {
-    //                 text: "Cancel", 
+    //                 text: "Cancel",
     //                 onClick: function(e) {
     //                     popup.hide();
     //                 }
@@ -252,43 +251,43 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
 
     var toolbar = [
         {
-            location: "after",
-            widget: "dxSelectBox",
-            options: {
-                width: 200,
-                items: configList,
-                displayExpr: "text",
-                valueExpr: "value",
+            "location": "after",
+            "widget":   "dxSelectBox",
+            "options":  {
+                "width":         200,
+                "items":         configList,
+                "displayExpr":   "text",
+                "valueExpr":     "value",
                 // value: "config1",
-                onInitialized: function (e) {
-                    pageScope.onInitializedGridConfigList(gridContainer, genericConfigName, configList, e.component);
+                "onInitialized": function ( e ) {
+                    pageScope.onInitializedGridConfigList( gridContainer, genericConfigName, configList, e.component );
                 },
-                onValueChanged: function (e) {
-                    pageScope.onValueChangedGridConfig(gridContainer, dataGrid, e.value);
+                "onValueChanged": function ( e ) {
+                    pageScope.onValueChangedGridConfig( gridContainer, dataGrid, e.value );
                 }
             }
         }, {
-            location: "after",
-            widget: "dxButton",
-            options: {
-                hint: lang.SAVE_GRID_CONFIG,
-                icon: "save",
-                onClick: function (e) {
-                    angular.element('#' + gridContainer + 'Config').modal('show');
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.SAVE_GRID_CONFIG,
+                "icon":    "save",
+                "onClick": function ( e ) {
+                    angular.element( '#' + gridContainer + 'Config' ).modal( 'show' );
                 }
             }
         }, {
-            location: "after",
-            widget: "dxButton",
-            options: {
-                hint: lang.DELETE_GRID_CONFIG,
-                icon: "trash",
-                onClick: function (e) {
-                    pageScope.onGridConfigDeleteClick(gridContainer);
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.DELETE_GRID_CONFIG,
+                "icon":    "trash",
+                "onClick": function ( e ) {
+                    pageScope.onGridConfigDeleteClick( gridContainer );
                 }
             }
         }
-         /**Uncomment following code for filter builder */
+        /**Uncomment following code for filter builder */
         // ,  {
         //         location: "before",
         //         widget: "dxButton",
@@ -297,7 +296,7 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
         //             type: "success",
         //             icon: "filter",
         //             onClick: function(e) {
-        //                 popup.show(); 
+        //                 popup.show();
         //             },
         //             onInitialized: function(e) {
         //                 filterButton = e.component;
@@ -319,198 +318,191 @@ export function getToolBarConfig(thisGrid, pageScope, gridContainer, genericConf
         //             }
         //         }
         //     }
-    ]
-    if (qyeryButton) {
-        toolbar.push(
-            {
-                location: "after",
-                widget: "dxButton",
-                options: {
-                    hint: lang.QUERY_SUPPLIER_MASTER,
-                    icon: "search",
-                    onClick: function (e) {
-                        pageScope.$state.go('app.suppliermaster.supplierquery');
+    ];
+    if ( qyeryButton ) {
+        toolbar.push({
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    lang.QUERY_SUPPLIER_MASTER,
+                    "icon":    "search",
+                    "onClick": function ( e ) {
+                        pageScope.$state.go( 'app.suppliermaster.supplierquery' );
                     }
                 }
-            }
-        );
-        for (var i = 0; i < toolbar.length; i++) {
-            thisGrid.toolbarOptions.items.unshift(toolbar[i]);
+            });
+        for ( var i = 0; i < toolbar.length; i++ ) {
+            thisGrid.toolbarOptions.items.unshift( toolbar[i] );
         }
-
     } else {
-        for (var i = 0; i < toolbar.length; i++) {
-            thisGrid.toolbarOptions.items.unshift(toolbar[i]);
+        for ( var i = 0; i < toolbar.length; i++ ) {
+            thisGrid.toolbarOptions.items.unshift( toolbar[i] );
         }
-
     }
 }
 
-export function activatePivotGrid(thisGrid, lang) {
+export function activatePivotGrid ( thisGrid, lang ) {
     let pivotbutton = {
-        location: "after",
-        widget: "dxButton",
-        options: {
-            hint: lang.PIVOT_GRID,
-            icon: "toolbox",
-            onClick: function (e) {
-                angular.element('#pivotGrid').modal('show');
-                var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
+        "location": "after",
+        "widget":   "dxButton",
+        "options":  {
+            "hint":    lang.PIVOT_GRID,
+            "icon":    "toolbox",
+            "onClick": function ( e ) {
+                angular.element( '#pivotGrid' ).modal( 'show' );
+                var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
                 let dataSource = pivotGridInstance.getDataSource();
                 //Hold execution until pivot grid popup open completely
-                setTimeout(function(){ 
-                    if(dataSource._data.rows.length == 0){
+                setTimeout( function () {
+                    if ( dataSource._data.rows.length == 0 ) {
                         pivotGridInstance.getFieldChooserPopup().show();
-                    } 
-                }, 250);
+                    }
+                }, 250 );
             }
         }
     };
-    thisGrid.toolbarOptions.items.unshift(pivotbutton); 
+    thisGrid.toolbarOptions.items.unshift( pivotbutton );
 }
 
-export function updatePivotGridConfig(listGridData){
+export function updatePivotGridConfig ( listGridData ) {
     pivotGridConfig = new PivotGridController().getPivotGridDefaultConfig();
-    pivotGridConfig.gridConfig['dataSource'] = {
-        store: listGridData
-    }
+    pivotGridConfig.gridConfig.dataSource = {
+        "store": listGridData
+    };
     return pivotGridConfig;
 }
 
-
-export function getQueryConfig(thisGrid, pageScope, lang) {
-    thisGrid.toolbarOptions.items.unshift(
-        {
-            location: "after",
-            widget: "dxButton",
-            options: {
-                hint: lang.QUERY_GRID_CONFIG,
-                icon: "preferences",
-                onClick: function (e) {
-                    pageScope.$state.go('app.suppliermaster.supplierquery');
+export function getQueryConfig ( thisGrid, pageScope, lang ) {
+    thisGrid.toolbarOptions.items.unshift({
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.QUERY_GRID_CONFIG,
+                "icon":    "preferences",
+                "onClick": function ( e ) {
+                    pageScope.$state.go( 'app.suppliermaster.supplierquery' );
                 }
             }
-        }
-    );
+        });
 }
 
-export function gridOption(containerName, gridProperty, gridPropertyValue) {
-    getGridInstance(containerName).option(gridProperty, gridPropertyValue);
-};
-
-export function gridSaveEditData(containerName) {
-    $log.info('gridSaveEditData');
-    return getGridInstance(containerName).saveEditData();
-};
-
-export function gridGetRow(containerName) {
-    return getGridInstance(containerName).saveEditData();
-};
-
-export function gridGetSelectedRowsData(containerName) {
-    $log.info('gridGetSelectedRowsData');
-    return getGridInstance(containerName).getSelectedRowsData()[0];
-};
-
-export function gridGetSelectedRowsDataAll(containerName) {
-    $log.info('gridGetSelectedRowsDataAll :' + getGridInstance(containerName).getSelectedRowsData());
-    return getGridInstance(containerName).getSelectedRowsData();
-};
-
-export function gridAddRow(containerName) {
-    $log.info('gridAddRow');
-    getGridInstance(containerName).addRow();
-};
-
-export function getGridInstance(containerName) {
-    $log.info('getGridInstance: ' + containerName);
-    return $('#' + containerName).dxDataGrid('instance');
-};
-
-export function gridFilter(containerName, filterCriteria) {
-    $log.info('gridFilter');
-    getGridInstance(containerName).filter(filterCriteria);
-};
-
-export function gridClearFilter(containerName) {
-    $log.info('gridClearFilter');
-    getGridInstance(containerName).clearFilter();
-};
-
-export function gridSelectRows(containerName, keys, preserve) {
-    $log.info('gridSelectRows');
-    getGridInstance(containerName).selectRows(keys, preserve);
-};
-
-export function gridSelectRowsNoPreserve(containerName, keys) {
-    $log.info('gridSelectRowsNoPreserve');
-    getGridInstance(containerName).selectRows(keys);
-};
-
-export function gridDeselectRows(containerName, property, propertyValue) {
-    $log.info('gridDeselectRows');
-    getGridInstance(containerName).deselectRows(property, propertyValue);
-};
-
-export function gridGetSelectedRowKeys(containerName) {
-    $log.info('gridGetSelectedRowKeys');
-    return getGridInstance(containerName).getSelectedRowKeys();
-};
-
-export function gridByKey(containerName, property) {
-    $log.info('gridByKey');
-    return getGridInstance(containerName).byKey(property);
-};
-
-export function gridEditCell(containerName, property, propertyValue) {
-    $log.info('gridEditCell');
-    getGridInstance(containerName).editCell(property, propertyValue);
-};
-export function gridSelectAll(containerName) {
-    $log.info('gridSelectAll');
-    getGridInstance(containerName).selectAll();
-};
-export function gridSelectFirstRow(containerName) {
-    $log.info('gridSelectFirstRow');
-    gridSelectRowsByIndexes(containerName, [0]);
-}
-export function gridSelectRowsByIndexes(containerName, arrayOfIndexes) {
-    $log.info('gridSelectRowsByIndexes');
-    getGridInstance(containerName).selectRowsByIndexes(arrayOfIndexes);
-};
-export function gridPageIndex(containerName, pageNo) {
-    $log.info('gridPageIndex');
-    getGridInstance(containerName).pageIndex(pageNo);
-};
-
-export function gridGetRowIndexByKey(containerName, currentRow) {
-    $log.info('gridGetRowIndexByKey');
-    return getGridInstance(containerName).getRowIndexByKey(currentRow);
-};
-export function gridRefresh(containerName) {
-    $log.info('gridRefresh');
-    getGridInstance(containerName).refresh();
-};
-
-export function hideGridHeader(containerName) {
-    $('#' + containerName).find(".dx-datagrid-header-panel").hide();
+export function gridOption ( containerName, gridProperty, gridPropertyValue ) {
+    getGridInstance( containerName ).option( gridProperty, gridPropertyValue );
 }
 
-export function gridDeleteRow(containerName, rowIndex) {
-    getGridInstance(containerName).deleteRow(rowIndex);
+export function gridSaveEditData ( containerName ) {
+    $log.info( 'gridSaveEditData' );
+    return getGridInstance( containerName ).saveEditData();
 }
 
-export function gridCloseEditCell(containerName) {
-    $log.info('gridCloseEditCell');
-    return getGridInstance(containerName).closeEditCell();
-};
+export function gridGetRow ( containerName ) {
+    return getGridInstance( containerName ).saveEditData();
+}
 
-export function gridDoubleClick(e) {
-    $log.info('gridDoubleClick');
+export function gridGetSelectedRowsData ( containerName ) {
+    $log.info( 'gridGetSelectedRowsData' );
+    return getGridInstance( containerName ).getSelectedRowsData()[0];
+}
+
+export function gridGetSelectedRowsDataAll ( containerName ) {
+    $log.info( 'gridGetSelectedRowsDataAll :' + getGridInstance( containerName ).getSelectedRowsData() );
+    return getGridInstance( containerName ).getSelectedRowsData();
+}
+
+export function gridAddRow ( containerName ) {
+    $log.info( 'gridAddRow' );
+    getGridInstance( containerName ).addRow();
+}
+
+export function getGridInstance ( containerName ) {
+    $log.info( 'getGridInstance: ' + containerName );
+    return $( '#' + containerName ).dxDataGrid( 'instance' );
+}
+
+export function gridFilter ( containerName, filterCriteria ) {
+    $log.info( 'gridFilter' );
+    getGridInstance( containerName ).filter( filterCriteria );
+}
+
+export function gridClearFilter ( containerName ) {
+    $log.info( 'gridClearFilter' );
+    getGridInstance( containerName ).clearFilter();
+}
+
+export function gridSelectRows ( containerName, keys, preserve ) {
+    $log.info( 'gridSelectRows' );
+    getGridInstance( containerName ).selectRows( keys, preserve );
+}
+
+export function gridSelectRowsNoPreserve ( containerName, keys ) {
+    $log.info( 'gridSelectRowsNoPreserve' );
+    getGridInstance( containerName ).selectRows( keys );
+}
+
+export function gridDeselectRows ( containerName, property, propertyValue ) {
+    $log.info( 'gridDeselectRows' );
+    getGridInstance( containerName ).deselectRows( property, propertyValue );
+}
+
+export function gridGetSelectedRowKeys ( containerName ) {
+    $log.info( 'gridGetSelectedRowKeys' );
+    return getGridInstance( containerName ).getSelectedRowKeys();
+}
+
+export function gridByKey ( containerName, property ) {
+    $log.info( 'gridByKey' );
+    return getGridInstance( containerName ).byKey( property );
+}
+
+export function gridEditCell ( containerName, property, propertyValue ) {
+    $log.info( 'gridEditCell' );
+    getGridInstance( containerName ).editCell( property, propertyValue );
+}
+export function gridSelectAll ( containerName ) {
+    $log.info( 'gridSelectAll' );
+    getGridInstance( containerName ).selectAll();
+}
+export function gridSelectFirstRow ( containerName ) {
+    $log.info( 'gridSelectFirstRow' );
+    gridSelectRowsByIndexes( containerName, [ 0 ] );
+}
+export function gridSelectRowsByIndexes ( containerName, arrayOfIndexes ) {
+    $log.info( 'gridSelectRowsByIndexes' );
+    getGridInstance( containerName ).selectRowsByIndexes( arrayOfIndexes );
+}
+export function gridPageIndex ( containerName, pageNo ) {
+    $log.info( 'gridPageIndex' );
+    getGridInstance( containerName ).pageIndex( pageNo );
+}
+
+export function gridGetRowIndexByKey ( containerName, currentRow ) {
+    $log.info( 'gridGetRowIndexByKey' );
+    return getGridInstance( containerName ).getRowIndexByKey( currentRow );
+}
+export function gridRefresh ( containerName ) {
+    $log.info( 'gridRefresh' );
+    getGridInstance( containerName ).refresh();
+}
+
+export function hideGridHeader ( containerName ) {
+    $( '#' + containerName ).find( ".dx-datagrid-header-panel" ).hide();
+}
+
+export function gridDeleteRow ( containerName, rowIndex ) {
+    getGridInstance( containerName ).deleteRow( rowIndex );
+}
+
+export function gridCloseEditCell ( containerName ) {
+    $log.info( 'gridCloseEditCell' );
+    return getGridInstance( containerName ).closeEditCell();
+}
+
+export function gridDoubleClick ( e ) {
+    $log.info( 'gridDoubleClick' );
     var component = e.component;
     var idx = e.dataIndex;
-    
-    if (!component.clickCount) {
+
+    if ( !component.clickCount ) {
         component.clickCount = 1;
         component.clickIdx = idx;
     } else if ( component.clickIdx == idx ) {
@@ -519,22 +511,21 @@ export function gridDoubleClick(e) {
         component.clickCount = 1;
         component.clickIdx = idx;
     }
-    
-    if (component.clickCount == 1) {
+
+    if ( component.clickCount == 1 ) {
         // Capture clicktime on first click
         component.clickTime = new Date();
 
-        /* Set a timer to clear the click info if no second click occurs within the interval... 
+        /* Set a timer to clear the click info if no second click occurs within the interval...
             should be just longer than your double click interval test */
-        setTimeout(function () { component.clickTime = 0; component.clickCount = 0; }, 350);
-    }
-    else if (component.clickCount == 2)
-    {
+        setTimeout( function () {
+ component.clickTime = 0; component.clickCount = 0;
+}, 350 );
+    } else if ( component.clickCount == 2 ) {
         // Check your click interval.
-        if (((new Date()) - component.clickTime) < 300)
-        {
+        if ( ( ( new Date() ) - component.clickTime ) < 300 ) {
             //Double click code
-            $log.info('doubleClick', e);
+            $log.info( 'doubleClick', e );
             component.clickCount = 0;
             component.clickTime = 0;
             return true;

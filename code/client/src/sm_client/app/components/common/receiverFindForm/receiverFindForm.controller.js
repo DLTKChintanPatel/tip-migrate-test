@@ -232,6 +232,9 @@ class ReceiverFindFormController{
     receiverGridClickCancel(){
         parentScope.addNewReceiversFlag = false
         this.clearFields();
+        if(parentScope.receiverFindFormClickCancel) {
+            parentScope.receiverFindFormClickCancel();
+        }
     }
 
     clearFields(){

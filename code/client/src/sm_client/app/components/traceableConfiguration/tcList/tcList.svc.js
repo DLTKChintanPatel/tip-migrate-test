@@ -31,31 +31,31 @@ class documentViewerQueryService {
                 "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'isConfigComplete',
-                "dataType":  "boolean",
-                "caption":   lang.CONFIGURATION_COMPLETE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true)? true: false;
+                "alignment":        'center',
+                "dataField":        'isConfigComplete',
+                "dataType":         "boolean",
+                "caption":          lang.CONFIGURATION_COMPLETE,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true: false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'deviceApproved',
-                "dataType":  "boolean",
-                "caption":   lang.DEVICE_APPROVED,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true)? true: false;
+                "alignment":        'center',
+                "dataField":        'deviceApproved',
+                "dataType":         "boolean",
+                "caption":          lang.DEVICE_APPROVED,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true: false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
                 },
             },
             {
@@ -100,17 +100,17 @@ class documentViewerQueryService {
                 "caption":   lang.UPPER_LEVEL_RECEIVER_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataType":  "boolean",
-                "dataField": 'exeternallyManaged',
-                "caption":   lang.EXTERNALLY_MANAGED,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.exeternallyManaged == 'T' || data.exeternallyManaged == true)? true: false;
+                "alignment":        'center',
+                "dataType":         "boolean",
+                "dataField":        'exeternallyManaged',
+                "caption":          lang.EXTERNALLY_MANAGED,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.exeternallyManaged == 'T' || data.exeternallyManaged == true ) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
                 },
             },
             {
@@ -180,42 +180,41 @@ class documentViewerQueryService {
                 "caption":   lang.SYSTEM_REVISION
             },
             {
-                "alignment": 'center',
-                "dataType":  "boolean",
-                "dataField": 'lineReplaceableUnit',
-                "caption":   lang.LINE_REPLACEMENT_UNIT,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true)? true: false;
+                "alignment":        'center',
+                "dataType":         "boolean",
+                "dataField":        'lineReplaceableUnit',
+                "caption":          lang.LINE_REPLACEMENT_UNIT,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true: false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
                 },
-            },       
+            },
             {
-                "alignment": 'center',
-                "dataType":  "boolean",
-                "dataField": 'customerReportable',
-                "caption":   lang.CUSTOMER_REPORTABLE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.customerReportable == 'T' || data.customerReportable == true)? true: false;
+                "alignment":        'center',
+                "dataType":         "boolean",
+                "dataField":        'customerReportable',
+                "caption":          lang.CUSTOMER_REPORTABLE,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
                 },
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulPartPlanner',
                 "caption":   lang.PART_PLANNER
-            }, 
+            },
         ];
         return columns;
     }
-
 
     static factory ( dataService ) {
         return new documentViewerQueryService( dataService );

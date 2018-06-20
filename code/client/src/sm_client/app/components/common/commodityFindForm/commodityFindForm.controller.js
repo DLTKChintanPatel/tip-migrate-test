@@ -112,6 +112,9 @@ class CommodityFindFormController{
 
     commodityGridClickCancel(){
         this.clearFields();
+        if(parentScope.commodityFindFormClickCancel) {
+            parentScope.commodityFindFormClickCancel();
+        }
     }
 
     clearFields(){

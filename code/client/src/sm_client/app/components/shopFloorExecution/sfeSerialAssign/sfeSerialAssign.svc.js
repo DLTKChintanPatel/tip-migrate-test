@@ -24,11 +24,19 @@ class sfeSerialAssignService {
         return this.dataService.getAssignedSerialNumbersForWorkOrder( params ).then ( data => data.data );
     }
 
+    assignSerialNumbersToWO ( params ) {
+        return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
+    }
+
+    unassignSerialNumbersFromWO ( params ) {
+        return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
+    }
+
     getReassignListColumns ( lang ) {
         return [
             {
                 "alignment": "center",
-                "dataField": 'serialNum',
+                "dataField": 'serialNumber',
                 "caption":   lang.SERIAL_NUMBER
             },
             {
@@ -48,7 +56,7 @@ class sfeSerialAssignService {
         return [
             {
                 "alignment": "center",
-                "dataField": 'serialnum',
+                "dataField": 'serialNumber',
                 "caption":   lang.SERIAL_NUMBER
             }
         ];
@@ -130,6 +138,53 @@ class sfeSerialAssignService {
                 "dataField": 'storedUid',
                 "caption":   lang.STORED_UID
             }
+        ];
+    }
+
+    getIntCustListColumns ( lang ) {
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    'serialNumber',
+                "caption":      lang.ASSIGN_SERIALNUM,
+                "readOnly":     true,
+                "allowEditing": false
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'custSerialNumber',
+                "caption":      lang.CUSTOMER_SERIAL_NUMBER,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'locateCode',
+                "caption":      lang.LOCATION_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'customerNumber',
+                "caption":      lang.CUSTOMER,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'contract',
+                "caption":      lang.CONTRACT,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'contractLine',
+                "caption":      lang.CONTRACT_LINE,
+                "allowEditing": true
+            },
+            {
+                "alignment": "center",
+                "dataField": 'assetId',
+                "caption":   lang.ASSET_ID
+            },
         ];
     }
 

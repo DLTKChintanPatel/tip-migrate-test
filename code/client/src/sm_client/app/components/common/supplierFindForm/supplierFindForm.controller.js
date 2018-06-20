@@ -161,6 +161,9 @@ class SupplierFindFormController{
 
     supplierGridClickCancel(){
         this.clearFields();
+        if(parentScope.supplierFindFormClickCancel) {
+            parentScope.supplierFindFormClickCancel();
+        }
     }
 
     clearFields(){

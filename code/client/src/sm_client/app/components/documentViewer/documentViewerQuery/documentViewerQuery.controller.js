@@ -62,9 +62,24 @@ class DocumentViewerQueryController extends DocumentViewerController {
        
     }
 
-    queryApply(){
+    queryApply(lang){
+        var self = this;
         let params = this.setBaseParams();
         this.service.retriveDMDocuments(params).then(dmDocRtn => {
+            $log.info( 'DMViewerQueryResult Received: ', dmDocRtn.data );
+            let data = dmDocRtn.data;
+            if ( data.message ) {
+                // error message
+                if ( lang[data.message] ) {
+                    self.warningMessage = lang[data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.dmViewerListGridData = data.resultList;
+                this.$state.go("app.documentviewer.documentviewerlist");
+            }
         });
     }
 

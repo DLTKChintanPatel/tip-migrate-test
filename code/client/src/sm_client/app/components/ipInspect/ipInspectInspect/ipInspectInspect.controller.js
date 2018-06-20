@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import moment from 'moment';
+import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
@@ -12,6 +13,7 @@ class IpInspectInspectController extends IpInspectController {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
 
+        this.state = $state;
         this.ipInspectService = ipInspectInspectService;
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
@@ -44,9 +46,29 @@ class IpInspectInspectController extends IpInspectController {
         }
 
         var self = this;
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "auditident tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         $scope.$on( 'IP_RECORD_SAVE', function () {
             //self.validateCriteria();
-            self.saveRow( self.selectedCriteria );
+            self.saveAllRow();
+        } );
+
+        $scope.$on( 'IP_RECORD_CANCEL', function () {
+            //self.validateCriteria();
+            self.resetToOrig();
         } );
     }
 
@@ -61,6 +83,53 @@ class IpInspectInspectController extends IpInspectController {
         this.ipType = this.inspectionData.ipTypeObj;
         this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
         this.attachmentBarSetup();
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                let goingTo = super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
+                if ( goingTo != "app.ipinspect.ipinspectinspect" ||
+                    goingTo != "app.ipinspect.ipinspectresult" ||
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
+                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+                    this.unlockIP( false );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
+                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockIP( true );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
+    unlockIP ( cleanup ) {
+        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+            let params = {
+                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            };
+            $log.info( 'params: ' + params );
+            this.dataService.unlockIP( params, cleanup );
+        }
     }
 
     modalContinueClickYes () {
@@ -213,6 +282,15 @@ class IpInspectInspectController extends IpInspectController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.serialNumber = args.value;
+                    self.setHasChanged();
+                    self.recordEdited = true;
+                };
+            }
+
+            if ( e.dataField == "piece" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.piece = args.value;
                     self.setHasChanged();
                     self.recordEdited = true;
                 };
@@ -664,7 +742,7 @@ class IpInspectInspectController extends IpInspectController {
                                         this.warningMessage = data2.message;
                                         angular.element( "#ipInspectWarn" ).modal( "show" );
                                     } else {
-                                        data.ipCrit.forEach( row =>{
+                                        data2.ipCrit.forEach( row =>{
                                             row.passQty = 0;
                                             row.failQty = 0;
                                             this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
@@ -965,7 +1043,7 @@ class IpInspectInspectController extends IpInspectController {
         //copy the values from the current row.
         $log.info( "Insert row.  Previous row is:", insertCopyRow );
         let rowIndex = this.ipInspectInspectionGridData.indexOf( insertCopyRow );
-        var newRow = angular.merge( {}, this.ipInspectInspectionGridData[rowIndex] ); //SHALLOW COPY the row.
+        var newRow = lodash.merge( {}, this.ipInspectInspectionGridData[rowIndex] ); //SHALLOW COPY the row.
 
         //get total number of rows
         var critList = this.ipInspectInspectionGridData.filter( c =>{
@@ -974,7 +1052,8 @@ class IpInspectInspectController extends IpInspectController {
 
         var rowList = [];
         var remainingRows = this.inspectionData.ipRec.lotQty - critList.length;
-        for ( var i = 0;i < remainingRows;i++ ) {
+        for ( var i = 0; i < remainingRows; i++ ) {
+            newRow = lodash.merge( {}, this.ipInspectInspectionGridData[rowIndex] );
             this.appendMeasurement( newRow, rowIndex );
             newRow.isNewMeasurement = true;
             rowList.push( newRow );
@@ -988,13 +1067,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     appendMeasurement ( newRow, rowIndex ) {
-        //set numResultSN to maximum and set insert flag to make sure server inserts the row in ip_num_result.
-        this.ipInspectInspectionGridData.forEach( row =>{
-            if ( newRow.numResultSn < row.numResultSn ) {
-                newRow.numResultSn = row.numResultSn;
-            }
-        } );
-        newRow.numResultSn += 1; //Next unique number.
+        newRow.numResultSn = 0; // this will be added at the server
         newRow.attribute = "";
         newRow.measure = null;
         newRow.passQty = 0;
@@ -1124,8 +1197,13 @@ class IpInspectInspectController extends IpInspectController {
         } );
     }
 
+    saveAllRow () {
+        $log.info( 'saveAllRow' );
+        this.saveMultiRow( this.ipInspectInspectionGridData );
+    }
+
     saveMultiRow ( rowData ) {
-        $log.info( 'saveRow' );
+        $log.info( 'saveMultiRow' );
 
         let saveInspectionRowRequestDTO = {
             "ipsn":                this.inspectionData.ipRec.ipsn,
@@ -1145,7 +1223,7 @@ class IpInspectInspectController extends IpInspectController {
             "inspBy":              this.inspectionData.ipRec.inspBy,
         };
 
-        for ( var i = 0;i < rowData.length;i++ ) {
+        for ( let i = 0;i < rowData.length; i++ ) {
             if ( rowData[i] ) {
                 var saveChecks = {
                     "isNewCriteriaRow":             false,
@@ -1174,7 +1252,7 @@ class IpInspectInspectController extends IpInspectController {
 
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-                rowData[i] = angular.merge( {}, saveChecks, rowData[i] ); //set some defaults.
+                rowData[i] = lodash.merge( {}, saveChecks, rowData[i] ); //set some defaults.
                 saveInspectionRowRequestDTO.ipCrit.push( rowData[i] );
             }
             $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
@@ -1185,16 +1263,22 @@ class IpInspectInspectController extends IpInspectController {
             saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if ( rowData ) {
                 if ( angular.isArray( result.ipCrit ) ) {
-                    angular.merge( rowData, result.ipCrit[0] );
+                    for ( let i = 0; i < rowData.length; i++ ) {
+                        angular.merge( rowData[i], result.ipCrit[i] );
+                        angular.merge( rowData[i], saveChecks ); //Reset criteria save state.
+                    }
                 }
-                angular.merge( rowData, saveChecks ); //Reset criteria save state.
             }
-            rowData.isSuppressedCriteriaClearing = false;
             this.recordEdited = false;
             this.domain.setFlagChange( false );
             this.resetSaveChecks();
             super.ipDataWasSaved();
         } );
+    }
+
+    resetToOrig () {
+        $log.info( "resetToOrig" );
+        this.getInspectionData();
     }
 
     recalculateRowOrder () {

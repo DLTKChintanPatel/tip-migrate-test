@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -16,20 +16,43 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.fromState = $stateParams.fromState;
         this.sfeSerialAssignService = sfeSerialAssignService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.snSetup = this.domain.snSetup;
+        this.choice = "B";
+        this.reassignCount = 0;
+
+        this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
         this.canEditThisPage = true;
         this.canAutoAssign = false;
+        this.canUnAssign = false;
+        this.canManualAssign = false;
+        this.buildUid = true;
+        this.serialQtyExceeded = false;
+        this.custSerialAssignFailed = false;
+        this.userAcceptedWarningMsgs = false;
 
+        this.headerData = {};
+        this.headerData.operator = this.userData.loginId;
+        this.headerData.phantomQty = 1;
+        this.headerData.totAssign = 0;
+        this.headerData.totPhantomAssign = 0;
+
+        this.tccData = {};
+
+        this.initGrids();
+
+        this.workOrderData = {};
+        this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
+        this.woChanged();
+
+        this.activate();
+    }
+
+    initGrids () {
         this.sfeSnAssignGridContainer = this.enums.SFE_SNASSIGN_GRID_CONTAINER;
         this.sfeSnAssignGenericName = this.enums.SFE_SNASSIGN_GENERIC_NAME;
         this.assignGridConfig = this.getAssignGrid( this.vari[0] );
         this.assignGridData = [];
         this.assignGridCanEdit = false;
-
-        this.sfeSnOnlyGridContainer = this.enums.SFE_SNONLY_GRID_CONTAINER;
-        this.sfeSnOnlyGenericName = this.enums.SFE_SNONLY_GENERIC_NAME;
-        this.snOnlyGridConfig = this.getSnOnlyGrid( this.vari[0] );
-        this.snOnlyGridData = [];
-        this.snOnlyGridCanEdit = true;
 
         this.sfeSnRangeGridContainer = this.enums.SFE_SNRANGE_GRID_CONTAINER;
         this.sfeSnRangeGenericName = this.enums.SFE_SNRANGE_GENERIC_NAME;
@@ -43,30 +66,43 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.reassignGridData = [];
         this.reassignGridCanEdit = true;
 
-        this.headerData = {};
-        this.headerData.operator = this.userData.loginId;
-        this.headerData.phantomQty = 1;
-        this.headerData.totAssign = 0;
-        this.headerData.totPhantomAssign = 0;
-
-        this.setActiveWorkOrder( this.domain.selectedWorkOrderData );
-        this.snSetup = this.domain.snSetup;
-
-        this.tccData = {};
-
-        this.choice = "B";
-        this.reassignCount = 0;
-
-        this.buildUid = true;
-
-        this.activate();
+        this.sfeSnIntCustGridContainer = this.enums.SFE_INTCUSTDATA_GRID_CONTAINER;
+        this.sfeSnIntCustGenericName = this.enums.SFE_INTCUSTDATA_GENERIC_NAME;
+        this.snIntCustGridConfig = this.getIntCustGrid( this.vari[0] );
+        this.snIntCustGridData = [];
+        // this.reassignGridCanEdit = true;
     }
 
     activate () {
         super.activate();
-        // load data here
-        this.loadScreen();
+        this.getTccTop();
+        this.getTccMiddle();
+        this.getTccBottom();
+        this.getCriticalView();
+        this.uidChange();
+        if ( !this.userCanEditPage( this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ) ) {
+            this.setScreenViewOnly ();
+        }
+
         setTimeout( "angular.element( '#snAssign' ).trigger( 'click' )", 10 );
+    }
+
+    //get SN PwAdmin Data
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSnPwAdmin( params )
+            .then( data => {
+                $log.info( 'getSnPwAdmin: ', data.data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#sfeSnAssignWarnModel" ).modal( "show" );
+                } else {
+                    this.snPwadmin = data.data.snPwadmin;
+                }
+            } );
     }
 
     uidChange () {
@@ -78,17 +114,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
-    }
-
-    loadScreen () {
-        this.getTccTop();
-        this.getTccMiddle();
-        this.getTccBottom();
-        this.getCriticalView();
-        this.uidChange();
-        if ( !this.userCanEditPage( this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ) ) {
-            this.setScreenViewOnly ();
-        }
     }
 
     setScreenViewOnly () {
@@ -127,27 +152,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
-        return gridConfig;
-    }
-
-    getSnOnlyGrid ( lang ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.sfeSerialAssignService.getSerialColumn( lang );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.paging.enabled = false;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.height = 200;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+        gridConfig.onSelectionChanged = ( selectedRows ) => {
+            this.canUnAssign = ( this.canEditThisPage && this.snPwadmin.allowSnUnassign == "T" && selectedRows.selectedRowsData.length > 0 );
         };
         return gridConfig;
     }
@@ -196,9 +202,43 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         return gridConfig;
     }
 
+    getIntCustGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeSerialAssignService.getIntCustListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+
+            if ( e.dataField == "custSerialNumber" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.custSerialNumber = args.value;
+                    // self.setHasChanged();
+                    // self.recordEdited = true;
+                };
+            }
+        };
+        return gridConfig;
+    }
+
     getCriticalView () {
         this.criticalView = [
-
             {
                 "id":             "operator",
                 "elementType":    "input",
@@ -236,6 +276,17 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "ngBlurEventName": "valChanged"
             },
             {
+                "id":             "totAssign",
+                "elementType":    "input",
+                "displayLabelID": "TOTAL_SERIAL_ASSIGN",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "headerData",
+                "bindValue":      "totAssign"
+            },
+            {
                 "id":               "partNumber",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "PART_NUMBER",
@@ -259,17 +310,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 "dataSourceName":  "workOrderData",
                 "bindValue":       "partRevision",
                 "ngBlurEventName": "partRevChanged"
-            },
-            {
-                "id":             "totAssign",
-                "elementType":    "input",
-                "displayLabelID": "TOTAL_SERIAL_ASSIGN",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "headerData",
-                "bindValue":      "totAssign"
             },
             {
                 "id":              "phantomQty",
@@ -530,19 +570,40 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     clickWarningOk () {
         angular.element( '#sfeSnAssignWarnModel' ).modal( 'hide' );
-        this.doFocus();
+        if ( this.custSerialAssignFailed ) {
+            angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
+        } else {
+            this.doFocus();
+        }
     }
 
     clickWarningYes () {
         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
         if ( this.validatingPhantomPart ) {
             this.assignPhantomPart();
+        } else if ( this.serialAddCancel ) {
+            this.assignGridData = [];
+            // this.assignDataIsModified = false;
+            this.serialAddCancel = false;
+        } else if ( this.serialQtyExceeded ) {
+            this.serialQtyExceeded = false;
+            this.addSerialRangeToGrid();
+        } else if ( this.custSerialAssignFailed ) {
+            this.userAcceptedWarningMsgs = true;
+            this.custSerialAssignFailed = false;
+            this.processManualAssign();
         }
     }
 
     clickWarningNo () {
         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
+        if ( this.validatingPhantomPart ) {
+            this.workOrderData.partNumber = this.origWoPartNumber;
+        }
+
         this.validatingPhantomPart = false;
+        this.serialQtyExceeded = false;
+        this.serialAddCancel = false;
         this.doFocus();
     }
 
@@ -566,7 +627,13 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign );
 
-        this.canAutoAssign = ( canEditPart && this.itemMaster.autoGenSerialNumber == "S" );
+        this.canAutoAssign = ( canEditPart && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType.autoAssignSerialNumbers == "T" );
+        // ToDo: once snPwAdmin is implemented server side, we need access to it from SFE.
+        //  probably put it into the parent shopFloorExecutionController as it may need to be
+        //  accessed from elsewhere.
+        //  Once we have that, need to update this check.
+        // this.canManualAssign = ( this.canEditThisPage && (this.itemMaster.autoGenSerialNumber == "O" || this.snPwAdmin.allowManualSnAssign == "T"));
+        this.canManualAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "O" );
     }
 
     openWorkOrderFind () {
@@ -619,7 +686,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                         self.focusId = 'workOrder';
                         angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                     } else {
-                        self.setActiveWorkOrder( data.workOrder );
+                        self.setActiveWorkOrder( data );
                     }
                 }
             } );
@@ -632,16 +699,19 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.currentWoNumber = "";
             this.itemMaster = {};
             let self = this;
-            for ( let key in self.workOrderData ) {
+            for ( let key in self.workOrderData.workOrder ) {
                 self.workOrderData[key] = null;
             }
+            this.workOrderType = {};
         } else {
-            this.workOrderData = angular.copy( workOrderData );
-            this.currentWoNumber = workOrderData.workOrder;
-            this.origWoPartNumber = workOrderData.partNumber;
+            this.workOrderData = angular.copy( workOrderData.workOrder );
+            this.workOrderType = angular.copy( workOrderData.workOrderType );
+            this.currentWoNumber = this.workOrderData.workOrder;
+            this.origWoPartNumber = this.workOrderData.partNumber;
             this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
-            this.loadItemMaster();
-            this.loadSerialAssign();
+            this.loadItemMaster().then( () => {
+                this.loadSerialAssign();
+            } );
         }
     }
 
@@ -662,19 +732,22 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 } else {
                     self.assignGridData = data.assignedSerialNumberList;
-
-                    self.headerData.totAssign = ( self.assignGridData.filter( function ( e ) {
-                        return e.itemType == 'Manufacturing';
-                    } ).length );
-
-                    self.headerData.totPhantomAssign = ( self.assignGridData.filter( function ( e ) {
-                        return e.itemType == 'Phantom';
-                    } ).length );
+                    self.updateHeaderQtys();
 
                     self.enableDisableFields();
                 }
             } );
         }
+    }
+
+    updateHeaderQtys () {
+        this.headerData.totAssign = ( this.assignGridData.filter( function ( e ) {
+            return e.itemType == 'Manufacturing';
+        } ).length );
+
+        this.headerData.totPhantomAssign = ( this.assignGridData.filter( function ( e ) {
+            return e.itemType == 'Phantom';
+        } ).length );
     }
 
     openPartFind () {
@@ -696,6 +769,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             default:
                 this.workOrderData.partNumber = selectedRow[0].partNumber;
                 this.workOrderData.partRevision = selectedRow[0].partRevision;
+                this.loadItemMaster();
                 break;
         }
     }
@@ -719,6 +793,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
                     self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].PART_NUMBER );
                     self.focusId = 'partNumber';
+                    self.workOrderData.partNumber = self.origWoPartNumber;
                     angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 } else {
                     self.setActivePartNumber( data.itemMaster );
@@ -730,6 +805,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     setActivePartNumber ( itemMaster ) {
         if ( itemMaster.partNumber == this.origWoPartNumber ) {
             this.itemMaster = itemMaster;
+            this.isPhantomPart = ( itemMaster.itemType == 'P' );
+            this.setCurrentSerialPattern();
             this.enableDisableFields();
         } else if ( itemMaster.itemType == 'P' ) {
             this.focusId = 'partNumber';
@@ -739,8 +816,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.warningMessage = this.warningMessage.replace( "%1%", itemMaster.partNumber );
             angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
         } else {
-            this.workOrder.partNumber = this.origWoPartNumber;
+            this.workOrderData.partNumber = this.origWoPartNumber;
             this.headerData.phantomQty = 1;
+            this.isPhantomPart = false;
+            this.phantomPart = {};
             this.warningMessage = this.vari[0].PART_NOT_PHANTOM_OR_WO;
             this.focusId = 'partNumber';
             angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
@@ -755,17 +834,24 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         if ( this.validatingPhantomPart ) {
             this.validatingPhantomPart = false;
             this.itemMaster = angular.copy( this.phantomPart );
+            this.isPhantomPart = true;
             this.phantomPart = {};
+            this.setCurrentSerialPattern();
             this.enableDisableFields();
         }
     }
 
+    setCurrentSerialPattern () {
+        this.currentSerialPattern = ( this.isPhantomPart || this.workOrderData.snPattern == "" ) ? this.itemMaster.patternNumber : this.workOrderData.snPattern;
+    }
+
     partNumberChanged () {
-        var self = this;
-        this.loadItemMaster().then( () => {
-            self.workOrderData.partNumber = self.itemMaster.partNumber;
-            self.workOrderData.partRevision = self.itemMaster.partRevision;
-        } );
+        this.loadItemMaster();
+        // var self = this;
+        // this.loadItemMaster().then( () => {
+        //     self.workOrderData.partNumber = self.itemMaster.partNumber;
+        //     self.workOrderData.partRevision = self.itemMaster.partRevision;
+        // } );
     }
 
     partRevChanged () {
@@ -824,41 +910,201 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         }
     }
 
+    // getSerialListFromGridData ( rowData ) {
+    //     let serialNumberList = [];
+    //     if ( rowData.length > 0 ) {
+    //         let serialNum = '';
+    //         for ( let i = 0; i < rowData.length; i++ ) {
+    //             serialNum = rowData[i].serialNumber;
+    //             let serialNumObj = {
+    //                 "workOrder":        this.workOrderData.workOrder,
+    //                 "businessUnit":     this.userData.businessUnit,
+    //                 "configCreated":    null,
+    //                 "operator":         this.userData.loginId,
+    //                 "serialNum":        serialNum,
+    //                 "partNumber":       this.itemMaster.partNumber,
+    //                 "partRevision":     this.itemMaster.partRevision,
+    //                 "itemType":         this.itemMaster.itemType,
+    //                 "labelPrinted":     "F",
+    //                 "custSerialNumber": "",
+    //                 "assetId":          "",
+    //                 "locateCode":       "",
+    //                 "contract":         "",
+    //                 "contractLine":     "",
+    //                 "customerNumber":   "",
+    //                 "concatenatedUid":  "",
+    //                 "storedUid":        ""
+    //             };
+    //             serialNumberList.push( serialNumObj );
+    //         }
+    //     }
+    //     return serialNumberList;
+    // }
+
     unassignSerials () {
         $log.info( "unassignSerials" );
+
+        let rowData = gridGetSelectedRowsDataAll( this.sfeSnAssignGridContainer );
+        let serialNumberList = [];
+        let self = this;
+
+        if ( rowData.length > 0 ) {
+            let serialNum = '';
+            for ( let i = 0; i < rowData.length; i++ ) {
+                serialNum = rowData[i].serialNum;
+                let serialNumObj = {
+                    "workOrder":        this.workOrderData.workOrder,
+                    "businessUnit":     this.userData.businessUnit,
+                    "configCreated":    null,
+                    "operator":         this.userData.loginId,
+                    "serialNum":        serialNum,
+                    "partNumber":       this.itemMaster.partNumber,
+                    "partRevision":     this.itemMaster.partRevision,
+                    "itemType":         this.itemMaster.itemType,
+                    "labelPrinted":     "F",
+                    "custSerialNumber": "",
+                    "assetId":          "",
+                    "locateCode":       "",
+                    "contract":         "",
+                    "contractLine":     "",
+                    "customerNumber":   "",
+                    "concatenatedUid":  "",
+                    "storedUid":        ""
+                };
+                serialNumberList.push( serialNumObj );
+            }
+        }
+
+        let params = {
+            "workOrder":         this.workOrderData.workOrder,
+            "businessUnit":      this.userData.businessUnit,
+            "operator":          this.userData.loginId,
+            "isAutoAssign":      false,
+            "partNumber":        this.itemMaster.partNumber,
+            "partRevision":      this.itemMaster.partRevision,
+            "serialAssignments": serialNumberList,
+            "lotQuantity":       serialNumberList.length
+        };
+
+        this.sfeSerialAssignService.unassignSerialNumbersFromWO( params ).then ( ( data ) => {
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            } else {
+                self.snRangeGridData = [];
+                self.workOrderData.partNumber = self.origWoPartNumber;
+                self.assignGridData = data.assignedSerialNumberList;
+                self.canUnAssign = false;
+                self.updateHeaderQtys();
+                self.enableDisableFields();
+            }
+        } );
     }
 
     autoAssignSerials () {
         $log.info( "autoAssignSerials" );
+        if ( this.getSerialQtyToAssign() > 0 ) {
+            this.assignSerialNumbersToWO ( [], true );
+        }
     }
 
     printSerialLabels () {
         $log.info( "printSerialLabels" );
     }
 
-    createSerials () {
-        $log.info( "createSerials" );
+    getSerialQtyToAssign () {
+        if ( this.isPhantomPart ) {
+            return ( this.headerData.phantomQty * this.workOrderData.orderQty ) - this.headerData.totPhantomAssign;
+        } else {
+            return ( this.workOrderData.orderQty - this.headerData.totAssign );
+        }
     }
 
-    openSerialRange ( val ) {
+    openManualAssign ( val ) {
+        this.snRangeGridData = [];
+        this.rangePattern = "";
+        this.rangeStart = "";
+        this.rangeEnd = "";
+        this.totalSerialAssign = 0;
+        this.rangeLotQty = ( this.isPhantomPart ) ? ( this.headerData.phantomQty * this.workOrderData.orderQty ) : this.workOrderData.orderQty;
+        this.assignableSerialLotQty = this.getSerialQtyToAssign();
+
         if ( this.workOrderData ) {
-            this.rangePattern = this.workOrderData.snPattern;
+            this.rangePattern = this.currentSerialPattern;
         }
+
         this.rangeFrom = val;
         angular.element( '#sfeSnAssignRangeModal' ).modal( 'show' );
     }
 
-    serialRange () {
-        $log.info( "serialRange" );
+    manualAssignOkClick () {
         angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
-        switch ( this.rangeFrom ) {
-            case 'assign':
-                break;
-            case 'reassign':
-                break;
-            default:
-                break;
+        if ( this.itemMaster.promptCustSnInfo == 'T' && ( this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T' ) ) {
+            angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
+        } else {
+            this.processManualAssign();
         }
+    }
+
+    internalCustomerOkClick () {
+        if ( this.simpleValidateInternalCustomerData() ) {
+            angular.element( '#sfeIternalCustomerModal' ).modal( 'hide' );
+            this.processManualAssign();
+        }
+    }
+
+    simpleValidateInternalCustomerData () {
+        if ( this.snSetup.custSnValidate == "N" && this.snSetup.custSnValidate == "O" ) {
+            return true; // value not required
+        }
+
+        let rowData = {};
+        for ( let i = 0; i < this.snRangeGridData.length; i++ ) {
+            rowData = this.snRangeGridData[i];
+            if ( this.isNullOrEmpty( rowData.custSerialNumber ) ) {
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0].CUSTOMER_SERIAL_NUMBER );
+                angular.element( "#sfeSnAssignWarnModel" ).modal( "show" );
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    processManualAssign () {
+        let serialNumberList = [];
+        let rowData = {};
+
+        for ( let i = 0; i < this.snRangeGridData.length; i++ ) {
+            // serialNum = this.snRangeGridData[i].serialNumber;
+            rowData = this.snRangeGridData[i];
+            let serialNumObj = {
+                "workOrder":        this.workOrderData.workOrder,
+                "businessUnit":     this.userData.businessUnit,
+                "configCreated":    null,
+                "operator":         this.userData.loginId,
+                "serialNum":        rowData.serialNumber,
+                "partNumber":       this.itemMaster.partNumber,
+                "partRevision":     this.itemMaster.partRevision,
+                "itemType":         this.itemMaster.itemType,
+                "labelPrinted":     "F",
+                "custSerialNumber": rowData.custSerialNumber ? rowData.custSerialNumber : "",
+                "assetId":          rowData.assetId ? rowData.assetId : "",
+                "locateCode":       rowData.locateCode ? rowData.locateCode : "",
+                "contract":         rowData.contract ? rowData.contract : "",
+                "contractLine":     rowData.contractLine ? rowData.contractLine : "",
+                "customerNumber":   rowData.customerNumber ? rowData.customerNumber : "",
+                "concatenatedUid":  "",
+                "storedUid":        ""
+            };
+            serialNumberList.push( serialNumObj );
+        }
+        this.assignSerialNumbersToWO ( serialNumberList, false );
     }
 
     serialRangeClear () {
@@ -867,6 +1113,146 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     serialRangeAdd () {
         $log.info( "serialRangeAdd" );
+        // snRangeGridData
+        let self = this;
+
+        let params = {
+            "serialPattern":  this.rangePattern,
+            "startingSerial": this.rangeStart,
+            "endingSerial":   this.rangeEnd,
+            "quantity":       0, // let the serial range function determine the Qty being added
+            "businessUnit":   this.userData.businessUnit,
+            "moduleType":     "G",
+            "checkDupPnSn":   "P",
+            "snUniqueOrSnPn": this.itemMaster.serialNumberUniqueness,
+            "partNumber":     this.workOrderData.partNumber
+        };
+
+        this.dataService.getSerialNumberRange( params ).then( data => {
+            if ( data.data.message ) {
+                self.invalidSerialRange = true;
+                switch ( data.data.messageCode ) {
+                    case 1:
+                        let msg = self.vari[0].SN_END_MATCH_EXPECTED;
+                        self.warningMessage = msg.replace( "%1%", data.data.messageText );
+                        break;
+                    case 2:
+                        self.warningMessage = self.vari[0].SN_START_MATCH_PATTERN;
+                        break;
+                    case 3:
+                        self.warningMessage = self.vari[0].SN_END_MATCH_PATTERN;
+                        break;
+                    case 4:
+                        self.warningMessage = self.vari[0].SERIAL_ALREADY_EXISTS;
+                        break;
+                    default:
+                        self.warningMessage = data.data.message;
+                        break;
+                }
+                self.focusId = 'rangeStart';
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            } else {
+                self.serialNumbersToAdd = data.data.serialNumbers;
+
+                if ( self.assignableSerialLotQty < ( self.serialNumbersToAdd.length + self.snRangeGridData.length ) ) {
+                    switch ( self.snGtrThanWoQty ) {
+                        case "N": // no message
+                            self.addSerialRangeToGrid();
+                            break;
+                        case "M": // warning message
+                            self.serialQtyExceeded = true;
+                            self.warningMessage = self.vari[0].SERIAL_QTY_EXCEEDS_YES_NO;
+                            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+                            break;
+                        case "P": // prevent
+                            self.warningMessage = self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
+                            angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                            break;
+                    }
+                } else {
+                    self.addSerialRangeToGrid();
+                }
+            }
+        } );
+    }
+
+    addSerialRangeToGrid () {
+        this.serialNumbersToAdd.forEach( serialNum => {
+            let serialNumObj = {
+                "serialNumber": serialNum
+            };
+            this.snRangeGridData.push( serialNumObj );
+        } );
+
+        this.totalSerialAssign = this.snRangeGridData.length;
+        this.serialNumbersToAdd = [];
+    }
+
+    cancelAddSerials () {
+        this.serialAddCancel = true;
+        this.warningMessage = this.vari[0].SN_ASSIGN_CANCEL_CONTINUE;
+        angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+    }
+
+    assignSerialNumbersToWO ( serialNumberList, autoAssign ) {
+        let self = this;
+
+        let params = {
+            // "reassignList": serialNumList
+            "workOrder":               this.workOrderData.workOrder,
+            "businessUnit":            this.userData.businessUnit,
+            "operator":                this.userData.loginId,
+            "isAutoAssign":            autoAssign,
+            "partNumber":              this.itemMaster.partNumber,
+            "partRevision":            this.itemMaster.partRevision,
+            "serialAssignments":       serialNumberList,
+            "lotQuantity":             autoAssign ? this.getSerialQtyToAssign() : serialNumberList.length,
+            "userAcceptedAllWarnings": this.userAcceptedWarningMsgs
+        };
+
+        this.sfeSerialAssignService.assignSerialNumbersToWO( params ).then ( ( data ) => {
+            if ( data.message ) {
+                if ( !autoAssign && data.messageType == "WARNING" ) { // failed validation check
+                    self.handleCustSerialValidationFail( data.message );
+                } else if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    self.warningMessage = data.message;
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                }
+            } else {
+                self.snRangeGridData = [];
+                // self.snOnlyGridData = [];
+                self.workOrderData.partNumber = self.origWoPartNumber;
+                // self.snToAssignCnt = self.snRangeGridData.length;
+                // self.assignDataIsModified = false;
+                self.assignGridData = data.assignedSerialNumberList;
+                self.updateHeaderQtys();
+                self.enableDisableFields();
+            }
+        } );
+    }
+
+    handleCustSerialValidationFail ( message ) {
+        this.custSerialAssignFailed = true;
+        this.userAcceptedWarningMsgs = false;
+        if ( this.snSetup.custSnValidate == "L" ) {
+            if ( this.snSetup.csnUniqOrSnPn == "P" ) {
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_PNSN_EXISTS_YESNO;
+            } else {
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_SN_EXISTS_YESNO;
+            }
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+        } else {
+            if ( this.snSetup.csnUniqOrSnPn == "P" ) {
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_PNSN_EXISTS;
+            } else {
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_SN_EXISTS;
+            }
+            this.warningMessage = this.warningMessage.replace( "%1%", message );
+            angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+        }
     }
 
     openCreateConfig () {

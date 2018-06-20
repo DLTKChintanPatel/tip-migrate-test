@@ -42,6 +42,26 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             self.getSpecificInstructions();
         });
 
+        if( !this.vari ) {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+            } );
+        }
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("sfe opNotes tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
 
     }
@@ -60,6 +80,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.getSpecificInstructions();
         }
 
+        this.showSideBar();
     }
 
     getSpecificInstructions(){

@@ -1,11 +1,11 @@
 <div id="operationQuickView" style="margin-left:-10px;height:100%;width: 0;position: fixed;z-index: 1;overflow-x: hidden;transition: 0.5s;">
-    <div class="col-sm-12" style="top:15%; padding-right: 0px; padding-left: 0px">
+    <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
         <tipgrid
             gridcontainer="vm.sfeOperationQuickGridContainer"
             gridconfig="vm.sfeOperationQuickGridConfig"
             results="vm.sfeOperationQuickGridData"
             gridcanedit="vm.sfeOperationQuickgridCanEdit"
-            stategenericname="vm.sfeOperationQuickGenericName"
+            stategenericname="vm.sfeOperationQuickListGenericName"
             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeOperationQuickGridContainer]"
             lang="vm.vari[0]"
             securitygroups= "vm.securityGroups"
@@ -88,7 +88,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" />
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
                         </datalist>
@@ -107,7 +107,11 @@
         </div>
     </div>
 </div>
-<div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<div class="header-menu detail-wrapper collapse">
+    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
+        <label>{{vm.vari[0].WO_NOTES}}:</label>
+        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
+    </p>
     <p>{{vm.vari[0].WO_NUMBER}}:
         <span class="blue-text">{{vm.woNumber}}</span>
     </p>
@@ -138,15 +142,12 @@
     <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
         <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
     </p>
-    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
-        <label>{{vm.vari[0].WO_NOTES}}:</label>
-        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
-    </p>
+    
 </div>
-<div class="mru-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<div class="mru-menu detail-wrapper collapse">
     <p>MRU Menu</p>
 </div>
-<div class="find-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<div class="find-menu detail-wrapper collapse">
     <p>Find Screen</p>
 </div>
 <div class="Header-drawable-wrapper">
@@ -217,18 +218,16 @@
 </div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
         <div class="col-md-1 col-sm-1">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
         </div>
-        <div class="col-md-2 col-sm-3">
+        <div class="col-md-8 col-sm-8">
             <i class="tasks"></i>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        </div>
-        <div class="col-sm-5">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.toolUsageDisabled" ng-click="vm.toolUsage()"> {{ vm.vari[0].TOOL_USAGE }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
         </div>
@@ -244,6 +243,14 @@
         </div>
     </div>
     <ui-view></ui-view>
+    <!-- <div class="example-6 white-bk">
+        <div id="oprationGridView1" class="split split-vertical">
+            pane1              
+        </div>
+        <div id="oprationGridView" class="split split-horizontal">
+            pane2
+        </div>
+    </div> -->
 </div>
 
 <tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
@@ -469,31 +476,68 @@
 </div>
 
 <!-- Shop Data Modal -->
-<div class="modal" id="toolUsageModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].TOOL_USAGE}}</h5>
+                <h5 class="modal-title">{{vm.vari[0].SHOP_DATA_COLLECTION}}</h5>
             </div>
             <div class="modal-body">
-                <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
-            <div class="row">
-                <div class="col-sm-12">
-                    <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
-                    <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="toolUsageEntryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'toolUsageEntry')">
+                        <a id="mtffquery" ng-attr-title="{{vm.vari[0].TOOL_USAGE_ENTRY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].TOOL_USAGE_ENTRY}}
+                        </a>
+                    </li>
+                    <li id="customElementsTab" role="presentation" class="tablinks" onclick="openTab(event, 'customElements')">
+                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].SHOP_DATA}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="toolUsageEntry" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
+                            <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
+                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" style="height: 300px">
+                            <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-8 col-md-4">
+                            <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="customElements" class="tabcontent white-bk" style="display: none;">
+                    <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.enableCustomDataCapture">
+                        {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-8 col-md-4">
+                            <button type="button" class="btn btn-sm btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-sm-12" style="height: 300px">
-                    <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
-                </div>
-            </div>
-        </div>
-            <div class="modal-footer">
+            <!-- <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>
@@ -560,7 +604,7 @@
     </div>
 </div>
 <!-- info Model -->
-<div class="modal3 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -702,9 +746,9 @@
                     </div>
                     <div ng-hide="vm.witnessAuthenticated">
                         <iframe><p>remove this line for the real iframe</p>
-                            <!-- THIS IS AN IFRAME PLACEHOLDER.. enjoy bing because google won't allow iframes-->
+                            <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                             <p>Your browser does not support iframes.</p>
-                        </iframe>
+                        </iframe> -->
                     </div>
                     <label ng-hide="!vm.witnessAuthenticated">Authentication Successful</label>
                 </div>

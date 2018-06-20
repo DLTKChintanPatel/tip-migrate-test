@@ -1290,12 +1290,12 @@ class IpInspectController extends ComponentController {
     reinspectChanged () {
         if ( this.domain.ipDto.serialList.length > 0 ) {
             this.domain.ipDto.serialList = [];
-            let self = this;
-            this.getSerialNums().then( () => {
-                self.setTpTrans ( "ipCreate" );
-                self.serialNum();
-            } );
         }
+        let self = this;
+        this.getSerialNums().then( () => {
+            self.setTpTrans ( "ipCreate" );
+            self.serialNum();
+        } );
     }
 
     getSerialNums () {

@@ -150,6 +150,9 @@ class ProgramFindFormController{
 
     programGridClickCancel(){
         this.clearFields();
+        if(parentScope.programFindFormClickCancel) {
+            parentScope.programFindFormClickCancel();
+        }
     }
 
     clearFields(){

@@ -51,6 +51,14 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         $scope.$on('OPERATION_CHANGED',function(event,arg){
             self.getOperationNotesData();
         });
+
+        if ( this.vari ) {
+        } else {
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+            } );
+        }
+        
         this.domain.fullScreenDisable = true
     }
 

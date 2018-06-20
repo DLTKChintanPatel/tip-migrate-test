@@ -1,0 +1,101 @@
+'use strict';
+import $log from 'hlog';
+
+class TreeListController{
+	constructor($stateParams, $state, $q,$scope){
+		this.name = 'treeList';
+        this.gridDefaultConfig = null;
+    }
+
+    getGridDefaultConfig(){
+        this.gridDefaultConfig = {
+            allowColumnReordering: true,
+            columnResizingMode :'widget',
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            keyExpr: "keyId",
+            parentIdExpr: "parentId",
+            showRowLines: true,
+            columnChooser: {
+                visible: true,
+                enabled: true,
+                height: 180,
+                width: 400,
+                mode: 'select',
+                emptyPanelText: 'A place to hide the columns'
+            },
+            bindingOptions: {
+                dataSource: 'vm.results'
+            },
+            export: {
+                enabled: true,
+                fileName: "DataFile",
+                allowExportSelectedData: true
+            },
+            grouping: {
+                autoExpandAll: true,
+            },
+            groupPanel: {
+                visible: true
+            },
+            headerFilter: {
+                visible: true,
+                allowSearch: true
+            },
+            sorting: {
+                mode: 'multiple'
+            },
+            rowAlternationEnabled: true,           
+            selection: { 
+                mode: 'single' 
+            },
+            paging: {
+                enabled: false
+            },
+            scrolling : {
+                "mode": "virtual"
+            },
+            height : 500,
+            wordWrapEnabled: true,
+            onContentReady: (e) => {
+                console.info('onContentReady super');
+                let gridInstance = e.component;
+                let columnChooserView = e.component.getView("columnChooserView");
+                if (!columnChooserView._popupContainer) {
+                    columnChooserView._initializePopupContainer();
+                    columnChooserView.render();
+                    columnChooserView._popupContainer.on("shown", function (e) {
+                        console.info('colum chooser open event');
+                    });
+                }
+            },
+            customizeColumns : (columns) => {
+                columns.sort(function(column1, column2) {
+                    return column1.visibleIndex - column2.visibleIndex;
+                });
+                for (let i = 0; i < columns.length; i++) { 
+                    columns[i].index = columns[i].visibleIndex;
+                }
+            }
+        };
+        DevExpress.ui.dxTreeView.defaultOptions({
+            options: {
+              onInitialized: function(e) {
+                e.component.on("contentReady", function(args) {
+                  args.element
+                    .find(".dx-scrollable")
+                    .data("dxScrollable")
+                    .option("useNative", true);
+                });
+              }
+            }
+          });
+        return this.gridDefaultConfig;
+    }
+
+    closeModal(modal) {
+        angular.element('#'+modal).modal('hide');
+    }
+}
+
+export default TreeListController;

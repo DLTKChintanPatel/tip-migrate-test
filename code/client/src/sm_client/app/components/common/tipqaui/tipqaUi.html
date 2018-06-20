@@ -1,7 +1,7 @@
 <div ng-if="vm.element.elementType == 'sectionHeader'" ng-show="vm.element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
-			<h3 style="font-weight: 900;" ng-click="vm.element.ngClickEvent(vm.element)">{{vm.lang[vm.element.displayLabelID] || vm.element.label || '&nbsp;'}}</h3>
+			<h4 style="font-weight: 900;" ng-click="vm.element.ngClickEvent(vm.element)">{{vm.lang[vm.element.displayLabelID] || vm.element.label || '&nbsp;'}}</h4>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
 		</div>
 		<div class="col-sm-12">
@@ -191,7 +191,7 @@
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
 		</div>
 	</div>
 </div>
