@@ -41,6 +41,7 @@ public class FindFormCorrectiveActionRequestDTO extends BaseRequestDTO {
     private String partCriticalityCode;
     private String productGroup;
     private String businessUnit;
+    private String ncTypeToLimitTo;
     
     public FindFormCorrectiveActionRequestDTO() {}
 
@@ -186,6 +187,14 @@ public class FindFormCorrectiveActionRequestDTO extends BaseRequestDTO {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+    
+    public String getNcTypeToLimitTo() {
+        return ncTypeToLimitTo;
+    }
+    
+    public void setNcTypeToLimitTo(String ncTypeToLimitTo) {
+        this.ncTypeToLimitTo = ncTypeToLimitTo;
     }
 
     public boolean validate() throws Exception {

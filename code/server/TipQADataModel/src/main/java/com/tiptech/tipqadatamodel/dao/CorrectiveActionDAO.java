@@ -196,6 +196,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.BUSINESS_UNIT ");
             sql.append("FROM CORRECT CORRECT ");
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
+            if(req.getNcTypeToLimitTo() != null) {
+                sql.append("AND CORRECT.CA_TYPE IN (SELECT REL.CA_TYPE ");
+                sql.append("FROM NC_TYPE_CA_TYPE_REL REL ");
+                sql.append("WHERE REL.BUSINESS_UNIT = :businessUnit ");
+                sql.append("AND REL.NC_TYPE = :ncTypeToLimitTo) ");
+            }
             if(req.getCaNumber() != null) {
                 sql.append("AND CORRECT.CANUMBER = :caNumber ");
             }
@@ -254,6 +260,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             
             query.setParameter("businessUnit", req.getBusinessUnit());
+            if(req.getNcTypeToLimitTo() != null) {
+                query.setParameter("ncTypeToLimitTo", req.getNcTypeToLimitTo());
+            }
             if(req.getCaNumber() != null) {
                 query.setParameter("caNumber", req.getCaNumber());
             }
