@@ -2,11 +2,14 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
+import lodash from 'lodash';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../grid/grid.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
+import { openTwoPaneForm } from '../common/twoPaneForm/TwoPaneForm.controller';
+import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
     constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -66,6 +69,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.canInitiateOp = true;
         this.canCompleteOp = true;
         this.woIsActive = true;
+        
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
@@ -77,6 +81,16 @@ class ShopFloorExecutionController extends ComponentController {
                 "loginId": "",
             }
         }
+        this.witnessComments = "";
+        this.witnessQuantity = 0;
+        this.witnessSerialSet = false;
+        this.originalWitnessedList = [];
+        this.originalNonWitnessedList = [];
+        this.tempWitnessedList = [];
+        this.tempNonWitnessedList = [];
+        this.witnessSerialNumbers = [];
+        this.witnessLoginId = "";
+        this.nonWitnessSerialNumbers = [];
         this.witnessSkillLevelList = [];
         this.opValidateSkillFor ="";
         
@@ -113,6 +127,13 @@ class ShopFloorExecutionController extends ComponentController {
         this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig( this );
         this.sfeOperationQuickGridData = [];
         this.sfeOperationQuickGridContainer = 'sfeOperationQuickGridContainer';
+
+        this.witnessCommentsTextElement = {
+            "id":         "witComText",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue":  "witnessComments"
+        };
 
         $( document ).keyup( function ( e ) {
             var keyCode = e.keyCode || e.which;
@@ -174,9 +195,9 @@ class ShopFloorExecutionController extends ComponentController {
             "viewingDoc":          false
         };
 
-        this.witnessCommentAttachmentSettings = {
+        this.witnessCommentAttachSettings = {
             "isViewOnly":          !this.witnessAuthenticated,
-            "moduleType":          "G",//TODO
+            "moduleType":          "G",
             "canInsertAttachment": !this.witnessAuthenticated,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -187,7 +208,12 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.setupAttachBars( this.resultsAttachSettings );
-        this.setupAttachBars( this.witnessCommentAttachmentSettings)
+        this.setupAttachBars( this.witnessCommentAttachSettings)
+    }
+    resetWitnessCommentAttachSettings(){
+        this.witnessCommentAttachSettings ={
+
+        }
     }
     
 
@@ -228,6 +254,9 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.clockState = data.data.clock;
+                if(self.domain.clockState.transactType == '0'){
+                    this.assignedSerialNumbers = [];
+                }
             }
         } );
     }
@@ -1488,7 +1517,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     openNcWarningModalClickYes () {
         angular.element( "#openNcWarningModal" ).modal( "hide" );
-        if ( this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
+        let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList')
+        if ( hasOpenNcList && ((this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%serialNumbers%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() )) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) )) {
             this.clockOnOrClockOff( true );
             this.domain.currentOperationInfo.isOperationEditable = true;
             this.domain.currentOperationInfo.isOperationReadOnly = false;
@@ -2288,12 +2318,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     addWitness () {
-        
-        if(this.domain.clockState){
+        this.witnessQuantity = 0;
+        this.witnessLoginId = "";
+        this.witnessCommentAttachSettings.attachmentGrp = 0;
+        this.witnessCommentAttachSettings.isViewOnly = true;
+        this.witnessComments = "";
+        if(this.domain.clockState && this.domain.clockState.transactType == "I"){
             this.witnessAuthenticated = false;
             angular.element( "#witnessModal" ).modal( "show" );
         } else {
-            this.performClockOn;
+            this.performClockOn();
         }
     }
     checkWitnessLogin(){
@@ -2303,6 +2337,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     authWitnessLogin(){
+        this.witnessSerialSet = false; //used to determine how witness serial assign is used.
         this.ssoAuth = false;
         //TODO sso logic
         if(this.ssoAuth){
@@ -2323,8 +2358,12 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.witness.loginId = this.witnessLoginId;
+                    this.domain.witness.loginId = data.data.loginId;
                     this.witnessAuthenticated = true;
+                    this.witnessCommentAttachSettings.isViewOnly = false;
+                    if(this.domain.selectedWorkOrderData.woSerialCount != 0){
+                        this.loadSnWitnessedList();
+                    }
                 }
             });
         }
@@ -2337,6 +2376,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
     cancelAddWitness(){
         angular.element('#witnessModal').modal( "hide" );
+        this.nonWitnessSerialNumbers = [];
+        this.witnessSerialNumbers = [];
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
@@ -2351,11 +2392,149 @@ class ShopFloorExecutionController extends ComponentController {
             this.completeAddWitness();
         }
     }
+    witnessSnAssign(){
+        if(true){//transaction is serializeable
+            this.loadSnWitnessedList();
+        }
+    }
+    loadSnWitnessedList(){
+        let currentOp = this.domain.currentOperationInfo;
+
+        if(this.witnessSerialSet){//if this form was loaded before during this current window and auth
+            this.loadWitnessSNForm();
+        }else{
+            this.witnessSerialNumbers = [];
+            this.nonWitnessSerialNumbers = [];
+            this.cancelledSerialNumbers = [];
+            let params = {
+                "workOrder":        this.domain.selectedWorkOrderData.workOrder,
+                "businessUnit":     this.userData.businessUnit,
+                "operationCode":    currentOp.woOperationStepRecord.operationCode,
+                "stepOrder":        currentOp.woOperationStepRecord.stepOrder,
+                "stepOrderSub":     currentOp.woOperationStepRecord.stepOrderSub, 
+                "serialNums":       this.assignedSerialNumbers,
+                "witnessId":        this.domain.witness.loginId
+            };
+            this.dataService.getWitnessTransList( params ).then( data =>{
+                if ( data.data.message ) {
+                    if ( this.vari[0][data.data.message] ) {
+                        //this.setIpInspectMessage( this.vari[0][data.data.message] );
+                    } else {
+                        //this.setIpInspectMessage( data.data.message );
+                    }
+                    //angular.element( '#ipInspectWarn' ).modal( 'show' );
+                } else {
+                    let tempList = [];
+                    for(var i = 0; i < data.data.hasWitnessedList.length; i++){
+                        tempList.push(data.data.hasWitnessedList[i].serialNum);
+                    }
+                    for(var i = 0; i < this.assignedSerialNumbers.length; i++){
+                        let index = tempList.indexOf(this.assignedSerialNumbers[i]);//if current serial number has not been witnessed.
+                        if(index == -1){
+                            this.nonWitnessSerialNumbers.push(this.assignedSerialNumbers[i]);
+                        }
+                    }
+                    for(var i = 0; i < data.data.cancelledWitnessedList.length; i ++){//add to cancelled list, for re-activate logic in the future.
+                        this.cancelledSerialNumbers.push(data.data.cancelledWitnessedList[i].serialNum);
+                    }
+                    this.loadWitnessSNForm();
+                }
+            });
+        }
+    }
+
+    loadWitnessSNForm(){
+        
+        if (( this.domain.selectedWorkOrderData.woSerialCount > 0 ) &&
+            (( this.nonWitnessSerialNumbers && this.nonWitnessSerialNumbers.length > 0 ) ||
+            ( this.witnessSerialNumbers && this.witnessSerialNumbers.length > 0 )) ) {
+            
+            if(this.originalWitnessedList.length == 0 && this.originalNonWitnessedList == 0){
+                this.originalNonWitnessedList = angular.copy(this.nonWitnessSerialNumbers);
+                this.originalWitnessedList = angular.copy(this.witnessSerialNumbers);
+            }
+        this.tempWitnessedList = angular.copy(this.witnessSerialNumbers);
+        this.tempNonWitnessedList = angular.copy(this.nonWitnessSerialNumbers);
+        
+        // let minLeft = 0;
+        // let minRight = 0;
+        // let lrparams = {
+        //     "title":        this.vari[0].SERIALS_TO_WITNESS,
+        //     "itemOneTitle": this.vari[0].WORK_ORDER,
+        //     "itemOne":      this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
+        //     "itemTwoTitle": this.vari[0].OPERATION_CODE,
+        //     "itemTwo":      this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+        //     "leftTitle":    this.vari[0].DO_NOT_WITNESS_CANCEL,
+        //     "leftItems":    this.nonWitnessSerialNumbers,
+        //     "rightTitle":   this.vari[0].WANT_TO_WITNESS_HAVE,
+        //     "rightItems":   this.witnessSerialNumbers,
+        //     "minLeft":      minLeft,
+        //     "minRight":     minRight,
+        //     "twoPaneCaller": "WITNESS" //may not be needed
+        // };
+            angular.element( "#witnessSerialModal" ).modal( "show" );
+        }
+    }
+    witnessSnCompletionRight () {
+        var selectedOpts = $( '#witnessUnassignedSerial option:selected' );
+        this.manageAssignedUnassignedSerials( this.nonWitnessSerialNumbers, this.witnessSerialNumbers, selectedOpts );
+    }
+
+    witnessSnCompletionRightAll () {
+        var selectedOpts = $( '#witnessUnassignedSerial option' );
+        this.manageAssignedUnassignedSerials( this.nonWitnessSerialNumbers, this.witnessSerialNumbers, selectedOpts );
+    }
+
+    witnessSnCompletionLeft () {
+        var selectedOpts = $( '#witnessAssignedSerial option:selected' );
+        this.manageAssignedUnassignedSerials( this.witnessSerialNumbers, this.nonWitnessSerialNumbers, selectedOpts );
+    }
+
+    witnessSnCompletionLeftAll () {
+        var selectedOpts = $( '#witnessAssignedSerial option' );
+        this.manageAssignedUnassignedSerials( this.witnessSerialNumbers, this.nonWitnessSerialNumbers, selectedOpts );
+    }
+
+    witnessInputSerial () {
+        var found = false;
+        var selectedOpts = $( '#witnessAssignedSerial option' );
+        for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
+            if ( selectedOpts[i].value == $( '#witnessInputSerial' ).val() ) {
+                found = true;
+                this.manageAssignedUnassignedSerialsInput( this.witnessSerialNumbers, this.nonWitnessSerialNumbers, selectedOpts[i] );
+                $('#witnessInputSerial').val('');
+            }
+        }
+        if ( found == false ) {
+            selectedOpts = $( '#witnessUnassignedSerial option' );
+            // console.log($('#inputAssignedSerial').val());
+            for ( i = 0 ;i < selectedOpts.length ;i++ ) {
+                if ( selectedOpts[i].value == $( '#witnessInputSerial' ).val() ) {
+                    found = true;
+                    this.manageAssignedUnassignedSerialsInput( this.nonWitnessSerialNumbers, this.witnessSerialNumbers, selectedOpts[i] );
+                    $('#witnessInputSerial').val('');
+                }
+            }
+        }
+    }
+
+    cancelWitnessTransChange(){
+        this.witnessSerialNumbers = angular.copy(this.tempWitnessedList);
+        this.nonWitnessSerialNumbers = angular.copy(this.tempNonWitnessedList);
+    }
+
+    tempSaveWitnessTransList(){
+        this.witnessSerialSet = true;
+        this.witnessQuantity = witnessAssignedSerial.length;
+    }
 
     completeAddWitness(){
         this.domain.witness.loginId = this.witnessLoginId;
         this.witnessLoginId = "";
         this.witnessPassword = "";
+        this.witnessSerialSet = false;
+        //TODO make call to save data. use tempWitnessL
+
         angular.element('#witnessSameUserPrevModal').modal( "hide" );
     }
 
@@ -2389,7 +2568,22 @@ class ShopFloorExecutionController extends ComponentController {
         }else{
            this.completeAddWitness();
         }
+    }
 
+    checkWitnessQuantity(){
+        if(this.witnessQuantity < 0){
+            this.witnessQuantity = 0;
+        }else if(this.witnessQuantity > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)){
+            this.witnessQuantity = (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg);
+        }
+    }
+
+    openZoomMemoForm(element) {
+        if(this.witnessAuthenticated){
+            this.zoomElement = element;
+            angular.element("#zoomMemo").modal("show");
+            openZoomMemoForm(this);
+        }
     }
 }
 

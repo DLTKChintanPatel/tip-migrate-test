@@ -2814,6 +2814,10 @@ class DataService {
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
+    
+    getWitnessTransList ( params ) {
+        return this.doPut( 'sf/witnessTransList', params );
+    }
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
