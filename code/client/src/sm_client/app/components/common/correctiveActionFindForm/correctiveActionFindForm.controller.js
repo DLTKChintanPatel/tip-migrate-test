@@ -12,6 +12,7 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openPartCriticalityFindForm }  from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 
 var parentScope = {};
@@ -79,8 +80,6 @@ class CorrectiveActionFindFormController{
         if(this.findForm.customer) {
             this.dataService.addMRUEntry("customerMRU", this.findForm.customer);
         }
-
-        console.log(`this.findForm.dateCreated: ${JSON.stringify(this.findForm.dateCreated)}`);
 
         this.correctiveActionListGridData = [];
         let params = {
@@ -306,6 +305,11 @@ class CorrectiveActionFindFormController{
         openProgramFindForm(this, null);
     }
 
+    queryPartCriticalityCode() {
+        this.handleQuery('partCriticalityQuery');
+        openPartCriticalityFindForm(this);
+    }
+
     queryProductGroup() {
         this.handleQuery('productGroupQuery');
         openProductGroupFindForm(this);
@@ -361,6 +365,11 @@ class CorrectiveActionFindFormController{
         this.handleOK('programQuery');
     }
 
+    partCriticalityFindFormGridClickOK(row) {
+        this.findForm.partCriticalityCode = this.valueFromRow(row, 'partCriticalityCode');
+        this.handleOK('partCriticalityQuery');
+    }
+
     productGroupFindFormGridClickOK(rows) {
         this.findForm.productGroup = this.singleValueFromArray(rows, 'productGroup');
         this.handleOK('productGroupQuery');
@@ -406,6 +415,10 @@ class CorrectiveActionFindFormController{
         this.handleCancel('programQuery');
     }
 
+    partCriticalityFindFormClickCancel() {
+        this.handleCancel('partCriticalityQuery');
+    }
+
     productGroupFindFormClickCancel() {
         this.handleCancel('productGroupQuery');
     }
@@ -431,14 +444,10 @@ class CorrectiveActionFindFormController{
     }
 
     valueFromRow(row, field) {
-        console.log(`Got row value ${row[field]} from field ${field}`);
         return row && row[field] != undefined && row[field] != null ? row[field] : "";
     }
 
     singleValueFromArray(array, field) {
-        if(array.length > 0) {
-            console.log(`Got row value ${array[0][field]} from field ${field}`);
-        }
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 }

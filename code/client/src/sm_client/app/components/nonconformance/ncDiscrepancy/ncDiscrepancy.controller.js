@@ -395,7 +395,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":     true,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "canumber",
-                "ngClickEventName": "handleCaSearch"
+                "ngClickEventName": "handleCaSearch",
+                "showSearch":     false
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -483,6 +484,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     handleCaSearch() {
+        angular.element('#correctiveActionQuery').modal('show');
         openCorrectiveActionFindForm(this, 'NC');
     }
 
@@ -743,7 +745,7 @@ class ncDiscrepancyController extends NonconformanceController {
             let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
             console.log(`allowCaAssociation: ${this.ncType.allowCaAssociation}`);
             this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
-            this.lookUpUIElementById.canumber.isSearch = allowCaNumberEdit;
+            this.lookUpUIElementById.canumber.showSearch = allowCaNumberEdit;
         }
 
         switch ( this.ncRecord.ncStatus ) {

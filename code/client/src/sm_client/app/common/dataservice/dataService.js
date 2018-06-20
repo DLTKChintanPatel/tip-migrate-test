@@ -1542,6 +1542,10 @@ class DataService {
         return this.doPut( 'find/correctiveAction', params );
     }
 
+    findPartCriticality ( params ) {
+        return this.doPut( 'find/partCriticality', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
