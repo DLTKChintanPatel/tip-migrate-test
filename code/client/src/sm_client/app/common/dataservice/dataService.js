@@ -1537,7 +1537,7 @@ class DataService {
     getSupplierHistoryComments ( params ) {
         return this.doPut( 'memo', params );
     }
-    
+
     findCorrectiveAction ( params ) {
         return this.doPut( 'find/correctiveAction', params );
     }
@@ -2846,7 +2846,7 @@ class DataService {
         return this.doPut( '/getTraceableIndenturedLists', params );
     }
 
-    updateGSerialAssign( params ){
+    updateGSerialAssign ( params ) {
         return this.doPut( '/serial/updateGSerialAssign', params );
     }
 
