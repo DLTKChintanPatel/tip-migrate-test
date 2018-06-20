@@ -427,6 +427,23 @@ public class SnProcDAO extends BaseDAO {
         }
         return result;
     }
+    
+    public long getMaxRev(SnProcRequestDTO aRequest, String serialnum) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("Select max(REVISION) as MaxRev from G_SERIAL_ASSIGN_AUDIT ");
+        sql.append("where (SERIALNUM = :SERIALNUM) ");
+        sql.append("and (PART_NUMBER = :PART_NUMBER) ");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SERIALNUM", serialnum);
+        query.setParameter("PART_NUMBER", aRequest.getPartNumber());
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+        long rev = ((Number)query.uniqueResult()).longValue();
+        long response = 1;
+
+        return response;
+    }
 
     public long getMaxRev(GSerialAssign gSerialAssign) {
         Session session = sessionFactory.getCurrentSession();
