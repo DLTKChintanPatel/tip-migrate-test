@@ -1,5 +1,4 @@
 'use strict';
-import $log from 'hlog';
 
 class Enums {
     constructor () {
@@ -9,7 +8,7 @@ class Enums {
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
         this.MODULE_NAME.DM = 'DM';
-        this.MODULE_NAME.SFE = 'SFS';   //Need to rename from 'SFS' to something else when we have have name for Web SFE
+        this.MODULE_NAME.SFE = 'SFS'; //Need to rename from 'SFS' to something else when we have have name for Web SFE
 
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
@@ -84,7 +83,7 @@ class Enums {
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
-        
+
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist";
 
         this.SFE_SNASSIGN_GENERIC_NAME = "sfeserialassignlist";
@@ -95,9 +94,11 @@ class Enums {
         this.SER_SNREASSIGN_GRID_CONTAINER = "sfeserialreassigngrid";
         this.SFE_SNRANGE_GENERIC_NAME = "sfeserialrangelist";
         this.SFE_SNRANGE_GRID_CONTAINER = "sfeserialrangegrid";
-
         this.SFE_OPERATION_MIN_GRID_CONTAINER = 'sfeOperationQuickGridContainer';
-        this.SFE_OPERATION_MIN_GENERIC_NAME = 'sfeOperationMinimizedView'
+        this.SFE_OPERATION_MIN_GENERIC_NAME = 'sfeOperationMinimizedView';
+        this.SFE_INTCUSTDATA_GENERIC_NAME = 'sfeinternalcustdatalist';
+        this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
+
         // MRU
         this.MRUWORKORDER = "workorder";
         this.MRUPARTNUMBER = "partnumber";

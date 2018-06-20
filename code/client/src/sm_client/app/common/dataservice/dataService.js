@@ -1537,6 +1537,14 @@ class DataService {
     getSupplierHistoryComments ( params ) {
         return this.doPut( 'memo', params );
     }
+    
+    findCorrectiveAction ( params ) {
+        return this.doPut( 'find/correctiveAction', params );
+    }
+
+    findPartCriticality ( params ) {
+        return this.doPut( 'find/partCriticality', params );
+    }
 
     //Corrective Action
     // TODO Remove
@@ -2547,6 +2555,10 @@ class DataService {
         return this.doPut( 'sf/snSetup' );
     }
 
+    saveSnSetup (params) {
+        return this.doPut( 'deviceApproval/saveSnsetup', params  );
+    }
+
     // SFE services
     getSFEWorkOrderList ( params ) {
         return this.doPut( 'sf/getWorkOrderList', params );
@@ -2837,6 +2849,10 @@ class DataService {
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
+    
+    getWitnessTransList ( params ) {
+        return this.doPut( 'sf/witnessTransList', params );
+    }
 
     getTcManageIndentureList ( params ) {
         return this.doPut( '/getTraceableIndenturedView', params );
@@ -2844,6 +2860,10 @@ class DataService {
 
     getTraceableIndenturedLists ( params ) {
         return this.doPut( '/getTraceableIndenturedLists', params );
+    }
+
+    updateGSerialAssign( params ){
+        return this.doPut( '/serial/updateGSerialAssign', params );
     }
 
     static factory ( $q, $http, restService ) {

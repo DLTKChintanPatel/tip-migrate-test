@@ -141,6 +141,9 @@ class CustomerFindFormController {
 
     customerGridClickCancel () {
         this.clearFields();
+        if(parentScope.customerFindFormClickCancel) {
+            parentScope.customerFindFormClickCancel();
+        }
     }
 
     clearFields () {

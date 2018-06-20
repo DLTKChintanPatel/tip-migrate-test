@@ -228,11 +228,13 @@ class PartNumberFindFormController{
         let dataGrid = getGridInstance(this.partNumberListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.partNumberFindFormGridClickOK(selectedRows)
-        
     }
 
     partNumberGridClickCancel(){
         this.clearFields();
+        if(parentScope.partNumberFindFormClickCancel) {
+            parentScope.partNumberFindFormClickCancel();
+        }
     }
 
     clearFields(){
