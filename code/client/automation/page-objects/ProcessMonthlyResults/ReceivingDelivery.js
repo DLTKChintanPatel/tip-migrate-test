@@ -1,4 +1,4 @@
-var processMonthlyResults = require('../ProcessMonthlyResults.js');
+var processMonthlyResults = require('../ProcessMonthlyResults');
 
 var ReceivingDelivery = function () {
     var self = this;

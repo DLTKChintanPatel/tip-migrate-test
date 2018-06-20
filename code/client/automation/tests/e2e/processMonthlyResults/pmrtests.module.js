@@ -13,5 +13,7 @@ module.exports = {
     'AUTO-PMR-087': require(path+'AUTO-PMR-087.module.js'),
     'AUTO-PMR-088': require(path+'AUTO-PMR-088.module.js'),
     'AUTO-PMR-089': require(path+'AUTO-PMR-089.module.js'),
-    'AUTO-PMR-090': require(path+'AUTO-PMR-090.module.js')
+    'AUTO-PMR-090': require(path+'AUTO-PMR-090.module.js'),
+    'AUTO-PMR-091': require(path+'AUTO-PMR-091.module.js'),
+    'AUTO-PMR-092': require(path+'AUTO-PMR-092.module.js')
 }

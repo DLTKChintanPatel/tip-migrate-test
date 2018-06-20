@@ -1,12 +1,10 @@
 //processMonthlyResultsTest.js
 var c = require('../../../tools/CommonTools.js');
+var using = require('jasmine-data-provider');
+var since = require('jasmine2-custom-message');
 var loginPage = require('../../../page-objects/LoginPage.js');
 var topMenu = require('../../../page-objects/TopMenu.js');
 var tipGrid = require('../../../page-objects/TipGrid.js');
-var testList = require('./pmrtests.module');
-var dataList = require('./pmrdata.module');
-var using = require('jasmine-data-provider');
-var since = require('jasmine2-custom-message');
 var processMonthlyResults = require('../../../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 var receivingQuality = require('../../../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
@@ -18,6 +16,8 @@ var oneMonth = require('../../../page-objects/ProcessMonthlyResults/OneMonth.js'
 var threeMonth = require('../../../page-objects/ProcessMonthlyResults/ThreeMonth.js');
 var sixMonth = require('../../../page-objects/ProcessMonthlyResults/SixMonth.js');
 var twelveMonth = require('../../../page-objects/ProcessMonthlyResults/TwelveMonth.js');
+var dataList = require('./pmrdata.module');
+var testList = require('./pmrtests.module');
 
 describe('Process Monthly Results', function() {
 	// beforeAll(function() {
@@ -71,7 +71,7 @@ describe('Process Monthly Results', function() {
                 //     });
                 //     return;
                 // });
-                browser.sleep(2000);
+                browser.sleep(5000);
             });
         });
 
@@ -84,10 +84,9 @@ describe('Process Monthly Results', function() {
             if(test.dataSet == data.dataSet) {
                 if(test.expected.processMonthlyResults.tabs) {
                     it(testId + ' - ' + test.title, function() {
-
-                    using(test.expected.processMonthlyResults.tabs, function(tab, tabName) {
-                        // it(testId + ' - ' + test.title + ' : ' + tabName + ' tab', function() {
+                        using(test.expected.processMonthlyResults.tabs, function(tab, tabName) {
                             eval(processMonthlyResults[(tabName+'Tab')]).click();
+                            if(tab.custom) { eval(tab.custom); }
                             if(tab.fields) { c.validateFields(eval(tabName),tab.fields); }
                             if(tab.checkboxes) { c.validateCheckboxes(eval(tabName),tab.checkboxes); }
                             if(tab.radios) { c.validateCheckboxes(eval(tabName),tab.radios); }
@@ -144,6 +143,65 @@ describe('Process Monthly Results', function() {
             // });
     */
     });
+
+    autopmr091 = function() {
+        receivingDelivery.receivedPiecesField.getAttribute('value').then(function(text) {
+            var piecesTotal = parseInt(text);
+            // console.log('piecesTotal: ', piecesTotal);
+            receivingDelivery.earlyPiecesField.getAttribute('value').then(function(text) {
+                var piecesEarly = parseInt(text);
+                // console.log('piecesEarly: ', piecesEarly);
+                receivingDelivery.latePiecesField.getAttribute('value').then(function(text) {
+                    var piecesLate = parseInt(text);
+                    // console.log('piecesLate: ', piecesLate);
+                    var result = ((piecesTotal - (piecesEarly + piecesLate)) / piecesTotal) * 100;
+                    // console.log('result: ', result);
+                    var expectedResult = (+result.toFixed(2)).toString();
+                    console.log('AUTO-PMR-091 expected result: ', expectedResult);
+                    expect(receivingDelivery.percentOnTimePiecesField.getAttribute('value')).toEqual(expectedResult);
+                });
+            });
+        });
+    };
+
+    autopmr092 = function() {
+        var calculatedReceivedPieces = 0;
+        // console.log("calculatedReceivedPieces set to " + calculatedReceivedPieces);
+        // console.log("Started calculating received pieces");
+        var tg = receivingDelivery.receivingDeliveryGrid;
+        var headers = tg.$('tr.dx-header-row').$$('td');
+        var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+        var actualHeaders = [];
+        var lotQuantityIndex = 0;
+
+        headers.each(function(header) {
+            c.scrollTo(header);
+            header.getText().then(function(text) {
+                actualHeaders.push(text);
+                // console.log('Added header: "'+ text + '"');
+            });
+        }).then(function() {
+            lotQuantityIndex = actualHeaders.indexOf("Lot Quantity");
+            // console.log('lotQuantityIndex: ', lotQuantityIndex);
+            rows.each(function(row, x) {
+                var cells = row.$$('td');
+                cells.each(function(cell, y) {
+                    // console.log("Checking cell at coord: " + x + ", " + y);
+                    if(y == lotQuantityIndex) {
+                        // console.log("Found Lot Quantity column in row " + x);
+                        c.scrollTo(cell);
+                        cell.getText().then(function(text) {
+                            calculatedReceivedPieces += parseInt(text);
+                            // console.log('Expected total now equals: ',calculatedReceivedPieces);
+                        })
+                    }
+                });
+            });
+        }).then(function() {
+            console.log("AUTO-PMR-092 - Expecting receivedPiecesField to equal: " + calculatedReceivedPieces);
+            expect(receivingDelivery.receivedPiecesField.getAttribute('value')).toEqual(calculatedReceivedPieces.toString());
+        });
+    };
 
     // afterEach(function() {
         // Reset page position to avoid element finding errors
