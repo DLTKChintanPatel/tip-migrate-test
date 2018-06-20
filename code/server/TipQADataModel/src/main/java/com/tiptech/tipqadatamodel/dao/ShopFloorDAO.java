@@ -493,18 +493,41 @@ public class ShopFloorDAO extends BaseDAO {
             inst.setSpecInstRev( ( (Number) temp[1] ).longValue() );
             inst.setPartNumber( (String) temp[2] );
             inst.setOperationCode( (String) temp[3] );
-            inst.setSpecInstOrder( ( (Number) temp[4] ).longValue() );
-            inst.setSpecInstMtsn( ( (Number) temp[5] ).longValue() );
+            
+            Number tmpNumValue = (Number)temp[4] ;
+            if(tmpNumValue != null) {
+                inst.setSpecInstOrder(tmpNumValue.longValue());
+            }
+            
+            tmpNumValue = (Number)temp[5] ;
+            if(tmpNumValue != null) {
+                inst.setSpecInstMtsn(tmpNumValue.longValue());
+            }
+            
             inst.setAttachmentGrp( ( (Number) temp[6] ).longValue() );
-            inst.setDateModified( (Date) temp[7] );
+            
+            if(temp[7] != null) {
+                inst.setDateModified( (Date) temp[7] );
+            }
+            
             inst.setWhoModified( (String) temp[8] );
             inst.setRStatus( (String) temp[9] );
             inst.setBusinessUnit( (String) temp[10] );
             inst.setRouteCode( (String) temp[11] );
             inst.setWorkOrder( (String) temp[12] );
-            inst.setStepOrder( ( (Number) temp[13] ).longValue() );
-            inst.setAttachmentGrpViewable( ( (Number) temp[14] ).longValue() );
-            inst.setStepOrderSub( ( (Number) temp[15] ).longValue() );
+            
+            tmpNumValue = (Number)temp[13] ;
+            if(tmpNumValue != null) {
+                inst.setStepOrder(tmpNumValue.longValue());
+            }
+            
+            inst.setAttachmentGrpViewable(((Number) temp[14]).longValue() );
+            
+            tmpNumValue = (Number)temp[15] ;
+            if(tmpNumValue != null) {
+                inst.setStepOrderSub(tmpNumValue.longValue());
+            }
+            
             inst.setSnSpecInstructionsPk( ( (Number) temp[16] ).longValue() );
             inst.setPartRevision( (String) temp[17] );
             response.add( inst );

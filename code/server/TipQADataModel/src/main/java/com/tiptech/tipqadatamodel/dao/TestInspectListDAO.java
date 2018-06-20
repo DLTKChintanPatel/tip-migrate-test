@@ -46,6 +46,24 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
 
         return response;
     }
+
+    public List<TestInspectDTO> getTestInspectList( List<Long> snsn ,List<String> businessUnits) {             
+        List<TestInspectDTO> response = new ArrayList();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.in("snsn", snsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<Object> queryResponse = cr.list();
+        
+        queryResponse.stream().forEach((record) -> {
+            response.add(new TestInspectDTO((SnTransHist)record));
+        });
+
+        return response;
+    }
   
     public List<GOperationToSkill> getGOperationToSkillList(String operation, String businessUnit, String masterBusinessUnit){
         Session session = sessionFactory.getCurrentSession();

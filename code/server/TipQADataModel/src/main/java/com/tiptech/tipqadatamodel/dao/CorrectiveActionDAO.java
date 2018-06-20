@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -168,8 +170,172 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public List<FindFormCorrectiveActionResponseDTO> getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
+        List<FindFormCorrectiveActionResponseDTO> response = new ArrayList<FindFormCorrectiveActionResponseDTO>();
+        
+        if(req.getBusinessUnit() != null) {
+            StringBuilder sql = new StringBuilder(512);
+            sql.append("SELECT CORRECT.CANUMBER, \n");
+            sql.append("CORRECT.CA_PN, \n");
+            sql.append("CORRECT.CA_REC_NUM, ");
+            sql.append("CORRECT.WORK_ORDER, ");
+            sql.append("CORRECT.CA_SUPPLIER, ");
+            sql.append("CORRECT.CA_SUMMARY, ");
+            sql.append("CORRECT.CA_COMMODITY, ");
+            sql.append("CORRECT.CA_FACTORY_CODE, ");
+            sql.append("CORRECT.CA_LOCATION, ");
+            sql.append("CORRECT.CUSTOMER_NUMBER, ");
+            sql.append("CORRECT.CA_DATE_CREAT, ");
+            sql.append("CORRECT.PROCESS_DATE_CLS, ");
+            sql.append("CORRECT.DATE_MODIFIED, ");
+            sql.append("CORRECT.CA_PROJECT, ");
+            sql.append("CORRECT.CA_PROGRAMCODE, ");
+            sql.append("CORRECT.CA_PART_CRITICALITY, ");
+            sql.append("CORRECT.PRODUCT_GROUP, ");
+            sql.append("CORRECT.BUSINESS_UNIT ");
+            sql.append("FROM CORRECT CORRECT ");
+            sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
+            if(req.getCaNumber() != null) {
+                sql.append("AND CORRECT.CANUMBER = :caNumber ");
+            }
+            if(req.getPartNumber() != null) {
+                sql.append("AND CORRECT.CA_PN = :partNumber ");
+            }
+            if(req.getReceiverNumber() != null) {
+                sql.append("AND CORRECT.CA_REC_NUM = :receiverNumber ");
+            }
+            if(req.getWorkOrder() != null) {
+                sql.append("AND CORRECT.WORK_ORDER = :workOrder ");
+            }
+            if(req.getSupplier() != null) {
+                sql.append("AND CORRECT.CA_SUPPLIER = :supplier ");
+            }
+            if(req.getSummary() != null) {
+                sql.append("AND CORRECT.CA_SUMMARY + :summary ");
+            }
+            if(req.getCommodityCode() != null) {
+                sql.append("AND CORRECT.CA_COMMODITY = :commodityCode ");
+            }
+            if(req.getFactoryCode() != null) {
+                sql.append("AND CORRECT.CA_FACTORY_CODE = :factoryCode ");
+            }
+            if(req.getLocationCode() != null) {
+                sql.append("AND CORRECT.CA_LOCATION = :locationCode ");
+            }
+            if(req.getCustomer() != null) {
+                sql.append("AND CORRECT.CUSTOMER_NUMBER = :customer ");
+            }
+            if(req.getDateCreated() != null) {
+                sql.append("AND CAST(CORRECT.CA_DATE_CREAT AS DATE) = :dateCreated ");
+            }
+            if(req.getDateClosed() != null) {
+                sql.append("AND CAST(CORRECT.PROCESS_DATE_CLS AS DATE) = :dateClosed ");
+            }
+            if(req.getDateModified() != null) {
+                sql.append("AND CAST(CORRECT.DATE_MODIFIED AS DATE) = :dateModified ");
+            }
+            if(req.getProject() != null) {
+                sql.append("AND CORRECT.CA_PROJECT = :project ");
+            }
+            if(req.getProgramCode() != null) {
+                sql.append("AND CORRECT.CA_PROGRAMCODE = :programCode ");
+            }
+            if(req.getPartCriticalityCode() != null) {
+                sql.append("AND CORRECT.CA_PART_CRITICALITY = :partCriticalityCode ");
+            }
+            if(req.getProductGroup() != null) {
+                sql.append("AND CORRECT.PRODUCT_GROUP = :productGroup ");
+            }
+                
+            sql.append("ORDER BY CORRECT.CASN \n");
 
-     public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> businessUnitList, List<String> caTypes, QueryOptionsDTO qOptions) {
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            query.setParameter("businessUnit", req.getBusinessUnit());
+            if(req.getCaNumber() != null) {
+                query.setParameter("caNumber", req.getCaNumber());
+            }
+            if(req.getPartNumber() != null) {
+                query.setParameter("partNumber", req.getPartNumber());
+            }
+            if(req.getReceiverNumber() != null) {
+                query.setParameter("receiverNumber", req.getReceiverNumber());
+            }
+            if(req.getWorkOrder() != null) {
+                query.setParameter("workOrder", req.getWorkOrder());
+            }
+            if(req.getSupplier() != null) {
+                query.setParameter("supplier", req.getSupplier());
+            }
+            if(req.getSummary() != null) {
+                query.setParameter("summary", req.getSummary());
+            }
+            if(req.getCommodityCode() != null) {
+                query.setParameter("commodityCode", req.getCommodityCode());
+            }
+            if(req.getFactoryCode() != null) {
+                query.setParameter("factoryCode", req.getFactoryCode());
+            }
+            if(req.getLocationCode() != null) {
+                query.setParameter("locationCode", req.getLocationCode());
+            }
+            if(req.getCustomer() != null) {
+                query.setParameter("customer", req.getCustomer());
+            }
+            if(req.getDateCreated() != null) {
+                query.setParameter("dateCreated", req.getDateCreated());
+            }
+            if(req.getDateClosed() != null) {
+                query.setParameter("dateClosed", req.getDateClosed());
+            }
+            if(req.getDateModified() != null) {
+                query.setParameter("dateModified", req.getDateModified());
+            }
+            if(req.getProject() != null) {
+                query.setParameter("project", req.getProject());
+            }
+            if(req.getProgramCode() != null) {
+                query.setParameter("programCode", req.getProgramCode());
+            }
+            if(req.getPartCriticalityCode() != null) {
+                query.setParameter("partCriticalityCode", req.getPartCriticalityCode());
+            }
+            if(req.getProductGroup() != null) {
+                query.setParameter("productGroup", req.getProductGroup());
+            }
+            
+            List<Object[]> queryResponse = query.list();
+
+            for (Object item[] : queryResponse) {
+                FindFormCorrectiveActionResponseDTO ca = new FindFormCorrectiveActionResponseDTO();
+                ca.setCaNumber((String)item[0]);
+                ca.setPartNumber((String)item[1]);
+                ca.setReceiverNumber((String)item[2]);
+                ca.setWorkOrder((String)item[3]);
+                ca.setSupplier((String)item[4]);
+                ca.setSummary((String)item[5]);
+                ca.setCommodityCode((String)item[6]);
+                ca.setFactoryCode((String)item[7]);
+                ca.setLocationCode((String)item[8]);
+                ca.setCustomer((String)item[9]);
+                ca.setDateCreated((Date)item[10]);
+                ca.setDateClosed((Date)item[11]);
+                ca.setDateModified((Date)item[12]);
+                ca.setProject((String)item[13]);
+                ca.setProgramCode((String)item[14]);
+                ca.setPartCriticalityCode((String)item[15]);
+                ca.setProductGroup((String)item[16]);
+                ca.setBusinessUnit((String)item[17]);
+                response.add(ca);
+            }
+        }
+        
+        return response;
+    }
+    
+    public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> businessUnitList, List<String> caTypes, QueryOptionsDTO qOptions) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
       

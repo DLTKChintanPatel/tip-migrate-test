@@ -39,6 +39,8 @@ import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
@@ -128,7 +130,39 @@ public class ShopFloorController {
         return response;
     }
     
-	
+    @RequestMapping( value = "sf/assignSerialNumbersToWO", method = RequestMethod.PUT )
+    public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.assignSerialNumbersToWO( request );
+            }
+        } catch ( Exception e ) {
+            System.out.println( request.toString() );
+            logger.error( e.getMessage(), e );
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;        
+    }
+
+    @RequestMapping( value = "sf/unassignSerialNumbersFromWO", method = RequestMethod.PUT )
+    public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( @RequestBody SerialAssignRequestDTO request ) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.unassignSerialNumbersFromWO( request );
+            }
+        } catch ( Exception e ) {
+            System.out.println( request.toString() );
+            logger.error( e.getMessage(), e );
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;        
+    }    
+    
+            
     @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
     public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
         SFEClockResponseDTO response = null;

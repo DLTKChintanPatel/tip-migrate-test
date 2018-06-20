@@ -3,7 +3,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -21,6 +20,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -309,6 +309,22 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+
+    public void updateItemMaster(GItemMaster itemMaster) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.update(itemMaster);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
     }
     
     public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, List<String> businessUnits) {
@@ -864,7 +880,7 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
-    public List<String> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT i.ipsn  \n");
         sb.append("FROM ip_record i, ip_transact ism  \n");
@@ -902,12 +918,16 @@ public class ItemDAO extends BaseDAO {
           query.setParameter("dateCode", dateCode);   
         }
 
-        List<String> result = query.getResultList();
+        List<BigDecimal> resultTemp =  (query.getResultList());
+        List<Long> result = new ArrayList<>();
+        for(BigDecimal result1: resultTemp){
+            result.add((result1).longValue());
+        }
         
         return result;
     }
     
-    public List<String> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT n.ncsn  \n");
         sb.append("FROM nonconform n, nc_serial_master nsm  \n");
@@ -945,12 +965,15 @@ public class ItemDAO extends BaseDAO {
           query.setParameter("dateCode", dateCode);   
         }
 
-        List<String> result = query.getResultList();
- 
+        List<BigDecimal> resultTemp =  (query.getResultList());
+        List<Long> result = new ArrayList<>();
+        for(BigDecimal result1: resultTemp){
+            result.add((result1).longValue());
+        }
         return result;
     }
     
-    public List<String> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT r.risn  \n");
         sb.append("FROM ri_record r, ri_transact rsm  \n");
@@ -988,12 +1011,16 @@ public class ItemDAO extends BaseDAO {
           query.setParameter("dateCode", dateCode);   
         }
 
-        List<String> result = query.getResultList();
+        List<BigDecimal> resultTemp =  (query.getResultList());
+        List<Long> result = new ArrayList<>();
+        for(BigDecimal result1: resultTemp){
+            result.add((result1).longValue());
+        }
         
         return result;
     }
     
-    public List<String> getTi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getTi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT t.snsn  \n");
         sb.append("FROM sn_trans_hist t  \n");
@@ -1029,7 +1056,11 @@ public class ItemDAO extends BaseDAO {
           query.setParameter("dateCode", dateCode);   
         }
 
-        List<String> result = query.getResultList();
+        List<BigDecimal> resultTemp =  (query.getResultList());
+        List<Long> result = new ArrayList<>();
+        for(BigDecimal result1: resultTemp){
+            result.add((result1).longValue());
+        }
         
         return result;
     }

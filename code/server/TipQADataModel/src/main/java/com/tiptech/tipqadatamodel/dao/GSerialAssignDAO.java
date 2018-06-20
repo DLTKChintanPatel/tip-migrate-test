@@ -6,11 +6,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
+
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,10 +38,10 @@ public class GSerialAssignDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
-    
-    
+
+
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         StringBuilder sql = new StringBuilder(3800);
@@ -242,4 +244,76 @@ public class GSerialAssignDAO {
 
         return transHistory;
     }
+
+    public boolean checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        boolean includePart = (!StringHelper.isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
+        sql.append("SELECT SERIALNUM " +
+                    " FROM G_SERIAL_ASSIGN " +
+                    " WHERE SERIALNUM = :serialNum " +
+                    " AND (BUSINESS_UNIT = :businessUnit) ");
+        if (includePart) {
+            sql.append(" AND PART_NUMBER = :partNumber ");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        if (includePart) {
+            query.setParameter("partNumber", partNumber);
+        }
+        
+        for (String serialNum: serialNums) {
+            query.setParameter("serialNum", serialNum);
+            List<String> queryResult = query.list();
+            if (queryResult.size() > 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    
+    public GSerialAssign getGSerialAssignRecords(String serialnum,String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        ca.add(Restrictions.eq("partNumber", partNumber));
+        GSerialAssign records = (GSerialAssign) ca.uniqueResult();
+        return records;
+    }
+    
+    public void updateGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.update(gSerialAssign);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
+    }
+    
+    public void addGSerialAssignAudit(GSerialAssignAudit gSerialAssignAudit) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.save(gSerialAssignAudit);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
+    }
+    
 }

@@ -2,6 +2,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
@@ -13,6 +15,7 @@ import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
@@ -24,12 +27,14 @@ import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
+import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "TestInspectController")
@@ -189,6 +194,7 @@ public class TestInspectController {
         }
         return response;
     }
+    
     @RequestMapping(value = "testInspect/getOpenNcSnList", method = RequestMethod.PUT)
     public OpenNcSnListResponseDTO getOpenNcSnList(@RequestBody OpenNcSnListRequestDTO request){
         OpenNcSnListResponseDTO response = null;
@@ -206,4 +212,21 @@ public class TestInspectController {
         
         return response;
     }
+    
+    @RequestMapping(value = "sn/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody
+    SnPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
+        SnPwAdminResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = testInspectService.getPwAdmin();
+            }
+        } catch (Exception e) {
+            response = new SnPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

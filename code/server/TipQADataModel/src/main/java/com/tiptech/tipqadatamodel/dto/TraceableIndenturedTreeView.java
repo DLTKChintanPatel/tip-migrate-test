@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -39,6 +40,8 @@ public class TraceableIndenturedTreeView {
     private String ulHeatCode;
     private String ulTraceCode;
     private BigDecimal ulQuantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date configEffDate;
     private BigDecimal ulBomRev;
     private String systemVersion;
@@ -51,6 +54,8 @@ public class TraceableIndenturedTreeView {
     private String businessUnit;
     private long attachmentGrp;
     private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;
@@ -59,10 +64,19 @@ public class TraceableIndenturedTreeView {
     private String workOrder;
     private String lineReplaceableUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String drawingRev;
     private String drawingNumber;
     private String customerReportable;
+    
+    //added
+    private String partNumber;
+    private String serialNumber;
+    private String partDesc;
+    private String partPlanner;
+    
     
     // from SnLowerLevel
     private long snLowerLevelPk;
@@ -121,6 +135,8 @@ public class TraceableIndenturedTreeView {
     private long componentId;
     private long componentRev;
     private String qaConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateQaConfirmed;
     private String whoQaConfirmed;
     private String supplier;
@@ -128,6 +144,15 @@ public class TraceableIndenturedTreeView {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+
+    public String getPartPlanner() {
+        return partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+  
 
     public Long getKeyId() {
         return keyId;
@@ -895,6 +920,52 @@ public class TraceableIndenturedTreeView {
 
     public void setHasNc(Boolean hasNc) {
         this.hasNc = hasNc;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+    
+    public void setIndenturedData(){
+        
+        if(!StringHelper.isNullorEmpty(this.ulPartNumber)){
+            this.partNumber = this.ulPartNumber;
+        }else if (!StringHelper.isNullorEmpty(this.llPartNumber)){
+            this.partNumber = this.llPartNumber;
+        }
+        
+        if(!StringHelper.isNullorEmpty(this.ulSerialNumber)){
+            this.serialNumber = this.ulSerialNumber;
+        }else if (!StringHelper.isNullorEmpty(this.llSerialNumber)){
+            this.serialNumber = this.llSerialNumber;
+        }
+        
+        if(!StringHelper.isNullorEmpty(this.ulPartPlanner)){
+            this.partPlanner = this.ulPartPlanner;
+        }else if (!StringHelper.isNullorEmpty(this.llPartPlanner)){
+            this.partPlanner = this.llPartPlanner;
+        }
+
     }
     
 }

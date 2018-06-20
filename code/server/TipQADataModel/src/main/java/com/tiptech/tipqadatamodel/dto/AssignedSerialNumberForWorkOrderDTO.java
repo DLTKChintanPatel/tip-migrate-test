@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.util.Date;
 import static java.util.Objects.isNull;
 
@@ -55,11 +56,11 @@ public class AssignedSerialNumberForWorkOrderDTO {
         this.custSerialNumber = (String)element[10];
         this.project = (String)element[11];
         this.contract = (String)element[12];
-        this.contractLine = (!isNull(element[13]))? (Long)element[13]: null;
+        this.contractLine = (!isNull(element[13]))? ((BigDecimal)element[13]).longValueExact() : 0;
         this.assetId = (String)element[14];
         this.customerNumber = (String)element[15];
         this.locateCode = (String)element[16];
-        this.configCreated = (String)element[17];
+        this.configCreated = String.valueOf(element[17]); // Oracle is tossing java.lang.Character cannot be cast to java.lang.String error coming from GSerialAssignDAO
         this.itemType = !isNullorEmpty((String)element[18])? getIemTypeString((String)element[18]) : "";
         this.partDesc = (String)element[19];
     }

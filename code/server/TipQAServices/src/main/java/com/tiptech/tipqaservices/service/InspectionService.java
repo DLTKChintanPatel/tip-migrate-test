@@ -342,30 +342,31 @@ public class InspectionService {
             busUnit = userInfo.getBusinessUnit();
         }
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
-        if ( "T".equals( req.getReinspect() ) ) {
-            List<String> serialList = new ArrayList<>();
-            Set<String> sset = new HashSet();
-            List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder() );
-            if ( ipsnList.size() > 0 ) {
-                List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
-                for ( int i = 0 ; i < list.size() ; i++ ) {
-                    IpTransact t = list.get( i );
-                    sset.add( t.getSerialNum() );
-                }
-                serialList.addAll( sset );
+        Set<String> sset = new HashSet();
+        List<Long> ipsnList = inspectionDAO.getWorkOrderIpsnList( busUnit, req.getWorkOrder() );
+        if ( ipsnList.size() > 0 ) {
+            List<IpTransact> list = transactionDAO.getIpTransactList( busUnit, ipsnList );
+            for ( IpTransact t : list ) {
+                sset.add( t.getSerialNum() );
             }
-            response.setSerialList( serialList );
+        }
+        List<String> serialList = new ArrayList<>();
+        if ( "T".equals( req.getReinspect() ) ) {
+            serialList.addAll( sset );
+            java.util.Collections.sort(serialList);
         } else {
-            List<String> list = new ArrayList<>();
             AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, busUnit, req.getWorkOrder());
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
                 for ( AssignedSerialNumberForWorkOrderDTO item : dto.getAssignedSerialNumberList() ) {
-                    list.add( item.getSerialNum() );
+                    if ( !sset.contains( item.getSerialNum() ) ) {
+                        serialList.add( item.getSerialNum() );
+                    }
                 }
             }
 //            List<String> list = workOrderDAO.getWorkOrderSerialForOp( req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub() );
-            response.setSerialList( list );
+            
         }
+        response.setSerialList( serialList );
         return response;
     }
     
