@@ -1,6 +1,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
@@ -9,17 +10,26 @@ import com.tiptech.tipqadatamodel.dao.SerialDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.updateGSerialAssignRequestDTO;
+import com.tiptech.tipqaservices.dto.updateGSerialAssignResponse;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import org.apache.commons.beanutils.BeanUtils;
 import org.codehaus.plexus.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -55,6 +65,15 @@ public class SerialService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private MemoService memoService;
 
     public SerialListResponseDTO serialDispositionValidation ( SerialDispositionRequestDTO req ) throws Exception {
         String busUnit = req.getBusinessUnit();
@@ -161,6 +180,29 @@ public class SerialService {
 
         }
 
+        return response;
+    }
+    
+    public updateGSerialAssignResponse updateGSerialAssign(updateGSerialAssignRequestDTO req) throws IllegalAccessException, InvocationTargetException, Exception{
+        updateGSerialAssignResponse response = new updateGSerialAssignResponse();
+        
+        GSerialAssign serialAssign = req.getgSerialAssign();
+        
+        if(req.isMemoEdited() == true){
+           long mtsn =  memoService.saveMemo("SN", serialAssign.getBusinessUnit(), req.getMemoText(), serialAssign.getCustSnMtsn());
+           serialAssign.setCustSnMtsn(mtsn);
+        }
+        
+        
+        serialAssign.setRevision((req.getgSerialAssign().getRevision()+1));
+        Date now = dateUtils.getCurrentDBDate();
+        serialAssign.setDateModified(now);
+        GSerialAssignAudit serialAssignAudit = new GSerialAssignAudit();
+        BeanUtils.copyProperties(serialAssignAudit, serialAssign);
+        gSerialAssignDAO.updateGSerialAssign(serialAssign);
+        gSerialAssignDAO.addGSerialAssignAudit(serialAssignAudit);
+        
+        response.setSerialAssign(serialAssign);
         return response;
     }
 

@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -65,6 +67,9 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
@@ -76,6 +81,9 @@ import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
@@ -244,6 +252,12 @@ public class LookupService {
     
     @Autowired
     private StandardRemarkDAO standardRemarkDAO;
+    
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -750,4 +764,17 @@ public class LookupService {
         return response;
     }
     
+    public FindFormCorrectiveActionListResponseDTO getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
+        FindFormCorrectiveActionListResponseDTO response = new FindFormCorrectiveActionListResponseDTO();
+        List<FindFormCorrectiveActionResponseDTO> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
+        response.setCorrectiveActionList(correctiveActionList);
+        return response;
+    }
+
+    public FindFormPartCriticalityListResponseDTO getPartCriticalityList(FindFormPartCriticalityRequestDTO req) {
+        FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
+        List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req);
+        response.setPartCriticalityList(partCriticalityList);
+        return response;
+    }
 }

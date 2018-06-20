@@ -11,9 +11,10 @@ import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormDefectCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListResponseDTO;
@@ -24,6 +25,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
@@ -35,7 +38,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
@@ -52,7 +54,6 @@ import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormDefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
@@ -64,7 +65,6 @@ import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
@@ -83,7 +83,6 @@ import com.tiptech.tipqaservices.service.FactoryService;
 import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
-import static com.tiptech.tipqaweb.controller.ShopFloorController.logger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -114,7 +113,39 @@ public class LookupController {
     
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
-
+    
+    @RequestMapping(value = "/find/correctiveAction", method = RequestMethod.PUT)
+    public @ResponseBody FindFormCorrectiveActionListResponseDTO findCorrectiveActions(@RequestBody FindFormCorrectiveActionRequestDTO req) throws Exception{
+        FindFormCorrectiveActionListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getCorrectiveActionList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindFormCorrectiveActionListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/partCriticality", method = RequestMethod.PUT)
+    public @ResponseBody FindFormPartCriticalityListResponseDTO findPartCriticalities(@RequestBody FindFormPartCriticalityRequestDTO req) throws Exception{
+        FindFormPartCriticalityListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getPartCriticalityList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindFormPartCriticalityListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/find/partNumberList", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO findPartNumbers(@RequestBody FindPartNumberRequestDTO req) throws Exception{
         FindPartNumberResponseDTO response = null;

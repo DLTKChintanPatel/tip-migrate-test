@@ -17,7 +17,7 @@ public class SerialAssignRequestDTO extends RequestDTO {
     private String partRevision;
     private Boolean isAutoAssign;
     private Long lotQuantity;
-    
+    private boolean userAcceptedAllWarnings;
     private List<GSerialAssignDTO> serialAssignments;
 
     public List<GSerialAssignDTO> getSerialAssignments () {
@@ -92,6 +92,14 @@ public class SerialAssignRequestDTO extends RequestDTO {
 
     public void setLotQuantity(Long lotQuantity) {
         this.lotQuantity = lotQuantity;
+    }
+
+    public boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
 
 }

@@ -40,6 +40,8 @@ public class TraceableIndenturedTreeView {
     private String ulHeatCode;
     private String ulTraceCode;
     private BigDecimal ulQuantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date configEffDate;
     private BigDecimal ulBomRev;
     private String systemVersion;
@@ -52,6 +54,8 @@ public class TraceableIndenturedTreeView {
     private String businessUnit;
     private long attachmentGrp;
     private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;
@@ -60,6 +64,8 @@ public class TraceableIndenturedTreeView {
     private String workOrder;
     private String lineReplaceableUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String drawingRev;
     private String drawingNumber;
@@ -69,6 +75,7 @@ public class TraceableIndenturedTreeView {
     private String partNumber;
     private String serialNumber;
     private String partDesc;
+    private String partPlanner;
     
     
     // from SnLowerLevel
@@ -128,6 +135,8 @@ public class TraceableIndenturedTreeView {
     private long componentId;
     private long componentRev;
     private String qaConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateQaConfirmed;
     private String whoQaConfirmed;
     private String supplier;
@@ -135,6 +144,14 @@ public class TraceableIndenturedTreeView {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+
+    public String getPartPlanner() {
+        return partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
   
 
     public Long getKeyId() {
@@ -941,6 +958,12 @@ public class TraceableIndenturedTreeView {
             this.serialNumber = this.ulSerialNumber;
         }else if (!StringHelper.isNullorEmpty(this.llSerialNumber)){
             this.serialNumber = this.llSerialNumber;
+        }
+        
+        if(!StringHelper.isNullorEmpty(this.ulPartPlanner)){
+            this.partPlanner = this.ulPartPlanner;
+        }else if (!StringHelper.isNullorEmpty(this.llPartPlanner)){
+            this.partPlanner = this.llPartPlanner;
         }
 
     }
