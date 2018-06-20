@@ -2830,6 +2830,10 @@ class DataService {
         return this.doPut( '/dv/dmDocumentList', params );
     }
 
+    getDMFamilyViewerList ( params ) {
+        return this.doPut( '/dm/getDocumentFamilyView', params );
+    }
+
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
