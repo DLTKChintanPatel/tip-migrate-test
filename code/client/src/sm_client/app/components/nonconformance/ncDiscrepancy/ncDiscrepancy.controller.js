@@ -483,7 +483,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     handleCaSearch() {
-        openCorrectiveActionFindForm(this);
+        openCorrectiveActionFindForm(this, 'NC');
     }
 
     correctiveActionFindFormGridClickOK(row) {

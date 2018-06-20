@@ -5,8 +5,6 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 var parentScope = {};
 
-//TODO Not used as of 4/6/2018, remove this all if still not used in a year.
-
 class ProductGroupFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'productGroupFindForm';
@@ -116,6 +114,9 @@ class ProductGroupFindFormController{
 
     productGroupGridClickCancel(){
         this.clearFields();
+        if(parentScope.productGroupFindFormClickCancel) {
+            parentScope.productGroupFindFormClickCancel();
+        }
     }
 
     clearFields(){
