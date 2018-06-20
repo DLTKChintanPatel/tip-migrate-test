@@ -485,7 +485,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
     handleCaSearch() {
         angular.element('#correctiveActionQuery').modal('show');
-        openCorrectiveActionFindForm(this, 'NC');
+        let ncTypeToLimitTo = null;
+        if(this.ncType.useTypeToCaTypeRel === 'T') {
+            ncTypeToLimitTo = this.ncType.typeCode;
+        }
+        openCorrectiveActionFindForm(this, 'NC', ncTypeToLimitTo);
     }
 
     correctiveActionFindFormGridClickOK(row) {
@@ -743,7 +747,6 @@ class ncDiscrepancyController extends NonconformanceController {
         
         if((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
             let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
-            console.log(`allowCaAssociation: ${this.ncType.allowCaAssociation}`);
             this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
             this.lookUpUIElementById.canumber.showSearch = allowCaNumberEdit;
         }

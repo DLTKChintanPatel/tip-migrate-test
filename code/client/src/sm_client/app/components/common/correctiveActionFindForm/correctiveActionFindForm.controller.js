@@ -99,7 +99,8 @@ class CorrectiveActionFindFormController{
             programCode: this.findForm.programCode || null,
             partCriticalityCode: this.findForm.partCriticalityCode || null,
             productGroup: this.findForm.productGroup || null,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            ncTypeToLimitTo: ncTypeToLimitTo
         };
 
         this.dataService.findCorrectiveAction(params).then(data =>{
@@ -452,11 +453,12 @@ class CorrectiveActionFindFormController{
     }
 }
 
-export function openCorrectiveActionFindForm(pageScope, type){
+export function openCorrectiveActionFindForm(pageScope, type, ncType){
     angular.element('#correctiveActionQuery').modal('show');
     angular.element('#correctiveActionQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
+    ncTypeToLimitTo = ncType || null;
 }
 
 export default CorrectiveActionFindFormController;
