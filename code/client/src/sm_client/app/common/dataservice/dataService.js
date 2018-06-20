@@ -2837,6 +2837,10 @@ class DataService {
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
+    
+    getWitnessTransList ( params ) {
+        return this.doPut( 'sf/witnessTransList', params );
+    }
 
     getTcManageIndentureList ( params ) {
         return this.doPut( '/getTraceableIndenturedView', params );

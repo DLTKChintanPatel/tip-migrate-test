@@ -88,7 +88,7 @@
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
+                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
                         </datalist>
@@ -231,7 +231,7 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
         </div>
-        <div class="col-md-3 col-sm-3 ">
+        <div class="col-sm-3 pull-right">
             <!-- enable -->
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <!-- disabled -->
@@ -734,7 +734,7 @@
                                 <label>{{ vm.vari[0].LOGIN_ID }}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" id="witnessLoginId" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()" class="form-control">
+                                <input type="text" id="witnessLoginId" class="form-control" ng-model="vm.witnessLoginId" ng-blur="vm.checkWitnessLogin()" >
                             </div>
                             <div class="col-sm-2">
                                 <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -745,7 +745,8 @@
                         </div>
                     </div>
                     <div ng-hide="vm.witnessAuthenticated">
-                        <!-- <iframe src="https://www.bing.com" style="width:100%; height:300px">
+                        <iframe><p>remove this line for the real iframe</p>
+                            <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                             <p>Your browser does not support iframes.</p>
                         </iframe> -->
                     </div>
@@ -758,16 +759,35 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
-                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
-                        <textarea  class="form-control" rows="6" ng-model="vm.witnessComments" ng-disabled="true" ng-change="TODO vm.updateResultText()"></textarea>
-                        <attachmentbar class="dropdown" settings="vm.witnessCommentAttachmentSettings" ng-disabled="true" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
+                        <span>
+                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                            <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" ng-disabled="!vm.witnessAuthenticated" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                            <!-- <span>
+                                <label class="wrap-lablel" style="width:95px">{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                                <label ng-click="vm.openZoomMemoForm(vm.disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </span>
+                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardTextModalValue"></textarea> -->
+                </div>
+                    <div class="row margin-btn-rows">
+                    <div class="col-sm-4">
+                        <label class="ng-binding">Witness Quantity</label>
+                        <input type="number" id="witnessQuantity" readonly="vm.domain.selectedWorkOrderData.woSerialCount!=0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
+                    </div>
+                    <div class="col-sm-4" style="padding-top:25px">
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount==0 || !vm.witnessAuthenticated || vm.assignedSerialNumbers.length == 0" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                    </div>
+                    <div class="col-sm-4" style="padding-top:25px">
+                        <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.witnessAuthenticated" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
-            </div>
+            <!-- <div class="modal-footer">                
+            </div> -->
         </div>
     </div>
 </div>
@@ -785,5 +805,66 @@
     </div>
 </div>
 
+<!-- Serial Number Completion Modal -->
+<div class="modal" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].Allocated_SN_FROM_WO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="witnessSerialPartNumber" ng-model="vm.partNumber" ng-readonly="true">
+                    </div>
+                    <div class="col-xs-6">
+                        <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="witnessSerialWorkOrder" ng-model="vm.woNumber" ng-readonly="true">
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{vm.vari[0].UNASSIGNED}}</label>
+                        <select style="width:100%" id="witnessUnassignedSerial" size="15" multiple >
+                            <option ng-repeat="options in vm.nonWitnessSerialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.witnessSnCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.witnessSnCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.witnessSnCompletionRight()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.witnessSnCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label >{{vm.vari[0].ASSIGNED}}</label>
+                        <select style="width:100%" id="witnessAssignedSerial" size="15" multiple>
+                            <option ng-repeat="options in vm.witnessSerialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="witnessInputSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.witnessInputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="vm.cancelWitnessTransChange()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" ng-disabled="vm.assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.tempSaveWitnessTransList()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>

@@ -509,6 +509,10 @@ class ipInspectInspectService {
         return this.dataService.setInsertCommonCriteria( params ).then( result => result.data );
     }
 
+    findCommonCriteriaIpList(params){
+        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+    }
+
     static factory ( dataService, $q ) {
         return new ipInspectInspectService( dataService, $q );
     }

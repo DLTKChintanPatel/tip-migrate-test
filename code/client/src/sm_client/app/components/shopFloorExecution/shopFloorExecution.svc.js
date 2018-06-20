@@ -9,6 +9,9 @@ class ShopFloorExecutionService {
     validateUserSkillLevelForOperation ( request ) {
         return this.dataService.validateUserSkillLevelForOperation( request ).then( result => result.data );
     }
+    getWitnessTransList(params){
+        return this.dataService.getWitnessTransList(params).then(result).then(result => result.data);
+    }
 
     getOpListGridColumns ( lang ) {
         let columns = [
