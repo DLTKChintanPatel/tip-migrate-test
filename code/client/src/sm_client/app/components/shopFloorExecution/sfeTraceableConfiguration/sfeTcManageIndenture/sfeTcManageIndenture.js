@@ -18,7 +18,7 @@ import tcManageIndentureConfig from './sfeTcManageIndentureConfig/sfeTcManageInd
 import template from './sfeTcManageIndenture.html!text';
 import controller from '../../../traceableconfiguration/tcManageIndenture/tcManageIndenture.controller';
 
-import 'orgchart';
+// import 'orgchart';
 
 let tcManageIndentureComponent = function () {
     return {

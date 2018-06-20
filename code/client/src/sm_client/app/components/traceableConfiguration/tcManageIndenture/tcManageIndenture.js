@@ -18,7 +18,7 @@ import tcManageIndentureComponent from './tcManageIndenture.component';
 import tcManageIndentureService from './tcManageIndenture.svc';
 
 //import * as orgchart from 'orgchart'; 
-import 'orgchart'
+// import 'orgchart'
 
 let tcManageIndenture = angular.module( 'tcManageIndenture', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',tcManageIndentureIp.name,
