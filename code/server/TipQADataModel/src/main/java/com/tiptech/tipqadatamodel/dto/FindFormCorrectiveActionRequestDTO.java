@@ -15,7 +15,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class FindFormCorrectiveActionRequestDTO {
+public class FindFormCorrectiveActionRequestDTO extends BaseRequestDTO {
     
     private String caNumber;
     private String partNumber;
@@ -191,7 +191,7 @@ public class FindFormCorrectiveActionRequestDTO {
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {
-            String message = "Find Part Number request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            String message = "Find Corrective Action request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }
         result = true;
