@@ -349,14 +349,14 @@
                         </ul>
 
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].DEV_ENVIRONMENT==TRUE">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT!==PROD">
                         <a ui-sref="app.documentviewer.documentviewerquery">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DOCUMENT_VIEWER}}</span>
                         </a>
                     </li>
 					
-					<li class="nav-item" ng-if="vm.vari[0].DEV_ENVIRONMENT==TRUE">
+					<li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT!==PROD">
                         <a ui-sref="app.deviceapproval">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DEVICE_APPROVAL}}</span>
