@@ -205,9 +205,9 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         this.witnessCommentAttachSettings = {
-            "isViewOnly":          !this.witnessAuthenticated,
+            "isViewOnly":          true,
             "moduleType":          "G",
-            "canInsertAttachment": !this.witnessAuthenticated,
+            "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -217,7 +217,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         this.setupAttachBars( this.resultsAttachSettings );
-        this.setupAttachBars( this.witnessCommentAttachmentSettings)    }
+        this.setupAttachBars( this.witnessCommentAttachSettings)    }
 
     disableSubMenu ( thisScope ) {
         $log.info( "disableSubMenu" );
@@ -1533,19 +1533,19 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openNcWarningModalClickYes () {
-        angular.element( "#openNcWarningModal" ).modal( "hide" );
-            let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList')
-            if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) ) {
-            this.clockOnOrClockOff( false );
-            } else if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.clockState.operationCode ) ) {
-                this.clockOffPreviousClockOnOperation();
-            } else if ( (hasOpenNcList && this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) )|| this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
-                this.clockOnOrClockOff( true );
-                this.domain.currentOperationInfo.isOperationEditable = true;
-                this.domain.currentOperationInfo.isOperationReadOnly = false;
-            }
+    angular.element( "#openNcWarningModal" ).modal( "hide" );
+        let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList')
+        if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) ) {
+        this.clockOnOrClockOff( false );
+        } else if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.clockState.operationCode ) ) {
+            this.clockOffPreviousClockOnOperation();
+        } else if ( (hasOpenNcList && this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) )|| this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
+            this.clockOnOrClockOff( true );
+            this.domain.currentOperationInfo.isOperationEditable = true;
+            this.domain.currentOperationInfo.isOperationReadOnly = false;
         }
     }
+    
     
 
     openNcWarningModalClickNo () {
@@ -2585,6 +2585,7 @@ class ShopFloorExecutionController extends ComponentController {
         }else if(this.witnessQuantity > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)){
             this.witnessQuantity = (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg);
         }
+    }
 
     loadCustomElements () {
         this.sortableOptionsCustomDataCaptureView = {
