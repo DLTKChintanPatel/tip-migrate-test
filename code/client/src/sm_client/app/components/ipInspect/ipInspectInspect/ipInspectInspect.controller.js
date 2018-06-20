@@ -13,6 +13,7 @@ class IpInspectInspectController extends IpInspectController {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
 
+        this.state = $state;
         this.ipInspectService = ipInspectInspectService;
         this.ipInspectInspectionGridContainer = 'ipInspectInspectionGridContainer';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
@@ -281,6 +282,15 @@ class IpInspectInspectController extends IpInspectController {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.serialNumber = args.value;
+                    self.setHasChanged();
+                    self.recordEdited = true;
+                };
+            }
+
+            if ( e.dataField == "piece" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.piece = args.value;
                     self.setHasChanged();
                     self.recordEdited = true;
                 };
@@ -732,7 +742,7 @@ class IpInspectInspectController extends IpInspectController {
                                         this.warningMessage = data2.message;
                                         angular.element( "#ipInspectWarn" ).modal( "show" );
                                     } else {
-                                        data.ipCrit.forEach( row =>{
+                                        data2.ipCrit.forEach( row =>{
                                             row.passQty = 0;
                                             row.failQty = 0;
                                             this.ipInspectInspectionGridData.splice( this.selectedRowIndex++, 0, row );
@@ -1268,6 +1278,7 @@ class IpInspectInspectController extends IpInspectController {
 
     resetToOrig () {
         $log.info( "resetToOrig" );
+        this.getInspectionData();
     }
 
     recalculateRowOrder () {

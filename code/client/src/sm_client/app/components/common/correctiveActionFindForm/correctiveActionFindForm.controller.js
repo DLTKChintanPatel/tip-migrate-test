@@ -2,13 +2,24 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-var parentScope = {};
-var mouduleType = "";
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 
-//Possible module Types (NC, NC_Cause, CA, CH, SPR)
+var parentScope = {};
+var moduleType = "";
 
 class CorrectiveActionFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
+        this.$state = $state
         this.name = 'correctiveActionFindForm';
         this.dataService = dataService
         this.correctiveActionListGridContainer = 'correctiveActionListGridContainer'
@@ -244,12 +255,187 @@ class CorrectiveActionFindFormController{
         this.findForm = {};
         this.correctiveActionRowData = {};
     }
+
+    queryPartNumber() {
+        this.handleQuery('partNumberQuery');
+        openPartNumberFindForm(this, true);
+    }
+
+    queryReceiverNumber() {
+        this.handleQuery('receiverQuery');
+        openReceiverFindForm(this);
+    }
+
+    queryWorkOrder() {
+        this.handleQuery('WorkOrderFind');
+        openWorkOrderFindForm(this, null, null);
+    }
+
+    querySupplier() {
+        this.handleQuery('supplierQuery');
+        openSupplierFindForm(this);
+    }
+
+    queryCommodityCode() {
+        this.handleQuery('commodityQuery');
+        openCommodityFindForm(this);
+    }
+
+    queryFactoryCode() {
+        this.handleQuery('factoryQuery');
+        openFactoryFindForm(this, moduleType);
+    }
+
+    queryLocationCode() {
+        this.handleQuery('locationQuery');
+        openLocationFindForm(this, { moduleType: moduleType });
+    }
+
+    queryCustomer() {
+        this.handleQuery('customerQuery');
+        openCustomerFindForm(this, moduleType);
+    }
+
+    queryProject() {
+        this.handleQuery('projectQuery');
+        openProjectFindForm(this, null);
+    }
+
+    queryProgramCode() {
+        this.handleQuery('programQuery');
+        openProgramFindForm(this, null);
+    }
+
+    queryProductGroup() {
+        this.handleQuery('productGroupQuery');
+        openProductGroupFindForm(this);
+    }
+
+    partNumberFindFormGridClickOK(rows) {
+        this.partNumber = this.singleValueFromArray(rows, 'partNumber');
+        this.handleOK('partNumberQuery');
+    }
+
+    receiverFindFormGridClickOK(row) {
+        this.receiverNumber = this.valueFromRow(row, 'receiverNum');
+        this.handleOK('receiverQuery');
+    }
+
+    selectWorkOrderFind(row) {
+        this.findForm.workOrder = this.valueFromRow(row, 'workOrder');
+        this.handleOK('WorkOrderFind');
+    }
+
+    supplierFindFormGridClickOK(row) {
+        this.findForm.supplier = this.valueFromRow(row, 'supplierNumber');
+        this.handleOK('supplierQuery');
+    }
+
+    commodityFindFormGridClickOK(rows) {
+        this.commodityCode = this.singleValueFromArray(rows, 'commRefNum');
+        this.handleOK('commodityQuery');
+    }
+
+    factoryFindFormGridClickOK(rows) {
+        this.factoryCode = this.singleValueFromArray(rows, 'factoryCode');
+        this.handleOK('factoryQuery');
+    }
+
+    locationFindFormGridClickOK(rows) {
+        this.locationCode = this.singleValueFromArray(rows, 'locateCode');
+        this.handleOK('locationQuery');
+    }
+
+    customerFindFormGridClickOK(rows) {
+        this.customer = this.singleValueFromArray(rows, 'customer');
+        this.handleOK('customerQuery');
+    }
+
+    projectFindFormGridClickOK(rows) {
+        this.project = this.singleValueFromArray(rows, 'project');
+        this.handleOK('projectQuery');
+    }
+
+    programFindFormGridClickOK(rows) {
+        this.programCode = this.singleValueFromArray(rows, 'programCode');
+        this.handleOK('programQuery');
+    }
+
+    productGroupFindFormGridClickOK(rows) {
+        this.productGroup = this.singleValueFromArray(rows, 'productGroup');
+        this.handleOK('productGroupQuery');
+    }
+
+    partNumberFindFormClickCancel() {
+        this.handleCancel('partNumberQuery');
+    }
+
+    receiverFindFormClickCancel() {
+        this.handleCancel('receiverQuery');
+    }
+
+    workOrderFindFormClickCancel() {
+        this.handleCancel('WorkOrderFind');
+    }
+
+    supplierFindFormClickCancel() {
+        this.handleCancel('supplierQuery');
+    }
+
+    commodityFindFormClickCancel() {
+        this.handleCancel('commodityQuery');
+    }
+
+    factoryFindFormClickCancel() {
+        this.handleCancel('factoryQuery');
+    }
+
+    locationFindFormClickCancel() {
+        this.handleCancel('locationQuery');
+    }
+
+    customerFindFormClickCancel() {
+        this.handleCancel('customerQuery');
+    }
+
+    projectFindFormClickCancel() {
+        this.handleCancel('projectQuery');
+    }
+
+    programFindFormClickCancel() {
+        this.handleCancel('programQuery');
+    }
+
+    productGroupFindFormClickCancel() {
+        this.handleCancel('productGroupQuery');
+    }
+
+    handleQuery(id) {
+        angular.element(`#${id}`).modal('show');
+    }
+
+    handleOK(id) {
+        angular.element(`#${id}`).modal('hide');
+    }
+
+    handleCancel(id) {
+        angular.element(`#${id}`).modal('hide');
+    }
+
+    valueFromRow(row, field) {
+        return row && row[field] != undefined && row[field] != null ? row[field] : "";
+    }
+
+    singleValueFromArray(array, field) {
+        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
+    }
 }
 
-export function openCorrectiveActionFindForm(pageScope){
+export function openCorrectiveActionFindForm(pageScope, type){
     angular.element('#correctiveActionQuery').modal('show');
     angular.element('#correctiveActionQueryTab').trigger('click');
     parentScope = pageScope;
+    moduleType = type;
 }
 
 export default CorrectiveActionFindFormController;
