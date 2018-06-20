@@ -485,11 +485,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
     handleCaSearch() {
         angular.element('#correctiveActionQuery').modal('show');
-        let ncTypeToLimitTo = null;
         if(this.ncType.useTypeToCaTypeRel === 'T') {
-            ncTypeToLimitTo = this.ncType.typeCode;
+            openCorrectiveActionFindForm(this, 'NC', this.ncType.typeCode);
+        } else {
+            openCorrectiveActionFindForm(this, 'NC', null);
         }
-        openCorrectiveActionFindForm(this, 'NC', ncTypeToLimitTo);
     }
 
     correctiveActionFindFormGridClickOK(row) {
