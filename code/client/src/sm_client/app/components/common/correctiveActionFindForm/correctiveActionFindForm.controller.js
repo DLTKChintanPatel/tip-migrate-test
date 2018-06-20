@@ -312,12 +312,12 @@ class CorrectiveActionFindFormController{
     }
 
     partNumberFindFormGridClickOK(rows) {
-        this.partNumber = this.singleValueFromArray(rows, 'partNumber');
+        this.findForm.partNumber = this.singleValueFromArray(rows, 'partNumber');
         this.handleOK('partNumberQuery');
     }
 
     receiverFindFormGridClickOK(row) {
-        this.receiverNumber = this.valueFromRow(row, 'receiverNum');
+        this.findForm.receiverNumber = this.valueFromRow(row, 'receiverNum');
         this.handleOK('receiverQuery');
     }
 
@@ -332,37 +332,37 @@ class CorrectiveActionFindFormController{
     }
 
     commodityFindFormGridClickOK(rows) {
-        this.commodityCode = this.singleValueFromArray(rows, 'commRefNum');
+        this.findForm.commodityCode = this.singleValueFromArray(rows, 'commRefNum');
         this.handleOK('commodityQuery');
     }
 
     factoryFindFormGridClickOK(rows) {
-        this.factoryCode = this.singleValueFromArray(rows, 'factoryCode');
+        this.findForm.factoryCode = this.singleValueFromArray(rows, 'factoryCode');
         this.handleOK('factoryQuery');
     }
 
     locationFindFormGridClickOK(rows) {
-        this.locationCode = this.singleValueFromArray(rows, 'locateCode');
+        this.findForm.locationCode = this.singleValueFromArray(rows, 'locateCode');
         this.handleOK('locationQuery');
     }
 
     customerFindFormGridClickOK(rows) {
-        this.customer = this.singleValueFromArray(rows, 'customer');
+        this.findForm.customer = this.singleValueFromArray(rows, 'customer');
         this.handleOK('customerQuery');
     }
 
     projectFindFormGridClickOK(rows) {
-        this.project = this.singleValueFromArray(rows, 'project');
+        this.findForm.project = this.singleValueFromArray(rows, 'project');
         this.handleOK('projectQuery');
     }
 
     programFindFormGridClickOK(rows) {
-        this.programCode = this.singleValueFromArray(rows, 'programCode');
+        this.findForm.programCode = this.singleValueFromArray(rows, 'programCode');
         this.handleOK('programQuery');
     }
 
     productGroupFindFormGridClickOK(rows) {
-        this.productGroup = this.singleValueFromArray(rows, 'productGroup');
+        this.findForm.productGroup = this.singleValueFromArray(rows, 'productGroup');
         this.handleOK('productGroupQuery');
     }
 
@@ -416,17 +416,29 @@ class CorrectiveActionFindFormController{
 
     handleOK(id) {
         angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#correctiveActionQuery').modal('show');
+            angular.element('#correctiveActionQueryTab').trigger('click');
+        }, 1);
     }
 
     handleCancel(id) {
         angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#correctiveActionQuery').modal('show');
+            angular.element('#correctiveActionQueryTab').trigger('click');
+        }, 1);
     }
 
     valueFromRow(row, field) {
+        console.log(`Got row value ${row[field]} from field ${field}`);
         return row && row[field] != undefined && row[field] != null ? row[field] : "";
     }
 
     singleValueFromArray(array, field) {
+        if(array.length > 0) {
+            console.log(`Got row value ${array[0][field]} from field ${field}`);
+        }
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 }
