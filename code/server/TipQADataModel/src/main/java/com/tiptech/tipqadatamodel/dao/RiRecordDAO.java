@@ -215,6 +215,17 @@ public class RiRecordDAO extends BaseDAO{
       RiRecord siRecord = (RiRecord) cr.uniqueResult();
       return siRecord;
     }
+    
+    public  List<RiRecord> getSiRecordByRisn(List<Long> risn,List<String> businessUnits){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add(Restrictions.in("risn", risn));
+      cr.add(Restrictions.in("businessUnit", businessUnits));
+      //cr.add(Restrictions.eq("inspOrigin", "S"));
+      cr.add(Restrictions.eq("RStatus", "A"));
+      List<RiRecord> siRecord = (List<RiRecord>) cr.list();
+      return siRecord;
+    }
      
      
     public Boolean createSIRecord(RiRecord siRecord) throws Exception{

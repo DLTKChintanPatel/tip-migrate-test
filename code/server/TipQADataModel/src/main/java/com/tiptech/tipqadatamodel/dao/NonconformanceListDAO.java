@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -13,16 +14,265 @@ import java.util.Map;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "NonconformanceListDAO")
 @Transactional
 public class NonconformanceListDAO extends BaseDAO {
-
+    
     final static Logger logger = LogManager.getLogger(NonconformanceListDAO.class);
+    
+    public List<Nonconform> getNonconformList( String businessUnit, String workOrder, String operation, Long stepOrder, Long stepOrderSub ) {
+        StringBuilder sql = new StringBuilder(3072);
+        sql.append("SELECT NCSN, \n" );
+        sql.append("NC_PN, \n" );
+        sql.append("NC_STATUS, \n" );
+        sql.append("NC_TYPE, \n" );
+        sql.append("NC_TYPE_REV, \n" );
+        sql.append("NC_SUPPLIER, \n" );
+        sql.append("NC_DATE_DIS, \n" );
+        sql.append("NCNUMBER, \n" );
+        sql.append("MOD_LINK_SN, \n" );
+        sql.append("NC_WHO_RESP, \n" );
+        sql.append("NC_DEPT_RESP, \n" );
+        sql.append("NC_SUMMARY, \n" );
+        sql.append("NC_PN_COST, \n" );
+        sql.append("NC_QTY_NC, \n" );
+        sql.append("NC_LOT_QTY, \n" );
+        sql.append("NC_QTY_INSP, \n" );
+        sql.append("NC_DATE_CREAT, \n" );
+        sql.append("NC_PO, \n" );
+        sql.append("NC_LN, \n" );
+        sql.append("NC_REC_NUM, \n" );
+        sql.append("NC_INSPECTOR, \n" );
+        sql.append("NC_SUP_PN, \n" );
+        sql.append("NC_DRAW_NUM, \n" );
+        sql.append("NC_DRAW_REV, \n" );
+        sql.append("NC_DATE_PRE, \n" );
+        sql.append("NC_DATE_CLS, \n" );
+        sql.append("NC_SERIALS, \n" );
+        sql.append("NC_BUYER, \n" );
+        sql.append("NC_COMMODITY, \n" );
+        sql.append("NC_CONTRACT, \n" );
+        sql.append("NC_PROJECT, \n" );
+        sql.append("NC_PRIORITY, \n" );
+        sql.append("NC_REV, \n" );
+        sql.append("MOD_LINK_FROM, \n" );
+        sql.append("NC_PROGRAMCODE, \n" );
+        sql.append("NC_LOCATION, \n" );
+        sql.append("PATTERN_FORMAT, \n" );
+        sql.append("NC_DATE_CCA, \n" );
+        sql.append("NC_FACTORY_CODE, \n" );
+        sql.append("NC_PN_REV, \n" );
+        sql.append("SUPPLIER_RATE_QTY, \n" );
+        sql.append("TYPE_SR_CLASS, \n" );
+        sql.append("NC_FAIL_CHAIN, \n" );
+        sql.append("NC_FAIL_CHAIN_LVL, \n" );
+        sql.append("NC_REFERENCE_DOC, \n" );
+        sql.append("EDIT_SERIALS, \n" );
+        sql.append("NC_DATE_APPR, \n" );
+        sql.append("WHO_MODIFIED, \n" );
+        sql.append("DATE_MODIFIED, \n" );
+        sql.append("OPERATION_CODE, \n" );
+        sql.append("MANUFACTURER, \n" );
+        sql.append("MOD_LINK_BROKEN, \n" );
+        sql.append("DUE_DATE, \n" );
+        sql.append("POPUP_COMPLETE, \n" );
+        sql.append("NEXT_ESC_DATE, \n" );
+        sql.append("LAST_ESC_LOGINID, \n" );
+        sql.append("PLANNER, \n" );
+        sql.append("PROCESS_CODE, \n" );
+        sql.append("WORK_CENTER, \n" );
+        sql.append("BUSINESS_UNIT, \n" );
+        sql.append("CUSTOMER_NUMBER, \n" );
+        sql.append("REVISION, \n" );
+        sql.append("NC_END_ITEM_SN, \n" );
+        sql.append("APPROVAL_MTSN, \n" );
+        sql.append("ATTACH_GRP_APPR, \n" );
+        sql.append("RELEASE_NUM, \n" );
+        sql.append("LOT_NUMBER, \n" );
+        sql.append("WORK_ORDER, \n" );
+        sql.append("ORIGINATING_WORK_ORDER, \n" );
+        sql.append("NC_MODEL_NUMBER, \n" );
+        sql.append("FRACAS_IDENTIFIER, \n" );
+        sql.append("NC_DOCUMENT_PRIORITY, \n" );
+        sql.append("IS_IDENT_POPUP_REVISED, \n" );
+        sql.append("IS_APPROVAL_TEXT_REVISED, \n" );
+        sql.append("IS_APPROVAL_ATTACHMENT_REVISED, \n" );
+        sql.append("IS_KEY_DATA_MODIFIED, \n" );
+        sql.append("SITE_CODE, \n" );
+        sql.append("CUSTOMER_NCNUMBER, \n" );
+        sql.append("HEAT_CODE, \n" );
+        sql.append("TRACE_CODE, \n" );
+        sql.append("TASK_PLAN_COMPLETE, \n" );
+        sql.append("DM_DOC_REV, \n" );
+        sql.append("NC_LOT_CONTROLLED, \n" );
+        sql.append("NC_PART_CRITICALITY, \n" );
+        sql.append("MFG_PART_NUMBER, \n" );
+        sql.append("PART_FAMILY, \n" );
+        sql.append("PRODUCT_GROUP, \n" );
+        sql.append("PRODUCT_SUBGROUP, \n" );
+        sql.append("ESCSN, \n" );
+        sql.append("WORK_SUPERVISOR, \n" );
+        sql.append("DATE_CHECKED_IN, \n" );
+        sql.append("DATE_CHECKED_OUT, \n" );
+        sql.append("DATE_RELEASED, \n" );
+        sql.append("CHECKED_IN_BY, \n" );
+        sql.append("CHECKED_OUT_BY, \n" );
+        sql.append("RELEASED_BY, \n" );
+        sql.append("PHYS_ACCOUNT_MTSN, \n" );
+        sql.append("CHECKED_STATUS, \n" );
+        sql.append("SALES_ORDER_NUMBER, \n" );
+        sql.append("SALES_ORDER_LINE_NUMBER, \n" );
+        sql.append("NC_TOOL_NUM, \n" );
+        sql.append("GT_COMM_REF_NUM, \n" );
+        sql.append("ASSOC_WORK_ORDER_ADDED, \n" );
+        sql.append("ASSOC_RECEIVER_ADDED, \n" );
+        sql.append("STEP_ORDER, \n" );
+        sql.append("STEP_ORDER_SUB, \n" );
+        sql.append("NONCONFORM_PK, \n" );
+        sql.append("PART_EXTENDED_COST, \n" );
+        sql.append("HOLD_OPERATION_CODE, \n" );
+        sql.append("HOLD_STEP_ORDER, \n" );
+        sql.append("HOLD_STEP_ORDER_SUB, \n" );
+        sql.append("REWORK_OPERATION_CODE, \n" );
+        sql.append("REWORK_STEP_ORDER, \n" );
+        sql.append("REWORK_STEP_ORDER_SUB, \n" );
+        sql.append("BIN_LOCATION_CODE, \n" );
+        sql.append("HOST_ORGANIZATION \n" );
+        sql.append("FROM NONCONFORM \n" );
+        sql.append("WHERE WORK_ORDER = :wo \n" );
+        sql.append("AND BUSINESS_UNIT = :bu \n" );
+        sql.append("AND ( \n" );
+        sql.append("(OPERATION_CODE = :op \n" );
+        sql.append("AND STEP_ORDER = :step \n" );
+        if ( stepOrderSub != null ) {
+            sql.append("AND STEP_ORDER_SUB = :step_sub \n");
+        }
+        sql.append( ") OR \n" );
+        sql.append("(HOLD_OPERATION_CODE = :op \n" );
+        sql.append("AND HOLD_STEP_ORDER = :step \n" );
+        if ( stepOrderSub != null ) {
+            sql.append("AND HOLD_STEP_ORDER_SUB = :step_sub \n" );
+        }
+        sql.append(") OR  \n" );
+        sql.append("(REWORK_OPERATION_CODE = :op \n" );
+        sql.append("AND REWORK_STEP_ORDER = :step \n" );
+        if ( stepOrderSub != null ) {
+            sql.append("AND REWORK_STEP_ORDER_SUB = :step_sub \n");
+        }
+        sql.append( ")) \n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity( Nonconform.class );
+
+        //Add parameters in:
+        query.setParameter( "wo", workOrder );
+        query.setParameter( "bu", businessUnit );
+        query.setParameter( "op", operation );
+        query.setParameter( "step", stepOrder );
+        if ( stepOrderSub != null ) {
+            query.setParameter( "step_sub", stepOrderSub );
+        }
+        
+        List<Nonconform> list = query.list();
+        return list;
+    }
+    
+    public List<String> getNonconformanceSerialList( List<String> businessUnits, String workOrder, String operation, Long stepOrder, Long stepOrderSub, String nextOperation, Long nextStepOrder, Long nextStepOrderSub ) {
+        StringBuffer sb = new StringBuffer(2048);
+        
+        sb.append( "SELECT DISTINCT S.SN \n" );
+        sb.append( "FROM NC_SERIAL_MASTER S \n" );
+        sb.append( "INNER JOIN NONCONFORM N ON N.NCSN = S.NCSN and N.BUSINESS_UNIT = S.BUSINESS_UNIT \n" );
+        sb.append( "INNER JOIN NC_TYPE_HIST NT ON NT.TYPE_CODE = N.NC_TYPE AND NT.TYPE_REV = N.NC_TYPE_REV AND NT.BUSINESS_UNIT = N.BUSINESS_UNIT \n" );
+        sb.append( "WHERE N.WORK_ORDER = :wo \n" );
+        sb.append( "AND N.BUSINESS_UNIT IN ( :buList ) \n" );
+        sb.append( "AND N.NC_STATUS NOT IN ( 'VD', 'CLS' ) \n" );
+        sb.append( "AND ( \n" );
+        sb.append( "  (N.OPERATION_CODE = :op  \n" );
+        sb.append( "   AND N.STEP_ORDER = :step \n" );
+        if ( stepOrderSub != null ) {
+            sb.append( "   AND N.STEP_ORDER_SUB = :stepSub \n" );
+        }
+        sb.append( "   AND (N.HOLD_OPERATION_CODE IS NULL OR N.HOLD_OPERATION_CODE = '') \n" );
+        sb.append( "  ) \n" );
+        sb.append( "  OR \n" );
+        sb.append( "  (N.OPERATION_CODE = :op  \n" );
+        sb.append( "   AND N.STEP_ORDER = :step \n" );
+        if ( stepOrderSub != null ) {
+            sb.append( "   AND N.STEP_ORDER_SUB = :stepSub \n" );
+        }
+        sb.append( "   AND N.NC_STATUS = 'NEW' \n" );
+        sb.append( "  ) \n" );
+        sb.append( "  OR \n" );
+        sb.append( "  (N.HOLD_OPERATION_CODE = :op  \n" );
+        sb.append( "   AND N.HOLD_STEP_ORDER = :step \n" );
+        if ( stepOrderSub != null ) {
+            sb.append( "   AND N.HOLD_STEP_ORDER_SUB = :stepSub \n" );
+        }
+        sb.append( "   AND N.NC_STATUS IN ('WD', 'WA','SPR','WA','WPD') \n" );
+        sb.append( "  ) \n" );
+        if ( StringUtils.isNotEmpty( nextOperation ) ) {
+            sb.append( "  OR \n" );
+            sb.append( "  (N.REWORK_OPERATION_CODE = :nextOp \n" );
+            sb.append( "   AND N.REWORK_STEP_ORDER = :nextStep \n" );
+            if ( nextStepOrderSub != null ) {
+                sb.append( "   AND N.REWORK_STEP_ORDER_SUB = :nextStepSub \n" );
+            }
+            sb.append( "   AND N.NC_STATUS = 'WCL' \n" );
+            sb.append( "  ) \n" );
+            sb.append( "  OR \n" );
+            sb.append( "  (NC_STATUS = 'WCA'  \n" );
+            sb.append( "   AND NT.MOVE_CCA_TO_CLS = 'F'  \n" );
+            sb.append( "   AND REWORK_OPERATION_CODE = :nextOp  \n" );
+            sb.append( "   AND REWORK_STEP_ORDER = :nextStep  \n" );
+            if ( nextStepOrderSub != null ) {
+                sb.append( "   AND REWORK_STEP_ORDER_SUB = :nextStepSub \n" );
+            }
+            sb.append( "  ) \n" );
+        }
+        sb.append( "  OR \n" );
+        sb.append( "  (NC_STATUS = 'WCA'  \n" );
+        sb.append( "   AND NT.MOVE_CCA_TO_CLS = 'T'  \n" );
+        sb.append( "   AND N.HOLD_OPERATION_CODE = :op  \n" );
+        sb.append( "   AND N.HOLD_STEP_ORDER = :step  \n" );
+        if ( stepOrderSub != null ) {
+            sb.append( "   AND N.HOLD_STEP_ORDER_SUB = :stepSub \n" );
+        }
+        sb.append( "  ) \n" );
+        sb.append( ") \n" );
+        
+        logger.debug( "getNonconformanceSerialList: " + sb.toString() );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter( "wo", workOrder );
+        query.setParameterList( "buList", businessUnits );
+        query.setParameter( "op", operation );
+        query.setParameter( "step", stepOrder );
+        if ( stepOrderSub != null ) {
+            query.setParameter( "stepSub", stepOrderSub );
+        }
+        if ( StringUtils.isNotEmpty( nextOperation ) ) {
+            query.setParameter( "nextOp", nextOperation );
+            query.setParameter( "nextStep", nextStepOrder );
+            if ( nextStepOrderSub != null ) {
+                query.setParameter( "nextStepSub", nextStepOrderSub );
+            }
+        }
+        
+        List<String> list = query.list();
+        return list;
+
+    }
 
     public List<NonconformanceListDTO> getNonconformanceList(String atRework, List<String> businessUnits, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception {
         List<NonconformanceListDTO> response = new ArrayList();

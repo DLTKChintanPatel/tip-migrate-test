@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -21,10 +22,13 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "SerialNumberRangeService")
 public class SerialNumberRangeService {
-    
+
     @Autowired
     private RiSerialsDAO riSerialsDAO;
-    
+
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
+
     private boolean isSuccessful;
     private String errMessage;
     private Integer messageCode;
@@ -41,16 +45,20 @@ public class SerialNumberRangeService {
 
         if (StringHelper.isNullorEmpty(requestDTO.getStartingSerial()) && StringHelper.isNullorEmpty(requestDTO.getEndingSerial())) {
             isSuccessful = false;
+            messageCode = 5;
+            errMessage = "Invalid SerialRange request : no Staring or Ending Serial";
         } else {
             if (StringHelper.isNullorEmpty(requestDTO.getSerialPattern())) {
                 serials = getSerialNoPattern(requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
             } else {
                 serials = getSerialWithPattern(requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
             }
+
+            if(isSuccessful && !"N".equals(requestDTO.getCheckDupPnSn()) && !StringHelper.isNullorEmpty(requestDTO.getModuleType())){
+                validateDuplicateSerial(serials, requestDTO);
+            }
         }
-        if(!"N".equals(requestDTO.getCheckDupPnSn())){  
-            validateDuplicateSerial(serials, requestDTO);
-        }
+
         if (isSuccessful) {
             responseDTO.setSerialNumbers(serials);
         } else {
@@ -113,7 +121,7 @@ public class SerialNumberRangeService {
                 startingSn = startingSn.substring(0, (startingSn.length() - patternEnd.length()));
             }
 
-            serials = getSerialNumbers(startingSn, quantity, "", patternEnd.toString(), false);
+            serials = getSerialNumbers(startingSn, endingSn, quantity, "", patternEnd.toString(), false);
 
             String lastSn = serials.get(serials.size()-1);
             if (serials.size() != quantity || !lastSn.equals(endingSn)) {
@@ -177,10 +185,12 @@ public class SerialNumberRangeService {
             return serials;
         }
 
-        // Only 1 SN and pattern passed, ignore qty and return the SN
-        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn)) {
+
+        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn) && quantity <= 0) {
+            // Only Stargin SN and pattern passed, return the SN
             serials.add(startingSn);
         } else if (StringHelper.isNullorEmpty(startingSn) && !StringHelper.isNullorEmpty(endingSn)) {
+            // Only Ending SN and pattern passed, ignore qty and return the SN
             serials.add(endingSn);
         } else {
             // We need to remove pattern prefix & suffix, and increment remainder
@@ -209,10 +219,10 @@ public class SerialNumberRangeService {
             prefix = startingSn.substring(0, s);
             suffix = startingSn.substring(e, startingSn.length());
             midstr = startingSn.substring(s, e);
-            serials = getSerialNumbers(midstr, quantity, prefix, suffix, intRange);
+            serials = getSerialNumbers(midstr, endingSn, quantity, prefix, suffix, intRange);
 
             String lastSn = serials.get(serials.size()-1);
-            if (serials.size() != quantity || !lastSn.equals(endingSn)) {
+            if (!StringHelper.isNullorEmpty(endingSn) && ((quantity > 0 && serials.size() != quantity) || !lastSn.equals(endingSn))) {
                 serials.clear();
                 isSuccessful = false;
                 messageCode = 1;
@@ -232,6 +242,11 @@ public class SerialNumberRangeService {
 
         OUTER:
         for (int i = 0; i <= pattern.length - 1; i++) {
+            if (serial.length < pos) {
+                serialPassed = false;
+                break;
+            }
+
             switch (pattern[i]) {
                 case '#': // numeric character expected
                     if (!Character.isDigit(serial[pos])) {
@@ -271,13 +286,25 @@ public class SerialNumberRangeService {
         return serialPassed;
     }
 
-    private List<String> getSerialNumbers(String startingSn, Integer quantity, String prefix, String suffix, boolean useIntRange) {
+    private List<String> getSerialNumbers(String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange) {
         List<String> response = new ArrayList<>();
         String nextSn = startingSn;
+        int i;
 
-        for (int i = 0; i < quantity; i++) {
-            response.add(prefix + nextSn + suffix);
-            nextSn = increment(nextSn, useIntRange);
+        if (quantity > 0) {
+            for (i = 0; i < quantity; i++) {
+                response.add(prefix + nextSn + suffix);
+                nextSn = increment(nextSn, useIntRange);
+            }
+        } else if (!"".equals(endingSn)){
+            String thisSn = "";
+            for (i = 0; i < 1000 ; i++) {  // Sanity check so we don't go into an infinite loop if ending SN will never match due to a pattern issue
+                thisSn = prefix + nextSn + suffix;
+                response.add(thisSn);
+                nextSn = increment(nextSn, useIntRange);
+                if (thisSn.equals(endingSn))
+                    break;
+            }
         }
 
         return response;
@@ -310,23 +337,38 @@ public class SerialNumberRangeService {
             return String.valueOf(cars);
         }
     }
-    
+
     private void validateDuplicateSerial(List<String> serials, SerialNumberRangeRequestDTO requestDTO){
-        
-        boolean isContains;
+
+        boolean serialExists;
         Set<String> newSerials = new HashSet<>(serials);
-        
-        if("SI".equals(requestDTO.getModuleType())){
-            List<RiSerial> riSerials= riSerialsDAO.getRiSerialsByBU(requestDTO.getBusinessUnit());
-            for(int i=0; i< riSerials.size(); i++ ){
-                isContains = newSerials.contains(riSerials.get(i).getRiSerialSn());
-                if(isContains){
+
+        switch (requestDTO.getModuleType()) {
+            case "SI":
+                // rjw 6/14/2018 - just noticed this issue & added ToDo
+                // ToDo: This is a terrible way to handle this check, RI_SERIAL could have a massive amount of data in it.
+                List<RiSerial> riSerials= riSerialsDAO.getRiSerialsByBU(requestDTO.getBusinessUnit());
+                for (RiSerial serial : riSerials) {
+                    serialExists = newSerials.contains(serial);
+                    if(serialExists){
+                        isSuccessful = false;
+                        messageCode = 4;
+                        errMessage = "Duplicate serial number.";
+                        return;
+                    }
+                }
+                break;
+            case "G":
+                serialExists = gSerialAssignDAO.checkForDuplicateSerials(serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit());
+                if (serialExists) {
                     isSuccessful = false;
                     messageCode = 4;
-                    errMessage = "Duplicate serial number.";
+                    errMessage = "SERIAL_ALREADY_EXISTS";
                     return;
                 }
-            }
+
+            default:
+                break;
         }
 
     }
