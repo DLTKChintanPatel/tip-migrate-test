@@ -376,13 +376,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     showDocument(data) {
-        //this.warningMessage = "Do you want to download file?";
-        //angular.element('#warningMess').modal('show');
         this.downloadFile(data);
     }
 
     downloadFile(data) {
-        //let service = this.getService();
+        
         this.API_BASE_URL = this.restService.getUrl();
         var url = this.API_BASE_URL + 'downloadDMDocument';
         var form = document.createElement("form");

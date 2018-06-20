@@ -5,25 +5,49 @@ class tcManageIndentureService {
         this.dataService = dataService;
     }
 
-    getTcManageIndentureList(request) {
-        return this.dataService.getTcManageIndentureList(request).then(result => result.data);
+    getTraceableIndenturedLists(request){
+        return this.dataService.getTraceableIndenturedLists( request ).then( result => result.data );
+    }
+
+    getMemoText(request){
+        return this.dataService.getMemo( request ).then( result => result.data );
     }
 
     getIndentureGridColumns(lang){
         let columns = [
             {
-                dataField: "llPartNumber",
+                dataField: "partNumber",
                 caption: "Part Number",
                 alignment: "center",
             },
             {
-                dataField: "llSerialNumber",
+                dataField: "serialNumber",
                 caption: "Serial Number",
                 alignment: "center",
             },
             {
-                dataField: "llSerialNumber",
-                caption: "Serial Number",
+                dataField: "partDesc",
+                caption: "Part Description",
+                alignment: "center",
+            },
+            {
+                dataField: "dateModified",
+                caption: "Date Revised",
+                alignment: "center",
+            },
+            {
+                dataField: "receiverNumber",
+                caption: "Lower Level Receiver Number",
+                alignment: "center",
+            },
+            {
+                dataField: "lotCode",
+                caption: "Lower Level Lot Code",
+                alignment: "center",
+            },
+            {
+                dataField: "workOrder",
+                caption: "Work Order",
                 alignment: "center",
             },
         ]

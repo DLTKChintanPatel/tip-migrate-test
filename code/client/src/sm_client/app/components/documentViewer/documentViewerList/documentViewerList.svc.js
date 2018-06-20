@@ -5,6 +5,10 @@ class documentViewerListService {
         this.dataService = dataService;
     }
 
+    getDmType(params){
+        return this.dataService.getDmType(params);
+    }
+
     getDmViewerListColumns(lang) {
         return [
             {
@@ -29,13 +33,21 @@ class documentViewerListService {
             },
             {
                 alignment: "center",
-                dataField: '', // NEED TO FIND
+                dataField: 'filename',
                 caption: lang.DOCUMENT
             },
             {
                 alignment: "center",
-                dataField: 'documentRevision',
-                caption: lang.DOCUMENT_REVISION
+                dataField: 'docRev',
+                caption: lang.DOCUMENT_REVISION,
+                "cellTemplate": function ( container, options ) {
+                    if ( options.data.docSuperseded == 'T' ) {
+                        container.addClass( 'tip-yellow-background' );
+                    }else if(options.data.dmStatus == 'OBS'){
+                        container.addClass( 'tip-red-background' );
+                    } 
+                    container[0].innerText = options.data.docRev ? options.data.docRev : "";
+                },
             },
             {
                 alignment: "center",

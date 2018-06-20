@@ -7,6 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import tcDetailService from '../../../traceableconfiguration/tcDetail/tcDetail.svc';
+// import sfeTcManageIndentureConfig from '../sfeTcManageIndenture/sfeTcManageIndentureConfig/sfeTcManageIndentureConfig'
 
 import template from '../../../traceableconfiguration/tcDetail/tcDetail.html!text';
 import controller from '../../../traceableconfiguration/tcDetail/tcDetail.controller';
@@ -24,6 +25,7 @@ let tcDetailComponent = function () {
 
 let tcDetail = angular.module( 'sfeTcDetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    // , sfeTcManageIndentureConfig.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

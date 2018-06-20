@@ -1,5 +1,89 @@
-<div role="tabpanel" class="tab-pane active" style="margin-bottom: 100px">
+<div role="tabpanel" class="tab-pane active" style="margin-bottom: 100px; display: flex">
     <div id="" class="white-bk">
-        Config Tab
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active"  ui-sref-active="active" style="max-width:14em">
+                <a ng-attr-title="{{vm.vari[0].END_ITEM}}" href="#indentureConfigEndItem" data-toggle="tab" class="inner_tab wrap-lablel" ng-click=""  aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].END_ITEM}}
+                </a>
+            </li>
+            <li role="presentation"  ui-sref-active="active" style="max-width:14em">
+                <a ng-attr-title="{{vm.vari[0].DETAIL}}" href="#indentureConfigDetail" data-toggle="tab" class="inner_tab wrap-lablel" ng-click=""  aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].DETAIL}}
+                </a>
+            </li>
+        </ul>
+        <!-- Tab content -->
+        <div class="tab-content" style="display: flex">
+            <div id="indentureConfigEndItem" class="tab-pane fade in active">
+                <div style="margin-top: 5px"> 
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <label style="font-size: 1.5em">{{vm.vari[0].INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
+                </div>
+                <div class="row">
+                    <div class="tipitem margin-betn-divs" ng-model="vm.snRelation" style="border:none">
+                        <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.snRelation">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label style="font-size: 1.5em">{{vm.vari[0].SECURITY_CONTROLLED_DATA}}</label>
+                </div>
+                <div class="row">
+                    <div class="tipitem margin-betn-divs" ng-model="vm.securityControlled" style="border:none">
+                        <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.securityControlled">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12">
+                        <div ng-attr-title="{{vm.vari[0].COMMENTS}}">
+                            <span>
+                                <label class="wrap-lablel" style="width:95px">{{vm.vari[0].COMMENTS}}</label>
+                            </span>
+                            <textarea id="" class="form-control" rows="4" ng-model="vm.memoText.text" ng-change="vm.memoTextEdited = true" ng-readonly="false"></textarea>
+                            <attachmentbar class="dropdown" settings="vm.serialAssignAttachSettings" save-parent="vm.serialAssignAttachments(attachmentGrp)"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class='col-md-2 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <button style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button" ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        </div>
+                    </div>
+                    <div class='col-md-3 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <label>{{vm.vari[0].REVISION}}</label>
+                            <input class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.revision" type="text" />
+                        </div>
+                    </div>
+                    <div class='col-md-3 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <label>{{vm.vari[0].DATE_REVISED}}</label>
+                            <input class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.dateModified"  />
+                        </div>
+                    </div>
+                    <div class='col-md-4 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <label>{{vm.vari[0].REVISED_BY}}</label>
+                            <input class="form-control" ng-disabled="true" ng-model="vm.manageIndenturedConfig.whoModified" type="text" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="indentureConfigDetail" class="tab-pane fade">
+                <div class="row">
+                    <div class="tipitem margin-betn-divs" ng-model="vm.detailView">
+                        <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.detailView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+

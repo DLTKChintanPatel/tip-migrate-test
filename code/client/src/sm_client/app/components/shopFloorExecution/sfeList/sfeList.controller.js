@@ -45,7 +45,7 @@ class SfeListController extends ShopFloorExecutionController {
                 self.springlogout();
             }
         } );
-
+        this.vari = this.dataService.returnLanguage();
         if ( this.vari ) {
             let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType( "SFE_WO" );
@@ -56,12 +56,12 @@ class SfeListController extends ShopFloorExecutionController {
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                let origQueryType = this.domain.getQueryType();
-                this.domain.setQueryType( "SFE_WO" );
+                let origQueryType = self.domain.getQueryType();
+                self.domain.setQueryType( "SFE_WO" );
                 self.domain.infoWO.gridConfig = self.listGetGridConfig( self, "SFE_WO" );
-                this.domain.setQueryType( "SFE_TI" );
+                self.domain.setQueryType( "SFE_TI" );
                 self.domain.infoTI.gridConfig = self.listGetGridConfig( self, "SFE_TI" );
-                this.domain.setQueryType( origQueryType );
+                self.domain.setQueryType( origQueryType );
             } );
         }
 

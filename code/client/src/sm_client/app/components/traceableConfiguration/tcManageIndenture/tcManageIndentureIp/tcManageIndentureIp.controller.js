@@ -12,7 +12,14 @@ class TcManageIndentureIpController extends TcManageIndentureController {
 
         this.tcIpListGridContainer = "tcIpListGridContainer";
         this.tcIpListGridConfig = this.getIpListGridConfig(this.vari);
-        this.traceableConfigIpList = [];
+        if(this.traceableconfigurationdomain.manageIndenturedListsData){
+            this.traceableConfigIpList = this.traceableconfigurationdomain.manageIndenturedListsData.ipList;
+        }
+        
+
+        $scope.$on( 'tcManageIndentureRowChange', () => {
+            this.traceableConfigIpList = this.traceableconfigurationdomain.manageIndenturedListsData.ipList;
+        });
 
     }
 
@@ -24,6 +31,7 @@ class TcManageIndentureIpController extends TcManageIndentureController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.height = 580;
         gridConfig.onContentReady = ( e ) => {
         };
         gridConfig.onRowClick = ( e ) => {

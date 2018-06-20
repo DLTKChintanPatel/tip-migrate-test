@@ -12,7 +12,13 @@ class TcManageIndentureRiController extends TcManageIndentureController {
 
         this.tcRiListGridContainer = "tcRiListGridContainer";
         this.tcRiListGridConfig = this.getRiListGridConfig(this.vari);
-        this.traceableConfigRiList = [];
+        if(this.traceableconfigurationdomain.manageIndenturedListsData){
+           this.traceableConfigRiList = this.traceableconfigurationdomain.manageIndenturedListsData.riList; 
+        }
+        
+        $scope.$on( 'tcManageIndentureRowChange', () => {
+            this.traceableConfigRiList = this.traceableconfigurationdomain.manageIndenturedListsData.riList; 
+        });
 
     }
 
@@ -24,6 +30,7 @@ class TcManageIndentureRiController extends TcManageIndentureController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.height = 580;
         gridConfig.onContentReady = ( e ) => {
         };
         gridConfig.onRowClick = ( e ) => {
