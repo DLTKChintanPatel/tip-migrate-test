@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -835,5 +836,26 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnTransCurr> snList = cr.list();
         return snList;        
     }
+    
+    public List<SfeWitnessTrans> getWitnessOpStepTransList(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, List<String> serialNums, String whoWitnessed){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SfeWitnessTrans.class );
+        cr.add( Restrictions.eq("workOrder", workOrder));
+        cr.add( Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq("operationCode", operationCode));
+        cr.add( Restrictions.eq("stepOrder", stepOrder));
+        cr.add( Restrictions.eq("stepOrderSub", stepOrderSub));
+        if(serialNums == null || serialNums.isEmpty()){
+          cr.add( Restrictions.eq("serialNum", null));
+        }else{
+          cr.add( Restrictions.in("serialNum", serialNums));
+        }
+        
+        cr.add( Restrictions.eq("whoWitnessed", whoWitnessed));
+        List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
+        return sfeWitnessTransList;
+    }
+        
+    
  
 }

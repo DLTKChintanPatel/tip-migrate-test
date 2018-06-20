@@ -2375,3 +2375,6 @@ WITNESS_COMMENTS = Witness Comments
 WITNESS_QUANTITY = Witness Quantity
 WITNESS_CANNOT_BE_SAME_USER = The Witness user cannot be the same Login ID as the currently logged in User
 AUTHENTICATION_SUCCESSFUL = Authentication Successful
+DO_NOT_WITNESS_CANCEL = Do Not Witness/Cancel Witness
+WANT_TO_WITNESS_HAVE = Want to Witness/Have Witnessed
+SERIALS_TO_WITNESS = Serial Numbers to Witness

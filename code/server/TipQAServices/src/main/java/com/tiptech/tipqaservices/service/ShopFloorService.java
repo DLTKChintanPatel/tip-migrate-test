@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
+import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -78,6 +79,8 @@ import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnOperationsDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
@@ -1077,5 +1080,69 @@ public class ShopFloorService {
         response.setCompPriorSerial(compPriorSerial);
         return response;
     }
-
+    
+    public SFEWitnessTransResponseDTO getWitnessTransList(SFEWitnessTransRequestDTO req){
+        SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
+        List<SfeWitnessTrans> notWitnessedList = new ArrayList<SfeWitnessTrans>();
+        List<SfeWitnessTrans> hasWitnessedList= new ArrayList<SfeWitnessTrans>();
+        List<SfeWitnessTrans> fullTransList = shopFloorDAO.getWitnessOpStepTransList(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getSerialNums(), req.getWitnessId());
+        //List<SfeWitnessTrans> fullTransList = new ArrayList<SfeWitnessTrans>();
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0002", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 1), new Long("0"), "A"));
+//        
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0003", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 2), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0003", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 3), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0003", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 4), new Long("0"), "A"));
+//        
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0004", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 5), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0004", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 6), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0004", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 7), new Long("0"), "I"));
+        //notWitnessed list is for any witness transactions that were cancelled.
+        for(SfeWitnessTrans trans : fullTransList){
+            if(trans.getRStatus().equals("A")){
+                hasWitnessedList.add(trans);
+            }else{
+                notWitnessedList.add(trans);
+            }
+        }
+        
+        List<SfeWitnessTrans> tempList = new ArrayList<SfeWitnessTrans>();
+        boolean hasWitnessed;
+        //if there were any "cancelled" witness transactions, but the witness created a current transaction
+        //remove from the non-witnessed list.
+        for(SfeWitnessTrans nonWit : notWitnessedList){
+            hasWitnessed = false;
+            for(SfeWitnessTrans hasWit : hasWitnessedList){
+                if(nonWit.getSerialNum().equals(hasWit.getSerialNum())){
+                    hasWitnessed = true;
+                }
+            }
+            if(!hasWitnessed){
+                tempList.add(nonWit);
+            }
+        }
+        notWitnessedList = tempList;
+        
+        tempList = new ArrayList<SfeWitnessTrans>();
+        //remove duplicate ("I") transactions in the not-witnessed List
+        boolean mostCurrent;
+        for(SfeWitnessTrans nonTrans : notWitnessedList){
+            mostCurrent = true;
+            for(SfeWitnessTrans compareTrans : notWitnessedList){
+                if(nonTrans.getSerialNum().equals(compareTrans.getSerialNum()) && !nonTrans.getDateWitnessed().after(compareTrans.getDateWitnessed())
+                        && !nonTrans.getDateWitnessed().equals(compareTrans.getDateWitnessed())){//if the trans is not later, and the trans is not equal to the compare. set to false
+                    mostCurrent = false;
+                    break;
+                }
+            }
+            if(mostCurrent){
+                tempList.add(nonTrans);
+            }
+        }
+        
+        notWitnessedList = tempList;
+        
+        response.setCancelledWitnessedList(notWitnessedList);
+        response.setHasWitnessedList(hasWitnessedList);
+        return response;
+    }
 }
