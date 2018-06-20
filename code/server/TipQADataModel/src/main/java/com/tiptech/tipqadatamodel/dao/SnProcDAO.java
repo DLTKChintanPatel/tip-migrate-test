@@ -446,18 +446,22 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public long getMaxRev(GSerialAssign gSerialAssign) {
+        return getMaxRev(gSerialAssign.getSerialnum(), gSerialAssign.getPartNumber(), gSerialAssign.getBusinessUnit());
+    }
+
+    public long getMaxRev(String serialNumber, String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssignAudit.class);
-        cr.add(Restrictions.eq("partNumber", gSerialAssign.getPartNumber()));
-        cr.add(Restrictions.eq("serialnum", gSerialAssign.getSerialnum()));
-        cr.add(Restrictions.eq("businessUnit", gSerialAssign.getBusinessUnit()));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("serialnum", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.setProjection(Projections.max("revision"));
 
         Long maxRev = (Long)cr.uniqueResult();
         long response = (isNull(maxRev)) ? 1 : maxRev + 1;
         return response;
     }
-
+    
     public GSerialAssign getGSerialAssign(SnProcRequestDTO aRequest, String serialnum) {
         List<GSerialAssign> results = getGSerialAssignRecordsForPartSerialAndBUCombination(aRequest.getPartNumber(), serialnum, aRequest.getBusinessUnit());
         assert(results != null && results.size() == 1) : "Unique GSerialAssign record is what is expected here.";
