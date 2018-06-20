@@ -27,7 +27,7 @@
                     <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"></select>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-change="vm.element.ngChangeEvent()" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
