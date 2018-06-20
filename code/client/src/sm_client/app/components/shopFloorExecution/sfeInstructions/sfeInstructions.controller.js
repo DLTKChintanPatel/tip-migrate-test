@@ -48,6 +48,20 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             } );
         }
 
+        $scope.$on('tip:logout', (event) => {
+            $log.info("sfe opNotes tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         this.activate();
 
     }

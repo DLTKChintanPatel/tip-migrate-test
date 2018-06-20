@@ -280,6 +280,9 @@ class WorkOrderFindFormController extends ComponentController {
 
     workOrderGridClickCancel() {
         this.clearFields();
+        if(parentScope.workOrderFindFormClickCancel) {
+            parentScope.workOrderFindFormClickCancel();
+        }
     }
 
     clearFields() {

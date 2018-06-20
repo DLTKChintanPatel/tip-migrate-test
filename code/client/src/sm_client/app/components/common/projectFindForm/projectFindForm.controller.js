@@ -135,6 +135,9 @@ class ProjectFindFormController{
 
     projectGridClickCancel(){
         this.clearFields();
+        if(parentScope.projectFindFormClickCancel) {
+            parentScope.projectFindFormClickCancel();
+        }
     }
 
     clearFields(){

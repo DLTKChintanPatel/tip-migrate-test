@@ -9,6 +9,10 @@ class tcManageIndentureService {
         return this.dataService.getTraceableIndenturedLists( request ).then( result => result.data );
     }
 
+    getMemoText(request){
+        return this.dataService.getMemo( request ).then( result => result.data );
+    }
+
     getIndentureGridColumns(lang){
         let columns = [
             {

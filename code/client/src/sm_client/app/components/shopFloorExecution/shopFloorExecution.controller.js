@@ -1903,6 +1903,7 @@ class ShopFloorExecutionController extends ComponentController {
         document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
+        dataGrid.refresh();
     }
 
     hideSideBar () {
@@ -1934,7 +1935,13 @@ class ShopFloorExecutionController extends ComponentController {
         // }
         gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
-        gridConfig.onRowClick = false;
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let selectedRow = e.data;
+            this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
+            this.setCurrentOperation( selectedRow, this );
+            this.changeSelectedOpRow( selectedRow );
+        };
 
         //gridConfig['selection'] = false;
         // gridConfig['onRowClick'] = (e) => {
@@ -1980,6 +1987,11 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption":   lang.OPERATION_METHOD
             },
             {
                 "alignment": 'center',

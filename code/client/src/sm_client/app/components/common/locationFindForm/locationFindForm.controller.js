@@ -283,6 +283,9 @@ class LocationFindFormController{
 
     locationGridClickCancel(){
         this.clearFields();
+        if(parentScope.locationFindFormClickCancel) {
+            parentScope.locationFindFormClickCancel();
+        }
     }
 
     clearFields(){
