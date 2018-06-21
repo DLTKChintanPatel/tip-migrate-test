@@ -1542,6 +1542,10 @@ class DataService {
         return this.doPut( 'find/correctiveAction', params );
     }
 
+    findPartCriticality ( params ) {
+        return this.doPut( 'find/partCriticality', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -2551,6 +2555,10 @@ class DataService {
         return this.doPut( 'sf/snSetup' );
     }
 
+    saveSnSetup (params) {
+        return this.doPut( 'deviceApproval/saveSnsetup', params  );
+    }
+
     // SFE services
     getSFEWorkOrderList ( params ) {
         return this.doPut( 'sf/getWorkOrderList', params );
@@ -2834,8 +2842,16 @@ class DataService {
         return this.doPut( '/dv/dmDocumentList', params );
     }
 
+    getDMFamilyViewerList ( params ) {
+        return this.doPut( '/dm/getDocumentFamilyView', params );
+    }
+
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
+    }
+    
+    getWitnessTransList ( params ) {
+        return this.doPut( 'sf/witnessTransList', params );
     }
 
     getTcManageIndentureList ( params ) {

@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
 import GridController from '../../grid/grid.controller';
+import TreeListController from '../../treeList/treeList.controller';
+import NodeViewController from '../../nodeView/nodeView.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class DocumentViewerListController extends DocumentViewerController {
@@ -16,6 +18,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
         this.dmViewerListgridCanEdit = false;
+        this.treeViewListGridContainer = 'treeViewListGridContainer';
         var self = this;
 
         if ( this.vari ) {
@@ -190,7 +193,81 @@ class DocumentViewerListController extends DocumentViewerController {
     }
 
     viewDocFamily(){
-        angular.element('#viewDocumentFamily').modal('show');
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: 4,// TODO change ,
+        }
+
+        this.documentViewerListService.getDMFamilyViewerList(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.tcIndenturedGridList = data.documentFamilyTreeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                // let nodeView = new NodeViewController();
+                // nodeView.nodeViewConfig(this.tcIndenturedNodeList);
+
+                    angular.element('#viewDocumentFamily').modal('show');
+                }
+            });
+    }
+
+    getTreeListGridConfig(){
+        let gridConfig = new TreeListController().getGridDefaultConfig();
+        gridConfig['columns'] = this.documentViewerListService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['height'] = 550
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+        }
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['keyExpr'] = "keyId";
+        gridConfig['parentIdExpr'] = "parentId";
+        gridConfig['showRowLines'] = true;    
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            this.traceableIndenturedListsData(e.selectedRowsData[0]);
+            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
+            
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            
+        }
+
+        return gridConfig;   
+    }
+
+    traceableIndenturedListsData(data){
+        let params = [];
+        if(data.ulsn){
+           params = {
+                ulsn: data.ulsn,
+                businessUnit: this.userData.businessUnit
+            } 
+        }else{
+            params = {
+                llPartNumber: data.llPartNumber,
+                llSerialNumber: data.llSerialNumber,
+                lotCode: data.lotCode,
+                heatCode: data.heatCode,
+                dateCode: data.dateCode,
+                businessUnit: data.businessUnit,
+            }
+        }
+        
+        this.tcManageIndentureService.getTraceableIndenturedLists(params)
+        .then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                this.traceableconfigurationdomain.manageIndenturedListsData = data;
+                this.scope.$broadcast('tcManageIndentureRowChange');
+            }
+        });
     }
 }
 
