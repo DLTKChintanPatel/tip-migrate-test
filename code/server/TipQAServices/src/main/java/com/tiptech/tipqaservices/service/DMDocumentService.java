@@ -8,18 +8,31 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,9 +89,127 @@ public class DMDocumentService {
     
     public DMTypeResponseDTO getDmType(DmTypeRequestDTO request) throws Exception{
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        DmTypeHist dmType = dmTypeDAO.getDmType(businessUnitList, request.getTypeRev(), request.getDmType());
+        DmType dmType = dmTypeDAO.getDmType(businessUnitList, request.getDmType());
         DMTypeResponseDTO response = new DMTypeResponseDTO();
         response.setDmType(dmType);
+        return response;
+    }
+    
+    public DocumentFamilyViewResponseDTO getDocumentFamilyView(DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException{
+        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+        
+        //Get a parent level dm document
+        DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(req.getBusinessUnit(), req.getDmsn());       
+       
+        DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews(upperLevel);
+        
+        //setting parent record for tree view with parentId of 0(top node)
+        List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+        DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+        BeanUtils.copyProperties(parentTree, upperLevel);
+        parentTree.setKeyId(upperLevel.getDmsn());
+        parentTree.setParentId(0L);
+        tempTree.add(parentTree);
+        tempResponse.setDocumentFamilyTreeView(tempTree);
+        
+        response = tempResponse;
+
+        return response;
+    }
+    
+    public DocumentFamilyViewResponseDTO documentFamilyViews(DmDocument req) throws IllegalAccessException, InvocationTargetException{
+        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO(); 
+        DocumentFamilyNodeView responseChart = new DocumentFamilyNodeView();
+        DocumentFamilyNodeView childChart = new DocumentFamilyNodeView();
+        List<DocumentFamilyNodeView> chartChildren = new ArrayList<>();
+        List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
+        
+        //Get ChildUseGroup number 
+        DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup(req.getBusinessUnit(), req.getDmsn(), req.getDocRev());   
+        if(dMChildDocs != null){
+             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup());
+        for(DMLowerLevelDocumentResponseDTO lowerList1: lowerList){
+            DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(), lowerList1.getChildDmsn());    
+            DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();  
+            DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
+            
+            BeanUtils.copyProperties(tempTree, upperLevel);
+            tempTree.setParentId(req.getDmsn());
+            if("T".equals(lowerList1.getDocSuperseded())){
+                tempChart.setClassName("supersededDoc");
+            }else if("OBS".equals(lowerList1.getDmStatus())){
+                tempChart.setClassName("obsoleteDoc");
+            }
+            tempChart.setDescription(DMViewerNodeStgGen(lowerList1.getDmsn(), lowerList1.getDocRev(),lowerList1.getDmStatus(),lowerList1.getDocTitle(),lowerList1.getOwnedByParent(),lowerList1.getDocumentRevision(),lowerList1.getDmTypeCode(),null, lowerList1.getDmReferenceDoc(), lowerList1.getDocumentIdentifier()));
+  
+            if(upperLevel != null){
+                DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
+                responseTemp = documentFamilyViews(upperLevel);
+                childChart = responseTemp.getDocumentFamilyNodeView();
+                chartChildren.add(childChart);
+                BeanUtils.copyProperties(tempTree, upperLevel);
+                tempTree.setKeyId(upperLevel.getDmsn());
+                responseTree.add(tempTree);
+                responseTree.addAll(responseTemp.getDocumentFamilyTreeView());
+                
+                }else{
+                    chartChildren.add(tempChart);
+
+                    //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
+                    tempTree.setKeyId((upperLevel.getDmsn()*-1));
+                    responseTree.add(tempTree);
+                }    
+            }
+        }     
+        
+        if("T".equals(req.getDocSuperseded())){
+                responseChart.setClassName("supersededDoc");
+        }else if("OBS".equals(req.getDmStatus())){
+                responseChart.setClassName("obsoleteDoc");
+            }
+        responseChart.setDescription(DMViewerNodeStgGen(req.getDmsn(), req.getDocRev(),req.getDmStatus(),req.getDocTitle(),null,req.getDocumentRevision(),req.getDmTypeCode(),null, req.getDmReferenceDoc(), req.getDocumentIdentifier()));
+        responseChart.setChildren(chartChildren);
+        
+        response.setDocumentFamilyTreeView(responseTree);
+      
+        response.setDocumentFamilyNodeView(responseChart);
+        
+        return response;
+    }
+    
+    public String DMViewerNodeStgGen(Long dmsn, String docRev, String dmStatus, String docTitle,String ownedByParent,String documentRevision, String dmTypeCode,String dmCategory, String dmReferenceDoc,String documentIdentifier){
+        String response = "";
+        if(dmsn != null){
+            response += ("DMSN: " + dmsn + "</br>"); 
+        }
+        if(docRev != null){
+            response += ("DM Revision: " + docRev + "</br>"); 
+        }
+        if(dmStatus != null){
+            response += ("Status: " + dmStatus + "</br>"); 
+        }
+        if(docTitle != null){
+            response += ("Title: " + docTitle + "</br>"); 
+        }
+        if(ownedByParent != null){
+            response += ("Owned By Parent: " + ownedByParent + "</br>"); 
+        }
+        if(documentRevision != null){
+            response += ("Document Revision: " + documentRevision + "</br>"); 
+        }
+        if(dmTypeCode != null){
+            response += ("DM Type Code: " + dmTypeCode + "</br>"); 
+        }
+        if(dmCategory != null){
+            response += ("DM Category Code: " + dmCategory + "</br>"); 
+        }
+         if(dmReferenceDoc != null){
+            response += ("Reference Document: " + dmReferenceDoc + "</br>"); 
+        }
+        if(documentIdentifier != null){
+            response += ("Identifier: " + documentIdentifier + "</br>"); 
+        }
+        
         return response;
     }
    

@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmType;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -26,13 +26,12 @@ public class DMTypeDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public DmTypeHist getDmType(List<String> businessUnitList,long typeRev, String type ){
+    public DmType getDmType(List<String> businessUnitList, String type ){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmTypeHist.class);
+        Criteria ca = session.createCriteria(DmType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("dmTypeCode", typeRev));
-        ca.add(Restrictions.eq("revision", type));
-        DmTypeHist dmTypes = (DmTypeHist) ca.uniqueResult();   
+        ca.add(Restrictions.eq("dmTypeCode", type));
+        DmType dmTypes = (DmType) ca.uniqueResult();   
         return dmTypes;
     }
     

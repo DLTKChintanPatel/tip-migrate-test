@@ -274,7 +274,7 @@ public class GSerialAssignDAO {
         return false;
     }
     
-    public GSerialAssign getGSerialAssignRecords(String serialnum,String partNumber, String businessUnit){
+    public GSerialAssign getGSerialAssignRecord(String serialnum,String partNumber, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSerialAssign.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
