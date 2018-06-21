@@ -47,7 +47,7 @@
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canUnAssign" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoAssign" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canManualAssign" ng-attr-title="{{vm.vari[0].MANUAL_ASSIGN}}" ng-click="vm.openManualAssign('assign')" >{{vm.vari[0].MANUAL_ASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage || !vm.canCreateConfig" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
                 </span>
             </div>
@@ -190,8 +190,8 @@
             <div class="modal-header" >
                 <span style="font-size:170%">{{vm.vari[0].TRACE_CONFIG_CREATE}}</span>
             </div>
-            <div class="modal-body" style="white-space: normal">
-                <div>
+            <div class="modal-body">
+                <div class="row">
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs" ng-model="vm.tccTopView">
                         <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccTopView">
@@ -252,6 +252,21 @@
                     <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
                     <button type="button" class="btn btn-primary" ng-click="vm.internalCustomerOkClick()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal" id="warningMessYesNoSerialAssign" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

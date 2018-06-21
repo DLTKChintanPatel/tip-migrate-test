@@ -65,9 +65,18 @@ class sfeSerialAssignService {
     getAssignListColumns ( lang ) {
         return [
             {
-                "alignment": "center",
-                "dataField": 'configCreated',
-                "caption":   lang.CONFIGURATION_CREATED
+                "alignment":          "center",
+                "dataField":          'configCreated',
+                "caption":            lang.CONFIGURATION_CREATED,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": "center",
