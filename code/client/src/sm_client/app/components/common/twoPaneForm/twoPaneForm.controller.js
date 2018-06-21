@@ -73,7 +73,8 @@ class TwoPaneFormController {
         }
     }
 
-    setup ( params ) {
+    setup ( params, pageScope ) {
+        this.parentScope = pageScope;
         this.title = params.title;
         this.itemOneTitle = params.itemOneTitle;
         this.itemOne = params.itemOne;
@@ -88,14 +89,14 @@ class TwoPaneFormController {
     }
 
     sendResult () {
-        parentScope.twoPaneDone.call ( parentScope );
+        this.parentScope.twoPaneDone.call ( this.parentScope );
         angular.element( "#twoPaneForm" ).modal( "hide" );
     }
 }
 
 export function openTwoPaneForm ( pageScope, params ) {
     parentScope = pageScope;
-    lrmc.setup( params );
+    lrmc.setup( params, pageScope );
 }
 
 export default TwoPaneFormController;
