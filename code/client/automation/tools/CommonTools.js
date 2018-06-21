@@ -1,5 +1,5 @@
 //Common Tools is just that - A set of variables and functions that may need to be used throughout testing over and over again that
-//  don't juse fit within the confines of a single page object, scope or test.
+//  just don't fit within the confines of a single page object, scope or test.
 var CommonTools = function() {
     var self = this;
     self.loadingModal = $('div.dx-loadpanel-wrapper');
@@ -29,15 +29,17 @@ var CommonTools = function() {
     self.validateFields = function(page,fields) {
         for(x in fields) {
             var elem = eval(page[x]);
+            self.scrollTo(elem);
             since(page.name+"."+x+": #{message}").expect(elem.getAttribute('value')).toEqual(fields[x]);
             // console.log("Validated that "+page.name+"."+x+" equals: \'"+fields[x]+"\'");
         }
     };
 
+    //This works for radio buttons too as long as you set the expected data for the radio button being selected to 'true' or null
     self.validateCheckboxes = function(page,checkboxes) {
-        //Works for radio buttons too as long as you set the expected data for the radio button being selected to 'true' or null
         for(x in checkboxes) {
             var elem = eval(page[x]);
+            self.scrollTo(elem);
             since(page.name+"."+x+": #{message}").expect(elem.getAttribute('checked')).toEqual(checkboxes[x]);
             // console.log("Validated that "+page.name+"."+x+" equals: \'"+checkboxes[x]+"\'");
         }
@@ -54,6 +56,27 @@ var CommonTools = function() {
             // this should throw an error that 'getTagName' is not defined
             return false;
         }
-    }
+    };
+
+    self.getElementName = function(elem) {
+        var str = '';
+		elem.getTagName().then(function(tag) {
+            str += tag;
+		});
+        elem.getAttribute('id').then(function(id) {
+            if (id) { str+= ('[id=\"'+id+'\"]'); }
+        });
+        elem.getAttribute('name').then(function(name) {
+            if (name) { str+= ('[name=\"'+name+'\"]'); }
+        });
+        elem.getAttribute('results').then(function(results) {
+            if (results) { str+= ('[results=\"'+results+'\"]'); }
+        });
+        elem.getAttribute('ng-model').then(function(model) {
+            if (model) { str+= ('[ng-model=\"'+model+'\"]'); }
+        });
+
+        return str;
+    };
 }
 module.exports = new CommonTools();

@@ -15,10 +15,19 @@ var SQLTools = function() {
         password: "test_710",
         connectString: "(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))"
     };
+    // var poolConfig = {
+    //     user: "system",
+    //     password: "manager1",
+    //     connectString: "ora12cR2.TIPTECH.COM",
+    //     poolMin: 0,
+    //     poolMax: 5,
+    //     poolIncrement: 1,
+    //     _enableStats: true
+    // };
     var poolConfig = {
-        user: "system",
-        password: "manager1",
-        connectString: "ora12cR2.TIPTECH.COM",
+        user: "autotesting",
+        password: "autotesting",
+        connectString: "ora12cR2-dt.TIPTECH.COM",
         poolMin: 0,
         poolMax: 5,
         poolIncrement: 1,

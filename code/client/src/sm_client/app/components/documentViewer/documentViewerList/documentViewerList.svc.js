@@ -9,6 +9,11 @@ class documentViewerListService {
         return this.dataService.getDmType(params);
     }
 
+    
+    getDMFamilyViewerList(request) {
+        return this.dataService.getDMFamilyViewerList(request).then(result => result.data);
+    }
+
     getDmViewerListColumns(lang) {
         return [
             {
@@ -220,6 +225,77 @@ class documentViewerListService {
                 caption: lang.PO_LINE_NUMBER
             }
         ];
+    }
+
+    getIndentureGridColumns(lang){
+        let columns = [
+            {
+                dataField: "dmsn",
+                caption: lang.DOC_NUM,
+                alignment: "center",
+            },
+            {
+                dataField: "docRev",
+                caption: lang.DM_REVISION,
+                alignment: "center",
+            },
+            {
+                dataField: "dmStatus",
+                caption: lang.DOC_STATUS,
+                alignment: "center",
+            },
+            {
+                dataField: "docTitle",
+                caption: lang.DOC_TITLE,
+                alignment: "center",
+            },
+            {
+                dataField: "filename",
+                caption: lang.DOCUMENT,
+                alignment: "center",
+            },
+            {
+                dataField: "ownedByParent",
+                caption: lang.OWNED_BY_PARENT,
+                alignment: "center",
+            },
+            {
+                dataField: "docSuperseded",
+                caption: lang.DOC_SUPERESED,
+                alignment: "center",
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                dataField: "documentRevision",
+                caption: lang.DOCUMENT_REVISION,
+                alignment: "center",
+            },
+            {
+                dataField: "dmCategory",
+                caption: lang.DM_CATEGORY_CODE,
+                alignment: "center",
+            },
+            {
+                dataField: "dmTypeCode",
+                caption: lang.DM_TYPE_CODE,
+                alignment: "center",
+            },
+            {
+                dataField: "dmReferenceDoc",
+                caption: lang.REFERENCE_DOCUMENT,
+                alignment: "center",
+            },
+            {
+                dataField: "documentIdentifier",
+                caption: lang.IDENTIFIER,
+                alignment: "center",
+            }
+        ]
+        return columns;
     }
 
     
