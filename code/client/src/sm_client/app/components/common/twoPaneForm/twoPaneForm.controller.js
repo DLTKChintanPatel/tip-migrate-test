@@ -14,6 +14,7 @@ class TwoPaneFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         lrmc = this;
+        $log.info("twopane constructor: lrmc = " + lrmc);
     }
 
     moveItems ( arrayFrom, arrayTo, selectedOpts ) {
@@ -86,9 +87,14 @@ class TwoPaneFormController {
         this.rightItems = params.rightItems;
         this.minLeft = params.minLeft;
         this.minRight = params.minRight;
+        this.twoPaneCaller = params.twoPaneCaller;
     }
 
     sendResult () {
+        this.parentScope.twoPaneDone.call ( this.parentScope );
+		this.parentScope.twoPaneLeftItems = this.leftItems;
+        this.parentScope.twoPaneRightItems = this.rightItems;
+        this.parentScope.twoPaneCaller = this.twoPaneCaller;
         this.parentScope.twoPaneDone.call ( this.parentScope );
         angular.element( "#twoPaneForm" ).modal( "hide" );
     }
@@ -96,6 +102,7 @@ class TwoPaneFormController {
 
 export function openTwoPaneForm ( pageScope, params ) {
     parentScope = pageScope;
+    $log.info("twopane open function: lrmc = " + lrmc);
     lrmc.setup( params, pageScope );
 }
 

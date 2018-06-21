@@ -1333,6 +1333,7 @@ class IpInspectController extends ComponentController {
             } else {
                 self.unassigned = data.data.serialList;
             }
+            return data;
         } );
         return this.resP;
     }
@@ -1363,6 +1364,7 @@ class IpInspectController extends ComponentController {
                     "rightItems":   self.assigned,
                     "minLeft":      minLeft,
                     "minRight":     minRight,
+                    "twoPaneCaller": "IPINSPECT" //may not be needed
                 };
                 openTwoPaneForm( self, lrparams );
                 angular.element( "#twoPaneForm" ).modal( "show" );

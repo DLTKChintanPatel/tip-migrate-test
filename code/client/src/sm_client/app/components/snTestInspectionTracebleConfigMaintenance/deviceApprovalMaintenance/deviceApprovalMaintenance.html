@@ -1,0 +1,103 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="equal-margin pull-right">
+                    <button class="btn btn-md btn-default" ng-disabled="!vm.isDataModified" ng-click="vm.cancelChange()">{{vm.vari[0].CANCEL}}</button>
+                    <button class="btn btn-md btn-primary" ng-disabled="!vm.isDataModified" ng-click="vm.saveDeviceApprSetup()">{{vm.vari[0].SAVE}}</button>
+                </div>
+                <div >
+                    <label>{{vm.vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL}} <input type="text" class="form-control"  style="width:auto !important;display:inline;" ng-model="vm.snSetupObj.deviceApprSkillLevel" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/> </label>
+                </div>
+                <div >
+                    <label>{{vm.vari[0].USE_LOWER_LEVEL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}} <input type="checkbox" ng-model="vm.snSetupObj.invokeTraceControlDevice" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/></label>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <b>{{vm.vari[0].NONCONFORMANCE_INTEGRATION}} :</b><br/><br/>
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].SHOW_ALL_NON_UNIQUE_TRACE_BY_NONCONFORMANCES_EXCEPTIONS_IN_VIEW_CONFIGURATION}} <input type="checkbox" ng-model="vm.snSetupObj.showAllNcViewConfig" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/></label>
+                    </div>
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].ALL_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS }}</label>
+                        <select ng-model="vm.snSetupObj.allowDevApprOpenNc" class="form-control" style="width:auto !important;display:inline;" ng-disabled="vm.screenIsViewOnly" ng-options="value as value for value in vm.messageOptions" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"></select>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <b>{{vm.vari[0].RECEIVING_INSPECTION_INTEGRATION}} :</b><br/><br/>
+                    <div class="tipitem margin-betn-divs">
+                        <div class="equal-margin">
+                            <label>{{vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION}} <input type="checkbox" ng-model="vm.snSetupObj.pvtDvaprSerialNoAcptRidis" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                        </div>
+                        <div class="equal-margin">
+                            <label>{{vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT}} <input type="checkbox" ng-model="vm.snSetupObj.alwDvaprSerialAccept" ng-disabled="vm.screenIsViewOnly || vm.snSetupObj.pvtDvaprSerialNoAcptRidis =='F'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                        </div>
+                    </div>
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.showAllNonUniqTraceByRi" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <b>{{vm.vari[0].INPROCESS_INSPECTION_INTEGRATION}} :</b><br/><br/>
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION}} <input type="checkbox" ng-model="vm.snSetupObj.pvtDvaprSerialNoAcptIpdis" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                    </div>
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.showAllNonUniqTraceByIp" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <b>{{vm.vari[0].WORK_ORDER_WO_INTEGRATION}} :</b><br/><br/>
+                    <div class="tipitem margin-betn-divs">
+                        <div class="equal-margin">
+                            <label>{{vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS}} <input type="checkbox" ng-model="vm.snSetupObj.prvntDevApprIncompWoRoute" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                        </div>
+                        <div class="equal-margin">
+                            <label>{{vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.useAltOpDeviceApproval" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                        </div>
+                    </div>
+                    <!-- <div class="equal-margin">
+                        <label>{{vm.vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.reworkStep" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                    </div> -->
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER}} <input type="checkbox" ng-model="vm.snSetupObj.evalLlLotCodeAsWo" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                    </div>
+                </div>
+                <div class="tipitem margin-betn-divs">
+                    <b>{{vm.vari[0].SERIALIZED_TEST_INSPECTION_INTEGRATION}} :</b><br/><br/>
+                    <div class="equal-margin">
+                        <label>{{vm.vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.showSerialSntestInspFail" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal2" id="warningDeviceApprSetup" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="warningMessYesNoCaIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageYesNo}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
