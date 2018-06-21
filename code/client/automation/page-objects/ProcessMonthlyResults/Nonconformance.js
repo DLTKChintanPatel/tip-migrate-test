@@ -17,6 +17,6 @@ var Nonconformance = function () {
     //Weight sub-section
     self.piecesField = self.scope.$('input[ng-model="vm.domain.settings.ncWeightPieces"]');
     self.lotsField = self.scope.$('input[ng-model="vm.domain.settings.ncWeightLots"]');
-    self.useNcScaleFactorsCheckbox = self.scope.$('input#scaleFactors[ng-checked="vm.domain.settings.useNcScales == \'T\'"]');
+    self.useNcScaleFactorsCheckbox = self.scope.$('input[ng-checked="vm.domain.settings.useNcScales == \'T\'"]'); //#scaleFactors
 };
 module.exports = new Nonconformance();

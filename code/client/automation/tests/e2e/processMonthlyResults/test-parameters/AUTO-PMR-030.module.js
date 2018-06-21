@@ -43,6 +43,15 @@ module.exports = {
                 },
                 oneMonth: {
                     fields: data.PMR001.expected.processMonthlyResults.tabs.oneMonth.fields
+                },
+                threeMonth: {
+                    fields: data.PMR001.expected.processMonthlyResults.tabs.threeMonth.fields
+                },
+                sixMonth: {
+                    fields: data.PMR001.expected.processMonthlyResults.tabs.sixMonth.fields
+                },
+                twelveMonth: {
+                    fields: data.PMR001.expected.processMonthlyResults.tabs.twelveMonth.fields
                 }
             }
         }

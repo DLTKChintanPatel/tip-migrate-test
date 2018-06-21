@@ -44,6 +44,13 @@ module.exports = {
                           percentLateLotsField: '50',
                           riDeliveryRatingField: '31.43'
                       },
+                      radios: {
+                        dateScheduledRadio: 'true',
+                        datePromisedRadio: null,
+                        dateMrpNeededRadio: null,
+                        dateRangeWindowRadio: 'true',
+                        dateRangeScaleRadio: null
+                      },
                       grids: [
                           {
                               gridId: "receivingDeliveryGrid",
@@ -283,11 +290,11 @@ module.exports = {
                           poLineRatingField: "0"
                       },
                       radios: {
-                          dateScheduledRadio: null,
-                          datePromisedRadio: "true",
-                          dateMrpNeededRadio: null,
-                          dateRangeWindowRadio: "true",
-                          dateRangeScaleRadio: null
+                        dateScheduledRadio: null,
+                        datePromisedRadio: 'true',
+                        dateMrpNeededRadio: null,
+                        dateRangeWindowRadio: 'true',
+                        dateRangeScaleRadio: null
                       },
                       grids: [
                           {

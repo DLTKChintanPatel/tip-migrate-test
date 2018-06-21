@@ -52,7 +52,7 @@ module.exports = {
                         dateMrpNeededRadio: null,
                         dateRangeWindowRadio: 'true',
                         dateRangeScaleRadio: null
-                    },
+                      },
                     grids: [
                         {
                             gridId: "receivingDeliveryGrid",
@@ -115,6 +115,13 @@ module.exports = {
                     ]
                 },
                 poDelivery: {
+                    radios: {
+                        dateScheduledRadio: null,
+                        datePromisedRadio: 'true',
+                        dateMrpNeededRadio: null,
+                        dateRangeWindowRadio: 'true',
+                        dateRangeScaleRadio: null
+                    },
                     fields: {
                         poLineRatingField: "0"
                     }

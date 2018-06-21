@@ -8,15 +8,18 @@ exports.config = {
 	seleniumAddress: 'http://localhost:4444/wd/hub',
 	params: {
 		//Local Dev Environment:
+			//host: 'http://localhost:3000/',
 			//baseUrl: 'http://localhost:3000/',
 		//Local User Environment:
-			//baseUrl: ???
+			host: 'http://localhost:8080/',
+			baseUrl: 'http://localhost:8080/TipQAWeb/sqm/',
 		//Test Server(s):
 			//Oracle Business Unit:
-			host: 'http://10.0.1.113:8080/',
-			baseUrl: 'http://10.0.1.113:8080/TipQAWeb/sqm/',
+				// host: 'http://10.0.1.113:8080/',
+				// baseUrl: 'http://10.0.1.113:8080/TipQAWeb/sqm/',
 			//MS-SQL Business Unit:
-			//baseUrl: http://webimpl:8080/TipQAWeb/sqm/
+				//host: 'http://webimpl:8080/',
+				//baseUrl: 'http://webimpl:8080/TipQAWeb/sqm/',
 		appUrl: 'index.spa.html#!/app/',
 		appTitle: 'TIPSQM',
 		login: {
@@ -27,8 +30,8 @@ exports.config = {
 		database: 'ora12cr2-dt',
 		//TODO pull data from TNSNAMES.ORA instead of using this parameter:
 		oracleConfig: {
-			user: "test_710",
-			password: "test_710",
+			user: "autotesting",
+			password: "autotesting",
 			connectString : "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))"
 		}
 	},
@@ -41,7 +44,7 @@ exports.config = {
 		api: 'tests/e2e/login/api.spec.js',
 		sec: 'tests/sec/*.spec.js',
 		pmr: 'tests/e2e/processMonthlyResults/*.spec.js',
-		temp: 'tests/e2e/temp.spec.js'
+		temp: 'tests/temp.spec.js'
 	},
 	multiCapabilities: [
 		/*{browserName: 'firefox'},*/

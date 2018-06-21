@@ -83,7 +83,9 @@ describe('Process Monthly Results', function() {
         using(testList, function(test, testId) {
             if(test.dataSet == data.dataSet) {
                 if(test.expected.processMonthlyResults.tabs) {
-                    it(testId + ' - ' + test.title, function() {
+                    var protractorTestName = testId + ' - ' + test.title;
+                    if(test.requirements[0] != 'None') { protractorTestName = testId + ' - ' + test.requirements + ' - ' + test.title; }
+                    it(protractorTestName, function() {
                         using(test.expected.processMonthlyResults.tabs, function(tab, tabName) {
                             eval(processMonthlyResults[(tabName+'Tab')]).click();
                             if(tab.custom) { eval(tab.custom); }
@@ -157,7 +159,7 @@ describe('Process Monthly Results', function() {
                     var result = ((piecesTotal - (piecesEarly + piecesLate)) / piecesTotal) * 100;
                     // console.log('result: ', result);
                     var expectedResult = (+result.toFixed(2)).toString();
-                    console.log('AUTO-PMR-091 expected result: ', expectedResult);
+                    // console.log('AUTO-PMR-091 expected result: ', expectedResult);
                     expect(receivingDelivery.percentOnTimePiecesField.getAttribute('value')).toEqual(expectedResult);
                 });
             });
@@ -198,7 +200,7 @@ describe('Process Monthly Results', function() {
                 });
             });
         }).then(function() {
-            console.log("AUTO-PMR-092 - Expecting receivedPiecesField to equal: " + calculatedReceivedPieces);
+            // console.log("AUTO-PMR-092 - Expecting receivedPiecesField to equal: " + calculatedReceivedPieces);
             expect(receivingDelivery.receivedPiecesField.getAttribute('value')).toEqual(calculatedReceivedPieces.toString());
         });
     };

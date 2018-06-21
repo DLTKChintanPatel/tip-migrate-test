@@ -2,6 +2,7 @@ var processMonthlyResults = require('../ProcessMonthlyResults.js');
 
 var ThreeMonth = function () {
     var self = this;
+    self.name = "ThreeMonth";
     self.url = processMonthlyResults.threeMonthUrl;
     self.scope = processMonthlyResults.scope.$('threemonth');
 

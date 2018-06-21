@@ -8,14 +8,7 @@ module.exports = {
     requirements: ['None'],
     expected: {
         processMonthlyResults: {
-            tabs: {
-                receivingDelivery: {
-                    fields: {
-                        receivedPiecesField: data.PMR004.expected.processMonthlyResults.tabs.receivingDelivery.fields.receivedPiecesField,
-                        receivedLotsField: data.PMR004.expected.processMonthlyResults.tabs.receivingDelivery.fields.receivedLotsField
-                    }
-                }
-            }
+            tabs: data.PMR004.expected.processMonthlyResults.tabs
         }
     }
 }
