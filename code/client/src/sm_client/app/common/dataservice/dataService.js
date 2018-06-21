@@ -1537,7 +1537,7 @@ class DataService {
     getSupplierHistoryComments ( params ) {
         return this.doPut( 'memo', params );
     }
-    
+
     findCorrectiveAction ( params ) {
         return this.doPut( 'find/correctiveAction', params );
     }
@@ -2563,8 +2563,8 @@ class DataService {
         return this.doPut( 'sf/snSetup' );
     }
 
-    saveSnSetup (params) {
-        return this.doPut( 'deviceApproval/saveSnsetup', params  );
+    saveSnSetup ( params ) {
+        return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
     // SFE services
@@ -2600,6 +2600,14 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
+    autoAssignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    }
+
+    reassignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/reassignSerialNumbersToWO', params );
+    }
+
     unassignSerialNumbersFromWO ( params ) {
         return this.doPut( 'sf/unassignSerialNumbersFromWO', params );
     }
@@ -2621,7 +2629,11 @@ class DataService {
     }
 
     getGSerialAssignRecords ( params ) {
-        return this.doPut( 'getGSerialAssignRecords', params );
+        return this.doPut( 'getGSerialAssignRecords', params ); // returns 0-n records
+    }
+
+    getGSerialAssignRecord ( params ) {
+        return this.doPut( 'sf/getGSerialAssignRecord', params ); // returns single record based off SN, PN & BU
     }
 
     updateCompletionQuantities ( params ) {
@@ -2850,10 +2862,14 @@ class DataService {
         return this.doPut( '/dv/dmDocumentList', params );
     }
 
+    getDMFamilyViewerList ( params ) {
+        return this.doPut( '/dm/getDocumentFamilyView', params );
+    }
+
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
-    
+
     getWitnessTransList ( params ) {
         return this.doPut( 'sf/witnessTransList', params );
     }
@@ -2866,7 +2882,7 @@ class DataService {
         return this.doPut( '/getTraceableIndenturedLists', params );
     }
 
-    updateGSerialAssign( params ){
+    updateGSerialAssign ( params ) {
         return this.doPut( '/serial/updateGSerialAssign', params );
     }
 

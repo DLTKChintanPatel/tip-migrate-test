@@ -3685,6 +3685,22 @@ div[dx-chart] {
   background-color: $tipweb-attach-enabled-clr !important;
 }
 
+.orgchart .supersededDoc .title {
+  height: auto !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  font-weight: 500 !important;
+  color: #000000 !important;
+  background-color: $tipweb-yellow-clr !important;
+}
+
+.orgchart .obsoleteDoc .title {
+  height: auto !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  font-weight: 500 !important;
+  background-color: $tipweb-red-clr !important;
+}
 
 .orgchart {
   background-image: linear-gradient(90deg,#ffffff,rgba(0,0,0,0) 10%),linear-gradient(#ffffff,rgba(0,0,0,0) 10%) !important;
@@ -3738,4 +3754,8 @@ ul.breadcrumb li a {
 ul.breadcrumb li a:hover {
   color: #01447e;
   text-decoration: underline;
+}
+
+.dx-datagrid-group-panel .dx-group-panel-message {
+  padding: 0 0 0 0 !important;
 }

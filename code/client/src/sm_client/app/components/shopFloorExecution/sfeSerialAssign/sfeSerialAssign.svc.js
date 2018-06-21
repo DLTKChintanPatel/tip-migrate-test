@@ -28,6 +28,14 @@ class sfeSerialAssignService {
         return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
     }
 
+    autoAssignSerialNumbersToWO ( params ) {
+        return this.dataService.autoAssignSerialNumbersToWO( params ).then ( data => data.data );
+    }
+
+    reassignSerialNumbersToWO ( params ) {
+        return this.dataService.reassignSerialNumbersToWO( params ).then ( data => data.data );
+    }
+
     unassignSerialNumbersFromWO ( params ) {
         return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
     }
@@ -35,19 +43,25 @@ class sfeSerialAssignService {
     getReassignListColumns ( lang ) {
         return [
             {
-                "alignment": "center",
-                "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
+                "alignment":       "center",
+                "dataField":       "serialNumber",
+                "caption":         lang.SERIAL_NUMBER,
+                "allowEditing":    true,
+                "validationRules": [ { "type": "required" } ]
             },
             {
-                "alignment": "center",
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "alignment":       "center",
+                "dataField":       "partNumber",
+                "caption":         lang.PART_NUMBER,
+                "allowEditing":    true,
+                "validationRules": [ { "type": "required" } ]
             },
             {
-                "alignment": "center",
-                "dataField": 'prevWorkOrder',
-                "caption":   lang.PREV_WO
+                "alignment":    "center",
+                "dataField":    'prevWorkOrder',
+                "caption":      lang.PREV_WO,
+                "readOnly":     true,
+                "allowEditing": false
             }
         ];
     }
@@ -65,9 +79,18 @@ class sfeSerialAssignService {
     getAssignListColumns ( lang ) {
         return [
             {
-                "alignment": "center",
-                "dataField": 'configCreated',
-                "caption":   lang.CONFIGURATION_CREATED
+                "alignment":          "center",
+                "dataField":          'configCreated',
+                "caption":            lang.CONFIGURATION_CREATED,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": "center",

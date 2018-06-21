@@ -4,7 +4,7 @@ var since = require('jasmine2-custom-message');
 var TipGrid = function () {
     var self = this;
 
-    self.validateTable = function(gridId,expectedData) {
+    self.validateTable = function(gridId,expectedData,name) {
         //This function contains expect statements, which is normally a big no-no in Page Objects.
         //However, this is a test that will need to be performed on many different pages that should all use the same tipgrid element layout.
         //The alternative to checking the table like I do below would be to read the table into a JSON object, then just use the deep-equals
@@ -18,30 +18,11 @@ var TipGrid = function () {
         //]
 
         //If passing in data pulled as JSON from node-oracledb, you will have to extract the "rows" JSON object from it - that will be expectedData.
+        var gridName = 'namelessTable'
 
-        var gridName = '';
-
-        //Not ALL tables are tipgrid elements; this allows you to pass in an element finder that contains the table, 
-        //like a div with an ID, OR a string containing the tipgrid element ID. Then it sets gridName for error messages to reference.
-        if(c.isElementFinder(gridId)) {
-            var tg = gridId;
-            if (gridId.getAttribute('id')) {
-                gridId.getAttribute('id').then(function(text) {
-                    gridName = text;
-                });
-            } else if (gridId.getAttribute('name')) {
-                gridId.getAttribute('name').then(function(text) {
-                    gridName = text;
-                });
-            } else {
-                gridName = 'namelessTable';
-            }
-        } else {
-            var tg = $('tipgrid[gridcontainer="'+gridId+'"]');
-            gridName = gridId;
-        }
-
-        // var tg = $('tipgrid[gridcontainer="'+gridId+'"]');
+        if(name) { gridName = name; }
+        
+        var tg = gridId;
         var headers = tg.$('tr.dx-header-row').$$('td');
         var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
 

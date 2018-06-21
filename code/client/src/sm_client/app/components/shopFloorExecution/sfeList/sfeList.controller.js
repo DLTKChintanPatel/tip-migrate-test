@@ -287,8 +287,10 @@ class SfeListController extends ShopFloorExecutionController {
                         "icon":    "search",
                         "onClick": function () {
                             self.openQueryPopup();
-                        }
-                    }
+                        },
+                        
+                    },
+                    "style": "padding-bottom: 6px"
                 };
                 e.toolbarOptions.items.unshift( mr );
             }
