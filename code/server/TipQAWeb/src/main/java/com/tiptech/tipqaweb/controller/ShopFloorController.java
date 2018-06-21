@@ -148,6 +148,38 @@ public class ShopFloorController {
         return response;        
     }
 
+    @RequestMapping( value = "sf/autoAssignSerialNumbersToWO", method = RequestMethod.PUT )
+    public AssignedSerialNumberForWorkOrderResponseDTO autoAssignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.autoAssignSerialNumbersToWO( request );
+            }
+        } catch ( Exception e ) {
+            System.out.println( request.toString() );
+            logger.error( e.getMessage(), e );
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;        
+    }
+
+    @RequestMapping( value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT )
+    public AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.reassignSerialNumbersToWO( request );
+            }
+        } catch ( Exception e ) {
+            System.out.println( request.toString() );
+            logger.error( e.getMessage(), e );
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;        
+    }
+    
     @RequestMapping( value = "sf/unassignSerialNumbersFromWO", method = RequestMethod.PUT )
     public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( @RequestBody SerialAssignRequestDTO request ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();

@@ -443,29 +443,17 @@ public class ShopFloorService {
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
-            String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
 
-            if ( request.getIsAutoAssign() ) {
-                SerialAssignResponseDTO serialAssignResponseDTO = autoAssignSerialNumbersToWO( buList, snUniqueOrSnPn, request );
-                if (serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
-                    response = new AssignedSerialNumberForWorkOrderResponseDTO();
-                    response.setMessageType(serialAssignResponseDTO.getMessageType());
-                    response.setMessage(serialAssignResponseDTO.getMessage());
-                    return response;
-                }
-                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
+            BaseDTO validateResp = new BaseDTO();
+            if ( !request.getUserAcceptedAllWarnings() ) {
+                validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
+            }
+
+            if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+                response.setMessageType(validateResp.getMessageType());
+                response.setMessage(validateResp.getMessage());
             } else {
-                BaseDTO validateResp = new BaseDTO();
-                if ( !request.getUserAcceptedAllWarnings() ) {
-                    validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
-                }
-                
-                if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
-                    response.setMessageType(validateResp.getMessageType());
-                    response.setMessage(validateResp.getMessage());
-                } else {
-                    result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
-                }
+                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
             }
 
             if (result) {
@@ -483,7 +471,40 @@ public class ShopFloorService {
         return response;
     }
 
-    private SerialAssignResponseDTO autoAssignSerialNumbersToWO( List<String> businessUnits, String snUniqueOrSnPn, SerialAssignRequestDTO request) throws Exception {
+    public AssignedSerialNumberForWorkOrderResponseDTO autoAssignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            boolean result = false;
+
+            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+            String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
+
+            SerialAssignResponseDTO serialAssignResponseDTO = setupAutoAssignSerialNumbersForWO( buList, snUniqueOrSnPn, request );
+            if (serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+                response = new AssignedSerialNumberForWorkOrderResponseDTO();
+                response.setMessageType(serialAssignResponseDTO.getMessageType());
+                response.setMessage(serialAssignResponseDTO.getMessage());
+                return response;
+            }
+            result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
+
+            if (result) {
+                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
+                woRequest.setWorkOrder(request.getWorkOrder());
+                woRequest.setBusinessUnit(request.getBusinessUnit());
+                response = getAssignedSerialNumberForWO(woRequest);
+            }
+
+        } catch ( ParseException e ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    private SerialAssignResponseDTO setupAutoAssignSerialNumbersForWO( List<String> businessUnits, String snUniqueOrSnPn, SerialAssignRequestDTO request) throws Exception {
         SerialAssignResponseDTO result = new SerialAssignResponseDTO();
         result.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
@@ -562,6 +583,43 @@ public class ShopFloorService {
         return result;
     }
 
+    public AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+//            boolean result = false;
+            // ToDo: Fix this to actually reassign serials!!
+            
+            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+//            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments(), request.getPartNumber(), request.getWorkOrder() );
+
+//            BaseDTO validateResp = new BaseDTO();
+//            if ( !request.getUserAcceptedAllWarnings() ) {
+//                validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
+//            }
+//
+//            if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+//                response.setMessageType(validateResp.getMessageType());
+//                response.setMessage(validateResp.getMessage());
+//            } else {
+//                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+//            }
+
+            if (result) {
+                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
+                woRequest.setWorkOrder(request.getWorkOrder());
+                woRequest.setBusinessUnit(request.getBusinessUnit());
+                response = getAssignedSerialNumberForWO(woRequest);
+            }
+
+        } catch ( ParseException e ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }    
+    
     public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
