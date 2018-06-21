@@ -427,7 +427,7 @@ public class SnProcDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public long getMaxRev(SnProcRequestDTO aRequest, String serialnum) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -461,7 +461,7 @@ public class SnProcDAO extends BaseDAO {
         long response = (isNull(maxRev)) ? 1 : maxRev + 1;
         return response;
     }
-    
+
     public GSerialAssign getGSerialAssign(SnProcRequestDTO aRequest, String serialnum) {
         return getGSerialAssignRecord(serialnum, aRequest.getPartNumber(), aRequest.getBusinessUnit());
     }
@@ -487,7 +487,7 @@ public class SnProcDAO extends BaseDAO {
         List<GSerialAssign> gSerialAssign = cr.list();
         return gSerialAssign;
     }
-    
+
     public void saveGSerialAssign(GSerialAssign gSerialAssign, boolean updateRev) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         gSerialAssign.setWhoModified("system");
@@ -499,7 +499,7 @@ public class SnProcDAO extends BaseDAO {
 
         if (updateRev) {
             gSerialAssign.setRevision(getMaxRev(gSerialAssign));
-        };        
+        };
 
         try {
             session.saveOrUpdate(gSerialAssign);
@@ -654,7 +654,7 @@ public class SnProcDAO extends BaseDAO {
 
         return (GOperation) cr.uniqueResult();
     }
-    
+
     private GSerialAssign getGSerialAssignFromDTO(GSerialAssignDTO serialAssignDTO) {
         GSerialAssign gSerialAssign = new GSerialAssign();
         // handle NotNull fields
@@ -809,6 +809,10 @@ public class SnProcDAO extends BaseDAO {
             SnTransCurr snTransCurrRecord;
             SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
             snProcRequest.setBusinessUnit(businessUnit);
+            // Passed in partNumber may not be the same as serialAssign part number
+            //  When updating gSerialAssign, we want to get the old record & update it with new part number
+            //  For snTransCurr, we want to find using the new part number. If record exists then update, else write a new one
+            snProcRequest.setPartNumber(partNumber);
 
             for (GSerialAssignDTO serialAssignment: request) {
                 GSerialAssign gSerialAssign = getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), businessUnit);
@@ -858,7 +862,7 @@ public class SnProcDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public BaseDTO unassignSerialNumbersFromWO(String businessUnit, String workOrder, String partNumber, List<GSerialAssignDTO> request ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
