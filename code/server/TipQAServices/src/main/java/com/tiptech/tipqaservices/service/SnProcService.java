@@ -347,7 +347,7 @@ public class SnProcService {
                 }
             }
             
-            long revision = snProcDAO.getMaxRev(aRequest, serialNum);
+            long revision = snProcDAO.getMaxRev(serialNum, aRequest.getPartNumber(), aRequest.getBusinessUnit());
             GSerialAssign serialAssign = snProcDAO.getGSerialAssign(aRequest, serialNum);
             if (serialAssign == null) {
                 serialAssign = new GSerialAssign();
@@ -362,7 +362,7 @@ public class SnProcService {
             serialAssign.setLastOperation(aRequest.getOperationCode());
             
             try {
-                snProcDAO.saveGSerialAssign(serialAssign);
+                snProcDAO.saveGSerialAssign(serialAssign, false);
             } catch (Throwable e) {
                 e.printStackTrace();
                 Exception exception = new Exception(e);

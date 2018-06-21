@@ -29,12 +29,14 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
+import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -82,7 +84,11 @@ import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -421,6 +427,15 @@ public class ShopFloorService {
         return response;
     }
 
+    public SerialAssignGetResponseDTO getGSerialAssignRecord ( SerialAssignGetRequestDTO request ) {
+        SerialAssignGetResponseDTO response = new SerialAssignGetResponseDTO();
+        GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
+        if (!isNull(gSerialAssign)) {
+            response.setSerialAssign(gSerialAssign);
+        }
+        return response;
+    }
+                
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
@@ -428,29 +443,17 @@ public class ShopFloorService {
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
-            String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
 
-            if ( request.getIsAutoAssign() ) {
-                SerialAssignResponseDTO serialAssignResponseDTO = autoAssignSerialNumbersToWO( buList, snUniqueOrSnPn, request );
-                if (serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
-                    response = new AssignedSerialNumberForWorkOrderResponseDTO();
-                    response.setMessageType(serialAssignResponseDTO.getMessageType());
-                    response.setMessage(serialAssignResponseDTO.getMessage());
-                    return response;
-                }
-                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
+            BaseDTO validateResp = new BaseDTO();
+            if ( !request.getUserAcceptedAllWarnings() ) {
+                validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
+            }
+
+            if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+                response.setMessageType(validateResp.getMessageType());
+                response.setMessage(validateResp.getMessage());
             } else {
-                BaseDTO validateResp = new BaseDTO();
-                if ( !request.getUserAcceptedAllWarnings() ) {
-                    validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
-                }
-                
-                if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
-                    response.setMessageType(validateResp.getMessageType());
-                    response.setMessage(validateResp.getMessage());
-                } else {
-                    result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
-                }
+                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
             }
 
             if (result) {
@@ -468,7 +471,40 @@ public class ShopFloorService {
         return response;
     }
 
-    private SerialAssignResponseDTO autoAssignSerialNumbersToWO( List<String> businessUnits, String snUniqueOrSnPn, SerialAssignRequestDTO request) throws Exception {
+    public AssignedSerialNumberForWorkOrderResponseDTO autoAssignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            boolean result = false;
+
+            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+            String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
+
+            SerialAssignResponseDTO serialAssignResponseDTO = setupAutoAssignSerialNumbersForWO( buList, snUniqueOrSnPn, request );
+            if (serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+                response = new AssignedSerialNumberForWorkOrderResponseDTO();
+                response.setMessageType(serialAssignResponseDTO.getMessageType());
+                response.setMessage(serialAssignResponseDTO.getMessage());
+                return response;
+            }
+            result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
+
+            if (result) {
+                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
+                woRequest.setWorkOrder(request.getWorkOrder());
+                woRequest.setBusinessUnit(request.getBusinessUnit());
+                response = getAssignedSerialNumberForWO(woRequest);
+            }
+
+        } catch ( ParseException e ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    private SerialAssignResponseDTO setupAutoAssignSerialNumbersForWO( List<String> businessUnits, String snUniqueOrSnPn, SerialAssignRequestDTO request) throws Exception {
         SerialAssignResponseDTO result = new SerialAssignResponseDTO();
         result.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
@@ -547,6 +583,43 @@ public class ShopFloorService {
         return result;
     }
 
+    public AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+//            boolean result = false;
+            // ToDo: Fix this to actually reassign serials!!
+            
+            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+//            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments(), request.getPartNumber(), request.getWorkOrder() );
+
+//            BaseDTO validateResp = new BaseDTO();
+//            if ( !request.getUserAcceptedAllWarnings() ) {
+//                validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
+//            }
+//
+//            if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+//                response.setMessageType(validateResp.getMessageType());
+//                response.setMessage(validateResp.getMessage());
+//            } else {
+//                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+//            }
+
+            if (result) {
+                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
+                woRequest.setWorkOrder(request.getWorkOrder());
+                woRequest.setBusinessUnit(request.getBusinessUnit());
+                response = getAssignedSerialNumberForWO(woRequest);
+            }
+
+        } catch ( ParseException e ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }    
+    
     public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
@@ -1244,5 +1317,69 @@ public class ShopFloorService {
         response.setCompPriorSerial(compPriorSerial);
         return response;
     }
-
+    
+    public SFEWitnessTransResponseDTO getWitnessTransList(SFEWitnessTransRequestDTO req){
+        SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
+        List<SfeWitnessTrans> notWitnessedList = new ArrayList<SfeWitnessTrans>();
+        List<SfeWitnessTrans> hasWitnessedList= new ArrayList<SfeWitnessTrans>();
+        List<SfeWitnessTrans> fullTransList = shopFloorDAO.getWitnessOpStepTransList(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getSerialNums(), req.getWitnessId());
+        //List<SfeWitnessTrans> fullTransList = new ArrayList<SfeWitnessTrans>();
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0002", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 1), new Long("0"), "A"));
+//        
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0003", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 2), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0003", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 3), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0003", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 4), new Long("0"), "A"));
+//        
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0004", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 5), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0004", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 6), new Long("0"), "I"));
+//        fullTransList.add(new SfeWitnessTrans("Wo1", "PRD", "ASSY", new Long("1"), new Long("1"), "S-0004", new BigDecimal('1'), "pre", new Date(1980,1,1, 1, 1, 7), new Long("0"), "I"));
+        //notWitnessed list is for any witness transactions that were cancelled.
+        for(SfeWitnessTrans trans : fullTransList){
+            if(trans.getRStatus().equals("A")){
+                hasWitnessedList.add(trans);
+            }else{
+                notWitnessedList.add(trans);
+            }
+        }
+        
+        List<SfeWitnessTrans> tempList = new ArrayList<SfeWitnessTrans>();
+        boolean hasWitnessed;
+        //if there were any "cancelled" witness transactions, but the witness created a current transaction
+        //remove from the non-witnessed list.
+        for(SfeWitnessTrans nonWit : notWitnessedList){
+            hasWitnessed = false;
+            for(SfeWitnessTrans hasWit : hasWitnessedList){
+                if(nonWit.getSerialNum().equals(hasWit.getSerialNum())){
+                    hasWitnessed = true;
+                }
+            }
+            if(!hasWitnessed){
+                tempList.add(nonWit);
+            }
+        }
+        notWitnessedList = tempList;
+        
+        tempList = new ArrayList<SfeWitnessTrans>();
+        //remove duplicate ("I") transactions in the not-witnessed List
+        boolean mostCurrent;
+        for(SfeWitnessTrans nonTrans : notWitnessedList){
+            mostCurrent = true;
+            for(SfeWitnessTrans compareTrans : notWitnessedList){
+                if(nonTrans.getSerialNum().equals(compareTrans.getSerialNum()) && !nonTrans.getDateWitnessed().after(compareTrans.getDateWitnessed())
+                        && !nonTrans.getDateWitnessed().equals(compareTrans.getDateWitnessed())){//if the trans is not later, and the trans is not equal to the compare. set to false
+                    mostCurrent = false;
+                    break;
+                }
+            }
+            if(mostCurrent){
+                tempList.add(nonTrans);
+            }
+        }
+        
+        notWitnessedList = tempList;
+        
+        response.setCancelledWitnessedList(notWitnessedList);
+        response.setHasWitnessedList(hasWitnessedList);
+        return response;
+    }
 }

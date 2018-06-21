@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
@@ -26,6 +25,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
@@ -124,6 +125,22 @@ public class LookupController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new FindFormCorrectiveActionListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/partCriticality", method = RequestMethod.PUT)
+    public @ResponseBody FindFormPartCriticalityListResponseDTO findPartCriticalities(@RequestBody FindFormPartCriticalityRequestDTO req) throws Exception{
+        FindFormPartCriticalityListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getPartCriticalityList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindFormPartCriticalityListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

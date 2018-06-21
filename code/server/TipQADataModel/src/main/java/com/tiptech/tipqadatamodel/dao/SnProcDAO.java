@@ -446,24 +446,35 @@ public class SnProcDAO extends BaseDAO {
     }
 
     public long getMaxRev(GSerialAssign gSerialAssign) {
+        return getMaxRev(gSerialAssign.getSerialnum(), gSerialAssign.getPartNumber(), gSerialAssign.getBusinessUnit());
+    }
+
+    public long getMaxRev(String serialNumber, String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSerialAssignAudit.class);
-        cr.add(Restrictions.eq("partNumber", gSerialAssign.getPartNumber()));
-        cr.add(Restrictions.eq("serialnum", gSerialAssign.getSerialnum()));
-        cr.add(Restrictions.eq("businessUnit", gSerialAssign.getBusinessUnit()));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("serialnum", serialNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.setProjection(Projections.max("revision"));
 
         Long maxRev = (Long)cr.uniqueResult();
         long response = (isNull(maxRev)) ? 1 : maxRev + 1;
         return response;
     }
-
+    
     public GSerialAssign getGSerialAssign(SnProcRequestDTO aRequest, String serialnum) {
-        List<GSerialAssign> results = getGSerialAssignRecordsForPartSerialAndBUCombination(aRequest.getPartNumber(), serialnum, aRequest.getBusinessUnit());
-        assert(results != null && results.size() == 1) : "Unique GSerialAssign record is what is expected here.";
-        return ((GSerialAssign)results.get(0));
+        return getGSerialAssignRecord(serialnum, aRequest.getPartNumber(), aRequest.getBusinessUnit());
     }
 
+    public GSerialAssign getGSerialAssignRecord(String serialnum,String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSerialAssign.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("serialnum", serialnum));
+        ca.add(Restrictions.eq("partNumber", partNumber));
+        GSerialAssign records = (GSerialAssign) ca.uniqueResult();
+        return records;
+    }
 
     public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -476,9 +487,8 @@ public class SnProcDAO extends BaseDAO {
         List<GSerialAssign> gSerialAssign = cr.list();
         return gSerialAssign;
     }
-
-
-    public void saveGSerialAssign(GSerialAssign gSerialAssign) throws Exception {
+    
+    public void saveGSerialAssign(GSerialAssign gSerialAssign, boolean updateRev) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         gSerialAssign.setWhoModified("system");
         gSerialAssign.setDateModified(dateUtils.getCurrentDBDate());
@@ -487,7 +497,9 @@ public class SnProcDAO extends BaseDAO {
         if (gSerialAssign.getIsCustSnAttachmentRevised()== null) {gSerialAssign.setIsCustSnAttachmentRevised("F");}
         if (gSerialAssign.getIsCustSnTextRevised()== null) {gSerialAssign.setIsCustSnTextRevised("F");}
 
-        gSerialAssign.setRevision(getMaxRev(gSerialAssign));
+        if (updateRev) {
+            gSerialAssign.setRevision(getMaxRev(gSerialAssign));
+        };        
 
         try {
             session.saveOrUpdate(gSerialAssign);
@@ -642,8 +654,7 @@ public class SnProcDAO extends BaseDAO {
 
         return (GOperation) cr.uniqueResult();
     }
-
-    // will likely be using this for reassign & unassign operations also
+    
     private GSerialAssign getGSerialAssignFromDTO(GSerialAssignDTO serialAssignDTO) {
         GSerialAssign gSerialAssign = new GSerialAssign();
         // handle NotNull fields
@@ -728,7 +739,7 @@ public class SnProcDAO extends BaseDAO {
                 // for other places like RI & IP transact where the field is serialNum (SERIAL_NUM).
                 gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
                 gSerialAssign.setLastOperation(opCode);
-                saveGSerialAssign(gSerialAssign);
+                saveGSerialAssign(gSerialAssign, true);
 
                 snProcRequest.setPartNumber(serialAssignment.getPartNumber());
                 long revision = 0;
@@ -771,6 +782,83 @@ public class SnProcDAO extends BaseDAO {
         return result;
     }
 
+    public boolean reassignSerialNumbersToWO(List<String> buList, String businessUnit, List<GSerialAssignDTO> request, String partNumber, String workOrder ) throws Exception {
+        boolean result = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SnSetup snSetup = getSnSetup(businessUnit);
+            GOperation gOperation = getOperation(snSetup.getDfltReAsgnOpcde(), buList);
+            String opCode = "NOOP FOUND";
+            long opRev = 1L;
+            String opCtrlIns = "F";
+            String opCtrlMfg = "F";
+            String opCtrlOsp = "F";
+
+            if (!isNull(gOperation)) {
+                opCode = gOperation.getOperationCode();
+                opRev = gOperation.getRevision();
+                opCtrlIns = gOperation.getOpControlInspection();
+                opCtrlMfg = gOperation.getOpControlManufacturing();
+                opCtrlOsp = gOperation.getOpControlOsp();
+            }
+
+            SnTransCurr snTransCurrRecord;
+            SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
+            snProcRequest.setBusinessUnit(businessUnit);
+
+            for (GSerialAssignDTO serialAssignment: request) {
+                GSerialAssign gSerialAssign = getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), businessUnit);
+                if (!isNull(gSerialAssign)) {
+                    gSerialAssign.setPartNumber(partNumber);
+                    gSerialAssign.setWorkOrder(workOrder);
+                    gSerialAssign.setLastOperation(opCode);
+                    gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+                    saveGSerialAssign(gSerialAssign, false);
+                    long revision = 0;
+
+                    snTransCurrRecord = getSnTransCurr(snProcRequest, "", serialAssignment.getSerialNum());
+                    if (isNull(snTransCurrRecord)) {
+                        snTransCurrRecord = new SnTransCurr();
+                    } else {
+                        revision = snTransCurrRecord.getRevision();
+                    }
+                    BeanUtils.copyProperties(gSerialAssign, snTransCurrRecord, PropertyHelper.getNullPropertyNames(gSerialAssign));
+                    snTransCurrRecord.setRevision(revision); // we do not want the gSerialAssign revision, they're different
+                    snTransCurrRecord.setPartRevision(serialAssignment.getPartRevision());
+                    snTransCurrRecord.setOpControlInspection(opCtrlIns);
+                    snTransCurrRecord.setOpControlManufacturing(opCtrlMfg);
+                    snTransCurrRecord.setOpControlOsp(opCtrlOsp);
+                    snTransCurrRecord.setDateCodeQuantity(1L);
+                    snTransCurrRecord.setPassFail("P");
+                    snTransCurrRecord.setLineQty(0L);
+                    snTransCurrRecord.setOpcodeRevision(opRev);
+                    snTransCurrRecord.setAccepted("F");
+                    snTransCurrRecord.setStepOrder(0L);
+                    snTransCurrRecord.setStepOrderSub(0L);
+                    snTransCurrRecord.setNextOperation("");
+                    snTransCurrRecord.setNextOperationStepOrder(0L);
+                    snTransCurrRecord.setNextOperationStepOrderSub(0L);
+                    saveSnTransCurr(snTransCurrRecord);
+                }
+            }
+
+            tx.commit();
+            session.close();
+            result = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return result;
+    }
+    
     public BaseDTO unassignSerialNumbersFromWO(String businessUnit, String workOrder, String partNumber, List<GSerialAssignDTO> request ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -786,12 +874,11 @@ public class SnProcDAO extends BaseDAO {
                 return result;
             }
 
-            //
             SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
             snProcRequest.setBusinessUnit(businessUnit);
             snProcRequest.setPartNumber(partNumber);
             for (GSerialAssignDTO serialAssignment: request) {
-                GSerialAssign gSerialAssign = getGSerialAssign(snProcRequest, serialAssignment.getSerialNum());
+                GSerialAssign gSerialAssign = getGSerialAssignRecord(serialAssignment.getSerialNum(), partNumber, businessUnit);
                 if (!isNull(gSerialAssign)) {
                     session.delete(gSerialAssign);
                     SnTransCurr snTransCurr = getSnTransCurr(snProcRequest, "", serialAssignment.getSerialNum());

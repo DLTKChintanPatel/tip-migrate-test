@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
@@ -84,6 +86,22 @@ public class DMDocumentController {
         } catch (Exception e) {
             response = new DMTypeResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDocumentFamilyView", method = RequestMethod.PUT)
+    public DocumentFamilyViewResponseDTO getTraceableIndenturedView(@RequestBody DocumentFamilyViewRequestDTO req) throws Exception {
+        DocumentFamilyViewResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDocumentFamilyView(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DocumentFamilyViewResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
