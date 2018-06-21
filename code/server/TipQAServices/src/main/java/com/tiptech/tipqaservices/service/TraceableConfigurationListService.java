@@ -767,7 +767,7 @@ public class TraceableConfigurationListService {
                 response.setTiList(testInspectListDAO.getTestInspectList(tiList, businessUnits));
             }
             
-            response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecords(req.getLlSerialNumber(), req.getLlPartNumber(), req.getBusinessUnit()));
+            response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(req.getLlSerialNumber(), req.getLlPartNumber(), req.getBusinessUnit()));
              
         }else{
            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn()); 
@@ -786,10 +786,9 @@ public class TraceableConfigurationListService {
            }
            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit());
            response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(),upperLevel.getBusinessUnit(),businessUnits,workOrder.getRouteRev(),true));
-           response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecords(upperLevel.getUlSerialNumber(),upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit()));
+           response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(upperLevel.getUlSerialNumber(),upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit()));
         }
-        
-        
+
         return response;
     }
     

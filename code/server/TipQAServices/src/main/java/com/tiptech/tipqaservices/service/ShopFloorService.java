@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -86,6 +87,8 @@ import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -424,6 +427,15 @@ public class ShopFloorService {
         return response;
     }
 
+    public SerialAssignGetResponseDTO getGSerialAssignRecord ( SerialAssignGetRequestDTO request ) {
+        SerialAssignGetResponseDTO response = new SerialAssignGetResponseDTO();
+        GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit());
+        if (!isNull(gSerialAssign)) {
+            response.setSerialAssign(gSerialAssign);
+        }
+        return response;
+    }
+                
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {

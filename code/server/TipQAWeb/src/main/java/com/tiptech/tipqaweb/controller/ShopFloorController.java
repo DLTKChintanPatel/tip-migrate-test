@@ -31,16 +31,18 @@ import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
-import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
+//import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
+//import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
+//import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
@@ -162,7 +164,22 @@ public class ShopFloorController {
         return response;        
     }    
     
-            
+    @RequestMapping( value = "sf/getGSerialAssignRecord", method = RequestMethod.PUT )
+    public SerialAssignGetResponseDTO getGSerialAssignRecord ( @RequestBody SerialAssignGetRequestDTO request ) {
+        SerialAssignGetResponseDTO response = new SerialAssignGetResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = shopFloorService.getGSerialAssignRecord( request );
+            }
+        } catch ( Exception e ) {
+            System.out.println( request.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SerialAssignGetResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;        
+    }    
+    
     @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
     public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
         SFEClockResponseDTO response = null;

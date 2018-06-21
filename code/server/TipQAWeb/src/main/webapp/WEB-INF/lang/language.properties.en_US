@@ -2449,3 +2449,5 @@ SN_ASSIGN_CUST_PNSN_EXISTS = The Customer Part Number / Serial Number combinatio
 SN_ASSIGN_CUST_SN_EXISTS_YESNO = The Customer Serial Number entered already exist in the database. Do you wish to continue?
 SN_ASSIGN_CUST_PNSN_EXISTS_YESNO = The Customer Part Number / Serial Number combination entered already exists in the database. Do you wish to continue?
 FIND_PART_CRIITICALITY = Find Part Criticality
+ENTER_VALID_SERIAL_NUMBER = Please enter a valid Serial Number before continuing
+SN_ASSIGN_NOT_FOUND = This Serial / Part combination is not assigned to a Work Order
