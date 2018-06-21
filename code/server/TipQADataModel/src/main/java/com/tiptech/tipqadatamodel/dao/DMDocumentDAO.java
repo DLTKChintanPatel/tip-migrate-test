@@ -253,11 +253,11 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" AND business_unit = d.business_unit \n");
         sql.append(" AND deny_view_edit = 'T') \n");
         sql.append(" AND ( (d.dm_status <> 'VD')) \n");
-        //if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
+        if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
         sql.append(" AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n");
-//        }else{
-//            sql.append(" AND ( (t.alw_view_superseded_doc <> 'P') ) \n");
-//        }
+        }else{
+            sql.append(" AND ( (t.alw_view_superseded_doc <> 'P') ) \n");
+        }
 
 //         AND (    r.dmsn = d.dmsn
 //            AND r.business_unit = d.business_unit
@@ -269,13 +269,13 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append(" FROM dm_document \n");
         sql.append(" WHERE     dm_status NOT IN ('OBS') \n");
         sql.append(" AND (business_unit = d.business_unit)) \n");
-        //if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
+        if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             sql.append(" AND (t.alw_view_obs_doc <> 'P') \n");
-       // }
+        }
 
-//        if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
-        sql.append(" AND (r.doc_superseded = 'F') \n");
-//        }
+        if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
+            sql.append(" AND (r.doc_superseded = 'F') \n");
+        }
         sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
 
         if ("T".equals(req.getIsParentDocument())) {
@@ -539,21 +539,6 @@ public class DMDocumentDAO extends BaseDAO {
 
         DmChildDocs  dmChildDocs =  (DmChildDocs) cr.uniqueResult();
         return dmChildDocs;
-//        StringBuilder sb = new StringBuilder(500);
-//        sb.append("SELECT * \n");
-//        sb.append("FROM DmChildDocsHist \n");
-//        sb.append("WHERE (DMSN = :DMSN) \n");
-//        sb.append("AND (BUSINESS_UNIT = :BUSINESS_UNIT) \n");
-//        sb.append("AND (DOC_REV = :DOC_REV) ");
-//        
-//        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sb.toString());
-//        query.addEntity(DmChildDocs.class);
-//        query.setParameter("BUSINESS_UNIT", businessUnit);
-//        query.setParameter("DMSN", dmsn);
-//        query.setParameter("DOC_REV", docRev);
-//        DmChildDocs  dmChildDocs =  (DmChildDocs) query.uniqueResult();
-//       return dmChildDocs;
     }   
     
     
@@ -639,7 +624,6 @@ public class DMDocumentDAO extends BaseDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
-        //query.addEntity(DMLowerLevelDocumentResponseDTO.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGIN_ID", loginId);
         query.setParameter("DMSN", dmsn);

@@ -5,10 +5,40 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Anand
  */
 public class DocumentFamilyNodeView {
+    
+    private String description;
+    private String className;
+    private List<DocumentFamilyNodeView> children;
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getClassName() {
+        return className;
+    }
+
+    public void setClassName(String className) {
+        this.className = className;
+    }
+    
+    public List<DocumentFamilyNodeView> getChildren() {
+        return children;
+    }
+
+    public void setChildren(List<DocumentFamilyNodeView> children) {
+        this.children = children;
+    }
     
 }
