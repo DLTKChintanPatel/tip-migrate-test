@@ -2,7 +2,7 @@
 var loginPage = require('../../page-objects/LoginPage.js');
 var topMenu = require('../../page-objects/TopMenu.js');
 
-describe('Security Misconfiguration Tests', function() {
+describe('OWASP-A6-2017 - Security Misconfiguration Tests', function() {
 	beforeEach(function() {
         browser.waitForAngularEnabled(false);
 		loginPage.fullLogin();
@@ -11,7 +11,7 @@ describe('Security Misconfiguration Tests', function() {
     var redirectUrl = 'index.spa.html#!/';
     //TODO parameterize this and use page objects instead?
     var pages = [
-        /*'wolist',
+        'wolist',
         'dataManager',
         'chartWizard',
         'auditprocess/auditlist',
@@ -22,7 +22,7 @@ describe('Security Misconfiguration Tests', function() {
         'suppliermanagement/letterdistribution',
         'processmonthlyresults/receivingdelivery',
         'suppliermanagement/purchasingdetail/gridview',
-        */'suppliermanagement/supplierrecovery',
+        'suppliermanagement/supplierrecovery',
         'suppliermanagement/viewmonthlyresults/suppliergridview',
         'shopfloorexecution/sfelist'
     ];

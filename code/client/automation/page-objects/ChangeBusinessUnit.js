@@ -13,7 +13,7 @@ var ChangeBusinessUnitModal = function () {
     self.exportIcon = self.scope.$('i.dx-icon-export-to');
     self.columnChooserIcon = self.scope.$('i.dx-icon-column-chooser');
 
-    //Alternates:
+    //Alternate Element Finders:
     //self.setDefaultButton = self.scope.$('button[ng-click="vm.setDefaultBU()"]');
     //self.submitButton = self.scope.$('button[ng-click="vm.newBUSubmit()"]');
 };

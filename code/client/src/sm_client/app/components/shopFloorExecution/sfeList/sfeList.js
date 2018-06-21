@@ -13,7 +13,7 @@ import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 
 let sfeList = angular.module('sfeList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'sfequerypopup'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'sfequerypopup',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

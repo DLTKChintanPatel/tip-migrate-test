@@ -70,25 +70,25 @@
             <div class="row white-bk">
                 <span>
                     <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
-                    <input id="reassignCnt" type="number" ng-disabled="!vm.canEditThisPage" ng-model="vm.reassignCount" style="text-align: right;">
+                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-click="" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
-                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
-                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
-                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('reassign')" >{{vm.vari[0].SERIALRANGE }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified" ng-click="vm.reassignApplyClick()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                        <!-- <button class="btn btn-default-sm" ng-disabled="!vm.canReassign" ng-click="vm.reassignAddRow()"><span class="glyphicon glyphicon-plus"></span></button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canReassign" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canReassign" ng-click=""><span class="glyphicon glyphicon-remove"></span></button> -->
+                        <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRangeReassign()" >{{vm.vari[0].SERIALRANGE }}</button>
                 </span>
             </div>
-            <div class="row white-bk">
+            <div class="row">
                 <div class="white-bk">
                     <tipgrid
                         gridcontainer="vm.sfeSnReassignGridContainer"
                         gridconfig="vm.reassignGridConfig"
                         results="vm.reassignGridData"
                         stategenericname="vm.sfeSnReassignGenericName"
-                        gridcanedit="vm.assignGridCanEdit"
+                        gridcanedit="true"
                         lang="vm.vari[0]"
                         pagescope="vm">
                     </tipgrid>
@@ -132,50 +132,54 @@
         <div class="modal-content">
             <!-- <div class="modal-header" /> -->
             <div class="modal-body">
-                <div class="col-sm-8">
-                    <div>
-                        <div class="row">
-                            <label>{{vm.vari[0].PART_NUMBER}}
-                            <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly>
+                <div class="tipitem margin-betn-divs">
+                    <div class="col-sm-8">
+                        <div>
+                            <div class="row">
+                                <label>{{vm.vari[0].PART_NUMBER}}
+                                    <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly>
+                                </label>
+                            </div>
+                            <div class="row">
+                                <label>{{vm.vari[0].LOT_QTY}}
+                                    <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly>
+                                </label>
+                                <label>{{vm.vari[0].TOTAL_SNS}}
+                                    <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly>
+                                </label>
+                            </div>
+                            <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
+                                <input type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
+                            </label>
+                            <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
+                                <input type="text" class="form-control" ng-model="vm.rangeStart">
+                            </label>
+                            <label>{{vm.vari[0].ENDING_SN}}
+                                <input type="text" class="form-control" ng-model="vm.rangeEnd">
                             </label>
                         </div>
-                        <div class="row">
-                            <label>{{vm.vari[0].LOT_QTY}}
-                            <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly>
-                            </label>
-                            <label>{{vm.vari[0].TOTAL_SNS}}
-                            <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly>
-                            </label>
+
+                        <div>
+                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{ vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{ vm.vari[0].ADD }}</button>
                         </div>
-                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                            <input type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
-                        </label>
-                        <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                        <input type="text" class="form-control" ng-model="vm.rangeStart">
-                        </label>
-                        <label>{{vm.vari[0].ENDING_SN}}
-                        <input type="text" class="form-control" ng-model="vm.rangeEnd">
-                        </label>
                     </div>
 
-                    <div>
-                        <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{ vm.vari[0].CLEAR }}</button>
-                        <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{ vm.vari[0].ADD }}</button>
+                    <div class="col-sm-4">
+                        <tipgrid
+							gridcontainer="vm.sfeSnRangeGridContainer"
+							gridconfig="vm.snRangeGridConfig"
+							results="vm.snRangeGridData"
+							stategenericname="vm.sfeSnRangeGenericName"
+                            gridcanedit="vm.snRangeGridCanEdit"
+							lang="vm.vari[0]"
+							pagescope="vm">
+                        </tipgrid>
                     </div>
-                </div>
-
-                <div class="col-sm-4">
-                    <tipgrid
-                        gridcontainer="vm.sfeSnRangeGridContainer"
-                        gridconfig="vm.snRangeGridConfig"
-                        results="vm.snRangeGridData"
-                        stategenericname="vm.sfeSnRangeGenericName"
-                        gridcanedit="vm.snRangeGridCanEdit"
-                        lang="vm.vari[0]"
-                        pagescope="vm">
-                    </tipgrid>
+                    <div style="clear: both;"></div>
                 </div>
             </div>
+
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
                 <button type="button" class="btn btn-primary" ng-click="vm.manualAssignOkClick()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>

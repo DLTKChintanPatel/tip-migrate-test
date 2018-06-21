@@ -71,10 +71,10 @@
                         </div>
     
                         <div id="showChart" ng-hide="vm.showChartView == 'false'">
-                           
+                            <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.tcIndenturedGridList"></tiptreelist>
                         </div>
                         <div id="showNode" ng-hide="vm.showChartView == 'true'">
-                            <div id="chart-container"></div>
+                            <!-- <div id="chart-container"></div> -->
                         </div>
                     </div>
                 </div>

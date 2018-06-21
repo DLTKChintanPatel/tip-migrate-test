@@ -3,7 +3,7 @@ var loginPage = require('../../page-objects/LoginPage.js');
 var topMenu = require('../../page-objects/TopMenu.js');
 
 //TODO Break security tests up into smaller files, then create folders and/or suites categorizing them by OWASP Top Ten (if possible)
-describe('Broken Authentication Test', function() {
+describe('OWASP-A2-2017 - Broken Authentication Tests', function() {
 	beforeEach(function() {
         browser.waitForAngularEnabled(false);
 		loginPage.goTo();
@@ -13,7 +13,7 @@ describe('Broken Authentication Test', function() {
     var pages = [
         'wolist',
         'dataManager',
-        'chartWizard'/*, Commenting out further pages while refining tests to make it faster.
+        'chartWizard',
         'auditprocess/auditlist',
         'correctiveaction/calist',
         'nonconformance/nclist',
@@ -24,7 +24,7 @@ describe('Broken Authentication Test', function() {
         'suppliermanagement/purchasingdetail/gridview',
         'suppliermanagement/supplierrecovery',
         'suppliermanagement/viewmonthlyresults/suppliergridview',
-        'shopfloorexecution/sfelist'*/
+        'shopfloorexecution/sfelist'
     ];
 
     pages.forEach(function(page) {
@@ -34,7 +34,7 @@ describe('Broken Authentication Test', function() {
             browser.sleep(500);
             expect(browser.getCurrentUrl()).toEqual(loginPage.url);
             expect(browser.getTitle()).toEqual(loginPage.title);
-            /*
+            
             browser.wait(browser.get(browser.params.baseUrl + browser.params.appUrl + page), 5000).then(function() {
                 browser.wait(expect(browser.getCurrentUrl()).not.toEqual(browser.params.baseUrl + browser.params.appUrl + page), 5000).then(function() {
                     browser.wait(expect(browser.getCurrentUrl()).toEqual(loginPage.url), 5000).then(function() {
@@ -42,7 +42,6 @@ describe('Broken Authentication Test', function() {
                     });
                 });
             });
-            */
         });
 
         it('prevents user from accessing app after logging out', function() {
