@@ -2449,3 +2449,5 @@ SN_ASSIGN_CUST_PNSN_EXISTS = The Customer Part Number / Serial Number combinatio
 SN_ASSIGN_CUST_SN_EXISTS_YESNO = The Customer Serial Number entered already exist in the database. Do you wish to continue?
 SN_ASSIGN_CUST_PNSN_EXISTS_YESNO = The Customer Part Number / Serial Number combination entered already exists in the database. Do you wish to continue?
 FIND_PART_CRIITICALITY = Find Part Criticality
+CA_NUMBER_NOT_FOUND = CA Number not found. Please enter a valid CA Number
+CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL = The CA Type associated to the CA Number entered is not in the NC Type to CA Type Relation. Please review
