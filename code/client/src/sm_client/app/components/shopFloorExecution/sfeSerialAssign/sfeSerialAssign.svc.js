@@ -28,6 +28,14 @@ class sfeSerialAssignService {
         return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
     }
 
+    autoAssignSerialNumbersToWO ( params ) {
+        return this.dataService.autoAssignSerialNumbersToWO( params ).then ( data => data.data );
+    }
+
+    reassignSerialNumbersToWO ( params ) {
+        return this.dataService.reassignSerialNumbersToWO( params ).then ( data => data.data );
+    }
+
     unassignSerialNumbersFromWO ( params ) {
         return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
     }

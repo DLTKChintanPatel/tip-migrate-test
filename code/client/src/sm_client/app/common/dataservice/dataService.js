@@ -2555,8 +2555,8 @@ class DataService {
         return this.doPut( 'sf/snSetup' );
     }
 
-    saveSnSetup (params) {
-        return this.doPut( 'deviceApproval/saveSnsetup', params  );
+    saveSnSetup ( params ) {
+        return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
     // SFE services
@@ -2590,6 +2590,14 @@ class DataService {
 
     assignSerialNumbersToWO ( params ) {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
+    }
+
+    autoAssignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    }
+
+    reassignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/reassignSerialNumbersToWO', params );
     }
 
     unassignSerialNumbersFromWO ( params ) {
@@ -2853,7 +2861,7 @@ class DataService {
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
-    
+
     getWitnessTransList ( params ) {
         return this.doPut( 'sf/witnessTransList', params );
     }
