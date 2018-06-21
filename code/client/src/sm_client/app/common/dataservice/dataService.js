@@ -2613,7 +2613,11 @@ class DataService {
     }
 
     getGSerialAssignRecords ( params ) {
-        return this.doPut( 'getGSerialAssignRecords', params );
+        return this.doPut( 'getGSerialAssignRecords', params ); // returns 0-n records
+    }
+
+    getGSerialAssignRecord ( params ) {
+        return this.doPut( 'sf/getGSerialAssignRecord', params ); // returns single record based off SN, PN & BU
     }
 
     updateCompletionQuantities ( params ) {

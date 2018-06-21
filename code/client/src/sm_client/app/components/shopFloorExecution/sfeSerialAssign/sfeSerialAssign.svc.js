@@ -35,19 +35,25 @@ class sfeSerialAssignService {
     getReassignListColumns ( lang ) {
         return [
             {
-                "alignment": "center",
-                "dataField": 'serialNumber',
-                "caption":   lang.SERIAL_NUMBER
+                "alignment":       "center",
+                "dataField":       "serialNumber",
+                "caption":         lang.SERIAL_NUMBER,
+                "allowEditing":    true,
+                "validationRules": [ { "type": "required" } ]
             },
             {
-                "alignment": "center",
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "alignment":       "center",
+                "dataField":       "partNumber",
+                "caption":         lang.PART_NUMBER,
+                "allowEditing":    true,
+                "validationRules": [ { "type": "required" } ]
             },
             {
-                "alignment": "center",
-                "dataField": 'prevWorkOrder',
-                "caption":   lang.PREV_WO
+                "alignment":    "center",
+                "dataField":    'prevWorkOrder',
+                "caption":      lang.PREV_WO,
+                "readOnly":     true,
+                "allowEditing": false
             }
         ];
     }

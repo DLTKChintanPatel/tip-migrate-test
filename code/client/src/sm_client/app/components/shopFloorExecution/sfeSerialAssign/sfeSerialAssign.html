@@ -70,25 +70,25 @@
             <div class="row white-bk">
                 <span>
                     <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
-                    <input id="reassignCnt" type="number" ng-disabled="!vm.canEditThisPage" ng-model="vm.reassignCount" style="text-align: right;">
+                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-click="" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
-                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-plus"></span></button>
-                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
-                        <button class="btn btn-default-sm" ng-disabled="!vm.canEditThisPage" ng-click=""><span class="glyphicon glyphicon-remove"></span></button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified" ng-click="vm.reassignApplyClick()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                        <!-- <button class="btn btn-default-sm" ng-disabled="!vm.canReassign" ng-click="vm.reassignAddRow()"><span class="glyphicon glyphicon-plus"></span></button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canReassign" ng-click=""><span class="glyphicon glyphicon-minus"></span></button>
+                        <button class="btn btn-default-sm" ng-disabled="!vm.canReassign" ng-click=""><span class="glyphicon glyphicon-remove"></span></button> -->
                         <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRange('reassign')" >{{vm.vari[0].SERIALRANGE }}</button>
                 </span>
             </div>
-            <div class="row white-bk">
+            <div class="row">
                 <div class="white-bk">
                     <tipgrid
                         gridcontainer="vm.sfeSnReassignGridContainer"
                         gridconfig="vm.reassignGridConfig"
                         results="vm.reassignGridData"
                         stategenericname="vm.sfeSnReassignGenericName"
-                        gridcanedit="vm.assignGridCanEdit"
+                        gridcanedit="true"
                         lang="vm.vari[0]"
                         pagescope="vm">
                     </tipgrid>
@@ -166,13 +166,13 @@
                     </div>
 
                     <div class="col-sm-4">
-                        <tipgrid 
-							gridcontainer="vm.sfeSnRangeGridContainer" 
-							gridconfig="vm.snRangeGridConfig" 
-							results="vm.snRangeGridData" 
+                        <tipgrid
+							gridcontainer="vm.sfeSnRangeGridContainer"
+							gridconfig="vm.snRangeGridConfig"
+							results="vm.snRangeGridData"
 							stategenericname="vm.sfeSnRangeGenericName"
-                            gridcanedit="vm.snRangeGridCanEdit" 
-							lang="vm.vari[0]" 
+                            gridcanedit="vm.snRangeGridCanEdit"
+							lang="vm.vari[0]"
 							pagescope="vm">
                         </tipgrid>
                     </div>
