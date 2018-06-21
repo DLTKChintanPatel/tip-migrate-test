@@ -194,6 +194,7 @@ class IpInspectController extends ComponentController {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 200;
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -564,7 +565,7 @@ class IpInspectController extends ComponentController {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     false,
+                "isReadOnly":     this.isSerialized ? true : false,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -1104,9 +1105,10 @@ class IpInspectController extends ComponentController {
     }
     faiCheckAdjust ( self ) {
         $log.info( "faiCheckAdjust" );
-        if ( self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
+        let ipType = self.getIPType( self.newRec.typeCode );
+        if (ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
-            let ipType = self.getIPType( self.newRec.typeCode );
+            //let ipType = self.getIPType( self.newRec.typeCode );
             if ( !ipType ) {
                 return;
             }
@@ -1230,6 +1232,7 @@ class IpInspectController extends ComponentController {
             this.ncGridData = [];
         } );
 
+
         this.banner = "";
 
         this.domain.ipDto = {};
@@ -1253,6 +1256,7 @@ class IpInspectController extends ComponentController {
         this.newRec.project = woInfo.project;
         this.newRec.lotQty = 0;
         this.newRec.reinspect = 'F';
+        
 
         this.newRec.ipTypes = [];
         for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
@@ -1261,6 +1265,8 @@ class IpInspectController extends ComponentController {
         }
         if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
             this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
+            let ipType = this.getIPType( this.newRec.typeCode );
+            this.newRec.iptype = ipType.dfltNewInspType;
         }
 
         if ( opProm ) {

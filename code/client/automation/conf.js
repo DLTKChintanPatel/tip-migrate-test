@@ -8,36 +8,43 @@ exports.config = {
 	seleniumAddress: 'http://localhost:4444/wd/hub',
 	params: {
 		//Local Dev Environment:
+			//host: 'http://localhost:3000/',
 			//baseUrl: 'http://localhost:3000/',
 		//Local User Environment:
-			//baseUrl: ???
+			host: 'http://localhost:8080/',
+			baseUrl: 'http://localhost:8080/TipQAWeb/sqm/',
 		//Test Server(s):
 			//Oracle Business Unit:
-			baseUrl: 'http://10.0.1.113:8080/TipQAWeb/sqm/',
+				// host: 'http://10.0.1.113:8080/',
+				// baseUrl: 'http://10.0.1.113:8080/TipQAWeb/sqm/',
 			//MS-SQL Business Unit:
-			//baseUrl: http://webimpl:8080/TipQAWeb/sqm/
+				//host: 'http://webimpl:8080/',
+				//baseUrl: 'http://webimpl:8080/TipQAWeb/sqm/',
 		appUrl: 'index.spa.html#!/app/',
 		appTitle: 'TIPSQM',
 		login: {
 			user: 'admin',
 			password: 'admin'
 		},
+		dbuser: 'test710',
+		database: 'ora12cr2-dt',
 		//TODO pull data from TNSNAMES.ORA instead of using this parameter:
 		oracleConfig: {
-			user: "test_710",
-			password: "test_710",
+			user: "autotesting",
+			password: "autotesting",
 			connectString : "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))"
 		}
 	},
 	//For individual specs run 'protractor conf.js login.spec.js'
 	//For suites run 'protractor conf.js --suite login,api'
 	suites: {
-		login: 'tests/e2e/login.spec.js',
+		autobuild: 'tests/e2e/*/*.spec.js',
+		login: 'tests/e2e/login/*.spec.js',
 		topMenu: 'tests/e2e/topMenu.spec.js',
-		api: 'tests/e2e/api.spec.js',
-		sec: [/*'tests/sec/owaspA2-2017.js',*/'tests/sec/owaspA6-2017.js'],
-		pmr: 'tests/e2e/processMonthlyResults.spec.js',
-		temp: 'tests/e2e/temp.spec.js'
+		api: 'tests/e2e/login/api.spec.js',
+		sec: 'tests/sec/*.spec.js',
+		pmr: 'tests/e2e/processMonthlyResults/*.spec.js',
+		temp: 'tests/temp.spec.js'
 	},
 	multiCapabilities: [
 		/*{browserName: 'firefox'},*/
@@ -45,14 +52,23 @@ exports.config = {
 		{browserName: 'internet explorer'}/*,
 		{browserName: 'safari'}*/
 	],
-	//I set the timeout below to 2 minutes because sometimes loading the main app for the first time can take a *very* long time. Adjust accordingly!
-	allScriptsTimeout: 120000,
+	//I set the timeout below to 5 minutes because sometimes loading the main app for the first time can take a *very* long time.
+	// Also for the automation VMs so that they have enough time to build the app from the WAR file.
+	allScriptsTimeout: (5*60*1000),
 	jasmineNodeOpts: {
-		defaultTimeoutInterval: 120000,
+		defaultTimeoutInterval: (5*60*1000),
 		print: function() {}
 	},
 	onPrepare: function() {
 		browser.manage().window().maximize();
+		var currentDate = new Date(),
+		//The '0' + and .slice(-2) is to add leading zeroes to everything and then cut it down to only the final two characters.
+		minute = ('0' + currentDate.getMinutes()).slice(-2),
+		hour = ('0' + currentDate.getHours()).slice(-2),
+		day = ('0' + currentDate.getDate()).slice(-2),
+		month = ('0' + (currentDate.getMonth() + 1)).slice(-2),
+		year = currentDate.getFullYear();
+		var timestamp = (year + month + day + '@' + hour + minute);
 		// console.log("Browser name: " + browser.browserName);
 		//Below line causes much better output in the console while running a test:
 		jasmine.getEnv().addReporter(new SpecReporter({
@@ -69,13 +85,7 @@ exports.config = {
 			, pathBuilder: function pathBuilder(spec, descriptions, results, capabilities) {
 				// Return '<browser>/<specname>' as path for screenshots:
 				// Example: 'firefox/list-should work'.
-				var currentDate = new Date(),
-					minute = currentDate.getMinutes(),
-					hour = currentDate.getHours(),
-					day = ('0' + currentDate.getDate()).slice(-2),
-					month = ('0' + (currentDate.getMonth() + 1)).slice(-2),
-					year = currentDate.getFullYear();
-				return path.join(capabilities.get('browserName'), year + month + day + '@' + hour + minute, descriptions.join('-'));
+				return path.join(timestamp, capabilities.get('browserName'));
 			}
 			//Uncomment below line if you want it to overwrite the base directory with every run, deleting any old logs
 			// , preserveBaseDirectory: false
