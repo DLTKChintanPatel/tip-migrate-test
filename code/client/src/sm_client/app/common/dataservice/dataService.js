@@ -2899,6 +2899,9 @@ class DataService {
     getTraceableIndenturedLists ( params ) {
         return this.doPut( '/getTraceableIndenturedLists', params );
     }
+    createTraceableConfiguration ( params ) {
+        return this.doPut( '/tc/create', params );
+    }
 
     updateGSerialAssign ( params ) {
         return this.doPut( '/serial/updateGSerialAssign', params );
