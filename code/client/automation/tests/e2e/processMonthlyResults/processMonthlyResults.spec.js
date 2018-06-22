@@ -267,7 +267,7 @@ describe('Process Monthly Results', function() {
                 //TODO Fix below: It seems to ignore decimals? Should come out to 78.17 for this test, but comes out as 78.
                     var result = (((percentOnTimePieces * piecesWeight) + (percentOnTimeLots * lotsWeight)) / 100).toFixed(2);
                     console.log('result: ', result);
-                    var expectedResult = (+result.toFixed(2)).toString();
+                    var expectedResult = (+result).toString();
                     console.log('AUTO-PMR-098 expected result: ', expectedResult);
                     expect(receivingDelivery.riDeliveryRatingField.getAttribute('value')).toEqual(expectedResult);
             });

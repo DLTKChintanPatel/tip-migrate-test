@@ -32,6 +32,8 @@ describe('Temp Test', function() {
 		processMonthlyResults.calculateButton.click();
 
 
+		//Below table mapping works!
+
 		var tg = receivingDelivery.receivingDeliveryGrid;
         var headers = tg.$('tr.dx-header-row').$$('td');
         var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
