@@ -4,7 +4,7 @@ var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
 var loginPage = require('../../../page-objects/LoginPage.js');
 var topMenu = require('../../../page-objects/TopMenu.js');
-var tipGrid = require('../../../page-objects/TipGrid.js');
+// var tipGrid = require('../../../page-objects/TipGrid.js');
 var processMonthlyResults = require('../../../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 var receivingQuality = require('../../../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
@@ -18,7 +18,17 @@ var sixMonth = require('../../../page-objects/ProcessMonthlyResults/SixMonth.js'
 var twelveMonth = require('../../../page-objects/ProcessMonthlyResults/TwelveMonth.js');
 var dataList = require('./pmrdata.module');
 var testList = require('./pmrtests.module');
-var sql = require('../../../tools/SQLTools.js');
+// var sql = require('../../../tools/SQLTools.js');
+// var dataList = (function(testList){
+//     for(x=0; x<testList.length; x++) {
+//         var dataName = testList[x].dataSet;
+//         if(!dataList.dataName) {
+//             var dataPath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+//             dataList.dataName = require(dataPath + dataName + '.module.js');
+//         }
+//     }
+// });
+
 
 describe('Process Monthly Results', function() {
 	// beforeAll(function() {
@@ -28,6 +38,13 @@ describe('Process Monthly Results', function() {
     
 
     beforeAll(function() {
+        // console.log(testList[0].dataSet);
+
+        // testList.forEach(function(test) {
+        //     if(!dataList[test.dataSet])
+        //     dataList[test.dataSet] = test.data;
+        //     console.log("Added " + test.dataSet + " to the data set list.");
+        // });
 		browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
         processMonthlyResults.goTo();
@@ -267,16 +284,16 @@ describe('Process Monthly Results', function() {
                 //TODO Fix below: It seems to ignore decimals? Should come out to 78.17 for this test, but comes out as 78.
                     var result = (((percentOnTimePieces * piecesWeight) + (percentOnTimeLots * lotsWeight)) / 100).toFixed(2);
                     console.log('result: ', result);
-                    var expectedResult = (+result.toFixed(2)).toString();
+                    var expectedResult = (+result).toString();
                     console.log('AUTO-PMR-098 expected result: ', expectedResult);
                     expect(receivingDelivery.riDeliveryRatingField.getAttribute('value')).toEqual(expectedResult);
             });
         });
     };
 
-    autopmr123 = function() {
-        sql.executeQuery("SELECT * FROM RI_PO_LINE_SHIPMENT WHERE PO_NUMBER = '{value from Quantity Ordered column}' AND BUSINESS_UNIT='{value from Business Unit column}'");
-    };
+    // autopmr123 = function() {
+    //     sql.executeQuery("SELECT * FROM RI_PO_LINE_SHIPMENT WHERE PO_NUMBER = '{value from Quantity Ordered column}' AND BUSINESS_UNIT='{value from Business Unit column}'");
+    // };
 
     // afterEach(function() {
         // Reset page position to avoid element finding errors
