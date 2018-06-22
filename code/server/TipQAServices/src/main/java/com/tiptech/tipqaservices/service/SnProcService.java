@@ -362,7 +362,7 @@ public class SnProcService {
             serialAssign.setLastOperation(aRequest.getOperationCode());
             
             try {
-                snProcDAO.saveGSerialAssign(serialAssign);
+                snProcDAO.saveGSerialAssign(serialAssign, false);
             } catch (Throwable e) {
                 e.printStackTrace();
                 Exception exception = new Exception(e);

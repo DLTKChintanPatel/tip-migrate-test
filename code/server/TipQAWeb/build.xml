@@ -111,6 +111,8 @@
     <fileset dir="${unwar.dir}/WEB-INF/lib" includes="web.xml*.jar"/>
 </delete>
 
+<echo file="${unwar.dir}/WEB-INF/system.properties" append="true">ENVIRONMENT = PROD</echo>
+
 <!-- rebuild the war file -->
 <!--<war manifest="${unwar.dir}/META-INF/MANIFEST.MF" destfile="target/TipQAWeb_obf.war" basedir="${unwar.dir}"/>-->
 

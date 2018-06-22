@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmType;
 
 /**
  *
@@ -13,13 +13,13 @@ import com.tiptech.tipqadatamodel.domain.DmTypeHist;
  */
 public class DMTypeResponseDTO extends BaseDTO{
     
-    private DmTypeHist dmType;
+    private DmType dmType;
 
-    public DmTypeHist getDmType() {
+    public DmType getDmType() {
         return dmType;
     }
 
-    public void setDmType(DmTypeHist dmType) {
+    public void setDmType(DmType dmType) {
         this.dmType = dmType;
     }
     

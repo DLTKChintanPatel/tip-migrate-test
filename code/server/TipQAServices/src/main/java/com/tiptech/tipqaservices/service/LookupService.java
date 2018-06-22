@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -80,6 +81,9 @@ import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProductGroupRequestDTO;
@@ -251,6 +255,9 @@ public class LookupService {
     
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
+    private PartCriticalityDAO partCriticalityDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -761,6 +768,13 @@ public class LookupService {
         FindFormCorrectiveActionListResponseDTO response = new FindFormCorrectiveActionListResponseDTO();
         List<FindFormCorrectiveActionResponseDTO> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
         response.setCorrectiveActionList(correctiveActionList);
+        return response;
+    }
+
+    public FindFormPartCriticalityListResponseDTO getPartCriticalityList(FindFormPartCriticalityRequestDTO req) {
+        FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
+        List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req);
+        response.setPartCriticalityList(partCriticalityList);
         return response;
     }
 }
