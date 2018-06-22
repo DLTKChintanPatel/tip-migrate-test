@@ -28,7 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * Data access Object for the Nonconformance line tables.
  */
-@Repository
+@Repository( value = "NonconformanceLineDao" )
 @Transactional
 public class NonconformanceLineDao extends BaseDAO {
 
