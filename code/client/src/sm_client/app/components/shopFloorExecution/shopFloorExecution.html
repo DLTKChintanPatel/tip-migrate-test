@@ -59,27 +59,19 @@
             </div>
         </div>
         <div class="row">
-            <div ng-if="vm.partIsOnHold">
-                <div class="col-sm-3" style="background-color:red">
-                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                    <span>{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
-                </div>
-            </div>
-            <div ng-if="!vm.partIsOnHold">
-                <div class="col-sm-3">
-                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                    <span>{{vm.partNumber}}</span>
-                </div>
+            <div class="col-sm-3" ng-class="{'tip-red-background': vm.partIsOnHold}">
+                <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
+                <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
             </div>
 
             <div class="col-sm-3">
                 <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
                     <i class="glyphicon glyphicon-search noMargin"></i>
                 </button>
-<!--                 <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
+<!--            <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
                     <i class="glyphicon glyphicon-search noMargin"></i>
-                </button>
- -->
+                </button> -->
             </div>
 
             <div class="col-sm-6">
@@ -142,7 +134,7 @@
     <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
         <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
     </p>
-    
+
 </div>
 <div class="mru-menu detail-wrapper collapse">
     <p>MRU Menu</p>
@@ -212,7 +204,7 @@
                     {{vm.vari[0].CONFIGURATION}}
             </a>
         </li>
-        
+
     </ul>
 </div>
 </div>
@@ -229,7 +221,7 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         </div>
         <div class="col-sm-3 pull-right">
             <!-- enable -->
@@ -245,7 +237,7 @@
     <ui-view></ui-view>
     <!-- <div class="example-6 white-bk">
         <div id="oprationGridView1" class="split split-vertical">
-            pane1              
+            pane1
         </div>
         <div id="oprationGridView" class="split split-horizontal">
             pane2
@@ -507,7 +499,7 @@
                         <div class="col-sm-12" style="height: 300px">
                             <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
                         </div>
-                    </div> 
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-offset-8 col-md-4">
                             <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
@@ -781,7 +773,7 @@
         </div>
     </div>
 </div>
-            <!-- <div class="modal-footer">                
+            <!-- <div class="modal-footer">
             </div> -->
         </div>
     </div>

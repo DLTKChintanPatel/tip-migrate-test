@@ -43,6 +43,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isFromNcUIConfig = false;
         this.creatingNC = false;
         this.caChanged = new Set();
+        this.oldCaValues = new Map();
         this.userClickedOkayForNcDescWarning = [];
         this.userClickedOkayForNcInvestWarning = [];
         this.defaultContacts = [];
@@ -114,6 +115,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
+        this.oldCaValues.clear();
+        for(let i = 0; i < this.ncData.nclines.length; i++) {
+            this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+        }
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -390,7 +395,7 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 "id":             "canumber",
-                "elementType":    "searchableinput",
+                "elementType":    "searchableinputwithremovebutton",
                 "displayLabelID": "CANUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -398,7 +403,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":      "canumber",
                 "ngChangeEventName": "handleCaChange",
                 "ngClickEventName": "handleCaSearch",
-                "showSearch":     false
+                "removeEventName": "handleCaRemove",
+                "showSearch":     false,
+                "showRemove":     false
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -486,7 +493,20 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     handleCaChange() {
-        this.caChanged.add(this.scope.currentNumber);
+        if(this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length) {
+            this.caChanged.add(this.scope.currentNumber);
+        }
+    }
+
+    handleCaRemove() {
+        if(this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length) {
+            this.ncLineItem.canumber = null;
+            this.caChanged.add(this.scope.currentNumber);
+            this.validateNclinesData().then(() => {
+                this.saveData();
+            }, () => {
+            });
+        }
     }
 
     handleCaSearch() {
@@ -755,7 +775,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
             let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
             this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
-            this.lookUpUIElementById.canumber.showSearch = allowCaNumberEdit;
+            this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
+            this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
         }
 
         switch ( this.ncRecord.ncStatus ) {
@@ -1173,20 +1194,30 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.caChanged.forEach(index => {
                                 if (index < self.ncData.nclines.length) {
                                     let line = self.ncData.nclines[index];
-                                    let params = {
-                                        caNumber: line.canumber,
-                                        caSn: null,
-                                        modLinkFrom: 'NC',
-                                        modLinkSn: this.ncRecord.ncsn,
-                                        modLinkNum: this.ncRecord.ncnumber,
-                                        isMaster: 'F',
-                                        businessUnit: this.userData.businessUnit,
-                                        loginId: this.userData.loginId
-                                    };
-                                    this.ncDiscrepancyService.insertCaLinkedDocument(params);
+                                    let oldCaNumber = this.oldCaValues.get(index) || null
+                                    let newCaNumber = line.canumber || null
+                                    if (oldCaNumber != newCaNumber) {
+                                        let params = {
+                                            oldCaNumber: oldCaNumber,
+                                            oldCaSn: null,
+                                            caNumber: newCaNumber,
+                                            caSn: null,
+                                            modLinkFrom: 'NC',
+                                            modLinkSn: this.ncRecord.ncsn,
+                                            modLinkNum: this.ncRecord.ncnumber,
+                                            isMaster: 'F',
+                                            businessUnit: this.userData.businessUnit,
+                                            loginId: this.userData.loginId
+                                        };
+                                        this.ncDiscrepancyService.insertCaLinkedDocument(params);
+                                    }
                                 }
                             });
                             this.caChanged.clear();
+                            this.oldCaValues.clear();
+                            for(let i = 0; i < this.ncData.nclines.length; i++) {
+                                this.oldCaValues.set(i, this.ncData.nclines[i].canumber);
+        }
                             self.dataLoading = true;
                             self.updateViews();
                             setTimeout( function () {

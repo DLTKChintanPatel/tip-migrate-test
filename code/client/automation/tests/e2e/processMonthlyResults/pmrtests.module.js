@@ -1,5 +1,5 @@
 'use strict';
-var data = require('./pmrdata.module.js');
+// var data = require('./pmrdata.module.js');
 var path = './test-parameters/';
 module.exports = {
     'AUTO-PMR-002': require(path+'AUTO-PMR-002.module.js'),
@@ -23,5 +23,7 @@ module.exports = {
     'AUTO-PMR-089': require(path+'AUTO-PMR-089.module.js'),
     'AUTO-PMR-090': require(path+'AUTO-PMR-090.module.js'),
     'AUTO-PMR-091': require(path+'AUTO-PMR-091.module.js'),
-    'AUTO-PMR-092': require(path+'AUTO-PMR-092.module.js')
+    'AUTO-PMR-092': require(path+'AUTO-PMR-092.module.js'),
+    'AUTO-PMR-095': require(path+'AUTO-PMR-095.module.js'),
+    'AUTO-PMR-098': require(path+'AUTO-PMR-098.module.js')
 }
