@@ -59,27 +59,19 @@
             </div>
         </div>
         <div class="row">
-            <div ng-if="vm.partIsOnHold">
-                <div class="col-sm-3" style="background-color:red">
-                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                    <span>{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
-                </div>
-            </div>
-            <div ng-if="!vm.partIsOnHold">
-                <div class="col-sm-3">
-                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                    <span>{{vm.partNumber}}</span>
-                </div>
+            <div class="col-sm-3" ng-class="{'tip-red-background': vm.partIsOnHold}">
+                <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
+                <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
             </div>
 
             <div class="col-sm-3">
                 <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
                     <i class="glyphicon glyphicon-search noMargin"></i>
                 </button>
-<!--                 <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
+<!--            <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
                     <i class="glyphicon glyphicon-search noMargin"></i>
-                </button>
- -->
+                </button> -->
             </div>
 
             <div class="col-sm-6">
@@ -142,7 +134,7 @@
     <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
         <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
     </p>
-    
+
 </div>
 <div class="mru-menu detail-wrapper collapse">
     <p>MRU Menu</p>
@@ -212,7 +204,7 @@
                     {{vm.vari[0].CONFIGURATION}}
             </a>
         </li>
-        
+
     </ul>
 </div>
 </div>
@@ -229,7 +221,7 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>            
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         </div>
         <div class="col-sm-3 pull-right">
             <!-- enable -->
@@ -245,7 +237,7 @@
     <ui-view></ui-view>
     <!-- <div class="example-6 white-bk">
         <div id="oprationGridView1" class="split split-vertical">
-            pane1              
+            pane1
         </div>
         <div id="oprationGridView" class="split split-horizontal">
             pane2
@@ -507,7 +499,7 @@
                         <div class="col-sm-12" style="height: 300px">
                             <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
                         </div>
-                    </div> 
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-offset-8 col-md-4">
                             <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
@@ -748,7 +740,7 @@
                         <iframe><p>remove this line for the real iframe</p>
                             <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                             <p>Your browser does not support iframes.</p>
-                        </iframe> -->
+                        </iframe>
                     </div>
                     <label ng-hide="!vm.witnessAuthenticated">Authentication Successful</label>
                 </div>
@@ -760,33 +752,28 @@
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
                         <span>
-                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
                             <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
                         <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>
                         <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" ng-disabled="!vm.witnessAuthenticated" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
                     </div>
-                            <!-- <span>
-                                <label class="wrap-lablel" style="width:95px">{{vm.vari[0].WITNESS_COMMENTS}}</label>
-                                <label ng-click="vm.openZoomMemoForm(vm.disStdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
-                            </span>
-                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardTextModalValue"></textarea> -->
                 </div>
                     <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label class="ng-binding">Witness Quantity</label>
                         <input type="number" id="witnessQuantity" readonly="vm.domain.selectedWorkOrderData.woSerialCount!=0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
-                    </div>
+            </div>
                     <div class="col-sm-4" style="padding-top:25px">
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount==0 || !vm.witnessAuthenticated || vm.assignedSerialNumbers.length == 0" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
-                    </div>
+            </div>
                     <div class="col-sm-4" style="padding-top:25px">
                         <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
                         <button type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
-                    </div>
-                </div>
-            </div>
-            <!-- <div class="modal-footer">                
+        </div>
+    </div>
+</div>
+            <!-- <div class="modal-footer">
             </div> -->
         </div>
     </div>
@@ -806,7 +793,7 @@
 </div>
 
 <!-- Serial Number Completion Modal -->
-<div class="modal" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -865,6 +852,95 @@
         </div>
     </div>
 </div>
-
+<!-- Witness Comment Warning Modal -->
+<div class="modal3" id="witnessCommentRequiredModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clearWarningMessage()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- notWitnessedSN warning modal-->
+<div class="modal3" id="#notWitnessedSnWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+            </div>
+            <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedWarnContinue()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- noWitnessedSn prevent modal-->
+<div class="modal3" id="#notWitnessedSnPrev" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+            </div>
+            <div class="modal-footer">                
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- nonSerialized witness Quantity warn modal-->
+<div class="modal3" id="#notWitnessedQuantityWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedQuantityWarnModalClickOk()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- nonSerialized witness Quantity prevent modal-->
+<div class="modal3" id="#notWitnessedQuantityPrev" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- generic warning modal. call resets warning message-->
+<div class="modal3" id="#genericWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
+                <div>
+                    {{vm.warningMessage}}
+                </div>
+            </div>
+            <div class="modal-footer">                
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ngclick="vm.genericWarningModalClose()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>

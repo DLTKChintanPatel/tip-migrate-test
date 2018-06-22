@@ -1542,6 +1542,14 @@ class DataService {
         return this.doPut( 'find/correctiveAction', params );
     }
 
+    verifyCorrectiveAction ( params ) {
+        return this.doPut( 'ca/verify',  params );
+    }
+
+    insertCaLinkedDocument ( params ) {
+        return this.doPut( 'ca/insertLinkedDocument', params );
+    }
+
     findPartCriticality ( params ) {
         return this.doPut( 'find/partCriticality', params );
     }
@@ -2555,8 +2563,8 @@ class DataService {
         return this.doPut( 'sf/snSetup' );
     }
 
-    saveSnSetup (params) {
-        return this.doPut( 'deviceApproval/saveSnsetup', params  );
+    saveSnSetup ( params ) {
+        return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
     // SFE services
@@ -2592,6 +2600,14 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
+    autoAssignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    }
+
+    reassignSerialNumbersToWO ( params ) {
+        return this.doPut( 'sf/reassignSerialNumbersToWO', params );
+    }
+
     unassignSerialNumbersFromWO ( params ) {
         return this.doPut( 'sf/unassignSerialNumbersFromWO', params );
     }
@@ -2611,7 +2627,9 @@ class DataService {
     getSfeClock ( params ) {
         return this.doPut( 'sf/getClockedTime', params );
     }
-
+    saveSFEWitnessData ( params ) {
+        return this.doPut( 'sf/saveWitnessTrans', params );
+    }
     getGSerialAssignRecords ( params ) {
         return this.doPut( 'getGSerialAssignRecords', params ); // returns 0-n records
     }
@@ -2853,9 +2871,25 @@ class DataService {
     getWorkOrder ( params ) {
         return this.doPut( 'getWorkOrder', params );
     }
-    
+
     getWitnessTransList ( params ) {
         return this.doPut( 'sf/witnessTransList', params );
+    }
+
+    getOpNonWitnessedAsssignedSN ( params ){
+        return this.doPut( 'sf/OperationNotWitnessedAssignedSNList', params);
+    }
+
+    getOpWitnessedComplete( params ){
+        return this.doPut( 'sf/checkOpWitnessedComplete', params);
+    }
+    
+    getOpNonWitnessedSn ( params ){
+        return this.doPut( 'sf/OperationNotWitnessedSNList', params );
+    }
+
+    getOpWitnessTransList( params){
+        return this.doPut( 'sf/getOpWitnessTransList', params);
     }
 
     getTcManageIndentureList ( params ) {
