@@ -6,11 +6,12 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
+import TreeList from '../../treeList/treeList';
 import documentViewerListComponent from './documentViewerList.component';
 import documentViewerListService from './documentViewerList.svc';
 
 let documentViewerList = angular.module('documentViewerList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'treeList'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

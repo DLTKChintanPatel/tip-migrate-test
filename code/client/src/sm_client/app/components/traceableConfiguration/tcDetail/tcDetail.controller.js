@@ -162,6 +162,7 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         this.tcLowerLevelList = data.lowerConfigurationList;
                         this.snUpperLevel = data.snUpperLevel;
+                        this.domain.snUpperLevel = this.snUpperLevel;
                     }
                 } );
         }

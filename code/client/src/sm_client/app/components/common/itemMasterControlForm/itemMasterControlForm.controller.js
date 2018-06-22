@@ -7,11 +7,11 @@ var itemMasterHoldData = {};
 var isHoldError = false;
 
 class ItemMasterControlFormController extends ComponentController {
-	constructor($stateParams, $state, $q, $scope, dataService){
-        super('ItemMasterControlFormController', dataService, $state, $q, $scope);
-        $log.info("ItemMasterControlFormController");
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+        super( 'ItemMasterControlFormController', dataService, $state, $q, $scope );
+        $log.info( "ItemMasterControlFormController" );
         this.name = 'itemMasterControlForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -19,7 +19,7 @@ class ItemMasterControlFormController extends ComponentController {
         this.clearData();
     }
 
-    clearData() {
+    clearData () {
         itemMasterHoldData = {};
         this.itemMasterHoldData = {};
         this.holdComments = '';
@@ -27,180 +27,174 @@ class ItemMasterControlFormController extends ComponentController {
         this.itemHoldAttachSettings.attachmentGrp = 0;
     }
 
-    getDisabled() {
-        if (itemMasterHoldData == null || Object.keys(itemMasterHoldData).length == 0) {
+    getDisabled () {
+        if ( itemMasterHoldData == null || Object.keys( itemMasterHoldData ).length == 0 ) {
             return true;
         } else {
             // $log.info("getDisabled");
-            if (Object.keys(this.itemMasterHoldData).length == 0) {
+            if ( Object.keys( this.itemMasterHoldData ).length == 0 ) {
                 this.updateViews();
             }
             return false;
         }
     }
 
-    btnOkClick() {
+    btnOkClick () {
         this.clearData();
-        if (typeof parentScope.itemMasterClickOk === "function")
-        {
+        if ( typeof parentScope.itemMasterClickOk === "function" ) {
             parentScope.itemMasterClickOk();
         }
     }
 
-    btnNoClick() {
+    btnNoClick () {
         this.clearData();
     }
 
-    btnYesClick() {
-        angular.element("#itemMasterControlModal").modal("show");
+    btnYesClick () {
+        angular.element( "#itemMasterControlModal" ).modal( "show" );
     }
 
-    updateViews() {
+    updateViews () {
         this.itemMasterHoldData = itemMasterHoldData;
-        this.itemMasterHoldData.dateModified = this.dateToFrmtDate(this.itemMasterHoldData.dateModified);
-        this.itemMasterHoldData.dateHeld =  this.dateToFrmtDate(this.itemMasterHoldData.dateHeld);
-        this.itemMasterHoldData.dateReleased = this.dateToFrmtDate(this.itemMasterHoldData.dateReleased);
+        this.itemMasterHoldData.dateModified = this.dateToFrmtDate( this.itemMasterHoldData.dateModified );
+        this.itemMasterHoldData.dateHeld = this.dateToFrmtDate( this.itemMasterHoldData.dateHeld );
+        this.itemMasterHoldData.dateReleased = this.dateToFrmtDate( this.itemMasterHoldData.dateReleased );
 
         this.initAttachmentBars();
         this.loadMemoText();
         this.itemHoldAttachSettings.businessUnit = this.itemMasterHoldData.businessUnit;
         this.itemHoldAttachSettings.attachmentGrp = this.itemMasterHoldData.attachGrpReason;
 
-
-        if (this.itemMasterHoldData.partIsOnHold == 'T') {
+        if ( this.itemMasterHoldData.partIsOnHold == 'T' ) {
             // if (isHoldError) {
             //     this.warningMessage = this.lang.HOLD_OP_PART_PREVENT;
             // } else {
-                let msg = this.lang.HOLD_USE_PART_WARNING;
-                this.warningMessage = msg.replace("%1%", this.itemMasterHoldData.partNumber);
+            let msg = this.lang.HOLD_USE_PART_WARNING;
+            this.warningMessage = msg.replace( "%1%", this.itemMasterHoldData.partNumber );
             // }
         }
     }
 
-    initAttachmentBars() {
+    initAttachmentBars () {
         this.itemHoldAttachSettings = {
-            isViewOnly: true,
-            moduleType: "G",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
-        }
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
 
-        this.setupAttachBars(this.itemHoldAttachSettings);
+        this.setupAttachBars( this.itemHoldAttachSettings );
     }
 
-    loadMemoText(){
-        let userData = this.dataService.getUser().getUserData();
+    loadMemoText () {
         let memoRequestDto = {
-            moduleType: "G",
-            rStatus: "A",
-            mtsn: this.itemMasterHoldData.reasonForHoldMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         this.itemMasterHoldData.reasonForHoldMtsn,
+            "businessUnit": this.userData.businessUnit
         };
-        if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.dataService.getMemo(memoRequestDto)
-                .then(data => {
+        if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
+            this.dataService.getMemo( memoRequestDto )
+                .then( data => {
                     this.holdComments = data.data.text;
-                    $log.info("memo:" + data.data.text)
-                });
+                    $log.info( "memo:" + data.data.text );
+                } );
         } else {
             this.holdComments = '';
         }
     }
-
 }
 
-function isHoldCheckError(holdCheckEnum) {
-    $log.info("isHoldCheckError");
+function isHoldCheckError ( holdCheckEnum ) {
+    $log.info( "isHoldCheckError" );
 
-    switch (holdCheckEnum) {
+    switch ( holdCheckEnum ) {
         case parentScope.enums.ITEM_MASTER_HOLD.CLOSEWORKORDER:
-            return (itemMasterHoldData.holdWoClose == 'T');
+            return ( itemMasterHoldData.holdWoClose == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS:
-            return (itemMasterHoldData.holdSnAssign == 'T');
+            return ( itemMasterHoldData.holdSnAssign == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.COMPLETECONFIGURATION:
-            return (itemMasterHoldData.holdCompleteConfig == 'T');
+            return ( itemMasterHoldData.holdCompleteConfig == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.DEVICEAPPROVAL:
-            return (itemMasterHoldData.holdDeviceApproval == 'T');
+            return ( itemMasterHoldData.holdDeviceApproval == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.ADDLOWERCONFIGURATION:
-            return (itemMasterHoldData.holdConfigLower == 'T');
+            return ( itemMasterHoldData.holdConfigLower == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.INTERNALSERIALS:
-            return (itemMasterHoldData.holdInternalSn == 'T');
+            return ( itemMasterHoldData.holdInternalSn == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.SCANTOSTOCK:
-            return (itemMasterHoldData.holdScanStock == 'T');
+            return ( itemMasterHoldData.holdScanStock == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.TESTINSPECTION:
-            return (itemMasterHoldData.holdTestInspect == 'T');
+            return ( itemMasterHoldData.holdTestInspect == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION:
-            return (itemMasterHoldData.holdCompleteInspect == 'T');
+            return ( itemMasterHoldData.holdCompleteInspect == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.COMPLETERIINSPECTION:
-            return (itemMasterHoldData.holdRiInspect == 'T');
+            return ( itemMasterHoldData.holdRiInspect == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.GIVEWARNING:
-            return (itemMasterHoldData.partIsOnHold == 'T');
+            return ( itemMasterHoldData.partIsOnHold == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.COMPLETESFEOPERATION:
-            return (itemMasterHoldData.holdCompleteSfeOperation == 'T');
+            return ( itemMasterHoldData.holdCompleteSfeOperation == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION:
-            return (itemMasterHoldData.holdBeginInspect == 'T');
+            return ( itemMasterHoldData.holdBeginInspect == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.BEGINRIINSPECTION:
-            return (itemMasterHoldData.holdBeginRiInspect == 'T');
+            return ( itemMasterHoldData.holdBeginRiInspect == 'T' );
         case parentScope.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:
-            return (itemMasterHoldData.holdBeginSfeOperation == 'T');
+            return ( itemMasterHoldData.holdBeginSfeOperation == 'T' );
         default:
             throw "Invalid ITEM_MASTER_HOLD enum ";
     }
 }
 
-export function checkItemMasterControl(pageScope, passedPartNumber, holdCheckEnums, showItemHoldWarning){
-    $log.info("checkItemMasterControl");
+export function checkItemMasterControl ( pageScope, passedPartNumber, holdCheckEnums, showItemHoldWarning ) {
+    $log.info( "checkItemMasterControl" );
     parentScope = pageScope;
 
     let holdCheckEnum = null;
 
-    if (holdCheckEnums && holdCheckEnums.length > 0) {
+    if ( holdCheckEnums && holdCheckEnums.length > 0 ) {
         holdCheckEnum = holdCheckEnums[0];
     }
 
-    let params ={
-        holdCheck: holdCheckEnum,
-        loginId: pageScope.userData.loginId,
-        businessUnit: pageScope.userData.businessUnit,
-        partNumber: passedPartNumber
-    }
+    let params = {
+        "holdCheck":    holdCheckEnum,
+        "loginId":      pageScope.userData.loginId,
+        "businessUnit": pageScope.userData.businessUnit,
+        "partNumber":   passedPartNumber
+    };
 
-    return pageScope.dataService.getItemMasterHold(params).then(data =>{
+    return pageScope.dataService.getItemMasterHold( params ).then( data =>{
         let result = [];
 
-        if(data.data.message){
+        if ( data.data.message ) {
             // angular.element('#programQuery').modal('hide');
             pageScope.warningMessage = data.data.message;
-            angular.element('#warningMessage').modal('show');
+            angular.element( '#warningMessage' ).modal( 'show' );
             return result;
         } else {
             itemMasterHoldData = data.data.gItemMasterHold;
 
-            if (holdCheckEnum == null) {
-                angular.element("#itemMasterControlModal").modal("show");
-            } else if (itemMasterHoldData) {
-                result.push(true);  // something is on hold for this part
-                for (i=0; i < holdCheckEnums.length; i++) {   // are one of the Enums we are looking for on hold?
+            if ( holdCheckEnum == null ) {
+                angular.element( "#itemMasterControlModal" ).modal( "show" );
+            } else if ( itemMasterHoldData ) {
+                result.push( true ); // something is on hold for this part
+                for ( i = 0; i < holdCheckEnums.length; i++ ) { // are one of the Enums we are looking for on hold?
                     holdCheckEnum = holdCheckEnums[i];
-                    isHoldError = isHoldCheckError(holdCheckEnum);
-                    if (isHoldError) {
-                        result.push(holdCheckEnum);
+                    isHoldError = isHoldCheckError( holdCheckEnum );
+                    if ( isHoldError ) {
+                        result.push( holdCheckEnum );
                     }
                 }
-                if (showItemHoldWarning && result.length > 1) {
-                   angular.element("#showControlMessage").modal("show");
+                if ( showItemHoldWarning && result.length > 1 ) {
+                    angular.element( "#showControlMessage" ).modal( "show" );
                 }
-
             }
             return result;
         }
-    });
-
+    } );
 }
 
 export default ItemMasterControlFormController;

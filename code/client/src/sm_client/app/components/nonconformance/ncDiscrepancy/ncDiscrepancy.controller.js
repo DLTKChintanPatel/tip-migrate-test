@@ -42,6 +42,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
         this.creatingNC = false;
+        this.caChanged = new Set();
         this.userClickedOkayForNcDescWarning = [];
         this.userClickedOkayForNcInvestWarning = [];
         this.defaultContacts = [];
@@ -395,7 +396,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":     true,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "canumber",
-                "ngClickEventName": "handleCaSearch"
+                "ngChangeEventName": "handleCaChange",
+                "ngClickEventName": "handleCaSearch",
+                "showSearch":     false
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -482,13 +485,23 @@ class ncDiscrepancyController extends NonconformanceController {
             } );
     }
 
+    handleCaChange() {
+        this.caChanged.add(this.scope.currentNumber);
+    }
+
     handleCaSearch() {
-        openCorrectiveActionFindForm(this, 'NC');
+        angular.element('#correctiveActionQuery').modal('show');
+        if(this.ncType.useTypeToCaTypeRel === 'T') {
+            openCorrectiveActionFindForm(this, 'NC', this.ncType.typeCode);
+        } else {
+            openCorrectiveActionFindForm(this, 'NC', null);
+        }
     }
 
     correctiveActionFindFormGridClickOK(row) {
         if(row && row.caNumber && this.ncLineItem) {
             this.ncLineItem.canumber = row.caNumber;
+            this.caChanged.add(this.scope.currentNumber);
         }
     }
 
@@ -741,9 +754,8 @@ class ncDiscrepancyController extends NonconformanceController {
         
         if((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
             let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
-            console.log(`allowCaAssociation: ${this.ncType.allowCaAssociation}`);
             this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
-            this.lookUpUIElementById.canumber.isSearch = allowCaNumberEdit;
+            this.lookUpUIElementById.canumber.showSearch = allowCaNumberEdit;
         }
 
         switch ( this.ncRecord.ncStatus ) {
@@ -850,10 +862,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'hide' );
         this.focusId = '';
-        if(this.validateNclinesRequired()) {
+        this.validateNclinesDataWithoutMemos().then(() => {
             this.saveData().then(() => {
             });
-        }
+        }, () => {
+        });
     }
 
     clickWarningNo () {
@@ -939,12 +952,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.origIdx = this.scope.currentNumber;
         let promise1 = this.preloadAllMemos();
         promise1.then(() => {
-            if(!this.validateNclinesRequired()) {
-                deferred.reject("nclines not valid");
-            }
-            else {
-                deferred.resolve([]);
-            }
+            this.validateNclinesRequired(0, deferred);
         }, () => {
             deferred.reject("nclines not valid");
         });
@@ -952,37 +960,58 @@ class ncDiscrepancyController extends NonconformanceController {
         return deferred.promise;
     }
 
-    validateNclinesRequired() {
-        for ( let i = 0; i < this.ncData.nclines.length;i++ ) {
-            this.scope.currentNumber = i;
+    validateNclinesDataWithoutMemos() {
+        let deferred = this.$q.defer();
+        this.origIdx = this.scope.currentNumber;
+        setTimeout(() => {
+            this.validateNclinesRequired(0, deferred);
+        }, () => {
+            deferred.reject("nclines not valid");
+        }, 1);
 
-            this.ncLineItem = this.getNCLine( i );
+        return deferred.promise;
+    }
+
+    validateNclinesRequired(index, deferred) {
+        if(index < this.ncData.nclines.length) {
+            this.scope.currentNumber = index;
+            this.ncLineItem = this.getNCLine(index);
+
             if ( this.isRequired( "causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequired( "defectCode", this.ncLineItem.defectCode, this.vari[0].DEFECT_CODE_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequired( "processCode", this.ncLineItem.processCode, this.vari[0].PROCESS_CODE_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequired( "defectLocation", this.ncLineItem.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequired( "dispPn", this.ncLineItem.dispPn, this.vari[0].PART_NUMBER ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequired( "referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequiredQty( "lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
             if ( this.isRequiredQty( "defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
 
             if ( this.lookUpUIElementById.defectQty.isRequired && this.ncLineItem.defectQty < this.ncLineItem.lineQty ) {
@@ -991,45 +1020,82 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.focusId = "defectQty";
                 angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                 this.checkViewUpdate();
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             }
 
             if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DESC_REQUIRED ) ) {
-                return false;
+                deferred.reject("nclines validation failed");
+                return;
             } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.ncLineItem.ncDesc ) ) {
-                if ( !this.userClickedOkayForNcDescWarning.includes( i ) ) {
+                if ( !this.userClickedOkayForNcDescWarning.includes(index) ) {
                     this.lookUpUIElementById.ncDesc.drawRedBorder = true;
                     this.warningMessage = this.vari[0].NC_DESC_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
-                    this.currentLineIndex = i;
+                    this.currentLineIndex = index;
                     this.focusId = "ncDesc";
                     angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
                     this.checkViewUpdate();
-                    return false;
+                    deferred.reject("nclines validation failed");
+                    return;
                 }
             }
 
             if ( this.lookUpUIElementById.ncInvestigation.isVisible ) {
                 if ( this.isRequired( "ncInvestigation", this.ncLineItem.ncInvestigation, this.vari[0].NC_INVEST_REQUIRED ) ) {
-                    return false;
+                    deferred.reject("nclines validation failed");
+                    return;
                 } else if ( this.ncType.mustEnterInvestigation == "M" && this.isNullOrEmpty( this.ncLineItem.ncInvestigation ) ) {
-                    if ( !this.userClickedOkayForNcInvestWarning.includes( i ) ) {
+                    if ( !this.userClickedOkayForNcInvestWarning.includes(index) ) {
                         this.lookUpUIElementById.ncInvestigation.drawRedBorder = true;
                         this.warningMessage = this.vari[0].NC_INVEST_NOT_ENTERED + ": " + this.ncLineItem.ncLetter;
-                        this.currentLineIndex = i;
+                        this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
                         this.checkViewUpdate();
-                        return false;
+                        deferred.reject("nclines validation failed");
+                        return;
                     }
                 }
             }
+
+            if (this.ncLineItem.canumber && this.lookUpUIElementById.canumber.isVisible && !this.lookUpUIElementById.canumber.readOnly) {
+                let params = {
+                    caNumber: this.ncLineItem.canumber,
+                    businessUnit: this.userData.businessUnit
+                };
+                if (this.ncType.useTypeToCaTypeRel === 'T') {
+                    params.ncTypeToLimitTo = this.ncType.typeCode;
+                }
+                this.ncDiscrepancyService.verifyCorrectiveAction(params).then(data => {
+                    if (!data.found) {
+                        this.lookUpUIElementById.canumber.drawRedBorder = true;
+                        this.warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
+                        this.focusId = "canumber";
+                        angular.element('#warningMessNcDiscrep').modal('show');
+                        this.checkViewUpdate();
+                        deferred.reject("nclines validation failed");
+                        return;
+                    } else if (this.ncType.useTypeToCaTypeRel === 'T' && !data.inNcTypeToCaTypeRelation) {
+                        this.lookUpUIElementById.canumber.drawRedBorder = true;
+                        this.warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
+                        this.focusId = "canumber";
+                        angular.element('#warningMessNcDiscrep').modal('show');
+                        this.checkViewUpdate();
+                        deferred.reject("nclines validation failed");
+                        return;
+                    } else {
+                        this.validateNclinesRequired(index + 1, deferred);
+                    }
+                });
+            } else {
+                this.validateNclinesRequired(index + 1, deferred);
+            }
+        } else {
+            this.scope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+            this.updateViews();
+            deferred.resolve([]);
         }
-
-        this.scope.currentNumber = this.origIdx;
-        this.ncLineItem = this.getNCLine(this.scope.currentNumber);
-        this.updateViews();
-
-        return true;
     }
 
     validateQty () {
@@ -1102,8 +1168,25 @@ class ncDiscrepancyController extends NonconformanceController {
                             angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                         } else {
                             self.ncData.nclines = data.ncLineList;
-                            self.ncLineItem = self.getNCLine( self.scope.currentNumber );
-                            super.ncDataWasSaved ();
+                            self.ncLineItem = self.getNCLine(self.scope.currentNumber);
+                            super.ncDataWasSaved();
+                            this.caChanged.forEach(index => {
+                                if (index < self.ncData.nclines.length) {
+                                    let line = self.ncData.nclines[index];
+                                    let params = {
+                                        caNumber: line.canumber,
+                                        caSn: null,
+                                        modLinkFrom: 'NC',
+                                        modLinkSn: this.ncRecord.ncsn,
+                                        modLinkNum: this.ncRecord.ncnumber,
+                                        isMaster: 'F',
+                                        businessUnit: this.userData.businessUnit,
+                                        loginId: this.userData.loginId
+                                    };
+                                    this.ncDiscrepancyService.insertCaLinkedDocument(params);
+                                }
+                            });
+                            this.caChanged.clear();
                             self.dataLoading = true;
                             self.updateViews();
                             setTimeout( function () {

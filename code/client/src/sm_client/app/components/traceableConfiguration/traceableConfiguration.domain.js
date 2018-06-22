@@ -11,6 +11,7 @@ class TraceableConfigurationDomain {
         this.showTraceCodes = true;
         this.partNumberList = [];
         this.snPwadmin = null
+        this.snUpperLevel = {};
     }
 
     clear () {
