@@ -499,7 +499,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     handleCaRemove() {
-        if(this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length) {
+        if(this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length && this.ncLineItem.canumber) {
             this.ncLineItem.canumber = null;
             this.caChanged.add(this.scope.currentNumber);
             this.validateNclinesData().then(() => {
