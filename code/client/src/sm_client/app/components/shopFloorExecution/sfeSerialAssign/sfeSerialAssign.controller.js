@@ -116,6 +116,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     angular.element( "#sfeSnAssignWarnModel" ).modal( "show" );
                 } else {
                     self.snPwadmin = data.data.snPwadmin;
+                    this.domain.snPwadmin = data.data.snPwadmin;
                 }
             } );
     }
