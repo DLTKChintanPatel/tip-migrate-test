@@ -398,32 +398,49 @@ public class CorrectiveActionDAO extends BaseDAO {
     public CaLinkedDocumentInsertResponseDTO insertCaLinkedDocument(CaLinkedDocumentInsertRequestDTO req) {
         CaLinkedDocumentInsertResponseDTO response = new CaLinkedDocumentInsertResponseDTO();
         
-        if(req.getBusinessUnit() != null && (req.getCaNumber() != null || req.getCaSn() != null) && req.getModLinkFrom() != null && req.getModLinkSn() != null && req.getModLinkNum() != null && req.getIsMaster() != null) {
+        if(req.getBusinessUnit() != null && req.getModLinkFrom() != null && req.getModLinkSn() != null && req.getModLinkNum() != null && req.getIsMaster() != null) {
             StringBuilder sql;
             SQLQuery query;
             
             Session session = sessionFactory.getCurrentSession();
-            //Transaction tx = session.beginTransaction();
-            
-            //try {
-                BigDecimal caSn;
 
-                if (req.getCaNumber() != null) {
-                    sql = new StringBuilder(512);
-                    sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :caNumber");
-                    query = session.createSQLQuery(sql.toString());
-                    query.setParameter("caNumber", req.getCaNumber());
-                    List<Object[]> queryResponse = query.list();
-                    if (queryResponse.size() > 0) {
-                        caSn = (BigDecimal)(queryResponse.get(0)[0]);
-                    } else {
-                        //tx.rollback();
-                        return response;
-                    }
+            BigDecimal caSn;
+
+            if (req.getCaNumber() != null) {
+                sql = new StringBuilder(512);
+                sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :caNumber");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameter("caNumber", req.getCaNumber());
+                List<Object> queryResponse = query.list();
+                if (queryResponse.size() > 0) {
+                    caSn = (BigDecimal) (queryResponse.get(0));
                 } else {
-                    caSn = req.getCaSn();
+                    caSn = null;
                 }
-
+            } else {
+                caSn = req.getCaSn();
+            }
+            
+            BigDecimal oldCaSn;
+            
+            if(req.getOldCaNumber() != null) {
+                sql = new StringBuilder(512);
+                sql.append("SELECT CASN FROM CORRECT WHERE CANUMBER = :oldCaNumber");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameter("oldCaNumber", req.getOldCaNumber());
+                List<Object> queryResponse = query.list();
+                if (queryResponse.size() > 0) {
+                    oldCaSn = (BigDecimal) (queryResponse.get(0));
+                } else {
+                    oldCaSn = null;
+                }
+            } else {
+                oldCaSn = req.getOldCaSn();
+            }
+            
+            boolean doInsert = caSn != null;
+            
+            if (oldCaSn == null && caSn != null) {
                 sql = new StringBuilder(512);
                 sql.append("SELECT CASN FROM CA_LINKED_DOCUMENTS ");
                 sql.append("WHERE CASN = :caSn ");
@@ -435,30 +452,37 @@ public class CorrectiveActionDAO extends BaseDAO {
                 query.setParameter("modLinkFrom", req.getModLinkFrom());
                 query.setParameter("modLinkSn", req.getModLinkSn());
                 query.setParameter("businessUnit", req.getBusinessUnit());
+                List<Object> queryResponse = query.list();
+                doInsert = queryResponse.size() == 0;
+            } else if(oldCaSn != null) {
+                sql = new StringBuilder(512);
+                sql.append("DELETE FROM CA_LINKED_DOCUMENTS ");
+                sql.append("WHERE CASN = :oldCaSn ");
+                sql.append("AND MOD_LINK_FROM = :modLinkFrom ");
+                sql.append("AND MOD_LINK_SN = :modLinkSn ");
+                sql.append("AND BUSINESS_UNIT = :businessUnit");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameter("oldCaSn", oldCaSn);
+                query.setParameter("modLinkFrom", req.getModLinkFrom());
+                query.setParameter("modLinkSn", req.getModLinkSn());
+                query.setParameter("businessUnit", req.getBusinessUnit());
+                query.executeUpdate();
+            }
 
-                List<Object[]> queryResponse = query.list();
-
-                if (queryResponse.size() > 0) {
-                    //tx.rollback();
-                } else {
-                    sql = new StringBuilder(512);
-                    sql.append("INSERT INTO CA_LINKED_DOCUMENTS ");
-                    sql.append("(CASN, MOD_LINK_FROM, MOD_LINK_SN, MOD_LINK_NUM, ISMASTER, BUSINESS_UNIT) ");
-                    sql.append("VALUES (:caSn, :modLinkFrom, :modLinkSn, :modLinkNum, :isMaster, :businessUnit)");
-                    query = session.createSQLQuery(sql.toString());
-                    query.setParameter("caSn", caSn);
-                    query.setParameter("modLinkFrom", req.getModLinkFrom());
-                    query.setParameter("modLinkSn", req.getModLinkSn());
-                    query.setParameter("modLinkNum", req.getModLinkNum());
-                    query.setParameter("isMaster", req.getIsMaster());
-                    query.setParameter("businessUnit", req.getBusinessUnit());
-                    query.executeUpdate();
-                    //tx.commit();
-                }
-            //} catch(Exception e) {
-            //    //tx.rollback();
-            //    throw e;
-            //}
+            if(doInsert) {
+                sql = new StringBuilder(512);
+                sql.append("INSERT INTO CA_LINKED_DOCUMENTS ");
+                sql.append("(CASN, MOD_LINK_FROM, MOD_LINK_SN, MOD_LINK_NUM, ISMASTER, BUSINESS_UNIT) ");
+                sql.append("VALUES (:caSn, :modLinkFrom, :modLinkSn, :modLinkNum, :isMaster, :businessUnit)");
+                query = session.createSQLQuery(sql.toString());
+                query.setParameter("caSn", caSn);
+                query.setParameter("modLinkFrom", req.getModLinkFrom());
+                query.setParameter("modLinkSn", req.getModLinkSn());
+                query.setParameter("modLinkNum", req.getModLinkNum());
+                query.setParameter("isMaster", req.getIsMaster());
+                query.setParameter("businessUnit", req.getBusinessUnit());
+                query.executeUpdate();
+            }
         }
         
         return response;
