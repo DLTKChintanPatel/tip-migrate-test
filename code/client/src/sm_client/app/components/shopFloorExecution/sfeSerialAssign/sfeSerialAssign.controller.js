@@ -973,7 +973,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     openOperationFind () {
         let opFindParams = {};
-        opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+        opFindParams.appliesTo = [ "SN" ];
         angular.element( '#OperationFind' ).modal( 'show' );
         openOperationFindForm ( this, opFindParams );
     }
@@ -1398,7 +1398,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
-        this.tccData.serialNum = '';
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
@@ -1440,7 +1439,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
             this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
         }
-        this.tccData.serialNum = '';
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
