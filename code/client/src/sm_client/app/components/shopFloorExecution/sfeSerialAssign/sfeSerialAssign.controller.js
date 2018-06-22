@@ -1402,6 +1402,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
         this.tccData.operationCode = '';
+        this.tccData.serialNumberList = [];
     }
 
     openCreateConfig () {
@@ -1415,14 +1416,16 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
         this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
+        this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;
+            this.tccData.serialNumberList.push( this.tccData.serialNumber );
             this.lookUpUIElementById.tccSerialNumber.isVisible = true;
-        } else if ( selectedRows.length > 1 ) {
+        } else if ( selectedRows ) {
             for ( let key in selectedRows ) {
                 if ( selectedRows[key].serialNum ) {
-                    this.tccData.serialNumberList = this.tccData.serialNumberList.push( selectedRows[key].serialNum );
+                    this.tccData.serialNumberList.push( selectedRows[key].serialNum );
                 }
             }
         }
@@ -1483,7 +1486,23 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     createConfig () {
         $log.info( "createConfig" );
-        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+        let params = angular.copy( this.tccData );
+        params.loginId = this.userData.loginId;
+        params.businessUnit = this.userData.businessUnit;
+        this.sfeSerialAssignService.createTc( params ).then ( ( data ) => {
+            angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            } else {
+                self.warningMessage = self.vari[0].SUCCESS_DEFAULT_BU;
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+            }
+        } );
     }
 
     setReassignModified () {
