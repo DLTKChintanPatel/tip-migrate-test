@@ -1,8 +1,9 @@
 'use strict';
-var datapath = '../../../data/' + browser.params.database + '/' + browser.params.dbuser + '/';
+var datapath = '../../../data/databases/' + browser.params.dbserver + '/' + browser.params.dbuser + '/';
 module.exports = {
-    PMR001: require(datapath + 'pmr001.module.js'),
-    PMR002: require(datapath + 'pmr002.module.js'),
-    PMR004: require(datapath + 'pmr004.module.js'),
-    PMR005: require(datapath + 'pmr005.module.js')
+    // PMR001: require(datapath + 'pmr001.module.js'),
+    // PMR002: require(datapath + 'pmr002.module.js'),
+    // PMR004: require(datapath + 'pmr004.module.js'),
+    // PMR005: require(datapath + 'pmr005.module.js'),
+    PMR006: require(datapath + 'pmr006.module.js')
 }
