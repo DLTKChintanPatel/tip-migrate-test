@@ -55,7 +55,7 @@ public class SnUpperLevelDTO {
     private String ulPartPlanner;
     private String partDescription;
     private String partCriticality;
-    private String exeternallyManaged;
+    private String externallyManaged;
     private String customerSerialNumber;
 
     public SnUpperLevelDTO(Object[] record) {
@@ -97,7 +97,7 @@ public class SnUpperLevelDTO {
         ulPartPlanner = (String) record[35];
         snUpperLevelPk = ((BigDecimal) record[36]).longValue();
         partDescription = (String) record[37];
-        exeternallyManaged = (String) record[38];
+        externallyManaged = (String) record[38];
         partCriticality = (String) record[39];
         customerSerialNumber = (String) record[40];
     }
@@ -418,12 +418,12 @@ public class SnUpperLevelDTO {
         this.partCriticality = partCriticality;
     }
 
-    public String getExeternallyManaged() {
-        return exeternallyManaged;
+    public String getExternallyManaged() {
+        return externallyManaged;
     }
 
-    public void setExeternallyManaged(String exeternallyManaged) {
-        this.exeternallyManaged = exeternallyManaged;
+    public void setExternallyManaged(String externallyManaged) {
+        this.externallyManaged = externallyManaged;
     }
 
     public String getCustomerSerialNumber() {

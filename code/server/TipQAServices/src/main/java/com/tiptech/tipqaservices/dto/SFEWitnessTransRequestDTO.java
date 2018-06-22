@@ -19,6 +19,7 @@ public class SFEWitnessTransRequestDTO extends BaseDTO{
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
+    private Long quantity;
     private List<String> serialNums;
     private String witnessId;
 
@@ -65,9 +66,17 @@ public class SFEWitnessTransRequestDTO extends BaseDTO{
     public Long getStepOrderSub() {
         return stepOrderSub;
     }
-
+    
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public Long getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Long quantity) {
+        this.quantity = quantity;
     }
 
     public List<String> getSerialNums() {
