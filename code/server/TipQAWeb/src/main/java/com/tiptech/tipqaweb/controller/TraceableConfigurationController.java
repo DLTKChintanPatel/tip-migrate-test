@@ -412,7 +412,7 @@ public class TraceableConfigurationController {
     }
     
     @RequestMapping(value = "/tc/create", method = RequestMethod.PUT)
-    public BaseDTO traceableConfigurationGet(@RequestBody TcCreateRequestDTO request) throws Exception {
+    public BaseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
         BaseDTO response = null;
         try {
             if (request != null && request.validate()) {
