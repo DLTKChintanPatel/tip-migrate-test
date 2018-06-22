@@ -54,18 +54,26 @@ var ProcessMonthlyResults = function () {
     };
 
     //This method needs to be fixed to account for the multiple selection options:
-    self.enterSupplier = function(supplierId) {
-        self.bySupplierRadio.click();
-        self.supplierBySupplierField.click().clear().sendKeys(supplierId);
+    self.enterSupplier = function(byRadioString,supplierId) {
+        if(byRadioString == 'bySupplierRadio') {
+            self.bySupplierRadio.click();
+            self.supplierBySupplierField.click().clear().sendKeys(supplierId);
+        } else if (byRadioString == 'byPartNumberRadio') {
+            self.byPartNumberRadio.click();
+            self.supplierByPartNumberField.click().clear().sendKeys(supplierId);
+        } else if (byRadioString == 'byCommodityCodeRadio') {
+            self.byCommodityCodeRadio.click();
+            self.supplierByCommodityCodeField.click().clear().sendKeys(supplierId);
+        } else {
+            console.log('Must pass a one of the following strings to enterSupplier: \'bySupplierRadio\', \'byPartNumberRadio\', \'byCommodityCodeRadio\'');
+        }
     };
 
     self.enterPartNumber = function(partNumber) {
-        self.byPartNumberRadio.click();
         self.partNumberField.click().clear().sendKeys(partNumber);
     };
 
     self.enterCommodityCode = function(commodityCode) {
-        self.byCommodityCodeRadio.click();
         self.commodityCodeField.click().clear().sendKeys(commodityCode);
     };
 

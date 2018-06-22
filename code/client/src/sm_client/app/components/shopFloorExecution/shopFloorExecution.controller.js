@@ -8,7 +8,6 @@ import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMast
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
-import { openTwoPaneForm } from '../common/twoPaneForm/TwoPaneForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
@@ -71,7 +70,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.canInitiateOp = true;
         this.canCompleteOp = true;
         this.woIsActive = true;
-        
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
@@ -218,7 +216,8 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         this.setupAttachBars( this.resultsAttachSettings );
-        this.setupAttachBars( this.witnessCommentAttachSettings)    }
+        this.setupAttachBars( this.witnessCommentAttachSettings );
+    }
 
     disableSubMenu ( thisScope ) {
         $log.info( "disableSubMenu" );
@@ -257,7 +256,7 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.clockState = data.data.clock;
-                if(self.domain.clockState.transactType == '0'){
+                if ( self.domain.clockState.transactType == '0' ) {
                     this.assignedSerialNumbers = [];
                 }
             }
@@ -1534,20 +1533,18 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openNcWarningModalClickYes () {
-    angular.element( "#openNcWarningModal" ).modal( "hide" );
-        let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList')
+        angular.element( "#openNcWarningModal" ).modal( "hide" );
+        let hasOpenNcList = lodash.has( this.domain.currentOperationInfo, 'openNcList' );
         if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) ) {
-        this.clockOnOrClockOff( false );
+            this.clockOnOrClockOff( false );
         } else if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.clockState.operationCode ) ) {
             this.clockOffPreviousClockOnOperation();
-        } else if ( (hasOpenNcList && this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) )|| this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
+        } else if ( ( hasOpenNcList && this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
             this.clockOnOrClockOff( true );
             this.domain.currentOperationInfo.isOperationEditable = true;
             this.domain.currentOperationInfo.isOperationReadOnly = false;
         }
     }
-    
-    
 
     openNcWarningModalClickNo () {
         angular.element( "#openNcWarningModal" ).modal( "hide" );
@@ -1965,7 +1962,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             let selectedRow = e.data;
-            this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
+            this.domain.opResIndex = this.domain.originalOperationGridData.indexOf( selectedRow );
             this.setCurrentOperation( selectedRow, this );
             this.changeSelectedOpRow( selectedRow );
         };
@@ -2440,7 +2437,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessCommentAttachSettings.attachmentGrp = 0;
         this.witnessCommentAttachSettings.isViewOnly = true;
         this.witnessComments = "";
-        if(this.domain.clockState && this.domain.clockState.transactType == "I"){
+        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
             this.witnessAuthenticated = false;
             angular.element( "#witnessModal" ).modal( "show" );
         } else {
@@ -2478,7 +2475,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.witness.loginId = data.data.loginId;
                     this.witnessAuthenticated = true;
                     this.witnessCommentAttachSettings.isViewOnly = false;
-                    if(this.domain.selectedWorkOrderData.woSerialCount != 0){
+                    if ( this.domain.selectedWorkOrderData.woSerialCount != 0 ) {
                         this.loadSnWitnessedList();
                     }
                 }
@@ -2513,28 +2510,28 @@ class ShopFloorExecutionController extends ComponentController {
             this.completeAddWitness();
         }
     }
-    witnessSnAssign(){
-        if(true){//transaction is serializeable
+    witnessSnAssign () {
+        if ( true ) {//transaction is serializeable
             this.loadSnWitnessedList();
         }
     }
-    loadSnWitnessedList(){
+    loadSnWitnessedList () {
         let currentOp = this.domain.currentOperationInfo;
 
-        if(this.witnessSerialSet){//if this form was loaded before during this current window and auth
+        if ( this.witnessSerialSet ) {//if this form was loaded before during this current window and auth
             this.loadWitnessSNForm();
-        }else{
+        } else {
             this.witnessSerialNumbers = [];
             this.nonWitnessSerialNumbers = [];
             this.cancelledSerialNumbers = [];
             let params = {
-                "workOrder":        this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit":     this.userData.businessUnit,
-                "operationCode":    currentOp.woOperationStepRecord.operationCode,
-                "stepOrder":        currentOp.woOperationStepRecord.stepOrder,
-                "stepOrderSub":     currentOp.woOperationStepRecord.stepOrderSub, 
-                "serialNums":       this.assignedSerialNumbers,
-                "witnessId":        this.domain.witness.loginId
+                "workOrder":     this.domain.selectedWorkOrderData.workOrder,
+                "businessUnit":  this.userData.businessUnit,
+                "operationCode": currentOp.woOperationStepRecord.operationCode,
+                "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
+                "stepOrderSub":  currentOp.woOperationStepRecord.stepOrderSub,
+                "serialNums":    this.assignedSerialNumbers,
+                "witnessId":     this.domain.witness.loginId
             };
             this.dataService.getOpNonWitnessedAsssignedSN( params ).then( data =>{
                 if ( data.data.message ) {
@@ -2544,25 +2541,23 @@ class ShopFloorExecutionController extends ComponentController {
                     this.nonWitnessSerialNumbers = data.data.serialList;
                     this.loadWitnessSNForm();
                 }
-            });
+            } );
         }
     }
     genericWarningModalClose(){
         this.warningMessage = "";
     }
 
-    loadWitnessSNForm(){
-        
-        if (( this.domain.selectedWorkOrderData.woSerialCount > 0 ) &&
-            (( this.nonWitnessSerialNumbers && this.nonWitnessSerialNumbers.length > 0 ) ||
-            ( this.witnessSerialNumbers && this.witnessSerialNumbers.length > 0 )) ) {
-            
-            if(this.originalWitnessedList.length == 0 && this.originalNonWitnessedList == 0){
-                this.originalNonWitnessedList = angular.copy(this.nonWitnessSerialNumbers);
-                this.originalWitnessedList = angular.copy(this.witnessSerialNumbers);
+    loadWitnessSNForm () {
+        if ( ( this.domain.selectedWorkOrderData.woSerialCount > 0 ) &&
+            ( ( this.nonWitnessSerialNumbers && this.nonWitnessSerialNumbers.length > 0 ) ||
+            ( this.witnessSerialNumbers && this.witnessSerialNumbers.length > 0 ) ) ) {
+            if ( this.originalWitnessedList.length == 0 && this.originalNonWitnessedList == 0 ) {
+                this.originalNonWitnessedList = angular.copy( this.nonWitnessSerialNumbers );
+                this.originalWitnessedList = angular.copy( this.witnessSerialNumbers );
             }
-        this.tempWitnessedList = angular.copy(this.witnessSerialNumbers);
-        this.tempNonWitnessedList = angular.copy(this.nonWitnessSerialNumbers);
+            this.tempWitnessedList = angular.copy( this.witnessSerialNumbers );
+            this.tempNonWitnessedList = angular.copy( this.nonWitnessSerialNumbers );
 
             angular.element( "#witnessSerialModal" ).modal( "show" );
         }
@@ -2594,7 +2589,7 @@ class ShopFloorExecutionController extends ComponentController {
             if ( selectedOpts[i].value == $( '#witnessInputSerial' ).val() ) {
                 found = true;
                 this.manageAssignedUnassignedSerialsInput( this.witnessSerialNumbers, this.nonWitnessSerialNumbers, selectedOpts[i] );
-                $('#witnessInputSerial').val('');
+                $( '#witnessInputSerial' ).val( '' );
             }
         }
         if ( found == false ) {
@@ -2604,23 +2599,23 @@ class ShopFloorExecutionController extends ComponentController {
                 if ( selectedOpts[i].value == $( '#witnessInputSerial' ).val() ) {
                     found = true;
                     this.manageAssignedUnassignedSerialsInput( this.nonWitnessSerialNumbers, this.witnessSerialNumbers, selectedOpts[i] );
-                    $('#witnessInputSerial').val('');
+                    $( '#witnessInputSerial' ).val( '' );
                 }
             }
         }
     }
 
-    cancelWitnessTransChange(){
-        this.witnessSerialNumbers = angular.copy(this.tempWitnessedList);
-        this.nonWitnessSerialNumbers = angular.copy(this.tempNonWitnessedList);
+    cancelWitnessTransChange () {
+        this.witnessSerialNumbers = angular.copy( this.tempWitnessedList );
+        this.nonWitnessSerialNumbers = angular.copy( this.tempNonWitnessedList );
     }
 
-    tempSaveWitnessTransList(){
+    tempSaveWitnessTransList () {
         this.witnessSerialSet = true;
         this.witnessQuantity = witnessAssignedSerial.length;
     }
 
-    completeAddWitness(){
+    completeAddWitness () {
         this.domain.witness.loginId = this.witnessLoginId;
         
         //TODO make call to save data. use tempWitnessL
@@ -2670,11 +2665,11 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    checkWitnessQuantity(){
-        if(this.witnessQuantity < 0){
+    checkWitnessQuantity () {
+        if ( this.witnessQuantity < 0 ) {
             this.witnessQuantity = 0;
-        }else if(this.witnessQuantity > (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)){
-            this.witnessQuantity = (this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg);
+        } else if ( this.witnessQuantity > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ) ) {
+            this.witnessQuantity = ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
         }
     }
     
@@ -2760,11 +2755,11 @@ class ShopFloorExecutionController extends ComponentController {
         } );
     }
 
-    openZoomMemoForm(element) {
-        if(this.witnessAuthenticated){
+    openZoomMemoForm ( element ) {
+        if ( this.witnessAuthenticated ) {
             this.zoomElement = element;
-            angular.element("#zoomMemo").modal("show");
-            openZoomMemoForm(this);
+            angular.element( "#zoomMemo" ).modal( "show" );
+            openZoomMemoForm( this );
         }
     }
 }

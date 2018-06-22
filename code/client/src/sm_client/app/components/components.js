@@ -20,6 +20,7 @@ import './deviceApproval/deviceApproval'
 import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
 import './ipInspect/ipInspect'
+import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance'
 import './documentViewer/documentViewer'
 import './traceableConfiguration/traceableConfiguration'
 import DataService from '../common/dataservice/dataService';
@@ -50,7 +51,8 @@ export default angular.module('app.components', [
     'app.ipinspect',
     'app.documentviewer',
     'app.traceableconfiguration',
-	'app.deviceapproval',
+    'app.deviceapproval',
+    'app.sntestinsptcmaintenance',
      error.name,
      'angularjs-dropdown-multiselect'
     ])

@@ -91,7 +91,7 @@ class Enums {
         this.SFE_SNONLY_GENERIC_NAME = "sfeserialonlylist";
         this.SFE_SNONLY_GRID_CONTAINER = "sfeserialonlygrid";
         this.SFE_SNREASSIGN_GENERIC_NAME = "sfeserialreassignlist";
-        this.SER_SNREASSIGN_GRID_CONTAINER = "sfeserialreassigngrid";
+        this.SFE_SNREASSIGN_GRID_CONTAINER = "sfeserialreassigngrid";
         this.SFE_SNRANGE_GENERIC_NAME = "sfeserialrangelist";
         this.SFE_SNRANGE_GRID_CONTAINER = "sfeserialrangegrid";
         this.SFE_OPERATION_MIN_GRID_CONTAINER = 'sfeOperationQuickGridContainer';

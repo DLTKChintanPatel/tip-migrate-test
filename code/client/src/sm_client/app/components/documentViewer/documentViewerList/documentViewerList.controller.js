@@ -2,6 +2,8 @@
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
 import GridController from '../../grid/grid.controller';
+import TreeListController from '../../treeList/treeList.controller';
+import NodeViewController from '../../nodeView/nodeView.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class DocumentViewerListController extends DocumentViewerController {
@@ -16,16 +18,26 @@ class DocumentViewerListController extends DocumentViewerController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
         this.dmViewerListgridCanEdit = false;
+        this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.rowClickCount = 0;
         var self = this;
+
+        //dynamic setting of column width
+        this.chartWidth = "col-md-12";
+        this.pageWidth = "hide";
+        this.showChartView = "true";
+        this.treeView = true;
 
         if ( this.vari ) {
             this.dmViewerListGridConfig = this.getListGridConfig( this.vari[0] );
             self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
+            this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.dmViewerListGridConfig = self.getListGridConfig( self.vari[0] );
                 self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
+                this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
             } );
         }
 
@@ -52,33 +64,44 @@ class DocumentViewerListController extends DocumentViewerController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
-        };
+        }
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
+        }
         gridConfig.paginate = false;
         gridConfig.scrolling = {
             "mode": 'virtual'
-        };
+        }
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-        };
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-        };
+        }
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-
+            this.DMListRowSelectedData = e.data;
             var dmsn = e.data.dmsn;
-            if (dmsn===undefined){
+            this.rowClickCount = this.rowClickCount + 1;
+            this.parentDmNumber = dmsn;
+            if (dmsn === undefined){
                 e.cancel = true;
                 return;                                
             }
-            this.validationBeforeDownload(e);  
-        };
+            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
+                this.validationBeforeDownload(e);  
+                this.rowClickCount = 0;
+            }else{
+                this.temp_dmsn = dmsn;
+            }
+        }
         return gridConfig;
     }
 
@@ -86,7 +109,6 @@ class DocumentViewerListController extends DocumentViewerController {
         let lang = this.vari[0];
         let params= {
             businessUnit:  e.data.businessUnit,
-            typeRev: e.data.revision,
             dmType: e.data.dmTypeCode
         };
         this.documentViewerListService.getDmType(params).then(dmTypeRtn => {
@@ -94,9 +116,9 @@ class DocumentViewerListController extends DocumentViewerController {
             let data = dmTypeRtn.data;
             if ( data.message ) {
                 if ( lang[data.message] ) {
-                    self.warningMessage = lang[data.message];
+                    this.warningMessage = lang[data.message];
                 } else {
-                    self.warningMessage = data.message;
+                    this.warningMessage = data.message;
                 }
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
@@ -190,7 +212,82 @@ class DocumentViewerListController extends DocumentViewerController {
     }
 
     viewDocFamily(){
-        angular.element('#viewDocumentFamily').modal('show');
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            dmsn: this.DMListRowSelectedData.dmsn
+        }
+
+        this.documentViewerListService.getDMFamilyViewerList(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.dmTreeGridList = data.documentFamilyTreeView;
+                    this.dmNodeView = data.documentFamilyNodeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                    let nodeView = new NodeViewController();
+                    nodeView.nodeViewConfig(this.dmNodeView);
+
+                    angular.element('#viewDocumentFamily').modal('show');
+                }
+            });
+    }
+
+    getTreeListGridConfig(){
+        let gridConfig = new TreeListController().getGridDefaultConfig();
+        gridConfig['columns'] = this.documentViewerListService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['height'] = 550
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+        }
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['keyExpr'] = "keyId";
+        gridConfig['parentIdExpr'] = "parentId";
+        gridConfig['showRowLines'] = true;    
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            this.traceableIndenturedListsData(e.selectedRowsData[0]);
+            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
+            
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            
+        }
+
+        return gridConfig;   
+    }
+
+    traceableIndenturedListsData(data){
+        let params = [];
+        if(data.ulsn){
+           params = {
+                ulsn: data.ulsn,
+                businessUnit: this.userData.businessUnit
+            } 
+        }else{
+            params = {
+                llPartNumber: data.llPartNumber,
+                llSerialNumber: data.llSerialNumber,
+                lotCode: data.lotCode,
+                heatCode: data.heatCode,
+                dateCode: data.dateCode,
+                businessUnit: data.businessUnit,
+            }
+        }
+        
+        this.tcManageIndentureService.getTraceableIndenturedLists(params)
+        .then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMessageTcDetail').modal('show');
+            } else {
+                this.traceableconfigurationdomain.manageIndenturedListsData = data;
+                this.scope.$broadcast('tcManageIndentureRowChange');
+            }
+        });
     }
 }
 

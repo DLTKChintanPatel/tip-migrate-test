@@ -142,6 +142,9 @@
                                             </li>
                                         </ul>
                                     </li>
+                                    <li class="pull-left">
+                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">SN Paramters</a>
+                                    </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <!-- <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
                                         <a href="#">Audit Administration </a>
@@ -346,14 +349,14 @@
                         </ul>
 
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].DEV_ENVIRONMENT==TRUE">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
                         <a ui-sref="app.documentviewer.documentviewerquery">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DOCUMENT_VIEWER}}</span>
                         </a>
                     </li>
 					
-					<li class="nav-item" ng-if="vm.vari[0].DEV_ENVIRONMENT==TRUE">
+					<li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
                         <a ui-sref="app.deviceapproval">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DEVICE_APPROVAL}}</span>
