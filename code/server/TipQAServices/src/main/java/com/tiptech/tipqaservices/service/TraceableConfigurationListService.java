@@ -284,7 +284,7 @@ public class TraceableConfigurationListService {
             for(int i = 0; i < serialNumberList.size(); i++){
                 boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
-                this.initSnUpperLevel(requestDTO, snUpperLevel, "mySerial");
+                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i));
                 snUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
                 snUpperLevel.setWhoModified(requestDTO.getLoginId());
                 success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
@@ -300,7 +300,7 @@ public class TraceableConfigurationListService {
     private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
         snUpperLevel.setWorkOrder(request.getWorkOrder() != null ? request.getWorkOrder(): "N/A");
         snUpperLevel.setUlPartNumber(request.getPartNumber());
-        snUpperLevel.setWorkOrder(request.getPartNumber());
+        snUpperLevel.setWorkOrder(request.getWorkOrder());
         snUpperLevel.setUlPartRev(request.getPartRevision());
         snUpperLevel.setUlSerialNumber(request.getSerialNumber());
         snUpperLevel.setUlSerialNumber(serialNumber);
