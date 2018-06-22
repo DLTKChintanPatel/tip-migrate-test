@@ -25,8 +25,8 @@ var SQLTools = function() {
     //     _enableStats: true
     // };
     var poolConfig = {
-        user: "autotesting",
-        password: "autotesting",
+        user: "test_710",
+        password: "test_710",
         connectString: "ora12cR2-dt.TIPTECH.COM",
         poolMin: 0,
         poolMax: 5,

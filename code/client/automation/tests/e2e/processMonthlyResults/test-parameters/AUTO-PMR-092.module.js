@@ -13,7 +13,7 @@ module.exports = {
         processMonthlyResults: {
             tabs: {
                 receivingDelivery: {
-                    custom: "autopmr092()"
+                    custom: "autopmr092();"
                 }
             }
         }
