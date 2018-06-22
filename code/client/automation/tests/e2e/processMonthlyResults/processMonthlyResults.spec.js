@@ -18,7 +18,7 @@ var sixMonth = require('../../../page-objects/ProcessMonthlyResults/SixMonth.js'
 var twelveMonth = require('../../../page-objects/ProcessMonthlyResults/TwelveMonth.js');
 var dataList = require('./pmrdata.module');
 var testList = require('./pmrtests.module');
-var sql = require('../../../tools/SQLTools.js');
+// var sql = require('../../../tools/SQLTools.js');
 // var dataList = (function(testList){
 //     for(x=0; x<testList.length; x++) {
 //         var dataName = testList[x].dataSet;
@@ -291,9 +291,9 @@ describe('Process Monthly Results', function() {
         });
     };
 
-    autopmr123 = function() {
-        sql.executeQuery("SELECT * FROM RI_PO_LINE_SHIPMENT WHERE PO_NUMBER = '{value from Quantity Ordered column}' AND BUSINESS_UNIT='{value from Business Unit column}'");
-    };
+    // autopmr123 = function() {
+    //     sql.executeQuery("SELECT * FROM RI_PO_LINE_SHIPMENT WHERE PO_NUMBER = '{value from Quantity Ordered column}' AND BUSINESS_UNIT='{value from Business Unit column}'");
+    // };
 
     // afterEach(function() {
         // Reset page position to avoid element finding errors
