@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -30,11 +32,14 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedListsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedTreeView;
 import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcCreateValidateionResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
@@ -121,6 +126,9 @@ public class TraceableConfigurationListService {
     
     @Autowired 
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    OperationDAO operationDAO;
     
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
@@ -257,10 +265,59 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
     
-    public BaseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
-        BaseDTO response = new BaseDTO();
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException {
+        TcCreateResponseDTO response = new TcCreateResponseDTO();
         //TODO create TC
+        
+        //Validate Traceable Configuration
+        TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
+        TcCreateValidateionResponseDTO responseValidate = validateTcCreate(requestDTO);
+        if (responseValidate.isValidated() == false) {
+            responseDTO.setMessage(responseValidate.getMessage());
+            responseDTO.setMessageType(responseValidate.getMessageType());
+            return responseDTO;
+        }
+        
+        return response;
+    }
+    
+    public TcCreateValidateionResponseDTO validateTcCreate(TcCreateRequestDTO requestDTO) throws SQLException {
+       
+        TcCreateValidateionResponseDTO response = new TcCreateValidateionResponseDTO();
+        response.setValidated(false);
+        response.setAskToContinue(false);
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        StringBuilder message = new StringBuilder(2048);
+        boolean isSuccessful = true;
+        
+        SnSetup snSetup;
 
+        snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        if (isSuccessful && !requestDTO.getSkipOperationCodeValidation()) {
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            if (gOperation == null) {
+                message.append("INVALID_OPERATION_CODE");
+                if ("L".equals(snSetup.getOperationValidate())) {
+                    response.setAskToContinue(true);
+                } else {
+                    response.setAskToContinue(false);
+                }
+                isSuccessful = false;
+            }else{
+                isSuccessful = true;
+            }
+        }
+        if (isSuccessful) {
+            response.setValidated(true);
+            if (message.length() > 0) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage(message.toString());
+            }
+        } else {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(message.toString());
+        }
         return response;
     }
 

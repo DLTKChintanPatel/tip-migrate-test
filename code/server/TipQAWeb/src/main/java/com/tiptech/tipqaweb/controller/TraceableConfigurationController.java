@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
@@ -412,15 +413,15 @@ public class TraceableConfigurationController {
     }
     
     @RequestMapping(value = "/tc/create", method = RequestMethod.PUT)
-    public BaseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
-        BaseDTO response = null;
+    public TcCreateResponseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
+        TcCreateResponseDTO response = null;
         try {
-            if (request != null && request.validate()) {
+            //if (request != null && request.validate()) {
                 response = traceableConfigurationListService.createTraceableConfiguration(request);
-            }
+            //}
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new TcGetResponseDTO();
+            response = new TcCreateResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
