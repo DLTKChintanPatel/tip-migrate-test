@@ -28,6 +28,7 @@ public class TcCreateRequestDTO {
     private String ulComments;
     private String loginId;
     private String businessUnit;
+    private Boolean skipOperationCodeValidation;
 
     public String getWorkOrder() {
         return workOrder;
@@ -157,6 +158,14 @@ public class TcCreateRequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public Boolean getSkipOperationCodeValidation() {
+        return skipOperationCodeValidation;
+    }
+
+    public void setSkipOperationCodeValidation(Boolean skipOperationCodeValidation) {
+        this.skipOperationCodeValidation = skipOperationCodeValidation;
+    }
+    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || getPartNumber() == null) {
