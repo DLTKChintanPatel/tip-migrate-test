@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
@@ -42,8 +43,10 @@ import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
-//import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
@@ -53,6 +56,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -497,11 +502,25 @@ public class ShopFloorController {
         }
         return resp;
     }
+    
     @RequestMapping(value = "sf/witnessTransList", method = RequestMethod.PUT)
     public SFEWitnessTransResponseDTO getWitnessSerialNumberTransList(@RequestBody SFEWitnessTransRequestDTO req){
         SFEWitnessTransResponseDTO response = null;
         try {
-               response = shopFloorService.getWitnessTransList(req);
+               response = shopFloorService.getWitnessOpTransListForWitness(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SFEWitnessTransResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "sf/getOpWitnessTransList", method = RequestMethod.PUT)
+    public SFEWitnessTransResponseDTO getActiveWitnessTransList(@RequestBody SFEWitnessTransRequestDTO req){
+        SFEWitnessTransResponseDTO response = null;
+        try {
+               response = shopFloorService.getActiveSfeOpWitnessTrans(req);
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();
@@ -511,4 +530,58 @@ public class ShopFloorController {
         return response;
     }
     
+    @RequestMapping(value = "sf/OperationNotWitnessedAssignedSNList", method = RequestMethod.PUT)//assigned is for clocked on
+    public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req){
+        SerialListResponseDTO response = new SerialListResponseDTO();
+        try {
+               response = shopFloorService.getNotWitnessedAssignedSNForOperation(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SerialListResponseDTO();            
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/OperationNotWitnessedSNList", method = RequestMethod.PUT)
+    public SerialListResponseDTO getNotWitnessedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req){
+        SerialListResponseDTO response = new SerialListResponseDTO();
+        try {
+               response = shopFloorService.getNotWitnessedSNForOperation(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SerialListResponseDTO();            
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    @RequestMapping(value = "sf/saveWitnessTrans", method = RequestMethod.PUT)
+    public SuccessDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req){
+        SuccessDTO response = new SuccessDTO();
+        try {
+               response = shopFloorService.saveSfeWitnessTrans(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SuccessDTO();            
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/checkOpWitnessedComplete", method = RequestMethod.PUT)
+    public SuccessDTO checkWitnessQuantityComplete(@RequestBody SFEWitnessTransRequestDTO req){
+        SuccessDTO response = new SuccessDTO();
+        try {
+               response = shopFloorService.checkOpWitnessedComplete(req);
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            response = new SuccessDTO();            
+            response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
