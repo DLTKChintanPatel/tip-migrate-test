@@ -31,12 +31,12 @@ class documentViewerQueryService {
                 "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment":        'center',
-                "dataField":        'isConfigComplete',
-                "dataType":         "boolean",
-                "caption":          lang.CONFIGURATION_COMPLETE,
+                "alignment":          'center',
+                "dataField":          'isConfigComplete',
+                "dataType":           "boolean",
+                "caption":            lang.CONFIGURATION_COMPLETE,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true: false;
+                    let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
@@ -45,12 +45,12 @@ class documentViewerQueryService {
                 },
             },
             {
-                "alignment":        'center',
-                "dataField":        'deviceApproved',
-                "dataType":         "boolean",
-                "caption":          lang.DEVICE_APPROVED,
+                "alignment":          'center',
+                "dataField":          'deviceApproved',
+                "dataType":           "boolean",
+                "caption":            lang.DEVICE_APPROVED,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true: false;
+                    let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
@@ -100,12 +100,12 @@ class documentViewerQueryService {
                 "caption":   lang.UPPER_LEVEL_RECEIVER_NUMBER
             },
             {
-                "alignment":        'center',
-                "dataType":         "boolean",
-                "dataField":        'exeternallyManaged',
-                "caption":          lang.EXTERNALLY_MANAGED,
+                "alignment":          'center',
+                "dataType":           "boolean",
+                "dataField":          'externallyManaged',
+                "caption":            lang.EXTERNALLY_MANAGED,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.exeternallyManaged == 'T' || data.exeternallyManaged == true ) ? true : false;
+                    let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
@@ -180,12 +180,12 @@ class documentViewerQueryService {
                 "caption":   lang.SYSTEM_REVISION
             },
             {
-                "alignment":        'center',
-                "dataType":         "boolean",
-                "dataField":        'lineReplaceableUnit',
-                "caption":          lang.LINE_REPLACEMENT_UNIT,
+                "alignment":          'center',
+                "dataType":           "boolean",
+                "dataField":          'lineReplaceableUnit',
+                "caption":            lang.LINE_REPLACEMENT_UNIT,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true: false;
+                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
@@ -194,10 +194,10 @@ class documentViewerQueryService {
                 },
             },
             {
-                "alignment":        'center',
-                "dataType":         "boolean",
-                "dataField":        'customerReportable',
-                "caption":          lang.CUSTOMER_REPORTABLE,
+                "alignment":          'center',
+                "dataType":           "boolean",
+                "dataField":          'customerReportable',
+                "caption":            lang.CUSTOMER_REPORTABLE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
                     return cellvalue;
