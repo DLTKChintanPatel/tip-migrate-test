@@ -22,7 +22,6 @@ public class TcCreateRequestDTO {
     private String dateCode;
     private String heatCode;
     private String traceCode;
-    private String serialNum;
     private String useTraceBom;
     private String usePickList;
     private String operationCode;
@@ -108,14 +107,6 @@ public class TcCreateRequestDTO {
 
     public void setTraceCode(String traceCode) {
         this.traceCode = traceCode;
-    }
-
-    public String getSerialNum() {
-        return serialNum;
-    }
-
-    public void setSerialNum(String serialNum) {
-        this.serialNum = serialNum;
     }
 
     public String getUseTraceBom() {

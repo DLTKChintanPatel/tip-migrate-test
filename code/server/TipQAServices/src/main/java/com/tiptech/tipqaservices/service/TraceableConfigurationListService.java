@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -88,6 +89,9 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private SnUpperLevelDAO snUpperLevelDAO;
 
     @Autowired
     private SecurityDAO securityDAO;
@@ -127,6 +131,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private TestInspectListDAO testInspectListDAO;
+    
+    @Autowired
+    private MemoService memoService;
 
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
         if (isNull(request)) {
@@ -257,11 +264,54 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
     
-    public BaseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+    public BaseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException {
         BaseDTO response = new BaseDTO();
         //TODO create TC
-
+        List<String> serialNumberList = requestDTO.getSerialNumberList();
+        List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
+        if(!serialNumberList.isEmpty()){
+            for(int i = 0; i < serialNumberList.size(); i++){
+                boolean success = false;
+                SnUpperLevel snUpperLevel = new SnUpperLevel();
+                this.initSnUpperLevel(requestDTO, snUpperLevel, "mySerial");
+                snUpperLevel.setDateModified(dateUtils.getCurrentDBDate());
+                snUpperLevel.setWhoModified(requestDTO.getLoginId());
+                success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
+                snUpperLevelList.add(snUpperLevel);
+            }
+            if("T".equals(requestDTO.getUseTraceBom())){
+                //Create lower level if BOM exist
+            }
+        }
         return response;
+    }
+    
+    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
+        snUpperLevel.setWorkOrder(request.getWorkOrder() != null ? request.getWorkOrder(): "N/A");
+        snUpperLevel.setUlPartNumber(request.getPartNumber());
+        snUpperLevel.setWorkOrder(request.getPartNumber());
+        snUpperLevel.setUlPartRev(request.getPartRevision());
+        snUpperLevel.setUlSerialNumber(request.getSerialNumber());
+        snUpperLevel.setUlSerialNumber(serialNumber);
+        snUpperLevel.setUlQuantity(request.getQuantity());
+        snUpperLevel.setUlLotCode(request.getLotCode());
+        snUpperLevel.setUlDateCode(request.getDateCode());
+        snUpperLevel.setUlHeatCode(request.getHeatCode());
+        snUpperLevel.setUlTraceCode(request.getTraceCode());
+        snUpperLevel.setUlOperation(request.getOperationCode());
+        snUpperLevel.setBusinessUnit(request.getBusinessUnit());
+        snUpperLevel.setUlRev(new BigDecimal(1.001));
+        snUpperLevel.setRStatus("A");
+        snUpperLevel.setAttachmentGrp(0);
+        snUpperLevel.setDeviceApproved("F");
+        snUpperLevel.setIsConfigComplete("F");
+        snUpperLevel.setUidConfirmed("F");
+        snUpperLevel.setLineReplaceableUnit("F");
+        snUpperLevel.setCustomerReportable("F");
+        snUpperLevel.setUlConfigMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getUlComments(), snUpperLevel.getUlConfigMtsn()));
+//        useTaceableBOM
+//        usePickList;
+//        loginId;
     }
 
     public TraceableConfigurationGetResponseDTO drillUp(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
