@@ -9,6 +9,7 @@ import * as dx from 'DevExpress';
 import traceableConfigurationService from '../../traceableConfiguration/traceableConfiguration.svc';
 import tcList from './sfeTcList/sfeTcList';
 import tcDetail from './sfeTcDetail/sfeTcDetail';
+import deviceApproval from './sfeDeviceApproval/sfeDeviceApproval';
 import tcManageIndenture from './sfeTcManageIndenture/sfeTcManageIndenture';
 import traceableConfigurationDomain from '../../traceableConfiguration/traceableConfiguration.domain';
 import 'angular-ui-sortable';
@@ -31,7 +32,8 @@ let sfeTraceableConfiguration = angular.module( 'sfeTraceableConfiguration', [
     'ui.bootstrap',
     tcList.name,
     tcDetail.name,
-    tcManageIndenture.name
+    tcManageIndenture.name,
+    deviceApproval.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

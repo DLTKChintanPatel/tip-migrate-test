@@ -22,7 +22,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.upperLevelComments = "";
         this.lowerLevelComments = "";
         this.traceableconfigurationdomain = traceableconfigurationdomain;
-
+        this.snSetupObj = {}
+        this.snPwadmin = {}
+        this.getPwadmin();
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -59,6 +61,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.getTcLowerLevelList();
         this.initAttachmentBars();
         this.applyMenuItemAccess();
+        this.getSnSetUp();
         this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
         this.activate();
     }
@@ -264,6 +267,86 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
             });
+    }
+
+    getSnSetUp(){
+        this.tcDetailService.getSnSetup().then(data =>{
+            if(data.message){
+                this.warningMessage = data.message
+                angular.element("#warningMessageTcDetail").modal('show')
+            }
+            else{
+                this.snSetupObj = data.snSetup
+            }
+        })
+    }
+
+
+
+    deviceApproveClick(){
+        if(!this.snSetupObj.deviceApprSkillLevel || this.userData.empSkillLevel.includes(this.snSetupObj.deviceApprSkillLevel)){
+            this.promptForPasswordValidation();
+        }
+        else{
+            this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRED_TO_PERFORM_DEVICE_APPROVAL.replace("%1%", this.snSetupObj.deviceApprSkillLevel);
+            angular.element("#warningMessageTcDetail").modal('show')
+        }
+    }
+
+    //get SN PwAdmin Data
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSnPwAdmin( params )
+            .then( data => {
+                $log.info( 'getSnPwAdmin: ', data.data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#warningMessageTcDetail" ).modal( "show" );
+                } else {
+                    this.snPwadmin = data.data.snPwadmin;
+                    this.traceableconfigurationdomain.snPwadmin = this.snPwadmin;
+                }
+            } );
+    } 
+
+    promptForPasswordValidation(){
+        if(this.snPwadmin.forcePwOnDeviceAppr == "T"){
+            angular.element( "#forcePasswordModal" ).modal( "show" );
+        }
+        else{
+            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
+        }
+    }
+
+    validateUserPassword(){
+        if (this.password && this.password.trim() != '' ) {
+            let params = {
+                "loginId":  this.userData.loginId,
+                "password": this.password
+            };
+            this.dataService.supervisorAuthenticate( params ).then( data => {
+                if ( data.data.message){
+                    if(data.data.message == "INVALID_LOGIN_PASS" ) {
+                        this.warningMessage = this.vari[0].INVALID_LOGINID_PASSWORD_COMBINATION_FOR_DEVICE_APPR;
+                    } else if ( data.data.message == "CONTACT_SYSTEM_ADMIN" ) {
+                        this.warningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    } else if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                    }
+                    angular.element( "#warningMessageTcDetail" ).modal( "show" );
+                }
+                else {
+                    angular.element( "#forcePasswordModal" ).modal( "hide" );
+                    this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
+                }
+            } );
+        } else {
+            this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
+            angular.element( "#warningMessageTcDetail" ).modal( "show" );
+        }
     }
 }
 

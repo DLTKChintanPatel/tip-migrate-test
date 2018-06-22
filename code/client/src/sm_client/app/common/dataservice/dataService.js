@@ -2555,6 +2555,10 @@ class DataService {
         return this.doPut( 'deviceApproval/saveSnsetup', params  );
     }
 
+    getSnUpperLevelHistory (params) {
+        return this.doPut( 'deviceApproval/snUpperLevelHistory', params  );
+    }
+
     // SFE services
     getSFEWorkOrderList ( params ) {
         return this.doPut( 'sf/getWorkOrderList', params );

@@ -16,7 +16,7 @@ import './processMonthlyResults/processMonthlyResults'
 import './supplierMaster/supplierMaster'
 import './shopFloorExecution/shopFloorExecution'
 import './supplierManagement/supplierManagement'
-import './deviceApproval/deviceApproval'
+// import './deviceApproval/deviceApproval'
 import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
 import './ipInspect/ipInspect'
@@ -51,7 +51,7 @@ export default angular.module('app.components', [
     'app.ipinspect',
     'app.documentviewer',
     'app.traceableconfiguration',
-    'app.deviceapproval',
+    // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
      error.name,
      'angularjs-dropdown-multiselect'

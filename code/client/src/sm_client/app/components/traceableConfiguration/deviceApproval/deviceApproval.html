@@ -2,14 +2,15 @@
     <div class="row">
         <div class="form-inline">
             <div class='col-sm-12'>
-                <label class='h2'>{{ vm.vari[0].TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
-                <button class="btn btn-primary  pull-right" ng-click="vm.onclickOK()">{{ vm.vari[0].OK }}</button>
+                <label class='h3'>{{ vm.vari[0].TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
+                <button class="btn btn-primary  pull-right" ng-click="vm.onclickDone()">{{ vm.vari[0].DONE }}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class='col-sm-12'>
             <hr>
+            <label><input type="checkbox" ng-model="vm.deviceApproved" ng-disabled="true"> {{vm.vari[0].DEVICE_APPROVED}}</label>  
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -61,18 +62,19 @@
         </div>
     </div>
     <hr>
-    <div class="row">
+    <!-- <div class="row">
         <div class='col-sm-12'>
             <div class="form">
                 <input type="checkbox" id="cbxReinspection" title='Device History Records' ng-model="vm.useDeviceHistoryRecordsOnly">
                 <label for="cbxReinspection">{{ vm.vari[0].USE_DEVICE_HISTORY_RECORDS_ONLY }}</label>
             </div>
         </div>
-    </div>
+    </div> -->
     <div class="row">
         <div class='col-sm-12'>
-            <button class="btn btn-primary" ng-click="vm.onclickExceptions()" ng-disabled="vm.deviceApproved === 'T'">{{ vm.vari[0].CHECK_FOR_EXCEPTIONS }}</button>
+            <button class="btn btn-primary" ng-click="vm.onclickExceptions()" ng-disabled="vm.deviceApproved || vm.traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vm.vari[0].CHECK_FOR_EXCEPTIONS }}</button>
             <button class="btn btn-primary" ng-click="vm.onclickApproval()" ng-disabled="vm.approveDeviceHistoryButtonDisabled">{{vm.approveDeviceHistoryButtonLabel}}</button>
+            <button class="btn btn-primary" ng-click="vm.openDeviceApprHistoryModal()" >{{vm.vari[0].AUDIT_TRAIL}}</button>
             <button class="btn btn-primary pull-right" ng-click="vm.onclickClear()">{{ vm.vari[0].CLEAR }}</button>
         </div>
     </div>
@@ -92,8 +94,8 @@
                 {{  vm.warningMessageYesNo }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-default" ng-click="vm.warningClickNo()">No</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.warningClickYes()">Yes</button>
+                <button type="button" class="btn-sm btn-default" ng-click="vm.warningClickNo()">{{ vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.warningClickYes()">{{ vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -107,21 +109,21 @@
                 {{  vm.preventMessageDeviceAppr }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.preventMessageClickOk()">Ok</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.preventMessageClickOk()">{{ vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Prevent Modal -->
-<div class="modal " id="warningModalDeviceAppr" tabindex="-1" role="dialog" data-backdrop="static" >
+<div class="modal2" id="warningModalDeviceAppr" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{  vm.warningMessageDeviceAppr }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >Ok</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -129,3 +131,24 @@
 
 <!-- Item Master Control Modal -->
 <tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
+
+<!-- Upper Level History Modal -->
+<div class="modal " id="upperLevelHistoryModal" tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{  vm.vari[0].DEVICE_APPR_HISTORY }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.deviceApprHistGridContainer" gridconfig="vm.deviceApprHistGridConfig" results="vm.deviceApprHistGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

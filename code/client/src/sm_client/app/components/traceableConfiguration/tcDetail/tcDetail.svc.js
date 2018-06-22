@@ -5,6 +5,10 @@ class tcDetailService {
         this.dataService = dataService;
     }
 
+    getSnSetup() {
+        return this.dataService.getSnSetup().then(result => result.data);                    
+    }
+
     getTraceableConfig ( params ) {
         return this.dataService.getTraceableConfig( params ).then( result => result.data );
     }
