@@ -2,623 +2,626 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.GBusinessUnit" optimistic-lock="version" table="G_BUSINESS_UNIT">
-    <comment>Business Unit Master Table.</comment>
-    <id name="GBusinessUnitPk" type="long">
-      <column name="G_BUSINESS_UNIT_PK" precision="10" scale="0"/>
-      <generator class="native">
-          <param name="sequence">G_BUSINESS_UNIT_SEQ</param>
-      </generator>
-    </id>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </property>
-    <property name="businessUnitRev" type="long">
-      <column name="BUSINESS_UNIT_REV" not-null="true" precision="10" scale="0"/>
-    </property>
-    <property name="businessUnitDesc" type="string">
-      <column length="60" name="BUSINESS_UNIT_DESC">
-        <comment>Description of the Business Unit</comment>
-      </column>
-    </property>
-    <property name="administrator" type="string">
-      <column length="8" name="ADMINISTRATOR">
-        <comment>The TIPQA Login ID that will function as the main user within the new Business Unit. This user will have full security rights to the newly created (or
-                modified) Business Unit.</comment>
-      </column>
-    </property>
-    <property name="revisedBy" type="string">
-      <column length="8" name="REVISED_BY">
-        <comment>Revised By: The Login ID of the person who made the revision.</comment>
-      </column>
-    </property>
-    <property name="dateRevised" type="timestamp">
-      <column length="7" name="DATE_REVISED">
-        <comment>Date/Time the record has been modified by a user or system.</comment>
-      </column>
-    </property>
-    <property name="businessName" type="string">
-      <column length="80" name="BUSINESS_NAME"/>
-    </property>
-    <property name="businessAdd1" type="string">
-      <column length="35" name="BUSINESS_ADD1"/>
-    </property>
-    <property name="businessAdd2" type="string">
-      <column length="35" name="BUSINESS_ADD2"/>
-    </property>
-    <property name="businessAdd3" type="string">
-      <column length="35" name="BUSINESS_ADD3"/>
-    </property>
-    <property name="interfaceType" type="string">
-      <column length="12" name="INTERFACE_TYPE">
-        <comment>Type of MRP System: This field is set at time of installation to the type of interface needed by the host MRP system. Currently available options include:
-                CQA for interfacing with Compass Contract MRP system, and BAAN for interfacing with the BAAN ERP system</comment>
-      </column>
-    </property>
-    <property name="interfaceDateFmt" type="string">
-      <column length="3" name="INTERFACE_DATE_FMT">
-        <comment>Date Format Interface: The options available here are USA or UK. Once selected, the date format for all screens and reports is set to the following:U.S. =
-                MM\DD\YYYYU.K. = DD\MM\YYYY</comment>
-      </column>
-    </property>
-    <property name="mrpVersion" type="string">
-      <column length="14" name="MRP_VERSION">
-        <comment>Version of MRP System: The principle version of the host MRP/ERP system to which TIPQA(TM) is interfaced. This field is updated as new releases of the
-                product are installed along with updates to the interface programs</comment>
-      </column>
-    </property>
-    <property name="modSupStatChng" type="string">
-      <column length="1" name="MOD_SUP_STAT_CHNG" not-null="true">
-        <comment>Automatically Modify Supplier Status to Unapproved if Supplier Address is Changed by the interface: When true, if TIPQA(TM) recognizes a change in a
-                Supplier's address via data from the interfaced Host system, it will change the Supplier Status to Unapproved and transmit that information back to the Host system
-                via the Interface.</comment>
-      </column>
-    </property>
-    <property name="useEmailForNc" type="string">
-      <column length="1" name="USE_EMAIL_FOR_NC" not-null="true">
-        <comment>Send Email with NC Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
-                the G_EMAIL_MSG table in the database. For usage of email with NC the field must be true. Once the setting is turned on, all further reassignments of a NC record
-                will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
-      </column>
-    </property>
-    <property name="useEmailForCa" type="string">
-      <column length="1" name="USE_EMAIL_FOR_CA" not-null="true">
-        <comment>Send Email with CA Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
-                the G_EMAIL_MSG table in the database. For usage of email with CA, this field must be true. Once the setting is turned on, all further reassignments of a CA record
-                will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
-      </column>
-    </property>
-    <property name="attachmentInsert" type="string">
-      <column length="1" name="ATTACHMENT_INSERT" not-null="true">
-        <comment>Allow Inserting Attachments: If true, this will allow users to copy and store attachments in the QA database. If stored, any revisions to the stored
-                attachment will be under revision control and traceable.</comment>
-      </column>
-    </property>
-    <property name="attachmentLink" type="string">
-      <column length="1" name="ATTACHMENT_LINK" not-null="true">
-        <comment>Allow Linking Attachments: If ture, this will allow linking of the attachments server location to the appropriate record. There is no revision control
-                within TIPQA(TM) for linked attachments</comment>
-      </column>
-    </property>
-    <property name="attachmentRemove" type="string">
-      <column length="1" name="ATTACHMENT_REMOVE" not-null="true">
-        <comment>Allow Removing Attachments: If true, this will allow attachments to be removed, as needed. If left blank, once an attachment has been added, it cannot be
-                removed.</comment>
-      </column>
-    </property>
-    <property name="attachmentWeb" type="string">
-      <column length="1" name="ATTACHMENT_WEB" not-null="true">
-        <comment>Allow Web Linking Attachments: If checked, this will allow authorized users to link various records within TIPQA' to web locations.</comment>
-      </column>
-    </property>
-    <property name="printCsvLblFile" type="string">
-      <column length="1" name="PRINT_CSV_LBL_FILE" not-null="true">
-        <comment>All file instead of a label: When checked, all generate a comma separated value (CSV) file instead of trying to print directly to a specified
-                printer.</comment>
-      </column>
-    </property>
-    <property name="activateProjAccs" type="string">
-      <column length="1" name="ACTIVATE_PROJ_ACCS" not-null="true">
-        <comment>Activate Access Control by Project Number: This field sets the system to monitor authorizations or security setup parameters to use control by Project. It
-                must be true if the Project Control by Login ID relationship is to be set up within the Access Control Module.</comment>
-      </column>
-    </property>
-    <property name="sigNumOfPrjCh" type="java.lang.Long">
-      <column name="SIG_NUM_OF_PRJ_CH" precision="10" scale="0">
-        <comment>Number of Left Most Significant Characters of Project Number that will be used to verify the Project Number for control purposes. Project validation and
-                security control can occur only on the left most characters set by the administrator. In an actual work environment where the project is a Work Breakdown Structure
-                (WBS) tree this can simplify administration of the project control feature. This works when the actual project numbers in the work breakdown structure follow a
-                specified format. An example of a WBS Structure is shown below: Project Level 88100 Task Level 88100-001 Subtask Level 88100-001-01 In the above example there
-                could be multiple legs of the WBS and many task and sub-task combinations. To set up access control at the upper most project level, the left most characters field
-                would be set to five. User ID's for this project would only have to be cross referenced at the project level (88100) and they would get access rights to all levels
-                in the project tree.</comment>
-      </column>
-    </property>
-    <property name="inclNullProjects" type="string">
-      <column length="1" name="INCL_NULL_PROJECTS" not-null="true"/>
-    </property>
-    <property name="webHelpRootDir" type="string">
-      <column length="125" name="WEB_HELP_ROOT_DIR">
-        <comment>Web Help Root Directory: The server on which the Help Files for the web-based product reside.</comment>
-      </column>
-    </property>
-    <property name="businessHelpFile" type="string">
-      <column name="BUSINESS_HELP_FILE"/>
-    </property>
-    <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
-    </property>
-    <property name="secInterfaceType" type="string">
-      <column length="12" name="SEC_INTERFACE_TYPE"/>
-    </property>
-    <property name="forceFromHost" type="string">
-      <column length="1" name="FORCE_FROM_HOST" not-null="true"/>
-    </property>
-    <property name="useSkillLevelReq" type="string">
-      <column length="1" name="USE_SKILL_LEVEL_REQ" not-null="true"/>
-    </property>
-    <property name="insertTagStart" type="string">
-      <column length="4" name="INSERT_TAG_START"/>
-    </property>
-    <property name="insertTagEnd" type="string">
-      <column length="4" name="INSERT_TAG_END"/>
-    </property>
-    <property name="updateTagStart" type="string">
-      <column length="4" name="UPDATE_TAG_START"/>
-    </property>
-    <property name="updateTagEnd" type="string">
-      <column length="4" name="UPDATE_TAG_END"/>
-    </property>
-    <property name="useEmailForCh" type="string">
-      <column length="1" name="USE_EMAIL_FOR_CH" not-null="true">
-        <comment>Send Email with CH Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
-                the G_EMAIL_MSG table in the database. For usage of email with CH, this field must be true. Once the setting is turned on, all further reassignments of a CH record
-                will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
-      </column>
-    </property>
-    <property name="activateCaAudit" type="string">
-      <column length="1" name="ACTIVATE_CA_AUDIT" not-null="true">
-        <comment>Activate audit trail for CA: When Checked true an Audit Trail is activated and records are stored in history.</comment>
-      </column>
-    </property>
-    <property name="activateAmAudit" type="string">
-      <column length="1" name="ACTIVATE_AM_AUDIT" not-null="true">
-        <comment>Activate audit trail for AM: When Checked true an Audit Trail is activated and records are stored in history.</comment>
-      </column>
-    </property>
-    <property name="activateChAudit" type="string">
-      <column length="1" name="ACTIVATE_CH_AUDIT" not-null="true">
-        <comment>Activate audit trail for CH: When Checked true an Audit Trail is activated and records are stored in history.</comment>
-      </column>
-    </property>
-    <property name="activateNcAudit" type="string">
-      <column length="1" name="ACTIVATE_NC_AUDIT" not-null="true">
-        <comment>Activate audit trail for NC: When Checked true an Audit Trail is activated and records are stored in history.</comment>
-      </column>
-    </property>
-    <property name="complaintHandlingType" type="string">
-      <column length="3" name="COMPLAINT_HANDLING_TYPE" not-null="true">
-        <comment>This Business Unit parameter indicates if the Complaint Handling module is being used to handle Medical or Standard Complaints. Medical is indicated by
-                'MED' and Standard is indicated by 'STD'.</comment>
-      </column>
-    </property>
-    <property name="autoProcessRiDispOut" type="string">
-      <column length="1" name="AUTO_PROCESS_RI_DISP_OUT" not-null="true"/>
-    </property>
-    <property name="updatePartgrpViaSkiplot" type="string">
-      <column length="1" name="UPDATE_PARTGRP_VIA_SKIPLOT" not-null="true">
-        <comment>Update Part Group via Skip lot. When this parameter is checked (true), the system will update the G_ITEM_MASTER part group to match the commodity code,
-                via the Manugistics interface.</comment>
-      </column>
-    </property>
-    <property name="poFrom" type="string">
-      <column length="1" name="PO_FROM" not-null="true">
-        <comment>Purchase Order From: This parameter indicates when the PO comes from. I = InterfaceC = Cron</comment>
-      </column>
-    </property>
-    <property name="activateTmPm" type="string">
-      <column length="1" name="ACTIVATE_TM_PM" not-null="true">
-        <comment>Activate Training Management Personnel Master. When (T)rue the Personnel Master is activated in AC Loginid Setup. Meaning, the user willbe able to assign
-                Logins a Personnel ID and when a Personnel ID is entered data from the Personnel Master will auto fill (frist name, last name, phone, etc) on the Loginid Setup
-                form.</comment>
-      </column>
-    </property>
-    <property name="buIsMasterBu" type="string">
-      <column length="1" name="BU_IS_MASTER_BU" not-null="true">
-        <comment>Business Unit is a Master Business Unit. This parameter when check (True) indicates that the business unit is a Master Business Unit.</comment>
-      </column>
-    </property>
-    <property name="controlInspectionsAtMbu" type="string">
-      <column length="1" name="CONTROL_INSPECTIONS_AT_MBU" not-null="true">
-        <comment>Control Inspections at Master Business Unit level. When checked (True) the system will control Auto Sampling, Z1.4 Sampling, First Article Inspections,
-                and Skiplot Inspections at the Master Business Unit Level.</comment>
-      </column>
-    </property>
-    <property name="allowWoDeactivate" type="string">
-      <column length="1" name="ALLOW_WO_DEACTIVATE" not-null="true">
-        <comment>Allow Work Order to be Deactivated. When checked (True) this allows the Manugistics interace to deactivate a work order.</comment>
-      </column>
-    </property>
-    <property name="useEmailForDm" type="string">
-      <column length="1" name="USE_EMAIL_FOR_DM" not-null="true">
-        <comment>USE_EMAIL_FOR_DM: Send Email with DM Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will
-                never be made to the G_EMAIL_MSG table in the database. For usage of email with DM, this field must be true. Once the setting is turned on, all further
-                reassignments of a DM record will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
-      </column>
-    </property>
-    <property name="srCategoryDefault" type="string">
-      <column length="30" name="SR_CATEGORY_DEFAULT">
-        <comment>Supplier Category Default: The field defines the default Category Type for Supplier's that are imported via a TIPQA Interface.</comment>
-      </column>
-    </property>
-    <property name="issuingAgencyCode" type="string">
-      <column length="3" name="ISSUING_AGENCY_CODE">
-        <comment>Alphanumeric code indicating the agency that issued the Enterprise Identifier for the site. Possible values are and 0,1,2,3,4,5,6,7,8 or 9
-                (EAN.UCC).</comment>
-      </column>
-    </property>
-    <property name="enterpriseIdentifier" type="string">
-      <column length="10" name="ENTERPRISE_IDENTIFIER">
-        <comment>Enterprise Identifier: Alphanumeric field for recording the Enterprise Identifier for a particular business unit.</comment>
-      </column>
-    </property>
-    <property name="attachmentDoc" type="string">
-      <column length="1" name="ATTACHMENT_DOC" not-null="true">
-        <comment>Allow Linking DM Documents: If ture, this will allow inserting of the DM Document to the appropriate record. There is no revision control within TIPQA(TM)
-                for DM Documents. The DM Documents are not editable via the attach bar and are only maintained via the DM Module.</comment>
-      </column>
-    </property>
-    <property name="activateSupplierBySiteCode" type="string">
-      <column length="1" name="ACTIVATE_SUPPLIER_BY_SITE_CODE" not-null="true">
-        <comment>When set (T)rue functionaity of managing Supplier by Site Code is turned on. Basically this associates Supplier Survey information with the Supplier's
-                Site Code and not directly to the Supplier.</comment>
-      </column>
-    </property>
-    <property name="defaultSiteCode" type="string">
-      <column length="15" name="DEFAULT_SITE_CODE" not-null="true"/>
-    </property>
-    <property name="oraVendorSupplierOnly" type="string">
-      <column length="1" name="ORA_VENDOR_SUPPLIER_ONLY" not-null="true">
-        <comment>Oracle Interface Vendor is a Supplier Only: When this flag is set (T)rue the Oracle interface will only pull over Vendors that are marked as Suppliers to
-                TIPQA.</comment>
-      </column>
-    </property>
-    <property name="oraPurchaseSupplierOnly" type="string">
-      <column length="1" name="ORA_PURCHASE_SUPPLIER_ONLY" not-null="true">
-        <comment>Oracle Interface Vendor is a Purchasing Supplier: When this flag is set (T)rue the Oracle interface will only pull over Vendors that are marked as
-                designated purchasing sites to TIPQA.</comment>
-      </column>
-    </property>
-    <property name="oraDeleteSupplier" type="string">
-      <column length="1" name="ORA_DELETE_SUPPLIER" not-null="true">
-        <comment>Oracle Interface Delete Supplier: When this flag is set (T)rue, the Oracle Interface will mark the Supplier as Inactive in TIPQA when the Supplier is set
-                to Inactive in Oracle.</comment>
-      </column>
-    </property>
-    <property name="attachmentScan" type="string">
-      <column length="1" name="ATTACHMENT_SCAN" not-null="true">
-        <comment>Allow Inserting Attachments from a Twain Device such as a Scanner: If true, this will allow users to copy and store attachments, acquired from a compilant
-                Twain Device, in the QA database. If stored, any revisions to the stored attachment will be under revision control and traceable.</comment>
-      </column>
-    </property>
-    <property name="proprietaryAttachments" type="string">
-      <column length="1" name="PROPRIETARY_ATTACHMENTS" not-null="true">
-        <comment>When set (T)rue this flag indicates that the Proprietary Attachment functionaity for this business unit is enabled. Thus allowing security groups to be
-                configured to allow adding, viewing, and removing proprietary attachments.</comment>
-      </column>
-    </property>
-    <property name="autoProcessRiCertClose" type="string">
-      <column length="1" name="AUTO_PROCESS_RI_CERT_CLOSE" not-null="true">
-        <comment>When set (T)rue this indicates the system will auotmatically process receivers with certified supplier or parts to completion.</comment>
-      </column>
-    </property>
-    <property name="autoProcessRiSkipClose" type="string">
-      <column length="1" name="AUTO_PROCESS_RI_SKIP_CLOSE" not-null="true">
-        <comment>When set (T)rue this indicates the system will auotmatically process receivers eligible for Skip Lot to completion.</comment>
-      </column>
-    </property>
-    <property name="autoProcessRiSrcClose" type="string">
-      <column length="1" name="AUTO_PROCESS_RI_SRC_CLOSE" not-null="true">
-        <comment>When set (T)rue this indicates the system will auotmatically process receivers with matching completed Source Inspections to completion.</comment>
-      </column>
-    </property>
-    <property name="securityGroupDefault" type="string">
-      <column length="10" name="SECURITY_GROUP_DEFAULT">
-        <comment>Security Group Default: The field defines the default Security Group for Login ID's that are imported via a TIPQA Interface.</comment>
-      </column>
-    </property>
-    <property name="activateSprAudit" type="string">
-      <column length="1" name="ACTIVATE_SPR_AUDIT" not-null="true"/>
-    </property>
-    <property name="useEmailForSpr" type="string">
-      <column length="1" name="USE_EMAIL_FOR_SPR" not-null="true">
-        <comment>Send Email with SPR Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
-                the G_EMAIL_MSG table in the database. For usage of email with SPR the field must be true. Once the setting is turned on, all further reassignments of a SPR record
-                will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
-      </column>
-    </property>
-    <property name="autoProcessRiWarehouse" type="string">
-      <column length="1" name="AUTO_PROCESS_RI_WAREHOUSE" not-null="true">
-        <comment>'Automated'With this parameter and (g_warehouse.auto_complete_receiver) is set to 'T', any receiver incoming to TIPQA via any Interface (except
-                Manugistics and Oracle, which do not have a warehouse) will come in as a Completed Receiver and the appropriate outbound transactions will be generated. This
-                process is very similar to the existing Automated warehouse functionality except that the only condition required for automation is that the Warehouse needs to be
-                set with this new flag.</comment>
-      </column>
-    </property>
-    <property name="reasonCdScrap" type="string">
-      <column length="6" name="REASON_CD_SCRAP">
-        <comment>Default Scrap disposition reason code. (Currently for outbound Deltek Interface)Deltek Costpoint, valid values are R - Replace, C- Credit Due and P - Pay
-                Anyway.</comment>
-      </column>
-    </property>
-    <property name="reasonCdReject" type="string">
-      <column length="6" name="REASON_CD_REJECT">
-        <comment>Default Rejection disposition reason code. (Currently for outbound Deltek Interface)Deltek Costpoint, valid values are R - Replace, C- Credit Due and P -
-                Pay Anyway.</comment>
-      </column>
-    </property>
-    <property name="reasonCdDestroy" type="string">
-      <column length="6" name="REASON_CD_DESTROY">
-        <comment>Default Destroyed in Test disposition reason code. (Currently for outbound Deltek and INFOR FP5 Interface)Deltek Costpoint, valid values are R - Replace,
-                C- Credit Due and P - Pay Anyway.</comment>
-      </column>
-    </property>
-    <property name="activateOutboundPoRouting" type="string">
-      <column length="1" name="ACTIVATE_OUTBOUND_PO_ROUTING" not-null="true">
-        <comment>Enables Various Maint tables to update RI_ROUTINGS_TRANS_TMP with changed records.</comment>
-      </column>
-    </property>
-    <property name="activateClassKLevelQa" type="string">
-      <column length="1" name="ACTIVATE_CLASS_K_LEVEL_QA" not-null="true">
-        <comment>When set (T)rue, activate MIL-PRF-38534F Class</comment>
-      </column>
-    </property>
-    <property name="dfltItemMasterDefectLimit" type="boolean">
-      <column name="DFLT_ITEM_MASTER_DEFECT_LIMIT" not-null="true" precision="1" scale="0">
-        <comment>Default Item Master Defect limit for MIL-PRF-38534F Class Assurance.</comment>
-      </column>
-    </property>
-    <property name="attachmentObtainTemplate" type="string">
-      <column length="1" name="ATTACHMENT_OBTAIN_TEMPLATE" not-null="true"/>
-    </property>
-    <property name="allowAttachLinkTemplate" type="string">
-      <column length="1" name="ALLOW_ATTACH_LINK_TEMPLATE" not-null="true"/>
-    </property>
-    <property name="reportHeaderImage" type="blob">
-      <column name="REPORT_HEADER_IMAGE">
-        <comment>An image to appear on headers of reports.</comment>
-      </column>
-    </property>
-    <property name="reportImageFilename" type="string">
-      <column name="REPORT_IMAGE_FILENAME">
-        <comment>Name of file that REPORT_HEADER_IMAGE was imported from.</comment>
-      </column>
-    </property>
-    <property name="printReportImage" type="string">
-      <column length="1" name="PRINT_REPORT_IMAGE" not-null="true">
-        <comment>True/False field indicating if the image should be printed on report headers. Default is False.</comment>
-      </column>
-    </property>
-    <property name="generateUidSnAssign" type="string">
-      <column length="1" name="GENERATE_UID_SN_ASSIGN" not-null="true">
-        <comment>T or F field indicating whether or not to generate a Stored UID during Serial Number Assignment</comment>
-      </column>
-    </property>
-    <property name="uidDelimiter" type="string">
-      <column length="3" name="UID_DELIMITER">
-        <comment>Delimiter character to be used when scanning UID barcodes.</comment>
-      </column>
-    </property>
-    <property name="ipTypeCodeDefault" type="string">
-      <column length="10" name="IP_TYPE_CODE_DEFAULT"/>
-    </property>
-    <property name="prvntWoCloseOpenIp" type="string">
-      <column length="1" name="PRVNT_WO_CLOSE_OPEN_IP" not-null="true"/>
-    </property>
-    <property name="prvntWoCloseOpenNc" type="string">
-      <column length="1" name="PRVNT_WO_CLOSE_OPEN_NC" not-null="true"/>
-    </property>
-    <property name="prvntWoCloseMissingConfig" type="string">
-      <column length="1" name="PRVNT_WO_CLOSE_MISSING_CONFIG" not-null="true"/>
-    </property>
-    <property name="prvntWoCloseIncompConfig" type="string">
-      <column length="1" name="PRVNT_WO_CLOSE_INCOMP_CONFIG" not-null="true"/>
-    </property>
-    <property name="prvntWoCloseDeviceConfig" type="string">
-      <column length="1" name="PRVNT_WO_CLOSE_DEVICE_CONFIG" not-null="true"/>
-    </property>
-    <property name="prvntWoCloseRoutedQty" type="string">
-      <column length="1" name="PRVNT_WO_CLOSE_ROUTED_QTY" not-null="true"/>
-    </property>
-    <property name="activateExcessiveRework" type="string">
-      <column length="1" name="ACTIVATE_EXCESSIVE_REWORK" not-null="true"/>
-    </property>
-    <property name="activateExcessiveDelidding" type="string">
-      <column length="1" name="ACTIVATE_EXCESSIVE_DELIDDING" not-null="true"/>
-    </property>
-    <property name="dfltItemMasterReworkLimit" type="boolean">
-      <column name="DFLT_ITEM_MASTER_REWORK_LIMIT" not-null="true" precision="1" scale="0"/>
-    </property>
-    <property name="dfltItemMasterDelidLimit" type="boolean">
-      <column name="DFLT_ITEM_MASTER_DELID_LIMIT" not-null="true" precision="1" scale="0"/>
-    </property>
-    <property name="allowAdhocMeasurements" type="string">
-      <column length="1" name="ALLOW_ADHOC_MEASUREMENTS" not-null="true"/>
-    </property>
-    <property name="includeChildSuppliers" type="string">
-      <column length="1" name="INCLUDE_CHILD_SUPPLIERS" not-null="true">
-        <comment>When 'T', will do status updates to child suppliers by default and include the child supplier information when calculating ratings by default.</comment>
-      </column>
-    </property>
-    <property name="autoProcessRiCertNotPnF" type="string">
-      <column length="1" name="AUTO_PROCESS_RI_CERT_NOT_PN_F" not-null="true"/>
-    </property>
-    <property name="loadBuyerCodeFromReceiver" type="string">
-      <column length="1" name="LOAD_BUYER_CODE_FROM_RECEIVER" not-null="true"/>
-    </property>
-    <property name="allowEditRouteFromHost" type="string">
-      <column length="1" name="ALLOW_EDIT_ROUTE_FROM_HOST" not-null="true"/>
-    </property>
-    <property name="allowSearchComments" type="string">
-      <column length="1" name="ALLOW_SEARCH_COMMENTS" not-null="true">
-        <comment>TRUE: Can search comments; FALSE (default): cannot search for comments</comment>
-      </column>
-    </property>
-    <property name="allowSearchAttachments" type="string">
-      <column length="1" name="ALLOW_SEARCH_ATTACHMENTS" not-null="true">
-        <comment>TRUE: Can search attachments; FALSE (default): cannot search for attachments</comment>
-      </column>
-    </property>
-    <property name="activateOutSnAssignments" type="string">
-      <column length="1" name="ACTIVATE_OUT_SN_ASSIGNMENTS" not-null="true"/>
-    </property>
-    <property name="usePrvntWoDfltInInt" type="string">
-      <column length="1" name="USE_PRVNT_WO_DFLT_IN_INT" not-null="true"/>
-    </property>
-    <property name="parentBu" type="string">
-      <column length="3" name="PARENT_BU"/>
-    </property>
-    <property name="allowReleasedFlag" type="string">
-      <column length="1" name="ALLOW_RELEASED_FLAG" not-null="true"/>
-    </property>
-    <property name="activateOutboundTestInsp" type="string">
-      <column length="1" name="ACTIVATE_OUTBOUND_TEST_INSP" not-null="true"/>
-    </property>
-    <property name="startingAssetNumber" type="java.lang.Long">
-      <column name="STARTING_ASSET_NUMBER" precision="10" scale="0"/>
-    </property>
-    <property name="endingAssetNumber" type="java.lang.Long">
-      <column name="ENDING_ASSET_NUMBER" precision="10" scale="0"/>
-    </property>
-    <property name="activateSkillLevelWoClose" type="string">
-      <column length="1" name="ACTIVATE_SKILL_LEVEL_WO_CLOSE" not-null="true"/>
-    </property>
-    <property name="skillLevelWoClose" type="string">
-      <column length="10" name="SKILL_LEVEL_WO_CLOSE"/>
-    </property>
-    <property name="genUidOnlyUidTraceParts" type="string">
-      <column length="1" name="GEN_UID_ONLY_UID_TRACE_PARTS" not-null="true"/>
-    </property>
-    <property name="allowMslLevel" type="string">
-      <column length="1" name="ALLOW_MSL_LEVEL" not-null="true"/>
-    </property>
-    <property name="autoLoadWorkOrderRoutings" type="string">
-      <column length="1" name="AUTO_LOAD_WORK_ORDER_ROUTINGS" not-null="true"/>
-    </property>
-    <property name="activateOutboundNc" type="string">
-      <column length="1" name="ACTIVATE_OUTBOUND_NC" not-null="true"/>
-    </property>
-    <property name="adminEmailLoginid" type="string">
-      <column length="8" name="ADMIN_EMAIL_LOGINID"/>
-    </property>
-    <property name="autoProcessSkipTraceable" type="string">
-      <column length="1" name="AUTO_PROCESS_SKIP_TRACEABLE" not-null="true"/>
-    </property>
-    <property name="useOrgForCriteria" type="string">
-      <column length="1" name="USE_ORG_FOR_CRITERIA" not-null="true"/>
-    </property>
-    <property name="autoProcessCheckItemTrace" type="string">
-      <column length="1" name="AUTO_PROCESS_CHECK_ITEM_TRACE" not-null="true"/>
-    </property>
-    <property name="clearDatesOnChkinoutModify" type="string">
-      <column length="1" name="CLEAR_DATES_ON_CHKINOUT_MODIFY" not-null="true"/>
-    </property>
-    <property name="chkoutLoginPrmpt" type="string">
-      <column length="1" name="CHKOUT_LOGIN_PRMPT" not-null="true"/>
-    </property>
-    <property name="forceDefectCodeBySecgroup" type="string">
-      <column length="1" name="FORCE_DEFECT_CODE_BY_SECGROUP" not-null="true"/>
-    </property>
-    <property name="showSfeClocks" type="string">
-      <column length="1" name="SHOW_SFE_CLOCKS" not-null="true"/>
-    </property>
-    <property name="autoProcessSupplierApproved" type="string">
-      <column length="1" name="AUTO_PROCESS_SUPPLIER_APPROVED" not-null="true"/>
-    </property>
-    <property name="activateArchiveData" type="string">
-      <column length="1" name="ACTIVATE_ARCHIVE_DATA" not-null="true"/>
-    </property>
-    <property name="useCode39Extended" type="string">
-      <column length="1" name="USE_CODE39_EXTENDED" not-null="true"/>
-    </property>
-    <property name="uidOutputDirectory" type="string">
-      <column length="512" name="UID_OUTPUT_DIRECTORY"/>
-    </property>
-    <property name="contractTypeValidate" type="string">
-      <column length="1" name="CONTRACT_TYPE_VALIDATE" not-null="true"/>
-    </property>
-    <property name="serialLotAssignmentAt" type="string">
-      <column length="15" name="SERIAL_LOT_ASSIGNMENT_AT"/>
-    </property>
-    <property name="activateOutboundIpInspect" type="string">
-      <column length="1" name="ACTIVATE_OUTBOUND_IP_INSPECT" not-null="true"/>
-    </property>
-    <property name="activateOutboundMfg" type="string">
-      <column length="1" name="ACTIVATE_OUTBOUND_MFG" not-null="true"/>
-    </property>
-    <property name="autoCreateConfiguration" type="string">
-      <column length="1" name="AUTO_CREATE_CONFIGURATION" not-null="true"/>
-    </property>
-    <property name="activateTimeCharging" type="string">
-      <column length="1" name="ACTIVATE_TIME_CHARGING" not-null="true"/>
-    </property>
-    <property name="costpointDisposition" type="string">
-      <column length="1" name="COSTPOINT_DISPOSITION" not-null="true"/>
-    </property>
-    <property name="activateSnSpecialChars" type="string">
-      <column length="1" name="ACTIVATE_SN_SPECIAL_CHARS" not-null="true"/>
-    </property>
-    <property name="specialCharacters" type="string">
-      <column length="20" name="SPECIAL_CHARACTERS"/>
-    </property>
-    <property name="includeHomescreenImage" type="string">
-      <column length="1" name="INCLUDE_HOMESCREEN_IMAGE" not-null="true"/>
-    </property>
-    <property name="homescreenCommentsMtsn" type="long">
-      <column name="HOMESCREEN_COMMENTS_MTSN" not-null="true" precision="10" scale="0"/>
-    </property>
-    <property name="attachGrpComments" type="long">
-      <column name="ATTACH_GRP_COMMENTS" not-null="true" precision="10" scale="0"/>
-    </property>
-    <property name="activateOutboundWoComp" type="string">
-      <column length="1" name="ACTIVATE_OUTBOUND_WO_COMP" not-null="true"/>
-    </property>
-    <property name="ipTransType" type="string">
-      <column length="1" name="IP_TRANS_TYPE" not-null="true"/>
-    </property>
-    <property name="ncTransType" type="string">
-      <column length="1" name="NC_TRANS_TYPE" not-null="true"/>
-    </property>
-    <property name="oraMaterialLotTransaction" type="string">
-      <column length="1" name="ORA_MATERIAL_LOT_TRANSACTION" not-null="true"/>
-    </property>
-    <property name="receiverAsLotCode" type="string">
-      <column length="1" name="RECEIVER_AS_LOT_CODE" not-null="true"/>
-    </property>
-    <!-- These last fields were added for issue 31427 -->
-    <property name="referentialTraceability" type="string">
-      <column length="1" name="REFERENTIAL_TRACEABILITY" not-null="true"/>
-    </property>
-    <property name="hostOrganizationAslDefault" type="string">
-      <column length="10" name="HOST_ORGANIZATION_ASL_DEFAULT"/>
-    </property>
-    <property name="hostOrganizationAslEnabled" type="string">
-      <column length="1" name="HOST_ORGANIZATION_ASL_ENABLED" not-null="true"/>
-    </property>
-    <property name="hostOrganizationAslList" type="string">
-      <column length="200" name="HOST_ORGANIZATION_ASL_LIST"/>
-    </property>
-    <property name="workOrderAsLotCode" type="string">
-      <column length="1" name="WORK_ORDER_AS_LOT_CODE" not-null="true"/>
-    </property>
-    <property name="useCauseCodePaymentDisp" type="string">
-      <column length="1" name="USE_CAUSE_CODE_PAYMENT_DISP" not-null="true"/>
-    </property>
-    <property name="allowMassUpdateItemMaster" type="string">
-      <column length="1" name="ALLOW_MASS_UPDATE_ITEM_MASTER" not-null="true"/>
-    </property>
-  </class>
+    <class name="com.tiptech.tipqadatamodel.domain.GBusinessUnit" optimistic-lock="version" table="G_BUSINESS_UNIT">
+        <comment>Business Unit Master Table.</comment>
+        <id name="GBusinessUnitPk" type="long">
+            <column name="G_BUSINESS_UNIT_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_BUSINESS_UNIT_SEQ</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="businessUnitRev" type="long">
+            <column name="BUSINESS_UNIT_REV" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="businessUnitDesc" type="string">
+            <column length="60" name="BUSINESS_UNIT_DESC">
+                <comment>Description of the Business Unit</comment>
+            </column>
+        </property>
+        <property name="administrator" type="string">
+            <column length="8" name="ADMINISTRATOR">
+                <comment>The TIPQA Login ID that will function as the main user within the new Business Unit. This user will have full security rights to the newly created (or
+                    modified) Business Unit.</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column length="7" name="DATE_REVISED">
+                <comment>Date/Time the record has been modified by a user or system.</comment>
+            </column>
+        </property>
+        <property name="businessName" type="string">
+            <column length="80" name="BUSINESS_NAME"/>
+        </property>
+        <property name="businessAdd1" type="string">
+            <column length="35" name="BUSINESS_ADD1"/>
+        </property>
+        <property name="businessAdd2" type="string">
+            <column length="35" name="BUSINESS_ADD2"/>
+        </property>
+        <property name="businessAdd3" type="string">
+            <column length="35" name="BUSINESS_ADD3"/>
+        </property>
+        <property name="interfaceType" type="string">
+            <column length="12" name="INTERFACE_TYPE">
+                <comment>Type of MRP System: This field is set at time of installation to the type of interface needed by the host MRP system. Currently available options include:
+                    CQA for interfacing with Compass Contract MRP system, and BAAN for interfacing with the BAAN ERP system</comment>
+            </column>
+        </property>
+        <property name="interfaceDateFmt" type="string">
+            <column length="3" name="INTERFACE_DATE_FMT">
+                <comment>Date Format Interface: The options available here are USA or UK. Once selected, the date format for all screens and reports is set to the following:U.S. =
+                    MM\DD\YYYYU.K. = DD\MM\YYYY</comment>
+            </column>
+        </property>
+        <property name="mrpVersion" type="string">
+            <column length="14" name="MRP_VERSION">
+                <comment>Version of MRP System: The principle version of the host MRP/ERP system to which TIPQA(TM) is interfaced. This field is updated as new releases of the
+                    product are installed along with updates to the interface programs</comment>
+            </column>
+        </property>
+        <property name="modSupStatChng" type="string">
+            <column length="1" name="MOD_SUP_STAT_CHNG" not-null="true">
+                <comment>Automatically Modify Supplier Status to Unapproved if Supplier Address is Changed by the interface: When true, if TIPQA(TM) recognizes a change in a
+                    Supplier's address via data from the interfaced Host system, it will change the Supplier Status to Unapproved and transmit that information back to the Host system
+                    via the Interface.</comment>
+            </column>
+        </property>
+        <property name="useEmailForNc" type="string">
+            <column length="1" name="USE_EMAIL_FOR_NC" not-null="true">
+                <comment>Send Email with NC Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
+                    the G_EMAIL_MSG table in the database. For usage of email with NC the field must be true. Once the setting is turned on, all further reassignments of a NC record
+                    will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
+            </column>
+        </property>
+        <property name="useEmailForCa" type="string">
+            <column length="1" name="USE_EMAIL_FOR_CA" not-null="true">
+                <comment>Send Email with CA Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
+                    the G_EMAIL_MSG table in the database. For usage of email with CA, this field must be true. Once the setting is turned on, all further reassignments of a CA record
+                    will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
+            </column>
+        </property>
+        <property name="attachmentInsert" type="string">
+            <column length="1" name="ATTACHMENT_INSERT" not-null="true">
+                <comment>Allow Inserting Attachments: If true, this will allow users to copy and store attachments in the QA database. If stored, any revisions to the stored
+                    attachment will be under revision control and traceable.</comment>
+            </column>
+        </property>
+        <property name="attachmentLink" type="string">
+            <column length="1" name="ATTACHMENT_LINK" not-null="true">
+                <comment>Allow Linking Attachments: If ture, this will allow linking of the attachments server location to the appropriate record. There is no revision control
+                    within TIPQA(TM) for linked attachments</comment>
+            </column>
+        </property>
+        <property name="attachmentRemove" type="string">
+            <column length="1" name="ATTACHMENT_REMOVE" not-null="true">
+                <comment>Allow Removing Attachments: If true, this will allow attachments to be removed, as needed. If left blank, once an attachment has been added, it cannot be
+                    removed.</comment>
+            </column>
+        </property>
+        <property name="attachmentWeb" type="string">
+            <column length="1" name="ATTACHMENT_WEB" not-null="true">
+                <comment>Allow Web Linking Attachments: If checked, this will allow authorized users to link various records within TIPQA' to web locations.</comment>
+            </column>
+        </property>
+        <property name="printCsvLblFile" type="string">
+            <column length="1" name="PRINT_CSV_LBL_FILE" not-null="true">
+                <comment>All file instead of a label: When checked, all generate a comma separated value (CSV) file instead of trying to print directly to a specified
+                    printer.</comment>
+            </column>
+        </property>
+        <property name="activateProjAccs" type="string">
+            <column length="1" name="ACTIVATE_PROJ_ACCS" not-null="true">
+                <comment>Activate Access Control by Project Number: This field sets the system to monitor authorizations or security setup parameters to use control by Project. It
+                    must be true if the Project Control by Login ID relationship is to be set up within the Access Control Module.</comment>
+            </column>
+        </property>
+        <property name="sigNumOfPrjCh" type="java.lang.Long">
+            <column name="SIG_NUM_OF_PRJ_CH" precision="10" scale="0">
+                <comment>Number of Left Most Significant Characters of Project Number that will be used to verify the Project Number for control purposes. Project validation and
+                    security control can occur only on the left most characters set by the administrator. In an actual work environment where the project is a Work Breakdown Structure
+                    (WBS) tree this can simplify administration of the project control feature. This works when the actual project numbers in the work breakdown structure follow a
+                    specified format. An example of a WBS Structure is shown below: Project Level 88100 Task Level 88100-001 Subtask Level 88100-001-01 In the above example there
+                    could be multiple legs of the WBS and many task and sub-task combinations. To set up access control at the upper most project level, the left most characters field
+                    would be set to five. User ID's for this project would only have to be cross referenced at the project level (88100) and they would get access rights to all levels
+                    in the project tree.</comment>
+            </column>
+        </property>
+        <property name="inclNullProjects" type="string">
+            <column length="1" name="INCL_NULL_PROJECTS" not-null="true"/>
+        </property>
+        <property name="webHelpRootDir" type="string">
+            <column length="125" name="WEB_HELP_ROOT_DIR">
+                <comment>Web Help Root Directory: The server on which the Help Files for the web-based product reside.</comment>
+            </column>
+        </property>
+        <property name="businessHelpFile" type="string">
+            <column name="BUSINESS_HELP_FILE"/>
+        </property>
+        <property name="RStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="secInterfaceType" type="string">
+            <column length="12" name="SEC_INTERFACE_TYPE"/>
+        </property>
+        <property name="forceFromHost" type="string">
+            <column length="1" name="FORCE_FROM_HOST" not-null="true"/>
+        </property>
+        <property name="useSkillLevelReq" type="string">
+            <column length="1" name="USE_SKILL_LEVEL_REQ" not-null="true"/>
+        </property>
+        <property name="insertTagStart" type="string">
+            <column length="4" name="INSERT_TAG_START"/>
+        </property>
+        <property name="insertTagEnd" type="string">
+            <column length="4" name="INSERT_TAG_END"/>
+        </property>
+        <property name="updateTagStart" type="string">
+            <column length="4" name="UPDATE_TAG_START"/>
+        </property>
+        <property name="updateTagEnd" type="string">
+            <column length="4" name="UPDATE_TAG_END"/>
+        </property>
+        <property name="useEmailForCh" type="string">
+            <column length="1" name="USE_EMAIL_FOR_CH" not-null="true">
+                <comment>Send Email with CH Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
+                    the G_EMAIL_MSG table in the database. For usage of email with CH, this field must be true. Once the setting is turned on, all further reassignments of a CH record
+                    will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
+            </column>
+        </property>
+        <property name="activateCaAudit" type="string">
+            <column length="1" name="ACTIVATE_CA_AUDIT" not-null="true">
+                <comment>Activate audit trail for CA: When Checked true an Audit Trail is activated and records are stored in history.</comment>
+            </column>
+        </property>
+        <property name="activateAmAudit" type="string">
+            <column length="1" name="ACTIVATE_AM_AUDIT" not-null="true">
+                <comment>Activate audit trail for AM: When Checked true an Audit Trail is activated and records are stored in history.</comment>
+            </column>
+        </property>
+        <property name="activateChAudit" type="string">
+            <column length="1" name="ACTIVATE_CH_AUDIT" not-null="true">
+                <comment>Activate audit trail for CH: When Checked true an Audit Trail is activated and records are stored in history.</comment>
+            </column>
+        </property>
+        <property name="activateNcAudit" type="string">
+            <column length="1" name="ACTIVATE_NC_AUDIT" not-null="true">
+                <comment>Activate audit trail for NC: When Checked true an Audit Trail is activated and records are stored in history.</comment>
+            </column>
+        </property>
+        <property name="complaintHandlingType" type="string">
+            <column length="3" name="COMPLAINT_HANDLING_TYPE" not-null="true">
+                <comment>This Business Unit parameter indicates if the Complaint Handling module is being used to handle Medical or Standard Complaints. Medical is indicated by
+                    'MED' and Standard is indicated by 'STD'.</comment>
+            </column>
+        </property>
+        <property name="autoProcessRiDispOut" type="string">
+            <column length="1" name="AUTO_PROCESS_RI_DISP_OUT" not-null="true"/>
+        </property>
+        <property name="updatePartgrpViaSkiplot" type="string">
+            <column length="1" name="UPDATE_PARTGRP_VIA_SKIPLOT" not-null="true">
+                <comment>Update Part Group via Skip lot. When this parameter is checked (true), the system will update the G_ITEM_MASTER part group to match the commodity code,
+                    via the Manugistics interface.</comment>
+            </column>
+        </property>
+        <property name="poFrom" type="string">
+            <column length="1" name="PO_FROM" not-null="true">
+                <comment>Purchase Order From: This parameter indicates when the PO comes from. I = InterfaceC = Cron</comment>
+            </column>
+        </property>
+        <property name="activateTmPm" type="string">
+            <column length="1" name="ACTIVATE_TM_PM" not-null="true">
+                <comment>Activate Training Management Personnel Master. When (T)rue the Personnel Master is activated in AC Loginid Setup. Meaning, the user willbe able to assign
+                    Logins a Personnel ID and when a Personnel ID is entered data from the Personnel Master will auto fill (frist name, last name, phone, etc) on the Loginid Setup
+                    form.</comment>
+            </column>
+        </property>
+        <property name="buIsMasterBu" type="string">
+            <column length="1" name="BU_IS_MASTER_BU" not-null="true">
+                <comment>Business Unit is a Master Business Unit. This parameter when check (True) indicates that the business unit is a Master Business Unit.</comment>
+            </column>
+        </property>
+        <property name="controlInspectionsAtMbu" type="string">
+            <column length="1" name="CONTROL_INSPECTIONS_AT_MBU" not-null="true">
+                <comment>Control Inspections at Master Business Unit level. When checked (True) the system will control Auto Sampling, Z1.4 Sampling, First Article Inspections,
+                    and Skiplot Inspections at the Master Business Unit Level.</comment>
+            </column>
+        </property>
+        <property name="allowWoDeactivate" type="string">
+            <column length="1" name="ALLOW_WO_DEACTIVATE" not-null="true">
+                <comment>Allow Work Order to be Deactivated. When checked (True) this allows the Manugistics interace to deactivate a work order.</comment>
+            </column>
+        </property>
+        <property name="useEmailForDm" type="string">
+            <column length="1" name="USE_EMAIL_FOR_DM" not-null="true">
+                <comment>USE_EMAIL_FOR_DM: Send Email with DM Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will
+                    never be made to the G_EMAIL_MSG table in the database. For usage of email with DM, this field must be true. Once the setting is turned on, all further
+                    reassignments of a DM record will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
+            </column>
+        </property>
+        <property name="srCategoryDefault" type="string">
+            <column length="30" name="SR_CATEGORY_DEFAULT">
+                <comment>Supplier Category Default: The field defines the default Category Type for Supplier's that are imported via a TIPQA Interface.</comment>
+            </column>
+        </property>
+        <property name="issuingAgencyCode" type="string">
+            <column length="3" name="ISSUING_AGENCY_CODE">
+                <comment>Alphanumeric code indicating the agency that issued the Enterprise Identifier for the site. Possible values are and 0,1,2,3,4,5,6,7,8 or 9
+                    (EAN.UCC).</comment>
+            </column>
+        </property>
+        <property name="enterpriseIdentifier" type="string">
+            <column length="10" name="ENTERPRISE_IDENTIFIER">
+                <comment>Enterprise Identifier: Alphanumeric field for recording the Enterprise Identifier for a particular business unit.</comment>
+            </column>
+        </property>
+        <property name="attachmentDoc" type="string">
+            <column length="1" name="ATTACHMENT_DOC" not-null="true">
+                <comment>Allow Linking DM Documents: If ture, this will allow inserting of the DM Document to the appropriate record. There is no revision control within TIPQA(TM)
+                    for DM Documents. The DM Documents are not editable via the attach bar and are only maintained via the DM Module.</comment>
+            </column>
+        </property>
+        <property name="activateSupplierBySiteCode" type="string">
+            <column length="1" name="ACTIVATE_SUPPLIER_BY_SITE_CODE" not-null="true">
+                <comment>When set (T)rue functionaity of managing Supplier by Site Code is turned on. Basically this associates Supplier Survey information with the Supplier's
+                    Site Code and not directly to the Supplier.</comment>
+            </column>
+        </property>
+        <property name="defaultSiteCode" type="string">
+            <column length="15" name="DEFAULT_SITE_CODE" not-null="true"/>
+        </property>
+        <property name="oraVendorSupplierOnly" type="string">
+            <column length="1" name="ORA_VENDOR_SUPPLIER_ONLY" not-null="true">
+                <comment>Oracle Interface Vendor is a Supplier Only: When this flag is set (T)rue the Oracle interface will only pull over Vendors that are marked as Suppliers to
+                    TIPQA.</comment>
+            </column>
+        </property>
+        <property name="oraPurchaseSupplierOnly" type="string">
+            <column length="1" name="ORA_PURCHASE_SUPPLIER_ONLY" not-null="true">
+                <comment>Oracle Interface Vendor is a Purchasing Supplier: When this flag is set (T)rue the Oracle interface will only pull over Vendors that are marked as
+                    designated purchasing sites to TIPQA.</comment>
+            </column>
+        </property>
+        <property name="oraDeleteSupplier" type="string">
+            <column length="1" name="ORA_DELETE_SUPPLIER" not-null="true">
+                <comment>Oracle Interface Delete Supplier: When this flag is set (T)rue, the Oracle Interface will mark the Supplier as Inactive in TIPQA when the Supplier is set
+                    to Inactive in Oracle.</comment>
+            </column>
+        </property>
+        <property name="attachmentScan" type="string">
+            <column length="1" name="ATTACHMENT_SCAN" not-null="true">
+                <comment>Allow Inserting Attachments from a Twain Device such as a Scanner: If true, this will allow users to copy and store attachments, acquired from a compilant
+                    Twain Device, in the QA database. If stored, any revisions to the stored attachment will be under revision control and traceable.</comment>
+            </column>
+        </property>
+        <property name="proprietaryAttachments" type="string">
+            <column length="1" name="PROPRIETARY_ATTACHMENTS" not-null="true">
+                <comment>When set (T)rue this flag indicates that the Proprietary Attachment functionaity for this business unit is enabled. Thus allowing security groups to be
+                    configured to allow adding, viewing, and removing proprietary attachments.</comment>
+            </column>
+        </property>
+        <property name="autoProcessRiCertClose" type="string">
+            <column length="1" name="AUTO_PROCESS_RI_CERT_CLOSE" not-null="true">
+                <comment>When set (T)rue this indicates the system will auotmatically process receivers with certified supplier or parts to completion.</comment>
+            </column>
+        </property>
+        <property name="autoProcessRiSkipClose" type="string">
+            <column length="1" name="AUTO_PROCESS_RI_SKIP_CLOSE" not-null="true">
+                <comment>When set (T)rue this indicates the system will auotmatically process receivers eligible for Skip Lot to completion.</comment>
+            </column>
+        </property>
+        <property name="autoProcessRiSrcClose" type="string">
+            <column length="1" name="AUTO_PROCESS_RI_SRC_CLOSE" not-null="true">
+                <comment>When set (T)rue this indicates the system will auotmatically process receivers with matching completed Source Inspections to completion.</comment>
+            </column>
+        </property>
+        <property name="securityGroupDefault" type="string">
+            <column length="10" name="SECURITY_GROUP_DEFAULT">
+                <comment>Security Group Default: The field defines the default Security Group for Login ID's that are imported via a TIPQA Interface.</comment>
+            </column>
+        </property>
+        <property name="activateSprAudit" type="string">
+            <column length="1" name="ACTIVATE_SPR_AUDIT" not-null="true"/>
+        </property>
+        <property name="useEmailForSpr" type="string">
+            <column length="1" name="USE_EMAIL_FOR_SPR" not-null="true">
+                <comment>Send Email with SPR Reassignments: If email is to be used at all, one or both of the Email settings must be set. Otherwise, entries will never be made to
+                    the G_EMAIL_MSG table in the database. For usage of email with SPR the field must be true. Once the setting is turned on, all further reassignments of a SPR record
+                    will result in a notification transaction being entered into the G_EMAIL_MSG table.</comment>
+            </column>
+        </property>
+        <property name="autoProcessRiWarehouse" type="string">
+            <column length="1" name="AUTO_PROCESS_RI_WAREHOUSE" not-null="true">
+                <comment>'Automated'With this parameter and (g_warehouse.auto_complete_receiver) is set to 'T', any receiver incoming to TIPQA via any Interface (except
+                    Manugistics and Oracle, which do not have a warehouse) will come in as a Completed Receiver and the appropriate outbound transactions will be generated. This
+                    process is very similar to the existing Automated warehouse functionality except that the only condition required for automation is that the Warehouse needs to be
+                    set with this new flag.</comment>
+            </column>
+        </property>
+        <property name="reasonCdScrap" type="string">
+            <column length="6" name="REASON_CD_SCRAP">
+                <comment>Default Scrap disposition reason code. (Currently for outbound Deltek Interface)Deltek Costpoint, valid values are R - Replace, C- Credit Due and P - Pay
+                    Anyway.</comment>
+            </column>
+        </property>
+        <property name="reasonCdReject" type="string">
+            <column length="6" name="REASON_CD_REJECT">
+                <comment>Default Rejection disposition reason code. (Currently for outbound Deltek Interface)Deltek Costpoint, valid values are R - Replace, C- Credit Due and P -
+                    Pay Anyway.</comment>
+            </column>
+        </property>
+        <property name="reasonCdDestroy" type="string">
+            <column length="6" name="REASON_CD_DESTROY">
+                <comment>Default Destroyed in Test disposition reason code. (Currently for outbound Deltek and INFOR FP5 Interface)Deltek Costpoint, valid values are R - Replace,
+                    C- Credit Due and P - Pay Anyway.</comment>
+            </column>
+        </property>
+        <property name="activateOutboundPoRouting" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_PO_ROUTING" not-null="true">
+                <comment>Enables Various Maint tables to update RI_ROUTINGS_TRANS_TMP with changed records.</comment>
+            </column>
+        </property>
+        <property name="activateClassKLevelQa" type="string">
+            <column length="1" name="ACTIVATE_CLASS_K_LEVEL_QA" not-null="true">
+                <comment>When set (T)rue, activate MIL-PRF-38534F Class</comment>
+            </column>
+        </property>
+        <property name="dfltItemMasterDefectLimit" type="boolean">
+            <column name="DFLT_ITEM_MASTER_DEFECT_LIMIT" not-null="true" precision="1" scale="0">
+                <comment>Default Item Master Defect limit for MIL-PRF-38534F Class Assurance.</comment>
+            </column>
+        </property>
+        <property name="attachmentObtainTemplate" type="string">
+            <column length="1" name="ATTACHMENT_OBTAIN_TEMPLATE" not-null="true"/>
+        </property>
+        <property name="allowAttachLinkTemplate" type="string">
+            <column length="1" name="ALLOW_ATTACH_LINK_TEMPLATE" not-null="true"/>
+        </property>
+        <property name="reportHeaderImage" type="blob">
+            <column name="REPORT_HEADER_IMAGE">
+                <comment>An image to appear on headers of reports.</comment>
+            </column>
+        </property>
+        <property name="reportImageFilename" type="string">
+            <column name="REPORT_IMAGE_FILENAME">
+                <comment>Name of file that REPORT_HEADER_IMAGE was imported from.</comment>
+            </column>
+        </property>
+        <property name="printReportImage" type="string">
+            <column length="1" name="PRINT_REPORT_IMAGE" not-null="true">
+                <comment>True/False field indicating if the image should be printed on report headers. Default is False.</comment>
+            </column>
+        </property>
+        <property name="generateUidSnAssign" type="string">
+            <column length="1" name="GENERATE_UID_SN_ASSIGN" not-null="true">
+                <comment>T or F field indicating whether or not to generate a Stored UID during Serial Number Assignment</comment>
+            </column>
+        </property>
+        <property name="uidDelimiter" type="string">
+            <column length="3" name="UID_DELIMITER">
+                <comment>Delimiter character to be used when scanning UID barcodes.</comment>
+            </column>
+        </property>
+        <property name="ipTypeCodeDefault" type="string">
+            <column length="10" name="IP_TYPE_CODE_DEFAULT"/>
+        </property>
+        <property name="prvntWoCloseOpenIp" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_OPEN_IP" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseOpenNc" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_OPEN_NC" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseMissingConfig" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_MISSING_CONFIG" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseIncompConfig" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_INCOMP_CONFIG" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseDeviceConfig" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_DEVICE_CONFIG" not-null="true"/>
+        </property>
+        <property name="prvntWoCloseRoutedQty" type="string">
+            <column length="1" name="PRVNT_WO_CLOSE_ROUTED_QTY" not-null="true"/>
+        </property>
+        <property name="activateExcessiveRework" type="string">
+            <column length="1" name="ACTIVATE_EXCESSIVE_REWORK" not-null="true"/>
+        </property>
+        <property name="activateExcessiveDelidding" type="string">
+            <column length="1" name="ACTIVATE_EXCESSIVE_DELIDDING" not-null="true"/>
+        </property>
+        <property name="dfltItemMasterReworkLimit" type="boolean">
+            <column name="DFLT_ITEM_MASTER_REWORK_LIMIT" not-null="true" precision="1" scale="0"/>
+        </property>
+        <property name="dfltItemMasterDelidLimit" type="boolean">
+            <column name="DFLT_ITEM_MASTER_DELID_LIMIT" not-null="true" precision="1" scale="0"/>
+        </property>
+        <property name="allowAdhocMeasurements" type="string">
+            <column length="1" name="ALLOW_ADHOC_MEASUREMENTS" not-null="true"/>
+        </property>
+        <property name="includeChildSuppliers" type="string">
+            <column length="1" name="INCLUDE_CHILD_SUPPLIERS" not-null="true">
+                <comment>When 'T', will do status updates to child suppliers by default and include the child supplier information when calculating ratings by default.</comment>
+            </column>
+        </property>
+        <property name="autoProcessRiCertNotPnF" type="string">
+            <column length="1" name="AUTO_PROCESS_RI_CERT_NOT_PN_F" not-null="true"/>
+        </property>
+        <property name="loadBuyerCodeFromReceiver" type="string">
+            <column length="1" name="LOAD_BUYER_CODE_FROM_RECEIVER" not-null="true"/>
+        </property>
+        <property name="allowEditRouteFromHost" type="string">
+            <column length="1" name="ALLOW_EDIT_ROUTE_FROM_HOST" not-null="true"/>
+        </property>
+        <property name="allowSearchComments" type="string">
+            <column length="1" name="ALLOW_SEARCH_COMMENTS" not-null="true">
+                <comment>TRUE: Can search comments; FALSE (default): cannot search for comments</comment>
+            </column>
+        </property>
+        <property name="allowSearchAttachments" type="string">
+            <column length="1" name="ALLOW_SEARCH_ATTACHMENTS" not-null="true">
+                <comment>TRUE: Can search attachments; FALSE (default): cannot search for attachments</comment>
+            </column>
+        </property>
+        <property name="activateOutSnAssignments" type="string">
+            <column length="1" name="ACTIVATE_OUT_SN_ASSIGNMENTS" not-null="true"/>
+        </property>
+        <property name="usePrvntWoDfltInInt" type="string">
+            <column length="1" name="USE_PRVNT_WO_DFLT_IN_INT" not-null="true"/>
+        </property>
+        <property name="parentBu" type="string">
+            <column length="3" name="PARENT_BU"/>
+        </property>
+        <property name="allowReleasedFlag" type="string">
+            <column length="1" name="ALLOW_RELEASED_FLAG" not-null="true"/>
+        </property>
+        <property name="activateOutboundTestInsp" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_TEST_INSP" not-null="true"/>
+        </property>
+        <property name="startingAssetNumber" type="java.lang.Long">
+            <column name="STARTING_ASSET_NUMBER" precision="10" scale="0"/>
+        </property>
+        <property name="endingAssetNumber" type="java.lang.Long">
+            <column name="ENDING_ASSET_NUMBER" precision="10" scale="0"/>
+        </property>
+        <property name="activateSkillLevelWoClose" type="string">
+            <column length="1" name="ACTIVATE_SKILL_LEVEL_WO_CLOSE" not-null="true"/>
+        </property>
+        <property name="skillLevelWoClose" type="string">
+            <column length="10" name="SKILL_LEVEL_WO_CLOSE"/>
+        </property>
+        <property name="genUidOnlyUidTraceParts" type="string">
+            <column length="1" name="GEN_UID_ONLY_UID_TRACE_PARTS" not-null="true"/>
+        </property>
+        <property name="allowMslLevel" type="string">
+            <column length="1" name="ALLOW_MSL_LEVEL" not-null="true"/>
+        </property>
+        <property name="autoLoadWorkOrderRoutings" type="string">
+            <column length="1" name="AUTO_LOAD_WORK_ORDER_ROUTINGS" not-null="true"/>
+        </property>
+        <property name="activateOutboundNc" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_NC" not-null="true"/>
+        </property>
+        <property name="adminEmailLoginid" type="string">
+            <column length="8" name="ADMIN_EMAIL_LOGINID"/>
+        </property>
+        <property name="autoProcessSkipTraceable" type="string">
+            <column length="1" name="AUTO_PROCESS_SKIP_TRACEABLE" not-null="true"/>
+        </property>
+        <property name="useOrgForCriteria" type="string">
+            <column length="1" name="USE_ORG_FOR_CRITERIA" not-null="true"/>
+        </property>
+        <property name="autoProcessCheckItemTrace" type="string">
+            <column length="1" name="AUTO_PROCESS_CHECK_ITEM_TRACE" not-null="true"/>
+        </property>
+        <property name="clearDatesOnChkinoutModify" type="string">
+            <column length="1" name="CLEAR_DATES_ON_CHKINOUT_MODIFY" not-null="true"/>
+        </property>
+        <property name="chkoutLoginPrmpt" type="string">
+            <column length="1" name="CHKOUT_LOGIN_PRMPT" not-null="true"/>
+        </property>
+        <property name="forceDefectCodeBySecgroup" type="string">
+            <column length="1" name="FORCE_DEFECT_CODE_BY_SECGROUP" not-null="true"/>
+        </property>
+        <property name="showSfeClocks" type="string">
+            <column length="1" name="SHOW_SFE_CLOCKS" not-null="true"/>
+        </property>
+        <property name="autoProcessSupplierApproved" type="string">
+            <column length="1" name="AUTO_PROCESS_SUPPLIER_APPROVED" not-null="true"/>
+        </property>
+        <property name="activateArchiveData" type="string">
+            <column length="1" name="ACTIVATE_ARCHIVE_DATA" not-null="true"/>
+        </property>
+        <property name="useCode39Extended" type="string">
+            <column length="1" name="USE_CODE39_EXTENDED" not-null="true"/>
+        </property>
+        <property name="uidOutputDirectory" type="string">
+            <column length="512" name="UID_OUTPUT_DIRECTORY"/>
+        </property>
+        <property name="contractTypeValidate" type="string">
+            <column length="1" name="CONTRACT_TYPE_VALIDATE" not-null="true"/>
+        </property>
+        <property name="serialLotAssignmentAt" type="string">
+            <column length="15" name="SERIAL_LOT_ASSIGNMENT_AT"/>
+        </property>
+        <property name="activateOutboundIpInspect" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_IP_INSPECT" not-null="true"/>
+        </property>
+        <property name="activateOutboundMfg" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_MFG" not-null="true"/>
+        </property>
+        <property name="autoCreateConfiguration" type="string">
+            <column length="1" name="AUTO_CREATE_CONFIGURATION" not-null="true"/>
+        </property>
+        <property name="activateTimeCharging" type="string">
+            <column length="1" name="ACTIVATE_TIME_CHARGING" not-null="true"/>
+        </property>
+        <property name="costpointDisposition" type="string">
+            <column length="1" name="COSTPOINT_DISPOSITION" not-null="true"/>
+        </property>
+        <property name="activateSnSpecialChars" type="string">
+            <column length="1" name="ACTIVATE_SN_SPECIAL_CHARS" not-null="true"/>
+        </property>
+        <property name="specialCharacters" type="string">
+            <column length="20" name="SPECIAL_CHARACTERS"/>
+        </property>
+        <property name="includeHomescreenImage" type="string">
+            <column length="1" name="INCLUDE_HOMESCREEN_IMAGE" not-null="true"/>
+        </property>
+        <property name="homescreenCommentsMtsn" type="long">
+            <column name="HOMESCREEN_COMMENTS_MTSN" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="attachGrpComments" type="long">
+            <column name="ATTACH_GRP_COMMENTS" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="activateOutboundWoComp" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_WO_COMP" not-null="true"/>
+        </property>
+        <property name="ipTransType" type="string">
+            <column length="1" name="IP_TRANS_TYPE" not-null="true"/>
+        </property>
+        <property name="ncTransType" type="string">
+            <column length="1" name="NC_TRANS_TYPE" not-null="true"/>
+        </property>
+        <property name="oraMaterialLotTransaction" type="string">
+            <column length="1" name="ORA_MATERIAL_LOT_TRANSACTION" not-null="true"/>
+        </property>
+        <property name="receiverAsLotCode" type="string">
+            <column length="1" name="RECEIVER_AS_LOT_CODE" not-null="true"/>
+        </property>
+        <property name="usePickListCreateConfig" type="string">
+            <column length="1" name="USE_PICK_LIST_CREATE_CONFIG" not-null="true"/>
+        </property>
+        <!-- These last fields were added for issue 31427 -->
+        <property name="referentialTraceability" type="string">
+            <column length="1" name="REFERENTIAL_TRACEABILITY" not-null="true"/>
+        </property>
+        <property name="hostOrganizationAslDefault" type="string">
+            <column length="10" name="HOST_ORGANIZATION_ASL_DEFAULT"/>
+        </property>
+        <property name="hostOrganizationAslEnabled" type="string">
+            <column length="1" name="HOST_ORGANIZATION_ASL_ENABLED" not-null="true"/>
+        </property>
+        <property name="hostOrganizationAslList" type="string">
+            <column length="200" name="HOST_ORGANIZATION_ASL_LIST"/>
+        </property>
+        <property name="workOrderAsLotCode" type="string">
+            <column length="1" name="WORK_ORDER_AS_LOT_CODE" not-null="true"/>
+        </property>
+        <property name="useCauseCodePaymentDisp" type="string">
+            <column length="1" name="USE_CAUSE_CODE_PAYMENT_DISP" not-null="true"/>
+        </property>
+        <property name="allowMassUpdateItemMaster" type="string">
+            <column length="1" name="ALLOW_MASS_UPDATE_ITEM_MASTER" not-null="true"/>
+        </property>
+    </class>
 </hibernate-mapping>
