@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -29,8 +30,11 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -860,7 +864,7 @@ public class ShopFloorDAO extends BaseDAO {
         return snList;        
     }
     
-    public List<SfeWitnessTrans> getWitnessOpStepTransList(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, List<String> serialNums, String whoWitnessed){
+    public List<SfeWitnessTrans> getWitnessOpStepTransListForWitness(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, List<String> serialNums, String whoWitnessed){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SfeWitnessTrans.class );
         cr.add( Restrictions.eq("workOrder", workOrder));
@@ -878,7 +882,85 @@ public class ShopFloorDAO extends BaseDAO {
         List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
         return sfeWitnessTransList;
     }
+    public List<SfeWitnessTrans> getActiveWitnessOpStepTransList(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SfeWitnessTrans.class );
+        cr.add( Restrictions.eq("workOrder", workOrder));
+        cr.add( Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq("operationCode", operationCode));
+        cr.add( Restrictions.eq("stepOrder", stepOrder));
+        cr.add( Restrictions.eq("stepOrderSub", stepOrderSub));
+        cr.add( Restrictions.eq("RStatus", "A"));
+        List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
+        return sfeWitnessTransList;
+    }
+    
+    public List<String> getWitnessedSNForOperation(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SfeWitnessTrans.class );
+        cr.add( Restrictions.eq("workOrder", workOrder));
+        cr.add( Restrictions.eq("businessUnit", businessUnit));
+        cr.add( Restrictions.eq("operationCode", operationCode));
+        cr.add( Restrictions.eq("stepOrder", stepOrder));
+        cr.add( Restrictions.eq("stepOrderSub", stepOrderSub));
+        cr.add( Restrictions.eq("RStatus", "A"));
+        cr.setProjection(Projections.distinct(Projections.property("serialNum")));
+        List<String> results = cr.list();
+        return results;
+    }
+    
+    public boolean saveWitnessTrans(SFEWitnessTransSaveRequestDTO req) throws Exception {
+        Transaction tx = null;
         
+        SfeWitnessTrans saveTrans = new SfeWitnessTrans();
+        saveTrans.setWorkOrder(req.getWorkOrder());
+        saveTrans.setBusinessUnit(req.getBusinessUnit());
+        saveTrans.setOperationCode(req.getOperationCode());
+        saveTrans.setStepOrder(req.getStepOrder());
+        saveTrans.setStepOrderSub(req.getStepOrderSub());
+        //saveTrans.setSerialNum(null);
+        //saveTrans.setQuantity(req.getQuantity());
+        saveTrans.setWhoWitnessed(req.getWitnessId());
+        saveTrans.setDateWitnessed(dateUtils.getCurrentDBDate());
+        saveTrans.setWitnessCommentMtsn(req.getWitnessCommentMtsn());
+        saveTrans.setRStatus("A");
+        
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(req.getSerialNums() == null || req.getSerialNums().isEmpty()){   
+                saveTrans.setQuantity(req.getQuantity());
+                session.save(saveTrans);
+            }
+            else{
+                List<String> snList = req.getSerialNums();
+                saveTrans.setQuantity(new BigDecimal(1.0));
+                for(String serialNum : snList){
+                    saveTrans.setSerialNum(serialNum);
+                    SfeWitnessTrans tempSaveTrans = new SfeWitnessTrans();
+                    BeanUtils.copyProperties(saveTrans, tempSaveTrans);
+                    session.save(tempSaveTrans);
+                }
+            }
+            
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( IllegalArgumentException e){
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        
+        return isSuccess;
+        
+    }
     
  
 }

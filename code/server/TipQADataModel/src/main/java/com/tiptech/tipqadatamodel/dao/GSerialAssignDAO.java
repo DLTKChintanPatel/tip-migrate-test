@@ -149,7 +149,7 @@ public class GSerialAssignDAO {
         return records;
     }
 
-    public List<String> getGSerailUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
+    public List<String> getGSerialUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SERIALNUM " +
                     " FROM G_SERIAL_ASSIGN " +
