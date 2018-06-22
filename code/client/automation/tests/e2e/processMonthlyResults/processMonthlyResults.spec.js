@@ -4,7 +4,7 @@ var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
 var loginPage = require('../../../page-objects/LoginPage.js');
 var topMenu = require('../../../page-objects/TopMenu.js');
-var tipGrid = require('../../../page-objects/TipGrid.js');
+// var tipGrid = require('../../../page-objects/TipGrid.js');
 var processMonthlyResults = require('../../../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 var receivingQuality = require('../../../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
@@ -19,6 +19,16 @@ var twelveMonth = require('../../../page-objects/ProcessMonthlyResults/TwelveMon
 var dataList = require('./pmrdata.module');
 var testList = require('./pmrtests.module');
 var sql = require('../../../tools/SQLTools.js');
+// var dataList = (function(testList){
+//     for(x=0; x<testList.length; x++) {
+//         var dataName = testList[x].dataSet;
+//         if(!dataList.dataName) {
+//             var dataPath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+//             dataList.dataName = require(dataPath + dataName + '.module.js');
+//         }
+//     }
+// });
+
 
 describe('Process Monthly Results', function() {
 	// beforeAll(function() {
@@ -28,6 +38,13 @@ describe('Process Monthly Results', function() {
     
 
     beforeAll(function() {
+        // console.log(testList[0].dataSet);
+
+        // testList.forEach(function(test) {
+        //     if(!dataList[test.dataSet])
+        //     dataList[test.dataSet] = test.data;
+        //     console.log("Added " + test.dataSet + " to the data set list.");
+        // });
 		browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
         processMonthlyResults.goTo();
