@@ -386,6 +386,7 @@ class TcDetailController extends TraceableConfigurationController {
                         self.userCanEditLower = false;
                         self.tcLowerLevelListCanEdit = self.userCanEditLower;
                         $log.info( "tcLowerLevelListCanEdit: ", this.tcLowerLevelListCanEdit );
+                        this.domain.snUpperLevel = this.snUpperLevel;
                     }
                     self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
                     // wait to apply filter so all is prepped before we do
