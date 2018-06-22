@@ -6,6 +6,14 @@ class ncDiscrepancyService {
         this.dataService = dataService;
     }
 
+    verifyCorrectiveAction(request) {
+        return this.dataService.verifyCorrectiveAction(request).then(result => result.data);
+    }
+
+    insertCaLinkedDocument(request) {
+        return this.dataService.insertCaLinkedDocument(request).then(result => result.data);
+    }
+
     getMemoText(request) {
         return this.dataService.getMemo(request).then(result => result.data);
     }

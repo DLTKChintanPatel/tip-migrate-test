@@ -1542,6 +1542,14 @@ class DataService {
         return this.doPut( 'find/correctiveAction', params );
     }
 
+    verifyCorrectiveAction ( params ) {
+        return this.doPut( 'ca/verify',  params );
+    }
+
+    insertCaLinkedDocument ( params ) {
+        return this.doPut( 'ca/insertLinkedDocument', params );
+    }
+
     findPartCriticality ( params ) {
         return this.doPut( 'find/partCriticality', params );
     }

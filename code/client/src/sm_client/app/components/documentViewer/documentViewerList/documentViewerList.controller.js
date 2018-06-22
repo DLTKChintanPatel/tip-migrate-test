@@ -19,6 +19,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
         this.dmViewerListgridCanEdit = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.rowClickCount = 0;
         var self = this;
 
         //dynamic setting of column width
@@ -88,12 +89,18 @@ class DocumentViewerListController extends DocumentViewerController {
             $log.info( 'onRowClick', e );
             this.DMListRowSelectedData = e.data;
             var dmsn = e.data.dmsn;
+            this.rowClickCount = this.rowClickCount + 1;
             this.parentDmNumber = dmsn;
-            if (dmsn===undefined){
+            if (dmsn === undefined){
                 e.cancel = true;
                 return;                                
             }
-            this.validationBeforeDownload(e);  
+            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
+                this.validationBeforeDownload(e);  
+                this.rowClickCount = 0;
+            }else{
+                this.temp_dmsn = dmsn;
+            }
         }
         return gridConfig;
     }
