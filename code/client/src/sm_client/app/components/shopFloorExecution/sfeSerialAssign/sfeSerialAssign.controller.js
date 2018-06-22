@@ -119,6 +119,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     angular.element( "#sfeSnAssignWarnModel" ).modal( "show" );
                 } else {
                     self.snPwadmin = data.data.snPwadmin;
+                    this.domain.snPwadmin = data.data.snPwadmin;
                 }
             } );
     }
@@ -1508,7 +1509,75 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     createConfig () {
         $log.info( "createConfig" );
-        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+            let parms = {
+                "workOrder": null,
+                "partNumber": null,
+                "partRevision": null,
+                "serialNumber": null,
+                "serialNumberList": null,
+                "quantity": null,
+                "lotCode": null,
+                "dateCode": null,
+                "heatCode": null,
+                "traceCode": null,
+                "serialNum": null,
+                "useTraceBom": null,
+                "usePickList": null,
+                "operationCode": this.tccData.operationCode,
+                "ulComments": null,
+                "loginId": null,
+                "businessUnit": 'ORA',
+                "skipOperationCodeValidation": this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false
+            };
+            this.sfeSerialAssignService.createTraceableConfiguration(parms).then((results) => {
+                if (results.message) {
+                    if (results.message == "INVALID_OPERATION_CODE") {
+                        if (this.snSetup.operationValidate === 'V' || this.snSetup.operationValidate === 'N') {
+                            this.validationWarningMessage = this.vari[0].WARRING_ENTER_VALID_OPERATION_CODE;
+                            this.tccData.operationCode = "";
+                            this.operationCodeField = true;
+                            angular.element('#validationWarningMess').modal('show');
+                        }
+                        if (this.snSetup.operationValidate === 'L') {
+                            this.validationWarningMessage = this.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                            this.operationCodeField = true;
+                            angular.element('#validationWarningMessYesNo').modal('show');
+                        }
+                    } else {
+                        this.warningMessage = results.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                } else {
+                    angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                }
+            });
+    }
+    
+    warningResponse() {
+        if (this.operationCodeField) {
+            if (this.snSetup.operationValidate === 'L') {
+                angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                    $('#operationCode').focus();
+                });
+            } else {
+                angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                    $('#operationCode').focus();
+                });
+            }
+            this.tccData.operationCode = "";
+            this.skipOperationCodeValidation = false;
+            this.operationCodeField = false;
+        }
+    }
+
+    modalResponseYes() {
+        if (this.operationCodeField) {
+            angular.element('#validationWarningMessYesNo').on('hidden.bs.modal', (e) => {
+                $('#operationCode').blur();
+            });
+            this.skipOperationCodeValidation = true;
+            this.operationCodeField = false;
+        }
     }
 
     setReassignModified () {

@@ -482,6 +482,9 @@ class ComponentController {
                 if (element.ngEnterEventName) {
                     element.ngEnterEvent = (id) => { this[element.ngEnterEventName](id); };
                 }
+                if (element.removeEventName) {
+                    element.removeEvent = (id) => { this[element.removeEventName](id); }
+                }
             });
         }
     }

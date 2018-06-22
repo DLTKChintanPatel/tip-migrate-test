@@ -53,6 +53,8 @@ class TcListController extends TraceableConfigurationController {
         this.tcListGridConfig = this.getListGridConfig( self.vari );
         this.getTcList();
         this.activate();
+        this.getSnSetup();
+        this.getSnPwadmin();
     }
 
     getListGridConfig ( vari ) {
