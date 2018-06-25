@@ -112,7 +112,7 @@ public final class PropertyUtil {
         
         try {
             initSystemProperties(contextPath);
-            propertyObjectAsJSON = buildAndReturnPropertyObjectAsJSON(systemProperties);;
+            propertyObjectAsJSON = buildAndReturnPropertyObjectAsJSON(systemProperties);
 
         } catch (Exception ex) {
             logger.error("Exception occured while loading property files.", ex);

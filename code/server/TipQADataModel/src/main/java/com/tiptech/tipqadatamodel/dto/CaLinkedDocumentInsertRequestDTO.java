@@ -15,6 +15,8 @@ public class CaLinkedDocumentInsertRequestDTO extends BaseRequestDTO {
     
     private String caNumber;
     private BigDecimal caSn;
+    private String oldCaNumber;
+    private BigDecimal oldCaSn;
     private String modLinkFrom;
     private BigDecimal modLinkSn;
     private String modLinkNum;
@@ -37,6 +39,22 @@ public class CaLinkedDocumentInsertRequestDTO extends BaseRequestDTO {
     
     public void setCaSn(BigDecimal caSn) {
         this.caSn = caSn;
+    }
+    
+    public String getOldCaNumber() {
+        return oldCaNumber;
+    }
+    
+    public void setOldCaNumber(String oldCaNumber) {
+        this.oldCaNumber = oldCaNumber;
+    }
+    
+    public BigDecimal getOldCaSn() {
+        return oldCaSn;
+    }
+    
+    public void setOldCaSn(BigDecimal oldCaSn) {
+        this.oldCaSn = oldCaSn;
     }
     
     public String getModLinkFrom() {
@@ -81,8 +99,8 @@ public class CaLinkedDocumentInsertRequestDTO extends BaseRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getLoginId() == null || (this.getCaNumber() == null && this.getCaSn() == null) || this.getModLinkFrom() == null || this.getModLinkSn() == null || this.getModLinkNum() == null || this.getIsMaster() == null) {
-            String message = "Insert CA linked document request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() + "\n login ID : " + getLoginId() + "\nCA number : " + getCaNumber() + "\nCA SN : " + getCaSn() + "\nMod Link From : " + getModLinkFrom() + "\nMod Link Sn : " + getModLinkSn() + "\nMod LInk Num : " + getModLinkNum() + "\nIs Master : " + getIsMaster();
+        if (this.getBusinessUnit() == null || this.getLoginId() == null || this.getModLinkFrom() == null || this.getModLinkSn() == null || this.getModLinkNum() == null || this.getIsMaster() == null) {
+            String message = "Insert CA linked document request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() + "\n login ID : " + getLoginId() + "\nMod Link From : " + getModLinkFrom() + "\nMod Link Sn : " + getModLinkSn() + "\nMod LInk Num : " + getModLinkNum() + "\nIs Master : " + getIsMaster();
             throw new IllegalArgumentException(message);
         }
         result = true;

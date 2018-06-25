@@ -30,7 +30,7 @@ public class GWorkOrdersPickList  implements java.io.Serializable {
      private String hostMrpType;
      private String hostOrganization;
      private Date hostLastImportDate;
-     private String lLComponentBomConfigId;
+     private String llComponentBomConfigId;
 
     public GWorkOrdersPickList() {
     }
@@ -44,7 +44,7 @@ public class GWorkOrdersPickList  implements java.io.Serializable {
         this.RStatus = RStatus;
         this.component = component;
     }
-    public GWorkOrdersPickList(long GWorkOrdersPickListPk, String workOrder, BigDecimal picklistSeqNo, String businessUnit, String RStatus, String component, String componentDesc, String componentRev, String warehouse, String operation, String floorStockCode, String stockLocation, BigDecimal qtyRequired, BigDecimal qtyIssued, String batchLotCode, String dateCode, String receiverNumber, String serialNumber, String whoModified, Date dateModified, String heatCode, String lowerWorkOrder, String hostMrpType, String hostOrganization, Date hostLastImportDate, String lLComponentBomConfigId) {
+    public GWorkOrdersPickList(long GWorkOrdersPickListPk, String workOrder, BigDecimal picklistSeqNo, String businessUnit, String RStatus, String component, String componentDesc, String componentRev, String warehouse, String operation, String floorStockCode, String stockLocation, BigDecimal qtyRequired, BigDecimal qtyIssued, String batchLotCode, String dateCode, String receiverNumber, String serialNumber, String whoModified, Date dateModified, String heatCode, String lowerWorkOrder, String hostMrpType, String hostOrganization, Date hostLastImportDate, String llComponentBomConfigId) {
        this.GWorkOrdersPickListPk = GWorkOrdersPickListPk;
        this.workOrder = workOrder;
        this.picklistSeqNo = picklistSeqNo;
@@ -70,7 +70,7 @@ public class GWorkOrdersPickList  implements java.io.Serializable {
        this.hostMrpType = hostMrpType;
        this.hostOrganization = hostOrganization;
        this.hostLastImportDate = hostLastImportDate;
-       this.lLComponentBomConfigId = lLComponentBomConfigId;
+       this.llComponentBomConfigId = llComponentBomConfigId;
     }
    
     public long getGWorkOrdersPickListPk() {
@@ -249,14 +249,14 @@ public class GWorkOrdersPickList  implements java.io.Serializable {
         this.hostLastImportDate = hostLastImportDate;
     }
 
-    public String getlLComponentBomConfigId() {
-        return lLComponentBomConfigId;
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
     }
 
-    public void setlLComponentBomConfigId(String lLComponentBomConfigId) {
-        this.lLComponentBomConfigId = lLComponentBomConfigId;
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
     }
-
+    
 }
 
 
