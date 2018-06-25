@@ -1398,7 +1398,24 @@ public class InspectionService {
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
             } else {
                 inspectionCriteriaDTO.setResult("");
-            }          
+            } 
+            
+            // get Instructions
+            IpCommCritIntfc critCode = inspectionDAO.getCriteria(inspectionCriteriaDTO.getCritCode(), inspectionCriteriaDTO.getCritRev(), inspectionCriteriaDTO.getBusinessUnit(), true);
+            if (!isNull(critCode) && !isNull(critCode.getInstMtsn()) && critCode.getInstMtsn() != 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType("IP");
+                memoRequestDTO.setrStatus("A");
+
+                memoRequestDTO.setMtsn(critCode.getInstMtsn());
+                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
+            } else {
+                inspectionCriteriaDTO.setResult("");
+            }
+            // get Instructions attachment
+            if (!isNull(critCode) && !isNull(critCode.getAttachmentGrp()) && critCode.getAttachmentGrp()!= 0) {
+                inspectionCriteriaDTO.setAttachmentGrp(critCode.getAttachmentGrp());
+            }
 
             // load existing ip criteria
             if ("X".equals(ipResult.getCritType())) {
