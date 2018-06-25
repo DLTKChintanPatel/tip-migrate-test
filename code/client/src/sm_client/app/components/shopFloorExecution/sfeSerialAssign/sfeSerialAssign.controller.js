@@ -1501,6 +1501,16 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         } );
     }
 
+    useTraceableBOM ( confirmUse ) {
+        if ( !confirmUse ) {
+            this.tccData.useTraceBom = "F";
+        } else {
+            this.tccData.useTraceBom = "T";
+        }
+        angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'hide' );
+        this.createConfig( true );
+    }
+
     useDefaultOpCode ( confirmUse ) {
         if ( !confirmUse ) {
             this.tccData.operationCode = this.snSetup.defaultOpcodeConfig;
@@ -1510,8 +1520,16 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         angular.element( '#warningMessYesNoSerialAssign' ).modal( 'hide' );
     }
 
-    createConfig () {
+    createConfig ( useTraceableBomConfirmed ) {
         $log.info( "createConfig" );
+        //Ask user to use traceable config BOM
+        if ( !useTraceableBomConfirmed ) {
+            if ( this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T' ) {
+                angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'show' );
+                this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
+                return;
+            }
+        }
         let self = this;
         let params = angular.copy( this.tccData );
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
