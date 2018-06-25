@@ -304,7 +304,7 @@ public class TraceableConfigurationListService {
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
         List<GSerialAssign> gSerialAssignList = new ArrayList<>();
 
-		if("T".equals(requestDTO.getUseTraceBom())){
+        if("T".equals(requestDTO.getUseTraceBom())){
             //Create lower level if BOM exist
             SnLowerLevel snLowerLevel = new SnLowerLevel();
             List<SnBomUpper> bomUpperLevelList = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), requestDTO.getBusinessUnit());
@@ -321,7 +321,8 @@ public class TraceableConfigurationListService {
                     itemDAO.saveSnLowerLevel(snLowerLevel);
                 }
             }
-        }        if(!serialNumberList.isEmpty()){
+        }        
+        if(!serialNumberList.isEmpty()){
             for(int i = 0; i < serialNumberList.size(); i++){
                 boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
@@ -332,9 +333,13 @@ public class TraceableConfigurationListService {
                 if(success){
                     this.updateGSerialAssign(gSerialAssignList, snUpperLevel.getUlSerialNumber(), snUpperLevel.getUlPartNumber(), snUpperLevel.getBusinessUnit(), requestDTO.getLoginId(), now);
                 snUpperLevelList.add(snUpperLevel);
+                }
             }
+        }
+        
         response.setSnUpperLevelList(snUpperLevelList);
         return response;
+
     }
     
     private void updateGSerialAssign( List<GSerialAssign> gSerialAssignList, String serialNumber, String partNumber, String businessUnit, String loginId, Date dateToday) throws SQLException, Exception {
