@@ -199,9 +199,7 @@ public class SerialService {
         serialAssign.setDateModified(now);
         GSerialAssignAudit serialAssignAudit = new GSerialAssignAudit();
         BeanUtils.copyProperties(serialAssignAudit, serialAssign);
-        gSerialAssignDAO.updateGSerialAssign(serialAssign);
-        gSerialAssignDAO.addGSerialAssignAudit(serialAssignAudit);
-        
+        gSerialAssignDAO.updateGSerialAssign(serialAssign);        
         response.setSerialAssign(serialAssign);
         return response;
     }

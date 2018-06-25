@@ -2445,6 +2445,7 @@ ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one o
 WARN_PREVENT_PRIOR_SERIALIZED = One or more prior operation steps (%1%) have not been completed for one or more Serial Numbers against this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete. Serial Number transactions are not allowed on Serial Numbers with incomplete prior operations.
 SN_ASSIGN_INT_CUST_DATA = Internal / Customer Serial Number Relation Update
 USE_DEFAULT_OPERATION_CODE_FOR_TC = Use your Default Operation Code for this session?
+DO_YOU_WANT_TO_USE_BOM = Do you want to use a Traceable BOM Standard for this Configuration?
 SN_ASSIGN_CUST_SN_EXISTS = The Customer Serial Number entered already exists in the database and cannot be duplicated (%1%).
 SN_ASSIGN_CUST_PNSN_EXISTS = The Customer Part Number / Serial Number combination entered already exists in the database and cannot be duplicated (%1%)
 SN_ASSIGN_CUST_SN_EXISTS_YESNO = The Customer Serial Number entered already exist in the database. Do you wish to continue?
