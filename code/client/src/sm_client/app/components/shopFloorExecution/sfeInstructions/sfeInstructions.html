@@ -52,8 +52,9 @@
         <div style="height:650px">
             <!-- notes-->
             <div id="resultInstructionsContainer" style="height: 150px">
-                <textarea id="instructionsMemo" style="height: inherit" ng-bind="vm.memoText" ng-click="vm.toggleImage()" class="form-control textarea-smaller"
-                    rows="3" readonly></textarea>
+                <!-- <textarea id="instructionsMemo" style="height: inherit" ng-bind="vm.memoText" ng-click="vm.toggleImage()" class="form-control textarea-smaller"
+                    rows="3" readonly></textarea> -->
+                <div id="instructionsMemo" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
                 <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
             </div>
             <!--image-->
@@ -117,7 +118,8 @@
                 <!-- notes-->
                 <div id="sfeMemotext" class='row' style='width:100%;height:inherit; padding-left: 25px'>
                     <div id="resultInstructionsContainer" style=" width:100%;height:inherit">
-                        <textarea id="instructionsMemo" style="width:100%;height:inherit" ng-bind="vm.memoText" class="form-control textarea" readonly></textarea>
+                        <!-- <textarea id="instructionsMemo" style="width:100%;height:inherit" ng-bind="vm.memoText" class="form-control textarea" readonly></textarea> -->
+                        <div id="instructionsMemo" contenteditable="false" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
                         <attachmentbar settings="vm.instructionAttachSettings"></attachmentbar>
                     </div>
                 </div>
