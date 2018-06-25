@@ -19,16 +19,25 @@ class DocumentViewerListController extends DocumentViewerController {
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
         this.dmViewerListgridCanEdit = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.rowClickCount = 0;
         var self = this;
+
+        //dynamic setting of column width
+        this.chartWidth = "col-md-12";
+        this.pageWidth = "hide";
+        this.showChartView = "true";
+        this.treeView = true;
 
         if ( this.vari ) {
             this.dmViewerListGridConfig = this.getListGridConfig( this.vari[0] );
             self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
+            this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.dmViewerListGridConfig = self.getListGridConfig( self.vari[0] );
                 self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
+                this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
             } );
         }
 
@@ -55,33 +64,44 @@ class DocumentViewerListController extends DocumentViewerController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
-        };
+        }
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
+        }
         gridConfig.paginate = false;
         gridConfig.scrolling = {
             "mode": 'virtual'
-        };
+        }
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-        };
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-        };
+        }
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-
+            this.DMListRowSelectedData = e.data;
             var dmsn = e.data.dmsn;
-            if (dmsn===undefined){
+            this.rowClickCount = this.rowClickCount + 1;
+            this.parentDmNumber = dmsn;
+            if (dmsn === undefined){
                 e.cancel = true;
                 return;                                
             }
-            this.validationBeforeDownload(e);  
-        };
+            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
+                this.validationBeforeDownload(e);  
+                this.rowClickCount = 0;
+            }else{
+                this.temp_dmsn = dmsn;
+            }
+        }
         return gridConfig;
     }
 
@@ -89,7 +109,6 @@ class DocumentViewerListController extends DocumentViewerController {
         let lang = this.vari[0];
         let params= {
             businessUnit:  e.data.businessUnit,
-            typeRev: e.data.revision,
             dmType: e.data.dmTypeCode
         };
         this.documentViewerListService.getDmType(params).then(dmTypeRtn => {
@@ -97,9 +116,9 @@ class DocumentViewerListController extends DocumentViewerController {
             let data = dmTypeRtn.data;
             if ( data.message ) {
                 if ( lang[data.message] ) {
-                    self.warningMessage = lang[data.message];
+                    this.warningMessage = lang[data.message];
                 } else {
-                    self.warningMessage = data.message;
+                    this.warningMessage = data.message;
                 }
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
@@ -195,7 +214,7 @@ class DocumentViewerListController extends DocumentViewerController {
     viewDocFamily(){
         let params = {
             businessUnit: this.userData.businessUnit,
-            dmsn: 4,// TODO change ,
+            dmsn: this.DMListRowSelectedData.dmsn
         }
 
         this.documentViewerListService.getDMFamilyViewerList(params)
@@ -204,10 +223,11 @@ class DocumentViewerListController extends DocumentViewerController {
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.tcIndenturedGridList = data.documentFamilyTreeView;
+                    this.dmTreeGridList = data.documentFamilyTreeView;
+                    this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
-                // let nodeView = new NodeViewController();
-                // nodeView.nodeViewConfig(this.tcIndenturedNodeList);
+                    let nodeView = new NodeViewController();
+                    nodeView.nodeViewConfig(this.dmNodeView);
 
                     angular.element('#viewDocumentFamily').modal('show');
                 }

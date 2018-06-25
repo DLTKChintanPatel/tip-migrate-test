@@ -4,7 +4,7 @@ var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
 var loginPage = require('../../../page-objects/LoginPage.js');
 var topMenu = require('../../../page-objects/TopMenu.js');
-var tipGrid = require('../../../page-objects/TipGrid.js');
+// var tipGrid = require('../../../page-objects/TipGrid.js');
 var processMonthlyResults = require('../../../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 var receivingQuality = require('../../../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
@@ -18,6 +18,17 @@ var sixMonth = require('../../../page-objects/ProcessMonthlyResults/SixMonth.js'
 var twelveMonth = require('../../../page-objects/ProcessMonthlyResults/TwelveMonth.js');
 var dataList = require('./pmrdata.module');
 var testList = require('./pmrtests.module');
+// var sql = require('../../../tools/SQLTools.js');
+// var dataList = (function(testList){
+//     for(x=0; x<testList.length; x++) {
+//         var dataName = testList[x].dataSet;
+//         if(!dataList.dataName) {
+//             var dataPath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+//             dataList.dataName = require(dataPath + dataName + '.module.js');
+//         }
+//     }
+// });
+
 
 describe('Process Monthly Results', function() {
 	// beforeAll(function() {
@@ -27,6 +38,13 @@ describe('Process Monthly Results', function() {
     
 
     beforeAll(function() {
+        // console.log(testList[0].dataSet);
+
+        // testList.forEach(function(test) {
+        //     if(!dataList[test.dataSet])
+        //     dataList[test.dataSet] = test.data;
+        //     console.log("Added " + test.dataSet + " to the data set list.");
+        // });
 		browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
         processMonthlyResults.goTo();
@@ -93,11 +111,13 @@ describe('Process Monthly Results', function() {
                             if(tab.checkboxes) { c.validateCheckboxes(eval(tabName),tab.checkboxes); }
                             if(tab.radios) { c.validateCheckboxes(eval(tabName),tab.radios); }
                             if(tab.grids) {
-                                tab.grids.forEach(function(grid) {
-                                    var gridName = grid.gridId;
+                                //Still need to test below code to grab key as name and use the new, improved validateGrid function:
+                                var keys = Object.keys(JSON.parse(tab.grids));
+                                tab.grids.forEach(function(grid, index) {
+                                    var gridName = keys[index];
                                     var pageObj = eval(tabName);
                                     var gridObj = eval(pageObj[gridName]);
-                                    tipGrid.validateTable(gridObj,grid.rows,gridName);
+                                    tipGrid.validateGrid(gridObj,grid,gridName);
                                 });
                             }
                         });
@@ -204,6 +224,78 @@ describe('Process Monthly Results', function() {
             expect(receivingDelivery.receivedPiecesField.getAttribute('value')).toEqual(calculatedReceivedPieces.toString());
         });
     };
+
+    autopmr093 = function() {
+        var calculatedReceivedPieces = 0;
+        // console.log("calculatedReceivedPieces set to " + calculatedReceivedPieces);
+        // console.log("Started calculating received pieces");
+        var tg = receivingDelivery.receivingDeliveryGrid;
+        var headers = tg.$('tr.dx-header-row').$$('td');
+        var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+        var actualHeaders = [];
+        var lotQuantityIndex = 0;
+
+        headers.each(function(header) {
+            c.scrollTo(header);
+            header.getText().then(function(text) {
+                actualHeaders.push(text);
+                // console.log('Added header: "'+ text + '"');
+            });
+        }).then(function() {
+            //TODO Technically I shouldn't read this value from this screen, I should read it from the Supplier Category
+            allowableDaysEarly = paseInt(receivingDelivery.allowableDaysEarlyField.getAttribute('value'));
+            daysEarlyIndex = actualHeaders.indexOf("Days Early");
+            lotQuantityIndex = actualHeaders.indexOf("Lot Quantity");
+            var isEarly = false;
+            // console.log('lotQuantityIndex: ', lotQuantityIndex);
+            rows.each(function(row, x) {
+                isEarly = false;
+                var cells = row.$$('td');
+                cells.each(function(cell, y) {
+                    if(y == daysEarlyIndex) {
+                        cell.getText().then(function(text) {
+                            if(parseInt(text) > allowableDaysEarly) {
+                                isEarly = true;
+                            }
+                        });
+                    }
+                    // console.log("Checking cell at coord: " + x + ", " + y);
+                    if(y == lotQuantityIndex && isEarly == true) {
+                        // console.log("Found Lot Quantity column in row " + x);
+                        c.scrollTo(cell);
+                        cell.getText().then(function(text) {
+                            calculatedReceivedPieces += parseInt(text);
+                            // console.log('Expected total now equals: ',calculatedReceivedPieces);
+                        })
+                    }
+                });
+            });
+        }).then(function() {
+            console.log("AUTO-PMR-093 - Expecting earlyPiecesField to equal: " + calculatedReceivedPieces);
+            expect(receivingDelivery.earlyPiecesField.getAttribute('value')).toEqual(calculatedReceivedPieces.toString());
+        });
+    };
+
+    //calculate final Receiving Delivery Rating using following equation: 
+    //((% On Time Pieces * Delivery Weighting of Pieces) + (% On Time Lots * Delivery Weighting of Lots)) / 100
+    autopmr098 = function(piecesWeight,lotsWeight) {
+        receivingDelivery.percentOnTimePiecesField.getAttribute('value').then(function(text) {
+            var percentOnTimePieces = parseInt(text);
+            receivingDelivery.percentOnTimeLotsField.getAttribute('value').then(function(text) {
+                var percentOnTimeLots = parseInt(text);
+                //TODO Fix below: It seems to ignore decimals? Should come out to 78.17 for this test, but comes out as 78.
+                    var result = (((percentOnTimePieces * piecesWeight) + (percentOnTimeLots * lotsWeight)) / 100).toFixed(2);
+                    console.log('result: ', result);
+                    var expectedResult = (+result).toString();
+                    console.log('AUTO-PMR-098 expected result: ', expectedResult);
+                    expect(receivingDelivery.riDeliveryRatingField.getAttribute('value')).toEqual(expectedResult);
+            });
+        });
+    };
+
+    // autopmr123 = function() {
+    //     sql.executeQuery("SELECT * FROM RI_PO_LINE_SHIPMENT WHERE PO_NUMBER = '{value from Quantity Ordered column}' AND BUSINESS_UNIT='{value from Business Unit column}'");
+    // };
 
     // afterEach(function() {
         // Reset page position to avoid element finding errors
