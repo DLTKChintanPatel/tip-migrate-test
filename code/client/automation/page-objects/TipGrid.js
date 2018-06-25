@@ -4,6 +4,35 @@ var since = require('jasmine2-custom-message');
 var TipGrid = function () {
     var self = this;
 
+    self.validateGrid = function(gridElem,expectedData,name) {
+        var gridName = 'nameslessTable';
+        if(name) { gridName = name; }
+        var tg = gridElem;
+        //Not all of our grids are inside a 'tipgrid' element, but they so far they do all seem to follow the below header/body structure:
+        var headers = tg.$('tr.dx-header-row').$$('td');
+        var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+		var actualHeaders = [];
+
+        headers.each(function(header) {
+            header.getAttribute('innerText').then(function(text) {
+                actualHeaders.push(text);
+            });
+        }).then(function() {
+			var actualRows = rows.map(function (tr) {
+				var row = {};
+				actualHeaders.forEach(function(header, headerIndex) {
+					//headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
+					//using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are really big)
+					row[header] = tr.element(by.xpath('td[' + (headerIndex+1) + ']')).getAttribute('innerText');
+				});
+				return row;
+			});
+			return actualRows;
+		}).then(function(actualRows) {
+			since(gridName + ' grid: #{message}').expect(actualRows).toEqual(expectedData);
+		});
+    }
+
     self.validateTable = function(gridId,expectedData,name) {
         //This function contains expect statements, which is normally a big no-no in Page Objects.
         //However, this is a test that will need to be performed on many different pages that should all use the same tipgrid element layout.

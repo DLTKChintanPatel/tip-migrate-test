@@ -17,9 +17,9 @@ try {
                         fields: {
                             riDeliveryRatingField: 'N',
                         },
-                        grids: [
-                            data.expected.processMonthlyResults.tabs.receivingDelivery.grids[0]
-                        ]
+                        grids: {
+                            receivingDeliveryGrid: data.expected.processMonthlyResults.tabs.receivingDelivery.grids.receivingDeliveryGrid
+                        }
                     }
                 }
             }
