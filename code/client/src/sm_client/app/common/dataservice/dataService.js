@@ -2631,7 +2631,9 @@ class DataService {
     getSfeClock ( params ) {
         return this.doPut( 'sf/getClockedTime', params );
     }
-
+    saveSFEWitnessData ( params ) {
+        return this.doPut( 'sf/saveWitnessTrans', params );
+    }
     getGSerialAssignRecords ( params ) {
         return this.doPut( 'getGSerialAssignRecords', params ); // returns 0-n records
     }
@@ -2763,6 +2765,14 @@ class DataService {
         return this.doPut( 'tc/get', params );
     }
 
+    createTc ( params ) {
+        return this.doPut( 'tc/create', params );
+    }
+
+    getTcLowerAudit ( params ) {
+        return this.doPut( 'tc/getLowerAudit', params );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
@@ -2876,6 +2886,22 @@ class DataService {
 
     getWitnessTransList ( params ) {
         return this.doPut( 'sf/witnessTransList', params );
+    }
+
+    getOpNonWitnessedAsssignedSN ( params ){
+        return this.doPut( 'sf/OperationNotWitnessedAssignedSNList', params);
+    }
+
+    getOpWitnessedComplete( params ){
+        return this.doPut( 'sf/checkOpWitnessedComplete', params);
+    }
+    
+    getOpNonWitnessedSn ( params ){
+        return this.doPut( 'sf/OperationNotWitnessedSNList', params );
+    }
+
+    getOpWitnessTransList( params){
+        return this.doPut( 'sf/getOpWitnessTransList', params);
     }
 
     getTcManageIndentureList ( params ) {

@@ -79,6 +79,8 @@ class Enums {
         this.TC_LIST_GRID_GENERIC_NAME = 'tclist';
         this.TC_LOWER_LEVEL_GRID_CONTAINER = 'tcLowerLevelGridContainer';
         this.TC_LOWER_LEVEL_GRID_GENERIC_NAME = 'tclowerlevel';
+        this.TC_LOWER_AUDIT_GRID_CONTAINER = 'tcLowerAuditGridContainer';
+        this.TC_LOWER_AUDIT_GRID_GENERIC_NAME = 'tcloweraudit';
 
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";

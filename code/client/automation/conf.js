@@ -26,13 +26,19 @@ exports.config = {
 			user: 'admin',
 			password: 'admin'
 		},
-		dbuser: 'test710',
-		database: 'ora12cr2-dt',
-		//TODO pull data from TNSNAMES.ORA instead of using this parameter:
-		oracleConfig: {
-			user: "autotesting",
-			password: "autotesting",
-			connectString : "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))"
+		database: {
+			type: 'oracle',
+			user: 'test_710',
+			password: 'test_710',
+			server: 'ora12cr2-dt',
+			connectString: "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))",
+			poolConnectString: "ora12cR2-dt.TIPTECH.COM",
+			//TODO pull data from TNSNAMES.ORA instead of using this parameter:
+			oracleConfig: {
+				user: "test_710",
+				password: "test_710",
+				connectString : "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))"
+			}
 		}
 	},
 	//For individual specs run 'protractor conf.js login.spec.js'

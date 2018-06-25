@@ -288,7 +288,6 @@ class SfeListController extends ShopFloorExecutionController {
                         "onClick": function () {
                             self.openQueryPopup();
                         },
-                        
                     },
                     "style": "padding-bottom: 6px"
                 };
