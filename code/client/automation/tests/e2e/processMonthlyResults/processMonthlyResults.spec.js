@@ -111,11 +111,13 @@ describe('Process Monthly Results', function() {
                             if(tab.checkboxes) { c.validateCheckboxes(eval(tabName),tab.checkboxes); }
                             if(tab.radios) { c.validateCheckboxes(eval(tabName),tab.radios); }
                             if(tab.grids) {
-                                tab.grids.forEach(function(grid) {
-                                    var gridName = grid.gridId;
+                                //Still need to test below code to grab key as name and use the new, improved validateGrid function:
+                                var keys = Object.keys(JSON.parse(tab.grids));
+                                tab.grids.forEach(function(grid, index) {
+                                    var gridName = keys[index];
                                     var pageObj = eval(tabName);
                                     var gridObj = eval(pageObj[gridName]);
-                                    tipGrid.validateTable(gridObj,grid.rows,gridName);
+                                    tipGrid.validateGrid(gridObj,grid,gridName);
                                 });
                             }
                         });

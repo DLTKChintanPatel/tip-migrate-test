@@ -14,12 +14,9 @@ try {
             processMonthlyResults: {
                 tabs: {
                     receivingDelivery: {
-                        grids: [
-                            {
-                                gridId: data.expected.processMonthlyResults.tabs.receivingDelivery.grids[0].gridId,
-                                rows: data.expected.processMonthlyResults.tabs.receivingDelivery.grids[0].rows
-                            }
-                        ]
+                        grids: {
+                            receivingDeliveryGrid: data.expected.processMonthlyResults.tabs.receivingDelivery.grids.receivingDeliveryGrid
+                        }
                     }
                 }
             }

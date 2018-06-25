@@ -100,12 +100,6 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ulLotCode',
-                "allowEditing": false,
-                "caption":      lang.LOT_CODE
-            },
-            {
-                "alignment":    'center',
                 "dataField":    'llOrder',
                 "allowEditing": false,
                 "caption":      lang.DISPLAY_ORDER
@@ -469,30 +463,10 @@ class tcDetailService {
                 "dataField":                 'operationCode',
                 "allowEditing":              false,
                 "visible":                   false,
-                "caption":                   lang.OPERATION_CODE,
-                "calculateFilterExpression": function ( filterValue, selectedFilterOperation ) {
-                    if ( filterValue === "null" ) {
-                        return [ this.dataField, "=", null ];
-                    }
-                    if ( selectedFilterOperation === "between" && $.isArray( filterValue ) ) {
-                        var filterExpression = [
-                            [ this.calculateCellValue, ">=", filterValue[0] ],
-                            "and",
-                            [ this.calculateCellValue, "<=", filterValue[1] ]
-                        ];
-                        return filterExpression;
-                    } else {
-                        return [
-                            this.dataField,
-                            selectedFilterOperation || "=",
-                            filterValue
-                        ];
-                    }
-                }
+                "caption":                   lang.OPERATION_CODE
             }
 
         ];
-        $log.info( "columns: ", columns );
         return columns;
     }
 
