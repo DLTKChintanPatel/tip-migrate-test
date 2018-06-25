@@ -25,6 +25,8 @@ import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.dto.SnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
+import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
@@ -834,7 +836,7 @@ public class DeviceApprovalService {
         Boolean foundException;
         String workOrder = "";
         boolean useLotCodeAsWOForLowerLevel = false;
-//        useLotCodeAsWOForLowerLevel = ((indentLevel > 1) && snSetup.getEvalLlLotCodeAsWo().equals("T"));
+        useLotCodeAsWOForLowerLevel = ((indentLevel > 1) && !isNullorEmpty(snSetup.getEvalLlLotCodeAsWo()) && snSetup.getEvalLlLotCodeAsWo().equals("T"));
         if(useLotCodeAsWOForLowerLevel){
             workOrder = snUpperLevel.getUlLotCode();
         }
@@ -934,6 +936,12 @@ public class DeviceApprovalService {
         SnSetup snSetup = request.getSnSetup();
         snSetupDAO.saveSnSetup(snSetup);
         response.setSnSetup(snSetup);
+        return response;
+    }
+    
+    public SnUpperLevelListRepsonseDTO getSnUpperLevelHistory(TcGetRequestDTO request)throws Exception{
+        SnUpperLevelListRepsonseDTO response = new SnUpperLevelListRepsonseDTO();
+        response.setSnUpperLevelHistList(deviceApprovalDAO.getSnUpperLevelHistory(request.getUlsn(), request.getBusinessUnit()));
         return response;
     }
 }

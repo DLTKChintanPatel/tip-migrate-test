@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalResponse;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
+import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.ItemApprovalService;
 import java.util.List;
@@ -54,4 +56,23 @@ public class DeviceApprovalController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/deviceApproval/snUpperLevelHistory", method = RequestMethod.PUT)
+    public @ResponseBody SnUpperLevelListRepsonseDTO getUpperLevelHistory(@RequestBody TcGetRequestDTO req) {
+        SnUpperLevelListRepsonseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = deviceApprovalService.getSnUpperLevelHistory(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new SnUpperLevelListRepsonseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
 }

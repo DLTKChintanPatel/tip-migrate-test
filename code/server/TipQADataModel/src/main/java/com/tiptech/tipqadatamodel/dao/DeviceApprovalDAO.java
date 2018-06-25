@@ -106,6 +106,16 @@ public class DeviceApprovalDAO {
         List<SnLowerLevel> snLowerLevel = cr.list();
         return snLowerLevel;
     }
+    
+    public List<SnUpperLevel> getSnUpperLevelHistory(long ulsn, String businessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("ulsn", ulsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        List<SnUpperLevel> snUpperLevelHistList = cr.list();
+        return snUpperLevelHistList;
+    }
 
     public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean snUniquePartSerial, boolean showAllNcViewConfig, SnSetup snSetup, Boolean isFromException) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
@@ -489,7 +499,7 @@ public class DeviceApprovalDAO {
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) || isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T")) {
+        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) && (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
         }
         if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
@@ -510,7 +520,7 @@ public class DeviceApprovalDAO {
         if (snUniquePartSerial) {
             query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
         }
-
+        
         // I expect unique results for serialized inspection. Not sure how
         // this will be implemented for non-serialized.
         List<Object[]> resultList = query.list();
@@ -781,7 +791,7 @@ public class DeviceApprovalDAO {
                     "  and gwo.route_rev         = mrr.route_rev\n" +
                     "  and o.use_as_devhist_rec = 'T' \n");
                     if(!isNullorEmpty(snSteup.getUseAltOpDeviceApproval()) && snSteup.getUseAltOpDeviceApproval().equals("T")){
-                        sb.append("  and gwo.altOperation = 'N' \n");
+                        sb.append("  and gwo.alt_operation = 'N' \n");
                     }
                     sb.append("  and gwo.business_unit = :businessUnit\n "+
                                 " and gwo.work_order = :workOrder ");
