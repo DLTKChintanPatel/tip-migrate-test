@@ -303,7 +303,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSerialAssignAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWitnessTrans.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomPopup.hbm.xml"/> 
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDepartments.hbm.xml"/>       
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmPwadmin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmType.hbm.xml"/>

@@ -30,11 +30,12 @@ public class SfeWitnessTrans implements java.io.Serializable{
     private Date dateWitnessed;
     private Long witnessCommentMtsn;
     private String RStatus;
-    
+    private Long attachmentGrp;
+
     public SfeWitnessTrans() {
     }
 
-    public SfeWitnessTrans(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, String serialNum, BigDecimal quantity, String whoWitnessed, Date dateWitnessed, Long witnessCommentMtsn, String rStatus) {
+    public SfeWitnessTrans(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, String serialNum, BigDecimal quantity, String whoWitnessed, Date dateWitnessed, Long witnessCommentMtsn, String rStatus, Long attachmentGrp) {
         this.workOrder = workOrder;
         this.businessUnit = businessUnit;
         this.operationCode = operationCode;
@@ -46,6 +47,7 @@ public class SfeWitnessTrans implements java.io.Serializable{
         this.dateWitnessed = dateWitnessed;
         this.witnessCommentMtsn = witnessCommentMtsn;
         this.RStatus = rStatus;
+        this.attachmentGrp = attachmentGrp;
     }
 
     public String getWorkOrder() {
@@ -135,5 +137,13 @@ public class SfeWitnessTrans implements java.io.Serializable{
     public void setRStatus(String rStatus) {
         this.RStatus = rStatus;
     }
-       
+    
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
 }
