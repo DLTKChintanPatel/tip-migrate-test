@@ -1327,6 +1327,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 self.assignGridData = data.assignedSerialNumberList;
                 self.updateHeaderQtys();
                 self.enableDisableFields();
+                self.autoOpenCreateConfig(self.assignGridData);
             }
         } );
     }
@@ -1384,9 +1385,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         }
     }
 
-    autoOpenCreateConfig () {
-        if ( this.snSetup && this.snSetup.autoCreateConfiguration && this.isConfigurationRequired() && this.workOrderType && this.workOrderType.suppressAutoCreateTc === 'T' ) {
-            this.openCreateConfig();
+    autoOpenCreateConfig ( selectedRows ) {
+        debugger;
+        if ( this.snSetup && this.snSetup.autoCreateConfiguration === 'T' && this.isConfigurationRequired() && this.workOrderType && this.workOrderType.suppressAutoCreateTc === 'F' ) {
+            this.openCreateConfig( selectedRows );
         }
     }
 
@@ -1431,14 +1433,21 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.tccData.serialNumberList = [];
     }
 
-    openCreateConfig () {
-        this.initCreateConfig();
+    openCreateConfigManual () {
+        let dataGrid = getGridInstance( this.sfeSnAssignGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.initCreateConfig( selectedRows );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'show' );
     }
 
-    initCreateConfig () {
-        let dataGrid = getGridInstance( this.sfeSnAssignGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData();
+    openCreateConfig ( selectedRows ) {
+        this.initCreateConfig( selectedRows );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'show' );
+    }
+
+    initCreateConfig ( selectedRows ) {
+        // let dataGrid = getGridInstance( this.sfeSnAssignGridContainer );
+        // let selectedRows = dataGrid.getSelectedRowsData();
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
         this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
@@ -1558,8 +1567,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                self.warningMessage = self.vari[0].SUCCESS_DEFAULT_BU;
-                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                self.assignGridData = data.gSerialAssignList;
             }
         } );
     }
