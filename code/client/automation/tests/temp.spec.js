@@ -1,14 +1,17 @@
 //temp.js
-// var c = require('../tools/CommonTools.js');
+var c = require('../tools/CommonTools.js');
 var loginPage = require('../page-objects/LoginPage.js');
 var topMenu = require('../page-objects/TopMenu.js');
 var sideMenu = require('../page-objects/SideMenu.js');
 var supplierCategory = require('../page-objects/SupplierCategory.js');
 var processMonthlyResults = require('../page-objects/ProcessMonthlyResults.js');
+var receivingDelivery = require('../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
+var receivingQuality = require('../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
 var qualitative = require('../page-objects/ProcessMonthlyResults/Qualitative.js');
 var tipGrid = require('../page-objects/TipGrid.js');
 var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
+var data = require('../data/databases/ora12cr2-dt/test_710/pmr001.module.js');
 
 
 describe('Temp Test', function() {
@@ -22,35 +25,60 @@ describe('Temp Test', function() {
 		});
 	});
 
-	it('mapped Process Monthly Results - Qualitative sub tab correctly', function() {
-		processMonthlyResults.enterSupplier('byCommodityCodeRadio','1013');
-		processMonthlyResults.enterCommodityCode('PRODUCTN.FINGOOD');
+
+	it('can map a table to a json object', function() {
+		processMonthlyResults.enterSupplier('bySupplierRadio','1013');
 		processMonthlyResults.enterMonth('4');
 		processMonthlyResults.enterYear('2018');
 		processMonthlyResults.calculateButton.click();
-		
-		processMonthlyResults.qualitativeTab.click();
-		since('Unable to locate qualitative scope element').expect(qualitative.scope.isPresent()).toBe(true);
-		since('Unable to locate effectiveRow element').expect(qualitative.effectiveRow.isPresent()).toBe(true);
-		since('Unable to locate stockImpactRow element').expect(qualitative.stockImpactRow.isPresent()).toBe(true);
-		since('Unable to locate effectiveWeightField element').expect(qualitative.effectiveWeightField.isPresent()).toBe(true);
-		since('Unable to locate effectiveRankField element').expect(qualitative.effectiveRankField.isPresent()).toBe(true);
-		since('Unable to locate effectiveScoreField element').expect(qualitative.effectiveScoreField.isPresent()).toBe(true);
-		since('Unable to locate stockImpactWeightField element').expect(qualitative.stockImpactWeightField.isPresent()).toBe(true);
-		since('Unable to locate stockImpactRankField element').expect(qualitative.stockImpactRankField.isPresent()).toBe(true);
-		since('Unable to locate stockImpactScoreField element').expect(qualitative.stockImpactScoreField.isPresent()).toBe(true);
-		since('Unable to locate qualitativeRatingField element').expect(qualitative.qualitativeRatingField.isPresent()).toBe(true);
-		qualitative.effectiveRowLabel.getText().then(function(text) { console.log('effectiveRowLabel: ', text); });
-		qualitative.stockImpactRowLabel.getText().then(function(text) { console.log('stockImpactRowLabel: ', text); });
-		qualitative.effectiveWeightField.getAttribute('value').then(function(text) { console.log('effectiveWeightField: ', text); });
-		qualitative.effectiveRankField.getAttribute('value').then(function(text) { console.log('effectiveRankField: ', text); });
-		qualitative.effectiveScoreField.getAttribute('value').then(function(text) { console.log('effectiveScoreField: ', text); });
-		qualitative.stockImpactWeightField.getAttribute('value').then(function(text) { console.log('stockImpactWeightField: ', text); });
-		qualitative.stockImpactRankField.getAttribute('value').then(function(text) { console.log('stockImpactRankField: ', text); });
-		qualitative.stockImpactScoreField.getAttribute('value').then(function(text) { console.log('stockImpactScoreField: ', text); });
-		qualitative.qualitativeRatingField.getAttribute('value').then(function(text) { console.log('qualitativeRatingField: ', text); });
-		
-		
+		processMonthlyResults.receivingQualityTab.click();
+
+
+		//Below table mapping works!
+
+		var tg = receivingQuality.receivingQualityGrid;
+        var headers = tg.$('tr.dx-header-row').$$('td');
+        var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+		var actualHeaders = [];
+
+        headers.each(function(header) {
+            // c.scrollTo(header);
+            header.getAttribute('innerText').then(function(text) {
+                actualHeaders.push(text);
+                // console.log('Added header: "'+ text + '"');
+            });
+        }).then(function() {
+			var items = rows.map(function (tr) {
+				var row = {};
+				actualHeaders.forEach(function(header, headerIndex) {
+					//headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
+					//using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are big)
+					row[header] = tr.element(by.xpath('td[' + (headerIndex+1) + ']')).getAttribute('innerText');
+					console.log("Added: " + row[header]);
+				});
+				return row;
+			});
+			return items;
+		}).then(function(items) {
+			items.forEach(function(item, index) {
+				console.log("Items row #" + index + ": " + JSON.stringify(item));
+				// if(parseInt(item["Days Late"]) > 0) {
+				// 	console.log('Row #' + index + ' was late by ' + item["Days Late"] + ' days.');
+				// }
+			});
+			since('Receiving Quality grid: #{message}').expect(items).toEqual(data.expected.processMonthlyResults.tabs.receivingQuality.grids.receivingQualityGrid);
+		});
+
+
 	});
+
+	//Still not working at all:
+	// it('can click on and select supplier category', function() {
+	// 	var cat = element(by.xpath('//td[contains(text(), "DEFAULT")]'));
+	// 	cat.click();
+	// 	cat.click();
+	// 	supplierCategory.generalTab.click();
+	// 	browser.sleep(5000);
+	// });
 
 });

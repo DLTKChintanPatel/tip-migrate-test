@@ -2761,6 +2761,14 @@ class DataService {
         return this.doPut( 'tc/get', params );
     }
 
+    createTc ( params ) {
+        return this.doPut( 'tc/create', params );
+    }
+
+    getTcLowerAudit ( params ) {
+        return this.doPut( 'tc/getLowerAudit', params );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );

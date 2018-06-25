@@ -1,29 +1,30 @@
-var topMenu = require('./TopMenu.js');
-var sideMenu = require('./SideMenu.js');
+// var topMenu = require('./TopMenu.js');
+// var sideMenu = require('./SideMenu.js');
 
 var SupplierCategory = function () {
     var self = this;
+    self.name = "SupplierCategory";
     self.url = 'suppliercategory';
     self.title = browser.params.appTitle;
 
     //Navigation
-    self.sc = $('suppliercategory.ng-scope');
-    self.detailsButton = self.sc.$('a.open-detail');
-    self.generalTab = self.sc.$('a#genTab');
-    self.correctiveActionTab = self.sc.$('a#caTab');
-    self.receivingTab = self.sc.$('a#recTab');
-    self.nonconformanceTab = self.sc.$('a#ncTab');
-    self.blendedRatingTab = self.sc.$('a#blendTab');
-    self.validationTab = self.sc.$('a#valTab');
-    self.reportingTab = self.sc.$('a#rptTab');
-    self.poTab = self.sc.$('a#pordTab');
-    self.qualitativeTab = self.sc.$('a#qualTab');
-    self.commentsTab = self.sc.$('a#comTab');
-    self.historyTab = self.sc.$('a#histTab');
-    self.listTab = self.sc.$('a#lstTab');
+    self.scope = $('suppliercategory.ng-scope');
+    self.detailsButton = self.scope.$('a.open-detail');
+    self.generalTab = self.scope.$('a#genTab');
+    self.correctiveActionTab = self.scope.$('a#caTab');
+    self.receivingTab = self.scope.$('a#recTab');
+    self.nonconformanceTab = self.scope.$('a#ncTab');
+    self.blendedRatingTab = self.scope.$('a#blendTab');
+    self.validationTab = self.scope.$('a#valTab');
+    self.reportingTab = self.scope.$('a#rptTab');
+    self.poTab = self.scope.$('a#pordTab');
+    self.qualitativeTab = self.scope.$('a#qualTab');
+    self.commentsTab = self.scope.$('a#comTab');
+    self.historyTab = self.scope.$('a#histTab');
+    self.listTab = self.scope.$('a#lstTab');
 
     //Receiving Tab
-    self.receiving = self.sc.$('div#receiving');
+    self.receiving = self.scope.$('div#receiving');
         //Scale Factor
         self.rateMethodDropDown = self.receiving.$('select[ng-model="vm.winOrScaleDel"]');
         self.excludeReceiversField = self.receiving.$('input[ng-model="vm.recPurchaseTypes"]');
@@ -44,11 +45,11 @@ var SupplierCategory = function () {
         self.deliveryPiecesField = self.receiving.$('input[ng-model="vm.riDelivPieces"]');
         self.deliveryLotsField = self.receiving.$('input[ng-model="vm.riDelivLots"]');
         //Scale Factor div below is inside the tipgrid element; may have to refactor TipGrid.js......
-        self.scaleFactorGrid = self.receiving.$('div#recDeliveryGridContainer');
+        self.scopealeFactorGrid = self.receiving.$('div#recDeliveryGridContainer');
 
 
     //Comments Tab
-    self.comments = self.sc.$('div#comments');
+    self.comments = self.scope.$('div#comments');
         self.commentsField = self.comments.$('textarea[ng-model="vm.comment"]');
         self.attachmentManagementButton = self.comments.$('button#attachment-management');
         self.attachmentListButton = self.comments.$('button#attachment-list');

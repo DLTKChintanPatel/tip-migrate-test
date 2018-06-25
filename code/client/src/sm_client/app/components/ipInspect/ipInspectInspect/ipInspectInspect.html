@@ -70,7 +70,7 @@
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.ipType.activateFaiButton == 'F'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="vm.ipType.activateFaiButton == 'F'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
             </div>
         </div>
         <div class="row">

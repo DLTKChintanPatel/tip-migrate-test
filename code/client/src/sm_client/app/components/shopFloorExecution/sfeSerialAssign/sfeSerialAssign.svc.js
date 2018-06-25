@@ -20,6 +20,10 @@ class sfeSerialAssignService {
         return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
 
+    createTc ( params ) {
+        return this.dataService.createTc( params ).then ( data => data.data );
+    }
+
     getSerialAssign ( params ) {
         return this.dataService.getAssignedSerialNumbersForWorkOrder( params ).then ( data => data.data );
     }

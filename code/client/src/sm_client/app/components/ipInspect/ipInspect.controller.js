@@ -1256,6 +1256,9 @@ class IpInspectController extends ComponentController {
         this.newRec.project = woInfo.project;
         this.newRec.lotQty = 0;
         this.newRec.reinspect = 'F';
+        this.newRec.qtyAccepted = 0;
+        this.newRec.qtyRejected = 0;
+        this.newRec.qtyMrb = 0;
         
 
         this.newRec.ipTypes = [];
@@ -1266,7 +1269,10 @@ class IpInspectController extends ComponentController {
         if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
             this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
             let ipType = this.getIPType( this.newRec.typeCode );
-            this.newRec.iptype = ipType.dfltNewInspType;
+            if(ipType){
+                this.newRec.iptype = ipType.dfltNewInspType;
+            }
+            
         }
 
         if ( opProm ) {

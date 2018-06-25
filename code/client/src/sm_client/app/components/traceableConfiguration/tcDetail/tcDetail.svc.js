@@ -1,4 +1,5 @@
 'use strict';
+import $log from 'hlog';
 
 class tcDetailService {
     constructor ( dataService ) {
@@ -9,347 +10,458 @@ class tcDetailService {
         return this.dataService.getTraceableConfig( params ).then( result => result.data );
     }
 
+    getTcLowerAudit ( params ) {
+        return this.dataService.getTcLowerAudit( params ).then( result => result.data );
+    }
+
     getMemoText ( request ) {
         return this.dataService.getMemo( request ).then( result => result.data );
     }
 
-    getTcManageIndentureList(request) {
-        return this.dataService.getTcManageIndentureList(request).then(result => result.data);
+    getTcManageIndentureList ( request ) {
+        return this.dataService.getTcManageIndentureList( request ).then( result => result.data );
     }
 
-    getLowerLevelGridColumns ( lang ) {
+    getPartData ( params ) {
+        return this.dataService.getItemMaster( params ).then ( data => data.data );
+    }
+
+    getLowerLevelGridColumns ( lang, userCanEdit, domain ) {
+        $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'llSerialNumber',
-                "caption":   lang.LOWER_LEVEL_SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'llSerialNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'llPartNumber',
-                "caption":   lang.LOWER_LEVEL_PART_NUMBER
+                "alignment":    'center',
+                "dataField":    'llPartNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowLowerConfigInsert == 'T',
+                "caption":      lang.LOWER_LEVEL_PART_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'partDesc',
-                "caption":   lang.DESCRIPTION
-            }, 
-            {
-                "alignment": 'center',
-                "dataField": 'partCriticality',
-                "caption":   lang.PART_CRITICALITY_CODE
+                "alignment":    'center',
+                "dataField":    'partDesc',
+                "allowEditing": false,
+                "caption":      lang.DESCRIPTION
             },
             {
-                "alignment": 'center',
-                "dataField": 'llDesignRevision',
-                "caption":   lang.LOWER_LEVEL_DESIGN_REVISION
+                "alignment":    'center',
+                "dataField":    'partCriticality',
+                "allowEditing": false,
+                "caption":      lang.PART_CRITICALITY_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'componentRev',
-                "caption":   lang.LOWER_LEVEL_BUILD_REVISION
+                "alignment":    'center',
+                "dataField":    'llDesignRevision',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowEditDesignRev == 'T',
+                "caption":      lang.LOWER_LEVEL_DESIGN_REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'allowRevDifference',
-                "caption":   lang.ALLOW_REVISION_DIFFERENCE
+                "alignment":    'center',
+                "dataField":    'llPartRevision',
+                "allowEditing": userCanEdit,
+                "caption":      lang.LOWER_LEVEL_BUILD_REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'drawingRev',
-                "caption":   lang.LOWER_LEVEL_DRAWING_REVISION
+                "alignment":    'center',
+                "dataField":    'allowRevDifference',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowEditRevDiffInConfig == 'T',
+                "caption":      lang.ALLOW_REVISION_DIFFERENCE,
+                "visible":      domain.snSetup.activateRevDeffCheck == 'T'
             },
             {
-                "alignment": 'center',
-                "dataField": 'drawingNumber',
-                "caption":   lang.LOWER_LEVEL_DRAWING_NUMBER
+                "alignment":    'center',
+                "dataField":    'drawingRev',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.LOWER_LEVEL_DRAWING_REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'llRefDesignator',
-                "caption":   lang.REFERENCE_DESIGNATOR
+                "alignment":    'center',
+                "dataField":    'drawingNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.LOWER_LEVEL_DRAWING_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'ulLotCode',
-                "caption":   lang.LOT_CODE
+                "alignment":    'center',
+                "dataField":    'llRefDesignator',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.REFERENCE_DESIGNATOR
             },
             {
-                "alignment": 'center',
-                "dataField": 'llOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "alignment":    'center',
+                "dataField":    'llOrder',
+                "allowEditing": false,
+                "caption":      lang.DISPLAY_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'llQuantity',
-                "caption":   lang.QUANTITY
+                "alignment":    'center',
+                "dataField":    'llQuantity',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.QUANTITY
             },
             {
-                "alignment": 'center',
-                "dataField": 'totalQuantity',
-                "caption":   lang.TOTAL_QUANTITY
+                "alignment":    'center',
+                "dataField":    'llQtyType',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.QUANTITY
             },
             {
-                "alignment": 'center',
-                "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "alignment":    'center',
+                "dataField":    'totalQuantity',
+                "allowEditing": false,
+                "caption":      lang.TOTAL_QUANTITY
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateCode',
-                "caption":   lang.DATE_CODE
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.LOT_CODE,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'receiverNumber',
-                "caption":   lang.RECEIVER_NUMBER
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.DATE_CODE,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "alignment":    'center',
+                "dataField":    'receiverNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.RECEIVER_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceCode',
-                "caption":   lang.TRACE_CODE
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.HEAT_CODE,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'traceCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.TRACE_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceBySerialNumber',
-                "caption":   lang.TRACE_BY_SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "allowEditing": userCanEdit,
+                "caption":      lang.WORK_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByLotCode',
-                "caption":   lang.TRACE_BY_LOT_CODE
+                "alignment":    'center',
+                "dataField":    'traceBySerialNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_SERIAL_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByDateCode',
-                "caption":   lang.TRACE_BY_DATE_CODE
+                "alignment":    'center',
+                "dataField":    'traceByLotCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_LOT_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByReceiverNumber',
-                "caption":   lang.TRACE_BY_RECEIVER_NUMBER
+                "alignment":    'center',
+                "dataField":    'traceByDateCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_DATE_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByHeatCode',
-                "caption":   lang.TRACE_BY_HEAT_CODE
+                "alignment":    'center',
+                "dataField":    'traceByReceiverNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_RECEIVER_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByTraceCode',
-                "caption":   lang.TRACE_BY_TRACE_CODE
+                "alignment":    'center',
+                "dataField":    'traceByHeatCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_HEAT_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByWorkOrder',
-                "caption":   lang.TRACE_BY_WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'traceByTraceCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_TRACE_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByUid',
-                "caption":   lang.TRACE_BY_UID
+                "alignment":    'center',
+                "dataField":    'traceByWorkOrder',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_WORK_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'traceByShelfLife',
-                "caption":   lang.TRACE_BY_SHELF_LIFE
+                "alignment":    'center',
+                "dataField":    'traceByUid',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
+                "caption":      lang.TRACE_BY_UID
             },
             {
-                "alignment": 'center',
-                "dataField": 'softwareRequired',
-                "caption":   lang.SOFTWARE_REQUIRED
+                "alignment":    'center',
+                "dataField":    'traceByShelfLife',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_SHELF_LIFE
             },
             {
-                "alignment": 'center',
-                "dataField": 'softwareType',
-                "caption":   lang.SOFTWARE_TYPE
+                "alignment":    'center',
+                "dataField":    'softwareRequired',
+                "allowEditing": false,
+                "caption":      lang.SOFTWARE_REQUIRED
             },
             {
-                "alignment": 'center',
-                "dataField": 'softwareCscName',
-                "caption":   lang.SOFTWARE_NAME
+                "alignment":    'center',
+                "dataField":    'softwareType',
+                "allowEditing": false,
+                "caption":      lang.SOFTWARE_TYPE
             },
             {
-                "alignment": 'center',
-                "dataField": 'softwareVersion',
-                "caption":   lang.SOFTWARE_VERSION
+                "alignment":    'center',
+                "dataField":    'softwareCscName',
+                "allowEditing": userCanEdit,
+                "caption":      lang.SOFTWARE_NAME
             },
             {
-                "alignment": 'center',
-                "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE
+                "alignment":    'center',
+                "dataField":    'softwareVersion',
+                "allowEditing": userCanEdit,
+                "caption":      lang.SOFTWARE_VERSION
             },
             {
-                "alignment": 'center',
-                "dataField": 'llComponentFindNumber',
-                "caption":   lang.COMPONENT_FIND_NUMBER
+                "alignment":    'center',
+                "dataField":    'itemType',
+                "allowEditing": false,
+                "caption":      lang.ITEM_TYPE
             },
             {
-                "alignment": 'center',
-                "dataField": 'llComponentLnNumber',
-                "caption":   lang.COMPONENT_LINE_NUMBER
+                "alignment":    'center',
+                "dataField":    'llComponentFindNumber',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_FIND_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'llComponentType',
-                "caption":   lang.COMPONENT_TYPE
+                "alignment":    'center',
+                "dataField":    'llComponentLnNumber',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_LINE_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'llComponentRelease',
-                "caption":   lang.COMPONENT_RELEASED
+                "alignment":    'center',
+                "dataField":    'llComponentType',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_TYPE
             },
             {
-                "alignment": 'center',
-                "dataType":  "date",
-                "dataField": 'llComponentReleaseDate',
-                "caption":   lang.COMPONENT_RELEASE_DATE
+                "alignment":    'center',
+                "dataField":    'llComponentRelease',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_RELEASED
             },
             {
-                "alignment": 'center',
-                "dataField": 'llComponentBomConfigId',
-                "caption":   lang.BOM_CONFIGURATION_ID
+                "alignment":    'center',
+                "dataType":     "date",
+                "dataField":    'llComponentReleaseDate',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_RELEASE_DATE
             },
             {
-                "alignment": 'center',
-                "dataField": 'llMakeBuy',
-                "caption":   lang.MAKE_OR_BUY
+                "alignment":    'center',
+                "dataField":    'llComponentBomConfigId',
+                "allowEditing": false,
+                "caption":      lang.BOM_CONFIGURATION_ID
             },
             {
-                "alignment": 'center',
-                "dataType":  "date",
-                "dataField": 'llEffectStartDate',
-                "caption":   lang.COMPONENT_EFFECTIVE_START_DATE
+                "alignment":    'center',
+                "dataField":    'llMakeBuy',
+                "allowEditing": false,
+                "caption":      lang.MAKE_OR_BUY
             },
             {
-                "alignment": 'center',
-                "dataType":  "date",
-                "dataField": 'llEffectEndDate',
-                "caption":   lang.COMPONENT_EFFECTIVE_END_DATE
+                "alignment":    'center',
+                "dataType":     "date",
+                "dataField":    'llEffectStartDate',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_EFFECTIVE_START_DATE
             },
             {
-                "alignment": 'center',
-                "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "alignment":    'center',
+                "dataType":     "date",
+                "dataField":    'llEffectEndDate',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_EFFECTIVE_END_DATE
             },
             {
-                "alignment": 'center',
-                "dataField": 'concatenatedUid',
-                "caption":   lang.CONCATENATED_UID
+                "alignment":    'center',
+                "dataField":    'storedUid',
+                "allowEditing": false,
+                "caption":      lang.STORED_UID
             },
             {
-                "alignment": 'center',
-                "dataField": 'lifeCycleDuration',
-                "caption":   lang.LIFE_CYCLE_DURATION
+                "alignment":    'center',
+                "dataField":    'concatenatedUid',
+                "allowEditing": false,
+                "caption":      lang.CONCATENATED_UID
             },
             {
-                "alignment": 'center',
-                "dataField": 'timeControlledItem',
-                "caption":   lang.TIME_CONTROLLED_ITEM
+                "alignment":    'center',
+                "dataField":    'lifeCycleDuration',
+                "allowEditing": false,
+                "caption":      lang.LIFE_CYCLE_DURATION
             },
             {
-                "alignment": 'center',
-                "dataField": 'lineReplaceableUnit',
-                "caption":   lang.LINE_REPLACEABLE_UNIT
+                "alignment":    'center',
+                "dataField":    'timeControlledItem',
+                "allowEditing": false,
+                "caption":      lang.TIME_CONTROLLED_ITEM
             },
             {
-                "alignment": 'center',
-                "dataField": 'customerReportable',
-                "caption":   lang.CUSTOMER_REPORTABLE
+                "alignment":    'center',
+                "dataField":    'lineReplaceableUnit',
+                "allowEditing": false,
+                "caption":      lang.LINE_REPLACEABLE_UNIT
             },
             {
-                "alignment": 'center',
-                "dataField": 'llCustCode',
-                "caption":   lang.CUSTOMER_CODE
+                "alignment":    'center',
+                "dataField":    'customerReportable',
+                "allowEditing": false,
+                "caption":      lang.CUSTOMER_REPORTABLE
             },
             {
-                "alignment": 'center',
-                "dataField": 'rawUid',
-                "caption":   lang.RAW_UID
+                "alignment":    'center',
+                "dataField":    'llCustCode',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.CUSTOMER_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'uidConfirmed',
-                "caption":   lang.UID_CONFIRMED
+                "alignment":    'center',
+                "dataField":    'rawUid',
+                "allowEditing": false,
+                "caption":      lang.RAW_UID
             },
             {
-                "alignment": 'center',
-                "dataType":  "date",
-                "dataField": 'dateConfirmed',
-                "caption":   lang.DATE_UID_CONFIRMED
+                "alignment":    'center',
+                "dataField":    'uidConfirmed',
+                "allowEditing": false,
+                "caption":      lang.UID_CONFIRMED
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoConfirmed',
-                "caption":   lang.UID_CONFIRMED_BY
+                "alignment":    'center',
+                "dataType":     "date",
+                "dataField":    'dateConfirmed',
+                "allowEditing": false,
+                "caption":      lang.DATE_UID_CONFIRMED
             },
             {
-                "alignment": 'center',
-                "dataField": 'buildComment',
-                "caption":   lang.BUILD_COMMENT
+                "alignment":    'center',
+                "dataField":    'whoConfirmed',
+                "allowEditing": false,
+                "caption":      lang.UID_CONFIRMED_BY
             },
             {
-                "alignment": 'center',
-                "dataField": 'componentRev',
-                "caption":   lang.COMPONENT_REVISION
+                "alignment":    'center',
+                "dataField":    'buildComment',
+                "allowEditing": userCanEdit,
+                "caption":      lang.BUILD_COMMENT
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "alignment":    'center',
+                "dataField":    'componentRev',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_REVISION
             },
             {
-                "alignment": 'center',
-                "dataType":  "date",
-                "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED
-            },           
-            {
-                "alignment": 'center',
-                "dataField": 'qaConfirmed',
-                "caption":   lang.CONFIRMED
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "allowEditing": false,
+                "caption":      lang.REVISED_BY
             },
             {
-                "alignment": 'center',
-                "dataType":  "date",
-                "dataField": 'dateQaConfirmed',
-                "caption":   lang.DATE_CONFIRMED
+                "alignment":    'center',
+                "dataType":     "date",
+                "dataField":    'dateModified',
+                "allowEditing": false,
+                "caption":      lang.DATE_REVISED
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoQaConfirmed',
-                "caption":   lang.CONFIRMED_BY
+                "alignment":    'center',
+                "dataField":    'qaConfirmed',
+                "allowEditing": false,
+                "caption":      lang.CONFIRMED
             },
             {
-                "alignment": 'center',
-                "dataField": 'supplier',
-                "caption":   lang.SUPPLIER
+                "alignment":    'center',
+                "dataType":     "date",
+                "dataField":    'dateQaConfirmed',
+                "allowEditing": false,
+                "caption":      lang.DATE_CONFIRMED
             },
             {
-                "alignment": 'center',
-                "dataField": 'exeternallyManaged',
-                "caption":   lang.EXTERNALLY_MANAGED
+                "alignment":    'center',
+                "dataField":    'whoQaConfirmed',
+                "allowEditing": false,
+                "caption":      lang.CONFIRMED_BY
             },
             {
-                "alignment": 'center',
-                "dataField": 'faiNumber',
-                "caption":   lang.FAI_NUMBER
+                "alignment":    'center',
+                "dataField":    'supplier',
+                "allowEditing": userCanEdit,
+                "caption":      lang.SUPPLIER
             },
             {
-                "alignment": 'center',
-                "dataField": 'llPartPlanner',
-                "caption":   lang.PART_PLANNER
+                "alignment":    'center',
+                "dataField":    'externallyManaged',
+                "allowEditing": false,
+                "caption":      lang.EXTERNALLY_MANAGED
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'faiNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.FAI_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llPartPlanner',
+                "allowEditing": false,
+                "caption":      lang.PART_PLANNER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'phantomNextAssembly',
+                "allowEditing": false,
+                "caption":      lang.PHANTOM_NEXT_ASSEMBLY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ecpNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "caption":      lang.ECP_NUMBER
+            },
+            {
+                "alignment":                 'center',
+                "dataField":                 'operationCode',
+                "allowEditing":              false,
+                "visible":                   false,
+                "caption":                   lang.OPERATION_CODE
             }
+
         ];
         return columns;
     }

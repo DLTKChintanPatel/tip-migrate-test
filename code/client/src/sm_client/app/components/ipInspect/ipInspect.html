@@ -195,7 +195,7 @@
 </div>
 
 <!-- IP Inspection History/NC History Modal -->
-<div class="modal" id="historyModal" tabIndex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="historyModal" tabIndex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
         <div class="modal-content">
             <div class="modal-body">
@@ -212,6 +212,32 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-md btn-sm btn-primary" ng-click="vm.continueSaveNewIpRecord()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- IP/NC History -->
+<div class="modal" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row" ng-if="vm.displayIPInspectList">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.ipInspectGridContainer" gridconfig="vm.ipInspectGridConfig" results="vm.ipInspectGridData" gridcanedit="false"></tipgrid>
+                    </div>
+                </div>
+                <div class="row" ng-if="vm.displayNCList">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncGridData" gridcanedit="false"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.continueSaveNewIpRecord()" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
