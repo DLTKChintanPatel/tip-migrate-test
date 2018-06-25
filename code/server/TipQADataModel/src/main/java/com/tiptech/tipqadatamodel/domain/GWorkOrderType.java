@@ -15,8 +15,10 @@ public class GWorkOrderType  implements java.io.Serializable {
      private String workOrderTypeDesc;
      private String autoAssignSerialNumbers;
      private String RStatus;
+     private String suppressAutoCreateTc;
 
     public GWorkOrderType() {
+        super();
     }
 
 	
@@ -79,7 +81,13 @@ public class GWorkOrderType  implements java.io.Serializable {
         this.RStatus = RStatus;
     }
 
+    public String getSuppressAutoCreateTc() {
+        return suppressAutoCreateTc;
+    }
 
+    public void setSuppressAutoCreateTc(String suppressAutoCreateTc) {
+        this.suppressAutoCreateTc = suppressAutoCreateTc;
+    }
 
 
 }
