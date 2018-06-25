@@ -849,6 +849,11 @@ class DataService {
             return this.doPut( 'traceableConfiguration/configurationApplyChanges', saveRequest );
         }
     }
+    
+    updateTcLowerLevel ( params ) {
+        return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
+    }
+
     inspectionUnlock ( qryParms ) {
         return this.doSyncPut( 'Inspection/Unlock', qryParms, true );
     }
