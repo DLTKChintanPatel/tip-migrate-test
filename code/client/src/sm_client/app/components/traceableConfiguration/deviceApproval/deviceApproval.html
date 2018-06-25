@@ -17,7 +17,7 @@
         <div class="col-sm-3" ng-show="vm.isSerialized">
             <div  style="display:inline">
                 <label for="txtSerialNumber" class='input-sm'>{{ vm.vari[0].SERIAL_NUMBER }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.ulSerialNumber"  id="txtSerialNumber">
+                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.traceableconfigurationdomain.snUpperLevel.ulSerialNumber"  id="txtSerialNumber" readonly>
             </div>
         </div>
         <div class="col-sm-3">
@@ -25,13 +25,13 @@
                 <!-- <label for="txtOperation" class='input-sm'>{{ vm.vari[0].OPERATION_CODE }}:</label>
                 <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.ulOperation"  id="txtOperation"> -->
                 <label for="txtWorkOrder" class='input-sm'>{{ vm.vari[0].WORK_ORDER }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.workOrder"  id="txtWorkOrder">
+                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.traceableconfigurationdomain.snUpperLevel.workOrder"  id="txtWorkOrder" readonly>
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
                 <label for="txtPartNum" class='input-sm'>{{ vm.vari[0].PART_NUMBER }}:</label>
-                <input type="text"  ng-model="vm.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum">
+                <input type="text"  ng-model="vm.traceableconfigurationdomain.snUpperLevel.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly>
             </div>
         </div>
     </div>
@@ -39,25 +39,25 @@
         <div class="col-sm-3">
             <div style="display:inline">
                 <label for="txtLotCode" class='input-sm'>{{ vm.vari[0].LOT_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.ulLotCode"  id="txtLotCode">
+                <input type="text" class="form-control input-sm" ng-model="vm.traceableconfigurationdomain.snUpperLevel.ulLotCode"  id="txtLotCode" readonly>
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
                 <label for="txtDateCode" class='input-sm'>{{ vm.vari[0].DATE_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.ulDateCode"  id="txtDateCode">
+                <input type="text" class="form-control input-sm" ng-model="vm.traceableconfigurationdomain.snUpperLevel.ulDateCode"  id="txtDateCode" readonly>
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
                 <label for="txtHeatCode" class='input-sm'>{{ vm.vari[0].HEAT_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.ulHeatCode"  id="txtHeatCode">
+                <input type="text" class="form-control input-sm" ng-model="vm.traceableconfigurationdomain.snUpperLevel.ulHeatCode"  id="txtHeatCode" readonly>
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
                 <label for="txtTraceCode" class='input-sm'>{{ vm.vari[0].TRACE_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.ulTraceCode"  id="txtTraceCode">
+                <input type="text" class="form-control input-sm" ng-model="vm.traceableconfigurationdomain.snUpperLevel.ulTraceCode"  id="txtTraceCode" readonly>
             </div>
         </div>
     </div>
@@ -115,7 +115,7 @@
     </div>
 </div>
 
-<!-- Prevent Modal -->
+<!-- Warning Modal -->
 <div class="modal2" id="warningModalDeviceAppr" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
