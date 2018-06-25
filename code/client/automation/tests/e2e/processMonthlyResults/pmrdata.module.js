@@ -1,9 +1,18 @@
 'use strict';
-var datapath = '../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-module.exports = {
-    PMR001: require(datapath + 'pmr001.module.js'),
-    PMR002: require(datapath + 'pmr002.module.js'),
-    PMR004: require(datapath + 'pmr004.module.js'),
-    PMR005: require(datapath + 'pmr005.module.js'),
-    PMR006: require(datapath + 'pmr006.module.js')
-}
+//This module dynamically adds any .module.js files in the appropriate data directory for the database and user
+// you are using for testing so that any tests that rely on nonexistent datasets will be gracefully skipped.
+
+//FileSystemTools starts at project base directory for some reason, so "datapath" must be set accordingly:
+var datapath = './data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var fsTools = require('../../../tools/FileSystemTools.js');
+var fileExtension = '.module.js';
+var filesToExport = {};
+var dataSets = fsTools.fromDir(datapath,fileExtension);
+dataSets.forEach(function(dataFile) {
+    var name = dataFile.slice(datapath.length-2,-fileExtension.length);
+    name = name.toUpperCase();
+    console.log('Exporting data set: ',name);
+    //Because datapath must be set by base directory of project, must add three ../ to make the require statement work properly...
+    filesToExport[name] = require('../../../'+dataFile);
+});
+module.exports = filesToExport;

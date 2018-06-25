@@ -1,7 +1,7 @@
 {
   // http://eslint.org/docs/rules/
   "parserOptions": {
-        "ecmaVersion": 6,
+        "ecmaVersion": 9,
         "sourceType": "module"
   },
   "env": {
