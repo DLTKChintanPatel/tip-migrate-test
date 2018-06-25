@@ -207,9 +207,9 @@ public class ItemDAO extends BaseDAO {
         SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
         return snUpperLevel;
     }
-
-    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
-        StringBuilder sb = new StringBuilder(200);
+    
+    private StringBuilder getLowerLevelResponseSelect() {
+        StringBuilder sb = new StringBuilder(512);
         sb.append(" SELECT SN_LOWER_LEVEL.LL_ULSN, SN_LOWER_LEVEL.LL_SERIAL_NUMBER, SN_LOWER_LEVEL.LL_PART_NUMBER, ");
         sb.append(" SN_LOWER_LEVEL.LL_CUST_CODE, SN_LOWER_LEVEL.LLSN, SN_LOWER_LEVEL.LL_PART_REVISION, ");
         sb.append(" SN_LOWER_LEVEL.UL_REV, SN_LOWER_LEVEL.RISN, SN_LOWER_LEVEL.LL_CUST_MTSN, SN_LOWER_LEVEL.LL_REF_DESIGNATOR, ");
@@ -235,11 +235,47 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL.DRAWING_NUMBER, SN_LOWER_LEVEL.SUPPLIER, SN_LOWER_LEVEL.FAI_NUMBER, ");
         sb.append(" SN_LOWER_LEVEL.CUSTOMER_REPORTABLE, SN_LOWER_LEVEL.LL_PART_PLANNER, SN_LOWER_LEVEL.PHANTOM_NEXT_ASSEMBLY, ");
         sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC, SN_LOWER_LEVEL.TOTAL_QUANTITY, ");
-        sb.append(" G_ITEM_MASTER.PART_CRITICALITY_CODE, G_ITEM_MASTER.EXTERNALLY_MANAGED ");
+        sb.append(" G_ITEM_MASTER.PART_CRITICALITY_CODE, G_ITEM_MASTER.EXTERNALLY_MANAGED, ");
+        sb.append(" SN_TRANS_CURR.LAST_OPERATION, SN_TRANS_CURR.STEP_ORDER, SN_TRANS_CURR.STEP_ORDER_SUB  ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN G_ITEM_MASTER ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)  ");
-        sb.append("        AND (SN_LOWER_LEVEL.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
+        sb.append("        AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
+        sb.append(" LEFT JOIN SN_TRANS_CURR ");
+        sb.append("        ON (SN_TRANS_CURR.PART_NUMBER = SN_LOWER_LEVEL.LL_PART_NUMBER) " );
+        sb.append("        AND (SN_TRANS_CURR.SERIALNUM = SN_LOWER_LEVEL.LL_SERIAL_NUMBER) " );
+        sb.append("        AND (SN_TRANS_CURR.BUSINESS_UNIT = SN_LOWER_LEVEL.BUSINESS_UNIT) " );
+        return sb;
+    }
+    
+    public List<LowerLevelResponseDTO> getSnLowerAudit(String businessUnit, Long ulsn, String partNumber, List<String> businessUnitList ) {
+        StringBuilder sb = getLowerLevelResponseSelect();
+        
+        sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :ulsn  ");
+        sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :bu ");
+        sb.append("   AND SN_LOWER_LEVEL.LL_PART_NUMBER = :part ");
+        sb.append(" ORDER BY SN_LOWER_LEVEL.UL_REV DESC ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("bu", businessUnit);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
+        query.setParameter("ulsn", ulsn);
+        query.setParameter("part", partNumber);
+
+        //Execute query and get lowerLevelResponseDTO:
+        List<Object[]> queryResponseList = query.list();
+        List<LowerLevelResponseDTO> lowerLevelResponseDTO = new ArrayList();
+        //Convert query lowerLevelResponseDTO to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            lowerLevelResponseDTO.add(new LowerLevelResponseDTO(queryResponse));
+        }
+        return lowerLevelResponseDTO;
+    }
+
+    public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
+        StringBuilder sb = getLowerLevelResponseSelect();
+        
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
         sb.append("   AND SN_LOWER_LEVEL.UL_REV = :UL_REV ");
         sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :BUSINESS_UNIT ");
@@ -488,14 +524,15 @@ public class ItemDAO extends BaseDAO {
         return configCount;
     }
 
-    public List<GWorkOrdersPickList> getPickListValues(String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
+    public List<GWorkOrdersPickList> getPickListValues( String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
+        logger.debug("workOrder: " + workOrder);
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("component", llPartNumber));
         if(!StringHelper.isNullorEmpty(llComponentBomConfigID)) {
-            cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
+            cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigID));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));

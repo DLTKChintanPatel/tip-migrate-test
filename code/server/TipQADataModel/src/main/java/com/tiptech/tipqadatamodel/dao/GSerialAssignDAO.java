@@ -149,7 +149,7 @@ public class GSerialAssignDAO {
         return records;
     }
 
-    public List<String> getGSerailUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
+    public List<String> getGSerialUnassigned(String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SERIALNUM " +
                     " FROM G_SERIAL_ASSIGN " +
@@ -274,7 +274,7 @@ public class GSerialAssignDAO {
         return false;
     }
     
-    public GSerialAssign getGSerialAssignRecords(String serialnum,String partNumber, String businessUnit){
+    public GSerialAssign getGSerialAssignRecord(String serialnum,String partNumber, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GSerialAssign.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));

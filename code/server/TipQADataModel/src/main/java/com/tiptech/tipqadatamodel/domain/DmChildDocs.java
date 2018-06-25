@@ -23,6 +23,7 @@ public class DmChildDocs  implements java.io.Serializable {
      private String ownedByParent;
 
     public DmChildDocs() {
+        super();
     }
 
 	

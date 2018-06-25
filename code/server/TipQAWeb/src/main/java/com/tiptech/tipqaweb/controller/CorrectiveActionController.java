@@ -5,17 +5,19 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -63,7 +65,6 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import static com.tiptech.tipqaweb.controller.SupplierPerformanceController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -675,6 +676,38 @@ public class CorrectiveActionController {
         } catch (Exception e) {
             response = new caPwAdminResponseDTO();
             //System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/verify", method = RequestMethod.PUT)
+    public @ResponseBody
+    CorrectiveActionVerifyResponseDTO verifyCorrectiveAction(@RequestBody CorrectiveActionVerifyRequestDTO req) {
+        CorrectiveActionVerifyResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = correctiveActionService.verifyCorrectiveAction(req);
+            }
+        } catch(Exception e) {
+            response = new CorrectiveActionVerifyResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/insertLinkedDocument", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaLinkedDocumentInsertResponseDTO insertCaLinkedDocument(@RequestBody CaLinkedDocumentInsertRequestDTO req) {
+        CaLinkedDocumentInsertResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = correctiveActionService.insertCaLinkedDocument(req);
+            }
+        } catch(Exception e) {
+            response = new CaLinkedDocumentInsertResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -15,7 +15,6 @@ public class SerialAssignRequestDTO extends RequestDTO {
     private String operator;
     private String partNumber;
     private String partRevision;
-    private Boolean isAutoAssign;
     private Long lotQuantity;
     private boolean userAcceptedAllWarnings;
     private List<GSerialAssignDTO> serialAssignments;
@@ -76,14 +75,6 @@ public class SerialAssignRequestDTO extends RequestDTO {
 //            message.append( serialAssignments );
 //        }
         return message;
-    }
-
-    public Boolean getIsAutoAssign() {
-        return isAutoAssign;
-    }
-
-    public void setIsAutoAssign(Boolean isAutoAssign) {
-        this.isAutoAssign = isAutoAssign;
     }
 
     public Long getLotQuantity() {
