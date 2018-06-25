@@ -30,6 +30,9 @@ public class LowerConfigurationDTO {
     private boolean isInserted;
     private BigDecimal totalQuantity;
     private boolean validateLotCode;
+    private String qaConfirmed;
+    private String whoQaConfirmed;
+    private String dateQaConfirmed;
 
     public boolean isValidateLotCode() {
         return validateLotCode;
@@ -230,9 +233,59 @@ public class LowerConfigurationDTO {
         this.totalQuantity = totalQuantity;
     }
 
+    public String getQaConfirmed() {
+        return qaConfirmed;
+    }
+
+    public void setQaConfirmed(String qaConfirmed) {
+        this.qaConfirmed = qaConfirmed;
+    }
+
+    public String getWhoQaConfirmed() {
+        return whoQaConfirmed;
+    }
+
+    public void setWhoQaConfirmed(String whoQaConfirmed) {
+        this.whoQaConfirmed = whoQaConfirmed;
+    }
+
+    public String getDateQaConfirmed() {
+        return dateQaConfirmed;
+    }
+
+    public void setDateQaConfirmed(String dateQaConfirmed) {
+        this.dateQaConfirmed = dateQaConfirmed;
+    }
+    
     @Override
     public String toString() {
-        return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber + ", lotCode=" + lotCode + ", heatCode=" + heatCode + ", llQuantity=" + llQuantity + ", llPartNumber=" + llPartNumber + ", partDesc=" + partDesc + ", llRefDesignator=" + llRefDesignator + ", llDesignRevision=" + llDesignRevision + ", llCustMtsn=" + llCustMtsn + ", attachmentGrp=" + attachmentGrp + ", llOrder=" + llOrder + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByHeatCode=" + traceByHeatCode + ", llUlsn=" + llUlsn + ", llsn=" + llsn + ", ulRev=" + ulRev + ", llcustText=" + llcustText + ", isTextRevised=" + isTextRevised + ", llComponentBomConfigId=" + llComponentBomConfigId + ", isDeleted=" + isDeleted + ", isModified=" + isModified + ", isInserted=" + isInserted + ", totalQuantity=" + totalQuantity + '}';
+        return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber +
+                ", lotCode=" + lotCode +
+                ", heatCode=" + heatCode +
+                ", llQuantity=" + llQuantity +
+                ", llPartNumber=" + llPartNumber +
+                ", partDesc=" + partDesc +
+                ", llRefDesignator=" + llRefDesignator +
+                ", llDesignRevision=" + llDesignRevision +
+                ", llCustMtsn=" + llCustMtsn +
+                ", attachmentGrp=" + attachmentGrp +
+                ", llOrder=" + llOrder +
+                ", traceBySerialNumber=" + traceBySerialNumber +
+                ", traceByLotCode=" + traceByLotCode +
+                ", traceByHeatCode=" + traceByHeatCode +
+                ", llUlsn=" + llUlsn +
+                ", llsn=" + llsn +
+                ", ulRev=" + ulRev +
+                ", llcustText=" + llcustText +
+                ", isTextRevised=" + isTextRevised +
+                ", llComponentBomConfigId=" + llComponentBomConfigId +
+                ", isDeleted=" + isDeleted +
+                ", isModified=" + isModified +
+                ", isInserted=" + isInserted +
+                ", totalQuantity=" + totalQuantity +
+                ", qaConfirmed=" + qaConfirmed +
+                ", whoQaConfirmed=" + whoQaConfirmed + 
+                ", dateQaConfirmed=" + dateQaConfirmed + '}';
     }
 
     @Override
@@ -263,6 +316,9 @@ public class LowerConfigurationDTO {
         hash = 53 * hash + (this.isInserted ? 1 : 0);
         hash = 53 * hash + Objects.hashCode(this.totalQuantity);
         hash = 53 * hash + (this.validateLotCode ? 1 : 0);
+        hash = 53 * hash + Objects.hashCode(this.qaConfirmed);
+        hash = 53 * hash + Objects.hashCode(this.whoQaConfirmed);
+        hash = 53 * hash + Objects.hashCode(this.dateQaConfirmed);
         return hash;
     }
 

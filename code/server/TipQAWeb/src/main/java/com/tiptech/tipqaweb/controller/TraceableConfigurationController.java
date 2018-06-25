@@ -31,6 +31,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDT
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
@@ -287,6 +289,21 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new TraceableConfigurationApplyChangesResponseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+    
+    @RequestMapping(value = "/traceableConfiguration/updateLowerLevel", method = RequestMethod.PUT)
+    public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(@RequestBody TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO) throws Exception {
+        TraceableConfigurationUpdateLowerLevelResponseDTO responseDTO = null;
+        try {
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = traceableConfigurationListService.updateLowerLevel(requestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new TraceableConfigurationUpdateLowerLevelResponseDTO();
             responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;

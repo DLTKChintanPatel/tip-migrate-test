@@ -51,6 +51,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
@@ -509,6 +511,67 @@ public class TraceableConfigurationListService {
         return response;
     }
     
+    public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO) throws SQLException, Exception {
+        TraceableConfigurationUpdateLowerLevelResponseDTO response = new TraceableConfigurationUpdateLowerLevelResponseDTO();
+
+        SnUpperLevel oldSnUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+        if (oldSnUpperLevel == null) {
+            response.setSuccess("F");
+            response.setErrorMessage("No old upper level found.");
+            return response;
+        }
+        BigDecimal UlRev = oldSnUpperLevel.getUlRev();
+        oldSnUpperLevel.setRStatus(("I"));
+        itemDAO.saveSnUpperLevel(oldSnUpperLevel);
+
+        SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+        BeanUtils.copyProperties(newSnUpperLevel, oldSnUpperLevel);
+        newSnUpperLevel.setRStatus(("A"));
+        
+        UlRev = UlRev.add(new BigDecimal("0.001"));
+
+        newSnUpperLevel.setUlRev(UlRev);
+        newSnUpperLevel.setWhoModified(requestDTO.getLoginId());
+        Date now = dateUtils.getCurrentDBDate();
+        newSnUpperLevel.setDateConfirmed(now);
+        newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
+        newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
+        itemDAO.saveSnUpperLevel(newSnUpperLevel);
+
+        if (requestDTO.getLowerConfigurationList() != null) {
+            List<LowerConfigurationDTO> responseConfigList = new ArrayList();
+            for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
+                LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
+                lowerConfigurationDTO.setUlRev(UlRev);
+                lowerConfigurationDTO.setIsModified(true);
+                SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
+                SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                BeanUtils.copyProperties(newSnLowerLevel, oldSnLowerLevel);
+                BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
+                if (isNull(lowerConfigurationDTO.isIsTextRevised())) {
+                    throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                }
+                if (lowerConfigurationDTO.isIsTextRevised()) {
+                    newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
+                }
+                newSnLowerLevel.setWhoModified(requestDTO.getLoginId());  //mob 7/15/16 #33126: Added missing assignment.
+                newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
+                BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
+                responseConfigList.add(responseConfig);
+
+                //Insert old revision back into table for history - audit trail.
+                long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
+                oldSnLowerLevel.setLlsn(llsn);
+                oldSnLowerLevel.setSnLowerLevelPk(0);  //Force insert of new row.
+                traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(oldSnLowerLevel);
+            }
+            response.setLowerConfigurationList(responseConfigList);
+        }
+        
+        response.setSuccess("T");
+        return response;
+    }
     
     private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
         if (lowerConfigDTOList != null && !lowerConfigDTOList.isEmpty()) {
