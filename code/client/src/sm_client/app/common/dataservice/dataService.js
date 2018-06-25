@@ -2761,6 +2761,10 @@ class DataService {
         return this.doPut( 'tc/get', params );
     }
 
+    createTc ( params ) {
+        return this.doPut( 'tc/create', params );
+    }
+
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
     }
@@ -2902,9 +2906,6 @@ class DataService {
 
     getTraceableIndenturedLists ( params ) {
         return this.doPut( '/getTraceableIndenturedLists', params );
-    }
-    createTraceableConfiguration ( params ) {
-        return this.doPut( '/tc/create', params );
     }
 
     updateGSerialAssign ( params ) {
