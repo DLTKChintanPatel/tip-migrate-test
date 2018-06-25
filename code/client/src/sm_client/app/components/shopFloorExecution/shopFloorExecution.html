@@ -776,7 +776,7 @@
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount==0 || !vm.witnessAuthenticated || vm.assignedSerialNumbers.length == 0" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
                     <div class="col-sm-4" style="padding-top:25px">
-                        <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
+                        <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated && vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
                         <button type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
         </div>
     </div>
