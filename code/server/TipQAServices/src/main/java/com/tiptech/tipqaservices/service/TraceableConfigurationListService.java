@@ -21,11 +21,12 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
@@ -282,7 +283,7 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
     
-    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException {
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO response = new TcCreateResponseDTO();
         //TODO create TC
         
@@ -295,8 +296,26 @@ public class TraceableConfigurationListService {
             return responseDTO;
         }
 		
-		List<String> serialNumberList = requestDTO.getSerialNumberList();
+        List<String> serialNumberList = requestDTO.getSerialNumberList();
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
+        if("T".equals(requestDTO.getUseTraceBom())){
+            //Create lower level if BOM exist
+            SnLowerLevel snLowerLevel = new SnLowerLevel();
+            List<SnBomUpper> bomUpperLevelList = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), requestDTO.getBusinessUnit());
+            
+            for(SnBomUpper bomUpperLevel:bomUpperLevelList ){
+                List<SnBomLower> bomLowerList = itemDAO.getsnBomLower(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+                for(SnBomLower bomLower: bomLowerList ){
+                    BeanUtils.copyProperties(snLowerLevel, bomLower);
+                    snLowerLevel.setUidConfirmed("F");
+                    snLowerLevel.setAllowRevDifference("F");
+                    snLowerLevel.setWhoModified(requestDTO.getLoginId());
+                    snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                    snLowerLevel.setQaConfirmed("F");
+                    itemDAO.saveSnLowerLevel(snLowerLevel);
+                }
+            }
+        }
         if(!serialNumberList.isEmpty()){
             for(int i = 0; i < serialNumberList.size(); i++){
                 boolean success = false;
@@ -307,9 +326,7 @@ public class TraceableConfigurationListService {
                 success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
                 snUpperLevelList.add(snUpperLevel);
             }
-            if("T".equals(requestDTO.getUseTraceBom())){
-                //Create lower level if BOM exist
-            }
+
         }
         
         return response;

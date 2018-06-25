@@ -303,7 +303,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSerialAssignAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWitnessTrans.hbm.xml"/>
-		<mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomPopup.hbm.xml"/> 
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnCustomPopup.hbm.xml"/> 
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDepartments.hbm.xml"/>       
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmPwadmin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmType.hbm.xml"/>
@@ -314,5 +314,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDmItemMasterRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmChildDocs.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmChildDocsHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnBomUpper.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnBomLower.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
