@@ -14,7 +14,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository( value = "TestInspectListDAO" )
 @Transactional
 public class TestInspectListDAO extends BaseDAO {
 

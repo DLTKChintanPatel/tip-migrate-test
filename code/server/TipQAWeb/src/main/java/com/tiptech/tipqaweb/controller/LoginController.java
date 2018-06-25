@@ -1,16 +1,9 @@
 package com.tiptech.tipqaweb.controller;
 
-import java.io.File;
-import java.io.FilenameFilter;
-import java.io.FileInputStream;
-import java.util.Enumeration;
-import java.util.Properties;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
@@ -35,7 +28,6 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -122,50 +114,7 @@ public class LoginController {
 
     @RequestMapping(value = "/authorize", method = RequestMethod.PUT)
     public Object authorization(@RequestBody String client, HttpServletRequest request) throws FileNotFoundException, IOException{
-        logger.info("client :"+client); 
-
-        String securityFilePath = context.getRealPath("");
-        logger.info("path: "+securityFilePath +File.separator+ "WEB-INF"+File.separator);
-        File file = new File(securityFilePath + File.separator+"WEB-INF"+File.separator+"security.properties");
-        if(!file.exists()){            
-            try {
-                file.createNewFile();
-                PrintWriter writer = new PrintWriter(file.getAbsoluteFile());
-                String props= "#Select authentication provider\n" +
-                              "TIP_AUTHENTICATION = True\n" +
-                              "THIRD_PARTY_AUTHENTICATION = False\n"+
-                        "SAML_AUTHENTICATION = FALSE\n" +
-                        "\n" +
-                        "#Uncomment below line and enter URL if third party authentication is enabled\n" +
-                        "#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/"; 
-                writer.print(props);
-                writer.close();
-                logger.info("New file has been created at : "+securityFilePath);
-            } catch (FileNotFoundException e) {
-                logger.error("Error: "+e.getMessage());
-            }
-        }
-            
-        FileInputStream fileInput = new FileInputStream(file);
-        Properties properties = new Properties();
-        properties.load(fileInput);
-        try {    
-            ObjectMapper mapper = new ObjectMapper();
-            ArrayNode arrayNode = mapper.createArrayNode();
-            ObjectNode objectNode1 = mapper.createObjectNode();
-            Enumeration enuKeys = properties.keys();
-            while (enuKeys.hasMoreElements()) {
-                String key = (String) enuKeys.nextElement();
-                String value = properties.getProperty(key).toUpperCase();
-                logger.info("Key :"+key+"Value :"+value);
-                objectNode1.put(key, value);
-            }                
-            arrayNode.add(objectNode1);
-            return arrayNode;
-        } catch (Throwable e) {
-            logger.info("Error :" +e);
-            return "Error";
-        }
+        return PropertyUtil.getSystemPropertyObjectAsJSON(context.getRealPath(""));
     }
     @RequestMapping(value = "/sfs/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sfsGetUser(HttpServletRequest request) {
@@ -427,50 +376,8 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException{ 
-
-            String extention = languageDTO.getLanguage();
-            String propFile;
-            String contextPath = context.getRealPath("");
-            logger.info("Language file path: "+contextPath +File.separator+ "WEB-INF"+File.separator+"lang"+File.separator);
-            String dir = contextPath + File.separator+"WEB-INF"+File.separator+"lang"+File.separator;
-
-            File dirObj = new File(dir);
-            
-            File[] fileList = dirObj.listFiles(new FilenameFilter() { 
-                     public boolean accept(File dirObj, String filename)
-                          { return filename.equals("language.properties."+extention); }
-            } );
-
-            if(fileList.length > 0){
-                propFile = fileList[0].getName();
-            }
-            else{
-                propFile = "language.properties.en_US";
-            }
-
-            File file = new File(dir+propFile);
-            Properties properties;
-            FileInputStream fileInput = new FileInputStream(file);
-            properties = new Properties();
-            properties.load(fileInput);
-        try {    
-            ObjectMapper mapper = new ObjectMapper();
-            ArrayNode arrayNode = mapper.createArrayNode();
-            String path = file.getAbsolutePath();
-            ObjectNode objectNode1 = mapper.createObjectNode();
-            Enumeration enuKeys = properties.keys();
-            while (enuKeys.hasMoreElements()) {
-                 String key = (String) enuKeys.nextElement();
-                 String value = properties.getProperty(key);
-                 objectNode1.put(key, value);
-            }                
-		arrayNode.add(objectNode1);
-            return arrayNode;
-        } catch (Throwable e) {
-            System.out.println(languageDTO.toString());
-            return "Error";
-        }
+    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException { 
+            return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
    }
     //mob: Added logout to cleanup GAudit
 

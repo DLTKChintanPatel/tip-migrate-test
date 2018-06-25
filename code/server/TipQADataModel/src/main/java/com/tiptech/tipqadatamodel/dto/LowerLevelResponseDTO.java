@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 public class LowerLevelResponseDTO extends BaseDTO {
 
@@ -91,13 +92,23 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
+    
+    // from sn_trans_curr
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
 
     // from GItemMaster
     private String partDesc;
-    
     private BigDecimal totalQuantity;
     private String partCriticality;
-    private String exeternallyManaged;
+    private String externallyManaged;
+    
+    // pick lists
+    private List<String> serialNumList;
+    private List<String> lotCodeList;
+    private List<String> dateCodeList;
+    private List<String> heatCodeList;
     
     public LowerLevelResponseDTO(Object[] queryResult) {
         this.llUlsn = queryResult[0]!=null ? ((BigDecimal) queryResult[0]).longValue() : 0L;
@@ -176,7 +187,10 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.partDesc = (String) queryResult[73];
         this.totalQuantity = (BigDecimal)queryResult[74];
         this.partCriticality = (String)queryResult[75];
-        this.exeternallyManaged = (String)queryResult[76];
+        this.externallyManaged = (String)queryResult[76];
+        this.operationCode = (String)queryResult[77];
+        this.stepOrder = queryResult[78]!=null ?((BigDecimal)queryResult[78]).longValue() : null;
+        this.stepOrderSub = queryResult[79]!=null ?((BigDecimal)queryResult[79]).longValue() : null;
     }
 
     public long getSnLowerLevelPk() {
@@ -787,11 +801,68 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.partCriticality = partCriticality;
     }
 
-    public String getExeternallyManaged() {
-        return exeternallyManaged;
+    public String getExternallyManaged() {
+        return externallyManaged;
     }
 
-    public void setExeternallyManaged(String exeternallyManaged) {
-        this.exeternallyManaged = exeternallyManaged;
+    public void setExternallyManaged(String externallyManaged) {
+        this.externallyManaged = externallyManaged;
     }
+
+    public String getOperationCode () {
+        return operationCode;
+    }
+
+    public void setOperationCode ( String operationCode ) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder () {
+        return stepOrder;
+    }
+    
+    public void setStepOrder ( Long stepOrder ) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub () {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub ( Long stepOrderSub ) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public List<String> getSerialNumList () {
+        return serialNumList;
+    }
+
+    public void setSerialNumList ( List<String> serialNumList ) {
+        this.serialNumList = serialNumList;
+    }
+
+    public List<String> getLotCodeList () {
+        return lotCodeList;
+    }
+
+    public void setLotCodeList ( List<String> lotCodeList ) {
+        this.lotCodeList = lotCodeList;
+    }
+
+    public List<String> getDateCodeList () {
+        return dateCodeList;
+    }
+
+    public void setDateCodeList ( List<String> dateCodeList ) {
+        this.dateCodeList = dateCodeList;
+    }
+
+    public List<String> getHeatCodeList () {
+        return heatCodeList;
+    }
+
+    public void setHeatCodeList ( List<String> heatCodeList ) {
+        this.heatCodeList = heatCodeList;
+    }
+    
 }
