@@ -1351,7 +1351,7 @@ public class ShopFloorService {
     }
     
     public SuccessDTO saveSfeWitnessTrans(SFEWitnessTransSaveRequestDTO req) throws Exception{
-        long memoSave = memoService.saveMemo("G", req.getBusinessUnit(), req.getWitnessComments(), req.getWitnessCommentMtsn());
+        long memoSave = memoService.saveMemo("G", req.getBusinessUnit(), req.getWitnessComments(), null);
         req.setWitnessCommentMtsn(memoSave);
         SuccessDTO response = new SuccessDTO();
         response.setSuccess(shopFloorDAO.saveWitnessTrans(req));

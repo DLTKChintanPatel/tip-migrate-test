@@ -22,6 +22,7 @@ public class SFEWitnessTransRequestDTO extends BaseDTO{
     private Long quantity;
     private List<String> serialNums;
     private String witnessId;
+    private Long witnessAttachmentGroup;
 
     public boolean isIsSerialized() {
         return isSerialized;
@@ -94,6 +95,14 @@ public class SFEWitnessTransRequestDTO extends BaseDTO{
     public void setWitnessId(String WitnessId) {
         this.witnessId = WitnessId;
     }
+
+    public Long getWitnessAttachmentGroup() {
+        return witnessAttachmentGroup;
+    }
+
+    public void setWitnessAttachmentGroup(Long witnessAttachmentGroup) {
+        this.witnessAttachmentGroup = witnessAttachmentGroup;
+    }
     
-    
+
 }

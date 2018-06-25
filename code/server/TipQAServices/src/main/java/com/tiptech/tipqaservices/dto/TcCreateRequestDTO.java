@@ -22,13 +22,13 @@ public class TcCreateRequestDTO {
     private String dateCode;
     private String heatCode;
     private String traceCode;
-    private String serialNum;
     private String useTraceBom;
     private String usePickList;
     private String operationCode;
     private String ulComments;
     private String loginId;
     private String businessUnit;
+    private Boolean skipOperationCodeValidation;
 
     public String getWorkOrder() {
         return workOrder;
@@ -110,14 +110,6 @@ public class TcCreateRequestDTO {
         this.traceCode = traceCode;
     }
 
-    public String getSerialNum() {
-        return serialNum;
-    }
-
-    public void setSerialNum(String serialNum) {
-        this.serialNum = serialNum;
-    }
-
     public String getUseTraceBom() {
         return useTraceBom;
     }
@@ -166,6 +158,14 @@ public class TcCreateRequestDTO {
         this.businessUnit = businessUnit;
     }
 
+    public Boolean getSkipOperationCodeValidation() {
+        return skipOperationCodeValidation;
+    }
+
+    public void setSkipOperationCodeValidation(Boolean skipOperationCodeValidation) {
+        this.skipOperationCodeValidation = skipOperationCodeValidation;
+    }
+    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || getPartNumber() == null) {

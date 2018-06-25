@@ -29,5 +29,8 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <property name="suppressAutoCreateTc" type="string">
+      <column length="1" name="SUPPRESS_AUTO_CREATE_TC" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

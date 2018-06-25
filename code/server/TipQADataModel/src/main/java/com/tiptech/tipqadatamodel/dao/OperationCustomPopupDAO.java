@@ -8,7 +8,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository
+@Repository( value = "OperationCustomPopupDAO" )
 @Transactional
 public class OperationCustomPopupDAO extends BaseDAO{
     
