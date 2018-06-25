@@ -1,5 +1,7 @@
 package com.tiptech.tipqaservices.service;
 
+import com.habarisoft.scroogexhtml.ScroogeXHTML;
+import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -59,7 +61,8 @@ public class MemoService {
         
 
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
-            InputStream in = null;
+            InputStream inForText = null;
+            InputStream inForHtml = null;
             try {
                 BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
                 /**
@@ -69,26 +72,43 @@ public class MemoService {
                  * display the RTF text. Do check out the rtfToHtml method below
                  * - it does spit out html code.
                  */
-                in = memoTextIntfc.getMemoText().getAsciiStream();
+                inForText = memoTextIntfc.getMemoText().getAsciiStream();
+                inForHtml = memoTextIntfc.getMemoText().getAsciiStream();
 
                 RTFEditorKit rtfParser = new RTFEditorKit();
                 Document document = rtfParser.createDefaultDocument();
-                rtfParser.read(in, document, 0);
+                rtfParser.read(inForText, document, 0);
                 String text = document.getText(0, document.getLength());
+                String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                // create a converter instance
+                ScroogeXHTML scrooge = new ScroogeXHTML();
+//                 configure conversion options
+                scrooge.setAddOuterHTML(true);
+                scrooge.setConvertTables(true);
+                scrooge.setDocumentType(DocumentType.HTML5); 
+                String htmlText = scrooge.convert(rtfText);
                 if (text.length() == 0) {
                     StringWriter w = new StringWriter();
                     IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
                     text = w.toString(); 
+                    htmlText = text;
                 }
                 memoResponseDTO.setText(text);
-                //
+                memoResponseDTO.setMemoHtml(htmlText);//
             } catch (Exception e) {
                 // add error handling
                 logger.error(e.getMessage(), e);
             } finally {
-                if (in != null) {
+                if (inForText != null) {
                     try {
-                        in.close();
+                        inForText.close();
+                    } catch (IOException ex) {
+                        logger.error(ex);
+                    }
+                }
+                if (inForHtml != null) {
+                    try {
+                        inForHtml.close();
                     } catch (IOException ex) {
                         logger.error(ex);
                     }

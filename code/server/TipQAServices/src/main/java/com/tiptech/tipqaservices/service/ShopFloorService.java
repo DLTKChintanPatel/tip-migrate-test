@@ -317,7 +317,7 @@ public class ShopFloorService {
                 memoReq.setMtsn( temp.getSpecInstMtsn() );
                 memoReq.setrStatus( "A" );
                 memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
-                inst.setMemoText( memoService.getMemoText( memoReq, temp.getBusinessUnit() ).getText() );
+                inst.setMemoText( memoService.getMemoText( memoReq, temp.getBusinessUnit() ).getMemoHtml() );
             }
 
             response.setInstructionData( inst );
