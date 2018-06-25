@@ -13,7 +13,7 @@
             <key-property name="businessUnit" type="string">
               <column length="3" name="BUSINESS_UNIT" not-null="true">
                 <comment>Business Unit the Work Order is Part of</comment>
-			  </column>
+              </column>
             </key-property>
             <key-property name="operationCode" type="string">
               <column length="15" name="OPERATION_CODE" not-null="true">
@@ -41,25 +41,30 @@
               </column>
             </key-property>
             <key-property name="dateWitnessed" type="timestamp">
-                <column length="7" name="DATE_WITNESSED" not-null="true">
-                    <comment>Date of modification</comment>
-                </column>
+              <column length="7" name="DATE_WITNESSED" not-null="true">
+                <comment>Date of modification</comment>
+              </column>
             </key-property>
         </composite-id>	
         <property name="quantity" type="big_decimal">
-            <column name="QUANTITY" precision="14" scale="4" not-null="true">
+          <column name="QUANTITY" precision="14" scale="4" not-null="true">
             <comment>Quantity that was witnessed. can be a partial if serial number is empty</comment>
-            </column>
-        </property>		
+          </column>
+        </property>
         <property name="witnessCommentMtsn" type="java.lang.Long">
-            <column name="WITNESS_COMMENT_MTSN" precision="10" scale="0" not-null="true">
+          <column name="WITNESS_COMMENT_MTSN" precision="10" scale="0" not-null="true">
             <comment>links to G_MEMO_TEXT</comment>
-            </column>
+          </column>
         </property>
         <property name="RStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true">
+          <column length="1" name="R_STATUS" not-null="true">
             <comment>confirmed or cancelled witness trans</comment>
-            </column>
+          </column>
+        </property>
+        <property name="attachmentGrp" type="long">
+          <column name="ATTTACHMENT_GRP" not-null="true" precision="10" scale="0">
+            <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+          </column>
         </property>
     </class>
 </hibernate-mapping>

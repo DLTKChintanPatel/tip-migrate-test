@@ -23,6 +23,7 @@ public class SFEWitnessTransSaveRequestDTO {
     private String witnessId;
     private Long witnessCommentMtsn;
     private String witnessComments;
+    private Long attachmentGroup;
 
     public String getWorkOrder() {
         return workOrder;
@@ -103,5 +104,13 @@ public class SFEWitnessTransSaveRequestDTO {
     public void setWitnessComments(String witnessComments) {
         this.witnessComments = witnessComments;
     }    
+
+    public Long getAttachmentGroup() {
+        return attachmentGroup;
+    }
+
+    public void setAttachmentGroup(Long attachmentGroup) {
+        this.attachmentGroup = attachmentGroup;
+    }
     
 }

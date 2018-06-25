@@ -924,6 +924,7 @@ public class ShopFloorDAO extends BaseDAO {
         saveTrans.setDateWitnessed(dateUtils.getCurrentDBDate());
         saveTrans.setWitnessCommentMtsn(req.getWitnessCommentMtsn());
         saveTrans.setRStatus("A");
+        saveTrans.setAttachmentGrp(req.getAttachmentGroup() != null ? req.getAttachmentGroup() : 0);
         
         boolean isSuccess = false;
         Session session = sessionFactory.openSession();
