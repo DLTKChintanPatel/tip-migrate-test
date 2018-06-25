@@ -1512,71 +1512,43 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     createConfig () {
         $log.info( "createConfig" );
-        //Validate
-        let parms = {
-            "workOrder":                   null,
-            "partNumber":                  null,
-            "partRevision":                null,
-            "serialNumber":                null,
-            "serialNumberList":            null,
-            "quantity":                    null,
-            "lotCode":                     null,
-            "dateCode":                    null,
-            "heatCode":                    null,
-            "traceCode":                   null,
-            "serialNum":                   null,
-            "useTraceBom":                 null,
-            "usePickList":                 null,
-            "operationCode":               this.tccData.operationCode,
-            "ulComments":                  null,
-            "loginId":                     null,
-            "businessUnit":                'ORA',
-            "skipOperationCodeValidation": this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false
-        };
-        this.sfeSerialAssignService.createTraceableConfiguration( parms ).then( ( results ) => {
-            if ( results.message ) {
-                if ( results.message == "INVALID_OPERATION_CODE" ) {
-                    if ( this.snSetup.operationValidate === 'V' || this.snSetup.operationValidate === 'N' ) {
-                        this.validationWarningMessage = this.vari[0].WARRING_ENTER_VALID_OPERATION_CODE;
-                        this.tccData.operationCode = "";
-                        this.operationCodeField = true;
+        let self = this;
+        let params = angular.copy( this.tccData );
+        params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
+        params.loginId = this.userData.loginId;
+        params.businessUnit = this.userData.businessUnit;
+        this.sfeSerialAssignService.createTc( params ).then ( ( data ) => {
+            if ( data.message ) {
+                if ( data.message == "INVALID_OPERATION_CODE" ) {
+                    if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
+                        self.validationWarningMessage = self.vari[0].WARRING_ENTER_VALID_OPERATION_CODE;
+                        self.tccData.operationCode = "";
+                        self.operationCodeField = true;
                         angular.element( '#validationWarningMess' ).modal( 'show' );
                     }
-                    if ( this.snSetup.operationValidate === 'L' ) {
-                        this.validationWarningMessage = this.vari[0].SOFT_OPERATION_CODE_YES_NO;
-                        this.operationCodeField = true;
+                    if ( self.snSetup.operationValidate === 'L' ) {
+                        self.validationWarningMessage = self.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        self.operationCodeField = true;
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                     }
+                } else if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 } else {
-                    this.warningMessage = results.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    self.warningMessage = data.message;
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 }
             } else {
-                //Create TC after validation success
-                let params = angular.copy( this.tccData );
-                params.loginId = this.userData.loginId;
-                params.businessUnit = this.userData.businessUnit;
-                this.sfeSerialAssignService.createTc( params ).then ( ( data ) => {
-                    angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                    if ( data.message ) {
-                        if ( self.vari[0][data.message] ) {
-                            self.warningMessage = self.vari[0][data.message];
-                        } else {
-                            self.warningMessage = data.message;
-                        }
-                        angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
-                    } else {
-                        self.warningMessage = self.vari[0].SUCCESS_DEFAULT_BU;
-                        angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
-                    }
-                } );
+                angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                self.warningMessage = self.vari[0].SUCCESS_DEFAULT_BU;
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
             }
         } );
     }
 
     warningResponse () {
-        if ( this.operationCodeField ) {
-            if ( this.snSetup.operationValidate === 'L' ) {
+        if ( this.Scope.operationCodeField ) {
+            if ( this.Scope.snSetup.operationValidate === 'L' ) {
                 angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
                     $( '#operationCode' ).focus();
                 } );
@@ -1585,19 +1557,19 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     $( '#operationCode' ).focus();
                 } );
             }
-            this.tccData.operationCode = "";
-            this.skipOperationCodeValidation = false;
-            this.operationCodeField = false;
+            this.Scope.tccData.operationCode = "";
+            this.Scope.skipOperationCodeValidation = false;
+            this.Scope.operationCodeField = false;
         }
     }
 
     modalResponseYes () {
-        if ( this.operationCodeField ) {
+        if ( this.Scope.operationCodeField ) {
             angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
                 $( '#operationCode' ).blur();
             } );
-            this.skipOperationCodeValidation = true;
-            this.operationCodeField = false;
+            this.Scope.skipOperationCodeValidation = true;
+            this.Scope.operationCodeField = false;
         }
     }
 

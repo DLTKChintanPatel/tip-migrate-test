@@ -43,9 +43,6 @@ class sfeSerialAssignService {
     unassignSerialNumbersFromWO ( params ) {
         return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
     }
-    createTraceableConfiguration( params ){
-        return this.dataService.createTraceableConfiguration( params ).then ( data => data.data );
-    }
 
     getReassignListColumns ( lang ) {
         return [
