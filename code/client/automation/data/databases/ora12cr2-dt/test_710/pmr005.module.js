@@ -51,21 +51,15 @@ module.exports = {
                         dateRangeWindowRadio: 'true',
                         dateRangeScaleRadio: null
                       },
-                      grids: [
-                          {
-                              gridId: "receivingDeliveryGrid",
-                              rows: "No data"
-                            },
-                          {
-                              gridId: "daysEarlyLateGrid",
-                              rows: [
+                      grids: {
+                              receivingDeliveryGrid: [],
+                              daysEarlyLateGrid: [
                                   {"Days (Early/Late)":"-1","Scale Factor":"2.1"},
                                   {"Days (Early/Late)":"1","Scale Factor":"1"},
                                   {"Days (Early/Late)":"2","Scale Factor":"1"},
                                   {"Days (Early/Late)":"5","Scale Factor":"1.25"}
                               ]
-                          }
-                      ] 
+                      }
                   },
                   receivingQuality: {
                       checkboxes: {
@@ -81,12 +75,9 @@ module.exports = {
                           percentAcceptedLotsField: "0",
                           riQualityRatingField: "100"
                       },
-                      grids: [
-                          {
-                              gridId: "receivingQualityGrid",
-                              rows: "No data"
+                      grids: {
+                              receivingQualityGrid: []
                           }
-                      ]
                   },
                   poDelivery: {
                       fields: {
@@ -111,10 +102,8 @@ module.exports = {
                         dateRangeWindowRadio: 'true',
                         dateRangeScaleRadio: null
                       },
-                      grids: [
-                          {
-                              gridId: "poDeliveriesGrid",
-                              rows: [
+                      grids: {
+                              poDeliveriesGrid: [
                                   {
                                     "Supplier": "1013",
                                     "Site Code": "SANTA CLARA",
@@ -11876,10 +11865,8 @@ module.exports = {
                                     "Business Unit": "ORA"
                                   }
                                   ]
-                          },
-                          {
-                              gridId: "daysEarlyLateGrid",
-                              rows: [
+                          ,
+                          daysEarlyLateGrid: [
                                   {"Days (Early/Late)":"-20","Scale Factor":"2.1"},
                                   {"Days (Early/Late)":"-5","Scale Factor":"1.5"},
                                   {"Days (Early/Late)":"-1","Scale Factor":"1.2"},
@@ -11891,8 +11878,7 @@ module.exports = {
                                   {"Days (Early/Late)":"30","Scale Factor":"3"},
                                   {"Days (Early/Late)":"40","Scale Factor":"4"}
                               ]
-                          }
-                      ]
+                      }
                   },
                   correctiveAction: {
                     fields: {
@@ -11910,12 +11896,9 @@ module.exports = {
                     checkboxes: {
                         includeLateCheckbox: ""
                     },
-                    grids: [
-                        {
-                            gridId: "correctiveActionGrid",
-                            rows: "No data"
+                    grids: {
+                            correctiveActionGrid: []
                         }
-                    ]
                 },
                 nonconformance: {
                     fields: {
@@ -11930,18 +11913,12 @@ module.exports = {
                     checkboxes: {
                         useNcScaleFactorsCheckbox: 'false'
                     },
-                    grids: [
-                        {
-                            gridId: "nonconformanceGrid",
-                            rows: "No data"
-                        },
-                        {
-                            gridId: "scaleFactorGrid",
-                            rows: [
+                    grids: {
+                        nonconformanceGrid: [],
+                        scaleFactorGrid: [
                                 {"NC Disposition":"TST","Scale Factor":"2"}
                             ]
-                        }
-                    ]
+                    }
                 },
                 qualitative: {
                     fields: {

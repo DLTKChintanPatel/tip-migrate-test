@@ -2504,8 +2504,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.warningMessage = this.vari[0].WARN_ENTER_WITNESS_COMMENT;
             angular.element( '#witnessCommentRequiredModal' ).modal( "show" );
         }
-        else if ( this.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' ) {
-        } else {
+        else {
             this.validateWitnessSkillLevel();
             this.completeAddWitness();
         }

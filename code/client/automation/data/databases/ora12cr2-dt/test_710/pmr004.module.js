@@ -53,10 +53,8 @@ module.exports = {
                         dateRangeWindowRadio: 'true',
                         dateRangeScaleRadio: null
                       },
-                    grids: [
-                        {
-                            gridId: "receivingDeliveryGrid",
-                            rows: [
+                    grids: {
+                            receivingDeliveryGrid: [
                                 {
                                     "Receiver Number": "M1-24779-1",
                                     "Supplier": "1013",
@@ -80,18 +78,14 @@ module.exports = {
                                     "Lots Late": "0",
                                     "Business Unit": "ORA"
                                 }
-                                ]
-                        },
-                        {
-                            gridId: "daysEarlyLateGrid",
-                            rows: [
+                            ],
+                            daysEarlyLateGrid: [
                                 {"Days (Early/Late)":"-1","Scale Factor":"2.1"},
                                 {"Days (Early/Late)":"1","Scale Factor":"1"},
                                 {"Days (Early/Late)":"2","Scale Factor":"1"},
                                 {"Days (Early/Late)":"5","Scale Factor":"1.25"}
                             ]                
                         }
-                    ] 
                 },
                 receivingQuality: {
                     checkboxes: {
@@ -107,12 +101,9 @@ module.exports = {
                         percentAcceptedLotsField: "0",
                         riQualityRatingField: "100"
                     },
-                    grids: [
-                        {
-                            gridId: "receivingQualityGrid",
-                            rows: "No data"
+                    grids: {
+                            receivingQualityGrid: []
                         }
-                    ]
                 },
                 poDelivery: {
                     radios: {
@@ -142,12 +133,9 @@ module.exports = {
                     checkboxes: {
                         includeLateCheckbox: ""
                     },
-                    grids: [
-                        {
-                            gridId: "correctiveActionGrid",
-                            rows: "No data"
+                    grids: {
+                            correctiveActionGrid: []
                         }
-                    ]
                 },
                 nonconformance: {
                     fields: {
@@ -162,18 +150,12 @@ module.exports = {
                     checkboxes: {
                         useNcScaleFactorsCheckbox: 'false'
                     },
-                    grids: [
-                        {
-                            gridId: "nonconformanceGrid",
-                            rows: "No data"
-                        },
-                        {
-                            gridId: "scaleFactorGrid",
-                            rows: [
+                    grids: {
+                        nonconformanceGrid: [],
+                        scaleFactorGrid: [
                                 {"NC Disposition":"TST","Scale Factor":"2"}
                             ]
-                        }
-                    ]
+                    }
                 },
                 qualitative: {
                     fields: {
