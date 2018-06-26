@@ -352,7 +352,7 @@ class ChartWizardController extends ComponentController {
     initAddChart() {
         this.addChart = {};
         this.addChart.chartName = '';
-        this.addChart.chartType = 'bar';
+        this.addChart.chartType = 'line';
         this.addChart.dataSource = '';
         this.addChart.xAxis = 'time';
         this.addChart.yAxis = 'value';
