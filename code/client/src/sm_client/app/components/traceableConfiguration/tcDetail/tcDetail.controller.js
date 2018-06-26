@@ -384,7 +384,7 @@ class TcDetailController extends TraceableConfigurationController {
                         dataGrid.cellValue( i, "qaConfirmed", 'F');
                         dataGrid.cellValue( i, "whoQaConfirmed", null);
                         dataGrid.cellValue( i, "dateQaConfirmed", null);
-                        this.tcModifiedLowerLevelList.push(row);                        
+                        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
                         this.showConfirmRow = this.allowShowConfirmRow;
                         this.showUnconfirmRow = false;
                     }
@@ -645,6 +645,10 @@ class TcDetailController extends TraceableConfigurationController {
                 this.tcModifiedLowerLevelList.splice(i, 1, row);
                 return;
             }
+        }
+        if(row.isModified) {
+            row.isModified = false;
+            row.isInserted = true;
         }
         this.tcModifiedLowerLevelList.push(row);
     }
