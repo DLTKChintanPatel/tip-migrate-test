@@ -623,8 +623,8 @@ public class ItemDAO extends BaseDAO {
     
     public void saveSnLowerLevel(SnLowerLevel snLowerLevel) throws Exception {
 
-        if (snLowerLevel.getLlUlsn() == 0) {
-            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LL_ULSN");
+        if (snLowerLevel.getLlsn() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
             snLowerLevel.setLlUlsn(zNextIdSnUpperLevel.getNextId());
         }
         
@@ -1128,13 +1128,16 @@ public class ItemDAO extends BaseDAO {
         return result;
     }
     
-     public List<SnBomUpper> getsnBomUpperLevel(String partNumber, String businessUnit) {
+     public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
+        String partNum = partNumber;
+        String WO = workOrder;
+        String BU = businessUnit;
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
         Projection proj = Projections.max("bomRevision");
         maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
         maxRevisionQuery.add(Restrictions.eq("ulPartNumber", partNumber));
+        maxRevisionQuery.add(Restrictions.eq("workOrder", workOrder));
         maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
         
         maxRevisionQuery.setProjection(proj);
@@ -1142,10 +1145,16 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Subqueries.propertyEq("bomRevision", maxRevisionQuery));
-
-        return (List<SnBomUpper>) cr.list();
+        
+        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
+        if(snBomUpper == null && !"N/A".equals(WO)){
+            getsnBomUpperLevel(partNum, "N/A", BU);
+        }
+ 
+        return snBomUpper;
     }
     
     public List<SnBomLower> getsnBomLower(String businessUnit, Long llUlsn, BigDecimal ulRev) {

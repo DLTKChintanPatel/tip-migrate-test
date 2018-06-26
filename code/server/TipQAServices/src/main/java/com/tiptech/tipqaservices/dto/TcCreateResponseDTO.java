@@ -19,6 +19,7 @@ public class TcCreateResponseDTO extends BaseDTO{
     
     private List<SnUpperLevel> snUpperLevelList;
     private List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList;
+    private boolean askToContinue;
 
     public List<SnUpperLevel> getSnUpperLevelList() {
         return snUpperLevelList;
@@ -36,4 +37,12 @@ public class TcCreateResponseDTO extends BaseDTO{
         this.assignedSerialNumberList = assignedSerialNumberList;
     }
 
+    public boolean isAskToContinue() {
+        return askToContinue;
+    }
+
+    public void setAskToContinue(boolean askToContinue) {
+        this.askToContinue = askToContinue;
+    }
+    
 }
