@@ -1567,7 +1567,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                self.assignGridData = data.gSerialAssignList;
+                self.assignGridData = data.assignedSerialNumberList;
             }
         } );
     }

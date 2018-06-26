@@ -15,10 +15,10 @@ try {
                 tabs: {
                     receivingDelivery: {
                         custom: "autopmr093();",
-                        fields: {
-                            earlyPiecesField: data.expected.processMonthlyResults.tabs.receivingDelivery.fields.earlyPiecesField,
-                            earlyLotsField: data.expected.processMonthlyResults.tabs.receivingDelivery.fields.earlyLotsField
-                        },
+                        // fields: {
+                        //     earlyPiecesField: data.expected.processMonthlyResults.tabs.receivingDelivery.fields.earlyPiecesField,
+                        //     earlyLotsField: data.expected.processMonthlyResults.tabs.receivingDelivery.fields.earlyLotsField
+                        // },
                         radios: {
                             dateRangeWindowRadio: 'true'
                         }
