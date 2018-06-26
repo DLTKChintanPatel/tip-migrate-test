@@ -1542,6 +1542,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         let self = this;
         let params = angular.copy( this.tccData );
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
+        params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
         params.loginId = this.userData.loginId;
         params.businessUnit = this.userData.businessUnit;
         this.sfeSerialAssignService.createTc( params ).then ( ( data ) => {
@@ -1558,9 +1559,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                         self.operationCodeField = true;
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                     }
-                } else if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
-                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else if ( data.message == "NO_TRACEABLE_BOM_FOR_PN" ) {
+                    self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    self.NO_TRACEABLE_BOM_FOR_PN = true;
+                    angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                 } else {
                     self.warningMessage = data.message;
                     angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
@@ -1586,6 +1588,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.Scope.tccData.operationCode = "";
             this.Scope.skipOperationCodeValidation = false;
             this.Scope.operationCodeField = false;
+        }else if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ){
+            angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
+            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.Scope.skipBomUpperLevelValidation = false;
         }
     }
 
@@ -1596,6 +1602,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             } );
             this.Scope.skipOperationCodeValidation = true;
             this.Scope.operationCodeField = false;
+        }else if( this.Scope.NO_TRACEABLE_BOM_FOR_PN ){
+            angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
+            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.Scope.skipBomUpperLevelValidation = true;
         }
     }
 
