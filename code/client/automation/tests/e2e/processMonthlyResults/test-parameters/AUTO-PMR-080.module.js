@@ -15,7 +15,7 @@ try {
                 tabs: {
                     receivingDelivery: {
                         fields: {
-                            riDeliveryRatingField: 'R',
+                            receivingActivityField: 'R'
                         }
                     }
                 }
