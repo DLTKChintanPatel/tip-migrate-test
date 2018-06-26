@@ -35,6 +35,11 @@ class TcDetailController extends TraceableConfigurationController {
         this.tiMissing = false;
         this.partNumFilter = '';
 
+        this.allowShowConfirmRow = this.domain.snSetup.enableLowerQaConfirm === 'T';
+        this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+        this.showConfirmRow = this.allowShowConfirmRow;
+        this.showUnconfirmRow = false;
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -298,6 +303,8 @@ class TcDetailController extends TraceableConfigurationController {
                 let row = this.getSelectedRow();
                 if ( row ) {
                     this.loadLowerLevelCommentAttachments( row );
+                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
                 }
             }
         };
@@ -510,7 +517,7 @@ class TcDetailController extends TraceableConfigurationController {
     getIndenturedList () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "ulsn":         39,
+            "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
         };
 
         this.tcDetailService.getTcManageIndentureList( params )
@@ -519,7 +526,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                 } else {
-                    this.traceableconfigurationdomain.manageIndenturedList = data;
+                    this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
                         this.$state.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
                     }
@@ -650,6 +657,92 @@ class TcDetailController extends TraceableConfigurationController {
                 angular.element( '#lowerAuditModal' ).modal( 'show' );
             }
         } );
+    }
+
+    confirmRow() {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        let rows = dataGrid.getSelectedRowsData();
+        this.validateRows(rows).then(() => {
+            let today = new Date();
+            let date = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+            for(let row of rows) {
+                row.qaConfirmed = 'T';
+                row.whoQaConfirmed = this.userData.loginId;
+                row.dateQaConfirmed = date;
+            }
+            this.updateRows(rows);
+            this.showUnconfirmRow = this.allowShowConfirmRow;
+            this.showConfirmRow = false;
+        }, () => {
+        });
+    }
+
+    unconfirmRow() {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        let rows = dataGrid.getSelectedRowsData();
+        for(let row of rows) {
+            row.qaConfirmed = 'F';
+            row.whoQaConfirmed = null;
+            row.dateQaConfirmed = null;
+        }
+        this.updateRows(rows);
+        this.showConfirmRow = this.allowShowConfirmRow;
+        this.showUnconfirmRow = false;
+    }
+
+    updateRows(rows) {
+        let lowerConfiguration = {}
+        for(let row of rows) {
+            let rowCopy = {
+                llSerialNumber: row.llSerialNumber,
+                lotCode: row.lotCode,
+                heatCode: row.heatCode,
+                llQuantity: row.llQuantity,
+                llPartNumber: row.llPartNumber,
+                partDesc: row.partDesc,
+                llRefDesignator: row.llRefDesignator,
+                llDesignRevision: row.llDesignRevision,
+                llCustMtsn: row.llCustMtsn,
+                attachmentGrp: row.attachmentGrp,
+                llOrder: row.llOrder,
+                traceBySerialNumber: row.traceBySerialNumber,
+                traceByLotCode: row.traceByLotCode,
+                traceByHeatCode: row.traceByHeatCode,
+                llUlsn: row.llUlsn,
+                llsn: row.llsn,
+                ulRev: row.ulRev,
+                llcustText: row.llcustText,
+                isTextRevised: row.isTextRevised ? row.isTextRevised : false,
+                llComponentBomConfigId: row.llComponentBomConfigId,
+                isDeleted: false,
+                isModified: true,
+                isInserted: false,
+                totalQuantity: row.totalQuantity,
+                validateLotCode: row.validateLotCode,
+                qaConfirmed: row.qaConfirmed,
+                whoQaConfirmed: row.whoQaConfirmed,
+                dateQaConfirmed: row.dateQaConfirmed
+            }
+            lowerConfiguration.push(rowCopy);
+        }
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            ulsn: this.snUpperLevel.ulsn,
+            ulRev: this.snUpperLevel.ulRev,
+            lowerConfigurationList: lowerConfiguration
+        }
+        this.tcDetailService.updateTcLowerLevel(params).then(data => {
+            if(data.success === 'T') {
+                this.snUpperLevel.ulRev = data.ulRev;
+            }
+        });
+    }
+
+    validateRows(rows) {
+        let deferred = this.$q.defer();
+        deferred.resolve([]); // Change this later;
+        return deferred.promise;
     }
 }
 

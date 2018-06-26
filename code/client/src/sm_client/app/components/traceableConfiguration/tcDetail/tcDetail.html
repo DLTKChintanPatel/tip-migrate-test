@@ -238,7 +238,8 @@
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].DRILL_DOWN}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CONFIRM_ROW}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                         </div>
                         <div>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CANCEL}}</button>

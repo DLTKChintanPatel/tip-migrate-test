@@ -30,6 +30,10 @@ class tcDetailService {
         return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
 
+    updateTcLowerLevel ( params ) {
+        return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
