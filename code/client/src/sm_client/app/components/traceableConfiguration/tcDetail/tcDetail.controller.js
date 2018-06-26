@@ -659,6 +659,15 @@ class TcDetailController extends TraceableConfigurationController {
         deferred.resolve([]); // Change this later;
         return deferred.promise;
     }
+
+    completeTc(){
+
+    }
+
+    completeValadations(){
+        //Invoke Traceability Control in Configuration Management
+        
+    }
 }
 
 export default TcDetailController;
