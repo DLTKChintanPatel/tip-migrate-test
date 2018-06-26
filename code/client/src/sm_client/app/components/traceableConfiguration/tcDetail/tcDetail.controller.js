@@ -301,8 +301,8 @@ class TcDetailController extends TraceableConfigurationController {
                 let row = this.getSelectedRow();
                 if ( row ) {
                     this.loadLowerLevelCommentAttachments( row );
-                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
-                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
                 }
             }
         };
@@ -414,11 +414,16 @@ class TcDetailController extends TraceableConfigurationController {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                 } else {
-                    self.tcLowerLevelList = data.lowerConfigurationList;
-                    self.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
-                    self.tcModifiedLowerLevelList = [];
+                    this.tcLowerLevelList = data.lowerConfigurationList;
+                    this.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
+                    this.tcModifiedLowerLevelList = [];
                     for(let row of self.tcLowerLevelList) {
-
+                        this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
+                    }
+                    if(this.tcLowerLevelList.length >  0) {
+                        this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                    } else {
+                        this.enableConfirmRow = false;
                     }
                     self.mapSource = new DevExpress.data.DataSource( {
                         "store":    self.tcLowerLevelList,
@@ -593,12 +598,12 @@ class TcDetailController extends TraceableConfigurationController {
         let rows = dataGrid.getSelectedRowsData();
         this.validateRows(rows).then(() => {
             let today = new Date();
-            let date = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+            let date = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`
             for(let row of rows) {
                 row.qaConfirmed = 'T';
                 row.whoQaConfirmed = this.userData.loginId;
                 row.dateQaConfirmed = date;
-                this.updateModifiedRow(convertRow(row, false, true, false));
+                this.updateModifiedRow(this.convertRow(row, false, true, false));
             }
             this.showUnconfirmRow = this.allowShowConfirmRow;
             this.showConfirmRow = false;
@@ -609,17 +614,13 @@ class TcDetailController extends TraceableConfigurationController {
     unconfirmRow() {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         let rows = dataGrid.getSelectedRowsData();
-        let rowsConfirmed = {}
-        for(let row of rows) {
-            if(row.qaConfirmed === 'T') {
-                rowsConfirmed.push(row);
+        for (let row of rows) {
+            if (row.qaConfirmed === 'T') {
+                row.qaConfirmed = 'F';
+                row.whoQaConfirmed = null;
+                row.dateQaConfirmed = null;
+                this.updateModifiedRow(this.convertRow(row, false, true, false));
             }
-        }
-        for(let row of rowsConfirmed) {
-            row.qaConfirmed = 'F';
-            row.whoQaConfirmed = null;
-            row.dateQaConfirmed = null;
-            this.updateModifiedRow(convertRow(row, false, true, false));
         }
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
@@ -629,8 +630,10 @@ class TcDetailController extends TraceableConfigurationController {
         for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
             if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
                 this.tcModifiedLowerLevelList.splice(i, 1, row);
+                return;
             }
         }
+        this.tcModifiedLowerLevelList.push(row);
     }
 
     convertRow(row, isDeleted, isModified, isInserted) {
