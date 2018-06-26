@@ -376,8 +376,10 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
                         let i = dataGrid.getRowIndexByKey( e.key );
-                        dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
-                        dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                        if(data.itemMaster) {
+                            dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
+                            dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                        }
                         dataGrid.cellValue( i, "qaConfirmed", 'F');
                         dataGrid.cellValue( i, "whoQaConfirmed", null);
                         dataGrid.cellValue( i, "dateQaConfirmed", null);
