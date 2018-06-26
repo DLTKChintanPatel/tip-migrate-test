@@ -24,6 +24,9 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         this.snUpperLevel = {};
         this.tcLowerLevelList = [];
+        this.tcModifiedLowerLevelList = [];
+        this.tcOldLowerLevelList = [];
+
         this.upperLevelComments = "";
         this.lowerLevelComments = "";
         this.tcdomain = traceableconfigurationdomain;
@@ -375,6 +378,12 @@ class TcDetailController extends TraceableConfigurationController {
                         let i = dataGrid.getRowIndexByKey( e.key );
                         dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
                         dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                        dataGrid.cellValue( i, "qaConfirmed", 'F');
+                        dataGrid.cellValue( i, "whoQaConfirmed", null);
+                        dataGrid.cellValue( i, "dateQaConfirmed", null);
+                        this.tcModifiedLowerLevelList.push(row);                        
+                        this.showConfirmRow = this.allowShowConfirmRow;
+                        this.showUnconfirmRow = false;
                     }
                 } );
             }
@@ -406,6 +415,11 @@ class TcDetailController extends TraceableConfigurationController {
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                 } else {
                     self.tcLowerLevelList = data.lowerConfigurationList;
+                    self.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
+                    self.tcModifiedLowerLevelList = [];
+                    for(let row of self.tcLowerLevelList) {
+
+                    }
                     self.mapSource = new DevExpress.data.DataSource( {
                         "store":    self.tcLowerLevelList,
                         "paginate": false
@@ -584,8 +598,8 @@ class TcDetailController extends TraceableConfigurationController {
                 row.qaConfirmed = 'T';
                 row.whoQaConfirmed = this.userData.loginId;
                 row.dateQaConfirmed = date;
+                this.updateModifiedRow(convertRow(row, false, true, false));
             }
-            this.updateRows(rows);
             this.showUnconfirmRow = this.allowShowConfirmRow;
             this.showConfirmRow = false;
         }, () => {
@@ -595,57 +609,70 @@ class TcDetailController extends TraceableConfigurationController {
     unconfirmRow() {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         let rows = dataGrid.getSelectedRowsData();
+        let rowsConfirmed = {}
         for(let row of rows) {
+            if(row.qaConfirmed === 'T') {
+                rowsConfirmed.push(row);
+            }
+        }
+        for(let row of rowsConfirmed) {
             row.qaConfirmed = 'F';
             row.whoQaConfirmed = null;
             row.dateQaConfirmed = null;
+            this.updateModifiedRow(convertRow(row, false, true, false));
         }
-        this.updateRows(rows);
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
     }
-
-    updateRows(rows) {
-        let lowerConfiguration = {}
-        for(let row of rows) {
-            let rowCopy = {
-                llSerialNumber: row.llSerialNumber,
-                lotCode: row.lotCode,
-                heatCode: row.heatCode,
-                llQuantity: row.llQuantity,
-                llPartNumber: row.llPartNumber,
-                partDesc: row.partDesc,
-                llRefDesignator: row.llRefDesignator,
-                llDesignRevision: row.llDesignRevision,
-                llCustMtsn: row.llCustMtsn,
-                attachmentGrp: row.attachmentGrp,
-                llOrder: row.llOrder,
-                traceBySerialNumber: row.traceBySerialNumber,
-                traceByLotCode: row.traceByLotCode,
-                traceByHeatCode: row.traceByHeatCode,
-                llUlsn: row.llUlsn,
-                llsn: row.llsn,
-                ulRev: row.ulRev,
-                llcustText: row.llcustText,
-                isTextRevised: row.isTextRevised ? row.isTextRevised : false,
-                llComponentBomConfigId: row.llComponentBomConfigId,
-                isDeleted: false,
-                isModified: true,
-                isInserted: false,
-                totalQuantity: row.totalQuantity,
-                validateLotCode: row.validateLotCode,
-                qaConfirmed: row.qaConfirmed,
-                whoQaConfirmed: row.whoQaConfirmed,
-                dateQaConfirmed: row.dateQaConfirmed
+    
+    updateModifiedRow(row) {
+        for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
+            if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
+                this.tcModifiedLowerLevelList.splice(i, 1, row);
             }
-            lowerConfiguration.push(rowCopy);
         }
+    }
+
+    convertRow(row, isDeleted, isModified, isInserted) {
+        return {
+            llSerialNumber: row.llSerialNumber,
+            lotCode: row.lotCode,
+            heatCode: row.heatCode,
+            llQuantity: row.llQuantity,
+            llPartNumber: row.llPartNumber,
+            partDesc: row.partDesc,
+            llRefDesignator: row.llRefDesignator,
+            llDesignRevision: row.llDesignRevision,
+            llCustMtsn: row.llCustMtsn,
+            attachmentGrp: row.attachmentGrp,
+            llOrder: row.llOrder,
+            traceBySerialNumber: row.traceBySerialNumber,
+            traceByLotCode: row.traceByLotCode,
+            traceByHeatCode: row.traceByHeatCode,
+            llUlsn: row.llUlsn,
+            llsn: row.llsn,
+            ulRev: row.ulRev,
+            llcustText: row.llcustText,
+            isTextRevised: row.isTextRevised ? row.isTextRevised : false,
+            llComponentBomConfigId: row.llComponentBomConfigId,
+            isDeleted: isDeleted,
+            isModified: isModified,
+            isInserted: isInserted,
+            totalQuantity: row.totalQuantity,
+            validateLotCode: row.validateLotCode,
+            qaConfirmed: row.qaConfirmed,
+            whoQaConfirmed: row.whoQaConfirmed,
+            dateQaConfirmed: row.dateQaConfirmed
+        };
+    }
+
+    updateRows() {
         let params = {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             ulsn: this.snUpperLevel.ulsn,
             ulRev: this.snUpperLevel.ulRev,
-            lowerConfigurationList: lowerConfiguration
+            lowerConfigurationList: this.tcModifiedLowerLevelList
         }
         this.tcDetailService.updateTcLowerLevel(params).then(data => {
             if(data.success === 'T') {
