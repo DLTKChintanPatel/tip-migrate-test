@@ -229,7 +229,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
             if ( e.rowType == 'data' ) {
-                if ( e.data.firstarticle == 'T' ) {
+                if (self.inspectionData.ipTypeObj.activateFaiButton == 'T' && e.data.firstarticle == 'T' ) {
                     $log.info( 'firstarticle', e );
                     e.rowElement.css( 'background', 'yellow' );
                 }
@@ -778,10 +778,24 @@ class IpInspectInspectController extends IpInspectController {
                 "critType":         'X',
                 "critDesc":         this.insertCriteriaObj.blankCriteria,
                 "critCode":         this.selectedCriteria.critCode,
+                "blankCritDesc": this.insertCriteriaObj.blankCriteria,
+                "blankInstructions": "",
                 "passQty":          0,
                 "failQty":          0,
                 "isNewCriteriaRow": true,
+                "measure": null,
+                "attribute": "",
+                "businessUnit": this.selectedCriteria.businessUnit,
+                "instAttachmentGrp": 0,
+                "intCritType": "N",
+                "originatingBusinessUnit": this.selectedCriteria.originatingBusinessUnit,
+                "resultAttachmentGrp": 0,
+                "revision": 1,
+                "critRev": 1,
+                "isSuppressedCriteriaClearing": true,
+
             };
+            this.saveRow(blankCriteria);
             this.inspectionData.specificCriteriaDTOList.push( blankCriteria );
         } else if ( this.insertCriteriaObj.blankDescription != null ) {
             this.selectedCriteria.critDesc = this.insertCriteriaObj.blankDescription;
@@ -1199,7 +1213,6 @@ class IpInspectInspectController extends IpInspectController {
         }
         $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
-
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
             saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if ( rowData ) {
