@@ -603,27 +603,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     cancel() {
-        while(this.tcLowerLevelList.length > 0) {
-            this.tcLowerLevelList.pop();
-        }
-        for(let row of this.tcOldLowerLevelList) {
-            this.tcLowerLevelList.push(row);
-        }
-        this.tcModifiedLowerLevelList = [];
-        for (let row of this.tcLowerLevelList) {
-            this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
-        }
-        let row = this.getSelectedRow();
-        if (row) {
-            this.loadLowerLevelCommentAttachments(row);
-            this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
-            this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
-            this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
-        } else {
-            this.enableConfirmRow = false;
-            this.showConfirmRow = this.allowShowConfirmRow;
-            this.showUnconfirmRow = false;
-        }
+        this.getTcLowerLevelList();
     }
 
     confirmRow() {
