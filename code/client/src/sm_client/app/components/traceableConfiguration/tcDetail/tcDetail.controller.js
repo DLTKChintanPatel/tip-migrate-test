@@ -301,6 +301,7 @@ class TcDetailController extends TraceableConfigurationController {
                 let row = this.getSelectedRow();
                 if ( row ) {
                     this.loadLowerLevelCommentAttachments( row );
+                    this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
                     this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
                     this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
                 }
@@ -426,6 +427,8 @@ class TcDetailController extends TraceableConfigurationController {
                         this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
                     } else {
                         this.enableConfirmRow = false;
+                        this.showConfirmRow = this.allowShowConfirmRow;
+                        this.showUnconfirmRow = false;
                     }
                     self.mapSource = new DevExpress.data.DataSource( {
                         "store":    self.tcLowerLevelList,
@@ -595,6 +598,34 @@ class TcDetailController extends TraceableConfigurationController {
         } );
     }
 
+    apply() {
+        this.updateRows();
+    }
+
+    cancel() {
+        while(this.tcLowerLevelList.length > 0) {
+            this.tcLowerLevelList.pop();
+        }
+        for(let row of this.tcOldLowerLevelList) {
+            this.tcLowerLevelList.push(row);
+        }
+        this.tcModifiedLowerLevelList = [];
+        for (let row of this.tcLowerLevelList) {
+            this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
+        }
+        let row = this.getSelectedRow();
+        if (row) {
+            this.loadLowerLevelCommentAttachments(row);
+            this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+            this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+            this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+        } else {
+            this.enableConfirmRow = false;
+            this.showConfirmRow = this.allowShowConfirmRow;
+            this.showUnconfirmRow = false;
+        }
+    }
+
     confirmRow() {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         let rows = dataGrid.getSelectedRowsData();
@@ -681,7 +712,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
         this.tcDetailService.updateTcLowerLevel(params).then(data => {
             if(data.success === 'T') {
-                this.snUpperLevel.ulRev = data.ulRev;
+                this.getTcLowerLevelList();
             }
         });
     }

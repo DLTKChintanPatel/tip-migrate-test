@@ -242,10 +242,10 @@
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
                         </div>
                         <div class="pull-right">
                             <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
