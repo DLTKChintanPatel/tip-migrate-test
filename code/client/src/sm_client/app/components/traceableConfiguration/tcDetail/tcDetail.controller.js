@@ -512,7 +512,7 @@ class TcDetailController extends TraceableConfigurationController {
     getIndenturedList () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "ulsn":         39,
+            "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
         };
 
         this.tcDetailService.getTcManageIndentureList( params )
@@ -521,7 +521,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                 } else {
-                    this.traceableconfigurationdomain.manageIndenturedList = data;
+                    this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
                         this.$state.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
                     }
