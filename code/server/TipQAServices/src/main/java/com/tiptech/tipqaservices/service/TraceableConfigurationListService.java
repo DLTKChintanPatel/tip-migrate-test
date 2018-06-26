@@ -304,7 +304,7 @@ public class TraceableConfigurationListService {
 		
         List<String> serialNumberList = requestDTO.getSerialNumberList();
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
-        List<GSerialAssign> gSerialAssignList = new ArrayList<>();
+        AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
 
         if("T".equals(requestDTO.getUseTraceBom())){
             //Create lower level if BOM exist
@@ -333,27 +333,16 @@ public class TraceableConfigurationListService {
                 snUpperLevel.setWhoModified(requestDTO.getLoginId());
                 success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
                 if(success){
-                    this.updateGSerialAssign(gSerialAssignList, snUpperLevel.getUlSerialNumber(), snUpperLevel.getUlPartNumber(), snUpperLevel.getBusinessUnit(), requestDTO.getLoginId(), now);
-                snUpperLevelList.add(snUpperLevel);
+                    snUpperLevelList.add(snUpperLevel);
                 }
             }
+            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder() );
         }
         
         response.setSnUpperLevelList(snUpperLevelList);
+        response.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
         return response;
 
-    }
-    
-    private void updateGSerialAssign( List<GSerialAssign> gSerialAssignList, String serialNumber, String partNumber, String businessUnit, String loginId, Date dateToday) throws SQLException, Exception {
-        GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(serialNumber, partNumber, businessUnit);
-        
-        if(gSerialAssign != null){
-            gSerialAssign.setRevision((gSerialAssign.getRevision()+1));
-            gSerialAssign.setDateModified(dateToday);
-            gSerialAssign.setWhoModified(loginId);
-            gSerialAssignDAO.updateGSerialAssign(gSerialAssign);
-            gSerialAssignList.add(gSerialAssign);
-        }
     }
     
     public TcCreateValidateionResponseDTO validateTcCreate(TcCreateRequestDTO requestDTO) throws SQLException {
