@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -17,7 +18,7 @@ import java.util.List;
 public class TcCreateResponseDTO extends BaseDTO{
     
     private List<SnUpperLevel> snUpperLevelList;
-    private List<GSerialAssign> gSerialAssignList;
+    private List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList;
 
     public List<SnUpperLevel> getSnUpperLevelList() {
         return snUpperLevelList;
@@ -27,12 +28,12 @@ public class TcCreateResponseDTO extends BaseDTO{
         this.snUpperLevelList = snUpperLevelList;
     }
 
-    public List<GSerialAssign> getgSerialAssignList() {
-        return gSerialAssignList;
+    public List<AssignedSerialNumberForWorkOrderDTO> getAssignedSerialNumberList() {
+        return assignedSerialNumberList;
     }
 
-    public void setgSerialAssignList(List<GSerialAssign> gSerialAssignList) {
-        this.gSerialAssignList = gSerialAssignList;
+    public void setAssignedSerialNumberList(List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList) {
+        this.assignedSerialNumberList = assignedSerialNumberList;
     }
-    
+
 }
