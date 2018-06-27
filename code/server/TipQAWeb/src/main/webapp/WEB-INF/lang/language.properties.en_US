@@ -2080,6 +2080,8 @@ ZIP = Postal Code
 #Merged master into tipweb - 5/10/18
 #All new laguage property goes below this line. If you change the value in any of the above line then move that line below this
 INVALID_UPPER_LEVEL_CONFIG = Upper level configuration not found for given ULSN and Business Unit.
+LL_CONFIGURATION_NOT_FOUND = No Configuration record is associated with the Lower Level. Drill Down is canceled.
+UL_CONFIGURATION_NOT_FOUND = No Configuration record is associated with the Lower Level. Drill Up is canceled.
 CONFIGURATION = Configuration
 UPPER_LEVEL_SERIAL_NUMBER = Upper Level Serial Number
 UPPER_LEVEL_PART_NUMBER = Upper Level Part Number
