@@ -44,6 +44,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
@@ -287,6 +289,14 @@ public class TraceableConfigurationListService {
         traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
 
         return traceableConfigurationGetResponseDTO;
+    }
+    
+    public TcBOMUpperResponseDTO getTraceableBOMUpper(TcBOMUpperRequestDTO request){
+        TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
+        List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
+        response.setSnBOMUpperList(bomUpperLevelList);
+        
+       return response;
     }
     
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {

@@ -2184,7 +2184,7 @@ TEST_INSPECTION_SERIAL_NUMBERS = Test/Inspection - Serial Numbers
 SELECT_BOM_REFERENCE_DESIGNATOR = Select BOM Reference Designator
 COMPONENT_PART_NUMBER = Component Part Number
 SELECT_BOM_PART_REVISION = Select BOM Part Revision
-UPPER_LEVEL_PART_REVISION = Upper Level part Revision
+UPPER_LEVEL_PART_REVISION = Upper Level Part Revision
 THE_COMPONENT_HAS_MULTIPLE_BOM_REFERENCE = The Component Part Number selected has multiple BOM Reference Designators
 COMPONENT_PART_SELECTED_HAS_MULTIPLE_OR_DOES_NOT_MATCH_UPPER = The Component Part Number selected has multiple BOM Part Revisions or doesn't match the Upper Level Part Revision shown above.
 PLEASE_SELECT_CURRENT_BOM_PART_REVISION = Please select the correct BOM Part Revision from the list below.
@@ -2465,4 +2465,5 @@ NOT_WITNESSED_NONSERIAL_QTY_PREV = The Operation cannot be completed without a W
 WARRING_ENTER_VALID_OPERATION_CODE= Please enter a valid Operation Code before continuing.
 SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue? 
 NO_TC_BOM_FIND_WANT_TO_YES_NO = No Traceable BOM was found that can be applied to this configuration based on the Part Number, Work Order, Part Revision combination. Do you wish to continue and create a Traceable Configuration with no Lower Level?
-
+BOM_PART_REV = Select BOM Part Revision
+INFO_SELECT_PART_REV_FROM_LIST = Please select the correct BOM Part revision from the below list.
