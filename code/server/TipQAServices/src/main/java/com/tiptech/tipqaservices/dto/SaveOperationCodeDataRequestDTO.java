@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
@@ -72,9 +73,4 @@ public class SaveOperationCodeDataRequestDTO {
         this.operationCodeToDefectCodeList = operationCodeToDefectCodeList;
     }
 
-
-    
-    
-    
-    
 }

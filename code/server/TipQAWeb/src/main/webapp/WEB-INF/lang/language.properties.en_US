@@ -2461,4 +2461,5 @@ NOT_WITNESSED_SN_PREV = The Operation cannot be completed without a Witness for 
 NOT_WITNESSED_NONSERIAL_QTY_WARN = The Witness Quantity (%1%) has not been Witnessed as required for the Operation. Do you wish to continue?
 NOT_WITNESSED_NONSERIAL_QTY_PREV = The Operation cannot be completed without a Witness for each listed Serial Number (%1) as required for the Operation.
 WARRING_ENTER_VALID_OPERATION_CODE= Please enter a valid Operation Code before continuing.
-SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue? 
+SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue?
+SFE_OP_WITNESS_REQUIRED = SFE Operation Witness Required
