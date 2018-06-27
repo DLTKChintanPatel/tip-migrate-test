@@ -162,11 +162,6 @@ class sfeOperationsService {
                 alignment: 'center',
                 dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
-            },
-            {
-                alignment: 'center',
-                dataFIeld: 'reqSfeWitness',
-                caption: lang.SFE_OP_WITNESS_REQUIRED
             }
         ];
         return columns;
