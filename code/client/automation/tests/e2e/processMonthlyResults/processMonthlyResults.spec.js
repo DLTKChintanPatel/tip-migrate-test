@@ -67,13 +67,14 @@ describe('Process Monthly Results', function() {
         it(dataName + ' - entered input data from data set ' + data.dataSet, function() {
             //if dataSet exists in testList, then input the data:
             if(dataUsed.includes(dataName)) {
-                c.scrollTo(c.pageBar);
-                processMonthlyResults.enterSupplier(data.input.processBy,data.input.supplierId);
-                if(data.input.partNumber) { processMonthlyResults.enterPartNumber(data.input.partNumber); }
-                else if(data.input.commodityCode) { processMonthlyResults.enterCommodityCode(data.input.commodityCode); }
+                // c.scrollTo(c.pageBar);
+                processMonthlyResults.enterData(data.input);
+                // processMonthlyResults.enterSupplier(data.input.processBy,data.input.supplierId);
+                // if(data.input.partNumber) { processMonthlyResults.enterPartNumber(data.input.partNumber); }
+                // else if(data.input.commodityCode) { processMonthlyResults.enterCommodityCode(data.input.commodityCode); }
 
-                processMonthlyResults.enterMonth(data.input.month);
-                processMonthlyResults.enterYear(data.input.year);
+                // processMonthlyResults.enterMonth(data.input.month);
+                // processMonthlyResults.enterYear(data.input.year);
                 processMonthlyResults.calculateButton.click().then(function() {
                     // browser.wait(since("Could not find the loading modal window").expect(c.loadingMessage.isPresent()).toBeTruthy(), 60000).then(function() {
                     //     browser.wait(since("The loading modal window did not close in time").expect(c.loadingMessage.isPresent()).toBe(false), 120000).then(function() {

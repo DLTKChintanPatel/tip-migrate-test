@@ -90,5 +90,14 @@ var ProcessMonthlyResults = function () {
             self.calculateButton.click();
         });
     };
+
+    self.enterData = function(input) {
+        self.enterSupplier(input.processBy,input.supplierId);
+        if(input.partNumber) { self.enterPartNumber(input.partNumber); }
+        else if(input.commodityCode) { self.enterCommodityCode(input.commodityCode); }
+
+        self.enterMonth(input.month);
+        self.enterYear(input.year);
+    };
 };
 module.exports = new ProcessMonthlyResults();

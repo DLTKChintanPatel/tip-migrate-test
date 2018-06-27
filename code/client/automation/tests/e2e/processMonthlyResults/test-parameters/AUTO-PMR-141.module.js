@@ -39,26 +39,34 @@ module.exports = {
         //Do nothing
     },
     testFunction: function() {
+        var oldAllowableDaysEarly = this.changed.oldAllowableDaysEarly;
+        var newAllowableDaysEarly = this.changed.newAllowableDaysEarly;
         topMenu.select('supplierCategoryLink');
         //Need to dynamically get supplier category from dataset:
         list.selectSupplierCategory('DEFAULT');
         supplierCategory.poTab.click();
-        po.allowableDaysEarlyField.getText().then(function(text) {
-            this.changed.oldAllowableDaysEarly = text;
-            if(text == '3') {
-                this.changed.newAllowableDaysEarly = '5';
-                po.allowableDaysEarlyField.click().clear().sendKeys('5');
+        po.allowableDaysEarlyField.getAttribute('value').then(function(text) {
+            oldAllowableDaysEarly = text.toString();
+            console.log('oldAllowableDaysEarly: ', oldAllowableDaysEarly);
+            if(text.toString() == '3') {
+                newAllowableDaysEarly = '5';
+                console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
+                po.allowableDaysEarlyField.click().clear().sendKeys(5);
             } else {
-                this.changed.newAllowableDaysEarly = '3';
-                po.allowableDaysEarlyField.click().clear().sendKeys('3');
+                newAllowableDaysEarly = '3';
+                console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
+                po.allowableDaysEarlyField.click().clear().sendKeys(3);
             }
         });
         supplierCategory.commentsTab.click();
         comments.saveButton.click();
         processMonthlyResults.goTo();
-        //No need to re-enter the supplier info here; it was already calculated and stays on screen when you go back.
+        processMonthlyResults.enterData(this.input);
+        processMonthlyResults.calculateButton.click();
         processMonthlyResults.poDeliveryTab.click();
-        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).toEqual(this.changed.newAllowableDaysEarly);
+        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
+        this.changed.oldAllowableDaysEarly = oldAllowableDaysEarly;
+        this.changed.newAllowableDaysEarly = newAllowableDaysEarly;
     },
     reset: function() {
         topMenu.select('supplierCategoryLink');
@@ -66,7 +74,7 @@ module.exports = {
         supplierCategory.poTab.click(); 
         po.allowableDaysEarlyField.click().clear().sendKeys(this.changed.oldAllowableDaysEarly);
         supplierCategory.commentsTab.click();
-        comments.saveButton().click();
+        comments.saveButton.click();
         processMonthlyResults.goTo();
     }
 }

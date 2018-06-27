@@ -5,9 +5,12 @@ var topMenu = require('../page-objects/TopMenu.js');
 var sideMenu = require('../page-objects/SideMenu.js');
 var supplierCategory = require('../page-objects/SupplierCategory.js');
 var receiving = require('../page-objects/SupplierCategory/Receiving.js');
+var comments = require('../page-objects/SupplierCategory/Comments.js');
 var list = require('../page-objects/SupplierCategory/List.js');
+var po = require('../page-objects/SupplierCategory/PO.js');
 var processMonthlyResults = require('../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
+var poDelivery = require('../page-objects/ProcessMonthlyResults/PODelivery.js');
 var receivingQuality = require('../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
 var qualitative = require('../page-objects/ProcessMonthlyResults/Qualitative.js');
 var tipGrid = require('../page-objects/TipGrid.js');
@@ -83,18 +86,53 @@ describe('Temp Test', function() {
 
 	//Still not working at all:
 	it('can click on and select supplier category', function() {
-		list.selectSupplierCategory('AUTOTESTING');
 
-		supplierCategory.receivingTab.click();
-		receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Scale")]')).click();
-		expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Scale');
-		receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Window")]')).click();
-		expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Window');
 
-		receiving.changeRateMethod('Scale');
-		receiving.rateMethodDropDown.element(by.css('option:checked')).getText().then(function(text) {
+		var oldAllowableDaysEarly = 'not set';
+		var newAllowableDaysEarly = 'not set';
+
+		topMenu.select('supplierCategoryLink');
+		list.selectSupplierCategory('DEFAULT');
+
+		supplierCategory.poTab.click();
+        po.allowableDaysEarlyField.getAttribute('value').then(function(text) {
+			oldAllowableDaysEarly = text.toString();
+			console.log('oldAllowableDaysEarly: ', oldAllowableDaysEarly);
 			console.log('text: ', text);
-		});
+            if(text == '3') {
+				newAllowableDaysEarly = '5';
+				console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
+                po.allowableDaysEarlyField.click().clear().sendKeys('5');
+            } else {
+				newAllowableDaysEarly = '3';
+				console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
+                po.allowableDaysEarlyField.click().clear().sendKeys('3');
+            }
+        });
+        supplierCategory.commentsTab.click();
+		comments.saveButton.click();
+		
+
+		processMonthlyResults.goTo();
+		processMonthlyResults.enterSupplier(data.input.processBy,data.input.supplierId);
+		if(data.input.partNumber) { processMonthlyResults.enterPartNumber(data.input.partNumber); }
+		else if(data.input.commodityCode) { processMonthlyResults.enterCommodityCode(data.input.commodityCode); }
+		processMonthlyResults.enterMonth(data.input.month);
+		processMonthlyResults.enterYear(data.input.year);
+		processMonthlyResults.calculateButton.click();
+		processMonthlyResults.poDeliveryTab.click();
+        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
+        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).toEqual(newAllowableDaysEarly);
+		// supplierCategory.receivingTab.click();
+		// receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Scale")]')).click();
+		// expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Scale');
+		// receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Window")]')).click();
+		// expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Window');
+
+		// receiving.changeRateMethod('Scale');
+		// receiving.rateMethodDropDown.element(by.css('option:checked')).getText().then(function(text) {
+		// 	console.log('text: ', text);
+		// });
 	});
 
 });
