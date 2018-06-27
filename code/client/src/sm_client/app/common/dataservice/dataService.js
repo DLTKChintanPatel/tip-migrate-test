@@ -2770,6 +2770,10 @@ class DataService {
         return this.doPut( 'tc/create', params );
     }
 
+    getTraceableBOMUpper( params ){
+        return this.doPut( 'tc/getTraceableBOMUpper', params );
+    }
+
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
     }

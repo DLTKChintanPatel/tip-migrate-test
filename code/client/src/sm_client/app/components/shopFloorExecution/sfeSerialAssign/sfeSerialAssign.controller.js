@@ -88,6 +88,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.sfeSnIntCustGenericName = this.enums.SFE_INTCUSTDATA_GENERIC_NAME;
         this.snIntCustGridConfig = this.getIntCustGrid( this.vari[0] );
         this.snIntCustGridData = [];
+
+        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
     }
 
     activate () {
@@ -304,6 +308,40 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 };
             }
         };
+        return gridConfig;
+    }
+    
+    getBomPartRevisionGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.sfeSerialAssignService.getBomPartRevListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+        "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.BOMPartRevRowSelectedData = e.component.getSelectedRowsData( 0 )[0];
+            }
+        }
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.BOMPartRevRowSelectedData = e.data;
+        }
         return gridConfig;
     }
 
@@ -1529,6 +1567,33 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         angular.element( '#warningMessYesNoSerialAssign' ).modal( 'hide' );
     }
 
+    createTCConfig(){
+
+        if( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ){
+            let params ={
+                workOrder: this.tccData.workOrder,
+                businessUnit: this.userData.businessUnit,
+                partNumber: this.tccData.partNumber
+            }
+            this.sfeSerialAssignService.getTraceableBOMUpper( params ).then ( ( data ) => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                }else{
+                    if(data.snBOMUpperList.length > 0){
+                        this.snBOMUpperList = data.snBOMUpperList;
+                        this.bomPartRevExits = true;
+                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    }else{
+                        this.createConfig();
+                    }   
+                }
+            });
+        }else{
+            this.createConfig();
+        }
+    }
+
     createConfig ( useTraceableBomConfirmed ) {
         $log.info( "createConfig" );
         //Ask user to use traceable config BOM
@@ -1541,6 +1606,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         }
         let self = this;
         let params = angular.copy( this.tccData );
+        if (this.bomPartRevExits){
+            params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
+            this.bomPartRevExits  = false;
+        }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
         params.loginId = this.userData.loginId;
@@ -1572,6 +1641,11 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 self.assignGridData = data.assignedSerialNumberList;
             }
         } );
+    }
+
+    cancelPartRevSelect(){
+        angular.element( '#bomPartRevisionModal' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
     }
 
     warningResponse () {
