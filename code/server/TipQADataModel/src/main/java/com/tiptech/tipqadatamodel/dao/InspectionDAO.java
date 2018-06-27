@@ -852,6 +852,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
+        sb.append( "AND IP_RECORD.R_Status = 'A' \n");
         if ( StringUtils.isNotBlank( workOrder ) ) {
             sb.append( "AND IP_RECORD.WORK_ORDER = :wo \n" );
         }

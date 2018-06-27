@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
@@ -20,7 +22,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,6 +31,7 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -618,7 +620,31 @@ public class ItemDAO extends BaseDAO {
             session.close();
         }
     }
+    
+    public void saveSnLowerLevel(SnLowerLevel snLowerLevel) throws Exception {
 
+        if (snLowerLevel.getLlsn() == 0) {
+            ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
+            snLowerLevel.setLlUlsn(zNextIdSnUpperLevel.getNextId());
+        }
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(snLowerLevel);
+            tx.commit();
+        } catch (IllegalArgumentException e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw new Exception(e);
+        } finally {
+            session.close();
+        }
+    }
+    
     public Boolean isPhantomPart(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
@@ -1100,5 +1126,61 @@ public class ItemDAO extends BaseDAO {
         }
         
         return result;
+    }
+    
+        
+    public List<SnBomUpper> getBomUpperLevelList(String partNumber,String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("ulPartRev"));
+        
+        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        return snBomUpper;
+    }
+    
+    
+    public SnBomUpper getsnBomUpperLevel(String partNumber,String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String partNum = partNumber;
+        String WO = workOrder;
+        String BU = businessUnit;
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnBomUpper.class);
+        Projection proj = Projections.max("bomRevision");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("ulPartNumber", partNumber));
+        maxRevisionQuery.add(Restrictions.eq("workOrder", workOrder));
+        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+        
+        maxRevisionQuery.setProjection(proj);
+        
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Subqueries.propertyEq("bomRevision", maxRevisionQuery));
+        
+        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
+        if(snBomUpper == null && !"N/A".equals(WO)){
+            getsnBomUpperLevel(partNum, "N/A", BU);
+        }
+ 
+        return snBomUpper;
+    }
+    
+    public List<SnBomLower> getsnBomLower(String businessUnit, Long llUlsn, BigDecimal ulRev) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(SnBomLower.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("llUlsn", llUlsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+
+        return (List<SnBomLower>)  cr.list();
     }
 }
