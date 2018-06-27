@@ -30,28 +30,28 @@ class OperationCodeQueryController extends OperationCodeController {
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
-        }
-        this.launchExternalType = ""
-        this.activeRecords = "A"
-        this.appliesToIp ="T"
-        this.appliesToNc = "F"
-        this.appliesToRouting = "T"
-        this.appliesToSpc = "F"
-        this.useAsDevhistRec = "F"
-        this.opControlFromHost = "F"
-        this.opControlInspection = "F"
-        this.opControlManufacturing = "T"
-        this.opControlOsp = "F"
-        this.reworkStep = "F"
+        };
+        this.reqSfeWitnessList =['','N','M','P'];
+        this.launchExternalType = "";
+        this.activeRecords = "A";
+        this.appliesToIp ="T";
+        this.appliesToNc = "F";
+        this.appliesToRouting = "T";
+        this.appliesToSpc = "F";
+        this.useAsDevhistRec = "F";
+        this.opControlFromHost = "F";
+        this.opControlInspection = "F";
+        this.opControlManufacturing = "T";
+        this.opControlOsp = "F";
+        this.reworkStep = "F";
 
-        this.operationCode = ""
-        this.operationDesc = ""
-        this.routeCode = ""
-        this.useForFaiProcessing = "T"
+        this.operationCode = "";
+        this.operationDesc = "";
+        this.routeCode = "";
+        this.useForFaiProcessing = "T";
 
-
-        this.domain.deleteDisable = true
-        this.domain.createNewDisable = true
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
     }
 
     performQuery(){
@@ -72,8 +72,9 @@ class OperationCodeQueryController extends OperationCodeController {
             opControlManufacturing: this.opControlManufacturing,
             opControlOsp: this.opControlOsp,
             reworkStep: this.reworkStep,
-            useForFaiProcessing: this.useForFaiProcessing
-        }
+            useForFaiProcessing: this.useForFaiProcessing,
+            reqSfeWitness: this.reqSfeWitness
+        };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if(data.message){
                 this.warningMessage = data.message
@@ -86,8 +87,8 @@ class OperationCodeQueryController extends OperationCodeController {
                 else{
                     this.domain.operationCodeGridData = []
                 }
-                this.domain.firstLoad = true
-                this.domain.currentSelectedOperationRecord = {}
+                this.domain.firstLoad = true;
+                this.domain.currentSelectedOperationRecord = {};
                 this.$state.go("app.operationcode.operationcodelist");
 
             }
@@ -98,8 +99,13 @@ class OperationCodeQueryController extends OperationCodeController {
         this.initializeVariables();
     }
 
+    operationMethodSet(){
+        if(this.launchExternalType != 'N'){
+            this.reqSfeWitness = "";
+        }
+    }
     openRouteCode(){
-        angular.element("#routeCodeQuery").modal("show")
+        angular.element("#routeCodeQuery").modal("show");
         openRouteCodeFindForm(this);
     }
 
