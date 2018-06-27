@@ -15,10 +15,10 @@ try {
                 tabs: {
                     receivingDelivery: {
                         fields: {
-                            riDeliveryRatingField: 'N',
+                            receivingActivityField: 'N',
                         },
                         grids: {
-                            receivingDeliveryGrid: data.expected.processMonthlyResults.tabs.receivingDelivery.grids.receivingDeliveryGrid
+                            receivingDeliveryGrid: []
                         }
                     }
                 }

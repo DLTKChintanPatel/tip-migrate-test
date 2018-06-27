@@ -171,7 +171,7 @@
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].COMPLETE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
                     </div>
                 </div>
             </div>
@@ -235,16 +235,17 @@
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" ng-click="">{{vm.vari[0].DRILL_UP}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].DRILL_DOWN}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CONFIRM_ROW}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
                         </div>
                         <div class="pull-right">
                             <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
@@ -331,7 +332,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

@@ -47,7 +47,7 @@
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canUnAssign" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoAssign" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canManualAssign" ng-attr-title="{{vm.vari[0].MANUAL_ASSIGN}}" ng-click="vm.openManualAssign('assign')" >{{vm.vari[0].MANUAL_ASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage || !vm.canCreateConfig" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfig()" >{{vm.vari[0].CREATECONFIG }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage || !vm.canCreateConfig" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfigManual()" >{{vm.vari[0].CREATECONFIG }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canEditThisPage" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button>
                 </span>
             </div>
@@ -222,7 +222,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.createConfig()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.createTCConfig()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -258,7 +258,50 @@
     </div>
 </div>
 
-<!-- Yes/No Warning Model -->
+<!-- Select BOM Part Revision Modal -->
+<div class="modal" id="bomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].BOM_PART_REV}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4"> 
+                        <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                    </div>
+                    <div class="col-sm-3"> 
+                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev">
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <label>{{vm.vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <tipgrid
+                            gridcontainer="vm.selectBOMPartRevContainer"
+                            gridconfig="vm.bomPartRevGridConfig"
+                            results= "vm.snBOMUpperList"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Use default operation code -->
 <div class="modal" id="warningMessYesNoSerialAssign" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -268,6 +311,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Use Traceable BOM -->
+<div class="modal" id="warningMessYesNoUseTraceableBom" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

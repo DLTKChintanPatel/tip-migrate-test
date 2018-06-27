@@ -11,7 +11,7 @@ var dataSets = fsTools.fromDir(datapath,fileExtension);
 dataSets.forEach(function(dataFile) {
     var name = dataFile.slice(datapath.length-2,-fileExtension.length);
     name = name.toUpperCase();
-    console.log('Exporting data set: ',name);
+    // console.log('Exporting data set: ',name);
     //Because datapath must be set by base directory of project, must add three ../ to make the require statement work properly...
     filesToExport[name] = require('../../../'+dataFile);
 });
