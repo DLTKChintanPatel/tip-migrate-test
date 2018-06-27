@@ -403,48 +403,82 @@ class TcDetailController extends TraceableConfigurationController {
         return gridConfig;
     }
 
+    getTcDetailData(params) {
+        var self = this;
+        return this.tcDetailService.getTraceableConfig( params ).then( data => {
+            $log.info( "getTcLowerLevelList: ", data );
+            if ( data.message ) {
+                return data.message;
+            } else {
+                this.tcLowerLevelList = data.lowerConfigurationList;
+                this.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
+                this.tcModifiedLowerLevelList = [];
+                for(let row of self.tcLowerLevelList) {
+                    this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
+                }
+                if(this.tcLowerLevelList.length >  0) {
+                    this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                } else {
+                    this.enableConfirmRow = false;
+                    this.showConfirmRow = this.allowShowConfirmRow;
+                    this.showUnconfirmRow = false;
+                }
+                self.mapSource = new DevExpress.data.DataSource( {
+                    "store":    self.tcLowerLevelList,
+                    "paginate": false
+                } );
+                self.snUpperLevel = data.snUpperLevel;
+                if ( self.snUpperLevel.isConfigComplete == 'T' ) {
+                    self.userCanEditLower = false;
+                    self.tcLowerLevelListCanEdit = self.userCanEditLower;
+                    this.domain.snUpperLevel = this.snUpperLevel;
+                }
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                // wait to apply filter so all is prepped before we do
+                this.$timeout( self.filterChange, 1000, true, self );
+
+                return "";
+            }
+        } );
+    }
+
     getTcLowerLevelList () {
         if ( this.tcdomain.tcSelectedRow ) {
             let params = {
                 "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
                 "businessUnit": this.userData.businessUnit
             };
-            var self = this;
-            this.tcDetailService.getTraceableConfig( params ).then( data => {
-                $log.info( "getTcLowerLevelList: ", data );
-                let message = data.message;
-                if ( message ) {
+            let self = this;
+            this.getTcDetailData(params).then(message => {
+                if(message) {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                } else {
-                    this.tcLowerLevelList = data.lowerConfigurationList;
-                    this.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
-                    this.tcModifiedLowerLevelList = [];
-                    for(let row of self.tcLowerLevelList) {
-                        this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
-                    }
-                    if(this.tcLowerLevelList.length >  0) {
-                        this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
-                    } else {
-                        this.enableConfirmRow = false;
-                        this.showConfirmRow = this.allowShowConfirmRow;
-                        this.showUnconfirmRow = false;
-                    }
-                    self.mapSource = new DevExpress.data.DataSource( {
-                        "store":    self.tcLowerLevelList,
-                        "paginate": false
-                    } );
-                    self.snUpperLevel = data.snUpperLevel;
-                    if ( self.snUpperLevel.isConfigComplete == 'T' ) {
-                        self.userCanEditLower = false;
-                        self.tcLowerLevelListCanEdit = self.userCanEditLower;
-                        this.domain.snUpperLevel = this.snUpperLevel;
-                    }
-                    self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-                    // wait to apply filter so all is prepped before we do
-                    this.$timeout( self.filterChange, 1000, true, self );
                 }
-            } );
+            });
+        }
+    }
+
+    getDrillDownData () {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        let rows = dataGrid.getSelectedRowsData();
+
+        if ( rows && rows.length > 0 ) {
+            let row = rows[0];
+            
+            let params = {
+                "serialNumber": row.llSerialNumber,
+                "partNumber": row.llPartNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            let self = this;
+            this.getTcDetailData(params).then(message => {
+                if(message) {
+                    self.warningMessage = self.vari[0]["LL_CONFIGURATION_NOT_FOUND"];
+                    angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                } else {
+                    self.tcdomain.partNumberList.push(row.llPartNumber);
+                }
+            });
         }
     }
 
