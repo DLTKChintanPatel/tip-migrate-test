@@ -4,6 +4,8 @@ var loginPage = require('../page-objects/LoginPage.js');
 var topMenu = require('../page-objects/TopMenu.js');
 var sideMenu = require('../page-objects/SideMenu.js');
 var supplierCategory = require('../page-objects/SupplierCategory.js');
+var receiving = require('../page-objects/SupplierCategory/Receiving.js');
+var list = require('../page-objects/SupplierCategory/List.js');
 var processMonthlyResults = require('../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 var receivingQuality = require('../page-objects/ProcessMonthlyResults/ReceivingQuality.js');
@@ -21,23 +23,24 @@ describe('Temp Test', function() {
 		browser.waitForAngularEnabled(false);
 		loginPage.fullLogin();
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
-			processMonthlyResults.goTo();
+			topMenu.select('supplierCategoryLink');
+			// processMonthlyResults.goTo();
 		});
 	});
 
 
-	it('can map a table to a json object', function() {
-		var testGrid;
-		processMonthlyResults.enterSupplier('bySupplierRadio','1013');
-		processMonthlyResults.enterMonth('5');
-		processMonthlyResults.enterYear('2018');
-		processMonthlyResults.calculateButton.click();
-		processMonthlyResults.receivingDeliveryTab.click().then(function() {
+	// it('can map a table to a json object', function() {
+	// 	var testGrid;
+	// 	processMonthlyResults.enterSupplier('bySupplierRadio','1013');
+	// 	processMonthlyResults.enterMonth('5');
+	// 	processMonthlyResults.enterYear('2018');
+	// 	processMonthlyResults.calculateButton.click();
+	// 	processMonthlyResults.receivingDeliveryTab.click().then(function() {
 		
-			testGrid = tipGrid.getGrid(receivingDelivery.receivingDeliveryGrid);
-			console.log('testGrid: ', testGrid[0]);
-			expect(tipGrid.getGrid(receivingDelivery.receivingDeliveryGrid)).toEqual('fail');
-		});
+	// 		testGrid = tipGrid.getGrid(receivingDelivery.receivingDeliveryGrid);
+	// 		console.log('testGrid: ', testGrid[0]);
+	// 		expect(tipGrid.getGrid(receivingDelivery.receivingDeliveryGrid)).toEqual('fail');
+	// 	});
 
 
 		//Below table mapping works!
@@ -76,15 +79,22 @@ describe('Temp Test', function() {
 		// });
 
 
-	});
+	// });
 
 	//Still not working at all:
-	// it('can click on and select supplier category', function() {
-	// 	var cat = element(by.xpath('//td[contains(text(), "DEFAULT")]'));
-	// 	cat.click();
-	// 	cat.click();
-	// 	supplierCategory.generalTab.click();
-	// 	browser.sleep(5000);
-	// });
+	it('can click on and select supplier category', function() {
+		list.selectSupplierCategory('AUTOTESTING');
+
+		supplierCategory.receivingTab.click();
+		receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Scale")]')).click();
+		expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Scale');
+		receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Window")]')).click();
+		expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Window');
+
+		receiving.changeRateMethod('Scale');
+		receiving.rateMethodDropDown.element(by.css('option:checked')).getText().then(function(text) {
+			console.log('text: ', text);
+		});
+	});
 
 });

@@ -46,7 +46,12 @@ module.exports = {
     'AUTO-PMR-090': require(path+'AUTO-PMR-090.module.js'),
     'AUTO-PMR-091': require(path+'AUTO-PMR-091.module.js'),
     'AUTO-PMR-092': require(path+'AUTO-PMR-092.module.js'),
-    // 'AUTO-PMR-093': require(path+'AUTO-PMR-093.module.js'),
+    'AUTO-PMR-093': require(path+'AUTO-PMR-093.module.js'),
     'AUTO-PMR-095': require(path+'AUTO-PMR-095.module.js'),
-    'AUTO-PMR-098': require(path+'AUTO-PMR-098.module.js')
+    'AUTO-PMR-098': require(path+'AUTO-PMR-098.module.js'),
+    'AUTO-PMR-139': require(path+'AUTO-PMR-139.module.js')
+
+    //WIP:
+    // 'AUTO-PMR-094': require(path+'AUTO-PMR-094.module.js'),
+    // 'AUTO-PMR-141': require(path+'AUTO-PMR-141.module.js')
 }
