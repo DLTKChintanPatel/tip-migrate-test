@@ -107,7 +107,7 @@ public class OperationCodeController {
     public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveOperationCodeDataRequestDTO request){
         SaveOperationCodeResponseDTO response = null;
         try {
-            response = operationCodeService.saveOrUpdateOpeartionCodeData(request);
+            response = operationCodeService.saveOrUpdateOperationCodeData(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOperationCodeResponseDTO();

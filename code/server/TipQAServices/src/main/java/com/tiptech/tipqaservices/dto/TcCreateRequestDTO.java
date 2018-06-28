@@ -29,6 +29,7 @@ public class TcCreateRequestDTO {
     private String loginId;
     private String businessUnit;
     private Boolean skipOperationCodeValidation;
+    private Boolean skipBomUpperLevelValidation;
 
     public String getWorkOrder() {
         return workOrder;
@@ -165,7 +166,15 @@ public class TcCreateRequestDTO {
     public void setSkipOperationCodeValidation(Boolean skipOperationCodeValidation) {
         this.skipOperationCodeValidation = skipOperationCodeValidation;
     }
-    
+
+    public Boolean getSkipBomUpperLevelValidation() {
+        return skipBomUpperLevelValidation;
+    }
+
+    public void setSkipBomUpperLevelValidation(Boolean skipBomUpperLevelValidation) {
+        this.skipBomUpperLevelValidation = skipBomUpperLevelValidation;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || getPartNumber() == null) {
