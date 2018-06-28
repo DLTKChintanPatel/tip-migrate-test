@@ -10,6 +10,10 @@ class tcDetailService {
         return this.dataService.getTraceableConfig( params ).then( result => result.data );
     }
 
+    getDrillUpTraceableConfig( params ) {
+        return this.dataService.getDrillUpTraceableConfig( params ).then( result => result.data);
+    }
+
     getTcLowerAudit ( params ) {
         return this.dataService.getTcLowerAudit( params ).then( result => result.data );
     }
