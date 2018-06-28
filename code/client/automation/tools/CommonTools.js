@@ -45,6 +45,15 @@ var CommonTools = function() {
         }
     };
 
+    self.validateDropdowns = function(page,dropdowns) {
+        for(x in dropdowns) {
+            var elem = eval(page[x]);
+            self.scrollTo(elem);
+            since(page.name+"."+x+": #{message}").expect(elem.element(by.css('option:checked')).getText()).toEqual(dropdowns[x]);
+            // console.log("Validated that "+page.name+"."+x+" equals: \'"+dropdowns[x]+"\'");
+        }
+    }
+
     //isElementFinder function found here: https://stackoverflow.com/questions/43574701/checking-if-an-object-is-locator-or-elementfinder-in-protractorjs
     self.isElementFinder = function(obj) {
         try {

@@ -5,7 +5,9 @@ How to Run Automation Tests With Protractor
 ----------------------------------------------------------------------------------------------
 Quick Start
 ----------------------------------------------------------------------------------------------
-- Install Selenium webdriver
+- Install Protractor GLOBALLY:
+	npm install protractor -g
+- This automatically installs Selenium webdriver allowing you to start it "from" any directory (the directory you start selenium in does not matter)
 - Run: 
 	webdriver-manager update
 	webdriver-manager start
