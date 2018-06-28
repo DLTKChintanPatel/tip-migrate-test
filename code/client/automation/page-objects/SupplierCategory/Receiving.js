@@ -21,13 +21,16 @@ var Receiving = function () {
     self.ignoreBlankDatesRadio = self.scope.$('input[ng-model="vm.nullDateOntime"][value="F"]');
     self.treatBlankDatesRadio = self.scope.$('input[ng-model="vm.nullDateOntime"][value="T"]');
     //Quality Weighting
-    self.qualityPiecesField = self.scope.$('input[ng-model="vm.riWeightPieces"]');
-    self.qualityLotsField = self.scope.$('input[ng-model="vm.riWeightLots"]');
+    self.piecesQualityWeightField = self.scope.$('input[ng-model="vm.riWeightPieces"]');
+    self.lotsQualityWeightField = self.scope.$('input[ng-model="vm.riWeightLots"]');
     //Delivery Weighting
-    self.deliveryPiecesField = self.scope.$('input[ng-model="vm.riDelivPieces"]');
-    self.deliveryLotsField = self.scope.$('input[ng-model="vm.riDelivLots"]');
+    self.piecesDeliveryWeightField = self.scope.$('input[ng-model="vm.riDelivPieces"]');
+    self.lotsDeliveryWeightField = self.scope.$('input[ng-model="vm.riDelivLots"]');
     //Scale Factor div below is inside the tipgrid element; may have to refactor TipGrid.js......
     self.scaleFactorGrid = self.scope.$('div#recDeliveryGridContainer');
+
+    self.previousTabLink = self.scope.$('a[onclick="openTab(event, \'correctiveAction\')"]');
+    self.nextTabLink = self.scope.$('a[onclick="openTab(event, \'nonconformance\')"]');
 
     self.changeRateMethod = function(rateMethod) {
         self.rateMethodDropDown.element(by.xpath('option[contains(text(),"' + rateMethod + '")]')).click();
