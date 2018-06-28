@@ -553,6 +553,12 @@ class TcDetailController extends TraceableConfigurationController {
             } );
     }
 
+    selectMassDataEntry() {
+        if(this.tcdomain.isShopFloorTc) {
+            this.$state.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmassdataentry" );
+        }
+    }
+
     clickAddLower () {
         $log.info( "clickAddLower" );
     }
@@ -653,37 +659,104 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcModifiedLowerLevelList.push(row);
     }
 
+    cloneFields(ourObject, fields) {
+        if(ourObject === null || typeof ourObject !== 'object') {
+            return ourObject;
+        }
+        let copy = {};
+        for(let field of fields) {
+            if(ourObject[field] !== undefined) {
+                copy[field] = ourObject[field];
+            } else {
+                copy[field] = null;
+            }
+        }
+        return copy;
+    }
+
     convertRow(row, isDeleted, isModified, isInserted) {
-        return {
-            llSerialNumber: row.llSerialNumber,
-            lotCode: row.lotCode,
-            heatCode: row.heatCode,
-            llQuantity: row.llQuantity,
-            llPartNumber: row.llPartNumber,
-            partDesc: row.partDesc,
-            llRefDesignator: row.llRefDesignator,
-            llDesignRevision: row.llDesignRevision,
-            llCustMtsn: row.llCustMtsn,
-            attachmentGrp: row.attachmentGrp,
-            llOrder: row.llOrder,
-            traceBySerialNumber: row.traceBySerialNumber,
-            traceByLotCode: row.traceByLotCode,
-            traceByHeatCode: row.traceByHeatCode,
-            llUlsn: row.llUlsn,
-            llsn: row.llsn,
-            ulRev: row.ulRev,
-            llcustText: row.llcustText,
-            isTextRevised: row.isTextRevised ? row.isTextRevised : false,
-            llComponentBomConfigId: row.llComponentBomConfigId,
-            isDeleted: isDeleted,
-            isModified: isModified,
-            isInserted: isInserted,
-            totalQuantity: row.totalQuantity,
-            validateLotCode: row.validateLotCode,
-            qaConfirmed: row.qaConfirmed,
-            whoQaConfirmed: row.whoQaConfirmed,
-            dateQaConfirmed: row.dateQaConfirmed
-        };
+        let fields = [
+            'llUlsn',
+            'llSerialNumber',
+            'llPartNumber',
+            'llCustCode',
+            'llsn',
+            'llPartRevision',
+            'ulRev',
+            'risn',
+            'llCustMtsn',
+            'llRefDesignator',
+            'businessUnit',
+            'llOrder',
+            'attachmentGrp',
+            'lotCode',
+            'dateCode',
+            'receiverNumber',
+            'traceBySerialNumber',
+            'traceByLotCode',
+            'traceByDateCode',
+            'traceByReceiverNumber',
+            'heatCode',
+            'traceCode',
+            'traceByHeatCode',
+            'traceByTraceCode',
+            'uidConfirmed',
+            'dateConfirmed',
+            'whoConfirmed',
+            'storedUid',
+            'llQuantity',
+            'llQtyType',
+            'llComponentFindNumber',
+            'llComponentLnNumber',
+            'llComponentType',
+            'llMakeBuy',
+            'llEffectStartDate',
+            'llEffectEndDate',
+            'llComponentRelease',
+            'llComponentReleaseDate',
+            'llComponentBomConfigId',
+            'traceByUid',
+            'rawUid',
+            'concatenatedUid',
+            'traceByWorkOrder',
+            'workOrder',
+            'llDesignRevision',
+            'allowRevDifference',
+            'traceByShelfLife',
+            'lifeCycleDuration',
+            'timeControlledItem',
+            'softwareRequired',
+            'itemType',
+            'softwareType',
+            'softwareCscName',
+            'softwareVersion',
+            'removedLlSerialNumber',
+            'buildComment',
+            'lineReplaceableUnit',
+            'componentId',
+            'componentRev',
+            'qaConfirmed',
+            'dateQaConfirmed',
+            'whoQaConfirmed',
+            'drawingRev',
+            'drawingNumber',
+            'supplier',
+            'faiNumber',
+            'customerReportable',
+            'llPartPlanner',
+            'phantomNextAssembly',
+            'ecpNumber',
+            'partDesc',
+            'llcustText',
+            'totalQuantity'
+        ];
+        let rowCopy = this.cloneFields(row, fields);
+        rowCopy.isDeleted = isDeleted;
+        rowCopy.isModified = isModified;
+        rowCopy.isInserted = isInserted;
+        rowCopy.validateLotCode = false;
+        rowCopy.isTextRevised = false;
+        return rowCopy;
     }
 
     updateRows() {
