@@ -681,7 +681,7 @@ class TcDetailController extends TraceableConfigurationController {
     
     updateModifiedRow(row) {
         for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
-            if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
+            if(row.llsn = this.tcModifiedLowerLevelList.llsn && row.businessUnit == this.tcModifiedLowerLevelList.businessUnit) {
                 this.tcModifiedLowerLevelList.splice(i, 1, row);
                 return;
             }
