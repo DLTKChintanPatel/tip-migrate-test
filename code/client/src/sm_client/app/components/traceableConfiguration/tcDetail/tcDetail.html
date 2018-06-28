@@ -43,8 +43,8 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
-            <div ng-repeat="item in vm.tcdomain.partNumberList">
-                <li><a ui-sref="#">{{item}}</a></li>
+            <div ng-repeat="item in vm.tcdomain.partList">
+                <li><a ui-sref="#" ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
             </div>
         </ul>    
         <div style="display: -webkit-inline-box;">
@@ -232,7 +232,7 @@
             </div>
             <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
                     <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" ng-click="">{{vm.vari[0].DRILL_UP}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
                         </div>
                         <div>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
