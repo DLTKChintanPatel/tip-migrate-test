@@ -41,6 +41,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
@@ -287,6 +289,14 @@ public class TraceableConfigurationListService {
         traceableConfigurationGetResponseDTO.setLowerConfigurationList(loadLowerLevel(traceableConfigurationGetResponseDTO));
 
         return traceableConfigurationGetResponseDTO;
+    }
+    
+    public TcBOMUpperResponseDTO getTraceableBOMUpper(TcBOMUpperRequestDTO request){
+        TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
+        List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
+        response.setSnBOMUpperList(bomUpperLevelList);
+        
+       return response;
     }
     
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
@@ -1219,8 +1229,13 @@ public class TraceableConfigurationListService {
         List<String> businessUnits = null;
         businessUnits = businessUnitService.getBusinessUnitList( busUnit );
         GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit( busUnit );
+        SnUpperLevelDTO snUpperLevelDto = null;
         
-        SnUpperLevelDTO snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits); 
+        if(requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null){
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationBySerialNumberAndPartNumber(requestDTO.getSerialNumber(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits);
+        }else if(requestDTO.getUlsn() != 0) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(requestDTO.getUlsn(), requestDTO.getBusinessUnit(), businessUnits); 
+        }
         
         if(snUpperLevelDto == null){
             response.setMessage("INVALID_UPPER_LEVEL_CONFIG");

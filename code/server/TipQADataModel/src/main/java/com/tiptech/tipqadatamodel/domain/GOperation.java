@@ -57,7 +57,9 @@ public class GOperation  implements java.io.Serializable {
      private Long customPopupRevision;
      private String reworkStep;
      private String useForFaiProcessing;
+     //extension table parameters
      
+     private String reqSfeWitness; // default "N"
      // Non DB Field
      private String isAttachmentGrpTemplateRevised;
 
@@ -535,8 +537,13 @@ public class GOperation  implements java.io.Serializable {
         this.useForFaiProcessing = useForFaiProcessing;
     }
 
+    public String getReqSfeWitness() {
+        return reqSfeWitness;
+    }
 
-
+    public void setReqSfeWitness(String reqSfeWitness) {
+        this.reqSfeWitness = reqSfeWitness;
+    }
 
 }
 

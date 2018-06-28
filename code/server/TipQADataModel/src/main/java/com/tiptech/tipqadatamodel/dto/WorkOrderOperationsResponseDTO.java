@@ -71,6 +71,7 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal openFailchainNcCount;
     private Long ncFlagCount;
     private Long ncClosedFlagCount;
+    private String reqSfeWitness;
 
     public WorkOrderOperationsResponseDTO () {
 
@@ -124,6 +125,7 @@ public class WorkOrderOperationsResponseDTO {
         this.openNcCount = ( element[44] != null ) ? new BigDecimal( ( (Number) element[44] ).toString() ) : BigDecimal.ZERO;
         this.closedNcCount = ( element[45] != null ) ? new BigDecimal( ( (Number) element[45] ).toString() ) : BigDecimal.ZERO;
         this.openFailchainNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
+        this.reqSfeWitness = ( element[47] == null || (int) element[47] == 0 ) ? "N" : (String) element[47];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -517,5 +519,14 @@ public class WorkOrderOperationsResponseDTO {
     public void setNcClosedFlagCount ( Long ncClosedFlagCount ) {
         this.ncClosedFlagCount = ncClosedFlagCount;
     }
+
+    public String getReqSfeWitness() {
+        return reqSfeWitness;
+    }
+
+    public void setReqSfeWitness(String reqSfeWitness) {
+        this.reqSfeWitness = reqSfeWitness;
+    }
+    
     
 }
