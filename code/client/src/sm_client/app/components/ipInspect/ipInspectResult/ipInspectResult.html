@@ -60,6 +60,11 @@
                 </div>
             </div>
             <div class="col-md-4">
+                <div class="col-md-12">
+                    <div class="row col-md-6" style="padding-top:10px">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="!vm.canCreateConfig" ng-click="vm.createTc()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].CONFIGURATION}}</div></button>
+                    </div>
+                </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vm.vari[0].REVERSE}}</div></button>
                 </div>
@@ -403,6 +408,106 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" >
+                <span style="font-size:170%">{{vm.vari[0].TRACE_CONFIG_CREATE}}</span>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                <div class="col-sm-12">
+                    <div class="tipitem margin-betn-divs" ng-model="vm.tccTopView">
+                        <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccTopView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+                <div class="col-sm-12">{{vm.vari[0].NONSER_TRACE_MSG1}}</div>
+                <div class="col-sm-12">
+                    <div class="tipitem margin-betn-divs" ng-model="vm.tccMiddleView">
+                        <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccMiddleView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="tipitem margin-betn-divs" ng-model="vm.tccBottomView">
+                        <div class="form-group col-xs-12" ng-repeat="element in vm.tccBottomView">
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.createConfig()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Use default operation code -->
+<div class="modal" id="warningMessYesNoUseDefaultOperation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.defaultOperationWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Use Traceable BOM -->
+<div class="modal" id="warningMessYesNoUseTraceableBom" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Validation warring message model -->
+<div class="modal3" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.validationWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="validationWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.validationWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalResponseYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>
