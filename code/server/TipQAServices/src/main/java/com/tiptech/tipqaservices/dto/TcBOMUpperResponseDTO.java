@@ -9,7 +9,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
- * @author badri
+ * 
  */
 public class TcBOMUpperResponseDTO extends BaseDTO {
     

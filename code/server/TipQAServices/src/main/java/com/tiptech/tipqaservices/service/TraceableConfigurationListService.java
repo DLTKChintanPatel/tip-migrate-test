@@ -290,8 +290,8 @@ public class TraceableConfigurationListService {
     
     public TcBOMUpperResponseDTO getTraceableBOMUpper(TcBOMUpperRequestDTO request){
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
-        List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
-        response.setSnBOMUpperList(bomUpperLevelList);
+        //List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
+        //response.setSnBOMUpperList(bomUpperLevelList);
         
        return response;
     }
