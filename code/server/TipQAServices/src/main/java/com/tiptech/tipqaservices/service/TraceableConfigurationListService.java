@@ -47,7 +47,10 @@ import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.TcCreateValidateionResponseDTO;import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
+import com.tiptech.tipqaservices.dto.TcCreateValidateionResponseDTO;import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
+import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
+import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
@@ -1347,6 +1350,75 @@ public class TraceableConfigurationListService {
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
        
+        return response;
+    }
+    
+    public TcFilterResponseDTO filterTraceableConfiguration(TcFilterRequestDTO requestDTO) throws Exception {
+        
+        TcFilterResponseDTO response = new TcFilterResponseDTO();
+        String busUnit = requestDTO.getBusinessUnit();
+        if ( StringUtils.isEmpty( busUnit ) ) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList( busUnit );
+        GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit( busUnit );
+        List<TcFilterItemResponseDTO> itemList = new ArrayList<>();
+        
+        List<SnUpperLevelDTO> snUpperLevelDtos = traceableConfigurationListDAO.filterTraceableConfigurations(
+                requestDTO.getBusinessUnit(),
+                requestDTO.getUlLotCode(),
+                requestDTO.getUlSerialNumber(),
+                requestDTO.getUlHeatCode(),
+                requestDTO.getUlDateCode(),
+                requestDTO.getWorkOrder(),
+                requestDTO.getUlReceiverNumber(),
+                requestDTO.getUlTraceCode(),
+                businessUnits);
+        
+        for(SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {
+            if (snUpperLevelDto.getUlConfigMtsn() == null) {
+               snUpperLevelDto.setUlConfigMtsn(0L);
+            }
+            List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(snUpperLevelDto.getBusinessUnit(),snUpperLevelDto.getUlsn(),snUpperLevelDto.getUlRev(), businessUnits);
+            if ( "T".equals( gbu.getUsePickListCreateConfig() ) ) {
+                for ( LowerLevelResponseDTO llConf : lowerLevelConfiguration ) {
+                    String workOrder = llConf.getWorkOrder();
+                    if ( StringUtils.isEmpty( workOrder ) ) {
+                        workOrder = snUpperLevelDto.getWorkOrder();
+                    }
+                    if ( StringUtils.isNotEmpty( workOrder ) &&
+                            StringUtils.isNotEmpty( llConf.getLlPartNumber() ) &&
+                            StringUtils.isNotEmpty( llConf.getLlComponentBomConfigId() ) ) {
+                        logger.debug("workOrder: " + workOrder);
+                        List<GWorkOrdersPickList> pickList = itemDAO.getPickListValues( workOrder, llConf.getLlPartNumber(), llConf.getLlComponentBomConfigId(), businessUnits );
+                        if ( pickList == null || pickList.isEmpty() ) {
+                            continue;
+                        }
+        
+                        List<String> serialList = new ArrayList<>();
+                        List<String> lotList = new ArrayList<>();
+                        List<String> dateList = new ArrayList<>();
+                        List<String> heatList = new ArrayList<>();
+                        
+                        processPickList( pickList, serialList, lotList, dateList, heatList );
+                        
+                        llConf.setSerialNumList( serialList );
+                        llConf.setLotCodeList( lotList );
+                        llConf.setDateCodeList( dateList );
+                        llConf.setHeatCodeList( heatList );
+                        
+                    }
+                }
+            }
+            TcFilterItemResponseDTO item = new TcFilterItemResponseDTO();
+            item.setSnUpperLevel(snUpperLevelDto);
+            item.setLowerConfigurationList(lowerLevelConfiguration);
+            itemList.add(item);
+        }
+        
+        response.setItemList(itemList);
+        
         return response;
     }
 
