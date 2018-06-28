@@ -4,7 +4,7 @@
 var SupplierCategory = function () {
     var self = this;
     self.name = "SupplierCategory";
-    self.url = 'suppliercategory';
+    self.url = browser.params.baseUrl + browser.params.appUrl + 'suppliercategory';
     self.title = browser.params.appTitle;
 
     //Navigation
@@ -24,7 +24,7 @@ var SupplierCategory = function () {
     self.listTab = self.scope.$('a#lstTab');
 
     self.goTo = function() {
-        browser.get(browser.params.baseUrl + browser.params.appUrl + self.url);
+        browser.get(self.url);
     };
 
     self.select = function(element) {

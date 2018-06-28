@@ -26,7 +26,8 @@ describe('Temp Test', function() {
 		browser.waitForAngularEnabled(false);
 		loginPage.fullLogin();
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
-			topMenu.select('supplierCategoryLink');
+			// topMenu.select('supplierCategoryLink');
+			supplierCategory.goTo();
 			// processMonthlyResults.goTo();
 		});
 	});
@@ -119,7 +120,9 @@ describe('Temp Test', function() {
 		else if(data.input.commodityCode) { processMonthlyResults.enterCommodityCode(data.input.commodityCode); }
 		processMonthlyResults.enterMonth(data.input.month);
 		processMonthlyResults.enterYear(data.input.year);
-		processMonthlyResults.calculateButton.click();
+		processMonthlyResults.calculateButton.click().then(function() {
+			browser.sleep(5000);
+		});
 		processMonthlyResults.poDeliveryTab.click();
         expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
         expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).toEqual(newAllowableDaysEarly);

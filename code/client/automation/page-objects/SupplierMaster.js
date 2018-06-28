@@ -1,7 +1,7 @@
 var SupplierMaster = function () {
     var self = this;
     self.name = 'SupplierMaster';
-    self.url = 'suppliermaster/supplierquery';
+    self.url = browser.params.baseUrl + browser.params.appUrl + 'suppliermaster/supplierquery';
     self.title = browser.params.appTitle;
     self.scope = $('suppliermaster.ng-scope');
 
@@ -45,7 +45,7 @@ var SupplierMaster = function () {
 
 
     self.goTo = function() {
-        browser.get(browser.params.baseUrl + browser.params.appUrl + self.url);
+        browser.get(self.url);
     };
 
     self.select = function(element) {
