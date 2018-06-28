@@ -381,14 +381,11 @@ class TcDetailController extends TraceableConfigurationController {
                             dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
                             dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
                         }
-                        dataGrid.cellValue( i, "qaConfirmed", 'F');
-                        dataGrid.cellValue( i, "whoQaConfirmed", null);
-                        dataGrid.cellValue( i, "dateQaConfirmed", null);
-                        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
-                        this.showConfirmRow = this.allowShowConfirmRow;
-                        this.showUnconfirmRow = false;
+                        this.removeRowConfirm(e.key);
                     }
                 } );
+            } else {
+                this.removeRowConfirm(e.key);
             }
         };
         gridConfig.onInitNewRow = ( e ) => {
@@ -401,6 +398,17 @@ class TcDetailController extends TraceableConfigurationController {
             getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
         };
         return gridConfig;
+    }
+
+    removeRowConfirm(key) {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let i = dataGrid.getRowIndexByKey(key);
+        dataGrid.cellValue(i, "qaConfirmed", 'F');
+        dataGrid.cellValue(i, "whoQaConfirmed", null);
+        dataGrid.cellValue(i, "dateQaConfirmed", null);
+        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
+        this.showConfirmRow = this.allowShowConfirmRow;
+        this.showUnconfirmRow = false;        
     }
 
     getTcDetailData(params) {
