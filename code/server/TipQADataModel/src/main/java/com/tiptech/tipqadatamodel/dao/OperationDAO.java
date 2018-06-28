@@ -321,7 +321,7 @@ public class OperationDAO extends BaseDAO {
         return resultList;
     }
     
-    private Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
+    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
