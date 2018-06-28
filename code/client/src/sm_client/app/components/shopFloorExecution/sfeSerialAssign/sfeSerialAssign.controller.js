@@ -999,7 +999,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     openOperationFind () {
         let opFindParams = {};
-        opFindParams.appliesTo = [ "SN" ];
+        opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
         angular.element( '#OperationFind' ).modal( 'show' );
         openOperationFindForm ( this, opFindParams );
     }

@@ -8,6 +8,8 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ipInspectResultComponent from './ipInspectResult.component';
 import ipInspectResultService from './ipInspectResult.svc';
+import tcDetailService from './../../traceableConfiguration/tcDetail/tcDetail.svc';
+
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
@@ -25,6 +27,7 @@ let ipInspectResult = angular.module('ipinspectresult', [
             });
     })
 .directive('ipinspectresult', ipInspectResultComponent)
-.factory('ipInspectResultService', ipInspectResultService.factory);
+.factory('ipInspectResultService', ipInspectResultService.factory)
+.factory('tcDetailService', tcDetailService.factory);
 
 export default ipInspectResult;
