@@ -2465,4 +2465,8 @@ NOT_WITNESSED_NONSERIAL_QTY_PREV = The Operation cannot be completed without a W
 WARRING_ENTER_VALID_OPERATION_CODE= Please enter a valid Operation Code before continuing.
 SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue? 
 NO_TC_BOM_FIND_WANT_TO_YES_NO = No Traceable BOM was found that can be applied to this configuration based on the Part Number, Work Order, Part Revision combination. Do you wish to continue and create a Traceable Configuration with no Lower Level?
-
+RECEIVER = Receiver
+CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER = Current Operation / Step Order / Sub-Step Order
+UPPER_LEVEL_FILTERS = Upper Level Filters
+LOWER_LEVEL_DATA_ENTRY = Lower Level Data Entry
+DEFAULT_ALL_SELECTED = Default All Selected

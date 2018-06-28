@@ -1,38 +1,511 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.Objects;
 
 public class LowerConfigurationDTO {
 
+    private long llUlsn;
     private String llSerialNumber;
-    private String lotCode;
-    private String heatCode;
-    private BigDecimal llQuantity;
     private String llPartNumber;
-    private String partDesc;
-    private String llRefDesignator;
-    private String llDesignRevision;
+    private String llCustCode;
+    private long llsn;
+    private String llPartRevision;
+    private BigDecimal ulRev;
+    private Long risn;
     private Long llCustMtsn;
-    private long attachmentGrp;
+    private String llRefDesignator;
+    private String businessUnit;
     private long llOrder;
+    private long attachmentGrp;
+    private String lotCode;
+    private String dateCode;
+    private String receiverNumber;
     private String traceBySerialNumber;
     private String traceByLotCode;
+    private String traceByDateCode;
+    private String traceByReceiverNumber;
+    private String heatCode;
+    private String traceCode;
     private String traceByHeatCode;
-    private long llUlsn;
-    private long llsn;
-    private BigDecimal ulRev;
+    private String traceByTraceCode;
+    private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateConfirmed;
+    private String whoConfirmed;
+    private String storedUid;
+    private BigDecimal llQuantity;
+    private String llQtyType;
+    private String llComponentFindNumber;
+    private Long llComponentLnNumber;
+    private String llComponentType;
+    private String llMakeBuy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date llEffectStartDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date llEffectEndDate;
+    private String llComponentRelease;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date llComponentReleaseDate;
+    private String llComponentBomConfigId;
+    private String traceByUid;
+    private String rawUid;
+    private String concatenatedUid;
+    private String traceByWorkOrder;
+    private String workOrder;
+    private String llDesignRevision;
+    private String allowRevDifference;
+    private String traceByShelfLife;
+    private Long lifeCycleDuration;
+    private String timeControlledItem;
+    private String softwareRequired;
+    private String itemType;
+    private String softwareType;
+    private String softwareCscName;
+    private String softwareVersion;
+    private String removedLlSerialNumber;
+    private String buildComment;
+    private String lineReplaceableUnit;
+    private long componentId;
+    private long componentRev;
+    private String qaConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateQaConfirmed;
+    private String whoQaConfirmed;
+    private String drawingRev;
+    private String drawingNumber;
+    private String supplier;
+    private Long faiNumber;
+    private String customerReportable;
+    private String llPartPlanner;
+    private String phantomNextAssembly;
+    private String ecpNumber;
+    private String partDesc;
     private String llcustText;
     private boolean isTextRevised;
-    private String llComponentBomConfigId;
     private boolean isDeleted;
     private boolean isModified;
     private boolean isInserted;
     private BigDecimal totalQuantity;
     private boolean validateLotCode;
-    private String qaConfirmed;
-    private String whoQaConfirmed;
-    private String dateQaConfirmed;
+
+    public String getLlCustCode() {
+        return llCustCode;
+    }
+
+    public void setLlCustCode(String llCustCode) {
+        this.llCustCode = llCustCode;
+    }
+
+    public String getLlPartRevision() {
+        return llPartRevision;
+    }
+
+    public void setLlPartRevision(String llPartRevision) {
+        this.llPartRevision = llPartRevision;
+    }
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getLlOrder() {
+        return llOrder;
+    }
+
+    public void setLlOrder(long llOrder) {
+        this.llOrder = llOrder;
+    }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public String getTraceByDateCode() {
+        return traceByDateCode;
+    }
+
+    public void setTraceByDateCode(String traceByDateCode) {
+        this.traceByDateCode = traceByDateCode;
+    }
+
+    public String getTraceByReceiverNumber() {
+        return traceByReceiverNumber;
+    }
+
+    public void setTraceByReceiverNumber(String traceByReceiverNumber) {
+        this.traceByReceiverNumber = traceByReceiverNumber;
+    }
+
+    public String getTraceCode() {
+        return traceCode;
+    }
+
+    public void setTraceCode(String traceCode) {
+        this.traceCode = traceCode;
+    }
+
+    public String getTraceByTraceCode() {
+        return traceByTraceCode;
+    }
+
+    public void setTraceByTraceCode(String traceByTraceCode) {
+        this.traceByTraceCode = traceByTraceCode;
+    }
+
+    public String getUidConfirmed() {
+        return uidConfirmed;
+    }
+
+    public void setUidConfirmed(String uidConfirmed) {
+        this.uidConfirmed = uidConfirmed;
+    }
+
+    public Date getDateConfirmed() {
+        return dateConfirmed;
+    }
+
+    public void setDateConfirmed(Date dateConfirmed) {
+        this.dateConfirmed = dateConfirmed;
+    }
+
+    public String getWhoConfirmed() {
+        return whoConfirmed;
+    }
+
+    public void setWhoConfirmed(String whoConfirmed) {
+        this.whoConfirmed = whoConfirmed;
+    }
+
+    public String getStoredUid() {
+        return storedUid;
+    }
+
+    public void setStoredUid(String storedUid) {
+        this.storedUid = storedUid;
+    }
+
+    public String getLlQtyType() {
+        return llQtyType;
+    }
+
+    public void setLlQtyType(String llQtyType) {
+        this.llQtyType = llQtyType;
+    }
+
+    public String getLlComponentFindNumber() {
+        return llComponentFindNumber;
+    }
+
+    public void setLlComponentFindNumber(String llComponentFindNumber) {
+        this.llComponentFindNumber = llComponentFindNumber;
+    }
+
+    public Long getLlComponentLnNumber() {
+        return llComponentLnNumber;
+    }
+
+    public void setLlComponentLnNumber(Long llComponentLnNumber) {
+        this.llComponentLnNumber = llComponentLnNumber;
+    }
+
+    public String getLlComponentType() {
+        return llComponentType;
+    }
+
+    public void setLlComponentType(String llComponentType) {
+        this.llComponentType = llComponentType;
+    }
+
+    public String getLlMakeBuy() {
+        return llMakeBuy;
+    }
+
+    public void setLlMakeBuy(String llMakeBuy) {
+        this.llMakeBuy = llMakeBuy;
+    }
+
+    public Date getLlEffectStartDate() {
+        return llEffectStartDate;
+    }
+
+    public void setLlEffectStartDate(Date llEffectStartDate) {
+        this.llEffectStartDate = llEffectStartDate;
+    }
+
+    public Date getLlEffectEndDate() {
+        return llEffectEndDate;
+    }
+
+    public void setLlEffectEndDate(Date llEffectEndDate) {
+        this.llEffectEndDate = llEffectEndDate;
+    }
+
+    public String getLlComponentRelease() {
+        return llComponentRelease;
+    }
+
+    public void setLlComponentRelease(String llComponentRelease) {
+        this.llComponentRelease = llComponentRelease;
+    }
+
+    public Date getLlComponentReleaseDate() {
+        return llComponentReleaseDate;
+    }
+
+    public void setLlComponentReleaseDate(Date llComponentReleaseDate) {
+        this.llComponentReleaseDate = llComponentReleaseDate;
+    }
+
+    public String getTraceByUid() {
+        return traceByUid;
+    }
+
+    public void setTraceByUid(String traceByUid) {
+        this.traceByUid = traceByUid;
+    }
+
+    public String getRawUid() {
+        return rawUid;
+    }
+
+    public void setRawUid(String rawUid) {
+        this.rawUid = rawUid;
+    }
+
+    public String getConcatenatedUid() {
+        return concatenatedUid;
+    }
+
+    public void setConcatenatedUid(String concatenatedUid) {
+        this.concatenatedUid = concatenatedUid;
+    }
+
+    public String getTraceByWorkOrder() {
+        return traceByWorkOrder;
+    }
+
+    public void setTraceByWorkOrder(String traceByWorkOrder) {
+        this.traceByWorkOrder = traceByWorkOrder;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getAllowRevDifference() {
+        return allowRevDifference;
+    }
+
+    public void setAllowRevDifference(String allowRevDifference) {
+        this.allowRevDifference = allowRevDifference;
+    }
+
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
+    }
+
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
+    }
+
+    public Long getLifeCycleDuration() {
+        return lifeCycleDuration;
+    }
+
+    public void setLifeCycleDuration(Long lifeCycleDuration) {
+        this.lifeCycleDuration = lifeCycleDuration;
+    }
+
+    public String getTimeControlledItem() {
+        return timeControlledItem;
+    }
+
+    public void setTimeControlledItem(String timeControlledItem) {
+        this.timeControlledItem = timeControlledItem;
+    }
+
+    public String getSoftwareRequired() {
+        return softwareRequired;
+    }
+
+    public void setSoftwareRequired(String softwareRequired) {
+        this.softwareRequired = softwareRequired;
+    }
+
+    public String getItemType() {
+        return itemType;
+    }
+
+    public void setItemType(String itemType) {
+        this.itemType = itemType;
+    }
+
+    public String getSoftwareType() {
+        return softwareType;
+    }
+
+    public void setSoftwareType(String softwareType) {
+        this.softwareType = softwareType;
+    }
+
+    public String getSoftwareCscName() {
+        return softwareCscName;
+    }
+
+    public void setSoftwareCscName(String softwareCscName) {
+        this.softwareCscName = softwareCscName;
+    }
+
+    public String getSoftwareVersion() {
+        return softwareVersion;
+    }
+
+    public void setSoftwareVersion(String softwareVersion) {
+        this.softwareVersion = softwareVersion;
+    }
+
+    public String getRemovedLlSerialNumber() {
+        return removedLlSerialNumber;
+    }
+
+    public void setRemovedLlSerialNumber(String removedLlSerialNumber) {
+        this.removedLlSerialNumber = removedLlSerialNumber;
+    }
+
+    public String getBuildComment() {
+        return buildComment;
+    }
+
+    public void setBuildComment(String buildComment) {
+        this.buildComment = buildComment;
+    }
+
+    public String getLineReplaceableUnit() {
+        return lineReplaceableUnit;
+    }
+
+    public void setLineReplaceableUnit(String lineReplaceableUnit) {
+        this.lineReplaceableUnit = lineReplaceableUnit;
+    }
+
+    public long getComponentId() {
+        return componentId;
+    }
+
+    public void setComponentId(long componentId) {
+        this.componentId = componentId;
+    }
+
+    public long getComponentRev() {
+        return componentRev;
+    }
+
+    public void setComponentRev(long componentRev) {
+        this.componentRev = componentRev;
+    }
+
+    public String getDrawingRev() {
+        return drawingRev;
+    }
+
+    public void setDrawingRev(String drawingRev) {
+        this.drawingRev = drawingRev;
+    }
+
+    public String getDrawingNumber() {
+        return drawingNumber;
+    }
+
+    public void setDrawingNumber(String drawingNumber) {
+        this.drawingNumber = drawingNumber;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public Long getFaiNumber() {
+        return faiNumber;
+    }
+
+    public void setFaiNumber(Long faiNumber) {
+        this.faiNumber = faiNumber;
+    }
+
+    public String getCustomerReportable() {
+        return customerReportable;
+    }
+
+    public void setCustomerReportable(String customerReportable) {
+        this.customerReportable = customerReportable;
+    }
+
+    public String getLlPartPlanner() {
+        return llPartPlanner;
+    }
+
+    public void setLlPartPlanner(String llPartPlanner) {
+        this.llPartPlanner = llPartPlanner;
+    }
+
+    public String getPhantomNextAssembly() {
+        return phantomNextAssembly;
+    }
+
+    public void setPhantomNextAssembly(String phantomNextAssembly) {
+        this.phantomNextAssembly = phantomNextAssembly;
+    }
+
+    public String getEcpNumber() {
+        return ecpNumber;
+    }
+
+    public void setEcpNumber(String ecpNumber) {
+        this.ecpNumber = ecpNumber;
+    }
 
     public boolean isValidateLotCode() {
         return validateLotCode;
@@ -123,12 +596,6 @@ public class LowerConfigurationDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public long getllOrder() {
-        return llOrder;
-    }
-    public void setllOrder(long llOrder) {
-        this.llOrder = llOrder;
-    }
     public String getTraceBySerialNumber() {
         return traceBySerialNumber;
     }
@@ -249,11 +716,11 @@ public class LowerConfigurationDTO {
         this.whoQaConfirmed = whoQaConfirmed;
     }
 
-    public String getDateQaConfirmed() {
+    public Date getDateQaConfirmed() {
         return dateQaConfirmed;
     }
 
-    public void setDateQaConfirmed(String dateQaConfirmed) {
+    public void setDateQaConfirmed(Date dateQaConfirmed) {
         this.dateQaConfirmed = dateQaConfirmed;
     }
     
@@ -291,34 +758,86 @@ public class LowerConfigurationDTO {
     @Override
     public int hashCode() {
         int hash = 7;
-        hash = 53 * hash + Objects.hashCode(this.llSerialNumber);
-        hash = 53 * hash + Objects.hashCode(this.lotCode);
-        hash = 53 * hash + Objects.hashCode(this.heatCode);
-        hash = 53 * hash + Objects.hashCode(this.llQuantity);
-        hash = 53 * hash + Objects.hashCode(this.llPartNumber);
-        hash = 53 * hash + Objects.hashCode(this.partDesc);
-        hash = 53 * hash + Objects.hashCode(this.llRefDesignator);
-        hash = 53 * hash + Objects.hashCode(this.llDesignRevision);
-        hash = 53 * hash + Objects.hashCode(this.llCustMtsn);
-        hash = 53 * hash + (int) (this.attachmentGrp ^ (this.attachmentGrp >>> 32));
-        hash = 53 * hash + (int) (this.llOrder ^ (this.llOrder >>> 32));
-        hash = 53 * hash + Objects.hashCode(this.traceBySerialNumber);
-        hash = 53 * hash + Objects.hashCode(this.traceByLotCode);
-        hash = 53 * hash + Objects.hashCode(this.traceByHeatCode);
-        hash = 53 * hash + (int) (this.llUlsn ^ (this.llUlsn >>> 32));
-        hash = 53 * hash + (int) (this.llsn ^ (this.llsn >>> 32));
-        hash = 53 * hash + Objects.hashCode(this.ulRev);
-        hash = 53 * hash + Objects.hashCode(this.llcustText);
-        hash = 53 * hash + (this.isTextRevised ? 1 : 0);
-        hash = 53 * hash + Objects.hashCode(this.llComponentBomConfigId);
-        hash = 53 * hash + (this.isDeleted ? 1 : 0);
-        hash = 53 * hash + (this.isModified ? 1 : 0);
-        hash = 53 * hash + (this.isInserted ? 1 : 0);
-        hash = 53 * hash + Objects.hashCode(this.totalQuantity);
-        hash = 53 * hash + (this.validateLotCode ? 1 : 0);
-        hash = 53 * hash + Objects.hashCode(this.qaConfirmed);
-        hash = 53 * hash + Objects.hashCode(this.whoQaConfirmed);
-        hash = 53 * hash + Objects.hashCode(this.dateQaConfirmed);
+        hash = hash ^ Objects.hashCode(this.llSerialNumber);
+        hash = hash ^ Objects.hashCode(this.lotCode);
+        hash = hash ^ Objects.hashCode(this.heatCode);
+        hash = hash ^ Objects.hashCode(this.llQuantity);
+        hash = hash ^ Objects.hashCode(this.llPartNumber);
+        hash = hash ^ Objects.hashCode(this.partDesc);
+        hash = hash ^ Objects.hashCode(this.llRefDesignator);
+        hash = hash ^ Objects.hashCode(this.llDesignRevision);
+        hash = hash ^ Objects.hashCode(this.llCustMtsn);
+        hash = hash ^ (int) (this.attachmentGrp ^ (this.attachmentGrp >>> 32));
+        hash = hash ^ (int) (this.llOrder ^ (this.llOrder >>> 32));
+        hash = hash ^ Objects.hashCode(this.traceBySerialNumber);
+        hash = hash ^ Objects.hashCode(this.traceByLotCode);
+        hash = hash ^ Objects.hashCode(this.traceByHeatCode);
+        hash = hash ^ (int) (this.llUlsn ^ (this.llUlsn >>> 32));
+        hash = hash ^ (int) (this.llsn ^ (this.llsn >>> 32));
+        hash = hash ^ Objects.hashCode(this.ulRev);
+        hash = hash ^ Objects.hashCode(this.llcustText);
+        hash = hash ^ (this.isTextRevised ? 1 : 0);
+        hash = hash ^ Objects.hashCode(this.llComponentBomConfigId);
+        hash = hash ^ (this.isDeleted ? 2 : 0);
+        hash = hash ^ (this.isModified ? 4 : 0);
+        hash = hash ^ (this.isInserted ? 8: 0);
+        hash = hash ^ Objects.hashCode(this.totalQuantity);
+        hash = hash ^ (this.validateLotCode ? 16 : 0);
+        hash = hash ^ Objects.hashCode(this.qaConfirmed);
+        hash = hash ^ Objects.hashCode(this.whoQaConfirmed);
+        hash = hash ^ Objects.hashCode(this.dateQaConfirmed);
+        hash = hash ^ Objects.hashCode(this.llCustCode);
+        hash = hash ^ Objects.hashCode(this.llPartRevision);
+        hash = hash ^ Objects.hashCode(this.risn);
+        hash = hash ^ Objects.hashCode(this.businessUnit);
+        hash = hash ^ Objects.hashCode(this.llOrder);
+        hash = hash ^ Objects.hashCode(this.dateCode);
+        hash = hash ^ Objects.hashCode(this.receiverNumber);
+        hash = hash ^ Objects.hashCode(this.traceByDateCode);
+        hash = hash ^ Objects.hashCode(this.traceByReceiverNumber);
+        hash = hash ^ Objects.hashCode(this.traceCode);
+        hash = hash ^ Objects.hashCode(this.traceByTraceCode);
+        hash = hash ^ Objects.hashCode(this.uidConfirmed);
+        hash = hash ^ Objects.hashCode(this.dateConfirmed);
+        hash = hash ^ Objects.hashCode(this.whoConfirmed);
+        hash = hash ^ Objects.hashCode(this.storedUid);
+        hash = hash ^ Objects.hashCode(this.llQtyType);
+        hash = hash ^ Objects.hashCode(this.llComponentFindNumber);
+        hash = hash ^ Objects.hashCode(this.llComponentLnNumber);
+        hash = hash ^ Objects.hashCode(this.llComponentType);
+        hash = hash ^ Objects.hashCode(this.llMakeBuy);
+        hash = hash ^ Objects.hashCode(this.llEffectStartDate);
+        hash = hash ^ Objects.hashCode(this.llEffectEndDate);
+        hash = hash ^ Objects.hashCode(this.llComponentRelease);
+        hash = hash ^ Objects.hashCode(this.llComponentReleaseDate);
+        hash = hash ^ Objects.hashCode(this.traceByUid);
+        hash = hash ^ Objects.hashCode(this.rawUid);
+        hash = hash ^ Objects.hashCode(this.concatenatedUid);
+        hash = hash ^ Objects.hashCode(this.traceByWorkOrder);
+        hash = hash ^ Objects.hashCode(this.workOrder);
+        hash = hash ^ Objects.hashCode(this.allowRevDifference);
+        hash = hash ^ Objects.hashCode(this.traceByShelfLife);
+        hash = hash ^ Objects.hashCode(this.lifeCycleDuration);
+        hash = hash ^ Objects.hashCode(this.timeControlledItem);
+        hash = hash ^ Objects.hashCode(this.softwareRequired);
+        hash = hash ^ Objects.hashCode(this.itemType);
+        hash = hash ^ Objects.hashCode(this.softwareType);
+        hash = hash ^ Objects.hashCode(this.softwareCscName);
+        hash = hash ^ Objects.hashCode(this.softwareVersion);
+        hash = hash ^ Objects.hashCode(this.removedLlSerialNumber);
+        hash = hash ^ Objects.hashCode(this.buildComment);
+        hash = hash ^ Objects.hashCode(this.lineReplaceableUnit);
+        hash = hash ^ Objects.hashCode(this.componentId);
+        hash = hash ^ Objects.hashCode(this.componentRev);
+        hash = hash ^ Objects.hashCode(this.drawingRev);
+        hash = hash ^ Objects.hashCode(this.drawingNumber);
+        hash = hash ^ Objects.hashCode(this.supplier);
+        hash = hash ^ Objects.hashCode(this.faiNumber);
+        hash = hash ^ Objects.hashCode(this.customerReportable);
+        hash = hash ^ Objects.hashCode(this.llPartPlanner);
+        hash = hash ^ Objects.hashCode(this.phantomNextAssembly);
+        hash = hash ^ Objects.hashCode(this.ecpNumber);
+    
         return hash;
     }
 
