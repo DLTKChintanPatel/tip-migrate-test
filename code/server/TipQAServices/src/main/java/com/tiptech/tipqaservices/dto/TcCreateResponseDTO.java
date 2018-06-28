@@ -19,6 +19,7 @@ public class TcCreateResponseDTO extends BaseDTO{
     
     private List<SnUpperLevel> snUpperLevelList;
     private List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList;
+    private List<String> invalidSerialList;
     private boolean askToContinue;
 
     public List<SnUpperLevel> getSnUpperLevelList() {
@@ -43,6 +44,14 @@ public class TcCreateResponseDTO extends BaseDTO{
 
     public void setAskToContinue(boolean askToContinue) {
         this.askToContinue = askToContinue;
+    }
+
+    public List<String> getInvalidSerialList() {
+        return invalidSerialList;
+    }
+
+    public void setInvalidSerialList(List<String> invalidSerialList) {
+        this.invalidSerialList = invalidSerialList;
     }
     
 }

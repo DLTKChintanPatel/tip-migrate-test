@@ -28,8 +28,10 @@ public class TcCreateRequestDTO {
     private String ulComments;
     private String loginId;
     private String businessUnit;
-    private Boolean skipOperationCodeValidation;
-    private Boolean skipBomUpperLevelValidation;
+    private boolean skipOperationCodeValidation;
+    private boolean skipBomUpperLevelValidation;
+    private boolean skipSerialPartValidation;
+    private List<String> serialListToSkipValidation;
 
     public String getWorkOrder() {
         return workOrder;
@@ -159,20 +161,36 @@ public class TcCreateRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public Boolean getSkipOperationCodeValidation() {
+    public boolean isSkipOperationCodeValidation() {
         return skipOperationCodeValidation;
     }
 
-    public void setSkipOperationCodeValidation(Boolean skipOperationCodeValidation) {
+    public void setSkipOperationCodeValidation(boolean skipOperationCodeValidation) {
         this.skipOperationCodeValidation = skipOperationCodeValidation;
     }
 
-    public Boolean getSkipBomUpperLevelValidation() {
+    public boolean isSkipBomUpperLevelValidation() {
         return skipBomUpperLevelValidation;
     }
 
-    public void setSkipBomUpperLevelValidation(Boolean skipBomUpperLevelValidation) {
+    public void setSkipBomUpperLevelValidation(boolean skipBomUpperLevelValidation) {
         this.skipBomUpperLevelValidation = skipBomUpperLevelValidation;
+    }
+
+    public boolean isSkipSerialPartValidation() {
+        return skipSerialPartValidation;
+    }
+
+    public void setSkipSerialPartValidation(boolean skipSerialPartValidation) {
+        this.skipSerialPartValidation = skipSerialPartValidation;
+    }
+
+    public List<String> getSerialListToSkipValidation() {
+        return serialListToSkipValidation;
+    }
+
+    public void setSerialListToSkipValidation(List<String> serialListToSkipValidation) {
+        this.serialListToSkipValidation = serialListToSkipValidation;
     }
 
     public boolean validate() throws Exception {
