@@ -114,7 +114,7 @@ class OperationCodeListController extends OperationCodeController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedOperationRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.indexOf(e.data);
-            this.$state.go("app.operationcode.operationcodedetails")
+            this.$state.go("app.operationcode.operationcodedetails");
         }
         gridConfig['stateStoring'] = initGridStateStoring(self, self.operationCodeListGridContainer, self.operationCodeListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {

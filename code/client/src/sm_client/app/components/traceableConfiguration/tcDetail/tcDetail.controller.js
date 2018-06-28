@@ -24,6 +24,9 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         this.snUpperLevel = {};
         this.tcLowerLevelList = [];
+        this.tcModifiedLowerLevelList = [];
+        this.tcOldLowerLevelList = [];
+
         this.upperLevelComments = "";
         this.lowerLevelComments = "";
         this.tcdomain = traceableconfigurationdomain;
@@ -298,8 +301,9 @@ class TcDetailController extends TraceableConfigurationController {
                 let row = this.getSelectedRow();
                 if ( row ) {
                     this.loadLowerLevelCommentAttachments( row );
-                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
-                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+                    this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
                 }
             }
         };
@@ -373,8 +377,16 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
                         let i = dataGrid.getRowIndexByKey( e.key );
-                        dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
-                        dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                        if(data.itemMaster) {
+                            dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
+                            dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
+                        }
+                        dataGrid.cellValue( i, "qaConfirmed", 'F');
+                        dataGrid.cellValue( i, "whoQaConfirmed", null);
+                        dataGrid.cellValue( i, "dateQaConfirmed", null);
+                        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
+                        this.showConfirmRow = this.allowShowConfirmRow;
+                        this.showUnconfirmRow = false;
                     }
                 } );
             }
@@ -391,36 +403,82 @@ class TcDetailController extends TraceableConfigurationController {
         return gridConfig;
     }
 
+    getTcDetailData(params) {
+        var self = this;
+        return this.tcDetailService.getTraceableConfig( params ).then( data => {
+            $log.info( "getTcLowerLevelList: ", data );
+            if ( data.message ) {
+                return data.message;
+            } else {
+                this.tcLowerLevelList = data.lowerConfigurationList;
+                this.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
+                this.tcModifiedLowerLevelList = [];
+                for(let row of self.tcLowerLevelList) {
+                    this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
+                }
+                if(this.tcLowerLevelList.length >  0) {
+                    this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                } else {
+                    this.enableConfirmRow = false;
+                    this.showConfirmRow = this.allowShowConfirmRow;
+                    this.showUnconfirmRow = false;
+                }
+                self.mapSource = new DevExpress.data.DataSource( {
+                    "store":    self.tcLowerLevelList,
+                    "paginate": false
+                } );
+                self.snUpperLevel = data.snUpperLevel;
+                if ( self.snUpperLevel.isConfigComplete == 'T' ) {
+                    self.userCanEditLower = false;
+                    self.tcLowerLevelListCanEdit = self.userCanEditLower;
+                    this.domain.snUpperLevel = this.snUpperLevel;
+                }
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                // wait to apply filter so all is prepped before we do
+                this.$timeout( self.filterChange, 1000, true, self );
+
+                return "";
+            }
+        } );
+    }
+
     getTcLowerLevelList () {
         if ( this.tcdomain.tcSelectedRow ) {
             let params = {
                 "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
                 "businessUnit": this.userData.businessUnit
             };
-            var self = this;
-            this.tcDetailService.getTraceableConfig( params ).then( data => {
-                $log.info( "getTcLowerLevelList: ", data );
-                let message = data.message;
-                if ( message ) {
+            let self = this;
+            this.getTcDetailData(params).then(message => {
+                if(message) {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                } else {
-                    self.tcLowerLevelList = data.lowerConfigurationList;
-                    self.mapSource = new DevExpress.data.DataSource( {
-                        "store":    self.tcLowerLevelList,
-                        "paginate": false
-                    } );
-                    self.snUpperLevel = data.snUpperLevel;
-                    if ( self.snUpperLevel.isConfigComplete == 'T' ) {
-                        self.userCanEditLower = false;
-                        self.tcLowerLevelListCanEdit = self.userCanEditLower;
-                        this.domain.snUpperLevel = this.snUpperLevel;
-                    }
-                    self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
-                    // wait to apply filter so all is prepped before we do
-                    this.$timeout( self.filterChange, 1000, true, self );
                 }
-            } );
+            });
+        }
+    }
+
+    getDrillDownData () {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        let rows = dataGrid.getSelectedRowsData();
+
+        if ( rows && rows.length > 0 ) {
+            let row = rows[0];
+            
+            let params = {
+                "serialNumber": row.llSerialNumber,
+                "partNumber": row.llPartNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            let self = this;
+            this.getTcDetailData(params).then(message => {
+                if(message) {
+                    self.warningMessage = self.vari[0]["LL_CONFIGURATION_NOT_FOUND"];
+                    angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                } else {
+                    self.tcdomain.partNumberList.push(row.llPartNumber);
+                }
+            });
         }
     }
 
@@ -574,18 +632,26 @@ class TcDetailController extends TraceableConfigurationController {
         } );
     }
 
+    apply() {
+        this.updateRows();
+    }
+
+    cancel() {
+        this.getTcLowerLevelList();
+    }
+
     confirmRow() {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         let rows = dataGrid.getSelectedRowsData();
         this.validateRows(rows).then(() => {
             let today = new Date();
-            let date = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+            let date = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`
             for(let row of rows) {
                 row.qaConfirmed = 'T';
                 row.whoQaConfirmed = this.userData.loginId;
                 row.dateQaConfirmed = date;
+                this.updateModifiedRow(this.convertRow(row, false, true, false));
             }
-            this.updateRows(rows);
             this.showUnconfirmRow = this.allowShowConfirmRow;
             this.showConfirmRow = false;
         }, () => {
@@ -595,61 +661,76 @@ class TcDetailController extends TraceableConfigurationController {
     unconfirmRow() {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         let rows = dataGrid.getSelectedRowsData();
-        for(let row of rows) {
-            row.qaConfirmed = 'F';
-            row.whoQaConfirmed = null;
-            row.dateQaConfirmed = null;
+        for (let row of rows) {
+            if (row.qaConfirmed === 'T') {
+                row.qaConfirmed = 'F';
+                row.whoQaConfirmed = null;
+                row.dateQaConfirmed = null;
+                this.updateModifiedRow(this.convertRow(row, false, true, false));
+            }
         }
-        this.updateRows(rows);
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
     }
-
-    updateRows(rows) {
-        let lowerConfiguration = {}
-        for(let row of rows) {
-            let rowCopy = {
-                llSerialNumber: row.llSerialNumber,
-                lotCode: row.lotCode,
-                heatCode: row.heatCode,
-                llQuantity: row.llQuantity,
-                llPartNumber: row.llPartNumber,
-                partDesc: row.partDesc,
-                llRefDesignator: row.llRefDesignator,
-                llDesignRevision: row.llDesignRevision,
-                llCustMtsn: row.llCustMtsn,
-                attachmentGrp: row.attachmentGrp,
-                llOrder: row.llOrder,
-                traceBySerialNumber: row.traceBySerialNumber,
-                traceByLotCode: row.traceByLotCode,
-                traceByHeatCode: row.traceByHeatCode,
-                llUlsn: row.llUlsn,
-                llsn: row.llsn,
-                ulRev: row.ulRev,
-                llcustText: row.llcustText,
-                isTextRevised: row.isTextRevised ? row.isTextRevised : false,
-                llComponentBomConfigId: row.llComponentBomConfigId,
-                isDeleted: false,
-                isModified: true,
-                isInserted: false,
-                totalQuantity: row.totalQuantity,
-                validateLotCode: row.validateLotCode,
-                qaConfirmed: row.qaConfirmed,
-                whoQaConfirmed: row.whoQaConfirmed,
-                dateQaConfirmed: row.dateQaConfirmed
+    
+    updateModifiedRow(row) {
+        for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
+            if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
+                this.tcModifiedLowerLevelList.splice(i, 1, row);
+                return;
             }
-            lowerConfiguration.push(rowCopy);
         }
+        if(row.isModified) {
+            row.isModified = false;
+            row.isInserted = true;
+        }
+        this.tcModifiedLowerLevelList.push(row);
+    }
+
+    convertRow(row, isDeleted, isModified, isInserted) {
+        return {
+            llSerialNumber: row.llSerialNumber,
+            lotCode: row.lotCode,
+            heatCode: row.heatCode,
+            llQuantity: row.llQuantity,
+            llPartNumber: row.llPartNumber,
+            partDesc: row.partDesc,
+            llRefDesignator: row.llRefDesignator,
+            llDesignRevision: row.llDesignRevision,
+            llCustMtsn: row.llCustMtsn,
+            attachmentGrp: row.attachmentGrp,
+            llOrder: row.llOrder,
+            traceBySerialNumber: row.traceBySerialNumber,
+            traceByLotCode: row.traceByLotCode,
+            traceByHeatCode: row.traceByHeatCode,
+            llUlsn: row.llUlsn,
+            llsn: row.llsn,
+            ulRev: row.ulRev,
+            llcustText: row.llcustText,
+            isTextRevised: row.isTextRevised ? row.isTextRevised : false,
+            llComponentBomConfigId: row.llComponentBomConfigId,
+            isDeleted: isDeleted,
+            isModified: isModified,
+            isInserted: isInserted,
+            totalQuantity: row.totalQuantity,
+            validateLotCode: row.validateLotCode,
+            qaConfirmed: row.qaConfirmed,
+            whoQaConfirmed: row.whoQaConfirmed,
+            dateQaConfirmed: row.dateQaConfirmed
+        };
+    }
+
+    updateRows() {
         let params = {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             ulsn: this.snUpperLevel.ulsn,
             ulRev: this.snUpperLevel.ulRev,
-            lowerConfigurationList: lowerConfiguration
+            lowerConfigurationList: this.tcModifiedLowerLevelList
         }
         this.tcDetailService.updateTcLowerLevel(params).then(data => {
             if(data.success === 'T') {
-                this.snUpperLevel.ulRev = data.ulRev;
+                this.getTcLowerLevelList();
             }
         });
     }
@@ -658,6 +739,15 @@ class TcDetailController extends TraceableConfigurationController {
         let deferred = this.$q.defer();
         deferred.resolve([]); // Change this later;
         return deferred.promise;
+    }
+
+    completeTc(){
+
+    }
+
+    completeValadations(){
+        //Invoke Traceability Control in Configuration Management
+        
     }
 }
 

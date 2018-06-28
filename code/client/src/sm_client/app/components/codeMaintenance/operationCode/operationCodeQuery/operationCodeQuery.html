@@ -17,7 +17,7 @@
             </div>
             <div class="equal-margin">
                 <label>{{vm.vari[0].OPERATION_METHOD }}</label>
-                <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly"></select>
+                <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select>
             </div>
             <div >
                 <input type="checkbox" ng-model="vm.reworkStep" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].REWORK_STEP}}</label>
@@ -41,6 +41,14 @@
             </div>
             <div>
                 <input type="checkbox" ng-model="vm.opControlOsp" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].OSP}}</label>
+            </div>
+            <div>
+                <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+            </div>
+            <div>
+                <select class="form-control" ng-model="vm.reqSfeWitness" ng-disabled="vm.launchExternalType != 'N'">
+                    <option ng-repeat="select in vm.reqSfeWitnessList"value="{{select}}">{{select}}</option>
+                </select>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">  
