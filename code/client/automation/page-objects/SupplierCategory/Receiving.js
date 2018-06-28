@@ -15,7 +15,7 @@ var Receiving = function () {
     self.allowableDaysLateField = self.scope.$('input[ng-model="vm.lateShipDays"]');
     //Date Type
     self.dateScheduledCheckbox = self.scope.$('input[ng-change="vm.updateRecDate(\'dateScheduled\')"]');
-    self.dateOriginallyPromisedCheckbox = self.scope.$('input[ng-change="vm.updateRecDate(\'datePromised\')"]');
+    self.datePromisedCheckbox = self.scope.$('input[ng-change="vm.updateRecDate(\'datePromised\')"]');
     self.dateMrpNeededCheckbox = self.scope.$('input[ng-change="vm.updateRecDate(\'dateMRP\')"]');
     //Receivers with no Date
     self.ignoreBlankDatesRadio = self.scope.$('input[ng-model="vm.nullDateOntime"][value="F"]');

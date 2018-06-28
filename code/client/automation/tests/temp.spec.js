@@ -17,6 +17,9 @@ var tipGrid = require('../page-objects/TipGrid.js');
 var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
 var data = require('../data/databases/ora12cr2-dt/test_710/pmr001.module.js');
+var supplierMaster = require('../page-objects/SupplierMaster.js');
+var smQuery = require('../page-objects/SupplierMaster/Query.js');
+var smGeneral = require('../page-objects/SupplierMaster/General.js');
 
 
 describe('Temp Test', function() {
@@ -27,8 +30,11 @@ describe('Temp Test', function() {
 		loginPage.fullLogin();
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
 			// topMenu.select('supplierCategoryLink');
-			supplierCategory.goTo();
+			// supplierCategory.goTo();
 			// processMonthlyResults.goTo();
+			browser.sleep(3000);
+			sideMenu.supplierMasterLink.click();
+			// supplierMaster.goTo();
 		});
 	});
 
@@ -85,47 +91,26 @@ describe('Temp Test', function() {
 
 	// });
 
-	//Still not working at all:
-	it('can click on and select supplier category', function() {
+	
+	it('can get grid element', function() {
+			tipGrid.getGrid(smQuery.supplierMasterGrid).then(function(testGrid) {
+
+				console.log('typeof testgrid: ' + typeof testgrid);
+				console.log("testGrid isElementFinder? " + c.isElementFinder(testGrid));
+			});
+			// testGrid.each(function(element,index) {
+			// 	element.getText().then(function(text) {
+			// 		console.log("Text: ",text);
+			// 	});
+			// });
+			// console.log('testGrid: ', testGrid);
+			var str = '1013';
+			// testGrid.element(by.xpath('//tr//td[contains(text(), "' + str + '")]')).click();
+			// tipGrid.selectRow(smQuery.supplierMasterGrid,{"Supplier":"1013"});
 
 
-		var oldAllowableDaysEarly = 'not set';
-		var newAllowableDaysEarly = 'not set';
 
-		topMenu.select('supplierCategoryLink');
-		list.selectSupplierCategory('DEFAULT');
 
-		supplierCategory.poTab.click();
-        po.allowableDaysEarlyField.getAttribute('value').then(function(text) {
-			oldAllowableDaysEarly = text.toString();
-			console.log('oldAllowableDaysEarly: ', oldAllowableDaysEarly);
-			console.log('text: ', text);
-            if(text == '3') {
-				newAllowableDaysEarly = '5';
-				console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
-                po.allowableDaysEarlyField.click().clear().sendKeys('5');
-            } else {
-				newAllowableDaysEarly = '3';
-				console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
-                po.allowableDaysEarlyField.click().clear().sendKeys('3');
-            }
-        });
-        supplierCategory.commentsTab.click();
-		comments.saveButton.click();
-		
-
-		processMonthlyResults.goTo();
-		processMonthlyResults.enterSupplier(data.input.processBy,data.input.supplierId);
-		if(data.input.partNumber) { processMonthlyResults.enterPartNumber(data.input.partNumber); }
-		else if(data.input.commodityCode) { processMonthlyResults.enterCommodityCode(data.input.commodityCode); }
-		processMonthlyResults.enterMonth(data.input.month);
-		processMonthlyResults.enterYear(data.input.year);
-		processMonthlyResults.calculateButton.click().then(function() {
-			browser.sleep(5000);
-		});
-		processMonthlyResults.poDeliveryTab.click();
-        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
-        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).toEqual(newAllowableDaysEarly);
 		// supplierCategory.receivingTab.click();
 		// receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Scale")]')).click();
 		// expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Scale');

@@ -31,7 +31,96 @@ var TipGrid = function () {
 		}).then(function(actualRows) {
 			since(gridName + ' grid: #{message}').expect(actualRows).toEqual(expectedData);
 		});
-    }
+    };
+
+    self.sumColumn = function(gridElem,columnName,expectedTotal) {
+        var sum = 0;
+        var tg = gridElem;
+        var headers = tg.$('tr.dx-header-row').$$('td');
+        var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+        var actualHeaders = [];
+        var desiredColumnIndex = 0;
+
+        // headers.each(function(header) {
+        //     c.scrollTo(header);
+        //     header.getText().then(function(text) {
+        //         actualHeaders.push(text);
+        //     });
+        // })
+        // .then(function() {
+        //     desiredColumnIndex = actualHeaders.indexOf(columnName);
+        //     rows.each(function(row) {
+        //         c.scrollTo(row);
+        //         var cells = row.$$('td');
+        //         cells.each(function(cell, y) {
+        //             c.scrollTo(cell);
+        //             if(y == desiredColumnIndex) {
+        //                 cell.getText().then(function(text) {
+        //                     sum += parseInt(text);
+        //                 })
+        //             }
+        //         });
+        //     });
+        // })
+        // .then(function() {
+        //     console.log('Sum: ' + sum);
+        //     since('Sum of ' + columnName + ': #{message}').expect(expectedTotal).toEqual(sum.toString());
+        // });
+
+        //Still counting zero in columns that I know have values for some reason.
+        headers.each(function(header) {
+            header.getAttribute('innerText').then(function(text) {
+                actualHeaders.push(text);
+                console.log('Added header: "'+ text + '"');
+            });
+        })
+        .then(function() {
+            desiredColumnIndex = actualHeaders.indexOf(columnName);
+        })
+        .then(function(){
+            rows.each(function(row) {
+                var cell = row.element(by.xpath('td[' + (desiredColumnIndex+1) + ']'));
+                cell.getAttribute('innerText').then(function(text) {
+                    console.log('text: ', text);
+                    sum += parseInt(text);
+                });
+            });
+        }).then(function() {
+            console.log('Sum: ' + sum);
+            since('Sum of ' + columnName + ': #{message}').expect(expectedTotal).toEqual(sum.toString());
+        });
+    };
+
+    self.selectRow = function(gridElem,rowData) {
+        var tg = gridElem;
+        //Not all of our grids are inside a 'tipgrid' element, but they so far they do all seem to follow the below header/body structure:
+        var headers = tg.$('tr.dx-header-row').$$('td');
+        var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+		var actualHeaders = [];
+
+        headers.each(function(header) {
+            header.getAttribute('innerText').then(function(text) {
+                actualHeaders.push(text);
+            });
+        }).then(function() {
+			var actualRows = rows.map(function (tr) {
+				var row = {};
+				actualHeaders.forEach(function(header, headerIndex) {
+					//headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
+					//using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are really big)
+					row[header] = tr.element(by.xpath('td[' + (headerIndex+1) + ']')).getAttribute('innerText');
+				});
+				return row;
+			});
+			return actualRows;
+		}).then(function(actualRows) {
+            if(Object.keys(rowData) == actualHeaders) {
+                actualRows[rowData].click();
+            } else {
+                //need to code partial row select...
+            }
+		});
+    };
 
     self.getGrid = function(gridElem) {
         //This function does NOT work. I can't understand why.
@@ -51,16 +140,26 @@ var TipGrid = function () {
 				actualHeaders.forEach(function(header, headerIndex) {
 					//headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
 					//using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are really big)
-					row[header] = tr.element(by.xpath('td[' + (headerIndex+1) + ']')).getAttribute('innerText');
-				});
+                    row[header] = tr.element(by.xpath('td[' + (headerIndex+1) + ']')).getAttribute('innerText');
+                });
 				return row;
             });
-            // console.log("Actual Rows: " + JSON.stringify(actualRows));
-			return actualRows;
+            return actualRows;
         });
 
         return gridObj;
-    }
+
+        // var cells = rows.all(by.tagName('td'));
+        // var testObj = cells.map(function (elm) {
+        //     elm.getText().then(function(text) {
+        //         console.log('text: ',text);
+        //         return text;
+        //     });
+        // });
+        // // browser.wait(expect(toReturn).not.toEqual('not set'), 25000);
+        // return;
+
+    };
 
     self.validateTable = function(gridId,expectedData,name) {
         //This function contains expect statements, which is normally a big no-no in Page Objects.

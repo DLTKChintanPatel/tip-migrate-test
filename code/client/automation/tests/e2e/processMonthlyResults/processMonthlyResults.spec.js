@@ -64,6 +64,7 @@ describe('Process Monthly Results', function() {
 
     //Positive data validation tests:
     using(dataList, function(data, dataName) {
+        //TODO: Add steps to ensure that certain data is set to expected values first, such as the supplier category
         it(dataName + ' - entered input data from data set ' + data.dataSet, function() {
             //if dataSet exists in testList, then input the data:
             if(dataUsed.includes(dataName)) {
@@ -102,11 +103,11 @@ describe('Process Monthly Results', function() {
         
         using(testList, function(test, testId) {
             if(test.dataSet == data.dataSet) {
-                if(test.expected.processMonthlyResults.tabs) {
-                    var protractorTestName = testId + ' - ' + test.title;
-                    if(test.requirements[0] != 'None') { protractorTestName = testId + ' - ' + test.requirements + ' - ' + test.title; }
-                    it(protractorTestName, function() {
-                        if(test.testFunction) { test.runTest(); }
+                var protractorTestName = testId + ' - ' + test.title;
+                if(test.requirements[0] != 'None') { protractorTestName = testId + ' - ' + test.requirements + ' - ' + test.title; }
+                it(protractorTestName, function() {
+                if(test.runTest) { test.runTest(); }
+                if(test.expected && test.expected.processMonthlyResults.tabs) {
                         using(test.expected.processMonthlyResults.tabs, function(tab, tabName) {
                             eval(processMonthlyResults[(tabName+'Tab')]).click();
                             if(tab.fields) { c.validateFields(eval(tabName),tab.fields); }
@@ -130,8 +131,8 @@ describe('Process Monthly Results', function() {
                                 // });
                             }
                         });
-                    });
-                }
+                    }
+                });
             }
         });
     });
