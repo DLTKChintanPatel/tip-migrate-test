@@ -2,6 +2,7 @@
 var testId = 'AUTO-PMR-093';
 var dataSet = 'PMR006';
 var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -26,6 +27,7 @@ try {
             this.testFunction();
         },
         testFunction: function() {
+            processMonthlyResults.receivingDeliveryTab.click();
             var tg = receivingDelivery.receivingDeliveryGrid;
             var headers = tg.$('tr.dx-header-row').$$('td');
             var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
