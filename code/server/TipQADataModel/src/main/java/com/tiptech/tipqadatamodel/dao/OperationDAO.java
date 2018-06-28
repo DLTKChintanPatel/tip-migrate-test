@@ -49,7 +49,7 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GOperation gOp = (GOperation) cr.uniqueResult();
         //grab and add any extension parameters (or default the value) to GOperation
-        GOperationExt ext = getOperationCodeExtension(gOp);
+        GOperationExt ext = null; //getOperationCodeExtension(gOp);
         gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         
         return gOp;
@@ -159,7 +159,7 @@ public class OperationDAO extends BaseDAO {
         List<GOperation> operations = cr.list();
         return operations;     
     }
-    public GOperationExt getOperationCodeExtension(GOperation operation){
+    private GOperationExt getOperationCodeExtension(GOperation operation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GOperationExt.class);
         cr.add(Restrictions.eq("businessUnit", operation.getBusinessUnit()));
@@ -169,7 +169,13 @@ public class OperationDAO extends BaseDAO {
         return result;
     }
     
-    public List<GOperationExt> getOperationCodeExtensionList(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
+    /**
+     * No JAVA DOC AND METHOD SIGNATURE ON METHODS ADDED. Please do so.
+     * @param request
+     * @param businessUnitList
+     * @return 
+     */
+    private List<GOperationExt> getOperationCodeExtensionList(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         
         
         List<GOperationExt> extensionList = new ArrayList<GOperationExt>();
@@ -196,7 +202,7 @@ public class OperationDAO extends BaseDAO {
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
         List<GOperation> operations = getOperationCodes(request, businessUnitList);
-        List<GOperationExt> extensions = getOperationCodeExtensionList(request, businessUnitList);
+        List<GOperationExt> extensions = new ArrayList(); //getOperationCodeExtensionList(request, businessUnitList);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
                 if(ext.getOperationCode().equals(gOp.getOperationCode())
@@ -315,7 +321,7 @@ public class OperationDAO extends BaseDAO {
         return resultList;
     }
     
-    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
+    private Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -323,7 +329,7 @@ public class OperationDAO extends BaseDAO {
             GOperationHist gOperationHist = new GOperationHist();
             BeanUtils.copyProperties(operationRecord, gOperationHist);
             
-            GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
+            //GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
             
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
@@ -333,7 +339,7 @@ public class OperationDAO extends BaseDAO {
             else{
                 session.update(operationRecord);
             }
-            session.save(extensionProperties);
+            //session.save(extensionProperties);
             session.save(gOperationHist);
             tx.commit(); 
             session.close(); 

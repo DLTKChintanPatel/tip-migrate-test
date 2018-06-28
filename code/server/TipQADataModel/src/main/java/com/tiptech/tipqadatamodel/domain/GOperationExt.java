@@ -16,6 +16,7 @@ public class GOperationExt implements java.io.Serializable{
     private String reqSfeWitness;
 
     public GOperationExt() {
+        super();
     }
 
     public GOperationExt(String operationCode, String businessUnit, long revision, String reqSfeWitness) {
