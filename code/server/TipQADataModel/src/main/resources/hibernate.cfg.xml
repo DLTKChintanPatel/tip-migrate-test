@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
-    <session-factory>
-        <!--<property name="hibernate.show_sql">true</property> -->
-        <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
-        <property name="hibernate.id.new_generator_mappings">false</property>
-        <!--<property name="hibernate.default_schema"></property> -->
-        <!-- enable second level cache and query cache -->
-        <!--
+  <session-factory>
+    <!--<property name="hibernate.show_sql">true</property> -->
+    <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
+    <property name="hibernate.id.new_generator_mappings">false</property>
+    <!--<property name="hibernate.default_schema"></property> -->
+    <!-- enable second level cache and query cache -->
+    <!--
         <property name="hibernate.cache.use_second_level_cache">true</property>
         <property name="hibernate.cache.use_query_cache">true</property>
         <property name="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</property>
@@ -316,5 +316,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmChildDocsHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnBomUpper.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnBomLower.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationExt.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

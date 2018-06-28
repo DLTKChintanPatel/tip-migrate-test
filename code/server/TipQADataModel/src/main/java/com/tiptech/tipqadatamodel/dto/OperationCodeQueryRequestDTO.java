@@ -30,6 +30,8 @@ public class OperationCodeQueryRequestDTO {
     private String useForFaiProcessing;
     private String useFactoryToOperation;
     private String factory;
+    //extension table
+    private String reqSfeWitness;
 
     public String getOperationCode() {
         return operationCode;
@@ -190,5 +192,13 @@ public class OperationCodeQueryRequestDTO {
     public void setFactory(String factory) {
         this.factory = factory;
     }        
+    //extension table
+    public String getReqSfeWitness() {
+        return reqSfeWitness;
+    }
+
+    public void setReqSfeWitness(String reqSfeWitness) {
+        this.reqSfeWitness = reqSfeWitness;
+    }
     
 }
