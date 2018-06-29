@@ -18,6 +18,10 @@ class tcDetailService {
         return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
     }
 
+    getTcManageIndentureList ( request ) {
+        return this.dataService.getTcManageIndentureList( request ).then( result => result.data );
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [

@@ -270,6 +270,9 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             "mode":          'cell',
             "allowUpdating": this.tcLowerLevelListCanEdit
         };
+        gridConfig.selection = {
+            "mode":          'multiple'
+        };
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -476,6 +479,26 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             }
         });
         return deferred.promise;
+    }
+
+    getIndenturedList () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
+        };
+
+        this.tcMassDataEntryService.getTcManageIndentureList( params )
+            .then( data => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                } else {
+                    this.tcdomain.manageIndenturedList = data;
+                    if ( this.tcdomain.isShopFloorTc ) {
+                        this.$state.go( "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" );
+                    }
+                }
+            } );
     }
 
     allowChangeNontraceFields () {
@@ -685,7 +708,7 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             for(let lowerLevel of upperLevel.lowerConfigurationList) {
                 if(lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted) {
                     filteredUpperLevels.push(upperLevel);
-                    continue;
+                    break;
                 }
             }
         }
