@@ -38,6 +38,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
+import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
@@ -446,6 +448,22 @@ public class TraceableConfigurationController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/tc/getConfigurationPartRev", method = RequestMethod.PUT)
+    public UpperLowerPartRevResponseDTO getConfigurationPartRev(@RequestBody UpperLowerPartRevRequestDTO request) throws Exception {
+        UpperLowerPartRevResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = traceableConfigurationListService.getConfigurationPartRev(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UpperLowerPartRevResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     
     @RequestMapping(value = "/tc/getTraceableBOMUpper", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMUpper(@RequestBody TcBOMUpperRequestDTO request) throws Exception {
