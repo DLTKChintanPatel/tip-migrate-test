@@ -388,14 +388,11 @@ class TcDetailController extends TraceableConfigurationController {
                             dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
                             dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
                         }
-                        dataGrid.cellValue( i, "qaConfirmed", 'F');
-                        dataGrid.cellValue( i, "whoQaConfirmed", null);
-                        dataGrid.cellValue( i, "dateQaConfirmed", null);
-                        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
-                        this.showConfirmRow = this.allowShowConfirmRow;
-                        this.showUnconfirmRow = false;
+                        this.removeRowConfirm(e.key);
                     }
                 } );
+            } else {
+                this.removeRowConfirm(e.key);
             }
         };
         gridConfig.onInitNewRow = ( e ) => {
@@ -408,6 +405,17 @@ class TcDetailController extends TraceableConfigurationController {
             getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
         };
         return gridConfig;
+    }
+
+    removeRowConfirm(key) {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let i = dataGrid.getRowIndexByKey(key);
+        dataGrid.cellValue(i, "qaConfirmed", 'F');
+        dataGrid.cellValue(i, "whoQaConfirmed", null);
+        dataGrid.cellValue(i, "dateQaConfirmed", null);
+        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
+        this.showConfirmRow = this.allowShowConfirmRow;
+        this.showUnconfirmRow = false;        
     }
 
     getTcDetailData(params) {
@@ -749,7 +757,7 @@ class TcDetailController extends TraceableConfigurationController {
     
     updateModifiedRow(row) {
         for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
-            if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
+            if(row.llsn = this.tcModifiedLowerLevelList.llsn && row.businessUnit == this.tcModifiedLowerLevelList.businessUnit) {
                 this.tcModifiedLowerLevelList.splice(i, 1, row);
                 return;
             }

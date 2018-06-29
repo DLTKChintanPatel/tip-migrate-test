@@ -24,6 +24,7 @@
 // var data = require('./pmrdata.module.js');
 var path = './test-parameters/';
 module.exports = {
+    //Done:
     // 'AUTO-PMR-002': require(path+'AUTO-PMR-002.module.js'),
     // 'AUTO-PMR-004': require(path+'AUTO-PMR-004.module.js'),
     // 'AUTO-PMR-022': require(path+'AUTO-PMR-022.module.js'),
@@ -49,9 +50,14 @@ module.exports = {
     // 'AUTO-PMR-093': require(path+'AUTO-PMR-093.module.js'),
     // 'AUTO-PMR-095': require(path+'AUTO-PMR-095.module.js'),
     // 'AUTO-PMR-098': require(path+'AUTO-PMR-098.module.js'),
-    // 'AUTO-PMR-139': require(path+'AUTO-PMR-139.module.js')
+    // 'AUTO-PMR-139': require(path+'AUTO-PMR-139.module.js'),
+    // 'AUTO-PMR-141': require(path+'AUTO-PMR-141.module.js'),
+    // 'AUTO-PMR-142': require(path+'AUTO-PMR-142.module.js'),
+    // 'AUTO-PMR-145': require(path+'AUTO-PMR-145.module.js')
 
     //WIP:
     // 'AUTO-PMR-094': require(path+'AUTO-PMR-094.module.js')
-    'AUTO-PMR-141': require(path+'AUTO-PMR-141.module.js')
+    // 'AUTO-PMR-123': require(path+'AUTO-PMR-123.module.js')
+    'AUTO-PMR-149': require(path+'AUTO-PMR-149.module.js'),
+    'AUTO-PMR-150': require(path+'AUTO-PMR-150.module.js')
 }

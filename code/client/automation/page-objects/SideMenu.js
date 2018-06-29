@@ -3,20 +3,20 @@ var SideMenu = function() {
     self.name = 'SideMenu';
     //All Side Menu items should be:
     //var menuItem = $('#sideBarMenu').$$('li.nav-item').$$('a[href="ITEM URL HERE"]');
-    self.scope = $('#sideBarMenu');
+    self.scope = $('ul#sideBarMenu');
     self.navStr = 'li.nav-item';
     //Obviously still need to add the URLs for anything other than PMR
-    self.sideBarTogglerButton = self.scope.$$('.sidebar-toggler');
-    self.dashboardLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.nonconformanceLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.sourceInspectionLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.supplierMasterLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.letterDistributionLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.processMonthlyResultsLink = self.scope.$$(self.navStr).$$('a[href="#!/app/processmonthlyresults/receivingdelivery"]');
-    self.purchasingDetailLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.supplierRecoveryLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.viewMonthlyResultsLink = self.scope.$$(self.navStr).$$('a[href=""]');
-    self.shopFloorLink = self.scope.$$(self.navStr).$$('a[href=""]');
+    self.sideBarTogglerButton = self.scope.$('.sidebar-toggler');
+    self.dashboardLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.nonconformanceLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.sourceInspectionLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.supplierMasterLink = self.scope.$('a[ui-sref="app.suppliermaster.supplierquery"]');
+    self.letterDistributionLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.processMonthlyResultsLink = self.scope.$(self.navStr).$('a[href="#!/app/processmonthlyresults/receivingdelivery"]');
+    self.purchasingDetailLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.supplierRecoveryLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.viewMonthlyResultsLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.shopFloorLink = self.scope.$(self.navStr).$('a[href=""]');
 
     //Expand/Collapse functions aren't properly checking; need to rework/fix
     //Reworked - need to check the fix
