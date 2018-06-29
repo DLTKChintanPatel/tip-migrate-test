@@ -241,8 +241,7 @@ public class SerialService {
         if ( bu != null && "T".equals( bu.getActivateSnSpecialChars() ) ) {
             String sc = bu.getSpecialCharacters();
             if ( org.apache.commons.lang.StringUtils.isNotEmpty( sc ) ) {
-                String reg = sc.replace( ',', '|' );
-                Pattern pat = Pattern.compile( reg );
+                Pattern pat = getRegexFromCommaString( sc );
                 logger.debug( "getSerialDisallowRegex :" + pat.pattern() + ":" );
                 return pat;
             } else {
