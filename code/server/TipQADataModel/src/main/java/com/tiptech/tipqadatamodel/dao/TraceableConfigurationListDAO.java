@@ -251,4 +251,75 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
+    public List<SnUpperLevelDTO> filterTraceableConfigurations(
+            String businessUnit,
+            String ulLotCode,
+            String ulSerialNumber,
+            String ulHeatCode,
+            String ulDateCode,
+            String workOrder,
+            String ulReceiverNumber,
+            String ulTraceCode,
+            List<String> businessUnitList) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        if(businessUnit != null) {
+            sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
+        }
+        if(ulLotCode != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :ulLotCode ");
+        }
+        if(ulSerialNumber != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");
+        }
+        if(ulHeatCode != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :ulHeatCode ");
+        }
+        if(ulDateCode != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :ulDateCode ");
+        }
+        if(workOrder != null) {
+            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+        }
+        if(ulReceiverNumber != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+        }
+        if(ulTraceCode != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :ulTraceCode ");
+        }
+        sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(businessUnit != null) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if(ulLotCode != null) {
+            query.setParameter("ulLotCode", ulLotCode);
+        }
+        if(ulSerialNumber != null) {
+            query.setParameter("ulSerialNumber", ulSerialNumber);
+        }
+        if(ulHeatCode != null) {
+            query.setParameter("ulHeatCode", ulHeatCode);
+        }
+        if(ulDateCode != null) {
+            query.setParameter("ulDateCode", ulDateCode);
+        }
+        if(workOrder != null) {
+            query.setParameter("workOrder", workOrder);
+        }
+        if(ulReceiverNumber != null) {
+            query.setParameter("ulReceiverNumber", ulReceiverNumber);
+        }
+        if(ulTraceCode != null) {
+            query.setParameter("ulTraceCode", ulTraceCode);
+        }
+        List<Object[]> queryResponse = query.list();
+        List<SnUpperLevelDTO> response = new ArrayList();
+        for (Object[] record : queryResponse){
+            response.add(new SnUpperLevelDTO(record));
+        }
+        return response;
+    }
 }
