@@ -170,10 +170,12 @@ public class OperationDAO extends BaseDAO {
     }
     
     /**
-     * No JAVA DOC AND METHOD SIGNATURE ON METHODS ADDED. Please do so.
-     * @param request
+     * @author aef
+     * method to get gOperation web extension criteria for opCode queryBuilder
+     * 
+     * @param request query builder opCode Request
      * @param businessUnitList
-     * @return 
+     * @return list of extension criteria
      */
     private List<GOperationExt> getOperationCodeExtensionList(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         
