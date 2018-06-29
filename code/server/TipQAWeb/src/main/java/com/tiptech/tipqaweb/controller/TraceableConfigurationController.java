@@ -25,6 +25,8 @@ import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
@@ -447,6 +449,21 @@ public class TraceableConfigurationController {
         return response;
     }
     
+    @RequestMapping(value = "/tc/filter", method = RequestMethod.PUT)
+    public TcFilterResponseDTO traceableConfigurationFilter(@RequestBody TcFilterRequestDTO request) throws Exception {
+        TcFilterResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.filterTraceableConfiguration(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcFilterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/tc/getTraceableBOMUpper", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMUpper(@RequestBody TcBOMUpperRequestDTO request) throws Exception {
         TcBOMUpperResponseDTO response = null;
@@ -477,6 +494,21 @@ public class TraceableConfigurationController {
         return response;
     }
 
+    @RequestMapping(value = "/tc/drillup", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationDrillUp(@RequestBody TcGetRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.drillUp(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
         TraceableIndenturedViewResponseDTO response = null;

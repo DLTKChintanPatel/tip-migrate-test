@@ -45,6 +45,7 @@ public class SerialDTO extends BaseDTO{
     private String heatCode;
     private String dateCode;
     private String lotCode;
+    private String configCreated;
 
     public String getSerialNum() {
         return serialNum;
@@ -220,4 +221,13 @@ public class SerialDTO extends BaseDTO{
     public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
     }
+
+    public String getConfigCreated() {
+        return configCreated;
+    }
+
+    public void setConfigCreated(String configCreated) {
+        this.configCreated = configCreated;
+    }
+    
 }
